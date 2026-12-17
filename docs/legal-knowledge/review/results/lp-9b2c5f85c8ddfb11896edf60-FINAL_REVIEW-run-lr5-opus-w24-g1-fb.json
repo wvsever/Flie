@@ -1,0 +1,624 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9b2c5f85c8ddfb11896edf60",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-g1-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1663e54c25c2c0aefdc28900fc9b2cb21c9f59d0",
+  "startedAt": "2026-12-17T01:56:56Z",
+  "completedAt": "2026-12-17T02:00:13Z",
+  "assigned": [
+    "lk-eed6af13-dd44-4343-9f89-0cfb637f06d0",
+    "lk-f2920043-ee89-4f94-89af-c178dfe2187d",
+    "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+    "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+    "lk-06218a2e-561e-4367-90d1-eaa3bea54e14",
+    "lk-1504c132-0357-48b4-8c6e-71e64caa71ff",
+    "lk-c91001ba-50d3-4b25-a13f-b06b9f739323",
+    "lk-9934b851-0df1-4f09-87f4-30d6aff14bdf"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-eed6af13-dd44-4343-9f89-0cfb637f06d0",
+      "inputSha256": "f120a316e85e940084cfac3ac17d86b8d761435d53d54fcab94a618f53222825",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17e0c2d9acb10bbe01e5f33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e87c6e77df430501ab97b023",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial rules on accepted proof (art. 7.12.1, § 5) and the federal act that first introduced the nationwide reduced VAT rate for demolition and rebuilding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f120a316e85e940084cfac3ac17d86b8d761435d53d54fcab94a618f53222825",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A Belgian construction company is not the applicant or authority under this closed natural-person premium; the record is relevant only as client-facing context for demolition-and-rebuilding works.",
+        "blind": true
+      },
+      "notes": "Art. 7.12.1, § 5, third paragraph (version 1535852 from 1 January 2026, the only archived version, no future version) read with §§ 1, 2, 4, 6 and 7; quotations exact; closure of the scheme and unknown ministerial proof rules correctly stated. The Government decree of 29 May 2026 does not amend art. 7.12.1 (text search of the archived decree). No other ACTIVE record states § 5."
+    },
+    {
+      "propositionId": "lk-f2920043-ee89-4f94-89af-c178dfe2187d",
+      "inputSha256": "1bdc1a50edd196cdc2b4cb11a46578a42fc7ed63b6899efae90a33c0e3547184",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says federal VAT eligibility 'was not researched'. The archive does hold the federal reduced 6% VAT rate for demolition and rebuilding of dwellings throughout Belgium (RD no. 20, table A, heading XXXVII, as replaced by the programme act of 22 December 2023, the act of 12 May 2024 and the programme act of 18 July 2025, with VAT circulars 2025/C/2 and 2025/C/44). The day on which the first nationwide reduction entered into force (the trigger of § 7) is not archived, so the claim itself correctly stays limited, but the record could point to the archived federal sources.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'was not researched here' with a pointer to the archived federal heading XXXVII sources and state that the entry-into-force day of the first nationwide reduction is not archived, so whether § 7 excludes a given dossier stays unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "An exception record that derogates from §§ 1 to 4 has no EXCEPTION_TO relationship to the §§ 1 and 4 records of the same article (lk-06218a2e-561e-4367-90d1-eaa3bea54e14, lk-1504c132-0357-48b4-8c6e-71e64caa71ff).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add EXCEPTION_TO edges to lk-06218a2e-561e-4367-90d1-eaa3bea54e14 (and optionally lk-1504c132-0357-48b4-8c6e-71e64caa71ff).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17e0c2d9acb10bbe01e5f33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e87c6e77df430501ab97b023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial rules on accepted proof (art. 7.12.1, § 5) and the federal act that first introduced the nationwide reduced VAT rate for demolition and rebuilding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1bdc1a50edd196cdc2b4cb11a46578a42fc7ed63b6899efae90a33c0e3547184",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A Belgian construction company is not the applicant or authority under this closed natural-person premium; the record is relevant only as client-facing context for demolition-and-rebuilding works.",
+        "blind": true
+      },
+      "notes": "§ 7 quoted exactly from version 1535852; derogation from §§ 1 to 4 and closure correctly stated; federal trigger date stays unknown and no active grant is inferred. Only MINOR points."
+    },
+    {
+      "propositionId": "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+      "inputSha256": "576b5d22a03170e4af340f174f7e1cdf4a1d27addf98be15c13039a5614fd5ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73851119b8901827a81f2cb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-237b3b389fd04c82cfec5ed2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22820a3f3b1e94d20399225b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55c8933a5bc2911c750ed602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057c0ef4ec012298d977a8dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fec35aa385277d88b870c83e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82fbaa70c051f493d2013bc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "576b5d22a03170e4af340f174f7e1cdf4a1d27addf98be15c13039a5614fd5ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The EPB chapter binds the EPB declarant (permit holder or notifier) for permitted or notified building works in Flanders, which a construction company carries out and may itself be as developer-builder.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.11, § 6 (version 1465049 from 6 February 2023, only archived version, no future version) and art. 9.1.17, § 3 (version from 20 July 2026) quoted exactly; strict > 800 m3 boundary, single-dwelling major-renovation case and art. 9.1.1 chapter scope correct; the decree of 29 May 2026 amends neither art. 9.1.11 nor art. 9.1.17, § 3 (its art. 35 changes § 6 only). Dependency lk-f4973d45 digest recomputed and matches; art. 11.1.9, § 1 of the Energy Decree confirmed. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+      "inputSha256": "00d2a286c2ae9d8e8028d1254846eaf66d4156fefeda77bcb66289610df38f57",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/7/text",
+          "explanation": "'zorgwoning' is rendered as 'care home'; in Flemish law a zorgwoning is a care dwelling (a small dwelling unit for care of an elderly or dependent person), not a residential care home.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e26"],
+          "proposedCorrection": "Render 'zorgwoning' as 'care dwelling (zorgwoning)'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66f868e1908a9c0c3965d05c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-934b696d12b08179bd6f16da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c831183ca5d7ef40b54a881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9d81d8ca86855053b497fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8ed2c9cfb442a4f0c5532d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35a41aeef010376e9193425a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08a8560d341315166bbe3d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dacdbcb13c083f40cd39c3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fec35aa385277d88b870c83e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82fbaa70c051f493d2013bc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22820a3f3b1e94d20399225b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a608cd1935b58eeecdf85ab5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c337a17ec2744acc2a870ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c0a48dea3c8b4e60ca5f684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-590cd4b6ab19db68d5fd00f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad17608588f98200dec12b48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e771738d0b44dd7e21f5c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9a46dacf78450af1bf749a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a724682977772969e0e18a10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6cd7c0ea2d36f673e89d5a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08476a34aa176a35857a5ab4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577bf33b0b25028b2d020d23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12aec8aba4894187a72b6cd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23c7b2d77e1ac0110ea41e08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80ccc87e7e40d5bfe47131c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "00d2a286c2ae9d8e8028d1254846eaf66d4156fefeda77bcb66289610df38f57",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The EPB chapter binds the EPB declarant (permit holder or notifier) for permitted or notified building works in Flanders, which a construction company carries out and may itself be as developer-builder.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.15, 1° (version 1414528 from 1 January 2021, only archived version, no future version; not amended by the decree of 29 May 2026) quoted exactly. Chapter scope (art. 9.1.1), art. 9.1.17 derogations, heritage exemptions (9.1.23, 9.1.24 with 9.1.30), chapter exclusions (9.1.20 to 9.1.22) and the art. 68 transitional rule for arts. 36 and 37 of the decree of 29 May 2026 were checked against the archive and are correctly stated; the consolidated 20 July 2026 texts already omit the repealed wording, which the record handles. Dependency lk-f4973d45 digest matches. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-06218a2e-561e-4367-90d1-eaa3bea54e14",
+      "inputSha256": "8f93ffc1f5b4af3582ca2606ef68a3528eab6f0beb92fa49c440a8f24d36670d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-17e0c2d9acb10bbe01e5f33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e87c6e77df430501ab97b023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8f93ffc1f5b4af3582ca2606ef68a3528eab6f0beb92fa49c440a8f24d36670d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A Belgian construction company is not the applicant or authority under this closed natural-person premium; the record is relevant only as client-facing context for demolition-and-rebuilding works.",
+        "blind": true
+      },
+      "notes": "§ 1 quoted exactly from version 1535852 (only archived version, no future version, not amended by the decree of 29 May 2026); natural persons, budget limit and closed period correctly stated. Distinct paragraph from the twin records of art. 7.12.1; not a duplicate."
+    },
+    {
+      "propositionId": "lk-1504c132-0357-48b4-8c6e-71e64caa71ff",
+      "inputSha256": "0c0050f74adff418b26fb6fa18fb3fe52d8ece43fb554eb21e5a2494cbc6350d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e87c6e77df430501ab97b023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17e0c2d9acb10bbe01e5f33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0c0050f74adff418b26fb6fa18fb3fe52d8ece43fb554eb21e5a2494cbc6350d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A Belgian construction company is not the applicant or authority under this closed natural-person premium; the record is relevant only as client-facing context for demolition-and-rebuilding works.",
+        "blind": true
+      },
+      "notes": "§ 4, first paragraph quoted exactly; three months from the permit grant, on pain of inadmissibility, applicant as actor; closure correctly stated; § 7 cross-reference present. Not a duplicate of the § 1, § 5, § 6 or § 7 records."
+    },
+    {
+      "propositionId": "lk-c91001ba-50d3-4b25-a13f-b06b9f739323",
+      "inputSha256": "638a9ac750cf243b679065853974a1461840191701f58e0520aed3b476c8a6fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17e0c2d9acb10bbe01e5f33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e87c6e77df430501ab97b023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "638a9ac750cf243b679065853974a1461840191701f58e0520aed3b476c8a6fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A Belgian construction company is not the applicant or authority under this closed natural-person premium; the record is relevant only as client-facing context for demolition-and-rebuilding works.",
+        "blind": true
+      },
+      "notes": "§ 6, introductory words and 4° quoted exactly; 'without prejudice to other cases of compulsory recovery' kept; VEKA as actor; other recovery grounds (1° to 3°, 5°) are separate rules. Closure correctly stated. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-9934b851-0df1-4f09-87f4-30d6aff14bdf",
+      "inputSha256": "01abcc64b8efa69930a804c7e9ef96ecf62bef5d7dbb02209933b13f6ec4aaa6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-644e6de45eb2fe5f5dbd8c2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161b068f659f8e363058334a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ff94d783-341c-4a56-aed6-c931f6aac2b0": "16e7021c67a3e00d0c6ecae3cfd036f9d19016290ce067cdddcb5906393af643"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "01abcc64b8efa69930a804c7e9ef96ecf62bef5d7dbb02209933b13f6ec4aaa6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 6.7.6 addresses public organisations under Energy Decree art. 7.7.3, § 1, third paragraph, not a private construction company.",
+        "blind": true
+      },
+      "notes": "Art. 6.7.6 (version 1471367 from 24 June 2023, only archived version) quoted exactly; it opens section III 'PV-verplichting publieke organisaties' (arts. 6.7.6 to 6.7.10/1) of chapter VII and derogates from arts. 6.7.2 to 6.7.5 (not 6.7.5/1), as stated. Energy Decree art. 7.7.3, § 1, third paragraph (version from 21 March 2026) still names public organisations. EXCEPTION_TO target lk-ff94d783 digest recomputed and matches. No duplicate ACTIVE record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.4,
+      "detail": "run once by the orchestrator at 1663e54c25c2c0aefdc28900fc9b2cb21c9f59d0 for the wave final review"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.9,
+      "detail": "run once by the orchestrator at 1663e54c25c2c0aefdc28900fc9b2cb21c9f59d0 for the wave final review"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

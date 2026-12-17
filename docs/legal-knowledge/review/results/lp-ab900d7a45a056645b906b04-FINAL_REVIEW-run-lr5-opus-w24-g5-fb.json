@@ -1,0 +1,982 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ab900d7a45a056645b906b04",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-g5-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1663e54c25c2c0aefdc28900fc9b2cb21c9f59d0",
+  "startedAt": "2026-12-17T01:56:56Z",
+  "completedAt": "2026-12-17T02:00:26Z",
+  "assigned": [
+    "lk-012551bf-c5ec-4065-ac2d-aa1fde844012",
+    "lk-3717e51f-c1d1-48f6-a6f4-fecb0b480db6",
+    "lk-98be2054-bad8-4872-bf02-761bb1aa7c0f",
+    "lk-a2fe1b38-4801-4385-b1ab-464bfb2e58a8",
+    "lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336",
+    "lk-0599a99c-3242-4017-9e2b-65fce119e045",
+    "lk-0fb8a869-d529-4dba-bebd-14ad2d9e35d2",
+    "lk-105f0326-83fb-4abe-afab-f2b0afa617f0",
+    "lk-340092f4-6b5b-446f-abbd-f2dfd03f2ce9",
+    "lk-71cf823e-481f-4013-96e3-039e73d4be4b",
+    "lk-74feb38c-1190-4c11-a881-b5d3556dd911",
+    "lk-7a6555cb-8b3e-45d4-8c7c-53ac68a16dc1",
+    "lk-7bbf7aa1-94bf-4dd8-8a55-e9686a08767f",
+    "lk-97d2a966-58e0-44c1-8ba1-0658647027a4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-012551bf-c5ec-4065-ac2d-aa1fde844012",
+      "inputSha256": "95a66c8f826984c968bbfa0369793b17c847cb26f77ae8f7373c72892fb74172",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 11/1, § 1 of the same decree (version from 23 July 2026) separately requires a project request at the latest sixty days before the start of every work larger than 50 m²; a work caught by § 1/1 will usually also meet that trigger, but the record does not point to it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation naming art. 11/1, § 1 (lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336) as a separate, possibly concurrent duty.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd975ccceb24f468bf032a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0990be28d82e3f58ccb8e727",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6121509de0c8de09fc835661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6887b81ba448c86c06c06cad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9df836cd4a7c3259afcf7fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a824325da5198f96f21479cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5739f4c26df956b758c16d95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any Flemish Government decree setting the art. 9, § 1/1 exception list or an entry period (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "95a66c8f826984c968bbfa0369793b17c847cb26f77ae8f7373c72892fb74172",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or has carried out occupations of the Flemish public road can be the GIPOD initiator.",
+        "blind": true
+      },
+      "notes": "Art. 9 § 1/1 (Codex version 1546592 from 23 July 2026; inserted by art. 13 of the decree of 3 July 2026) read with art. 3 definitions and Regulation 2024/1309 art. 2(4); exception power correctly limited to § 1/1; implementing decree has no § 1/1 list or period. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-3717e51f-c1d1-48f6-a6f4-fecb0b480db6",
+      "inputSha256": "af626fcddf001275a7161492eee6c600fdc9ec9f3c9043ff2c28fdfc76405e16",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6bdefe5c205b6cb1332d6ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-637e88b80fe6509ef83608e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a0088b205c73ffa4369029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-508e044db9705bea92bc08aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d579b744db4614b87bbfe93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 17 December 2021 replacing GIPOD decree art. 11 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "af626fcddf001275a7161492eee6c600fdc9ec9f3c9043ff2c28fdfc76405e16",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or has carried out occupations of the Flemish public road can be the GIPOD initiator.",
+        "blind": true
+      },
+      "notes": "Art. 11 §§ 1-3 (only archived version, from 23 July 2026) matches; corrected 'no relevant trench synergy or request' condition verified; § 4 and recipients' duties are in other records. No duplicate."
+    },
+    {
+      "propositionId": "lk-98be2054-bad8-4872-bf02-761bb1aa7c0f",
+      "inputSha256": "142c1448558fb0e9f0265e900fa91efe5af365eb7430e48a58ce182578654889",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb7df2ba234f5c50c9c3969c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220effd103562ed007ae41cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd975ccceb24f468bf032a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6121509de0c8de09fc835661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-911b23bc18cecff24535c2fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7508b6b71c7fb2c750d6f1c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3524607125b380017c78be96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ecd975e8673189c934d48e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6887b81ba448c86c06c06cad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9df836cd4a7c3259afcf7fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 17 December 2021 replacing GIPOD decree art. 9 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "142c1448558fb0e9f0265e900fa91efe5af365eb7430e48a58ce182578654889",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or has carried out occupations of the Flemish public road can be the GIPOD initiator.",
+        "blind": true
+      },
+      "notes": "Art. 9 § 1 three cumulative conditions and implementing art. 3/4 four-week period, no-fine clause and local/sector reservation verified; implementing art. 8 in force 1 June 2021. No duplicate."
+    },
+    {
+      "propositionId": "lk-a2fe1b38-4801-4385-b1ab-464bfb2e58a8",
+      "inputSha256": "0ea3a302b6a05f897a585ada90c8f0cfed89bb833171ec352949be0e5969285e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-508e044db9705bea92bc08aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5cb1250b90df026b8b7c42e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a0088b205c73ffa4369029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d579b744db4614b87bbfe93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6e08ff955c74c8fffb07a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9df836cd4a7c3259afcf7fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 17 December 2021 replacing GIPOD decree art. 11 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0ea3a302b6a05f897a585ada90c8f0cfed89bb833171ec352949be0e5969285e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or has carried out occupations of the Flemish public road can be the GIPOD initiator.",
+        "blind": true
+      },
+      "notes": "Art. 11 § 3 third-fifth subparagraphs and § 5 (art. 15 of the decree of 3 July 2026) verified; dependency digest of lk-3717e51f recomputed with proposition_digest and bound.",
+      "dependencyDigests": {
+        "lk-3717e51f-c1d1-48f6-a6f4-fecb0b480db6": "af626fcddf001275a7161492eee6c600fdc9ec9f3c9043ff2c28fdfc76405e16"
+      }
+    },
+    {
+      "propositionId": "lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336",
+      "inputSha256": "9b52dbe78808294949efcd6077cc3e1cdf90bf58b4c362daf922b1171b13cb3e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the GIPOD decree's administrative sanctions chapter was not read, but art. 16 (version from 10 May 2021) is archived: an administrative fine of 100 to 10,000 euro can be imposed after a sixth breach of the duties of arts. 8 to 13 within one year, after five breaches and a written warning.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Replace the sentence with a reference to art. 16 (lk-37ec7331-aac5-499d-ab99-462f926bdc99), noting that whether art. 11/1 falls within 'artikel 8 tot en met 13' is a reading.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ae59d89dfe9c12d33e81543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8cf56478a2a57a4e7910082",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a014a8e397da066df025d96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6e08ff955c74c8fffb07a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5cb1250b90df026b8b7c42e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94286962816dcaecb6dc3571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb4820bfce490430577c17b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f9a3db7b647e54c1c042a2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68e40fe8727145a574c5e27e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-865059a9ee34950a3d90a619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7a2c15973eb6f728c58dfe2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d54207350bf721a7c404980d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ff74b44b45e4c0915ce7a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13b9fe3b0d9c112a2507b9a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any Flemish Government list of Flemish critical infrastructure or exemption list (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9b52dbe78808294949efcd6077cc3e1cdf90bf58b4c362daf922b1171b13cb3e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or has carried out occupations of the Flemish public road can be the GIPOD initiator.",
+        "blind": true
+      },
+      "notes": "Art. 11/1 § 1 first and second subparagraphs verified in amending decree art. 16 and consolidated Codex version 1546595; Regulation art. 5 and art. 19 dates checked. lk-bd9ab673 is MERGED."
+    },
+    {
+      "propositionId": "lk-0599a99c-3242-4017-9e2b-65fce119e045",
+      "inputSha256": "0a0ffc81c6152526644bdcd23c3288dfdb6cf24c32fa3292441af155747e49e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor is left to implementing rules 'not read', but VLAREMA is archived (flemish-vlarema-2012); the record stays correct as limited, yet the open actor could be narrowed by reading the VLAREMA registration rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Either read the archived VLAREMA registration rules and cite them in a limitation, or say expressly that they are archived but outside this record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3afe76ecf447ffae6b41cc0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcb4c20684b0f80da055998",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b1732a9c5966f94c7547bf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0a0ffc81c6152526644bdcd23c3288dfdb6cf24c32fa3292441af155747e49e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders produces, holds and hands over (hazardous) construction waste and uses materials, so the Materials Decree rule reaches it.",
+        "blind": true
+      },
+      "notes": "Art. 30 § 1 (only version, 11 April 2021) and art. 3 definitions verified; atomic successor; no duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-0fb8a869-d529-4dba-bebd-14ad2d9e35d2",
+      "inputSha256": "a6b4287727b4c7983f513996210127e2e9a5a605905a557952a652f6e2e8edc2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says Regulation (EU) 2024/1157 reads the reference as its own annex I B 'from 21 May 2026'; art. 85(2) keeps Regulation 1013/2006 applicable up to and including 21 May 2026, so the new annex governs from 22 May 2026 (art. 85(8) itself has applied since the repeal on 20 May 2024). The timing claim is right; the title is imprecise.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Write 'after 21 May 2026' (or 'from 22 May 2026') in the title.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The LR5 note says the government's power to set further rules is no longer stated as a condition, but it is still in the conditions array (labelled as a delegation).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the delegation sentence to limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b1732a9c5966f94c7547bf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0359583b6644b44de92a93e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78e2701c43b894d5a50e105",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3afe76ecf447ffae6b41cc0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79677c135239e8690c883fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d08b7f2e8df18291425e34c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce0337dd67a64af81d18d154",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac33eb32f6e538fc939251cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a6b4287727b4c7983f513996210127e2e9a5a605905a557952a652f6e2e8edc2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders produces, holds and hands over (hazardous) construction waste and uses materials, so the Materials Decree rule reaches it.",
+        "blind": true
+      },
+      "notes": "Art. 30 § 2 second sentence and Regulation 2024/1157 art. 85(1), (2), (8) verified."
+    },
+    {
+      "propositionId": "lk-105f0326-83fb-4abe-afab-f2b0afa617f0",
+      "inputSha256": "06d12cade180f396a9b986d086def7e55b3f71e0433ec6cb7174542321c02477",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1c585c82f5ca5c676ca1f54c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82543601aa65f752face80d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3302813bbd68667fa051c72e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdb7bda90f0afd18a1d9ff4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cff61cd6d5fdbc6020fae75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02b9d4082f778e414e0f21c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "06d12cade180f396a9b986d086def7e55b3f71e0433ec6cb7174542321c02477",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders produces, holds and hands over (hazardous) construction waste and uses materials, so the Materials Decree rule reaches it.",
+        "blind": true
+      },
+      "notes": "Art. 12 § 2 (version from 18 July 2022) and art. 5 verified; no duplicate."
+    },
+    {
+      "propositionId": "lk-340092f4-6b5b-446f-abbd-f2dfd03f2ce9",
+      "inputSha256": "44bfc6dccc08ad8f798732ff1539e059f01c6e8a4956066d8fc29ecaab684773",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The first limitation checks currency as of 9 December 2026 and the second still names lk-8e38aa24-6c90-4263-b3a7-ee04442d472b as the companion record, although the last limitation says that record was split into lk-8e5183b5 and lk-aaf59c65.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Update the date to the current check and replace the stale companion reference with the two successor records.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f9d92228586fd74970bebc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fb9754ec9ba1e5d60dd0109",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcb4c20684b0f80da055998",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89e99f9bb5f9d0c1defb64c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "44bfc6dccc08ad8f798732ff1539e059f01c6e8a4956066d8fc29ecaab684773",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders produces, holds and hands over (hazardous) construction waste and uses materials, so the Materials Decree rule reaches it.",
+        "blind": true
+      },
+      "notes": "Art. 25 § 2 (only version, 11 April 2021) with § 1 scope and cumulative household-like exception verified; no duplicate."
+    },
+    {
+      "propositionId": "lk-71cf823e-481f-4013-96e3-039e73d4be4b",
+      "inputSha256": "a3048c0b5bdca66593b2ada0dbba59a879a4aa16eae0ea7874a6248b69aab7dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The LR5 note says the government's power to set further rules is no longer stated as a condition, but it remains in the conditions array.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the delegation sentence to limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b1732a9c5966f94c7547bf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3afe76ecf447ffae6b41cc0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79677c135239e8690c883fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a3048c0b5bdca66593b2ada0dbba59a879a4aa16eae0ea7874a6248b69aab7dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders produces, holds and hands over (hazardous) construction waste and uses materials, so the Materials Decree rule reaches it.",
+        "blind": true
+      },
+      "notes": "Art. 30 § 2 first sentence verified; no duplicate."
+    },
+    {
+      "propositionId": "lk-74feb38c-1190-4c11-a881-b5d3556dd911",
+      "inputSha256": "e0e8421ba2e4dc3c2591318b769c93f2f64fb1df85e0fbd44be57040adb8510c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The record joins three agency deadlines from two articles (art. 9 forwarding by the next working day, art. 11 § 1 third subparagraph conformity check, fourth subparagraph delivery by the seventh working day). Same actor and one procedure, so not blocking, but the art. 9 forwarding deadline is a separately amendable rule that the title does not name.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Either name the art. 9 deadline in the title or move it to a limitation as context for the seventh-working-day delivery.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91f58ef46d9d39fa5e9f7f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ddaa445cab5e1340daf998f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8105e1bfaad8b11b7cb77240",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3e3dfce23da20693e4abcfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91a40d2cfe55facf4eb1bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c035b2eb31f8c8316c204b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df2bdc5af7674bfdaf3dc0e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4881cfa253f3131ac8804144",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicable sector regulations on plan-delivery terms (not identified or archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e0e8421ba2e4dc3c2591318b769c93f2f64fb1df85e0fbd44be57040adb8510c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty rests on the agency; it bears on a construction company only as the expected time for receiving KLIP plans before ground works.",
+        "blind": true
+      },
+      "notes": "KLIP decree arts. 9 and 11 § 1 (versions from 1 January 2016), art. 2 § 1 (from 23 July 2026) verified; decree of 3 July 2026 changes arts. 1/1, 2, 3 and 20 only."
+    },
+    {
+      "propositionId": "lk-7a6555cb-8b3e-45d4-8c7c-53ac68a16dc1",
+      "inputSha256": "b39ac7c1abd26c09e3daa937039f29acba535097082a798d7defeb1de71ceca3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3302813bbd68667fa051c72e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01ed2e4b82e6b538d3f6e15d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c585c82f5ca5c676ca1f54c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2da223b17177e19e138b40",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b39ac7c1abd26c09e3daa937039f29acba535097082a798d7defeb1de71ceca3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders produces, holds and hands over (hazardous) construction waste and uses materials, so the Materials Decree rule reaches it.",
+        "blind": true
+      },
+      "notes": "Art. 12 § 1 and art. 3 § 1, 1° and 7° verified; art. 46 § 1, 2° levy link checked; no duplicate."
+    },
+    {
+      "propositionId": "lk-7bbf7aa1-94bf-4dd8-8a55-e9686a08767f",
+      "inputSha256": "1ca147952568f710c73e4bd385a955d33d601e3a016c46b0058b19f72ef1d88d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The record says no art. 20 exemption decision was checked. The archived implementing decree of 20 March 2009 (flemish-klip-government-decree-2009) uses art. 20 only in its art. 5 (registration of gas transport permit holders and the transmission system operator via the central contact point, derogating from decree art. 6); no archived exemption from art. 11 was found.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State that the archived implementing decree's only art. 20 measure (art. 5) concerns registration, not art. 11, and that later exemption decisions are not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91f58ef46d9d39fa5e9f7f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8105e1bfaad8b11b7cb77240",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-910004a70e3d89a20504bd55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3e3dfce23da20693e4abcfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91a40d2cfe55facf4eb1bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df2bdc5af7674bfdaf3dc0e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4881cfa253f3131ac8804144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-834a9359ca1481b248433b6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any art. 20 exemption decision after the implementing decree of 20 March 2009 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1ca147952568f710c73e4bd385a955d33d601e3a016c46b0058b19f72ef1d88d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty rests on cable and pipe managers; it bears on a construction company as the expected answer time to its KLIP plan request.",
+        "blind": true
+      },
+      "notes": "Art. 11 § 1 first and second subparagraphs, art. 20 (version 23 July 2026) and art. 17, 5° (level 1, version 8 September 2026) verified."
+    },
+    {
+      "propositionId": "lk-97d2a966-58e0-44c1-8ba1-0658647027a4",
+      "inputSha256": "3dab79d3ad6afc56a78e90022a039956a277ed8307490a51e7061d0fae5b1585",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fdb7bda90f0afd18a1d9ff4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c585c82f5ca5c676ca1f54c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6045dc1b167827d842be17bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3dab79d3ad6afc56a78e90022a039956a277ed8307490a51e7061d0fae5b1585",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders produces, holds and hands over (hazardous) construction waste and uses materials, so the Materials Decree rule reaches it.",
+        "blind": true
+      },
+      "notes": "Art. 12 § 3 verified; cross-references to art. 21 § 3 and art. 30 §§ 4-5 checked; no duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.4,
+      "detail": "run once by the orchestrator at 1663e54c25c2c0aefdc28900fc9b2cb21c9f59d0 for the wave final review"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.9,
+      "detail": "run once by the orchestrator at 1663e54c25c2c0aefdc28900fc9b2cb21c9f59d0 for the wave final review"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}
