@@ -1771,7 +1771,8 @@ def temporal_original(root, snap, ident, context):
 
 def op_temporal_define(ex, request, given, *, prepare_evidence=True):
     """Pin explicit immutable historical assessments, at most one per proposition and ten per package."""
-    p = params(given, required={"assessmentIds": TEMPORAL_ASSESSMENT_IDS})
+    p = params(given, required={"assessmentIds": TEMPORAL_ASSESSMENT_IDS},
+               optional={"sourceLeadLimit": integer(1, 10)})
     snap = ex.snapshot(False)
     ctx = temporal_context(ex.root, snap)
     selected = [temporal_original(ex.root, snap, ident, ctx) for ident in sorted(p["assessmentIds"])]
@@ -1800,6 +1801,16 @@ def op_temporal_define(ex, request, given, *, prepare_evidence=True):
                                     "preparationBlockerCount": sum(len(a["preparationBlockers"])
                                                                    for a in manifest["assessments"]),
                                     "semanticApproval": False}
+        if "sourceLeadLimit" in p:
+            leads = temporal_attestation.prepare_source_leads(ex.root, manifest, p["sourceLeadLimit"])
+            artifacts["temporal-source-leads.json"] = dumps(leads)
+            result["temporalSourceLeads"] = {
+                "artifact": "temporal-source-leads.json",
+                "leadSha256": leads["leadSha256"],
+                "scannedSourceCount": len(leads["scannedSourceIds"]),
+                "skippedSourceCount": len(leads["skippedSources"]),
+                "semanticApproval": False,
+            }
     return result, artifacts
 
 
