@@ -1,0 +1,2071 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3e93dc8b-14a1-4ad5-b6cc-5a5d66012001",
+  "sessionId": "chatgpt-20261217-energy-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 450,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-24a4fdbdf8138b161f596746",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-20261217-energy-b"
+      },
+      "baseCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
+      "startedAt": "2026-12-17T21:57:10Z",
+      "completedAt": "2026-12-17T22:02:14.092Z",
+      "assigned": [
+        "lk-173306d3-0bd3-4950-8187-c0f8d78e4d7a",
+        "lk-42054b22-e8e7-4a87-b6e5-5f5f63412ff6",
+        "lk-4f6c37ab-3c88-407a-b5f1-b590bca0a0a9",
+        "lk-901b0680-f62e-4e98-9479-5e774852118a",
+        "lk-99643c6c-84ef-41f0-81d1-e73e2e1571fc",
+        "lk-9b0a3475-b25a-4a5a-8a6e-2d7905503328",
+        "lk-bc2f4d0b-a555-42cb-b28b-1e344b0ac86e",
+        "lk-e3b9289d-a1a8-4ed9-8ee8-44f62d0db4aa"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-173306d3-0bd3-4950-8187-c0f8d78e4d7a",
+          "inputSha256": "a6a34a3c2b31aad79243fbf1b343bc9a0248e33137d85bc8746714d80dbff9e2",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The sanction amount and annual Flemish energy-market turnover denominator match the article; the operative duties under 4.1.22(2–4) and 4/1.1.6 require separate verification.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "A regulator sanctions network operators, not ordinary contractors.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-872740d7eda3b54a70223c28",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Cross-referenced public-service duties and their implementing instruments",
+            "Authentic publication and amendment/commencement history as of 2026-12-17"
+          ],
+          "dependencyDigests": {},
+          "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+        },
+        {
+          "propositionId": "lk-42054b22-e8e7-4a87-b6e5-5f5f63412ff6",
+          "inputSha256": "af6489ebf99314f85e71fbd4768fadc56ca91672a7018d9f4b53e3615b4c63ce",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "The general storage ban is supported, but the actor distinction between network operators eligible for derogations and their operating companies is blurred. The derogations need explicit cumulative conditions.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Battery-installation contractors may encounter the rule when working for a regulated network operator; no general installer ban.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-88fec79c126d4067b2ab0698",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce2a8618d10b490e1e705739",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Applicable regulator approvals and tender/technical rules",
+            "Authentic publication and amendment/commencement history as of 2026-12-17"
+          ],
+          "dependencyDigests": {},
+          "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+        },
+        {
+          "propositionId": "lk-4f6c37ab-3c88-407a-b5f1-b590bca0a0a9",
+          "inputSha256": "42195cd41682117cdb62ef1ecbbaf5b874fe51707344c8ead3f04699d7277a4c",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "The prohibition and continuation cutoff of 31 December 2027 match; the exception does not explicitly state the 31 December 2024 cutoff for offering qualifying services or the full public procurement eligibility test.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Energy-service contractors may encounter restricted utility counterparties.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-07fa902181525814c8368ecc",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Implementing public-service obligations and verification of later amendments",
+            "Authentic publication and amendment/commencement history as of 2026-12-17"
+          ],
+          "dependencyDigests": {},
+          "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+        },
+        {
+          "propositionId": "lk-901b0680-f62e-4e98-9479-5e774852118a",
+          "inputSha256": "46bf99acde64f86a92de91be02a144ac607fd3e300349b6ce530d582ad49aadb",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Market-oriented procurement, economic inefficiency derogation and integrated-component exemption are supported. Specific regulator-approved procedures and scope are not established.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Infrastructure or flexibility-service contractors may bid, but the duty belongs to the operator.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5b2ff0d85e8ac90a0e800199",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Electricity distribution and local electricity transport technical regulations",
+            "Authentic publication and amendment/commencement history as of 2026-12-17"
+          ],
+          "dependencyDigests": {},
+          "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+        },
+        {
+          "propositionId": "lk-99643c6c-84ef-41f0-81d1-e73e2e1571fc",
+          "inputSha256": "76572c3ae1ed064520649e587cc455a7c9e1712b3b887b859780c0e90bb83034",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The emergency modulation power is supported; the designated installation categories, technical definitions of exceptional conditions and exhaustion/economic inefficiency are not established.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Only relevant where the construction project operates designated generation or storage.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-374ffb88b2e95241f1d431c2",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Government implementing designation and applicable technical regulations",
+            "Authentic publication and amendment/commencement history as of 2026-12-17"
+          ],
+          "dependencyDigests": {},
+          "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+        },
+        {
+          "propositionId": "lk-9b0a3475-b25a-4a5a-8a6e-2d7905503328",
+          "inputSha256": "456a3976b141fa14825b3d12e2866db0c19fb2edd807914d6142e20b0e83413e",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The remuneration comparator matches the article, but the incorporated public-sector governance rules and applicable transitional treatment have not been independently established.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Specific operating-company executive remuneration is outside ordinary construction payroll.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-45adfe90f56406d98a3744d5",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Chapter 5 of the decree of 22 November 2013 on good governance and transitional application",
+            "Authentic publication and amendment/commencement history as of 2026-12-17"
+          ],
+          "dependencyDigests": {},
+          "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+        },
+        {
+          "propositionId": "lk-bc2f4d0b-a555-42cb-b28b-1e344b0ac86e",
+          "inputSha256": "9d7948e9db0c556171a8918842cb0f4c601d28b0d2fce559c17c0d102adf8c5e",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The second-year January deadline and territory exchange match the article, but the referenced qualifying municipal merger and designation procedures are not independently verified.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Infrastructure contractors may need to identify the correct operator after a merger.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5a52e8c4d6ad2b4ab8bb5a16",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Local Government Decree of 22 December 2017 Part 2 Title 8 and designation procedure under Article 4.1.4",
+            "Authentic publication and amendment/commencement history as of 2026-12-17"
+          ],
+          "dependencyDigests": {},
+          "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+        },
+        {
+          "propositionId": "lk-e3b9289d-a1a8-4ed9-8ee8-44f62d0db4aa",
+          "inputSha256": "faff77dc67933457b6cec00a603586e319e45a3cd48499222ff5bbce4ecc1c2a",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "LOGIC",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "All six mandatory roll particulars match the archived text. Nullity is the consequence of missing particulars, not an exception; the assessment roll is distinct from the notice.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "A construction company may be a levy payer, but the roll preparation obligation is the designated official's.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0752401d8da4c1c0861dd5d2",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Flemish Fiscal Code Title III and any subsequent amendments applicable to this levy",
+            "Authentic publication and amendment/commencement history as of 2026-12-17"
+          ],
+          "dependencyDigests": {},
+          "notes": "LR7 classification only. Restricted retrieval remains unchanged. Original article inspected; no full-context or temporal attestation."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 60c612fabdb90150ba0753dd4417eee0e5577a59",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.8
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 60c612fabdb90150ba0753dd4417eee0e5577a59",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.7
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-decree-2009",
+          "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        }
+      ],
+      "notes": "Independent LR7 assessment of rejected P2 records, no remediation or promotion."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-173306d3-0bd3-4950-8187-c0f8d78e4d7a",
+        "propositionDigest": "a6a34a3c2b31aad79243fbf1b343bc9a0248e33137d85bc8746714d80dbff9e2",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-energy-b",
+        "resultReference": "docs/legal-knowledge/review/results/lp-24a4fdbdf8138b161f596746-INITIAL_REVIEW-chatgpt-20261217-energy-b.json",
+        "resultSha256": "e715ab332ce7ef24a61b6f652fa4f0a64c13815312c81c160b6aeb90f399fb55",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The sanction amount and annual Flemish energy-market turnover denominator match the article; the operative duties under 4.1.22(2–4) and 4/1.1.6 require separate verification.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Cross-referenced public-service duties and their implementing instruments"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The sanction amount and annual Flemish energy-market turnover denominator match the article; the operative duties under 4.1.22(2–4) and 4/1.1.6 require separate verification.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Cross-referenced public-service duties and their implementing instruments"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited article supports the core wording, but outstanding contextual and temporal evidence prevents full verification.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Cross-referenced public-service duties and their implementing instruments"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Publisher version start and absent end date do not establish independently verified current legal force.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Authentic publication, commencement, amendment and repeal history"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Named actor: Flemish Utilities Regulator. Actual case facts and operative implementing conditions have not been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Cross-referenced public-service duties and their implementing instruments"
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "A single sanction rule with a lower and upper bound.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Same-source review is not an exhaustive semantic duplicate check; no canonical duplicate has been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The sanction amount and annual Flemish energy-market turnover denominator match the article; the operative duties under 4.1.22(2–4) and 4/1.1.6 require separate verification.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Cross-referenced public-service duties and their implementing instruments"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "A regulator sanctions network operators, not ordinary contractors.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Relevant only to regulated utility operations, not general industrial employers.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "The statutory actor is distinct from an ordinary maintenance contractor.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "No ordinary transport or warehousing duty follows from the identified energy-sector actor; energy-related interfaces may be relevant.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "The archived provision addresses a regulator, utility or levy administration rather than ordinary cleaning activity.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "No agency employment or temporary-work duty is established by this energy provision.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 13.3.3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-42054b22-e8e7-4a87-b6e5-5f5f63412ff6",
+        "propositionDigest": "af6489ebf99314f85e71fbd4768fadc56ca91672a7018d9f4b53e3615b4c63ce",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-energy-b",
+        "resultReference": "docs/legal-knowledge/review/results/lp-24a4fdbdf8138b161f596746-INITIAL_REVIEW-chatgpt-20261217-energy-b.json",
+        "resultSha256": "e715ab332ce7ef24a61b6f652fa4f0a64c13815312c81c160b6aeb90f399fb55",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The general storage ban is supported, but the actor distinction between network operators eligible for derogations and their operating companies is blurred. The derogations need explicit cumulative conditions.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Applicable regulator approvals and tender/technical rules"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The general storage ban is supported, but the actor distinction between network operators eligible for derogations and their operating companies is blurred. The derogations need explicit cumulative conditions.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Applicable regulator approvals and tender/technical rules"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited article supports the core wording, but outstanding contextual and temporal evidence prevents full verification.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Applicable regulator approvals and tender/technical rules"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Publisher version start and absent end date do not establish independently verified current legal force.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Authentic publication, commencement, amendment and repeal history"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Named actor: Network operator and operating company. Actual case facts and operative implementing conditions have not been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Applicable regulator approvals and tender/technical rules"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Prohibition and multiple alternative derogations with separate conditions.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Same-source review is not an exhaustive semantic duplicate check; no canonical duplicate has been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The general storage ban is supported, but the actor distinction between network operators eligible for derogations and their operating companies is blurred. The derogations need explicit cumulative conditions.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Applicable regulator approvals and tender/technical rules"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Battery-installation contractors may encounter the rule when working for a regulated network operator; no general installer ban.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Industrial storage projects involving a regulated network operator may be affected.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Utility maintenance work may encounter the provision through a regulated network operator or installation; the contractor's own duties are not established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "No ordinary transport or warehousing duty follows from the identified energy-sector actor; energy-related interfaces may be relevant.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "The archived provision addresses a regulator, utility or levy administration rather than ordinary cleaning activity.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "No agency employment or temporary-work duty is established by this energy provision.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1/1 §§1, 3; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_ACTOR"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-4f6c37ab-3c88-407a-b5f1-b590bca0a0a9",
+        "propositionDigest": "42195cd41682117cdb62ef1ecbbaf5b874fe51707344c8ead3f04699d7277a4c",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-energy-b",
+        "resultReference": "docs/legal-knowledge/review/results/lp-24a4fdbdf8138b161f596746-INITIAL_REVIEW-chatgpt-20261217-energy-b.json",
+        "resultSha256": "e715ab332ce7ef24a61b6f652fa4f0a64c13815312c81c160b6aeb90f399fb55",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The prohibition and continuation cutoff of 31 December 2027 match; the exception does not explicitly state the 31 December 2024 cutoff for offering qualifying services or the full public procurement eligibility test.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Implementing public-service obligations and verification of later amendments"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The prohibition and continuation cutoff of 31 December 2027 match; the exception does not explicitly state the 31 December 2024 cutoff for offering qualifying services or the full public procurement eligibility test.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Implementing public-service obligations and verification of later amendments"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited article supports the core wording, but outstanding contextual and temporal evidence prevents full verification.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Implementing public-service obligations and verification of later amendments"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Publisher version start and absent end date do not establish independently verified current legal force.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Authentic publication, commencement, amendment and repeal history"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Named actor: Network operator and operating company. Actual case facts and operative implementing conditions have not been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Implementing public-service obligations and verification of later amendments"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "General prohibition and distinct transitional permissions.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Same-source review is not an exhaustive semantic duplicate check; no canonical duplicate has been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The prohibition and continuation cutoff of 31 December 2027 match; the exception does not explicitly state the 31 December 2024 cutoff for offering qualifying services or the full public procurement eligibility test.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Implementing public-service obligations and verification of later amendments"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Energy-service contractors may encounter restricted utility counterparties.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Energy-service and flexibility activities depend on operator status and transition eligibility.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Utility maintenance work may encounter the provision through a regulated network operator or installation; the contractor's own duties are not established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "No ordinary transport or warehousing duty follows from the identified energy-sector actor; energy-related interfaces may be relevant.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "The archived provision addresses a regulator, utility or levy administration rather than ordinary cleaning activity.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "No agency employment or temporary-work duty is established by this energy provision.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.8/1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-901b0680-f62e-4e98-9479-5e774852118a",
+        "propositionDigest": "46bf99acde64f86a92de91be02a144ac607fd3e300349b6ce530d582ad49aadb",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-energy-b",
+        "resultReference": "docs/legal-knowledge/review/results/lp-24a4fdbdf8138b161f596746-INITIAL_REVIEW-chatgpt-20261217-energy-b.json",
+        "resultSha256": "e715ab332ce7ef24a61b6f652fa4f0a64c13815312c81c160b6aeb90f399fb55",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Market-oriented procurement, economic inefficiency derogation and integrated-component exemption are supported. Specific regulator-approved procedures and scope are not established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Electricity distribution and local electricity transport technical regulations"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Market-oriented procurement, economic inefficiency derogation and integrated-component exemption are supported. Specific regulator-approved procedures and scope are not established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Electricity distribution and local electricity transport technical regulations"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited article supports the core wording, but outstanding contextual and temporal evidence prevents full verification.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Electricity distribution and local electricity transport technical regulations"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Publisher version start and absent end date do not establish independently verified current legal force.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Authentic publication, commencement, amendment and repeal history"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Named actor: Electricity distribution and local electricity transport network operators. Actual case facts and operative implementing conditions have not been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Electricity distribution and local electricity transport technical regulations"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Procurement, participation and equal-treatment duties can be evaluated separately.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Same-source review is not an exhaustive semantic duplicate check; no canonical duplicate has been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Market-oriented procurement, economic inefficiency derogation and integrated-component exemption are supported. Specific regulator-approved procedures and scope are not established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Electricity distribution and local electricity transport technical regulations"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Infrastructure or flexibility-service contractors may bid, but the duty belongs to the operator.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Industrial flexibility or storage providers can participate where eligible.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Utility maintenance work may encounter the provision through a regulated network operator or installation; the contractor's own duties are not established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "No ordinary transport or warehousing duty follows from the identified energy-sector actor; energy-related interfaces may be relevant.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "The archived provision addresses a regulator, utility or levy administration rather than ordinary cleaning activity.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "No agency employment or temporary-work duty is established by this energy provision.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/6 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-99643c6c-84ef-41f0-81d1-e73e2e1571fc",
+        "propositionDigest": "76572c3ae1ed064520649e587cc455a7c9e1712b3b887b859780c0e90bb83034",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-energy-b",
+        "resultReference": "docs/legal-knowledge/review/results/lp-24a4fdbdf8138b161f596746-INITIAL_REVIEW-chatgpt-20261217-energy-b.json",
+        "resultSha256": "e715ab332ce7ef24a61b6f652fa4f0a64c13815312c81c160b6aeb90f399fb55",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The emergency modulation power is supported; the designated installation categories, technical definitions of exceptional conditions and exhaustion/economic inefficiency are not established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Government implementing designation and applicable technical regulations"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The emergency modulation power is supported; the designated installation categories, technical definitions of exceptional conditions and exhaustion/economic inefficiency are not established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Government implementing designation and applicable technical regulations"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited article supports the core wording, but outstanding contextual and temporal evidence prevents full verification.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Government implementing designation and applicable technical regulations"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Publisher version start and absent end date do not establish independently verified current legal force.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Authentic publication, commencement, amendment and repeal history"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Named actor: Electricity distribution or local electricity transport network operator. Actual case facts and operative implementing conditions have not been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Government implementing designation and applicable technical regulations"
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One discretionary emergency power with conjunctive trigger conditions.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Same-source review is not an exhaustive semantic duplicate check; no canonical duplicate has been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The emergency modulation power is supported; the designated installation categories, technical definitions of exceptional conditions and exhaustion/economic inefficiency are not established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Government implementing designation and applicable technical regulations"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Only relevant where the construction project operates designated generation or storage.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Manufacturing sites with eligible generation or storage may face modulation.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Utility maintenance work may encounter the provision through a regulated network operator or installation; the contractor's own duties are not established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "No ordinary transport or warehousing duty follows from the identified energy-sector actor; energy-related interfaces may be relevant.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "The archived provision addresses a regulator, utility or levy administration rather than ordinary cleaning activity.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "No agency employment or temporary-work duty is established by this energy provision.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.17/5 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-9b0a3475-b25a-4a5a-8a6e-2d7905503328",
+        "propositionDigest": "456a3976b141fa14825b3d12e2866db0c19fb2edd807914d6142e20b0e83413e",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-energy-b",
+        "resultReference": "docs/legal-knowledge/review/results/lp-24a4fdbdf8138b161f596746-INITIAL_REVIEW-chatgpt-20261217-energy-b.json",
+        "resultSha256": "e715ab332ce7ef24a61b6f652fa4f0a64c13815312c81c160b6aeb90f399fb55",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The remuneration comparator matches the article, but the incorporated public-sector governance rules and applicable transitional treatment have not been independently established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Chapter 5 of the decree of 22 November 2013 on good governance and transitional application"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The remuneration comparator matches the article, but the incorporated public-sector governance rules and applicable transitional treatment have not been independently established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Chapter 5 of the decree of 22 November 2013 on good governance and transitional application"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited article supports the core wording, but outstanding contextual and temporal evidence prevents full verification.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Chapter 5 of the decree of 22 November 2013 on good governance and transitional application"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Publisher version start and absent end date do not establish independently verified current legal force.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Authentic publication, commencement, amendment and repeal history"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Named actor: Managing director, CEO and management committee members of operating company. Actual case facts and operative implementing conditions have not been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Chapter 5 of the decree of 22 November 2013 on good governance and transitional application"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "A remuneration ceiling and separate incorporation of governance rules.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Same-source review is not an exhaustive semantic duplicate check; no canonical duplicate has been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The remuneration comparator matches the article, but the incorporated public-sector governance rules and applicable transitional treatment have not been independently established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Chapter 5 of the decree of 22 November 2013 on good governance and transitional application"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Specific operating-company executive remuneration is outside ordinary construction payroll.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Not an ordinary manufacturing executive pay ceiling.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "The statutory actor is distinct from an ordinary maintenance contractor.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "No ordinary transport or warehousing duty follows from the identified energy-sector actor; energy-related interfaces may be relevant.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "The archived provision addresses a regulator, utility or levy administration rather than ordinary cleaning activity.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "No agency employment or temporary-work duty is established by this energy provision.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 4.1.5/2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-bc2f4d0b-a555-42cb-b28b-1e344b0ac86e",
+        "propositionDigest": "9d7948e9db0c556171a8918842cb0f4c601d28b0d2fce559c17c0d102adf8c5e",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-energy-b",
+        "resultReference": "docs/legal-knowledge/review/results/lp-24a4fdbdf8138b161f596746-INITIAL_REVIEW-chatgpt-20261217-energy-b.json",
+        "resultSha256": "e715ab332ce7ef24a61b6f652fa4f0a64c13815312c81c160b6aeb90f399fb55",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The second-year January deadline and territory exchange match the article, but the referenced qualifying municipal merger and designation procedures are not independently verified.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Local Government Decree of 22 December 2017 Part 2 Title 8 and designation procedure under Article 4.1.4"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The second-year January deadline and territory exchange match the article, but the referenced qualifying municipal merger and designation procedures are not independently verified.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Local Government Decree of 22 December 2017 Part 2 Title 8 and designation procedure under Article 4.1.4"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited article supports the core wording, but outstanding contextual and temporal evidence prevents full verification.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Local Government Decree of 22 December 2017 Part 2 Title 8 and designation procedure under Article 4.1.4"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Publisher version start and absent end date do not establish independently verified current legal force.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Authentic publication, commencement, amendment and repeal history"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Named actor: Affected distribution network operators and regulator. Actual case facts and operative implementing conditions have not been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Local Government Decree of 22 December 2017 Part 2 Title 8 and designation procedure under Article 4.1.4"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Territory compliance deadline and separate regulator designation action.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Same-source review is not an exhaustive semantic duplicate check; no canonical duplicate has been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The second-year January deadline and territory exchange match the article, but the referenced qualifying municipal merger and designation procedures are not independently verified.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Local Government Decree of 22 December 2017 Part 2 Title 8 and designation procedure under Article 4.1.4"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Infrastructure contractors may need to identify the correct operator after a merger.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Municipal network territory affects utility interfaces, not ordinary manufacturing duties.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Utility maintenance work may encounter the provision through a regulated network operator or installation; the contractor's own duties are not established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "No ordinary transport or warehousing duty follows from the identified energy-sector actor; energy-related interfaces may be relevant.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "The archived provision addresses a regulator, utility or levy administration rather than ordinary cleaning activity.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "No agency employment or temporary-work duty is established by this energy provision.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 15.3.5/18 §2; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-e3b9289d-a1a8-4ed9-8ee8-44f62d0db4aa",
+        "propositionDigest": "faff77dc67933457b6cec00a603586e319e45a3cd48499222ff5bbce4ecc1c2a",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-energy-b",
+        "resultReference": "docs/legal-knowledge/review/results/lp-24a4fdbdf8138b161f596746-INITIAL_REVIEW-chatgpt-20261217-energy-b.json",
+        "resultSha256": "e715ab332ce7ef24a61b6f652fa4f0a64c13815312c81c160b6aeb90f399fb55",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "All six mandatory roll particulars match the archived text. Nullity is the consequence of missing particulars, not an exception; the assessment roll is distinct from the notice.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Flemish Fiscal Code Title III and any subsequent amendments applicable to this levy"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "All six mandatory roll particulars match the archived text. Nullity is the consequence of missing particulars, not an exception; the assessment roll is distinct from the notice.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Flemish Fiscal Code Title III and any subsequent amendments applicable to this levy"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited article supports the core wording, but outstanding contextual and temporal evidence prevents full verification.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Flemish Fiscal Code Title III and any subsequent amendments applicable to this levy"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Publisher version start and absent end date do not establish independently verified current legal force.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Authentic publication, commencement, amendment and repeal history"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Named actor: Designated official. Actual case facts and operative implementing conditions have not been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Flemish Fiscal Code Title III and any subsequent amendments applicable to this levy"
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single roll-content requirement with six mandatory elements.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Same-source review is not an exhaustive semantic duplicate check; no canonical duplicate has been established.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "All six mandatory roll particulars match the archived text. Nullity is the consequence of missing particulars, not an exception; the assessment roll is distinct from the notice.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Flemish Fiscal Code Title III and any subsequent amendments applicable to this levy"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "A construction company may be a levy payer, but the roll preparation obligation is the designated official's.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "INDIRECT",
+            "rationale": "An industrial levy payer may receive an assessment, not prepare the official roll.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "The statutory actor is distinct from an ordinary maintenance contractor.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "No ordinary transport or warehousing duty follows from the identified energy-sector actor; energy-related interfaces may be relevant.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "The archived provision addresses a regulator, utility or levy administration rather than ordinary cleaning activity.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "No agency employment or temporary-work duty is established by this energy provision.",
+            "reviewedScope": "Archived Flemish Energy Decree Article 14.3.5 §1; cited proposition digest only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "AMBIGUOUS_LOGIC"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
+  "createdAt": "2026-12-17T22:02:14.092Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
