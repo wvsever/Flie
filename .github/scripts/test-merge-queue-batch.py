@@ -718,6 +718,8 @@ class BatchTests(unittest.TestCase):
         def api(method, path, body=None):
             if method == "PUT":
                 stored[(path.removeprefix("/contents/"), q.FACTORY_BRANCH)] = base64.b64decode(body["content"])
+            if method == "GET" and path == f"/git/ref/heads/{q.FACTORY_BRANCH}":
+                return {"object": {"sha": BASE}}
             if method == "GET":
                 self.assertEqual(path, f"/actions/workflows/{q.FACTORY_WORKFLOW}/runs?"
                                        f"{q.FACTORY_WAKE_FILTER}&per_page=1")
