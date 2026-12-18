@@ -608,11 +608,13 @@ class FakeGitHub:
             self.refs.add(body["ref"].removeprefix("refs/"))
             return {}
         if path.startswith("/actions/workflows/"):
-            if q.FACTORY_WAKE_FILTER in path:
+            # Routing strips query parameters from path; use the original URL
+            # to simulate GitHub's branch, event and status filters.
+            if q.FACTORY_WAKE_FILTER in path_query:
                 runs = [r for r in self.factory_runs
                         if r.get("event") == "workflow_dispatch" and r.get("head_branch") == "main"]
-                if "&status=" in path:
-                    status = path.split("&status=", 1)[1].split("&", 1)[0]
+                if "&status=" in path_query:
+                    status = path_query.split("&status=", 1)[1].split("&", 1)[0]
                     runs = [r for r in runs if r.get("status") == status]
                 return {"total_count": len(runs), "workflow_runs": runs[:1]}
             return {"total_count": len(self.factory_runs), "workflow_runs": self.factory_runs[:1]}
