@@ -737,6 +737,9 @@ class PublicationLaneTest(Fixture):
         a, b = ("fr-" + str(uuid.uuid4()) for _ in range(2))
         first, second = row(a), row(b, expected_head=other)
         self.assertTrue(cli.independent_queue_syncs(branch, [first, second], set()))
+        self.assertFalse(cli.independent_queue_syncs(branch, [first], set()))
+        self.assertTrue(cli.independent_queue_syncs(branch, [first], set(), minimum=1))
+        self.assertFalse(cli.independent_queue_syncs(branch, [first], {a}, minimum=1))
         self.assertFalse(cli.independent_queue_syncs(branch, [first, row(a)], set()))
         self.assertFalse(cli.independent_queue_syncs(branch, [first, row(b, other)], set()))
         self.assertFalse(cli.independent_queue_syncs(branch, [first, second], {b}))
@@ -745,6 +748,35 @@ class PublicationLaneTest(Fixture):
         value = json.loads(second[2])
         value["parameters"].pop("expectedHead")
         self.assertFalse(cli.independent_queue_syncs(branch, [first, (*second[:2], json.dumps(value).encode())], set()))
+
+    def test_explicit_queue_wake_visits_fenced_sync_before_parallel_prepare(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        session = "flie-merge-queue"
+        queue_branch = remote.REQUEST_PREFIX + session
+        prepare_branch = remote.REQUEST_PREFIX + SESSION_A
+        base = "b" * 40
+        sync = self.request("publish.sync", {"publicationRequestId": f"fr-{uuid.uuid4()}",
+                                              "expectedBase": base, "expectedHead": "c" * 40}, session)
+        prepare = self.request("publish.prepare", {})
+        for branch, body in ((queue_branch, sync), (prepare_branch, prepare)):
+            git(self.seed, "checkout", "-b", branch, "main")
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "publication request")
+            git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch") as visits, mock.patch.object(cli, "step_summary") as summary:
+            args = ["--lane", "publication", "sweep", "--publication-workers", "3"]
+            self.assertEqual(cli.main(args), 0)
+            self.assertEqual([call.args[1] for call in visits.call_args_list], [prepare_branch, queue_branch])
+            self.assertEqual(summary.call_args.args[1]["priorityQueueSyncPromotions"], 0)
+            visits.reset_mock()
+            self.assertEqual(cli.main(args + ["--first", queue_branch]), 0)
+            self.assertEqual([call.args[1] for call in visits.call_args_list], [queue_branch, prepare_branch])
+            self.assertEqual(summary.call_args.args[1]["priorityQueueSyncPromotions"], 1)
 
     def test_independent_claim_completes_while_publication_is_validating(self):
         from concurrent.futures import ThreadPoolExecutor
