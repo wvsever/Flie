@@ -291,6 +291,80 @@ class RequestHealthTest(Fixture):
             self.assertEqual(len(cli.request_heads(args)), 1)
 
 
+class ClaimSchedulingTest(Fixture):
+    def schedule(self, ex, rows_by_session):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        active = {remote.REQUEST_PREFIX + session:
+                  [("", f"{remote.REQUEST_DIR}/{body['requestId']}.json", json.dumps(body).encode())
+                   for body in bodies] for session, bodies in rows_by_session}
+        visits = [("a" * 40, branch) for branch in active]
+        rows = [row for group in active.values() for row in group]
+        pending = {path.rsplit("/", 1)[1][:-5] for _, path, _ in rows}
+        order, promotions, bypassed = cli.prioritize_independent_claims(ex, visits, active, pending, rows)
+        return [branch[len(remote.REQUEST_PREFIX):] for _, branch in order], promotions, bypassed
+
+    def test_disjoint_explicit_claim_overtakes_review_submission_and_completion(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        qid, candidate = self.define(ex, [2], SESSION_B)
+        submit = self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, self.digest(1))])})
+        complete = self.request("claims.complete", {"packageId": package["packageId"], "fence": fence})
+        claim = self.request("claims.claim", {"packageId": candidate["packageId"], "role": "REVIEWER",
+                                               "queueRequestId": qid}, SESSION_B)
+        self.assertEqual(self.schedule(ex, [(SESSION_A, [submit, complete]), (SESSION_B, [claim])]),
+                         ([SESSION_B, SESSION_A], 1, 1))
+        self.assertEqual(self.send(ex, claim)["status"], "OK")
+        self.assertEqual(self.send(ex, submit)["status"], "OK")
+        self.assertEqual(self.send(ex, complete)["status"], "OK")
+
+    def test_overlap_pending_dependency_and_unknown_work_keep_original_order(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        qid, overlapping = self.define(ex, [1], SESSION_B)
+        submit = self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, self.digest(1))])})
+        claim = self.request("claims.claim", {"packageId": overlapping["packageId"], "role": "REVIEWER",
+                                               "queueRequestId": qid}, SESSION_B)
+        self.assertEqual(self.schedule(ex, [(SESSION_A, [submit]), (SESSION_B, [claim])]),
+                         ([SESSION_A, SESSION_B], 0, 0))
+        _, disjoint = self.define(ex, [2], SESSION_B)
+        pending = self.request("packages.define", {"propositionIds": [pid(2)]}, SESSION_B)
+        dependent = self.request("claims.claim", {"packageId": disjoint["packageId"], "role": "REVIEWER",
+                                                  "queueRequestId": pending["requestId"]}, SESSION_B)
+        self.assertEqual(self.schedule(ex, [(SESSION_A, [submit]), (SESSION_B, [pending, dependent])]),
+                         ([SESSION_A, SESSION_B], 0, 0))
+        other = self.request("claims.release", {"packageId": package["packageId"], "fence": fence})
+        self.assertEqual(self.schedule(ex, [(SESSION_A, [submit, other]), (SESSION_B, [claim])]),
+                         ([SESSION_A, SESSION_B], 0, 0))
+
+    def test_disjoint_renewal_is_promoted_but_near_expiry_submission_is_not(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], ttl=60)
+        other, other_fence = self.claim(ex, [2], session=SESSION_B)
+        submit = self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, self.digest(1))])})
+        renew = self.request("claims.renew", {"packageId": other["packageId"], "fence": other_fence}, SESSION_B)
+        work = [(SESSION_A, [submit]), (SESSION_B, [renew])]
+        self.assertEqual(self.schedule(ex, work), ([SESSION_B, SESSION_A], 1, 1))
+        self.clock.advance(35)
+        self.assertEqual(self.schedule(ex, work), ([SESSION_A, SESSION_B], 0, 0))
+
+    def test_scheduling_read_failure_falls_back_to_original_order(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        qid, candidate = self.define(ex, [2], SESSION_B)
+        submit = self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, self.digest(1))])})
+        claim = self.request("claims.claim", {"packageId": candidate["packageId"], "role": "REVIEWER",
+                                               "queueRequestId": qid}, SESSION_B)
+        with mock.patch.object(ex, "ledger_factory", side_effect=claims.LedgerError("transport unavailable")):
+            self.assertEqual(self.schedule(ex, [(SESSION_A, [submit]), (SESSION_B, [claim])]),
+                             ([SESSION_A, SESSION_B], 0, 0))
+
+
 class WarmSweepTest(Fixture):
     def test_dependency_order_parses_once_and_preserves_duplicate_and_cycle_order(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
@@ -928,6 +1002,58 @@ class RequestValidationTest(Fixture):
 
 
 class ClaimTest(Fixture):
+    def test_explicit_package_claim_and_digest_lookup_skip_full_projection(self):
+        ex = self.runner()
+        expected = ex.snapshot(False)
+        ex._snapshots.clear()
+        ex._snapshot_fn = None
+        with mock.patch.object(ex, "snapshot", side_effect=AssertionError("full projection not needed")), \
+                mock.patch.object(queue.review_module(), "read", wraps=queue.review_module().read) as read:
+            qid, package = self.define(ex, [1, 2])
+            self.assertEqual(package["baseCommit"], expected["baseCommit"])
+            self.assertEqual(package["members"], [
+                {"id": pid(n), "digest": expected["records"][pid(n)]["digest"]} for n in (1, 2)])
+            claimed = self.ok(ex, "claims.claim", {"packageId": package["packageId"],
+                              "role": "REVIEWER", "queueRequestId": qid})
+            self.assertTrue(claimed["result"]["leaseUsable"])
+            digests = self.ok(ex, "validate.digests", {"propositionIds": [pid(1), pid(99)]})["result"]
+            self.assertEqual(digests["digests"], {pid(1): expected["records"][pid(1)]["digest"], pid(99): None})
+            self.assertEqual(read.call_count, 2)
+
+    def test_explicit_claim_rejects_stale_digest_on_new_executor(self):
+        ex = self.runner()
+        qid, package = self.define(ex, [1])
+        write_json(self.seed / queue.PROP_DIR / f"{pid(1)}.json", prop(1, "Changed legal wording"))
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "change proposition")
+        git(self.seed, "push", "origin", "main")
+        fresh = self.runner()
+        fresh._snapshot_fn = None
+        with mock.patch.object(fresh, "snapshot", side_effect=AssertionError("full projection not needed")):
+            refused = self.send(fresh, self.request("claims.claim", {"packageId": package["packageId"],
+                              "role": "REVIEWER", "queueRequestId": qid}))
+        self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("STALE", "PACKAGE_STALE"))
+        self.assertEqual(fresh.ledger_factory().load()["claims"], [])
+
+    def test_targeted_digest_lookup_fails_closed_for_misnamed_record(self):
+        ex = self.runner()
+        ex._snapshot_fn = None
+        write_json(ex.root / queue.PROP_DIR / f"{pid(1)}.json", prop(2))
+        with self.assertRaisesRegex(claims.LedgerError, "misnamed proposition"):
+            ex.member_digests([pid(1)])
+
+    def test_sparse_preflight_then_materialize_pinned_corpus(self):
+        ex = self.runner()
+        head = git(ex.root, "rev-parse", "HEAD")
+        git(ex.root, "sparse-checkout", "set", "scripts")
+        self.assertFalse((ex.root / queue.PROP_DIR / f"{pid(1)}.json").exists())
+        git(ex.root, "sparse-checkout", "set", "scripts", queue.PROP_DIR)
+        self.assertTrue((ex.root / queue.PROP_DIR / f"{pid(1)}.json").is_file())
+        self.assertFalse((ex.root / queue.SOURCES).exists())
+        git(ex.root, "sparse-checkout", "disable")
+        self.assertTrue((ex.root / queue.SOURCES).is_file())
+        self.assertEqual(git(ex.root, "rev-parse", "HEAD"), head)
+
     def test_status_uses_one_pinned_ledger_snapshot(self):
         ex = self.runner()
         package, fence = self.claim(ex, [1])
