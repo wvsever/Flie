@@ -1521,7 +1521,7 @@ def prepare_candidates(q, listed, owner, base, size):
 
 
 def prepare_syncs(q, stale, base):
-    """File independent exact-head/base requests, then wake the serialized Factory once.
+    """File independent exact-head/base requests, then wake the publication writer once.
 
     Request IDs and the request files survive queue-worker restarts. A refusal or
     timeout falls back to the existing single-PR path, never to an unfenced merge.
@@ -1570,7 +1570,7 @@ def prepare_syncs(q, stale, base):
                 "content": q.base64.b64encode(raw).decode(), "branch": q.FACTORY_BRANCH})
         q._batch_sync_wake_attempt = (base, q.now())
         q.api("POST", f"/actions/workflows/{q.FACTORY_WORKFLOW}/dispatches",
-              {"ref": "main", "inputs": {"mode": "serialized"}})
+              {"ref": "main", "inputs": {"mode": "publication"}})
         q.notice(f"Filed {len(new)} exact-base Factory sync request(s) in one sweep on {base[:12]}")
     elif pending:
         # A previous worker may have committed every request and lost the
@@ -1582,7 +1582,8 @@ def prepare_syncs(q, stale, base):
                 last_attempt is not None and last_attempt[0] == base
                 and q.now() - last_attempt[1] < grace):
             return "busy"
-        runs = q.api("GET", f"/actions/workflows/{q.FACTORY_WORKFLOW}/runs?per_page=1")["workflow_runs"]
+        runs = q.api("GET", f"/actions/workflows/{q.FACTORY_WORKFLOW}/runs?"
+                     f"{q.FACTORY_WAKE_FILTER}&per_page=1")["workflow_runs"]
         if runs and (runs[0]["status"] in _recovery.PENDING | {"in_progress"}
                      or q.now() - q.parse_time(runs[0]["created_at"]) < grace):
             return "busy"
@@ -1595,7 +1596,7 @@ def prepare_syncs(q, stale, base):
         q._batch_sync_wake_attempt = (base, q.now())
         q.notice(f"Recovering pending batch Factory sync wake-up on {base[:12]}")
         q.api("POST", f"/actions/workflows/{q.FACTORY_WORKFLOW}/dispatches",
-              {"ref": "main", "inputs": {"mode": "serialized"}})
+              {"ref": "main", "inputs": {"mode": "publication"}})
     return "busy" if new or pending else "fallback"
 
 
