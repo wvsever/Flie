@@ -2417,6 +2417,43 @@ class ReadOperationsTest(Fixture):
             self.assertEqual(refused["status"], "NOT_FOUND")
         self.assertEqual(ex.ledger_factory().load()["claims"], [])
 
+    def test_current_proposition_batch_reuses_exact_graph_without_skipping_validation(self):
+        from legalfactory import graph
+        ex = self.runner()
+        snap = ex.snapshot(False)
+        ids = [pid(1), pid(2), pid(3)]
+        errors = [{"id": pid(2), "code": "TEST", "message": "relationship error"},
+                  {"id": pid(2), "code": "OTHER", "message": "another relationship error"}]
+        with mock.patch.object(graph, "check_graph", return_value={"errors": errors}) as checks:
+            expected = []
+            for i in ids:
+                digest, problems = remote.check_proposition(ex, snap["raw"][i], snap["raw"])
+                expected.append({"id": i, "digest": digest, "currentDigest": snap["records"][i]["digest"],
+                                 "valid": not problems, "problems": problems})
+            self.assertEqual(checks.call_count, 3)
+            checks.reset_mock()
+            actual = self.ok(ex, "validate.propositions", {"propositionIds": ids})["result"]
+            self.assertEqual(actual["propositions"], expected)
+            self.assertFalse(actual["allValid"])
+            checks.assert_called_once_with(snap["raw"])
+            checks.reset_mock()
+            replacements = {pid(1): prop(1, "BAD text"), pid(2): prop(2)}
+            supplied = self.ok(ex, "validate.propositions", {"propositions": replacements})["result"]
+            self.assertFalse(supplied["allValid"])
+            self.assertEqual(checks.call_count, 2)
+            self.assertTrue(any("validator:" in p for p in supplied["propositions"][0]["problems"]))
+
+    def test_explicit_bundles_do_not_require_full_snapshot(self):
+        ex = self.runner()
+        # Real workers use canonical member files; injected snapshots remain supported.
+        ex._snapshot_fn = None
+        with mock.patch.object(ex, "snapshot", side_effect=AssertionError("unexpected full projection")):
+            for operation in ("bundle.context", "bundle.review"):
+                result = self.ok(ex, operation, {"propositionIds": [pid(1), pid(2)]})["result"]
+                members = result["bundles"] if operation == "bundle.context" else result["members"]
+                self.assertEqual({m["id"]: m["digest"] for m in members},
+                                 {pid(1): self.digest(1), pid(2): self.digest(2)})
+
     def test_validation_operations(self):
         ex = self.runner()
         rows = self.ok(ex, "validate.propositions", {"propositions": {pid(1): prop(1, "BAD text")}})["result"]
