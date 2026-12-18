@@ -296,6 +296,7 @@ class Executor:
         self.ledger_factory, self.store = ledger_factory, store
         self._snapshot_fn = snapshot
         self._snapshots = {}
+        self._member_digests = {}
         self._remediation_reports = improvement.RunReports()
         self._staged_cache = {}
         self._assessment_context = None
@@ -463,6 +464,35 @@ class Executor:
     def current_digests(self):
         return {i: r["digest"] for i, r in self.snapshot(False)["records"].items()}
 
+    def member_digests(self, ids):
+        """Only requested canonical proposition files on the pinned main checkout.
+        Reuse the full projection when already available (or injected by a test/client).
+        A misnamed record fails closed; this is a digest lookup, not legal eligibility."""
+        ids = list(ids)
+        if self._snapshot_fn is not None or False in self._snapshots:
+            records = self.snapshot(False)["records"]
+            return {i: records[i]["digest"] if i in records else None for i in ids}
+        review = queue.review_module()
+        for pid in ids:
+            if not isinstance(pid, str) or not protocol.PROP_ID.fullmatch(pid):
+                raise ValueError("invalid proposition identifier")
+            if pid in self._member_digests:
+                continue
+            path = self.root / queue.PROP_DIR / f"{pid}.json"
+            if not path.is_file():
+                self._member_digests[pid] = None
+                continue
+            record = review.read(path)
+            if record["id"] != pid:
+                raise claims.LedgerError(f"misnamed proposition file for {pid}; cannot bind its digest")
+            self._member_digests[pid] = review.proposition_digest(record)
+        return {i: self._member_digests[i] for i in ids}
+
+    def member_base_commit(self):
+        if self._snapshot_fn is not None or False in self._snapshots:
+            return self.snapshot(False)["baseCommit"]
+        return queue.base_commit(self.root)
+
     def stored_json(self, request_id, name):
         raw = self.store.read(response_file(request_id, name))
         return json.loads(raw) if raw is not None else None
@@ -570,16 +600,16 @@ def op_packages_define(ex, request, given):
     """A package for explicit IDs (a follow-up or spot check of records that are no longer queued), with the same
     identity rule as legal-review-package.py --scope (pilot.package_id, protocol 1.1.0)."""
     p = params(given, required={"propositionIds": PROP_IDS}, optional={"label": pattern(LABEL, "a short label")})
-    records = ex.snapshot(False)["records"]
-    missing = [i for i in p["propositionIds"] if i not in records]
+    digests = ex.member_digests(p["propositionIds"])
+    missing = [i for i in p["propositionIds"] if digests[i] is None]
     if missing:
         raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown propositions: {', '.join(missing)}")
     package_scope = "remote:" + p.get("label", "follow-up")
-    members = [{"id": i, "digest": records[i]["digest"]} for i in sorted(p["propositionIds"])]
+    members = [{"id": i, "digest": digests[i]} for i in sorted(p["propositionIds"])]
     version = protocol.CURRENT_PROTOCOL_VERSION
     package = {"packageId": pilot.package_id(package_scope, [(m["id"], m["digest"]) for m in members], version),
                "scope": package_scope, "protocolVersion": version, "members": members, "size": len(members),
-               "baseCommit": ex.snapshot(False)["baseCommit"]}
+               "baseCommit": ex.member_base_commit()}
     return {"package": package}, {"package.json": dumps(package)}
 
 
@@ -764,7 +794,10 @@ def op_claim(ex, request, given):
     if again:
         return again, {}
     package = ex.find_package(request, p)
-    current = ex.current_digests()
+    # Ordinary explicit packages need only their member digests. Specialized
+    # packages retain the existing full projection and acquisition-time checks.
+    ordinary = package.get("scope", "").startswith("remote:")
+    current = (ex.member_digests(m["id"] for m in package["members"]) if ordinary else ex.current_digests())
     changed = sorted(m["id"] for m in package["members"] if current.get(m["id"]) != results_mod.member_digest(m))
     if changed:
         raise Refusal("STALE", "PACKAGE_STALE", f"{len(changed)} member digest(s) changed since the package was built; "
@@ -817,7 +850,7 @@ def op_claim(ex, request, given):
                 package.get("findingTargets") != improvement.finding_targets(recheck["items"])):
             raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records and finding scope",
                           {"items": recheck["items"]})
-    base = ex.snapshot(False)["baseCommit"]
+    base = ex.member_base_commit() if ordinary else ex.snapshot(False)["baseCommit"]
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
     view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
     return {"revision": revision, "fence": led.last_fence, "claim": view,
@@ -1236,9 +1269,8 @@ def op_validate_propositions(ex, request, given):
 
 def op_validate_digests(ex, request, given):
     p = params(given, required={"propositionIds": PROP_IDS_50})
-    records = ex.snapshot(False)["records"]
-    return {"digests": {i: records[i]["digest"] if i in records else None for i in p["propositionIds"]},
-            "digestVersion": protocol.DIGEST_VERSION, "baseCommit": ex.snapshot(False)["baseCommit"]}, {}
+    return {"digests": ex.member_digests(p["propositionIds"]),
+            "digestVersion": protocol.DIGEST_VERSION, "baseCommit": ex.member_base_commit()}, {}
 
 
 def op_validate_results(ex, request, given):
@@ -2537,7 +2569,7 @@ READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
 
 # Only explicitly audited handlers that never need PDF extraction or evidence caches.
-LIGHTWEIGHT_READ_ONLY = frozenset({"packages.define", "claims.status"})
+LIGHTWEIGHT_READ_ONLY = frozenset({"packages.define", "claims.status", "validate.digests"})
 
 
 def lightweight_read_only(raw):
