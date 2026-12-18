@@ -1,0 +1,625 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b5a356080c83c9025ff1ede0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-machinery-20261217-2320"
+  },
+  "baseCommit": "7fd49b180bba7b7beddfaad5361583064383b295",
+  "startedAt": "2026-12-18T06:23:22Z",
+  "completedAt": "2026-12-18T06:25:42Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-17e89d2c-949a-442a-87e8-bd46f07a93a0",
+    "lk-35cc89af-af6c-4c1f-928f-434952a06587",
+    "lk-496dd14b-c212-4673-bf55-097430b2bf25",
+    "lk-aae3493f-de40-4110-95dc-2a34796fd10b",
+    "lk-b60c85bd-bf67-4bdb-b9c3-4f66464b0635",
+    "lk-bd08d9ce-4b9d-4c8f-a2ef-ad45cbe395ce",
+    "lk-c6c171d3-4f4a-4748-bb6d-32369566c409",
+    "lk-fce67f7f-e3ec-445a-93da-0a37a64fc7c9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17e89d2c-949a-442a-87e8-bd46f07a93a0",
+      "inputSha256": "874b516f9eb05505612c7155dc9e4f5135a56dc531e9092ff25cc60c021a14d1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Annex IX 9.4 assigns cessation to the manufacturer; a representative may perform specifically mandated tasks under Article 2(j), but is not named as the statutory cessation actor here.",
+          "proposedCorrection": "Narrow actor to manufacturer; distinguish a written mandate from transfer of the statutory obligation.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Product-conformity duties do not attach to an ordinary construction employer or operator merely because it uses equipment. Consider manufacturer status for own manufacture or first placement/service where Article 2(i) applies; notified-body duties remain distinct.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e01967bb1a7c01ea9cb11ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab43fd43555fe8f7b0e3a9bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02d6bc769327c8c4a8ac2767",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714b1e2d02c98a6600f7bfe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "874b516f9eb05505612c7155dc9e4f5135a56dc531e9092ff25cc60c021a14d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "The cessation obligation is correctly stated, but point 9.4 expressly names the manufacturer. The general reference to an authorised representative does not establish a separate cessation obligation for every representative. LR7-D candidate for actor correction, subject to current validated routing and evidence; retain restricted retrieval. Scope: EU statutory wording; Belgian national implementation was cross-checked through the consolidated Refli mirror of Royal Decree 12 August 2008 (https://refli.be/nl/lex/2008011357) and FPS Economy; official Justel endpoint was inaccessible and no archived national-decree binding was established. No specific company compliance determination."
+    },
+    {
+      "propositionId": "lk-35cc89af-af6c-4c1f-928f-434952a06587",
+      "inputSha256": "d21b9addcad19446f59a7a8ef9138e7b45dfd61d3f699cf44be91361533443f8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The empty conditions omit Annex IV and the selection of Annex X under Article 12(3)(c) or 12(4)(b). Internal production control may be permitted in other cases.",
+          "proposedCorrection": "Add the route and Annex IV scope as conditions; keep alternative routes distinct.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Product-conformity duties do not attach to an ordinary construction employer or operator merely because it uses equipment. Consider manufacturer status for own manufacture or first placement/service where Article 2(i) applies; notified-body duties remain distinct.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02d6bc769327c8c4a8ac2767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e01967bb1a7c01ea9cb11ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2b5050195980d2ad1e7507b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714b1e2d02c98a6600f7bfe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "d21b9addcad19446f59a7a8ef9138e7b45dfd61d3f699cf44be91361533443f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "The application and choice of notified body are correct, but the record should expressly delimit Annex IV machinery and the selected Article 12 conformity route. Full quality assurance is not a universal obligation. LR7-D candidate for explicit route conditions; no change to the proposition here. Scope: EU statutory wording; Belgian national implementation was cross-checked through the consolidated Refli mirror of Royal Decree 12 August 2008 (https://refli.be/nl/lex/2008011357) and FPS Economy; official Justel endpoint was inaccessible and no archived national-decree binding was established. No specific company compliance determination."
+    },
+    {
+      "propositionId": "lk-496dd14b-c212-4673-bf55-097430b2bf25",
+      "inputSha256": "feaec94543ac8e6f25ee5c61b5f3add35d21d4f6184979b2ebbed3c4b6ecb4c8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article 13(1) places responsibility for ensuring the declaration on the manufacturer or authorised representative; the record omits the latter.",
+          "proposedCorrection": "Include the authorised representative within the written mandate scope.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 13(1)(c) requires the incorporation declaration before partly completed machinery is first placed on the market. The undertaking is declaration content, not an unconditional information disclosure.",
+          "proposedCorrection": "Bind the before-placement declaration condition and preserve the reasoned-request trigger and IP safeguard.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Product-conformity duties do not attach to an ordinary construction employer or operator merely because it uses equipment. Consider manufacturer status for own manufacture or first placement/service where Article 2(i) applies; notified-body duties remain distinct.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d4234b5a2521172750695ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-682550577e12b75390a5819a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c916cc9bf09ef413d5277737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-241683d68744746965522f25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "feaec94543ac8e6f25ee5c61b5f3add35d21d4f6184979b2ebbed3c4b6ecb4c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "The undertaking, transmission method and IP protection are supported. Article 13 also allows the authorised representative and requires the declaration before market placement; these bounds are not explicit. LR7-D candidate for actor and declaration trigger correction. Scope: EU statutory wording; Belgian national implementation was cross-checked through the consolidated Refli mirror of Royal Decree 12 August 2008 (https://refli.be/nl/lex/2008011357) and FPS Economy; official Justel endpoint was inaccessible and no archived national-decree binding was established. No specific company compliance determination."
+    },
+    {
+      "propositionId": "lk-aae3493f-de40-4110-95dc-2a34796fd10b",
+      "inputSha256": "ff933030a23c21fc7979b1aad4e260cdfba0317e3ec939b78752bf59ec8c0706",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The generic inspection-body actor obscures Annex XI's Article 14 notification context. Ordinary workplace inspection is not sufficient to trigger this product-conformity criterion.",
+          "proposedCorrection": "Limit actor to a body subject to machinery conformity-assessment notification and preserve both alternative exceptions.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Product-conformity duties do not attach to an ordinary construction employer or operator merely because it uses equipment. Consider manufacturer status for own manufacture or first placement/service where Article 2(i) applies; notified-body duties remain distinct.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7363ea3b486eefc7ab840cc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74e077bb31d691715595e41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc26a72ec76df1a44e5dd6e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99340c5c71b046da9c50a10e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "ff933030a23c21fc7979b1aad4e260cdfba0317e3ec939b78752bf59ec8c0706",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "The insurance rule and two alternative exceptions are accurately reproduced. Annex XI is specifically a notification criterion, not a rule for every equipment inspector or construction site inspection service. LR7-D candidate for scope correction, but construction product relevance is contextual and prioritisation may defer. Scope: EU statutory wording; Belgian national implementation was cross-checked through the consolidated Refli mirror of Royal Decree 12 August 2008 (https://refli.be/nl/lex/2008011357) and FPS Economy; official Justel endpoint was inaccessible and no archived national-decree binding was established. No specific company compliance determination."
+    },
+    {
+      "propositionId": "lk-b60c85bd-bf67-4bdb-b9c3-4f66464b0635",
+      "inputSha256": "bacda383a63f5f637923365b70f00b6ab83fd80a685c75252e644445498cf310",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Applicant notification and notified-body evaluation/certificate decision have different actors and triggers; combining them obstructs actor-specific applicability and independent maintenance.",
+          "proposedCorrection": "Split applicant notification from notified-body evaluation and certificate decision; retain linkage and the conditional new-certificate rule.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Product-conformity duties do not attach to an ordinary construction employer or operator merely because it uses equipment. Consider manufacturer status for own manufacture or first placement/service where Article 2(i) applies; notified-body duties remain distinct.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e01967bb1a7c01ea9cb11ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab43fd43555fe8f7b0e3a9bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02d6bc769327c8c4a8ac2767",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714b1e2d02c98a6600f7bfe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "bacda383a63f5f637923365b70f00b6ab83fd80a685c75252e644445498cf310",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "The duty to notify all modifications and the body's separate examination and certificate decision accurately reflect Annex IX(6). They are independently attributable duties with a conditional second decision. LR7-D candidate for semantic split only; do not perform split in LR7-C. Scope: EU statutory wording; Belgian national implementation was cross-checked through the consolidated Refli mirror of Royal Decree 12 August 2008 (https://refli.be/nl/lex/2008011357) and FPS Economy; official Justel endpoint was inaccessible and no archived national-decree binding was established. No specific company compliance determination."
+    },
+    {
+      "propositionId": "lk-bd08d9ce-4b9d-4c8f-a2ef-ad45cbe395ce",
+      "inputSha256": "6ffdc6c759751452f24bd59697ffb3ab08c52d1eda2cf3e4aee6fff4bbdd0f57",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Product-conformity duties do not attach to an ordinary construction employer or operator merely because it uses equipment. Consider manufacturer status for own manufacture or first placement/service where Article 2(i) applies; notified-body duties remain distinct.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e01967bb1a7c01ea9cb11ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab43fd43555fe8f7b0e3a9bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02d6bc769327c8c4a8ac2767",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714b1e2d02c98a6600f7bfe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "6ffdc6c759751452f24bd59697ffb3ab08c52d1eda2cf3e4aee6fff4bbdd0f57",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "The manufacturer must request review every five years. Renewal is a separate conditional decision by the notified body; this is not a five-year inspection of equipment already used on a construction site. No identified legal-content remediation required for the reviewed EU claim; contextual classification and scope retention, subject to separate policy. No promotion. Scope: EU statutory wording; Belgian national implementation was cross-checked through the consolidated Refli mirror of Royal Decree 12 August 2008 (https://refli.be/nl/lex/2008011357) and FPS Economy; official Justel endpoint was inaccessible and no archived national-decree binding was established. No specific company compliance determination."
+    },
+    {
+      "propositionId": "lk-c6c171d3-4f4a-4748-bb6d-32369566c409",
+      "inputSha256": "b3e3ee88786d1c0704c5d1e0bd51fc0d5eaac1ac1a48931c537fbb6636cd6416",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The manufacturer and notified body are distinct legal actors with independent custody responsibilities, notwithstanding identical statutory timing.",
+          "proposedCorrection": "Split the two actor-specific retention obligations; preserve 15 years from issue and the complete document set.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Product-conformity duties do not attach to an ordinary construction employer or operator merely because it uses equipment. Consider manufacturer status for own manufacture or first placement/service where Article 2(i) applies; notified-body duties remain distinct.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e01967bb1a7c01ea9cb11ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab43fd43555fe8f7b0e3a9bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02d6bc769327c8c4a8ac2767",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714b1e2d02c98a6600f7bfe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "b3e3ee88786d1c0704c5d1e0bd51fc0d5eaac1ac1a48931c537fbb6636cd6416",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Annex IX(4) and 9.3 both identify the same 15-year period and document set. Each of the manufacturer and notified body is responsible, so the two role-specific duties are separately assessable. LR7-D candidate for role-specific split; no change or retrieval promotion here. Scope: EU statutory wording; Belgian national implementation was cross-checked through the consolidated Refli mirror of Royal Decree 12 August 2008 (https://refli.be/nl/lex/2008011357) and FPS Economy; official Justel endpoint was inaccessible and no archived national-decree binding was established. No specific company compliance determination."
+    },
+    {
+      "propositionId": "lk-fce67f7f-e3ec-445a-93da-0a37a64fc7c9",
+      "inputSha256": "b53e67d42083d732c70a8afebeb41c064646b58583a15e9d543db1425d2da517",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Product-conformity duties do not attach to an ordinary construction employer or operator merely because it uses equipment. Consider manufacturer status for own manufacture or first placement/service where Article 2(i) applies; notified-body duties remain distinct.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-682550577e12b75390a5819a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d4234b5a2521172750695ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c916cc9bf09ef413d5277737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9013f8c77a19a98c1a4d2aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "b53e67d42083d732c70a8afebeb41c064646b58583a15e9d543db1425d2da517",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "The original incorporation declaration must be retained for at least ten years after last manufacture. This is distinct from Annex VII technical documentation and from the final machine's declaration of conformity. No identified material legal-content defect; preserve scope-only rejection as contextual/conditional knowledge under existing restrictions. Scope: EU statutory wording; Belgian national implementation was cross-checked through the consolidated Refli mirror of Royal Decree 12 August 2008 (https://refli.be/nl/lex/2008011357) and FPS Economy; official Justel endpoint was inaccessible and no archived national-decree binding was established. No specific company compliance determination."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.6,
+      "detail": "run by the remote factory executor at 7fd49b180bba7b7beddfaad5361583064383b295"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.5,
+      "detail": "run by the remote factory executor at 7fd49b180bba7b7beddfaad5361583064383b295"
+    }
+  ],
+  "notes": "Independent LR7-C reassessment; all eight current digests. The assessment concerns EU propositions and their scope, not Belgian compliance advice. Article 52 protects previously lawfully marketed products and certificates/approvals until expiry; Article 51 repeal and Article 54 general application occur on 20 January 2027, subject to earlier provisions. Do not equate already placed machinery with new market placement. Prior classifications were identified for coordination; no blind claim is made. Original rejection and retrieval restrictions are unchanged."
+}
