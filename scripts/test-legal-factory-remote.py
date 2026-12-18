@@ -1002,6 +1002,58 @@ class RequestValidationTest(Fixture):
 
 
 class ClaimTest(Fixture):
+    def test_explicit_package_claim_and_digest_lookup_skip_full_projection(self):
+        ex = self.runner()
+        expected = ex.snapshot(False)
+        ex._snapshots.clear()
+        ex._snapshot_fn = None
+        with mock.patch.object(ex, "snapshot", side_effect=AssertionError("full projection not needed")), \
+                mock.patch.object(queue.review_module(), "read", wraps=queue.review_module().read) as read:
+            qid, package = self.define(ex, [1, 2])
+            self.assertEqual(package["baseCommit"], expected["baseCommit"])
+            self.assertEqual(package["members"], [
+                {"id": pid(n), "digest": expected["records"][pid(n)]["digest"]} for n in (1, 2)])
+            claimed = self.ok(ex, "claims.claim", {"packageId": package["packageId"],
+                              "role": "REVIEWER", "queueRequestId": qid})
+            self.assertTrue(claimed["result"]["leaseUsable"])
+            digests = self.ok(ex, "validate.digests", {"propositionIds": [pid(1), pid(99)]})["result"]
+            self.assertEqual(digests["digests"], {pid(1): expected["records"][pid(1)]["digest"], pid(99): None})
+            self.assertEqual(read.call_count, 2)
+
+    def test_explicit_claim_rejects_stale_digest_on_new_executor(self):
+        ex = self.runner()
+        qid, package = self.define(ex, [1])
+        write_json(self.seed / queue.PROP_DIR / f"{pid(1)}.json", prop(1, "Changed legal wording"))
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "change proposition")
+        git(self.seed, "push", "origin", "main")
+        fresh = self.runner()
+        fresh._snapshot_fn = None
+        with mock.patch.object(fresh, "snapshot", side_effect=AssertionError("full projection not needed")):
+            refused = self.send(fresh, self.request("claims.claim", {"packageId": package["packageId"],
+                              "role": "REVIEWER", "queueRequestId": qid}))
+        self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("STALE", "PACKAGE_STALE"))
+        self.assertEqual(fresh.ledger_factory().load()["claims"], [])
+
+    def test_targeted_digest_lookup_fails_closed_for_misnamed_record(self):
+        ex = self.runner()
+        ex._snapshot_fn = None
+        write_json(ex.root / queue.PROP_DIR / f"{pid(1)}.json", prop(2))
+        with self.assertRaisesRegex(claims.LedgerError, "misnamed proposition"):
+            ex.member_digests([pid(1)])
+
+    def test_sparse_preflight_then_materialize_pinned_corpus(self):
+        ex = self.runner()
+        head = git(ex.root, "rev-parse", "HEAD")
+        git(ex.root, "sparse-checkout", "set", "scripts")
+        self.assertFalse((ex.root / queue.PROP_DIR / f"{pid(1)}.json").exists())
+        git(ex.root, "sparse-checkout", "set", "scripts", queue.PROP_DIR)
+        self.assertTrue((ex.root / queue.PROP_DIR / f"{pid(1)}.json").is_file())
+        self.assertFalse((ex.root / queue.SOURCES).exists())
+        git(ex.root, "sparse-checkout", "disable")
+        self.assertTrue((ex.root / queue.SOURCES).is_file())
+        self.assertEqual(git(ex.root, "rev-parse", "HEAD"), head)
+
     def test_status_uses_one_pinned_ledger_snapshot(self):
         ex = self.runner()
         package, fence = self.claim(ex, [1])
