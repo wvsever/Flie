@@ -1,0 +1,626 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-56131a3f831f019994e40c15",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-1151-20261217"
+  },
+  "baseCommit": "7fd49b180bba7b7beddfaad5361583064383b295",
+  "startedAt": "2026-12-18T06:22:00Z",
+  "completedAt": "2026-12-18T06:24:51Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+    }
+  ],
+  "assigned": [
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0001",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0002",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0003",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0004",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0005",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0006",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0007",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0008",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0009",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c000a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0001",
+      "inputSha256": "369dcb2468f4f97dd9377ff157e4e559df07a5463824fc3f0cc0145bc6bf8c17",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The gas-drying rule contains a wet/dry measurement permission, a conditional composition constraint when a dryer is used, and a distinct chemical-dryer prohibition. The current record has no explicit conditional structure and its prohibition title is narrower than its action.",
+          "proposedCorrection": "Evaluate a split into separately bounded measurement permission and dryer constraints; retain the prohibition and conditional trigger.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific legal validity interval is established. Regulation (EU) 2026/1791 replaces Annex IIIA Appendix 1 with a reference to UN Regulation 168 Annex 4, while not expressly replacing Appendix 5. The interaction, applicable vehicle category and Euro 6/Euro 7 transitions require bound verification; do not treat the consolidation date as an effective date.",
+          "proposedCorrection": "Verify authoritative amendment chain, UN reference and vehicle-specific transitional applicability; record the supported legal validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical emissions type-approval/test procedure, not an ordinary construction fleet administration obligation. Retain restricted contextual knowledge; potential vehicle or equipment manufacturing and specialist testing applicability depends on regulated role.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1768a0de0a98431b46e66c9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3981803eabdf3b5b09785786",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dd2aa44ce5ad36ad33a85de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability timeline, authentic version chain and linked UN Regulation 168 Annex 4 following Regulation (EU) 2026/1791; no verified archived binding of those instruments for this proposition"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 5 point 4.2.8. Independent non-blind reassessment of existing classified rejected digest. Substantive defect or contextual omission requires LR7-D triage; technical/future-industry work remains restricted. No proposition changes or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0002",
+      "inputSha256": "19bdc43cd402cd1a14e8cec535c9fe40e4e4c6b3fa986fc1a0aedafc8d01a3ba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The English text states that the converter efficiency is verified no longer than one month before the emissions test. The action's no later than one month before reverses the freshness window or is at least materially ambiguous. The test procedure also refers to UN Regulation 154 Annex B5 paragraph 5.5, subject to Article 3(2).",
+          "proposedCorrection": "Express a maximum elapsed interval of one month before testing, verify the EU level 1A procedure in the applicable UN Regulation 154 version, and retain the converter-use condition.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific legal validity interval is established. Regulation (EU) 2026/1791 replaces Annex IIIA Appendix 1 with a reference to UN Regulation 168 Annex 4, while not expressly replacing Appendix 5. The interaction, applicable vehicle category and Euro 6/Euro 7 transitions require bound verification; do not treat the consolidation date as an effective date.",
+          "proposedCorrection": "Verify authoritative amendment chain, UN reference and vehicle-specific transitional applicability; record the supported legal validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical emissions type-approval/test procedure, not an ordinary construction fleet administration obligation. Retain restricted contextual knowledge; potential vehicle or equipment manufacturing and specialist testing applicability depends on regulated role.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3981803eabdf3b5b09785786",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dd2aa44ce5ad36ad33a85de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability timeline, authentic version chain and linked UN Regulation 168 Annex 4 following Regulation (EU) 2026/1791; no verified archived binding of those instruments for this proposition",
+        "UN Regulation No 154, Annex B5 paragraph 5.5, applicable EU level 1A version"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 5 point 4.3.2. Independent non-blind reassessment of existing classified rejected digest. Substantive defect or contextual omission requires LR7-D triage; technical/future-industry work remains restricted. No proposition changes or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0003",
+      "inputSha256": "80402b63114a3531b6edbeff1ac22db2f5c1b6149db1364ab704d44b51331076",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The strict 0.5% full-scale threshold is supported, but this is the first recheck in the FID oxygen-interference procedure, required at commissioning and after major servicing. Steps (i) and (ii) mean zeroing and engine-type-specific spanning, not an arbitrary repeat.",
+          "proposedCorrection": "Bind the FID and commissioning/major-service conditions, identify the first recheck and expand or reference steps (i) and (ii).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific legal validity interval is established. Regulation (EU) 2026/1791 replaces Annex IIIA Appendix 1 with a reference to UN Regulation 168 Annex 4, while not expressly replacing Appendix 5. The interaction, applicable vehicle category and Euro 6/Euro 7 transitions require bound verification; do not treat the consolidation date as an effective date.",
+          "proposedCorrection": "Verify authoritative amendment chain, UN reference and vehicle-specific transitional applicability; record the supported legal validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical emissions type-approval/test procedure, not an ordinary construction fleet administration obligation. Retain restricted contextual knowledge; potential vehicle or equipment manufacturing and specialist testing applicability depends on regulated role.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3981803eabdf3b5b09785786",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd2aa44ce5ad36ad33a85de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7927dcdf5838f544cf330259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad4d0d636350d943696a64fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability timeline, authentic version chain and linked UN Regulation 168 Annex 4 following Regulation (EU) 2026/1791; no verified archived binding of those instruments for this proposition"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 5 point 4.3.3(c)(iii). Independent non-blind reassessment of existing classified rejected digest. Substantive defect or contextual omission requires LR7-D triage; technical/future-industry work remains restricted. No proposition changes or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0004",
+      "inputSha256": "a6a047c2b6aa05932bc6c83c1d95be00eaf7414708c0ece8e422cd4ec262a46b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The beyond +/-1% threshold concerns the second zero-response check after introducing the 5% and 10% interference gases, not the initial zero check or the separate +/-1.5% interference acceptance criterion. The generic actor and trigger omit those distinctions.",
+          "proposedCorrection": "Bind to FID commissioning/major servicing and the second zero recheck after interference gases; express magnitude greater than 1% of full scale.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific legal validity interval is established. Regulation (EU) 2026/1791 replaces Annex IIIA Appendix 1 with a reference to UN Regulation 168 Annex 4, while not expressly replacing Appendix 5. The interaction, applicable vehicle category and Euro 6/Euro 7 transitions require bound verification; do not treat the consolidation date as an effective date.",
+          "proposedCorrection": "Verify authoritative amendment chain, UN reference and vehicle-specific transitional applicability; record the supported legal validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical emissions type-approval/test procedure, not an ordinary construction fleet administration obligation. Retain restricted contextual knowledge; potential vehicle or equipment manufacturing and specialist testing applicability depends on regulated role.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3981803eabdf3b5b09785786",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd2aa44ce5ad36ad33a85de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7927dcdf5838f544cf330259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad4d0d636350d943696a64fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability timeline, authentic version chain and linked UN Regulation 168 Annex 4 following Regulation (EU) 2026/1791; no verified archived binding of those instruments for this proposition"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 5 point 4.3.3(c)(v). Independent non-blind reassessment of existing classified rejected digest. Substantive defect or contextual omission requires LR7-D triage; technical/future-industry work remains restricted. No proposition changes or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0005",
+      "inputSha256": "43db9e236d3881c9bd93e038b342d6459c145484c83357c2c074fb317d140d71",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The repetition obligation is supported for each readjustment in the corrective FID interference procedure; the action as written can imply every arbitrary analyser adjustment. The preceding step permits adjustment of air, fuel and sample flow when interference exceeds the specified threshold.",
+          "proposedCorrection": "Specify the FID, the oxygen-interference procedure and readjustment in that procedure rather than general analyser changes.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific legal validity interval is established. Regulation (EU) 2026/1791 replaces Annex IIIA Appendix 1 with a reference to UN Regulation 168 Annex 4, while not expressly replacing Appendix 5. The interaction, applicable vehicle category and Euro 6/Euro 7 transitions require bound verification; do not treat the consolidation date as an effective date.",
+          "proposedCorrection": "Verify authoritative amendment chain, UN reference and vehicle-specific transitional applicability; record the supported legal validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical emissions type-approval/test procedure, not an ordinary construction fleet administration obligation. Retain restricted contextual knowledge; potential vehicle or equipment manufacturing and specialist testing applicability depends on regulated role.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3981803eabdf3b5b09785786",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd2aa44ce5ad36ad33a85de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7927dcdf5838f544cf330259",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability timeline, authentic version chain and linked UN Regulation 168 Annex 4 following Regulation (EU) 2026/1791; no verified archived binding of those instruments for this proposition"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 5 point 4.3.3(c)(ix). Independent non-blind reassessment of existing classified rejected digest. Substantive defect or contextual omission requires LR7-D triage; technical/future-industry work remains restricted. No proposition changes or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0006",
+      "inputSha256": "7fd678dd7e90e044e55e0c48a5ea2044b3a5d0e6a6ca5bac867077449154f1b0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The authority-approved alternative dilution/concentration method is textually supported, but point 4.3.5(a) assigns interference verification to the analyser manufacturer before market introduction, once per type/device; the exception belongs to the CO2 quench check for CLD/HCLD, not a generic operator permission.",
+          "proposedCorrection": "Bind analyser manufacturer responsibility, CLD/HCLD CO2 quench procedure and prior approval-authority consent; distinguish delegated performance.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific legal validity interval is established. Regulation (EU) 2026/1791 replaces Annex IIIA Appendix 1 with a reference to UN Regulation 168 Annex 4, while not expressly replacing Appendix 5. The interaction, applicable vehicle category and Euro 6/Euro 7 transitions require bound verification; do not treat the consolidation date as an effective date.",
+          "proposedCorrection": "Verify authoritative amendment chain, UN reference and vehicle-specific transitional applicability; record the supported legal validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical emissions type-approval/test procedure, not an ordinary construction fleet administration obligation. Retain restricted contextual knowledge; potential vehicle or equipment manufacturing and specialist testing applicability depends on regulated role.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01ca3867c222a590725e8d6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7289a14241e41518a45bab6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22bf4d8e578f353eae712587",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability timeline, authentic version chain and linked UN Regulation 168 Annex 4 following Regulation (EU) 2026/1791; no verified archived binding of those instruments for this proposition"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 5 point 4.3.5(c)(i). Independent non-blind reassessment of existing classified rejected digest. Substantive defect or contextual omission requires LR7-D triage; technical/future-industry work remains restricted. No proposition changes or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0007",
+      "inputSha256": "5e0d0c187a039d7d9902aa6397ec20191b8f32c1ebd0a556cd5688f99202f377",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The combined 2% full-scale maximum is supported; the actor omits manufacturer responsibility before market introduction at least once per type/device, the highest anticipated concentrations and compensation-algorithm conditions. Water-quench testing in point (ii) is limited to wet concentration measurements.",
+          "proposedCorrection": "Bind manufacturer responsibility and the CLD/HCLD quench procedure, including the wet-measurement condition and enabled compensation where applicable.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific legal validity interval is established. Regulation (EU) 2026/1791 replaces Annex IIIA Appendix 1 with a reference to UN Regulation 168 Annex 4, while not expressly replacing Appendix 5. The interaction, applicable vehicle category and Euro 6/Euro 7 transitions require bound verification; do not treat the consolidation date as an effective date.",
+          "proposedCorrection": "Verify authoritative amendment chain, UN reference and vehicle-specific transitional applicability; record the supported legal validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical emissions type-approval/test procedure, not an ordinary construction fleet administration obligation. Retain restricted contextual knowledge; potential vehicle or equipment manufacturing and specialist testing applicability depends on regulated role.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01ca3867c222a590725e8d6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7289a14241e41518a45bab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bf4d8e578f353eae712587",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46574446a7f172b37a4fbf5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability timeline, authentic version chain and linked UN Regulation 168 Annex 4 following Regulation (EU) 2026/1791; no verified archived binding of those instruments for this proposition"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 5 point 4.3.5(c)(iii). Independent non-blind reassessment of existing classified rejected digest. Substantive defect or contextual omission requires LR7-D triage; technical/future-industry work remains restricted. No proposition changes or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0008",
+      "inputSha256": "c64e125a337512ec097d0fd1d82ea7763d8906a6e72210701ae762d1ee3e5edb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Point 4.3.5(d) assigns the quench verification to the NDUV analyser manufacturer; a test operator may perform work for that manufacturer but is not an alternative statutory addressee. The English text uses should for optimisation adjustments while the Dutch text uses must, so modality should be independently reconciled rather than strengthened.",
+          "proposedCorrection": "Identify the NDUV analyser manufacturer as responsible and reconcile the authentic language versions for the optimisation adjustment modality.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific legal validity interval is established. Regulation (EU) 2026/1791 replaces Annex IIIA Appendix 1 with a reference to UN Regulation 168 Annex 4, while not expressly replacing Appendix 5. The interaction, applicable vehicle category and Euro 6/Euro 7 transitions require bound verification; do not treat the consolidation date as an effective date.",
+          "proposedCorrection": "Verify authoritative amendment chain, UN reference and vehicle-specific transitional applicability; record the supported legal validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical emissions type-approval/test procedure, not an ordinary construction fleet administration obligation. Retain restricted contextual knowledge; potential vehicle or equipment manufacturing and specialist testing applicability depends on regulated role.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01ca3867c222a590725e8d6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bf4d8e578f353eae712587",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46574446a7f172b37a4fbf5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability timeline, authentic version chain and linked UN Regulation 168 Annex 4 following Regulation (EU) 2026/1791; no verified archived binding of those instruments for this proposition"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 5 point 4.3.5(d)(i). Independent non-blind reassessment of existing classified rejected digest. Substantive defect or contextual omission requires LR7-D triage; technical/future-industry work remains restricted. No proposition changes or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c0009",
+      "inputSha256": "98b298de1137475f210ff7e21764e57b23dc08e9a13aa15630ffcfc092622c3a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Selection of the NO2 gas to approximate the maximum expected concentration is supported. This is specifically step (iii) of the NDUV manufacturer's pre-market quench verification, not a generic RDE analyser operator obligation.",
+          "proposedCorrection": "Specify manufacturer responsibility, NDUV quench verification and the expected maximum during the emissions test.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific legal validity interval is established. Regulation (EU) 2026/1791 replaces Annex IIIA Appendix 1 with a reference to UN Regulation 168 Annex 4, while not expressly replacing Appendix 5. The interaction, applicable vehicle category and Euro 6/Euro 7 transitions require bound verification; do not treat the consolidation date as an effective date.",
+          "proposedCorrection": "Verify authoritative amendment chain, UN reference and vehicle-specific transitional applicability; record the supported legal validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical emissions type-approval/test procedure, not an ordinary construction fleet administration obligation. Retain restricted contextual knowledge; potential vehicle or equipment manufacturing and specialist testing applicability depends on regulated role.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01ca3867c222a590725e8d6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bf4d8e578f353eae712587",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e46574446a7f172b37a4fbf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fd06f37d0c512a2598be551",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability timeline, authentic version chain and linked UN Regulation 168 Annex 4 following Regulation (EU) 2026/1791; no verified archived binding of those instruments for this proposition"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 5 point 4.3.5(d)(iii). Independent non-blind reassessment of existing classified rejected digest. Substantive defect or contextual omission requires LR7-D triage; technical/future-industry work remains restricted. No proposition changes or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c000a",
+      "inputSha256": "aec397d52d328b2db1ae370a0bc6c6549ed6770d34564d6646da4047217fc4ce",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The stated settings, probe-inlet location, 0.1-second switch and at least 60% full-scale change match the excerpt, but the record groups independently assessable conditions without tying them to the full response-time verification procedure (recording each component, system response and rise-time limits, NMC exception).",
+          "proposedCorrection": "Bind the setup conditions to the response-time verification and distinguish related recording/performance requirements and the NMC exception without conflating them with gas switching.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific legal validity interval is established. Regulation (EU) 2026/1791 replaces Annex IIIA Appendix 1 with a reference to UN Regulation 168 Annex 4, while not expressly replacing Appendix 5. The interaction, applicable vehicle category and Euro 6/Euro 7 transitions require bound verification; do not treat the consolidation date as an effective date.",
+          "proposedCorrection": "Verify authoritative amendment chain, UN reference and vehicle-specific transitional applicability; record the supported legal validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical emissions type-approval/test procedure, not an ordinary construction fleet administration obligation. Retain restricted contextual knowledge; potential vehicle or equipment manufacturing and specialist testing applicability depends on regulated role.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e46574446a7f172b37a4fbf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fd06f37d0c512a2598be551",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad4d0d636350d943696a64fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability timeline, authentic version chain and linked UN Regulation 168 Annex 4 following Regulation (EU) 2026/1791; no verified archived binding of those instruments for this proposition"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 5 point 4.4. Independent non-blind reassessment of existing classified rejected digest. Substantive defect or contextual omission requires LR7-D triage; technical/future-industry work remains restricted. No proposition changes or retrieval promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3ce33f540742b1e297bcdb072d7b47d0ec2aed40",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3ce33f540742b1e297bcdb072d7b47d0ec2aed40",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.3
+    }
+  ],
+  "notes": "Independent LR7-C reassessment; not blind because earlier classification projection was inspected for eligibility. Read the bound original-language passages, adjacent procedural context and Article 3 manufacturer framework; checked EUR-Lex 2023/443 and 2026/1791 and relevant UN Regulation 168 context. Full provision applicability timeline and linked archived evidence unresolved; no PASS, no change to REJECTED or retrieval gates. No orchestrator."
+}

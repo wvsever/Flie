@@ -350,14 +350,14 @@ def cmd_process(args):
     return 0
 
 
-def independent_queue_syncs(branch, rows, known_pending):
+def independent_queue_syncs(branch, rows, known_pending, *, minimum=2):
     """Only independent, explicitly fenced, same-base queue syncs may overlap.
 
     Do not parallelize arbitrary sessions, mixed operations, dependent
     requests or duplicate targets. Each selected row still passes the full
     process_branch/Executor validation and atomic response/publication CAS.
     """
-    if branch != remote.REQUEST_PREFIX + "flie-merge-queue" or len(rows) < 2:
+    if branch != remote.REQUEST_PREFIX + "flie-merge-queue" or len(rows) < minimum:
         return False
     bases, targets, ids = set(), set(), set()
     try:
@@ -555,7 +555,7 @@ def cmd_sweep(args):
     cached_rows = {}
     passes = 0
     tree_reads = inactive_skips = other_lane_skips = visited = 0
-    lightweight_promotions = expensive_bypasses = 0
+    lightweight_promotions = expensive_bypasses = priority_sync_promotions = 0
     scheduling_seconds = inventory_seconds = processing_seconds = 0.0
     for pass_number in range(args.drain_passes):
         if pass_number:
@@ -650,6 +650,34 @@ def cmd_sweep(args):
                     parallel.append((sha, branch))
                     continue
             sequential.append((sha, branch))
+        def visit_sequential(sha, branch):
+            rows = active[branch]
+            if (args.lane == "publication" and args.publication_workers > 1
+                    and independent_queue_syncs(branch, rows, known_pending)):
+                # Separate executors and private response-store refs; the
+                # shared response ref arbitrates each atomic push via CAS.
+                # No other publication branch visit overlaps this cohort.
+                print(f"Parallel fenced queue syncs: {len(rows)} requests, "
+                      f"{args.publication_workers} workers", flush=True)
+                with concurrent.futures.ThreadPoolExecutor(max_workers=args.publication_workers) as pool:
+                    futures = [pool.submit(visit, executor(args), sha, branch, [row]) for row in rows]
+                    for future in futures:
+                        collect(future.result())
+                ex.store.refresh()
+            else:
+                collect(visit(ex, sha, branch))
+        # Honor an explicit merge-queue wake-up before starting the prepare pool.
+        # Only the existing narrow, fenced, dependency-free cohort may overtake;
+        # normal sweeps and mixed or ambiguous queue branches retain their order.
+        if args.lane == "publication" and args.first == remote.REQUEST_PREFIX + "flie-merge-queue":
+            for item in sequential:
+                sha, branch = item
+                if branch == args.first and independent_queue_syncs(
+                        branch, active[branch], known_pending, minimum=1):
+                    sequential.remove(item)
+                    priority_sync_promotions += len(active[branch])
+                    visit_sequential(sha, branch)
+                    break
         if parallel:
             # Each worker has its own response store and pinned publication worktree.
             # Atomic branch+response commits arbitrate overlapping submission sets.
@@ -666,21 +694,7 @@ def cmd_sweep(args):
             expensive_bypasses += bypassed
             scheduling_seconds += time.monotonic() - scheduling_started
         for sha, branch in sequential:
-            rows = active[branch]
-            if (args.lane == "publication" and args.publication_workers > 1
-                    and independent_queue_syncs(branch, rows, known_pending)):
-                # Separate executors and private response-store refs; the
-                # shared response ref arbitrates each atomic push via CAS.
-                # No other publication branch visit overlaps this cohort.
-                print(f"Parallel fenced queue syncs: {len(rows)} requests, "
-                      f"{args.publication_workers} workers", flush=True)
-                with concurrent.futures.ThreadPoolExecutor(max_workers=args.publication_workers) as pool:
-                    futures = [pool.submit(visit, executor(args), sha, branch, [row]) for row in rows]
-                    for future in futures:
-                        collect(future.result())
-                ex.store.refresh()
-            else:
-                collect(visit(ex, sha, branch))
+            visit_sequential(sha, branch)
         processing_seconds += time.monotonic() - processing_started
         # A no-work pass exits immediately; no idle polling, and no retry loop on a failing branch.
         if failed or skipped or sum(statuses.values()) == before:
@@ -688,6 +702,7 @@ def cmd_sweep(args):
     diagnostics = {"requestTreeReads": tree_reads, "inactiveBranchSkips": inactive_skips,
                    "otherLaneBranchSkips": other_lane_skips, "branchVisits": visited,
                    "lightweightClaimPromotions": lightweight_promotions,
+                   "priorityQueueSyncPromotions": priority_sync_promotions,
                    "expensiveBranchBypasses": expensive_bypasses,
                    "claimSchedulingSeconds": round(scheduling_seconds, 2),
                    "inventorySeconds": round(inventory_seconds, 2),
