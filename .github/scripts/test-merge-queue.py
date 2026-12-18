@@ -608,7 +608,16 @@ class FakeGitHub:
             self.refs.add(body["ref"].removeprefix("refs/"))
             return {}
         if path.startswith("/actions/workflows/"):
-            return {"total_count": 0, "workflow_runs": self.factory_runs}
+            # Routing strips query parameters from path; use the original URL
+            # to simulate GitHub's branch, event and status filters.
+            if q.FACTORY_WAKE_FILTER in path_query:
+                runs = [r for r in self.factory_runs
+                        if r.get("event") == "workflow_dispatch" and r.get("head_branch") == "main"]
+                if "&status=" in path_query:
+                    status = path_query.split("&status=", 1)[1].split("&", 1)[0]
+                    runs = [r for r in runs if r.get("status") == status]
+                return {"total_count": len(runs), "workflow_runs": runs[:1]}
+            return {"total_count": len(self.factory_runs), "workflow_runs": self.factory_runs[:1]}
         raise AssertionError(f"unexpected {method} {path}")
 
     def graphql(self, query, variables):
@@ -923,7 +932,7 @@ class QueueSimulation(unittest.TestCase):
         self.assertTrue(q.REQUEST_ID.fullmatch(filed["requestId"]))
         self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
         self.assertIn(("POST", f"/actions/workflows/{q.FACTORY_WORKFLOW}/dispatches",
-                       {"ref": "main", "inputs": {"mode": "serialized"}}),
+                       {"ref": "main", "inputs": {"mode": "publication"}}),
                       [tuple(call[:3]) for call in self.gh.calls])
         # A second sweep files nothing new while the request is pending.
         self.sweep()
@@ -1212,10 +1221,20 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(self.gh.updates(), [])  # the publication at the head of the queue holds syncs
         # 20 minutes later, a Factory run started 5 minutes ago: no re-dispatch yet.
         q.now = lambda: NOW + datetime.timedelta(minutes=20)
-        self.gh.factory_runs = [{"created_at": "2026-12-14T12:15:00Z"}]
+        recent = {"created_at": "2026-12-14T12:15:00Z", "event": "workflow_dispatch",
+                  "head_branch": "main", "status": "completed"}
+        self.gh.factory_runs = [recent]
         self.sweep()
         self.assertEqual(len(self.gh.dispatches(q.FACTORY_WORKFLOW)), 1)
-        self.gh.factory_runs = [{"created_at": "2026-12-14T11:00:00Z"}]
+        # An older pending explicit wake must still suppress another dispatch.
+        recent.update(created_at="2026-12-14T11:00:00Z", status="pending")
+        self.sweep()
+        self.assertEqual(len(self.gh.dispatches(q.FACTORY_WORKFLOW)), 1)
+        recent["status"] = "completed"
+        # Continuous unrelated agent activity must not suppress a lost wake.
+        self.gh.factory_runs.insert(0, {"created_at": "2026-12-14T12:19:00Z",
+                                       "event": "push", "head_branch": "legal-factory/requests/agent",
+                                       "status": "in_progress"})
         self.sweep()
         self.assertEqual(len(self.gh.dispatches(q.FACTORY_WORKFLOW)), 2)
         # Never answered: blocked after the limit, and the next PR is synchronized.
