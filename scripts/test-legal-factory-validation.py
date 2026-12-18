@@ -563,11 +563,21 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("needs.route.outputs.serialized != '0'", serialized["if"])
         self.assertIn("github.event_name != 'push'", serialized["if"])
         self.assertIn("!cancelled()", serialized["if"])
-        for job in (serialized, read_only):
+        for job in (serialized, read_only, jobs["publish"]):
             checkout = job["steps"][0]
             self.assertEqual(checkout["with"]["ref"], "${{ github.event.repository.default_branch }}")
-            self.assertEqual(checkout["with"]["filter"], "blob:none")
+            # Sparse checkout selects blob:none internally in actions/checkout.
+            self.assertEqual(checkout["with"]["sparse-checkout"], "scripts")
+            self.assertNotIn("filter", checkout["with"])
+            self.assertEqual(checkout["with"]["fetch-depth"], 0)
             self.assertEqual(sum("actions/checkout@" in step.get("uses", "") for step in job["steps"]), 1)
+            materialize = next(step for step in job["steps"] if "git sparse-checkout disable" in step.get("run", ""))
+            self.assertIn('test "$before" = "$(git rev-parse HEAD)"', materialize["run"])
+            self.assertLess(job["steps"].index(materialize),
+                            next(i for i, step in enumerate(job["steps"]) if "Ensure PDF" in step.get("name", "")))
+        materialize_read = next(step for step in read_only["steps"] if "git sparse-checkout disable" in step.get("run", ""))
+        self.assertIn("git sparse-checkout set scripts docs/legal-knowledge/propositions", materialize_read["run"])
+        self.assertIn("steps.pending.outputs.read_only != '0'", materialize_read["if"])
         pending = next(step for step in read_only["steps"] if step.get("id") == "pending")
         self.assertTrue(pending["continue-on-error"])
         self.assertIn('pending --branch "$REQUEST_BRANCH"', pending["run"])
@@ -580,6 +590,25 @@ class WorkflowTest(unittest.TestCase):
         self.assertNotIn("sweep", json.dumps(read_only))
         self.assertIn("--lane serialized", json.dumps(serialized))
         self.assertIn("sweep --first", json.dumps(serialized))
+
+    def test_publication_dispatch_does_not_enter_claim_writer(self):
+        wf = self.load("legal-factory-requests.yml")
+        triggers = wf.get("on", wf.get(True))
+        mode = triggers["workflow_dispatch"]["inputs"]["mode"]
+        self.assertEqual(mode["default"], "recovery")
+        self.assertEqual(mode["options"], ["recovery", "serialized", "publication"])
+        jobs = wf["jobs"]
+        self.assertEqual(jobs["route"]["if"], "github.event_name == 'push' && github.event.deleted != true")
+        self.assertIn("github.event_name != 'workflow_dispatch' || inputs.mode != 'publication'",
+                      jobs["execute"]["if"])
+        self.assertEqual(jobs["publish"]["needs"], ["route", "execute"])
+        self.assertIn("always() && !cancelled()", jobs["publish"]["if"])
+        self.assertIn("github.event_name != 'push'", jobs["publish"]["if"])
+        answer = next(step for step in jobs["publish"]["steps"] if step.get("name") == "Answer requests")
+        self.assertIn('[ "$MODE" = serialized ] || [ "$MODE" = publication ]', answer["run"])
+        self.assertIn("--first legal-factory/requests/flie-merge-queue --drain-passes 3", answer["run"])
+        self.assertEqual(jobs["publish"]["concurrency"]["group"], "legal-factory-publications")
+        self.assertFalse(jobs["publish"]["concurrency"]["cancel-in-progress"])
 
     def test_lr7_pipeline_is_one_workflow(self):
         names = {p.name for p in (HERE.parent / ".github/workflows").glob("*.yml")}

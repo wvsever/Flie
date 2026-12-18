@@ -205,6 +205,77 @@ class BatchTests(unittest.TestCase):
             self.assertEqual(choose.call_count, 2)
             start.assert_not_called()
 
+    def pending_sync_poll_fixture(self):
+        prs = [source(i, format(i, "040x"), f"legal-factory/publish/fr-{i}")
+               for i in range(1, 5)]
+        clock = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(p.get("labels", [])), main_sha=lambda: BASE,
+                            notice=Mock(), now=Mock(return_value=clock), api=Mock(),
+                            FACTORY_BRANCH="requests", FACTORY_RESPONSES="responses",
+                            publication_id=lambda ref: ref.rsplit("/", 1)[-1],
+                            sync_request_id=lambda publication, head, base: publication + head + base)
+        batch.remember_pending_sync_poll(q, prs, BASE, prs)
+        ids = frozenset(q._batch_sync_poll_hint[2])
+        q.factory_file_inventory = Mock(side_effect=lambda ref, directory:
+                                       ids if ref == q.FACTORY_BRANCH else frozenset())
+        return q, prs, clock, ids
+
+    def test_all_stale_batch_polls_inventory_without_admission_or_writes(self):
+        q, prs, clock, ids = self.pending_sync_poll_fixture()
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=None) as choose, \
+                patch.object(batch, "prepare", return_value="busy") as prepare:
+            for i in range(batch.SYNC_POLL_MAX_SKIPS):
+                q.now.return_value = clock + datetime.timedelta(seconds=20 * (i + 1))
+                self.assertEqual(batch.step(q, "owner", "token", 6), "preparing")
+            choose.assert_not_called()
+            prepare.assert_not_called()
+            q.api.assert_not_called()
+            self.assertEqual(q.factory_file_inventory.call_count, 2 * batch.SYNC_POLL_MAX_SKIPS)
+            self.assertEqual(batch.step(q, "owner", "token", 6), "preparing")
+            choose.assert_called_once()
+            prepare.assert_called_once()
+
+    def test_pending_sync_hint_invalidates_on_response_or_queue_changes(self):
+        for reason in ("answer", "missing", "priority", "head", "new", "base", "age", "inventory_error"):
+            with self.subTest(reason=reason):
+                q, prs, clock, ids = self.pending_sync_poll_fixture()
+                base = BASE
+                if reason == "answer":
+                    q.factory_file_inventory.side_effect = lambda ref, directory: (
+                        ids if ref == q.FACTORY_BRANCH else {next(iter(ids))})
+                elif reason == "missing":
+                    q.factory_file_inventory.side_effect = None
+                    q.factory_file_inventory.return_value = frozenset()
+                elif reason == "priority":
+                    prs[0]["labels"] = ["queue:priority"]
+                elif reason == "head":
+                    prs[0]["head"]["sha"] = B
+                elif reason == "new":
+                    prs.append(source(5))
+                elif reason == "base":
+                    base = OLD
+                elif reason == "age":
+                    q.now.return_value = clock + datetime.timedelta(seconds=batch.SYNC_POLL_MAX_SECONDS)
+                else:
+                    q.factory_file_inventory.side_effect = ValueError("truncated")
+                self.assertFalse(batch.pending_sync_poll(q, prs, base))
+                self.assertIsNone(q._batch_sync_poll_hint)
+                q.api.assert_not_called()
+
+    def test_pending_sync_hint_never_overrides_reservation(self):
+        for kwargs in ({"allow_prepare": False}, {"reserved": (1, A, BASE)}):
+            q, prs, clock, ids = self.pending_sync_poll_fixture()
+            with patch.object(batch, "group_pr", return_value=False), \
+                    patch.object(batch, "choose", return_value=None) as choose, \
+                    patch.object(batch, "prepare") as prepare:
+                self.assertEqual(batch.step(q, "owner", "token", 6, **kwargs), "fallback")
+            choose.assert_called_once()
+            prepare.assert_not_called()
+            q.factory_file_inventory.assert_not_called()
+            self.assertIsNone(q._batch_sync_poll_hint)
+
     def test_reserved_attempt_never_prepares_or_uses_a_different_base(self):
         prs = [source(1, A), source(2, B)]
         q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
@@ -635,6 +706,7 @@ class BatchTests(unittest.TestCase):
         clock = datetime.datetime(2026, 12, 15, 12, tzinfo=datetime.timezone.utc)
         q = SimpleNamespace(
             FACTORY_BRANCH="requests", FACTORY_RESPONSES="responses", FACTORY_WORKFLOW="factory.yml",
+            FACTORY_WAKE_FILTER="branch=main&event=workflow_dispatch",
             factory_busy=Mock(return_value=False),
             base64=base64, now=lambda: clock, parse_time=datetime.datetime.fromisoformat,
             main_sha=lambda: BASE, notice=Mock(), publication_id=lambda ref: ref.split("/")[-1],
@@ -646,8 +718,14 @@ class BatchTests(unittest.TestCase):
         def api(method, path, body=None):
             if method == "PUT":
                 stored[(path.removeprefix("/contents/"), q.FACTORY_BRANCH)] = base64.b64decode(body["content"])
-            if method == "GET" and path.endswith("/runs?per_page=1"):
-                return {"workflow_runs": runs}
+            if method == "GET" and path == f"/git/ref/heads/{q.FACTORY_BRANCH}":
+                return {"object": {"sha": BASE}}
+            if method == "GET":
+                self.assertEqual(path, f"/actions/workflows/{q.FACTORY_WORKFLOW}/runs?"
+                                       f"{q.FACTORY_WAKE_FILTER}&per_page=1")
+                return {"workflow_runs": [r for r in runs
+                                          if r.get("event") == "workflow_dispatch"
+                                          and r.get("head_branch") == "main"][:1]}
             return {}
         q.api = Mock(side_effect=api)
         prs = [source(1, A, "legal-factory/publish/fr-a"), source(2, B, "legal-factory/publish/fr-b")]
@@ -658,8 +736,10 @@ class BatchTests(unittest.TestCase):
             request = json.loads(base64.b64decode(call.args[2]["content"]))
             self.assertEqual(request["parameters"]["expectedHead"], pr["head"]["sha"])
             self.assertEqual(request["parameters"]["expectedBase"], BASE)
-        self.assertEqual(sum(c.args[0] == "POST" and c.args[1].endswith("/dispatches")
-                             for c in q.api.call_args_list), 1)
+        dispatches = [c for c in q.api.call_args_list
+                      if c.args[0] == "POST" and c.args[1].endswith("/dispatches")]
+        self.assertEqual(len(dispatches), 1)
+        self.assertEqual(dispatches[0].args[2], {"ref": "main", "inputs": {"mode": "publication"}})
         q.api.reset_mock()
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         q.api.assert_not_called()
@@ -668,7 +748,8 @@ class BatchTests(unittest.TestCase):
         # A fresh worker must recover the wake-up, not rewrite the requests.
         clock += datetime.timedelta(seconds=batch.SYNC_WAKE_GRACE_SECONDS)
         del q._batch_sync_wake_attempt
-        runs.append({"status": "in_progress", "created_at": clock.isoformat()})
+        runs.append({"status": "in_progress", "created_at": clock.isoformat(),
+                     "event": "workflow_dispatch", "head_branch": "main"})
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
         runs[0]["status"] = "completed"
@@ -679,9 +760,12 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
         q.factory_busy.return_value = False
+        runs.append({"status": "in_progress", "created_at": clock.isoformat(),
+                     "event": "push", "head_branch": "legal-factory/requests/agent"})
         q.api.reset_mock()
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         self.assertEqual([c.args[0] for c in q.api.call_args_list], ["GET", "POST"])
+        self.assertEqual(q.api.call_args_list[-1].args[2], {"ref": "main", "inputs": {"mode": "publication"}})
         q.api.reset_mock()
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         q.api.assert_not_called()

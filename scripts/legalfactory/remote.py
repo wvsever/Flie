@@ -296,6 +296,7 @@ class Executor:
         self.ledger_factory, self.store = ledger_factory, store
         self._snapshot_fn = snapshot
         self._snapshots = {}
+        self._member_digests = {}
         self._remediation_reports = improvement.RunReports()
         self._staged_cache = {}
         self._assessment_context = None
@@ -463,6 +464,35 @@ class Executor:
     def current_digests(self):
         return {i: r["digest"] for i, r in self.snapshot(False)["records"].items()}
 
+    def member_digests(self, ids):
+        """Only requested canonical proposition files on the pinned main checkout.
+        Reuse the full projection when already available (or injected by a test/client).
+        A misnamed record fails closed; this is a digest lookup, not legal eligibility."""
+        ids = list(ids)
+        if self._snapshot_fn is not None or False in self._snapshots:
+            records = self.snapshot(False)["records"]
+            return {i: records[i]["digest"] if i in records else None for i in ids}
+        review = queue.review_module()
+        for pid in ids:
+            if not isinstance(pid, str) or not protocol.PROP_ID.fullmatch(pid):
+                raise ValueError("invalid proposition identifier")
+            if pid in self._member_digests:
+                continue
+            path = self.root / queue.PROP_DIR / f"{pid}.json"
+            if not path.is_file():
+                self._member_digests[pid] = None
+                continue
+            record = review.read(path)
+            if record["id"] != pid:
+                raise claims.LedgerError(f"misnamed proposition file for {pid}; cannot bind its digest")
+            self._member_digests[pid] = review.proposition_digest(record)
+        return {i: self._member_digests[i] for i in ids}
+
+    def member_base_commit(self):
+        if self._snapshot_fn is not None or False in self._snapshots:
+            return self.snapshot(False)["baseCommit"]
+        return queue.base_commit(self.root)
+
     def stored_json(self, request_id, name):
         raw = self.store.read(response_file(request_id, name))
         return json.loads(raw) if raw is not None else None
@@ -570,16 +600,16 @@ def op_packages_define(ex, request, given):
     """A package for explicit IDs (a follow-up or spot check of records that are no longer queued), with the same
     identity rule as legal-review-package.py --scope (pilot.package_id, protocol 1.1.0)."""
     p = params(given, required={"propositionIds": PROP_IDS}, optional={"label": pattern(LABEL, "a short label")})
-    records = ex.snapshot(False)["records"]
-    missing = [i for i in p["propositionIds"] if i not in records]
+    digests = ex.member_digests(p["propositionIds"])
+    missing = [i for i in p["propositionIds"] if digests[i] is None]
     if missing:
         raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown propositions: {', '.join(missing)}")
     package_scope = "remote:" + p.get("label", "follow-up")
-    members = [{"id": i, "digest": records[i]["digest"]} for i in sorted(p["propositionIds"])]
+    members = [{"id": i, "digest": digests[i]} for i in sorted(p["propositionIds"])]
     version = protocol.CURRENT_PROTOCOL_VERSION
     package = {"packageId": pilot.package_id(package_scope, [(m["id"], m["digest"]) for m in members], version),
                "scope": package_scope, "protocolVersion": version, "members": members, "size": len(members),
-               "baseCommit": ex.snapshot(False)["baseCommit"]}
+               "baseCommit": ex.member_base_commit()}
     return {"package": package}, {"package.json": dumps(package)}
 
 
@@ -764,7 +794,10 @@ def op_claim(ex, request, given):
     if again:
         return again, {}
     package = ex.find_package(request, p)
-    current = ex.current_digests()
+    # Ordinary explicit packages need only their member digests. Specialized
+    # packages retain the existing full projection and acquisition-time checks.
+    ordinary = package.get("scope", "").startswith("remote:")
+    current = (ex.member_digests(m["id"] for m in package["members"]) if ordinary else ex.current_digests())
     changed = sorted(m["id"] for m in package["members"] if current.get(m["id"]) != results_mod.member_digest(m))
     if changed:
         raise Refusal("STALE", "PACKAGE_STALE", f"{len(changed)} member digest(s) changed since the package was built; "
@@ -817,7 +850,7 @@ def op_claim(ex, request, given):
                 package.get("findingTargets") != improvement.finding_targets(recheck["items"])):
             raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records and finding scope",
                           {"items": recheck["items"]})
-    base = ex.snapshot(False)["baseCommit"]
+    base = ex.member_base_commit() if ordinary else ex.snapshot(False)["baseCommit"]
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
     view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
     return {"revision": revision, "fence": led.last_fence, "claim": view,
@@ -1236,9 +1269,8 @@ def op_validate_propositions(ex, request, given):
 
 def op_validate_digests(ex, request, given):
     p = params(given, required={"propositionIds": PROP_IDS_50})
-    records = ex.snapshot(False)["records"]
-    return {"digests": {i: records[i]["digest"] if i in records else None for i in p["propositionIds"]},
-            "digestVersion": protocol.DIGEST_VERSION, "baseCommit": ex.snapshot(False)["baseCommit"]}, {}
+    return {"digests": ex.member_digests(p["propositionIds"]),
+            "digestVersion": protocol.DIGEST_VERSION, "baseCommit": ex.member_base_commit()}, {}
 
 
 def op_validate_results(ex, request, given):
@@ -1975,7 +2007,11 @@ def default_publish_checks(ex, worktree, base_ref):
                 run_check(ex, worktree, "navigation index", "legal-factory.py", "navindex", "--check")]
 
     def semantic():
-        return [run_check(ex, worktree, "evidence", "legal-review.py", "check", "--blind"),
+        # The authoritative validator still checks all records and recomputes
+        # exact input keys, global inventory and temporal diagnostics. Reuse
+        # only successful per-record receipts, never whole publication verdicts.
+        return [run_check(ex, worktree, "evidence", "legal-review.py", "check", "--blind",
+                          "--validation-cache", queue.EVIDENCE_CACHE),
                 assessment_check(ex, worktree)]
 
     if not _PUBLICATION_CHECK_SLOT.acquire(blocking=False):
@@ -1997,6 +2033,55 @@ def assessment_check(ex, worktree):
 
 
 EXTRACTION_CACHE = ".cache/legal-index"
+_EVIDENCE_RECEIPT_LOCK = threading.Lock()
+
+
+def retain_evidence_receipts(root, worktree):
+    """Merge successful exact-input validation receipts from a private worktree.
+
+    Each publisher validates against its own copy; do not share a writable cache
+    between concurrent check subprocesses. Retain only canonical receipt pairs
+    and replace the runner's cache atomically. A receipt for an older record or
+    toolchain can only cause a miss, because the authoritative validator
+    recomputes the complete key on each read. Cache errors are non-authoritative.
+    """
+    source = pathlib.Path(worktree) / queue.EVIDENCE_CACHE
+    target = pathlib.Path(root) / queue.EVIDENCE_CACHE
+
+    def read_receipts(path):
+        try:
+            if path.is_symlink() or not path.is_file():
+                return {}
+            data = json.loads(path.read_bytes())
+            if not isinstance(data, dict):
+                return {}
+            return {pid: key for pid, key in data.items()
+                    if protocol.PROP_ID.fullmatch(pid) and isinstance(key, str)
+                    and re.fullmatch(r"[a-f0-9]{64}", key)}
+        except (OSError, ValueError, TypeError):
+            return {}
+
+    fresh = read_receipts(source)
+    if not fresh:
+        return
+    with _EVIDENCE_RECEIPT_LOCK:
+        previous = read_receipts(target)
+        merged = {**previous, **fresh}
+        if merged == previous:
+            return
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".evidence-receipts-",
+                                             delete=False) as out:
+                temp = pathlib.Path(out.name)
+                try:
+                    out.write(json.dumps(merged, sort_keys=True).encode())
+                    out.flush()
+                    temp.replace(target)
+                finally:
+                    temp.unlink(missing_ok=True)
+        except OSError:
+            pass  # never turn a valid publication into a failure for a cache
 
 
 def share_extraction_cache(root, worktree):
@@ -2191,6 +2276,7 @@ def op_publish_prepare(ex, request, given):
         if not ok:
             raise Refusal("FAILED", "PUBLICATION_CHECKS_FAILED", "deterministic checks failed; nothing was pushed",
                           summary)
+        retain_evidence_receipts(ex.root, wt)
         sessions = sorted({json.loads(raw)["actor"]["sessionId"] for _, _, raw, _ in staged}
                           | {json.loads(blob)["reviewerSession"] for _, _, blob in temporal})
         title = p.get("title") or f"Legal factory: publish {len(staged)} result(s) and {len(temporal)} temporal attestation(s)"
@@ -2249,11 +2335,14 @@ def op_publish_sync(ex, request, given):
     actual_base = remote_branch_tip(ex, ex.main_ref)
     if actual_base is None:
         raise claims.LedgerError("main not available for publication sync")
+    # Reject stale fenced work before fetching objects or creating a worktree.
+    if bound and actual_base != p["expectedBase"]:
+        raise Refusal("STALE", "SYNC_BASE_CHANGED", "main no longer matches the batch base; nothing was pushed")
+    if bound and head != p["expectedHead"]:
+        raise Refusal("STALE", "SYNC_HEAD_CHANGED", "publication head no longer matches; nothing was pushed")
     # Pin both objects rather than shared remote-tracking refs.
     ex.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ex.remote, actual_base, head)
     base_ref = actual_base
-    if bound and actual_base != p["expectedBase"]:
-        raise Refusal("STALE", "SYNC_BASE_CHANGED", "main no longer matches the batch base; nothing was pushed")
     with Worktree(ex, head) as wt:
         before = ex.git("rev-parse", "HEAD", cwd=wt)
         if bound and before != p["expectedHead"]:
@@ -2287,6 +2376,7 @@ def op_publish_sync(ex, request, given):
         if not all(c["exitCode"] == 0 for c in steps + checks):
             raise Refusal("FAILED", "PUBLICATION_CHECKS_FAILED", "checks failed after the merge; nothing was pushed",
                           {"checks": checks, "steps": steps})
+        retain_evidence_receipts(ex.root, wt)
         if regenerated:
             ex.git("add", "--", *regenerated, cwd=wt)
             ex.git("commit", "--quiet", "--no-verify", "-m", "Regenerate the proposition navigation index", cwd=wt)
@@ -2479,7 +2569,7 @@ READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
 
 # Only explicitly audited handlers that never need PDF extraction or evidence caches.
-LIGHTWEIGHT_READ_ONLY = frozenset({"packages.define", "claims.status"})
+LIGHTWEIGHT_READ_ONLY = frozenset({"packages.define", "claims.status", "validate.digests"})
 
 
 def lightweight_read_only(raw):

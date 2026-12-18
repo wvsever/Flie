@@ -31,9 +31,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Full recovery or a serialized merge-queue wake-up
+        description: Full recovery, legacy serialized wake-up, or publication-only wake-up
         type: choice
-        options: [recovery, serialized]
+        options: [recovery, serialized, publication]
         default: recovery
 
 permissions:
@@ -61,7 +61,7 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0 # request branch validation needs the merge base
-          filter: blob:none
+          sparse-checkout: scripts # checkout uses a blob-less fetch for sparse mode
       - name: Count unanswered requests of both lanes on the pushed branch
         id: pending
         # A failed classification must not silently skip work: missing outputs fall back to both lanes.
@@ -70,6 +70,20 @@ jobs:
           REQUEST_BRANCH: ${{ github.ref_name }}
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
         run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" pending --branch "$REQUEST_BRANCH" --capabilities
+
+      - name: Materialize the pinned corpus only when read-only work exists
+        if: steps.pending.outcome != 'success' || steps.pending.outputs.read_only != '0'
+        env:
+          NEEDS_EVIDENCE: ${{ steps.pending.outputs.read_only_needs_evidence }}
+          CLASSIFIED_COMMIT: ${{ steps.pending.outputs.request_commit }}
+        run: |
+          before=$(git rev-parse HEAD)
+          if [ "$NEEDS_EVIDENCE" = 0 ] && [ -n "$CLASSIFIED_COMMIT" ]; then
+            git sparse-checkout set scripts docs/legal-knowledge/propositions
+          else
+            git sparse-checkout disable
+          fi
+          test "$before" = "$(git rev-parse HEAD)"
 
       - name: Ensure PDF text extractor is available
         if: steps.pending.outcome != 'success' || (steps.pending.outputs.read_only != '0' && steps.pending.outputs.read_only_needs_evidence != '0')
@@ -109,7 +123,7 @@ jobs:
           if [ "$NEEDS_EVIDENCE" = 0 ] && [ -n "$CLASSIFIED_COMMIT" ]; then
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only process --branch "$REQUEST_BRANCH" --commit "$CLASSIFIED_COMMIT"
           else
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only process --branch "$REQUEST_BRANCH"
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only process --branch "$REQUEST_BRANCH" --drain-passes 3
           fi
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
@@ -140,9 +154,11 @@ jobs:
   execute:
     name: Answer legal factory requests
     needs: route
-    # Scheduled/manual recovery is unconditional. A read-only push must not enter the global mutation queue.
+    # Recovery and legacy dispatches keep their original semantics. A publication-only
+    # wake-up must not reserve a runner or wait for the global claim/submission group.
     if: >-
       always() && !cancelled() &&
+      (github.event_name != 'workflow_dispatch' || inputs.mode != 'publication') &&
       (github.event_name != 'push' || (github.event.deleted != true &&
       (needs.route.result != 'success' || needs.route.outputs.serialized != '0')))
     runs-on: ubuntu-24.04
@@ -159,8 +175,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.repository.default_branch }}
-          fetch-depth: 0 # the branch check needs the merge base; blob-less to keep the clone small
-          filter: blob:none
+          fetch-depth: 0 # the branch check needs the merge base
+          sparse-checkout: scripts # defer full corpus until preflight confirms work
 
       - name: Check for unanswered state-changing requests
         id: pending
@@ -169,6 +185,13 @@ jobs:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
           REQUEST_BRANCH: ${{ github.ref_name }}
         run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized pending --any --first "$REQUEST_BRANCH"
+
+      - name: Materialize the pinned corpus for state-changing work
+        if: (github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0'
+        run: |
+          before=$(git rev-parse HEAD)
+          git sparse-checkout disable
+          test "$before" = "$(git rev-parse HEAD)"
 
       - name: Ensure PDF text extractor is available
         if: (github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0'
@@ -245,8 +268,9 @@ jobs:
   publish:
     name: Prepare and synchronize legal publications
     needs: [route, execute]
-    # A mixed push waits for its own submission worker, but a publication-only push does not
-    # join the claim queue. Recovery runs cover cancelled and older workflow definitions.
+    # A mixed push waits for its own submission worker. A publication-only dispatch skips
+    # execute entirely; always() admits it despite the skipped dependency. The existing
+    # publication writer sweeps durable requests and coalesces pending workers.
     if: >-
       always() && !cancelled() &&
       (github.event_name != 'push' || (github.event.deleted != true &&
@@ -264,8 +288,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.repository.default_branch }}
-          fetch-depth: 0 # the branch check needs the merge base; blob-less to keep the clone small
-          filter: blob:none
+          fetch-depth: 0 # the branch check needs the merge base
+          sparse-checkout: scripts # defer full corpus until preflight confirms work
 
       - name: Check for unanswered publication requests
         id: pending
@@ -273,6 +297,13 @@ jobs:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
           REQUEST_BRANCH: ${{ github.ref_name }}
         run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication pending --any --first "$REQUEST_BRANCH"
+
+      - name: Materialize the pinned corpus for publication
+        if: steps.pending.outputs.pending != '0'
+        run: |
+          before=$(git rev-parse HEAD)
+          git sparse-checkout disable
+          test "$before" = "$(git rev-parse HEAD)"
 
       - name: Set up Node.js for the JSON formatter
         if: steps.pending.outputs.pending != '0'
@@ -315,7 +346,7 @@ jobs:
         run: |
           if [ "$EVENT" = push ]; then
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first "$REQUEST_BRANCH" --drain-passes 3
-          elif [ "$MODE" = serialized ]; then
+          elif [ "$MODE" = serialized ] || [ "$MODE" = publication ]; then
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3

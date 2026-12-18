@@ -15,6 +15,7 @@ import argparse
 import collections
 import concurrent.futures
 import datetime
+import heapq
 import json
 import os
 import pathlib
@@ -142,21 +143,34 @@ def request_dependencies(raw):
 
 
 def dependency_order(rows):
-    """Stable topological ordering for dependencies submitted together. Cycles retain the normal refusal
-    behaviour rather than creating a permanently deferred request."""
-    ids = {path.rsplit("/", 1)[1][:-5] for _, path, _ in rows}
-    remaining = list(rows)
-    completed = set()
+    """Stable topological ordering with one dependency parse per row.
+    Preserve the original first-ready-row ordering and cycle/refusal semantics,
+    including duplicate IDs that can occur across request branches."""
+    keys = [path.rsplit("/", 1)[1][:-5] for _, path, _ in rows]
+    ids = set(keys)
+    dependencies = [request_dependencies(raw) & ids for _, _, raw in rows]
+    waiting = collections.defaultdict(list)
+    for i, deps in enumerate(dependencies):
+        for dep in deps:
+            waiting[dep].append(i)
+    outstanding = [len(deps) for deps in dependencies]
+    ready = [i for i, count in enumerate(outstanding) if not count]
+    heapq.heapify(ready)
+    completed, emitted = set(), set()
     ordered = []
-    while remaining:
-        for i, row in enumerate(remaining):
-            if (request_dependencies(row[2]) & ids) <= completed:
-                ordered.append(remaining.pop(i))
-                completed.add(row[1].rsplit("/", 1)[1][:-5])
-                break
-        else:
-            return ordered + remaining, {row[1].rsplit("/", 1)[1][:-5] for row in remaining}
-    return ordered, set()
+    while ready:
+        i = heapq.heappop(ready)
+        emitted.add(i)
+        ordered.append(rows[i])
+        rid = keys[i]
+        if rid not in completed:
+            completed.add(rid)
+            for dependent in waiting.pop(rid, ()):
+                outstanding[dependent] -= 1
+                if not outstanding[dependent]:
+                    heapq.heappush(ready, dependent)
+    remaining = [row for i, row in enumerate(rows) if i not in emitted]
+    return ordered + remaining, {keys[i] for i in range(len(rows)) if i not in emitted}
 
 
 
@@ -227,8 +241,15 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
             ex.store.refresh()
         dependencies = request_dependencies(raw) & pending_ids
         if name[:-5] not in cycles and not problem and dependencies:
-            ex.store.refresh()
-            if any(not ex.store.exists(remote.response_path(rid)) for rid in dependencies):
+            paths = {remote.response_path(rid) for rid in dependencies}
+            # Responses are immutable. An already observed complete dependency
+            # set needs no additional fetch; a missing response gets one fresh
+            # check before deferral. Publication already refreshed above.
+            present = ex.store.existing_paths(paths)
+            if present != paths and kind != "publication":
+                ex.store.refresh()
+                present = ex.store.existing_paths(paths)
+            if present != paths:
                 print(f"{name[:-5]}: deferred until its pending request dependencies are answered")
                 if deferred is not None:
                     deferred.add(branch)
@@ -262,20 +283,28 @@ def request_heads(args):
             for sha, ref in (row.split(" ", 1) for row in rows) if ref.startswith(prefix)]
 
 
+def fetch_request_tip(args, branch):
+    """Fetch one exact branch in one remote round trip. A genuinely absent ref
+    is empty; transport/permission failures must never masquerade as no work."""
+    if not branch.startswith(remote.REQUEST_PREFIX) or not remote.SESSION.fullmatch(branch[len(remote.REQUEST_PREFIX):]):
+        raise SystemExit("bad request branch")
+    ref = f"refs/heads/{branch}"
+    tracking = f"refs/remotes/{args.remote}/{branch}"
+    done = subprocess.run(["git", "fetch", "--quiet", "--no-tags", "--no-write-fetch-head",
+                           args.remote, f"+{ref}:{tracking}"], cwd=ROOT, capture_output=True, env=git_env())
+    if done.returncode:
+        err = done.stderr.decode(errors="replace")
+        if f"couldn't find remote ref {ref}" in err:
+            return None
+        raise claims.LedgerError(f"request branch fetch failed: {err.strip()[:300]}")
+    return git("rev-parse", tracking).strip()
+
+
 def selected_heads(args):
     if not args.branch:
         return request_heads(args)
-    branch = args.branch
-    if not branch.startswith(remote.REQUEST_PREFIX) or not remote.SESSION.fullmatch(branch[len(remote.REQUEST_PREFIX):]):
-        raise SystemExit("bad request branch")
-    # Keep branch-local routing cheap and preserve the empty result if a branch has disappeared.
-    ref = f"refs/heads/{branch}"
-    heads = git("ls-remote", "--heads", args.remote, ref).splitlines()
-    if not heads:
-        return []
-    tracking = f"refs/remotes/{args.remote}/{branch}"
-    git("fetch", "--quiet", "--no-tags", args.remote, f"+{ref}:{tracking}")
-    return [(git("rev-parse", tracking).strip(), branch)]
+    tip = fetch_request_tip(args, args.branch)
+    return [(tip, args.branch)] if tip else []
 
 
 def step_summary(title, report):
@@ -287,21 +316,48 @@ def step_summary(title, report):
 
 
 def cmd_process(args):
+    # Only the fully prepared read-only worker may admit later branch tips.
+    # A lightweight route must remain pinned to its classified commit.
+    if args.drain_passes > 1 and (args.commit or args.lane != "read-only"):
+        raise SystemExit("process --drain-passes requires read-only lane and no pinned commit")
     main_ref = fetch_main(args)
-    git("fetch", "--quiet", "--no-tags", args.remote, f"+refs/heads/{args.branch}:refs/remotes/{args.remote}/{args.branch}")
-    commit = args.commit or git("rev-parse", f"{args.remote}/{args.branch}").strip()
-    process_branch(executor(args), args.branch, commit, main_ref, args.lane)
+    tip = fetch_request_tip(args, args.branch)
+    if tip is None:
+        return 0
+    commit = args.commit or tip
+    ex = executor(args)
+    started = time.monotonic()
+    count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+    passes, responses = 1, count
+    for _ in range(1, args.drain_passes):
+        if not count or time.monotonic() - started >= 120:
+            break
+        # The checked-out corpus stays immutable. Stop before admitting any
+        # new request on a superseded main; later workflows recover it.
+        if git("rev-parse", "HEAD").strip() != git("rev-parse", fetch_main(args)).strip():
+            break
+        tip = fetch_request_tip(args, args.branch)
+        if tip is None or tip == commit:
+            break
+        commit = tip
+        ex.store.refresh()
+        count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+        passes += 1
+        responses += count
+    if args.drain_passes > 1:
+        step_summary("Read-only branch drain", {"passes": passes, "responsesWritten": responses,
+                                                "seconds": round(time.monotonic() - started, 2)})
     return 0
 
 
-def independent_queue_syncs(branch, rows, known_pending):
+def independent_queue_syncs(branch, rows, known_pending, *, minimum=2):
     """Only independent, explicitly fenced, same-base queue syncs may overlap.
 
     Do not parallelize arbitrary sessions, mixed operations, dependent
     requests or duplicate targets. Each selected row still passes the full
     process_branch/Executor validation and atomic response/publication CAS.
     """
-    if branch != remote.REQUEST_PREFIX + "flie-merge-queue" or len(rows) < 2:
+    if branch != remote.REQUEST_PREFIX + "flie-merge-queue" or len(rows) < minimum:
         return False
     bases, targets, ids = set(), set(), set()
     try:
@@ -326,6 +382,145 @@ def independent_queue_syncs(branch, rows, known_pending):
     except (ValueError, KeyError, TypeError, AttributeError):
         return False
     return len(bases) == 1
+
+
+MAX_LIGHTWEIGHT_PROMOTIONS = 4
+
+
+def prioritize_independent_claims(ex, visits, active, known_pending, global_rows):
+    """Bounded scheduling hint for the single serialized writer.
+
+    A single ordinary explicit reviewer acquisition or lease renewal may pass
+    only a consecutive run of proven disjoint review-submission/completion
+    branches. Keep other claims, unknown or mixed work, duplicate request IDs,
+    pending dependencies and overlapping members in original order. This hint
+    never authorizes a request: process_branch still performs every check.
+    Every admitted branch is visited in this pass, with no extra arrivals
+    admitted ahead of older work.
+    """
+    if len(visits) < 2:
+        return visits, 0, 0
+    all_ids = [path.rsplit("/", 1)[1][:-5] for _, path, _ in global_rows]
+    if len(all_ids) != len(set(all_ids)):
+        return visits, 0, 0
+
+    def requests(branch):
+        rows = [row for row in active[branch] if remote.lane_of(row[2]) == "serialized"]
+        if not rows or any(request_dependencies(raw) & known_pending for _, _, raw in rows):
+            return []
+        try:
+            return [remote.validate_request(raw, path.rsplit("/", 1)[1],
+                                            branch[len(remote.REQUEST_PREFIX):])
+                    for _, path, raw in rows]
+        except (remote.Refusal, ValueError, TypeError, KeyError):
+            return []
+
+    parsed = {branch: requests(branch) for _, branch in visits}
+    if not any(len(rs) == 1 and rs[0]["operation"] in ("claims.claim", "claims.renew")
+               for rs in parsed.values()):
+        return visits, 0, 0
+    if not any(rs and all(r["operation"] in ("submit.result", "claims.complete") for r in rs)
+               and any(r["operation"] == "submit.result" for r in rs) for rs in parsed.values()):
+        return visits, 0, 0
+
+    try:
+        # One authoritative observation for scheduling only. Mutation handlers
+        # and submissions independently reread and enforce the live fence.
+        now = ex.now()
+        ledger = ex.ledger_factory().load()
+        live = {(c["session"], c["packageId"], c.get("fence")): c
+                for c in ledger["claims"] if c["state"] in claims.ACTIVE
+                and claims._parse(c["expiresAt"]) > now}
+    except Exception:
+        return visits, 0, 0
+
+    def members(claim):
+        if not claim:
+            return None
+        values = [m["id"] for m in claim["members"]]
+        if not values or len(set(values)) != len(values) or any(
+                not remote.protocol.PROP_ID.fullmatch(i) for i in values):
+            return None
+        return set(values)
+
+    def heavy_members(rs):
+        if (not rs or not any(r["operation"] == "submit.result" for r in rs)
+                or any(r["operation"] not in ("submit.result", "claims.complete") for r in rs)):
+            return None
+        out, submitted = set(), set()
+        for r in rs:
+            p = r["parameters"]
+            if r["operation"] == "submit.result":
+                result = p["result"]
+                # Improvement and specialized work are barriers, not guessed
+                # independent. A normal review stages immutable findings only.
+                if (result["phase"] not in remote.REVIEW_PHASES
+                        or result["actor"]["sessionId"] != r["sessionId"]
+                        or result.get("reviewPurpose") == "ADVERSARIAL" or p.get("propositions")):
+                    return None
+                package_id = result["packageId"]
+            else:
+                package_id = p["packageId"]
+            key = (r["sessionId"], package_id, p["fence"])
+            claim = live.get(key)
+            ids = members(claim)
+            if (not ids or claim["role"] != "REVIEWER"
+                    or claim.get("adversarialBinding") or claim.get("exclusiveTemporal")
+                    or claim.get("exclusiveSourceRecheck")
+                    or claims._parse(claim["expiresAt"]) <= now + datetime.timedelta(seconds=30)):
+                return None
+            if r["operation"] == "submit.result":
+                if set(result["assigned"]) != ids:
+                    return None
+                submitted.add(key)
+            elif key not in submitted:
+                return None
+            out.update(ids)
+        return out
+
+    def cheap_members(rs):
+        if len(rs) != 1:
+            return None
+        r = rs[0]
+        p = r["parameters"]
+        if r["operation"] == "claims.renew":
+            return members(live.get((r["sessionId"], p["packageId"], p["fence"])))
+        if r["operation"] != "claims.claim" or p.get("role") != "REVIEWER" or not p.get("queueRequestId"):
+            return None
+        earlier = ex.stored_response(p["queueRequestId"])
+        if (not earlier or earlier.get("status") != "OK" or earlier.get("operation") != "packages.define"
+                or earlier.get("sessionId") != r["sessionId"]):
+            return None
+        package = ex.find_package(r, p)
+        if not package.get("scope", "").startswith("remote:"):
+            return None
+        return members(package)
+
+    heavy = {}
+    for branch, rs in parsed.items():
+        try:
+            heavy[branch] = heavy_members(rs)
+        except Exception:
+            heavy[branch] = None  # uncertain work is an ordering barrier
+    ordered, promotions, bypassed = [], 0, 0
+    for visit in visits:
+        branch = visit[1]
+        if promotions < MAX_LIGHTWEIGHT_PROMOTIONS and ordered and heavy.get(ordered[-1][1]):
+            try:
+                ids = cheap_members(parsed[branch])
+            except Exception:
+                ids = None
+            if ids:
+                pos = len(ordered)
+                while pos and heavy.get(ordered[pos - 1][1]) and ids.isdisjoint(heavy[ordered[pos - 1][1]]):
+                    pos -= 1
+                if pos < len(ordered):
+                    promotions += 1
+                    bypassed += len(ordered) - pos
+                    ordered.insert(pos, visit)
+                    continue
+        ordered.append(visit)
+    return ordered, promotions, bypassed
 
 
 def cmd_sweep(args):
@@ -360,7 +555,8 @@ def cmd_sweep(args):
     cached_rows = {}
     passes = 0
     tree_reads = inactive_skips = other_lane_skips = visited = 0
-    inventory_seconds = processing_seconds = 0.0
+    lightweight_promotions = expensive_bypasses = priority_sync_promotions = 0
+    scheduling_seconds = inventory_seconds = processing_seconds = 0.0
     for pass_number in range(args.drain_passes):
         if pass_number:
             # Never keep a warm executor working against a known superseded corpus. Check the current
@@ -454,15 +650,7 @@ def cmd_sweep(args):
                     parallel.append((sha, branch))
                     continue
             sequential.append((sha, branch))
-        if parallel:
-            # Each worker has its own response store and pinned publication worktree.
-            # Atomic branch+response commits arbitrate overlapping submission sets.
-            with concurrent.futures.ThreadPoolExecutor(max_workers=args.publication_workers) as pool:
-                futures = [pool.submit(visit, executor(args), sha, branch) for sha, branch in parallel]
-                for future in futures:
-                    collect(future.result())
-            ex.store.refresh()
-        for sha, branch in sequential:
+        def visit_sequential(sha, branch):
             rows = active[branch]
             if (args.lane == "publication" and args.publication_workers > 1
                     and independent_queue_syncs(branch, rows, known_pending)):
@@ -478,12 +666,45 @@ def cmd_sweep(args):
                 ex.store.refresh()
             else:
                 collect(visit(ex, sha, branch))
+        # Honor an explicit merge-queue wake-up before starting the prepare pool.
+        # Only the existing narrow, fenced, dependency-free cohort may overtake;
+        # normal sweeps and mixed or ambiguous queue branches retain their order.
+        if args.lane == "publication" and args.first == remote.REQUEST_PREFIX + "flie-merge-queue":
+            for item in sequential:
+                sha, branch = item
+                if branch == args.first and independent_queue_syncs(
+                        branch, active[branch], known_pending, minimum=1):
+                    sequential.remove(item)
+                    priority_sync_promotions += len(active[branch])
+                    visit_sequential(sha, branch)
+                    break
+        if parallel:
+            # Each worker has its own response store and pinned publication worktree.
+            # Atomic branch+response commits arbitrate overlapping submission sets.
+            with concurrent.futures.ThreadPoolExecutor(max_workers=args.publication_workers) as pool:
+                futures = [pool.submit(visit, executor(args), sha, branch) for sha, branch in parallel]
+                for future in futures:
+                    collect(future.result())
+            ex.store.refresh()
+        if args.lane == "serialized":
+            scheduling_started = time.monotonic()
+            sequential, promoted, bypassed = prioritize_independent_claims(
+                ex, sequential, active, known_pending, global_rows)
+            lightweight_promotions += promoted
+            expensive_bypasses += bypassed
+            scheduling_seconds += time.monotonic() - scheduling_started
+        for sha, branch in sequential:
+            visit_sequential(sha, branch)
         processing_seconds += time.monotonic() - processing_started
         # A no-work pass exits immediately; no idle polling, and no retry loop on a failing branch.
         if failed or skipped or sum(statuses.values()) == before:
             break
     diagnostics = {"requestTreeReads": tree_reads, "inactiveBranchSkips": inactive_skips,
                    "otherLaneBranchSkips": other_lane_skips, "branchVisits": visited,
+                   "lightweightClaimPromotions": lightweight_promotions,
+                   "priorityQueueSyncPromotions": priority_sync_promotions,
+                   "expensiveBranchBypasses": expensive_bypasses,
+                   "claimSchedulingSeconds": round(scheduling_seconds, 2),
                    "inventorySeconds": round(inventory_seconds, 2),
                    "processingSeconds": round(processing_seconds, 2)}
     print("Factory sweep diagnostics: " + json.dumps(diagnostics, sort_keys=True))
@@ -509,7 +730,8 @@ def cmd_pending(args):
     A push router can classify its branch in one scan, before either execution lane is queued."""
     if args.capabilities and (not args.branch or args.any):
         raise SystemExit("--capabilities requires --branch and exact counts")
-    fetch_main(args)
+    # Classification uses request and response refs only. The actual executor
+    # independently fetches main and checks branch cleanliness before execution.
     store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
     answered = {name[:-5] for name in store.names("responses") if name.endswith(".json")}
     heads = selected_heads(args)
@@ -774,6 +996,8 @@ def main(argv=None):
     s = sub.add_parser("process")
     s.add_argument("--branch", required=True)
     s.add_argument("--commit", help="request commit (default: the branch tip)")
+    s.add_argument("--drain-passes", type=int, choices=(1, 2, 3), default=1,
+                   help="fully prepared read-only worker: admit changed branch tips while main is unchanged")
     s.set_defaults(fn=cmd_process)
     s = sub.add_parser("sweep")
     s.add_argument("--first", help="request branch to answer before the others (the branch that was pushed)")

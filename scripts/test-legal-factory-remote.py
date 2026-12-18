@@ -291,7 +291,136 @@ class RequestHealthTest(Fixture):
             self.assertEqual(len(cli.request_heads(args)), 1)
 
 
+class ClaimSchedulingTest(Fixture):
+    def schedule(self, ex, rows_by_session):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        active = {remote.REQUEST_PREFIX + session:
+                  [("", f"{remote.REQUEST_DIR}/{body['requestId']}.json", json.dumps(body).encode())
+                   for body in bodies] for session, bodies in rows_by_session}
+        visits = [("a" * 40, branch) for branch in active]
+        rows = [row for group in active.values() for row in group]
+        pending = {path.rsplit("/", 1)[1][:-5] for _, path, _ in rows}
+        order, promotions, bypassed = cli.prioritize_independent_claims(ex, visits, active, pending, rows)
+        return [branch[len(remote.REQUEST_PREFIX):] for _, branch in order], promotions, bypassed
+
+    def test_disjoint_explicit_claim_overtakes_review_submission_and_completion(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        qid, candidate = self.define(ex, [2], SESSION_B)
+        submit = self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, self.digest(1))])})
+        complete = self.request("claims.complete", {"packageId": package["packageId"], "fence": fence})
+        claim = self.request("claims.claim", {"packageId": candidate["packageId"], "role": "REVIEWER",
+                                               "queueRequestId": qid}, SESSION_B)
+        self.assertEqual(self.schedule(ex, [(SESSION_A, [submit, complete]), (SESSION_B, [claim])]),
+                         ([SESSION_B, SESSION_A], 1, 1))
+        self.assertEqual(self.send(ex, claim)["status"], "OK")
+        self.assertEqual(self.send(ex, submit)["status"], "OK")
+        self.assertEqual(self.send(ex, complete)["status"], "OK")
+
+    def test_overlap_pending_dependency_and_unknown_work_keep_original_order(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        qid, overlapping = self.define(ex, [1], SESSION_B)
+        submit = self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, self.digest(1))])})
+        claim = self.request("claims.claim", {"packageId": overlapping["packageId"], "role": "REVIEWER",
+                                               "queueRequestId": qid}, SESSION_B)
+        self.assertEqual(self.schedule(ex, [(SESSION_A, [submit]), (SESSION_B, [claim])]),
+                         ([SESSION_A, SESSION_B], 0, 0))
+        _, disjoint = self.define(ex, [2], SESSION_B)
+        pending = self.request("packages.define", {"propositionIds": [pid(2)]}, SESSION_B)
+        dependent = self.request("claims.claim", {"packageId": disjoint["packageId"], "role": "REVIEWER",
+                                                  "queueRequestId": pending["requestId"]}, SESSION_B)
+        self.assertEqual(self.schedule(ex, [(SESSION_A, [submit]), (SESSION_B, [pending, dependent])]),
+                         ([SESSION_A, SESSION_B], 0, 0))
+        other = self.request("claims.release", {"packageId": package["packageId"], "fence": fence})
+        self.assertEqual(self.schedule(ex, [(SESSION_A, [submit, other]), (SESSION_B, [claim])]),
+                         ([SESSION_A, SESSION_B], 0, 0))
+
+    def test_disjoint_renewal_is_promoted_but_near_expiry_submission_is_not(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], ttl=60)
+        other, other_fence = self.claim(ex, [2], session=SESSION_B)
+        submit = self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, self.digest(1))])})
+        renew = self.request("claims.renew", {"packageId": other["packageId"], "fence": other_fence}, SESSION_B)
+        work = [(SESSION_A, [submit]), (SESSION_B, [renew])]
+        self.assertEqual(self.schedule(ex, work), ([SESSION_B, SESSION_A], 1, 1))
+        self.clock.advance(35)
+        self.assertEqual(self.schedule(ex, work), ([SESSION_A, SESSION_B], 0, 0))
+
+    def test_scheduling_read_failure_falls_back_to_original_order(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        qid, candidate = self.define(ex, [2], SESSION_B)
+        submit = self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, self.digest(1))])})
+        claim = self.request("claims.claim", {"packageId": candidate["packageId"], "role": "REVIEWER",
+                                               "queueRequestId": qid}, SESSION_B)
+        with mock.patch.object(ex, "ledger_factory", side_effect=claims.LedgerError("transport unavailable")):
+            self.assertEqual(self.schedule(ex, [(SESSION_A, [submit]), (SESSION_B, [claim])]),
+                             ([SESSION_A, SESSION_B], 0, 0))
+
+
 class WarmSweepTest(Fixture):
+    def test_dependency_order_parses_once_and_preserves_duplicate_and_cycle_order(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        def row(rid, deps):
+            return ("", f"{remote.REQUEST_DIR}/{rid}.json",
+                    json.dumps({"parameters": {"submissionRequestIds": deps}}).encode())
+        a, b, c, d, e = ["fr-" + str(uuid.uuid4()) for _ in range(5)]
+        rows = [row(a, [b]), row(c, []), row(b, []), row(b, [c]), row(d, [e]), row(e, [d])]
+        with mock.patch.object(cli, "request_dependencies", wraps=cli.request_dependencies) as parse:
+            ordered, cycles = cli.dependency_order(rows)
+        self.assertEqual(parse.call_count, len(rows))
+        self.assertEqual(ordered, [rows[1], rows[2], rows[0], rows[3], rows[4], rows[5]])
+        self.assertEqual(cycles, {d, e})
+
+    def test_read_only_branch_drain_answers_arrival_and_reuses_executor(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        first = self.request("packages.define", {"propositionIds": [pid(1)]})
+        later = self.request("bundle.review", {"propositionIds": [pid(2)]})
+        def push(body):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request")
+            git(self.seed, "push", "origin", branch)
+        push(first)
+        ex = self.runner()
+        process = cli.process_branch
+        visits = []
+        def arriving(*args, **kwargs):
+            count = process(*args, **kwargs)
+            visits.append(args[2])
+            if len(visits) == 1:
+                push(later)
+            return count
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex) as factory, \
+                mock.patch.object(cli, "process_branch", side_effect=arriving):
+            self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch, "--drain-passes", "3"]), 0)
+            self.assertEqual(factory.call_count, 1)
+        self.assertEqual(len(visits), 2)
+        for body in (first, later):
+            self.assertTrue(ex.store.exists(remote.response_path(body["requestId"])))
+
+    def test_pinned_or_state_changing_worker_cannot_drain_new_tips(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        for lane, extra in (("read-only", ["--commit", "a" * 40]), ("serialized", [])):
+            with self.assertRaisesRegex(SystemExit, "requires read-only lane and no pinned commit"):
+                cli.main(["--lane", lane, "process", "--branch", branch, "--drain-passes", "3", *extra])
+
     def test_expired_leases_reaped_even_if_request_enumeration_fails(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -412,6 +541,22 @@ class WarmSweepTest(Fixture):
 
 
 class PendingLaneRoutingTest(Fixture):
+    def test_preflight_fetches_no_main_and_missing_ref_is_not_transport_failure(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        ex = self.runner()
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        args = argparse.Namespace(remote="origin")
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "fetch_main") as main:
+            self.assertEqual(cli.main(["pending", "--branch", branch]), 0)
+            main.assert_not_called()
+            self.assertIsNone(cli.fetch_request_tip(args, branch))
+        failed = mock.Mock(returncode=1, stderr=b"transport unavailable")
+        with mock.patch.object(cli.subprocess, "run", return_value=failed):
+            with self.assertRaisesRegex(claims.LedgerError, "transport unavailable"):
+                cli.fetch_request_tip(args, branch)
+
     def test_lightweight_route_pins_tip_and_later_heavy_request_remains_pending(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -592,6 +737,9 @@ class PublicationLaneTest(Fixture):
         a, b = ("fr-" + str(uuid.uuid4()) for _ in range(2))
         first, second = row(a), row(b, expected_head=other)
         self.assertTrue(cli.independent_queue_syncs(branch, [first, second], set()))
+        self.assertFalse(cli.independent_queue_syncs(branch, [first], set()))
+        self.assertTrue(cli.independent_queue_syncs(branch, [first], set(), minimum=1))
+        self.assertFalse(cli.independent_queue_syncs(branch, [first], {a}, minimum=1))
         self.assertFalse(cli.independent_queue_syncs(branch, [first, row(a)], set()))
         self.assertFalse(cli.independent_queue_syncs(branch, [first, row(b, other)], set()))
         self.assertFalse(cli.independent_queue_syncs(branch, [first, second], {b}))
@@ -600,6 +748,35 @@ class PublicationLaneTest(Fixture):
         value = json.loads(second[2])
         value["parameters"].pop("expectedHead")
         self.assertFalse(cli.independent_queue_syncs(branch, [first, (*second[:2], json.dumps(value).encode())], set()))
+
+    def test_explicit_queue_wake_visits_fenced_sync_before_parallel_prepare(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        session = "flie-merge-queue"
+        queue_branch = remote.REQUEST_PREFIX + session
+        prepare_branch = remote.REQUEST_PREFIX + SESSION_A
+        base = "b" * 40
+        sync = self.request("publish.sync", {"publicationRequestId": f"fr-{uuid.uuid4()}",
+                                              "expectedBase": base, "expectedHead": "c" * 40}, session)
+        prepare = self.request("publish.prepare", {})
+        for branch, body in ((queue_branch, sync), (prepare_branch, prepare)):
+            git(self.seed, "checkout", "-b", branch, "main")
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "publication request")
+            git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch") as visits, mock.patch.object(cli, "step_summary") as summary:
+            args = ["--lane", "publication", "sweep", "--publication-workers", "3"]
+            self.assertEqual(cli.main(args), 0)
+            self.assertEqual([call.args[1] for call in visits.call_args_list], [prepare_branch, queue_branch])
+            self.assertEqual(summary.call_args.args[1]["priorityQueueSyncPromotions"], 0)
+            visits.reset_mock()
+            self.assertEqual(cli.main(args + ["--first", queue_branch]), 0)
+            self.assertEqual([call.args[1] for call in visits.call_args_list], [queue_branch, prepare_branch])
+            self.assertEqual(summary.call_args.args[1]["priorityQueueSyncPromotions"], 1)
 
     def test_independent_claim_completes_while_publication_is_validating(self):
         from concurrent.futures import ThreadPoolExecutor
@@ -857,6 +1034,58 @@ class RequestValidationTest(Fixture):
 
 
 class ClaimTest(Fixture):
+    def test_explicit_package_claim_and_digest_lookup_skip_full_projection(self):
+        ex = self.runner()
+        expected = ex.snapshot(False)
+        ex._snapshots.clear()
+        ex._snapshot_fn = None
+        with mock.patch.object(ex, "snapshot", side_effect=AssertionError("full projection not needed")), \
+                mock.patch.object(queue.review_module(), "read", wraps=queue.review_module().read) as read:
+            qid, package = self.define(ex, [1, 2])
+            self.assertEqual(package["baseCommit"], expected["baseCommit"])
+            self.assertEqual(package["members"], [
+                {"id": pid(n), "digest": expected["records"][pid(n)]["digest"]} for n in (1, 2)])
+            claimed = self.ok(ex, "claims.claim", {"packageId": package["packageId"],
+                              "role": "REVIEWER", "queueRequestId": qid})
+            self.assertTrue(claimed["result"]["leaseUsable"])
+            digests = self.ok(ex, "validate.digests", {"propositionIds": [pid(1), pid(99)]})["result"]
+            self.assertEqual(digests["digests"], {pid(1): expected["records"][pid(1)]["digest"], pid(99): None})
+            self.assertEqual(read.call_count, 2)
+
+    def test_explicit_claim_rejects_stale_digest_on_new_executor(self):
+        ex = self.runner()
+        qid, package = self.define(ex, [1])
+        write_json(self.seed / queue.PROP_DIR / f"{pid(1)}.json", prop(1, "Changed legal wording"))
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "change proposition")
+        git(self.seed, "push", "origin", "main")
+        fresh = self.runner()
+        fresh._snapshot_fn = None
+        with mock.patch.object(fresh, "snapshot", side_effect=AssertionError("full projection not needed")):
+            refused = self.send(fresh, self.request("claims.claim", {"packageId": package["packageId"],
+                              "role": "REVIEWER", "queueRequestId": qid}))
+        self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("STALE", "PACKAGE_STALE"))
+        self.assertEqual(fresh.ledger_factory().load()["claims"], [])
+
+    def test_targeted_digest_lookup_fails_closed_for_misnamed_record(self):
+        ex = self.runner()
+        ex._snapshot_fn = None
+        write_json(ex.root / queue.PROP_DIR / f"{pid(1)}.json", prop(2))
+        with self.assertRaisesRegex(claims.LedgerError, "misnamed proposition"):
+            ex.member_digests([pid(1)])
+
+    def test_sparse_preflight_then_materialize_pinned_corpus(self):
+        ex = self.runner()
+        head = git(ex.root, "rev-parse", "HEAD")
+        git(ex.root, "sparse-checkout", "set", "scripts")
+        self.assertFalse((ex.root / queue.PROP_DIR / f"{pid(1)}.json").exists())
+        git(ex.root, "sparse-checkout", "set", "scripts", queue.PROP_DIR)
+        self.assertTrue((ex.root / queue.PROP_DIR / f"{pid(1)}.json").is_file())
+        self.assertFalse((ex.root / queue.SOURCES).exists())
+        git(ex.root, "sparse-checkout", "disable")
+        self.assertTrue((ex.root / queue.SOURCES).is_file())
+        self.assertEqual(git(ex.root, "rev-parse", "HEAD"), head)
+
     def test_status_uses_one_pinned_ledger_snapshot(self):
         ex = self.runner()
         package, fence = self.claim(ex, [1])
@@ -2182,6 +2411,48 @@ class PublicationCheckSchedulingTest(unittest.TestCase):
                 remote.default_publish_checks(None, None, "base")
         self.assertTrue(remote._PUBLICATION_CHECK_SLOT.acquire(blocking=False))
         remote._PUBLICATION_CHECK_SLOT.release()
+
+
+class PublicationEvidenceReceiptTest(unittest.TestCase):
+    def test_publication_checks_enable_authoritative_evidence_cache(self):
+        calls = []
+        def run(ex, worktree, name, script, *args):
+            calls.append((name, script, args))
+            return {"name": name, "exitCode": 0}
+        with mock.patch.object(remote, "run_check", side_effect=run), \
+                mock.patch.object(remote, "assessment_check",
+                                  return_value={"name": "quality assessments", "exitCode": 0}):
+            checks = remote.default_publish_checks(None, None, "base")
+        self.assertEqual(len(checks), 6)
+        evidence = next(row for row in calls if row[0] == "evidence")
+        self.assertEqual(evidence[1:], ("legal-review.py",
+                         ("check", "--blind", "--validation-cache", queue.EVIDENCE_CACHE)))
+
+    def test_parallel_receipt_retention_keeps_distinct_successes(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp) / "main"
+            worktrees = [pathlib.Path(temp) / f"wt-{i}" for i in range(2)]
+            target = root / queue.EVIDENCE_CACHE
+            write_json(target, {pid(1): "a" * 64})
+            for i, wt in enumerate(worktrees):
+                write_json(wt / queue.EVIDENCE_CACHE,
+                           {pid(i + 2): "b" * 64, "invalid": "c" * 64, pid(9): "not-a-key"})
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                list(pool.map(lambda wt: remote.retain_evidence_receipts(root, wt), worktrees))
+            self.assertEqual(json.loads(target.read_bytes()),
+                             {pid(1): "a" * 64, pid(2): "b" * 64, pid(3): "b" * 64})
+            # Bad or absent caches cannot authorize a check or erase good receipts.
+            (worktrees[0] / queue.EVIDENCE_CACHE).write_text("not JSON")
+            remote.retain_evidence_receipts(root, worktrees[0])
+            self.assertEqual(len(json.loads(target.read_bytes())), 3)
+
+    def test_receipt_reuse_across_private_worktrees(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root, wt = pathlib.Path(temp) / "main", pathlib.Path(temp) / "wt"
+            write_json(wt / queue.EVIDENCE_CACHE, {pid(1): "a" * 64})
+            remote.retain_evidence_receipts(root, wt)
+            self.assertEqual(json.loads((root / queue.EVIDENCE_CACHE).read_bytes()), {pid(1): "a" * 64})
 
 
 class ExtractionCacheTest(unittest.TestCase):

@@ -38,6 +38,8 @@ FACTORY_SESSION = "flie-merge-queue"
 FACTORY_BRANCH = "legal-factory/requests/" + FACTORY_SESSION
 FACTORY_RESPONSES = "legal-factory/responses"
 FACTORY_WORKFLOW = "legal-factory-requests.yml"
+# Recovery deduplication is scoped to explicit main dispatches, not agent pushes.
+FACTORY_WAKE_FILTER = "branch=main&event=workflow_dispatch"
 FACTORY_RETRY_MINUTES = 15
 # A priority label advances the effective creation time by two hours. An older
 # ordinary PR eventually outranks newly arriving priority work.
@@ -48,6 +50,15 @@ IMMUTABLE_CACHE = OrderedDict()
 IMMUTABLE_CACHE_BYTES = 0
 IMMUTABLE_CACHE_HITS = 0
 IMMUTABLE_CACHE_MISSES = 0
+# Ranking repeatedly needs only the ancestry scalar and the Factory IDs,
+# not the full compare response and complete Git trees.
+ANCESTRY_CACHE_LIMIT = 1024
+ANCESTRY_CACHE = OrderedDict()
+INVENTORY_CACHE_LIMIT = 4
+INVENTORY_CACHE_MAX_IDS = 20000
+INVENTORY_CACHE = OrderedDict()
+RANKING_CACHE_STATS = {"ancestryHits": 0, "ancestryMisses": 0,
+                       "inventoryHits": 0, "inventoryMisses": 0}
 TELEMETRY_API_CALLS = 0
 TELEMETRY_RATE_LIMIT_FAILURES = 0
 TELEMETRY_API_FAMILIES = {}
@@ -235,6 +246,10 @@ def reset_immutable_cache():
     global IMMUTABLE_CACHE_BYTES, IMMUTABLE_CACHE_HITS, IMMUTABLE_CACHE_MISSES
     IMMUTABLE_CACHE.clear()
     IMMUTABLE_CACHE_BYTES = IMMUTABLE_CACHE_HITS = IMMUTABLE_CACHE_MISSES = 0
+    ANCESTRY_CACHE.clear()
+    INVENTORY_CACHE.clear()
+    for key in RANKING_CACHE_STATS:
+        RANKING_CACHE_STATS[key] = 0
 
 
 _recovery_spec = importlib.util.spec_from_file_location(
@@ -944,6 +959,36 @@ def dispatch_ci(ref):
     api("POST", "/actions/workflows/ci.yml/dispatches", {"ref": ref})
 
 
+def ranking_cache_key(*parts):
+    return (os.environ.get("GITHUB_API_URL", "https://api.github.com"), ROOT, *parts)
+
+
+def ranking_behind_count(base, head):
+    """Reuse an immutable commit-pair ancestry scalar for ordering only.
+
+    No branch name, PR state, review, status check or merge authorization is
+    cached here. Final admission retains independent checks.
+    """
+    exact = all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{40}", value)
+                for value in (base, head))
+    key = ranking_cache_key(base, head) if exact else None
+    if key is not None and key in ANCESTRY_CACHE:
+        ANCESTRY_CACHE.move_to_end(key)
+        RANKING_CACHE_STATS["ancestryHits"] += 1
+        return ANCESTRY_CACHE[key]
+    RANKING_CACHE_STATS["ancestryMisses"] += 1
+    comparison = api("GET", f"/compare/{base}...{head}?per_page=1")
+    behind = comparison["behind_by"]
+    if type(behind) is not int or behind < 0:
+        raise ValueError("invalid comparison behind count")
+    if (key is not None and not comparison.get("truncated")
+            and (comparison.get("base_commit") or {}).get("sha") == base):
+        ANCESTRY_CACHE[key] = behind
+        while len(ANCESTRY_CACHE) > ANCESTRY_CACHE_LIMIT:
+            ANCESTRY_CACHE.popitem(last=False)
+    return behind
+
+
 def main_sha():
     return api("GET", "/git/ref/heads/main")["object"]["sha"]
 
@@ -993,13 +1038,16 @@ def read_file(path, ref):
 
 
 def factory_busy():
-    return any(api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?status={s}&per_page=1")["total_count"]
-               for s in ("queued", "in_progress"))
+    """An explicit main dispatch may already be sweeping durable publication requests."""
+    return any(api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?"
+                          f"{FACTORY_WAKE_FILTER}&status={s}&per_page=1")["total_count"]
+               for s in ("queued", "pending", "requested", "waiting", "in_progress"))
 
 
 def factory_recently_started():
-    """True when a Factory request run was created within FACTORY_RETRY_MINUTES (bounds re-dispatches)."""
-    runs = api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?per_page=1")["workflow_runs"]
+    """Bound retries using explicit main dispatches, even if agents continuously push requests."""
+    runs = api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?"
+                      f"{FACTORY_WAKE_FILTER}&per_page=1")["workflow_runs"]
     return bool(runs) and now() - parse_time(runs[0]["created_at"]) < datetime.timedelta(minutes=FACTORY_RETRY_MINUTES)
 
 
@@ -1031,7 +1079,7 @@ def factory_sync(pr, publication, base, enabled):
                                          "content": base64.b64encode(body).decode(), "branch": FACTORY_BRANCH})
         # Pushes made with the workflow token start no workflow; dispatch the Factory sweep.
         api("POST", f"/actions/workflows/{FACTORY_WORKFLOW}/dispatches",
-            {"ref": "main", "inputs": {"mode": "serialized"}})
+            {"ref": "main", "inputs": {"mode": "publication"}})
         return True
     age = now() - parse_time(json.loads(filed)["createdAt"])
     minutes = int(age.total_seconds() // 60)
@@ -1041,12 +1089,12 @@ def factory_sync(pr, publication, base, enabled):
              f"legal-factory-requests runs, or remove queue:blocked after fixing the Factory", enabled)
         return False
     mark(pr, "queue:stale", f"Factory publish.sync {rid} pending for {minutes} min", enabled)
-    if (enabled and age > datetime.timedelta(minutes=FACTORY_RETRY_MINUTES) and not factory_busy()
-            and not factory_recently_started()):
+    if (enabled and age > datetime.timedelta(minutes=FACTORY_RETRY_MINUTES) and not factory_recently_started()
+            and not factory_busy()):
         # Recover a lost or failed Factory run, at most once per FACTORY_RETRY_MINUTES; the request is answered once.
         notice(f"#{pr['number']}: re-dispatching the Factory request workflow for {rid}")
         api("POST", f"/actions/workflows/{FACTORY_WORKFLOW}/dispatches",
-            {"ref": "main", "inputs": {"mode": "serialized"}})
+            {"ref": "main", "inputs": {"mode": "publication"}})
     return True
 
 
@@ -1387,6 +1435,7 @@ def summary(enabled):
         "apiTimings": api_timing_snapshot(),
         "gitTimings": GIT_TIMING_SNAPSHOT() if GIT_TIMING_SNAPSHOT is not None else None,
         "immutableApiCacheHits": IMMUTABLE_CACHE_HITS, "immutableApiCacheMisses": IMMUTABLE_CACHE_MISSES,
+        "rankingCache": dict(RANKING_CACHE_STATS),
         "reconcilePhases": {name: {"calls": data["calls"], "seconds": round(data["seconds"], 3),
                                    "maxSeconds": round(data["maxSeconds"], 3)}
                             for name, data in RECONCILE_PHASES.items()}}, sort_keys=True))
@@ -1395,6 +1444,8 @@ def summary(enabled):
         return
     lines = ["## Flie merge queue", "", "Writes enabled." if enabled else "Read-only dry run.", "",
              f"Immutable API reads: {IMMUTABLE_CACHE_HITS} cache hit(s), {IMMUTABLE_CACHE_MISSES} miss(es).",
+             f"Compact ranking cache: {RANKING_CACHE_STATS['ancestryHits']} ancestry hits, "
+             f"{RANKING_CACHE_STATS['inventoryHits']} inventory hits.",
              "Live head, checks, rules and reviews are never cached.", ""]
     if TELEMETRY_API_TIMINGS:
         lines += ["### API attempt timings (including response consumption)", "",
@@ -1465,22 +1516,33 @@ def factory_file_inventory(ref, directory):
     commit_sha = identity(tip["sha"])
     if tip.get("type") != "commit":
         raise ValueError("Factory ref does not identify a commit")
+    # Always read the moving ref above; reuse only a verified immutable tip.
+    key = ranking_cache_key(ref, commit_sha, directory)
+    if key in INVENTORY_CACHE:
+        INVENTORY_CACHE.move_to_end(key)
+        RANKING_CACHE_STATS["inventoryHits"] += 1
+        return INVENTORY_CACHE[key]
+    RANKING_CACHE_STATS["inventoryMisses"] += 1
     commit = api("GET", f"/git/commits/{commit_sha}")
     if commit.get("sha") != commit_sha:
         raise ValueError("Factory inventory commit mismatch")
     folder = entries(commit["tree"]["sha"]).get(directory)
-    if folder is None:
-        return frozenset()
-    if folder.get("type") != "tree" or folder.get("mode") != "040000":
-        raise ValueError("invalid Factory inventory directory")
     result = set()
-    for name, item in entries(folder["sha"]).items():
-        if name.endswith(".json") and REQUEST_ID.fullmatch(name[:-5]):
-            if item.get("type") != "blob" or item.get("mode") != "100644":
-                raise ValueError("invalid Factory request or response entry")
-            identity(item["sha"])
-            result.add(name[:-5])
-    return frozenset(result)
+    if folder is not None:
+        if folder.get("type") != "tree" or folder.get("mode") != "040000":
+            raise ValueError("invalid Factory inventory directory")
+        for name, item in entries(folder["sha"]).items():
+            if name.endswith(".json") and REQUEST_ID.fullmatch(name[:-5]):
+                if item.get("type") != "blob" or item.get("mode") != "100644":
+                    raise ValueError("invalid Factory request or response entry")
+                identity(item["sha"])
+                result.add(name[:-5])
+    frozen = frozenset(result)
+    if len(frozen) <= INVENTORY_CACHE_MAX_IDS:
+        INVENTORY_CACHE[key] = frozen
+        while len(INVENTORY_CACHE) > INVENTORY_CACHE_LIMIT:
+            INVENTORY_CACHE.popitem(last=False)
+    return frozen
 
 
 def pending_sync_inventory(stale, base):
@@ -1523,7 +1585,7 @@ def in_flight_first(pulls):
             if not same_repo(pr):
                 flight = False
             else:
-                behind = api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"]
+                behind = ranking_behind_count(base, head)
                 flight = behind == 0
                 if not flight and publication_id(branch):
                     stale.append((index, pr))

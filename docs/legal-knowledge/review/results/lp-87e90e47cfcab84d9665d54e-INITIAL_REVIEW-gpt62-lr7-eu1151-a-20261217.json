@@ -1,0 +1,901 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-87e90e47cfcab84d9665d54e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7-eu1151-a-20261217"
+  },
+  "baseCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
+  "startedAt": "2026-12-17T22:03:40Z",
+  "completedAt": "2026-12-17T22:08:15Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+    }
+  ],
+  "assigned": [
+    "lk-6a1eae84-117c-4aeb-a773-3d507bf50007",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e480002",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e480003",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e480004",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e480006",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e480007",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000d",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000f",
+    "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad0005",
+    "lk-8f3cdb02-46ac-4cb7-b19e-5d06f7219ab8",
+    "lk-b19c3a84-527e-4e31-bf65-1408eac20001",
+    "lk-b19c3a84-527e-4e31-bf65-1408eac20004",
+    "lk-e9a1d6b8-f32e-4e79-a2b7-1645c3a9d084"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6a1eae84-117c-4aeb-a773-3d507bf50007",
+      "inputSha256": "596b0bddbb8f052c782f118d6e93537ea86543cb6d3e0b603907bcb52e4e9879",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Appendix 6 point 3.2.1 prohibits changing the installation between validation and RDE testing; point 3.1 makes validation obligatory for type approval and otherwise recommends it.",
+          "proposedCorrection": "Separate installation conformity from the no-change rule and identify mandatory versus recommended validation.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+          "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for PEMS installation change between validation and test (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff291e2501dae38ec6048bca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfdace1507fa445cc1e9d761",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7a0a3fc7a2ed79ee3c27db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment/application chain and applicable referenced standards or procedures for PEMS installation change between validation and test (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "dependencyDigests": {},
+      "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+      "attestation": {
+        "propositionSha256": "596b0bddbb8f052c782f118d6e93537ea86543cb6d3e0b603907bcb52e4e9879",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e480002",
+      "inputSha256": "6844310f0af89b91a19fd45358558e6273ebde718721350428ccccd9ac3a4725",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Annex IIIA point 5.3.1 prohibits a discharged starter battery and requires replacement following manufacturer recommendations if starting problems occur.",
+          "proposedCorrection": "Distinguish the prohibition from conditional replacement; do not extend it to everyday fleet maintenance.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+          "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE test starting battery condition (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08a12801b0401fb0fc0d79a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aa58b5cec77e8d379f4544c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478c6cded2971035ffef104b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE test starting battery condition (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "dependencyDigests": {},
+      "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+      "attestation": {
+        "propositionSha256": "6844310f0af89b91a19fd45358558e6273ebde718721350428ccccd9ac3a4725",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e480003",
+      "inputSha256": "ff08d5f5368b661f43ac40842a13e2cf5ef9bfbbd7572466ebdcdaa5a0b3c4aa",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Point 5.3.2 requires vehicle and equipment defect inspection before test and rectification or rejection; located in cold-start conditioning requirements.",
+          "proposedCorrection": "Bound the cold-start context and separate inspection from the conditional defect disposition.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+          "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE pre-test defect inspection (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0aa58b5cec77e8d379f4544c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-478c6cded2971035ffef104b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d67ac378babe032b69c7f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE pre-test defect inspection (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "dependencyDigests": {},
+      "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+      "attestation": {
+        "propositionSha256": "ff08d5f5368b661f43ac40842a13e2cf5ef9bfbbd7572466ebdcdaa5a0b3c4aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e480004",
+      "inputSha256": "d5eb6171b7ea623f4f6d3cf869d8fb193927f2a9c6a1ed3a4645239535bc400f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Point 5.3.3 supports representative auxiliary operation, recording each use and closing windows during HVAC operation; three independently testable duties.",
+          "proposedCorrection": "Separate operating, documentation and window requirements without changing their triggers.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+          "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE auxiliary equipment usage documentation (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0aa58b5cec77e8d379f4544c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-478c6cded2971035ffef104b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d67ac378babe032b69c7f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE auxiliary equipment usage documentation (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "dependencyDigests": {},
+      "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+      "attestation": {
+        "propositionSha256": "d5eb6171b7ea623f4f6d3cf869d8fb193927f2a9c6a1ed3a4645239535bc400f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e480006",
+      "inputSha256": "5a0c383598b6e5344919f8a0da96d011c930c2b74d886443f4ec36d066fc9b85",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Point 6.3.3 supports maximum 100 m start/end difference and strictly less than 1200 m/100 km positive gain for both total and urban portions; Appendix 10 defines method.",
+          "proposedCorrection": "Separate net endpoint difference and cumulative gain checks; bind Appendix 10 calculation.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+          "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE journey elevation limits (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0d67ac378babe032b69c7f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2498edb6bd3f27f5bbcad55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-087b5777ebbd67a9ef9eb17a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE journey elevation limits (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "dependencyDigests": {},
+      "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+      "attestation": {
+        "propositionSha256": "5a0c383598b6e5344919f8a0da96d011c930c2b74d886443f4ec36d066fc9b85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e480007",
+      "inputSha256": "aad8daa70856d1e4ab4877c60cb74b75ef03b1ae921ef8fb88ef8f32146c747f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Point 6.3.4 supports mean speed 15-40 km/h including stops and maximum 60 km/h; the cold-start interval is defined separately in point 2.5.1.",
+          "proposedCorrection": "Separate mean and maximum checks; retain the cold-start definition and distinct timing rules.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+          "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE cold-start speed limits (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0d67ac378babe032b69c7f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2498edb6bd3f27f5bbcad55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-087b5777ebbd67a9ef9eb17a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE cold-start speed limits (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "dependencyDigests": {},
+      "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+      "attestation": {
+        "propositionSha256": "aad8daa70856d1e4ab4877c60cb74b75ef03b1ae921ef8fb88ef8f32146c747f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000d",
+      "inputSha256": "b9fab3985adb81048f22d55ed81b0cc628ce3c7604cce380edaa9ed5b8db8dde",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Appendix 4 point 3.4.1 requires manufacturer instructions and local safety rules, with gas detection/warning only where PEMS is installed inside the vehicle.",
+          "proposedCorrection": "Separate general installation conformity and conditional hazardous-gas protection; do not infer a normal fleet-wide detector duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+          "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for PEMS in-vehicle hazardous gas protection (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c122993cd06223786dcb588",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bc7dbe3f64cb4a530763bc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f72f4028c1742644319880f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment/application chain and applicable referenced standards or procedures for PEMS in-vehicle hazardous gas protection (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "dependencyDigests": {},
+      "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+      "attestation": {
+        "propositionSha256": "b9fab3985adb81048f22d55ed81b0cc628ce3c7604cce380edaa9ed5b8db8dde",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000f",
+      "inputSha256": "d7c7b510760552a2f6020cbffe8df2e8a50d9cf31721e34e141a3e1a1f4c87c4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Appendix 4 point 4.3 supports preparing the probe and lines according to instructions and ensuring cleanliness and no moisture condensation; not the distinct EFM preparation rule.",
+          "proposedCorrection": "Keep separate from leak testing and EFM preparation; manufacturer-specific instructions remain unverified.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+          "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for PEMS sampling system preparation (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f72f4028c1742644319880f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6519a17cfdea3fd33793d29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b32f06a56dc2f1015e39adb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment/application chain and applicable referenced standards or procedures for PEMS sampling system preparation (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "dependencyDigests": {},
+      "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+      "attestation": {
+        "propositionSha256": "d7c7b510760552a2f6020cbffe8df2e8a50d9cf31721e34e141a3e1a1f4c87c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad0005",
+      "inputSha256": "d1ebf1c03b34aa4293fff2c615ab7722b254df0c8dc765098f4b9136b3d28b6d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Point 3.6 supports one-step rounding of intermediate and final Appendix 11 results and no earlier calculation rounding; raw exchange data and preprocessing have different rules.",
+          "proposedCorrection": "Explicitly bound rounding to results and distinguish raw data and preprocessing.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+          "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE numerical rounding (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba7e0e48265d3d28b05a742d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08a12801b0401fb0fc0d79a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0aa58b5cec77e8d379f4544c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE numerical rounding (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "dependencyDigests": {},
+      "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+      "attestation": {
+        "propositionSha256": "d1ebf1c03b34aa4293fff2c615ab7722b254df0c8dc765098f4b9136b3d28b6d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8f3cdb02-46ac-4cb7-b19e-5d06f7219ab8",
+      "inputSha256": "bb00acbbd6c0fc7a1a565bd48a3cc77a8e0b65279a44a848bbd0e8d36ba6161d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Appendix 4 point 5.2 requires documenting and verifying malfunction warnings and invalidates a test on any error signal; warnings are not automatically errors.",
+          "proposedCorrection": "Separate warning treatment from error-triggered invalidation; distinguish pretest warning rules.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+          "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for PEMS fault and warning treatment (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6519a17cfdea3fd33793d29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b32f06a56dc2f1015e39adb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a282be547202b6cc496da32d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment/application chain and applicable referenced standards or procedures for PEMS fault and warning treatment (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "dependencyDigests": {},
+      "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+      "attestation": {
+        "propositionSha256": "bb00acbbd6c0fc7a1a565bd48a3cc77a8e0b65279a44a848bbd0e8d36ba6161d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b19c3a84-527e-4e31-bf65-1408eac20001",
+      "inputSha256": "e099b22540eaac55c3541a6cdf5def171fca6d915021f19a321d338da55fd966",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Appendix 8 point 4.5.1.2 has a 50% primary tolerance condition, but permits hybrid tolerance adjustment and OVC-HEV validity without windows if the engine does not switch on.",
+          "proposedCorrection": "Record both material hybrid exceptions and distinguish this criterion from overall trip validity.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+          "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE moving-average window validity criterion (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3b5f421baf49c3dbfe10e47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c77afc608430cce4126839cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73584568c633066142573aaa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE moving-average window validity criterion (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "dependencyDigests": {},
+      "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+      "attestation": {
+        "propositionSha256": "e099b22540eaac55c3541a6cdf5def171fca6d915021f19a321d338da55fd966",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b19c3a84-527e-4e31-bf65-1408eac20004",
+      "inputSha256": "1d45bd2cbed981741580ed959d9a08cddd7511bb0e460997c494392019a66dc5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Appendix 9 point 3.1.2 applies distance, acceleration and velocity-acceleration calculations to the entire time-based speed trace; preceding preprocessing has distinct signal accuracy rules.",
+          "proposedCorrection": "Name the specific calculations instead of every dynamic evaluation; bind formulas and preprocessing requirements.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+          "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE dynamic evaluation of entire speed trace (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3550ecc8edaa41a70bbcf4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e89d9f56e0d05dfbfd1fd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-180bb7182327cc9ce1a7ce8b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE dynamic evaluation of entire speed trace (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "dependencyDigests": {},
+      "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+      "attestation": {
+        "propositionSha256": "1d45bd2cbed981741580ed959d9a08cddd7511bb0e460997c494392019a66dc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e9a1d6b8-f32e-4e79-a2b7-1645c3a9d084",
+      "inputSha256": "903356d5424ade052547e4e532cc4cf05b19a6d084e36608fe48fd1baf16515b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Appendix 4 point 5.2 supports strictly greater than 99% completeness and less than 1% interruption with no continuous gap over 30 s, only signal loss or maintenance; it prohibits introducing artificial gaps.",
+          "proposedCorrection": "Add the no-artificial-interruption rule and separate measurement continuity from data completeness.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+          "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE test recording completeness (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6519a17cfdea3fd33793d29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b32f06a56dc2f1015e39adb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a282be547202b6cc496da32d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic amendment/application chain and applicable referenced standards or procedures for RDE test recording completeness (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+      ],
+      "registerLinks": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+      "dependencyDigests": {},
+      "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+      "attestation": {
+        "propositionSha256": "903356d5424ade052547e4e532cc4cf05b19a6d084e36608fe48fd1baf16515b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 067f3f23d36323452820746a1f7c5063b7d03034",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 067f3f23d36323452820746a1f7c5063b7d03034",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ],
+  "notes": "Independent bounded LR7 classification of rejected records; no PASS, remediation, or retrieval promotion. Current force remains UNKNOWN. Blindness not attested because prior-result metadata was used for reconciliation and a prior review was exposed for one record."
+}
