@@ -524,7 +524,11 @@ class CrossLaneOrderTest(rt.Fixture):
         claim = self.request("claims.claim", {"packageId": package, "role": "REVIEWER",
                                               "queueRequestId": define["requestId"]})
         claim["createdAt"] = "2026-12-12T09:01:00Z"
-        for body in (define, claim):
+        # A separate, older read is not a prerequisite of the claim. It must
+        # stay in the read-only worker even when the writer starts first.
+        unrelated = self.request("validate.digests", {"propositionIds": [rt.pid(2)]})
+        unrelated["createdAt"] = "2026-12-12T08:59:00Z"
+        for body in (unrelated, define, claim):
             rt.write_json(work / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
         rt.git(work, "add", "-A")
         rt.git(work, "commit", "--quiet", "-m", "requests")
@@ -533,6 +537,10 @@ class CrossLaneOrderTest(rt.Fixture):
         self.assertEqual(cli.process_branch(ex, branch, commit, "origin/main", lane="serialized", answered=set()), 2)
         stored = json.loads(ex.store.read(remote.response_path(claim["requestId"])))
         self.assertEqual(stored["status"], "OK", stored["errors"])
+        self.assertFalse(ex.store.exists(remote.response_path(unrelated["requestId"])))
+        self.assertEqual(cli.process_branch(ex, branch, commit, "origin/main", lane="read-only"), 1)
+        self.assertTrue(ex.store.exists(remote.response_path(unrelated["requestId"])))
+        self.assertEqual(len(ex.store.names("responses")), 3)
         # a branch with only read-only requests is left to the read-only lane
         other = self.request("validate.digests", {"propositionIds": [rt.pid(1)]})
         rt.write_json(work / remote.REQUEST_DIR / f"{other['requestId']}.json", other)
@@ -552,8 +560,26 @@ class WorkflowTest(unittest.TestCase):
     def test_request_workflow_lanes_and_concurrency(self):
         wf = self.load("legal-factory-requests.yml")
         jobs = wf["jobs"]
-        serialized, read_only = jobs["execute"], jobs["route"]
-        self.assertNotIn("read-only", jobs)
+        serialized, router, read_only = jobs["execute"], jobs["route"], jobs["read-only"]
+        self.assertEqual(router["permissions"], {"contents": "read"})
+        self.assertEqual(router["concurrency"], {"group": "legal-factory-route-${{ github.ref }}",
+                                                  "cancel-in-progress": False})
+        self.assertNotEqual(router["concurrency"]["group"], read_only["concurrency"]["group"])
+        self.assertEqual(read_only["needs"], "route")
+        self.assertIn("needs.route.outputs.read_only != '0'", read_only["if"])
+        self.assertIn("needs.route.result != 'success'", read_only["if"])
+        self.assertIn("always() && !cancelled()", read_only["if"])
+        self.assertIn("github.event.deleted != true", read_only["if"])
+        self.assertEqual(len(router["steps"]), 2)
+        self.assertEqual(router["steps"][0]["with"]["sparse-checkout"], "scripts")
+        self.assertEqual(router["steps"][0]["with"]["ref"], "${{ github.event.repository.default_branch }}")
+        route_pending = router["steps"][1]
+        self.assertEqual(route_pending["id"], "pending")
+        self.assertTrue(route_pending["continue-on-error"])
+        self.assertIn('pending --branch "$REQUEST_BRANCH"', route_pending["run"])
+        self.assertNotIn("--capabilities", route_pending["run"])
+        self.assertNotIn("process", route_pending["run"])
+        self.assertNotIn("read-only", jobs["publish"]["needs"])
         self.assertEqual(serialized["concurrency"], {"group": "legal-factory-requests", "cancel-in-progress": False})
         self.assertIn("${{ github.ref }}", read_only["concurrency"]["group"])
         self.assertFalse(read_only["concurrency"]["cancel-in-progress"])
@@ -581,8 +607,10 @@ class WorkflowTest(unittest.TestCase):
         pending = next(step for step in read_only["steps"] if step.get("id") == "pending")
         self.assertTrue(pending["continue-on-error"])
         self.assertIn('pending --branch "$REQUEST_BRANCH"', pending["run"])
-        self.assertIn("steps.pending.outcome == 'success'", read_only["outputs"]["serialized"])
-        self.assertIn("'unknown'", read_only["outputs"]["serialized"])
+        for output in ("read_only", "serialized", "publication"):
+            self.assertIn("steps.pending.outcome == 'success'", router["outputs"][output])
+            self.assertIn("'unknown'", router["outputs"][output])
+        self.assertIn("--capabilities", pending["run"])
         process = next(step for step in read_only["steps"] if "--lane read-only" in step.get("run", ""))
         self.assertIn("steps.pending.outcome != 'success'", process["if"])
         self.assertIn("steps.pending.outputs.read_only != '0'", process["if"])
