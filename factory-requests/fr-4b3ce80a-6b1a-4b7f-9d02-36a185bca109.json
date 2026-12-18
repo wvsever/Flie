@@ -1,0 +1,2850 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-4b3ce80a-6b1a-4b7f-9d02-36a185bca109",
+  "sessionId": "gpt62-lr7c-clp-20261217-2318",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 467,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a68a2ed695a52734016df0fe",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "gpt62-lr7c-clp-20261217-2318"
+      },
+      "baseCommit": "420d6840b5cee2d2f263b84964037e1c9d5747ca",
+      "startedAt": "2026-12-18T06:23:00Z",
+      "completedAt": "2026-12-18T06:32:51Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-clp-regulation-1272-2008",
+          "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+        },
+        {
+          "sourceId": "eu-clp-amending-regulation-2024-2865",
+          "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+        },
+        {
+          "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+          "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        }
+      ],
+      "assigned": [
+        "lk-41352ab7-c4bb-4d03-8f12-906d032181c5",
+        "lk-6bc5f519-e5df-4d48-975b-580e20583325",
+        "lk-92dfc715-a2d4-4652-9886-095defa7b448",
+        "lk-9df3ec91-020e-4b6b-bd55-502862041ba0",
+        "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+        "lk-b1c9a0d4-0b0c-4c8f-aab4-7fa33f986329",
+        "lk-b467bd84-58f3-4adf-9a7b-8ed1acac30a3",
+        "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92",
+        "lk-c5fab9f4-a98f-443e-8d46-17ef3cd019d0",
+        "lk-cb13c912-ddf6-4565-86aa-f8b9bca39f3e"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-41352ab7-c4bb-4d03-8f12-906d032181c5",
+          "inputSha256": "9479de280d518e6652cd9e0ac565bf12ab16354b4f4b2237d1193dfdcebe41e2",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The electronic XML requirement is accurate, but the record does not state that it concerns in-scope health/physical hazard mixture notifications by the submitter; A 2.2 and 2.2 bis exclude specified mixtures or allow an option, and A 2.3 permits limited content. Part B cannot be read as universally requiring full composition.",
+              "proposedCorrection": "Bind to A 2.1-2.4 and 3.1; distinguish full and limited submissions, excluded mixtures and bespoke paint.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Ordinary purchased-product use alone does not establish Annex VIII submitter status; distinguish conditional market actor obligations from workforce product scope.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cb3ba1487dcce670beb8c29f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56d8365323c9ccec7e27dc9e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-99796f89d9645b00f7d54345",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d52d21cf001bf1fdaa63a06",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "9479de280d518e6652cd9e0ac565bf12ab16354b4f4b2237d1193dfdcebe41e2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "LR7-C second independent semantic review, not blind to historical review status and previously inspected rejection note. No PASS, remediation or retrieval promotion. Potential LR7-D correction candidate; subject to current independent projection and remediation.plan; do not equate product scope with legal error."
+        },
+        {
+          "propositionId": "lk-6bc5f519-e5df-4d48-975b-580e20583325",
+          "inputSha256": "099eeef5d979511a53b0f3ea21778329c8ec9539c95f5a682b712a65bd9dcd86",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "No direct workforce-administration obligation for ordinary professional end users. Preserve contextual or conditional cross-sector relevance; this is not a legal correctness defect.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-56d8365323c9ccec7e27dc9e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-67cc19028c4b748098ba99da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb3ba1487dcce670beb8c29f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-99796f89d9645b00f7d54345",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d52d21cf001bf1fdaa63a06",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "099eeef5d979511a53b0f3ea21778329c8ec9539c95f5a682b712a65bd9dcd86",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "LR7-C second independent semantic review, not blind to historical review status and previously inspected rejection note. No PASS, remediation or retrieval promotion. Retain restricted contextual knowledge; no substantive LR7-D correction established for the narrowly framed claim."
+        },
+        {
+          "propositionId": "lk-92dfc715-a2d4-4652-9886-095defa7b448",
+          "inputSha256": "2ef18ff563d1bf053b18183d57a94522dd5d99a2cb52e58ae390e11f469ffbcc",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "The option is real, but bespoke paint is defined narrowly at A 2.4(5) and Article 25(8): limited quantities mixed/tinted at point of sale for an individual. Article 25(8) preserves component UFI and applicable concentration labelling. A generic custom formulation cannot automatically qualify.",
+              "proposedCorrection": "Include the point-of-sale definition and explain the residual Article 25(8) obligations, without treating them as a blanket exemption.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Ordinary purchased-product use alone does not establish Annex VIII submitter status; distinguish conditional market actor obligations from workforce product scope.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b46ee06b21ef0fddb3b726cc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb3ba1487dcce670beb8c29f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56d8365323c9ccec7e27dc9e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-99796f89d9645b00f7d54345",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d52d21cf001bf1fdaa63a06",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "2ef18ff563d1bf053b18183d57a94522dd5d99a2cb52e58ae390e11f469ffbcc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "LR7-C second independent semantic review, not blind to historical review status and previously inspected rejection note. No PASS, remediation or retrieval promotion. Potential LR7-D correction candidate; subject to current independent projection and remediation.plan; do not equate product scope with legal error."
+        },
+        {
+          "propositionId": "lk-9df3ec91-020e-4b6b-bd55-502862041ba0",
+          "inputSha256": "d2d90c39cf4af7a83283e1918cffe0cdb160876968a5f1539f5d33c6c7e51e0c",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "The two listed trigger examples and pre-marketing timing are accurate. New toxicological information and qualifying component/concentration changes are also triggers; standard formulas and SDS-based submissions have express derogations. A 3.5 independently requires updates without undue delay. The current record cannot support complete trigger logic.",
+              "proposedCorrection": "Capture all B 4.1 triggers, Table 4 and its derogations; distinguish A 3.5 timing and the grouped fragrance update.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Ordinary purchased-product use alone does not establish Annex VIII submitter status; distinguish conditional market actor obligations from workforce product scope.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8c3060d60e34dc17dfd0e9fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f62411c3a343332d03ac7104",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2fc3ca0934eb7c25472d74b9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb3ba1487dcce670beb8c29f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56d8365323c9ccec7e27dc9e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-99796f89d9645b00f7d54345",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d52d21cf001bf1fdaa63a06",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "d2d90c39cf4af7a83283e1918cffe0cdb160876968a5f1539f5d33c6c7e51e0c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "LR7-C second independent semantic review, not blind to historical review status and previously inspected rejection note. No PASS, remediation or retrieval promotion. Potential LR7-D correction candidate; subject to current independent projection and remediation.plan; do not equate product scope with legal error."
+        },
+        {
+          "propositionId": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+          "inputSha256": "c8ebfc935251140b061520b3bfdf4b5ba8473266cdbdb0c132bcb9cc327de1bb",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "No direct workforce-administration obligation for ordinary professional end users. Preserve contextual or conditional cross-sector relevance; this is not a legal correctness defect.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-56d8365323c9ccec7e27dc9e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-67cc19028c4b748098ba99da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb3ba1487dcce670beb8c29f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-99796f89d9645b00f7d54345",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d52d21cf001bf1fdaa63a06",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "c8ebfc935251140b061520b3bfdf4b5ba8473266cdbdb0c132bcb9cc327de1bb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "LR7-C second independent semantic review, not blind to historical review status and previously inspected rejection note. No PASS, remediation or retrieval promotion. Retain restricted contextual knowledge; no substantive LR7-D correction established for the narrowly framed claim."
+        },
+        {
+          "propositionId": "lk-b1c9a0d4-0b0c-4c8f-aab4-7fa33f986329",
+          "inputSha256": "d25490a4a62acf23b526e9cc3dc5275557461beb3c8f4b9f61f25a1c583082ae",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The quoted exclusions are accurate, but the action says specified hazards without expressing the actual categories or the research definitions as machine-readable predicates. Research and exclusive hazard exclusions are distinct alternatives; do not extend to other hazardous mixtures.",
+              "proposedCorrection": "Represent the research and exclusive hazard-category alternatives explicitly, with REACH Article 3(22) definition and no inference that general CLP duties disappear.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Ordinary purchased-product use alone does not establish Annex VIII submitter status; distinguish conditional market actor obligations from workforce product scope.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b46ee06b21ef0fddb3b726cc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb3ba1487dcce670beb8c29f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56d8365323c9ccec7e27dc9e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-99796f89d9645b00f7d54345",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d52d21cf001bf1fdaa63a06",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "d25490a4a62acf23b526e9cc3dc5275557461beb3c8f4b9f61f25a1c583082ae",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "LR7-C second independent semantic review, not blind to historical review status and previously inspected rejection note. No PASS, remediation or retrieval promotion. Potential LR7-D correction candidate; subject to current independent projection and remediation.plan; do not equate product scope with legal error."
+        },
+        {
+          "propositionId": "lk-b467bd84-58f3-4adf-9a7b-8ed1acac30a3",
+          "inputSha256": "3ce31b707b12eefa7c83194dcbf7be078754cfe8ced624f0ef1018232f155ea4",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "No direct workforce-administration obligation for ordinary professional end users. Preserve contextual or conditional cross-sector relevance; this is not a legal correctness defect.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d146310f1f6688d219cf0aa9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c820443c607e016e306e9c1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-85de53858830bd1745a1ecdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb3ba1487dcce670beb8c29f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56d8365323c9ccec7e27dc9e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-99796f89d9645b00f7d54345",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d52d21cf001bf1fdaa63a06",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "3ce31b707b12eefa7c83194dcbf7be078754cfe8ced624f0ef1018232f155ea4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "LR7-C second independent semantic review, not blind to historical review status and previously inspected rejection note. No PASS, remediation or retrieval promotion. Retain restricted contextual knowledge; no substantive LR7-D correction established for the narrowly framed claim."
+        },
+        {
+          "propositionId": "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92",
+          "inputSha256": "887cfbe0c6b9fd8626e3e9188b4f2c133e3696248b507d5b9940b6a8c8a87540",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The initial creation requirement is supported, but no conditions distinguish in-scope notifications and the bespoke paint option. A 5.1 also contains composition-change rules and grouped fragrance/interchangeable-component exceptions. These are relevant to avoiding a universal UFI obligation.",
+              "proposedCorrection": "Limit initial UFI creation to the Annex VIII scope and bespoke-paint option; separately preserve the new-UFI triggers and exceptions.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Ordinary purchased-product use alone does not establish Annex VIII submitter status; distinguish conditional market actor obligations from workforce product scope.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cb3ba1487dcce670beb8c29f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56d8365323c9ccec7e27dc9e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-99796f89d9645b00f7d54345",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d52d21cf001bf1fdaa63a06",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "887cfbe0c6b9fd8626e3e9188b4f2c133e3696248b507d5b9940b6a8c8a87540",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "LR7-C second independent semantic review, not blind to historical review status and previously inspected rejection note. No PASS, remediation or retrieval promotion. Potential LR7-D correction candidate; subject to current independent projection and remediation.plan; do not equate product scope with legal error."
+        },
+        {
+          "propositionId": "lk-c5fab9f4-a98f-443e-8d46-17ef3cd019d0",
+          "inputSha256": "41012ba25d881dff03ec11d04e414adb18519ebe9faec1bf8452df701be31299",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The pre-market timing, designated bodies and health/physical hazard condition are supported. A 2.1 defines the submitter as importer or downstream user placing mixtures on the market; A 2.2 and 2.2 bis restrict that duty. From 2027 the amended Article 45 also addresses specified distributors. A purchased-mixture user is not automatically a submitter.",
+              "proposedCorrection": "Express A 2.2 and 2.2 bis exclusions and identify the current versus future actor regimes.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Ordinary purchased-product use alone does not establish Annex VIII submitter status; distinguish conditional market actor obligations from workforce product scope.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cb3ba1487dcce670beb8c29f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56d8365323c9ccec7e27dc9e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-99796f89d9645b00f7d54345",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d52d21cf001bf1fdaa63a06",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "41012ba25d881dff03ec11d04e414adb18519ebe9faec1bf8452df701be31299",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "LR7-C second independent semantic review, not blind to historical review status and previously inspected rejection note. No PASS, remediation or retrieval promotion. Potential LR7-D correction candidate; subject to current independent projection and remediation.plan; do not equate product scope with legal error."
+        },
+        {
+          "propositionId": "lk-cb13c912-ddf6-4565-86aa-f8b9bca39f3e",
+          "inputSha256": "13b02a65cd2f506f87cfd94a89c307ea48abf4e1da8faf24cde6ef4f9b733605",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "No direct workforce-administration obligation for ordinary professional end users. Preserve contextual or conditional cross-sector relevance; this is not a legal correctness defect.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cb3ba1487dcce670beb8c29f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56d8365323c9ccec7e27dc9e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-99796f89d9645b00f7d54345",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d52d21cf001bf1fdaa63a06",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "13b02a65cd2f506f87cfd94a89c307ea48abf4e1da8faf24cde6ef4f9b733605",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "LR7-C second independent semantic review, not blind to historical review status and previously inspected rejection note. No PASS, remediation or retrieval promotion. Retain restricted contextual knowledge; no substantive LR7-D correction established for the narrowly framed claim."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 7fd49b180bba7b7beddfaad5361583064383b295",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.5
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 7fd49b180bba7b7beddfaad5361583064383b295",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.7
+        }
+      ],
+      "notes": "Independent LR7-C reassessment of 10 unchanged current-digest rejected CLP records. Original consolidated Annex VIII and Articles 25, 29 and 45 checked with archived 2024/2865 and 2025/2439 amendments. No proposition changes or retrieval eligibility promotion. Non-blind attestation because historical rejection status/notes were visible during reconciliation."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-41352ab7-c4bb-4d03-8f12-906d032181c5",
+        "propositionDigest": "9479de280d518e6652cd9e0ac565bf12ab16354b4f4b2237d1193dfdcebe41e2",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-clp-regulation-1272-2008": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+          "eu-clp-amending-regulation-2024-2865": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+          "eu-clp-application-dates-regulation-2025-2439": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-18",
+        "reviewerSession": "gpt62-lr7c-clp-20261217-2318",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a68a2ed695a52734016df0fe-INITIAL_REVIEW-gpt62-lr7c-clp-20261217-2318.json",
+        "resultSha256": "91efd78dbdf1d95f834b968af68747cd759099e692f22e00a8f45f57c71c4067",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The electronic XML requirement is accurate, but the record does not state that it concerns in-scope health/physical hazard mixture notifications by the submitter; A 2.2 and 2.2 bis exclude specified mixtures or allow an option, and A 2.3 permits limited content. Part B cannot be read as universally requiring full composition.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The electronic XML requirement is accurate, but the record does not state that it concerns in-scope health/physical hazard mixture notifications by the submitter; A 2.2 and 2.2 bis exclude specified mixtures or allow an option, and A 2.3 permits limited content. Part B cannot be read as universally requiring full composition.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Quotation is exact but the record does not bind all of the material qualifying legal context.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "Annex VIII A 1.1-1.5 establishes phased use-category dates in 2021/2024 and the prior-notification transition ended in 2025. Regulation 2024/2865 Annex IV amendments including actor changes apply 1 January 2027 under 2025/2439, Art 1 amending Art 2(3), with early application option through 31 December 2026. The assessed existing provision applies as of 18 December 2026; no complete historical validity interval attested.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-aa2edba3454e27b076a45e53",
+              "p-6d52d21cf001bf1fdaa63a06"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Belgian company; ordinary use of purchased mixtures is distinct from importer/downstream user placing mixtures on the market. Annex VIII A 2.1; 2027 conditional distributor amendments not yet mandatory.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Belgian professional user / potential importer or downstream user",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary use of purchased products does not establish placing on the market",
+                "Actual import, formulation, supply, hazard classification and intended use require scenario evidence"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single bounded legal obligation or permission; qualifiers are part of that rule.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The assigned package contains related but distinguishable provisions; corpus-wide semantic equivalence and successor search not completed.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The electronic XML requirement is accurate, but the record does not state that it concerns in-scope health/physical hazard mixture notifications by the submitter; A 2.2 and 2.2 bis exclude specified mixtures or allow an option, and A 2.3 permits limited content. Part B cannot be read as universally requiring full composition.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "An ordinary contractor buying and using finished products is not automatically a submitter; conditional if it imports or places qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Potentially applicable to manufacturers acting as downstream formulators or importers placing hazardous mixtures on the market, not every manufacturer.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONDITIONAL",
+            "rationale": "Transport and storage alone do not trigger this notification duty; a logistics business may be an importer or qualifying market actor.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary use of purchased cleaning mixtures does not trigger submission; conditional if the company imports or formulates and markets mixtures.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary maintenance use does not itself trigger notification; conditional on importing or placing qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Supplying personnel alone is not the regulated activity; no direct relevance to the staffing workflow identified.",
+            "reviewedScope": "Annex VIII A 3.1 electronic format",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-6bc5f519-e5df-4d48-975b-580e20583325",
+        "propositionDigest": "099eeef5d979511a53b0f3ea21778329c8ec9539c95f5a682b712a65bd9dcd86",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-clp-regulation-1272-2008": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+          "eu-clp-amending-regulation-2024-2865": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+          "eu-clp-application-dates-regulation-2025-2439": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-18",
+        "reviewerSession": "gpt62-lr7c-clp-20261217-2318",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a68a2ed695a52734016df0fe-INITIAL_REVIEW-gpt62-lr7c-clp-20261217-2318.json",
+        "resultSha256": "91efd78dbdf1d95f834b968af68747cd759099e692f22e00a8f45f57c71c4067",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "B 1.3 accurately requires a name, telephone and email with immediate access, language under A 3.3 and round-the-clock telephone availability. A 2.3 restricts limited submissions to exclusively industrial or qualifying non-notifiable end use. The existing condition explicitly incorporates A 2.3.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "B 1.3 accurately requires a name, telephone and email with immediate access, language under A 3.3 and round-the-clock telephone availability. A 2.3 restricts limited submissions to exclusively industrial or qualifying non-notifiable end use. The existing condition explicitly incorporates A 2.3.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Cited original provision and the material limiting cross-references support the narrow claim.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "Annex VIII A 1.1-1.5 establishes phased use-category dates in 2021/2024 and the prior-notification transition ended in 2025. Regulation 2024/2865 Annex IV amendments including actor changes apply 1 January 2027 under 2025/2439, Art 1 amending Art 2(3), with early application option through 31 December 2026. The assessed existing provision applies as of 18 December 2026; no complete historical validity interval attested.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-aa2edba3454e27b076a45e53",
+              "p-6d52d21cf001bf1fdaa63a06"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Belgian company; ordinary use of purchased mixtures is distinct from importer/downstream user placing mixtures on the market. Annex VIII A 2.1; 2027 conditional distributor amendments not yet mandatory.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Belgian professional user / potential importer or downstream user",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary use of purchased products does not establish placing on the market",
+                "Actual import, formulation, supply, hazard classification and intended use require scenario evidence"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single bounded legal obligation or permission; qualifiers are part of that rule.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The assigned package contains related but distinguishable provisions; corpus-wide semantic equivalence and successor search not completed.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "B 1.3 accurately requires a name, telephone and email with immediate access, language under A 3.3 and round-the-clock telephone availability. A 2.3 restricts limited submissions to exclusively industrial or qualifying non-notifiable end use. The existing condition explicitly incorporates A 2.3.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "An ordinary contractor buying and using finished products is not automatically a submitter; conditional if it imports or places qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Potentially applicable to manufacturers acting as downstream formulators or importers placing hazardous mixtures on the market, not every manufacturer.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONDITIONAL",
+            "rationale": "Transport and storage alone do not trigger this notification duty; a logistics business may be an importer or qualifying market actor.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary use of purchased cleaning mixtures does not trigger submission; conditional if the company imports or formulates and markets mixtures.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary maintenance use does not itself trigger notification; conditional on importing or placing qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Supplying personnel alone is not the regulated activity; no direct relevance to the staffing workflow identified.",
+            "reviewedScope": "Annex VIII B 1.3 limited-submission contact",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-92dfc715-a2d4-4652-9886-095defa7b448",
+        "propositionDigest": "2ef18ff563d1bf053b18183d57a94522dd5d99a2cb52e58ae390e11f469ffbcc",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-clp-regulation-1272-2008": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+          "eu-clp-amending-regulation-2024-2865": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+          "eu-clp-application-dates-regulation-2025-2439": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-18",
+        "reviewerSession": "gpt62-lr7c-clp-20261217-2318",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a68a2ed695a52734016df0fe-INITIAL_REVIEW-gpt62-lr7c-clp-20261217-2318.json",
+        "resultSha256": "91efd78dbdf1d95f834b968af68747cd759099e692f22e00a8f45f57c71c4067",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The option is real, but bespoke paint is defined narrowly at A 2.4(5) and Article 25(8): limited quantities mixed/tinted at point of sale for an individual. Article 25(8) preserves component UFI and applicable concentration labelling. A generic custom formulation cannot automatically qualify.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The option is real, but bespoke paint is defined narrowly at A 2.4(5) and Article 25(8): limited quantities mixed/tinted at point of sale for an individual. Article 25(8) preserves component UFI and applicable concentration labelling. A generic custom formulation cannot automatically qualify.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Quotation is exact but the record does not bind all of the material qualifying legal context.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "Annex VIII A 1.1-1.5 establishes phased use-category dates in 2021/2024 and the prior-notification transition ended in 2025. Regulation 2024/2865 Annex IV amendments including actor changes apply 1 January 2027 under 2025/2439, Art 1 amending Art 2(3), with early application option through 31 December 2026. The assessed existing provision applies as of 18 December 2026; no complete historical validity interval attested.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-aa2edba3454e27b076a45e53",
+              "p-6d52d21cf001bf1fdaa63a06"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Belgian company; ordinary use of purchased mixtures is distinct from importer/downstream user placing mixtures on the market. Annex VIII A 2.1; 2027 conditional distributor amendments not yet mandatory.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Belgian professional user / potential importer or downstream user",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary use of purchased products does not establish placing on the market",
+                "Actual import, formulation, supply, hazard classification and intended use require scenario evidence"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single bounded legal obligation or permission; qualifiers are part of that rule.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The assigned package contains related but distinguishable provisions; corpus-wide semantic equivalence and successor search not completed.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The option is real, but bespoke paint is defined narrowly at A 2.4(5) and Article 25(8): limited quantities mixed/tinted at point of sale for an individual. Article 25(8) preserves component UFI and applicable concentration labelling. A generic custom formulation cannot automatically qualify.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "An ordinary contractor buying and using finished products is not automatically a submitter; conditional if it imports or places qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Potentially applicable to manufacturers acting as downstream formulators or importers placing hazardous mixtures on the market, not every manufacturer.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONDITIONAL",
+            "rationale": "Transport and storage alone do not trigger this notification duty; a logistics business may be an importer or qualifying market actor.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary use of purchased cleaning mixtures does not trigger submission; conditional if the company imports or formulates and markets mixtures.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary maintenance use does not itself trigger notification; conditional on importing or placing qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Supplying personnel alone is not the regulated activity; no direct relevance to the staffing workflow identified.",
+            "reviewedScope": "Annex VIII A 2.2 bis bespoke paint",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_DEFINITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-9df3ec91-020e-4b6b-bd55-502862041ba0",
+        "propositionDigest": "d2d90c39cf4af7a83283e1918cffe0cdb160876968a5f1539f5d33c6c7e51e0c",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-clp-regulation-1272-2008": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+          "eu-clp-amending-regulation-2024-2865": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+          "eu-clp-application-dates-regulation-2025-2439": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-18",
+        "reviewerSession": "gpt62-lr7c-clp-20261217-2318",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a68a2ed695a52734016df0fe-INITIAL_REVIEW-gpt62-lr7c-clp-20261217-2318.json",
+        "resultSha256": "91efd78dbdf1d95f834b968af68747cd759099e692f22e00a8f45f57c71c4067",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The two listed trigger examples and pre-marketing timing are accurate. New toxicological information and qualifying component/concentration changes are also triggers; standard formulas and SDS-based submissions have express derogations. A 3.5 independently requires updates without undue delay. The current record cannot support complete trigger logic.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The two listed trigger examples and pre-marketing timing are accurate. New toxicological information and qualifying component/concentration changes are also triggers; standard formulas and SDS-based submissions have express derogations. A 3.5 independently requires updates without undue delay. The current record cannot support complete trigger logic.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Quotation is exact but the record does not bind all of the material qualifying legal context.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "Annex VIII A 1.1-1.5 establishes phased use-category dates in 2021/2024 and the prior-notification transition ended in 2025. Regulation 2024/2865 Annex IV amendments including actor changes apply 1 January 2027 under 2025/2439, Art 1 amending Art 2(3), with early application option through 31 December 2026. The assessed existing provision applies as of 18 December 2026; no complete historical validity interval attested.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-aa2edba3454e27b076a45e53",
+              "p-6d52d21cf001bf1fdaa63a06"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Belgian company; ordinary use of purchased mixtures is distinct from importer/downstream user placing mixtures on the market. Annex VIII A 2.1; 2027 conditional distributor amendments not yet mandatory.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Belgian professional user / potential importer or downstream user",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary use of purchased products does not establish placing on the market",
+                "Actual import, formulation, supply, hazard classification and intended use require scenario evidence"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single bounded legal obligation or permission; qualifiers are part of that rule.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The assigned package contains related but distinguishable provisions; corpus-wide semantic equivalence and successor search not completed.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The two listed trigger examples and pre-marketing timing are accurate. New toxicological information and qualifying component/concentration changes are also triggers; standard formulas and SDS-based submissions have express derogations. A 3.5 independently requires updates without undue delay. The current record cannot support complete trigger logic.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "An ordinary contractor buying and using finished products is not automatically a submitter; conditional if it imports or places qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Potentially applicable to manufacturers acting as downstream formulators or importers placing hazardous mixtures on the market, not every manufacturer.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONDITIONAL",
+            "rationale": "Transport and storage alone do not trigger this notification duty; a logistics business may be an importer or qualifying market actor.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary use of purchased cleaning mixtures does not trigger submission; conditional if the company imports or formulates and markets mixtures.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary maintenance use does not itself trigger notification; conditional on importing or placing qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Supplying personnel alone is not the regulated activity; no direct relevance to the staffing workflow identified.",
+            "reviewedScope": "Annex VIII B 4.1 notification updates",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+        "propositionDigest": "c8ebfc935251140b061520b3bfdf4b5ba8473266cdbdb0c132bcb9cc327de1bb",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-clp-regulation-1272-2008": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+          "eu-clp-amending-regulation-2024-2865": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+          "eu-clp-application-dates-regulation-2025-2439": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-18",
+        "reviewerSession": "gpt62-lr7c-clp-20261217-2318",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a68a2ed695a52734016df0fe-INITIAL_REVIEW-gpt62-lr7c-clp-20261217-2318.json",
+        "resultSha256": "91efd78dbdf1d95f834b968af68747cd759099e692f22e00a8f45f57c71c4067",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "A 5.2 precisely supports the uppercase prefix, colon, visibility, legibility and indelibility; A 5.3 separately specifies permissible locations, including limited SDS alternatives. The proposition is a formatting rule, not a universal obligation to create a UFI or use a particular physical location.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "A 5.2 precisely supports the uppercase prefix, colon, visibility, legibility and indelibility; A 5.3 separately specifies permissible locations, including limited SDS alternatives. The proposition is a formatting rule, not a universal obligation to create a UFI or use a particular physical location.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Cited original provision and the material limiting cross-references support the narrow claim.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "Annex VIII A 1.1-1.5 establishes phased use-category dates in 2021/2024 and the prior-notification transition ended in 2025. Regulation 2024/2865 Annex IV amendments including actor changes apply 1 January 2027 under 2025/2439, Art 1 amending Art 2(3), with early application option through 31 December 2026. The assessed existing provision applies as of 18 December 2026; no complete historical validity interval attested.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-aa2edba3454e27b076a45e53",
+              "p-6d52d21cf001bf1fdaa63a06"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Belgian company; ordinary use of purchased mixtures is distinct from importer/downstream user placing mixtures on the market. Annex VIII A 2.1; 2027 conditional distributor amendments not yet mandatory.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Belgian professional user / potential importer or downstream user",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary use of purchased products does not establish placing on the market",
+                "Actual import, formulation, supply, hazard classification and intended use require scenario evidence"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single bounded legal obligation or permission; qualifiers are part of that rule.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The assigned package contains related but distinguishable provisions; corpus-wide semantic equivalence and successor search not completed.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "A 5.2 precisely supports the uppercase prefix, colon, visibility, legibility and indelibility; A 5.3 separately specifies permissible locations, including limited SDS alternatives. The proposition is a formatting rule, not a universal obligation to create a UFI or use a particular physical location.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "An ordinary contractor buying and using finished products is not automatically a submitter; conditional if it imports or places qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Potentially applicable to manufacturers acting as downstream formulators or importers placing hazardous mixtures on the market, not every manufacturer.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONDITIONAL",
+            "rationale": "Transport and storage alone do not trigger this notification duty; a logistics business may be an importer or qualifying market actor.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary use of purchased cleaning mixtures does not trigger submission; conditional if the company imports or formulates and markets mixtures.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary maintenance use does not itself trigger notification; conditional on importing or placing qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Supplying personnel alone is not the regulated activity; no direct relevance to the staffing workflow identified.",
+            "reviewedScope": "Annex VIII A 5.2 UFI display",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b1c9a0d4-0b0c-4c8f-aab4-7fa33f986329",
+        "propositionDigest": "d25490a4a62acf23b526e9cc3dc5275557461beb3c8f4b9f61f25a1c583082ae",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-clp-regulation-1272-2008": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+          "eu-clp-amending-regulation-2024-2865": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+          "eu-clp-application-dates-regulation-2025-2439": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-18",
+        "reviewerSession": "gpt62-lr7c-clp-20261217-2318",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a68a2ed695a52734016df0fe-INITIAL_REVIEW-gpt62-lr7c-clp-20261217-2318.json",
+        "resultSha256": "91efd78dbdf1d95f834b968af68747cd759099e692f22e00a8f45f57c71c4067",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The quoted exclusions are accurate, but the action says specified hazards without expressing the actual categories or the research definitions as machine-readable predicates. Research and exclusive hazard exclusions are distinct alternatives; do not extend to other hazardous mixtures.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The quoted exclusions are accurate, but the action says specified hazards without expressing the actual categories or the research definitions as machine-readable predicates. Research and exclusive hazard exclusions are distinct alternatives; do not extend to other hazardous mixtures.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Quotation is exact but the record does not bind all of the material qualifying legal context.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "Annex VIII A 1.1-1.5 establishes phased use-category dates in 2021/2024 and the prior-notification transition ended in 2025. Regulation 2024/2865 Annex IV amendments including actor changes apply 1 January 2027 under 2025/2439, Art 1 amending Art 2(3), with early application option through 31 December 2026. The assessed existing provision applies as of 18 December 2026; no complete historical validity interval attested.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-aa2edba3454e27b076a45e53",
+              "p-6d52d21cf001bf1fdaa63a06"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Belgian company; ordinary use of purchased mixtures is distinct from importer/downstream user placing mixtures on the market. Annex VIII A 2.1; 2027 conditional distributor amendments not yet mandatory.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Belgian professional user / potential importer or downstream user",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary use of purchased products does not establish placing on the market",
+                "Actual import, formulation, supply, hazard classification and intended use require scenario evidence"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Independent research and hazard-only exclusion predicates must remain distinguishable.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The assigned package contains related but distinguishable provisions; corpus-wide semantic equivalence and successor search not completed.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The quoted exclusions are accurate, but the action says specified hazards without expressing the actual categories or the research definitions as machine-readable predicates. Research and exclusive hazard exclusions are distinct alternatives; do not extend to other hazardous mixtures.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "An ordinary contractor buying and using finished products is not automatically a submitter; conditional if it imports or places qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Potentially applicable to manufacturers acting as downstream formulators or importers placing hazardous mixtures on the market, not every manufacturer.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONDITIONAL",
+            "rationale": "Transport and storage alone do not trigger this notification duty; a logistics business may be an importer or qualifying market actor.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary use of purchased cleaning mixtures does not trigger submission; conditional if the company imports or formulates and markets mixtures.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary maintenance use does not itself trigger notification; conditional on importing or placing qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Supplying personnel alone is not the regulated activity; no direct relevance to the staffing workflow identified.",
+            "reviewedScope": "Annex VIII A 2.2 exclusions",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b467bd84-58f3-4adf-9a7b-8ed1acac30a3",
+        "propositionDigest": "3ce31b707b12eefa7c83194dcbf7be078754cfe8ced624f0ef1018232f155ea4",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-clp-regulation-1272-2008": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+          "eu-clp-amending-regulation-2024-2865": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+          "eu-clp-application-dates-regulation-2025-2439": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-18",
+        "reviewerSession": "gpt62-lr7c-clp-20261217-2318",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a68a2ed695a52734016df0fe-INITIAL_REVIEW-gpt62-lr7c-clp-20261217-2318.json",
+        "resultSha256": "91efd78dbdf1d95f834b968af68747cd759099e692f22e00a8f45f57c71c4067",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "Article 29(4a) expressly permits alternative placement allowed by Annex VIII A 5. A 5.3 distinguishes inner packaging, outer packaging when inner placement is impossible, non-packaged mixtures and industrial-site supplies; Article 25(7) provides the default. The proposition expressly conditions the permission on that cross-reference.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Article 29(4a) expressly permits alternative placement allowed by Annex VIII A 5. A 5.3 distinguishes inner packaging, outer packaging when inner placement is impossible, non-packaged mixtures and industrial-site supplies; Article 25(7) provides the default. The proposition expressly conditions the permission on that cross-reference.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Cited original provision and the material limiting cross-references support the narrow claim.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "Annex VIII A 1.1-1.5 establishes phased use-category dates in 2021/2024 and the prior-notification transition ended in 2025. Regulation 2024/2865 Annex IV amendments including actor changes apply 1 January 2027 under 2025/2439, Art 1 amending Art 2(3), with early application option through 31 December 2026. The assessed existing provision applies as of 18 December 2026; no complete historical validity interval attested.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-aa2edba3454e27b076a45e53",
+              "p-6d52d21cf001bf1fdaa63a06"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Belgian company; ordinary use of purchased mixtures is distinct from importer/downstream user placing mixtures on the market. Annex VIII A 2.1; 2027 conditional distributor amendments not yet mandatory.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Belgian professional user / potential importer or downstream user",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary use of purchased products does not establish placing on the market",
+                "Actual import, formulation, supply, hazard classification and intended use require scenario evidence"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single bounded legal obligation or permission; qualifiers are part of that rule.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The assigned package contains related but distinguishable provisions; corpus-wide semantic equivalence and successor search not completed.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Article 29(4a) expressly permits alternative placement allowed by Annex VIII A 5. A 5.3 distinguishes inner packaging, outer packaging when inner placement is impossible, non-packaged mixtures and industrial-site supplies; Article 25(7) provides the default. The proposition expressly conditions the permission on that cross-reference.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "An ordinary contractor buying and using finished products is not automatically a submitter; conditional if it imports or places qualifying mixtures on the market.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Potentially applicable to manufacturers acting as downstream formulators or importers placing hazardous mixtures on the market, not every manufacturer.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONDITIONAL",
+            "rationale": "Transport and storage alone do not trigger this notification duty; a logistics business may be an importer or qualifying market actor.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary use of purchased cleaning mixtures does not trigger submission; conditional if the company imports or formulates and markets mixtures.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary maintenance use does not itself trigger notification; conditional on importing or placing qualifying mixtures on the market.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Supplying personnel alone is not the regulated activity; no direct relevance to the staffing workflow identified.",
+            "reviewedScope": "Article 29(4a) alternative UFI placement",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92",
+        "propositionDigest": "887cfbe0c6b9fd8626e3e9188b4f2c133e3696248b507d5b9940b6a8c8a87540",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-clp-regulation-1272-2008": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+          "eu-clp-amending-regulation-2024-2865": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+          "eu-clp-application-dates-regulation-2025-2439": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-18",
+        "reviewerSession": "gpt62-lr7c-clp-20261217-2318",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a68a2ed695a52734016df0fe-INITIAL_REVIEW-gpt62-lr7c-clp-20261217-2318.json",
+        "resultSha256": "91efd78dbdf1d95f834b968af68747cd759099e692f22e00a8f45f57c71c4067",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The initial creation requirement is supported, but no conditions distinguish in-scope notifications and the bespoke paint option. A 5.1 also contains composition-change rules and grouped fragrance/interchangeable-component exceptions. These are relevant to avoiding a universal UFI obligation.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The initial creation requirement is supported, but no conditions distinguish in-scope notifications and the bespoke paint option. A 5.1 also contains composition-change rules and grouped fragrance/interchangeable-component exceptions. These are relevant to avoiding a universal UFI obligation.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Quotation is exact but the record does not bind all of the material qualifying legal context.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "Annex VIII A 1.1-1.5 establishes phased use-category dates in 2021/2024 and the prior-notification transition ended in 2025. Regulation 2024/2865 Annex IV amendments including actor changes apply 1 January 2027 under 2025/2439, Art 1 amending Art 2(3), with early application option through 31 December 2026. The assessed existing provision applies as of 18 December 2026; no complete historical validity interval attested.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-aa2edba3454e27b076a45e53",
+              "p-6d52d21cf001bf1fdaa63a06"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Belgian company; ordinary use of purchased mixtures is distinct from importer/downstream user placing mixtures on the market. Annex VIII A 2.1; 2027 conditional distributor amendments not yet mandatory.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Belgian professional user / potential importer or downstream user",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary use of purchased products does not establish placing on the market",
+                "Actual import, formulation, supply, hazard classification and intended use require scenario evidence"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single bounded legal obligation or permission; qualifiers are part of that rule.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The assigned package contains related but distinguishable provisions; corpus-wide semantic equivalence and successor search not completed.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The initial creation requirement is supported, but no conditions distinguish in-scope notifications and the bespoke paint option. A 5.1 also contains composition-change rules and grouped fragrance/interchangeable-component exceptions. These are relevant to avoiding a universal UFI obligation.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "An ordinary contractor buying and using finished products is not automatically a submitter; conditional if it imports or places qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Potentially applicable to manufacturers acting as downstream formulators or importers placing hazardous mixtures on the market, not every manufacturer.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONDITIONAL",
+            "rationale": "Transport and storage alone do not trigger this notification duty; a logistics business may be an importer or qualifying market actor.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary use of purchased cleaning mixtures does not trigger submission; conditional if the company imports or formulates and markets mixtures.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary maintenance use does not itself trigger notification; conditional on importing or placing qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Supplying personnel alone is not the regulated activity; no direct relevance to the staffing workflow identified.",
+            "reviewedScope": "Annex VIII A 5.1 UFI creation",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-c5fab9f4-a98f-443e-8d46-17ef3cd019d0",
+        "propositionDigest": "41012ba25d881dff03ec11d04e414adb18519ebe9faec1bf8452df701be31299",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-clp-regulation-1272-2008": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+          "eu-clp-amending-regulation-2024-2865": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+          "eu-clp-application-dates-regulation-2025-2439": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-18",
+        "reviewerSession": "gpt62-lr7c-clp-20261217-2318",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a68a2ed695a52734016df0fe-INITIAL_REVIEW-gpt62-lr7c-clp-20261217-2318.json",
+        "resultSha256": "91efd78dbdf1d95f834b968af68747cd759099e692f22e00a8f45f57c71c4067",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The pre-market timing, designated bodies and health/physical hazard condition are supported. A 2.1 defines the submitter as importer or downstream user placing mixtures on the market; A 2.2 and 2.2 bis restrict that duty. From 2027 the amended Article 45 also addresses specified distributors. A purchased-mixture user is not automatically a submitter.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The pre-market timing, designated bodies and health/physical hazard condition are supported. A 2.1 defines the submitter as importer or downstream user placing mixtures on the market; A 2.2 and 2.2 bis restrict that duty. From 2027 the amended Article 45 also addresses specified distributors. A purchased-mixture user is not automatically a submitter.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Quotation is exact but the record does not bind all of the material qualifying legal context.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "Annex VIII A 1.1-1.5 establishes phased use-category dates in 2021/2024 and the prior-notification transition ended in 2025. Regulation 2024/2865 Annex IV amendments including actor changes apply 1 January 2027 under 2025/2439, Art 1 amending Art 2(3), with early application option through 31 December 2026. The assessed existing provision applies as of 18 December 2026; no complete historical validity interval attested.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-aa2edba3454e27b076a45e53",
+              "p-6d52d21cf001bf1fdaa63a06"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Belgian company; ordinary use of purchased mixtures is distinct from importer/downstream user placing mixtures on the market. Annex VIII A 2.1; 2027 conditional distributor amendments not yet mandatory.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Belgian professional user / potential importer or downstream user",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary use of purchased products does not establish placing on the market",
+                "Actual import, formulation, supply, hazard classification and intended use require scenario evidence"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single bounded legal obligation or permission; qualifiers are part of that rule.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The assigned package contains related but distinguishable provisions; corpus-wide semantic equivalence and successor search not completed.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The pre-market timing, designated bodies and health/physical hazard condition are supported. A 2.1 defines the submitter as importer or downstream user placing mixtures on the market; A 2.2 and 2.2 bis restrict that duty. From 2027 the amended Article 45 also addresses specified distributors. A purchased-mixture user is not automatically a submitter.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "e1",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "An ordinary contractor buying and using finished products is not automatically a submitter; conditional if it imports or places qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Potentially applicable to manufacturers acting as downstream formulators or importers placing hazardous mixtures on the market, not every manufacturer.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONDITIONAL",
+            "rationale": "Transport and storage alone do not trigger this notification duty; a logistics business may be an importer or qualifying market actor.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary use of purchased cleaning mixtures does not trigger submission; conditional if the company imports or formulates and markets mixtures.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary maintenance use does not itself trigger notification; conditional on importing or placing qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Supplying personnel alone is not the regulated activity; no direct relevance to the staffing workflow identified.",
+            "reviewedScope": "Annex VIII A 3.1 pre-market notification",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-cb13c912-ddf6-4565-86aa-f8b9bca39f3e",
+        "propositionDigest": "13b02a65cd2f506f87cfd94a89c307ea48abf4e1da8faf24cde6ef4f9b733605",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-clp-regulation-1272-2008": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+          "eu-clp-amending-regulation-2024-2865": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+          "eu-clp-application-dates-regulation-2025-2439": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-18",
+        "reviewerSession": "gpt62-lr7c-clp-20261217-2318",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a68a2ed695a52734016df0fe-INITIAL_REVIEW-gpt62-lr7c-clp-20261217-2318.json",
+        "resultSha256": "91efd78dbdf1d95f834b968af68747cd759099e692f22e00a8f45f57c71c4067",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "All four provisions support the stated common hazard classification, composition and concentration range rules, the differing-fragrance exception limited to 5 percent in any mixture, and per-mixture Part B information as applicable. This is a bounded grouped-submission permission, not an exemption from notification.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "All four provisions support the stated common hazard classification, composition and concentration range rules, the differing-fragrance exception limited to 5 percent in any mixture, and per-mixture Part B information as applicable. This is a bounded grouped-submission permission, not an exemption from notification.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Cited original provision and the material limiting cross-references support the narrow claim.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "Annex VIII A 1.1-1.5 establishes phased use-category dates in 2021/2024 and the prior-notification transition ended in 2025. Regulation 2024/2865 Annex IV amendments including actor changes apply 1 January 2027 under 2025/2439, Art 1 amending Art 2(3), with early application option through 31 December 2026. The assessed existing provision applies as of 18 December 2026; no complete historical validity interval attested.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-aa2edba3454e27b076a45e53",
+              "p-6d52d21cf001bf1fdaa63a06"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Belgian company; ordinary use of purchased mixtures is distinct from importer/downstream user placing mixtures on the market. Annex VIII A 2.1; 2027 conditional distributor amendments not yet mandatory.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Belgian professional user / potential importer or downstream user",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary use of purchased products does not establish placing on the market",
+                "Actual import, formulation, supply, hazard classification and intended use require scenario evidence"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single bounded legal obligation or permission; qualifiers are part of that rule.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The assigned package contains related but distinguishable provisions; corpus-wide semantic equivalence and successor search not completed.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "All four provisions support the stated common hazard classification, composition and concentration range rules, the differing-fragrance exception limited to 5 percent in any mixture, and per-mixture Part B information as applicable. This is a bounded grouped-submission permission, not an exemption from notification.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-56d8365323c9ccec7e27dc9e",
+              "p-9e3dfd11e100fe82dab3ff41",
+              "p-5a02a2746f02d8be13946bee",
+              "p-99796f89d9645b00f7d54345"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "An ordinary contractor buying and using finished products is not automatically a submitter; conditional if it imports or places qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Potentially applicable to manufacturers acting as downstream formulators or importers placing hazardous mixtures on the market, not every manufacturer.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONDITIONAL",
+            "rationale": "Transport and storage alone do not trigger this notification duty; a logistics business may be an importer or qualifying market actor.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary use of purchased cleaning mixtures does not trigger submission; conditional if the company imports or formulates and markets mixtures.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Ordinary maintenance use does not itself trigger notification; conditional on importing or placing qualifying mixtures on the market.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Supplying personnel alone is not the regulated activity; no direct relevance to the staffing workflow identified.",
+            "reviewedScope": "Annex VIII A 4.1-4.4 grouped submission",
+            "evidenceRefs": [
+              "p-cb3ba1487dcce670beb8c29f",
+              "p-99796f89d9645b00f7d54345",
+              "p-aa2edba3454e27b076a45e53"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "420d6840b5cee2d2f263b84964037e1c9d5747ca",
+  "createdAt": "2026-12-18T06:32:51Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
