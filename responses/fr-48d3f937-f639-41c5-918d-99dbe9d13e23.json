@@ -1,0 +1,79 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-18T05:06:08Z",
+  "executorCommit": "3ce33f540742b1e297bcdb072d7b47d0ec2aed40",
+  "requestCommit": "3fd92e57606a3c0bda17159c5ee701806ea28a66",
+  "runAttempt": "1",
+  "runId": "50229505427",
+  "startedAt": "2026-12-18T05:06:07Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-48d3f937-f639-41c5-918d-99dbe9d13e23",
+ "requestSha256": "38bf1bfd08a7b6fd66d2e2e877f9bb8cc78e0477a910186b61f5093decec58cc",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-18T09:03:51Z",
+     "fence": 466,
+     "packageId": "lp-25f4f3120d1710c9d78de71b",
+     "role": "REVIEWER",
+     "session": "chatgpt-20261217-eu1151-b",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 367,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 99,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 1,
+     "COMPLETE": 156,
+     "IMPROVING": 0,
+     "QUEUED": 209,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 466
+   },
+   "membersBlocked": 31,
+   "membersCompleted": 1647,
+   "revision": 677,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 1,
+    "COMPLETE": 156,
+    "IMPROVING": 0,
+    "QUEUED": 308,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261217-lr7c-reach-a",
+ "status": "OK"
+}
