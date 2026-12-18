@@ -365,6 +365,83 @@ class ClaimSchedulingTest(Fixture):
                              ([SESSION_A, SESSION_B], 0, 0))
 
 
+class LeaseOnlySchedulingTest(Fixture):
+    def cli(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        return cli
+
+    def push(self, body, branch, create=False):
+        if create:
+            git(self.seed, "checkout", "-b", branch, "main")
+        write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "request")
+        git(self.seed, "push", "origin", branch)
+
+    def test_renewal_uses_sparse_worker_and_does_not_load_corpus(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        renew = self.request("claims.renew", {"packageId": package["packageId"], "fence": fence})
+        self.push(renew, branch, create=True)
+        cli = self.cli()
+        output = self.base / "output"
+        git(ex.root, "sparse-checkout", "set", "scripts")
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(ex, "snapshot", side_effect=AssertionError("corpus not available")), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(["--lane", "serialized", "pending", "--any",
+                                       "--lease-candidate", "--first", branch]), 0)
+            self.assertEqual(output.read_text(), "pending=1\nlease_candidate=1\n")
+            output.write_text("")
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep", "--lease-only"]), 0)
+            self.assertEqual(output.read_text(), "full_setup_required=0\n")
+        response = json.loads(ex.store.read(remote.response_path(renew["requestId"])))
+        self.assertEqual(response["status"], "OK")
+
+    def test_heavy_work_falls_back_before_sparse_execution(self):
+        ex = self.runner()
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        heavy = self.request("claims.claim", {})
+        self.push(heavy, branch, create=True)
+        cli = self.cli()
+        output = self.base / "output"
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch") as process, \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep", "--lease-only"]), 0)
+            process.assert_not_called()
+            self.assertEqual(output.read_text(), "full_setup_required=1\n")
+        self.assertFalse(ex.store.exists(remote.response_path(heavy["requestId"])))
+
+    def test_heavy_arrival_on_later_pass_falls_back_without_repeating_lease(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        renew = self.request("claims.renew", {"packageId": package["packageId"], "fence": fence})
+        heavy = self.request("claims.claim", {})
+        self.push(renew, branch, create=True)
+        cli = self.cli()
+        output = self.base / "output"
+        process = cli.process_branch
+        visits = []
+        def arriving(*args, **kwargs):
+            count = process(*args, **kwargs)
+            visits.append(args[2])
+            self.push(heavy, branch)
+            return count
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", side_effect=arriving), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep", "--lease-only", "--drain-passes", "3"]), 0)
+            self.assertEqual(output.read_text(), "full_setup_required=1\n")
+        self.assertEqual(len(visits), 1)
+        self.assertTrue(ex.store.exists(remote.response_path(renew["requestId"])))
+        self.assertFalse(ex.store.exists(remote.response_path(heavy["requestId"])))
+
+
 class WarmSweepTest(Fixture):
     def test_dependency_order_parses_once_and_preserves_duplicate_and_cycle_order(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
