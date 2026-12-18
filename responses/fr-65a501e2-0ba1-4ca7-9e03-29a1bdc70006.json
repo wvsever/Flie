@@ -1,0 +1,79 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-18T05:07:04Z",
+  "executorCommit": "3ce33f540742b1e297bcdb072d7b47d0ec2aed40",
+  "requestCommit": "39f6d114033ed6702d4870a2664c247c0e280540",
+  "runAttempt": "1",
+  "runId": "50229590981",
+  "startedAt": "2026-12-18T05:07:04Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-65a501e2-0ba1-4ca7-9e03-29a1bdc70006",
+ "requestSha256": "8663c589cce03f601695c3c2b611617f124c38f5c57832d5daba397db8059559",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-18T09:03:51Z",
+     "fence": 466,
+     "packageId": "lp-25f4f3120d1710c9d78de71b",
+     "role": "REVIEWER",
+     "session": "chatgpt-20261217-eu1151-b",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 367,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 99,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 1,
+     "COMPLETE": 156,
+     "IMPROVING": 0,
+     "QUEUED": 209,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 466
+   },
+   "membersBlocked": 31,
+   "membersCompleted": 1647,
+   "revision": 677,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 1,
+    "COMPLETE": 156,
+    "IMPROVING": 0,
+    "QUEUED": 308,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7c-cpr-20261217-2319",
+ "status": "OK"
+}
