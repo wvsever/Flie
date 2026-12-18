@@ -38,6 +38,8 @@ FACTORY_SESSION = "flie-merge-queue"
 FACTORY_BRANCH = "legal-factory/requests/" + FACTORY_SESSION
 FACTORY_RESPONSES = "legal-factory/responses"
 FACTORY_WORKFLOW = "legal-factory-requests.yml"
+# Recovery deduplication is scoped to explicit main dispatches, not agent pushes.
+FACTORY_WAKE_FILTER = "branch=main&event=workflow_dispatch"
 FACTORY_RETRY_MINUTES = 15
 # A priority label advances the effective creation time by two hours. An older
 # ordinary PR eventually outranks newly arriving priority work.
@@ -1036,13 +1038,16 @@ def read_file(path, ref):
 
 
 def factory_busy():
-    return any(api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?status={s}&per_page=1")["total_count"]
-               for s in ("queued", "in_progress"))
+    """An explicit main dispatch may already be sweeping durable publication requests."""
+    return any(api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?"
+                          f"{FACTORY_WAKE_FILTER}&status={s}&per_page=1")["total_count"]
+               for s in ("queued", "pending", "requested", "waiting", "in_progress"))
 
 
 def factory_recently_started():
-    """True when a Factory request run was created within FACTORY_RETRY_MINUTES (bounds re-dispatches)."""
-    runs = api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?per_page=1")["workflow_runs"]
+    """Bound retries using explicit main dispatches, even if agents continuously push requests."""
+    runs = api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?"
+                      f"{FACTORY_WAKE_FILTER}&per_page=1")["workflow_runs"]
     return bool(runs) and now() - parse_time(runs[0]["created_at"]) < datetime.timedelta(minutes=FACTORY_RETRY_MINUTES)
 
 
@@ -1084,8 +1089,8 @@ def factory_sync(pr, publication, base, enabled):
              f"legal-factory-requests runs, or remove queue:blocked after fixing the Factory", enabled)
         return False
     mark(pr, "queue:stale", f"Factory publish.sync {rid} pending for {minutes} min", enabled)
-    if (enabled and age > datetime.timedelta(minutes=FACTORY_RETRY_MINUTES) and not factory_busy()
-            and not factory_recently_started()):
+    if (enabled and age > datetime.timedelta(minutes=FACTORY_RETRY_MINUTES) and not factory_recently_started()
+            and not factory_busy()):
         # Recover a lost or failed Factory run, at most once per FACTORY_RETRY_MINUTES; the request is answered once.
         notice(f"#{pr['number']}: re-dispatching the Factory request workflow for {rid}")
         api("POST", f"/actions/workflows/{FACTORY_WORKFLOW}/dispatches",

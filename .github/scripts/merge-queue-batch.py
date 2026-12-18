@@ -1582,7 +1582,8 @@ def prepare_syncs(q, stale, base):
                 last_attempt is not None and last_attempt[0] == base
                 and q.now() - last_attempt[1] < grace):
             return "busy"
-        runs = q.api("GET", f"/actions/workflows/{q.FACTORY_WORKFLOW}/runs?per_page=1")["workflow_runs"]
+        runs = q.api("GET", f"/actions/workflows/{q.FACTORY_WORKFLOW}/runs?"
+                     f"{q.FACTORY_WAKE_FILTER}&per_page=1")["workflow_runs"]
         if runs and (runs[0]["status"] in _recovery.PENDING | {"in_progress"}
                      or q.now() - q.parse_time(runs[0]["created_at"]) < grace):
             return "busy"

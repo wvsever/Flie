@@ -706,6 +706,7 @@ class BatchTests(unittest.TestCase):
         clock = datetime.datetime(2026, 12, 15, 12, tzinfo=datetime.timezone.utc)
         q = SimpleNamespace(
             FACTORY_BRANCH="requests", FACTORY_RESPONSES="responses", FACTORY_WORKFLOW="factory.yml",
+            FACTORY_WAKE_FILTER="branch=main&event=workflow_dispatch",
             factory_busy=Mock(return_value=False),
             base64=base64, now=lambda: clock, parse_time=datetime.datetime.fromisoformat,
             main_sha=lambda: BASE, notice=Mock(), publication_id=lambda ref: ref.split("/")[-1],
@@ -717,8 +718,12 @@ class BatchTests(unittest.TestCase):
         def api(method, path, body=None):
             if method == "PUT":
                 stored[(path.removeprefix("/contents/"), q.FACTORY_BRANCH)] = base64.b64decode(body["content"])
-            if method == "GET" and path.endswith("/runs?per_page=1"):
-                return {"workflow_runs": runs}
+            if method == "GET":
+                self.assertEqual(path, f"/actions/workflows/{q.FACTORY_WORKFLOW}/runs?"
+                                       f"{q.FACTORY_WAKE_FILTER}&per_page=1")
+                return {"workflow_runs": [r for r in runs
+                                          if r.get("event") == "workflow_dispatch"
+                                          and r.get("head_branch") == "main"][:1]}
             return {}
         q.api = Mock(side_effect=api)
         prs = [source(1, A, "legal-factory/publish/fr-a"), source(2, B, "legal-factory/publish/fr-b")]
@@ -741,7 +746,8 @@ class BatchTests(unittest.TestCase):
         # A fresh worker must recover the wake-up, not rewrite the requests.
         clock += datetime.timedelta(seconds=batch.SYNC_WAKE_GRACE_SECONDS)
         del q._batch_sync_wake_attempt
-        runs.append({"status": "in_progress", "created_at": clock.isoformat()})
+        runs.append({"status": "in_progress", "created_at": clock.isoformat(),
+                     "event": "workflow_dispatch", "head_branch": "main"})
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
         runs[0]["status"] = "completed"
@@ -752,6 +758,8 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
         q.factory_busy.return_value = False
+        runs.append({"status": "in_progress", "created_at": clock.isoformat(),
+                     "event": "push", "head_branch": "legal-factory/requests/agent"})
         q.api.reset_mock()
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         self.assertEqual([c.args[0] for c in q.api.call_args_list], ["GET", "POST"])
