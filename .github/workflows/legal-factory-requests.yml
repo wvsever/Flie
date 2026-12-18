@@ -31,9 +31,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Full recovery or a serialized merge-queue wake-up
+        description: Full recovery, legacy serialized wake-up, or publication-only wake-up
         type: choice
-        options: [recovery, serialized]
+        options: [recovery, serialized, publication]
         default: recovery
 
 permissions:
@@ -154,9 +154,11 @@ jobs:
   execute:
     name: Answer legal factory requests
     needs: route
-    # Scheduled/manual recovery is unconditional. A read-only push must not enter the global mutation queue.
+    # Recovery and legacy dispatches keep their original semantics. A publication-only
+    # wake-up must not reserve a runner or wait for the global claim/submission group.
     if: >-
       always() && !cancelled() &&
+      (github.event_name != 'workflow_dispatch' || inputs.mode != 'publication') &&
       (github.event_name != 'push' || (github.event.deleted != true &&
       (needs.route.result != 'success' || needs.route.outputs.serialized != '0')))
     runs-on: ubuntu-24.04
@@ -266,8 +268,9 @@ jobs:
   publish:
     name: Prepare and synchronize legal publications
     needs: [route, execute]
-    # A mixed push waits for its own submission worker, but a publication-only push does not
-    # join the claim queue. Recovery runs cover cancelled and older workflow definitions.
+    # A mixed push waits for its own submission worker. A publication-only dispatch skips
+    # execute entirely; always() admits it despite the skipped dependency. The existing
+    # publication writer sweeps durable requests and coalesces pending workers.
     if: >-
       always() && !cancelled() &&
       (github.event_name != 'push' || (github.event.deleted != true &&
@@ -343,7 +346,7 @@ jobs:
         run: |
           if [ "$EVENT" = push ]; then
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first "$REQUEST_BRANCH" --drain-passes 3
-          elif [ "$MODE" = serialized ]; then
+          elif [ "$MODE" = serialized ] || [ "$MODE" = publication ]; then
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3
