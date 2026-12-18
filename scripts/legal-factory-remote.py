@@ -384,6 +384,145 @@ def independent_queue_syncs(branch, rows, known_pending):
     return len(bases) == 1
 
 
+MAX_LIGHTWEIGHT_PROMOTIONS = 4
+
+
+def prioritize_independent_claims(ex, visits, active, known_pending, global_rows):
+    """Bounded scheduling hint for the single serialized writer.
+
+    A single ordinary explicit reviewer acquisition or lease renewal may pass
+    only a consecutive run of proven disjoint review-submission/completion
+    branches. Keep other claims, unknown or mixed work, duplicate request IDs,
+    pending dependencies and overlapping members in original order. This hint
+    never authorizes a request: process_branch still performs every check.
+    Every admitted branch is visited in this pass, with no extra arrivals
+    admitted ahead of older work.
+    """
+    if len(visits) < 2:
+        return visits, 0, 0
+    all_ids = [path.rsplit("/", 1)[1][:-5] for _, path, _ in global_rows]
+    if len(all_ids) != len(set(all_ids)):
+        return visits, 0, 0
+
+    def requests(branch):
+        rows = [row for row in active[branch] if remote.lane_of(row[2]) == "serialized"]
+        if not rows or any(request_dependencies(raw) & known_pending for _, _, raw in rows):
+            return []
+        try:
+            return [remote.validate_request(raw, path.rsplit("/", 1)[1],
+                                            branch[len(remote.REQUEST_PREFIX):])
+                    for _, path, raw in rows]
+        except (remote.Refusal, ValueError, TypeError, KeyError):
+            return []
+
+    parsed = {branch: requests(branch) for _, branch in visits}
+    if not any(len(rs) == 1 and rs[0]["operation"] in ("claims.claim", "claims.renew")
+               for rs in parsed.values()):
+        return visits, 0, 0
+    if not any(rs and all(r["operation"] in ("submit.result", "claims.complete") for r in rs)
+               and any(r["operation"] == "submit.result" for r in rs) for rs in parsed.values()):
+        return visits, 0, 0
+
+    try:
+        # One authoritative observation for scheduling only. Mutation handlers
+        # and submissions independently reread and enforce the live fence.
+        now = ex.now()
+        ledger = ex.ledger_factory().load()
+        live = {(c["session"], c["packageId"], c.get("fence")): c
+                for c in ledger["claims"] if c["state"] in claims.ACTIVE
+                and claims._parse(c["expiresAt"]) > now}
+    except Exception:
+        return visits, 0, 0
+
+    def members(claim):
+        if not claim:
+            return None
+        values = [m["id"] for m in claim["members"]]
+        if not values or len(set(values)) != len(values) or any(
+                not remote.protocol.PROP_ID.fullmatch(i) for i in values):
+            return None
+        return set(values)
+
+    def heavy_members(rs):
+        if (not rs or not any(r["operation"] == "submit.result" for r in rs)
+                or any(r["operation"] not in ("submit.result", "claims.complete") for r in rs)):
+            return None
+        out, submitted = set(), set()
+        for r in rs:
+            p = r["parameters"]
+            if r["operation"] == "submit.result":
+                result = p["result"]
+                # Improvement and specialized work are barriers, not guessed
+                # independent. A normal review stages immutable findings only.
+                if (result["phase"] not in remote.REVIEW_PHASES
+                        or result["actor"]["sessionId"] != r["sessionId"]
+                        or result.get("reviewPurpose") == "ADVERSARIAL" or p.get("propositions")):
+                    return None
+                package_id = result["packageId"]
+            else:
+                package_id = p["packageId"]
+            key = (r["sessionId"], package_id, p["fence"])
+            claim = live.get(key)
+            ids = members(claim)
+            if (not ids or claim["role"] != "REVIEWER"
+                    or claim.get("adversarialBinding") or claim.get("exclusiveTemporal")
+                    or claim.get("exclusiveSourceRecheck")
+                    or claims._parse(claim["expiresAt"]) <= now + datetime.timedelta(seconds=30)):
+                return None
+            if r["operation"] == "submit.result":
+                if set(result["assigned"]) != ids:
+                    return None
+                submitted.add(key)
+            elif key not in submitted:
+                return None
+            out.update(ids)
+        return out
+
+    def cheap_members(rs):
+        if len(rs) != 1:
+            return None
+        r = rs[0]
+        p = r["parameters"]
+        if r["operation"] == "claims.renew":
+            return members(live.get((r["sessionId"], p["packageId"], p["fence"])))
+        if r["operation"] != "claims.claim" or p.get("role") != "REVIEWER" or not p.get("queueRequestId"):
+            return None
+        earlier = ex.stored_response(p["queueRequestId"])
+        if (not earlier or earlier.get("status") != "OK" or earlier.get("operation") != "packages.define"
+                or earlier.get("sessionId") != r["sessionId"]):
+            return None
+        package = ex.find_package(r, p)
+        if not package.get("scope", "").startswith("remote:"):
+            return None
+        return members(package)
+
+    heavy = {}
+    for branch, rs in parsed.items():
+        try:
+            heavy[branch] = heavy_members(rs)
+        except Exception:
+            heavy[branch] = None  # uncertain work is an ordering barrier
+    ordered, promotions, bypassed = [], 0, 0
+    for visit in visits:
+        branch = visit[1]
+        if promotions < MAX_LIGHTWEIGHT_PROMOTIONS and ordered and heavy.get(ordered[-1][1]):
+            try:
+                ids = cheap_members(parsed[branch])
+            except Exception:
+                ids = None
+            if ids:
+                pos = len(ordered)
+                while pos and heavy.get(ordered[pos - 1][1]) and ids.isdisjoint(heavy[ordered[pos - 1][1]]):
+                    pos -= 1
+                if pos < len(ordered):
+                    promotions += 1
+                    bypassed += len(ordered) - pos
+                    ordered.insert(pos, visit)
+                    continue
+        ordered.append(visit)
+    return ordered, promotions, bypassed
+
+
 def cmd_sweep(args):
     """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
     the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
@@ -416,7 +555,8 @@ def cmd_sweep(args):
     cached_rows = {}
     passes = 0
     tree_reads = inactive_skips = other_lane_skips = visited = 0
-    inventory_seconds = processing_seconds = 0.0
+    lightweight_promotions = expensive_bypasses = 0
+    scheduling_seconds = inventory_seconds = processing_seconds = 0.0
     for pass_number in range(args.drain_passes):
         if pass_number:
             # Never keep a warm executor working against a known superseded corpus. Check the current
@@ -518,6 +658,13 @@ def cmd_sweep(args):
                 for future in futures:
                     collect(future.result())
             ex.store.refresh()
+        if args.lane == "serialized":
+            scheduling_started = time.monotonic()
+            sequential, promoted, bypassed = prioritize_independent_claims(
+                ex, sequential, active, known_pending, global_rows)
+            lightweight_promotions += promoted
+            expensive_bypasses += bypassed
+            scheduling_seconds += time.monotonic() - scheduling_started
         for sha, branch in sequential:
             rows = active[branch]
             if (args.lane == "publication" and args.publication_workers > 1
@@ -540,6 +687,9 @@ def cmd_sweep(args):
             break
     diagnostics = {"requestTreeReads": tree_reads, "inactiveBranchSkips": inactive_skips,
                    "otherLaneBranchSkips": other_lane_skips, "branchVisits": visited,
+                   "lightweightClaimPromotions": lightweight_promotions,
+                   "expensiveBranchBypasses": expensive_bypasses,
+                   "claimSchedulingSeconds": round(scheduling_seconds, 2),
                    "inventorySeconds": round(inventory_seconds, 2),
                    "processingSeconds": round(processing_seconds, 2)}
     print("Factory sweep diagnostics: " + json.dumps(diagnostics, sort_keys=True))
