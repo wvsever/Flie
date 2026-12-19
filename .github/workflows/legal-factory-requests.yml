@@ -16,9 +16,10 @@
 # - serialized: claims and submissions, one writer over all request branches.
 # - publication: publication preparation/sync in a separate writer group. Accepted submissions are immutable.
 #   Publication writers still serialize with each other to protect duplicate markers and interrupted replay.
-# The branch-local read-only worker classifies unanswered requests in its own checkout and only sets up the
-# evidence tools when read-only work exists. Pending workers coalesce per branch; the newest worker scans the tip.
-# Failed or incomplete classification falls back to read-only work and the serialized sweep.
+# A short read-only router classifies the pushed branch, then admits the read-only and serialized jobs independently.
+# The read-only worker reclassifies the current tip in its own checkout and prepares evidence tools only if needed.
+# Pending classifiers and readers coalesce in separate per-branch groups; both inspect the current tip.
+# Failed or incomplete classification wakes the applicable workers; durable recovery is unchanged.
 # The scheduled and manual sweep answers every request of both lanes and requeues expired leases.
 # A third job starts ci.yml on publication branches whose pull-request runs wait for approval (see that job).
 name: Legal factory requests
@@ -41,18 +42,19 @@ permissions:
 
 jobs:
   route:
-    name: Classify and answer read-only legal factory requests
+    name: Classify legal factory requests
     if: github.event_name == 'push' && github.event.deleted != true
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 5
     concurrency:
-      # Preserve the existing read-only group during rollout. A replaced pending worker loses no requests:
-      # each worker scans the current branch tip, not just files in the push event.
-      group: legal-factory-read-only-${{ github.ref }}
+      # Routing must never queue behind evidence-heavy read-only execution.
+      # Coalesced classifiers inspect the current branch tip.
+      group: legal-factory-route-${{ github.ref }}
       cancel-in-progress: false
     permissions:
-      contents: write # read-only operations write only their immutable responses, never the claims ledger
+      contents: read
     outputs:
+      read_only: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.read_only || 'unknown' }}
       serialized: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.serialized || 'unknown' }}
       publication: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.publication || 'unknown' }}
     steps:
@@ -62,9 +64,40 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0 # request branch validation needs the merge base
           sparse-checkout: scripts # checkout uses a blob-less fetch for sparse mode
-      - name: Count unanswered requests of both lanes on the pushed branch
+      - name: Classify unanswered requests on the pushed branch
         id: pending
-        # A failed classification must not silently skip work: missing outputs fall back to both lanes.
+        # A failed classification must not silently skip work: missing outputs wake all applicable lanes.
+        continue-on-error: true
+        env:
+          REQUEST_BRANCH: ${{ github.ref_name }}
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" pending --branch "$REQUEST_BRANCH"
+
+  read-only:
+    name: Answer read-only legal factory requests
+    needs: route
+    if: >-
+      always() && !cancelled() && github.event_name == 'push' && github.event.deleted != true &&
+      (needs.route.result != 'success' || needs.route.outputs.read_only != '0')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    concurrency:
+      # Retain the legacy read-only group during rollout. A pending replacement
+      # reclassifies the current branch tip before it executes any request.
+      group: legal-factory-read-only-${{ github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: write # immutable read-only responses only
+    steps:
+      - name: Check out main, not the request branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0 # request branch validation needs the merge base
+          sparse-checkout: scripts # checkout uses a blob-less fetch for sparse mode
+      - name: Recheck read-only work and setup requirements at current tip
+        id: pending
+        # Routing is only a wake-up hint; use a fresh tip and response inventory for setup.
         continue-on-error: true
         env:
           REQUEST_BRANCH: ${{ github.ref_name }}
@@ -192,7 +225,7 @@ jobs:
         env:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
           REQUEST_BRANCH: ${{ github.ref_name }}
-        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --lease-only --first "$REQUEST_BRANCH" --drain-passes 3
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --lease-only --first "$REQUEST_BRANCH" --drain-passes 3
 
       - name: Materialize the pinned corpus for state-changing work
         if: (github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0')
@@ -233,11 +266,11 @@ jobs:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           if [ "$EVENT" = push ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --first "$REQUEST_BRANCH" --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --first "$REQUEST_BRANCH" --drain-passes 3
           elif [ "$MODE" = serialized ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --first legal-factory/requests/flie-merge-queue --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane core sweep
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane core sweep --adaptive --drain-passes 3
           fi
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
@@ -370,11 +403,11 @@ jobs:
           LEGAL_FACTORY_FORMATTER: npx --yes prettier@3.10.1
         run: |
           if [ "$EVENT" = push ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first "$REQUEST_BRANCH" --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4 --first "$REQUEST_BRANCH" --drain-passes 3
           elif [ "$MODE" = serialized ] || [ "$MODE" = publication ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first legal-factory/requests/flie-merge-queue --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4 --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4 --drain-passes 3
           fi
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
