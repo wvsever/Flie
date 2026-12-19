@@ -1,0 +1,156 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-19T13:03:27Z",
+  "executorCommit": "e1971056362024c2b005d8ae8ee82d06a2843d5e",
+  "requestCommit": "a5903d8406aca2e7496b4680f49b119b4b6bcf92",
+  "runAttempt": "1",
+  "runId": "50490562413",
+  "startedAt": "2026-12-19T13:03:06Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 3430745,
+   "path": "responses/fr-51eb781a-54b3-4f01-8b64-121926190001/legal-source-coverage.json",
+   "sha256": "7bc93a758603e386bf2e3f3b82718f8fd559ca8ad5e837a71f0411119e57147f"
+  },
+  {
+   "bytes": 6627,
+   "path": "responses/fr-51eb781a-54b3-4f01-8b64-121926190001/legal-source-coverage.md",
+   "sha256": "825b3eec80650ea9d96e9e0e2d8d8bc609697cceadfb63ff3f54a99b9ba99398"
+  }
+ ],
+ "operation": "source.coverage",
+ "requestId": "fr-51eb781a-54b3-4f01-8b64-121926190001",
+ "requestSha256": "cf34302fc4e9e1fa3a12b7eb4f7889d2d86e16dc4b6a2429592f7d14e27cdc83",
+ "result": {
+  "baseCommit": "e1971056362024c2b005d8ae8ee82d06a2843d5e",
+  "confirmedCompleteness": "UNKNOWN",
+  "metrics": {
+   "crossDateTemporalValidity": {
+    "count": 0,
+    "denominator": 8502,
+    "denominatorDefinition": "Propositions in this cohort",
+    "notCovered": 0,
+    "percentage": 0.0,
+    "unknown": 8502
+   },
+   "downloaded": {
+    "count": 1347,
+    "denominator": 1353,
+    "denominatorDefinition": "Registered source rows",
+    "notCovered": 6,
+    "percentage": 99.56,
+    "unknown": 0
+   },
+   "fullyReviewedSources": {
+    "count": 7,
+    "denominator": 1353,
+    "denominatorDefinition": "Registered source rows",
+    "notCovered": 1316,
+    "percentage": 0.52,
+    "unknown": 30
+   },
+   "indexed": {
+    "count": 1339,
+    "denominator": 1353,
+    "denominatorDefinition": "Registered source rows",
+    "notCovered": 14,
+    "percentage": 98.97,
+    "unknown": 0
+   },
+   "indexedOfDownloaded": {
+    "count": 1339,
+    "denominator": 1347,
+    "denominatorDefinition": "Downloaded source rows",
+    "notCovered": 8,
+    "percentage": 99.41,
+    "unknown": 0
+   },
+   "knownAmendmentLinks": {
+    "count": 3,
+    "denominator": 3,
+    "denominatorDefinition": "Recorded proposition relationship pairs plus explicit unresolved references; not undiscovered instruments",
+    "notCovered": 0,
+    "percentage": 100.0,
+    "unknown": 0
+   },
+   "knownImplementingLinks": {
+    "count": 5,
+    "denominator": 7,
+    "denominatorDefinition": "Recorded proposition relationship pairs plus explicit unresolved references; not undiscovered instruments",
+    "notCovered": 2,
+    "percentage": 71.43,
+    "unknown": 0
+   },
+   "missingSourceBindings": {
+    "count": 0,
+    "denominator": 12196,
+    "denominatorDefinition": "Distinct proposition/source/version evidence bindings",
+    "notCovered": 12196,
+    "percentage": 0.0,
+    "unknown": 0
+   },
+   "passageReview": {
+    "count": 3021,
+    "denominator": 165587,
+    "denominatorDefinition": "Indexed passages with matching source digest",
+    "notCovered": 162566,
+    "percentage": 1.82,
+    "unknown": 0
+   },
+   "primaryEvidence": {
+    "count": 0,
+    "denominator": 8502,
+    "denominatorDefinition": "Propositions in this cohort",
+    "notCovered": 13,
+    "percentage": 0.0,
+    "unknown": 8489
+   },
+   "propositionDependencies": {
+    "count": 631,
+    "denominator": 650,
+    "denominatorDefinition": "Recorded proposition relationship pairs plus explicit unresolved references; not undiscovered instruments",
+    "notCovered": 19,
+    "percentage": 97.08,
+    "unknown": 0
+   },
+   "sourceBlockedPropositions": {
+    "count": 4216,
+    "denominator": 8502,
+    "denominatorDefinition": "All recorded propositions; absence of a blocker is not verified",
+    "notCovered": 0,
+    "percentage": 49.59,
+    "unknown": 4286
+   },
+   "sourceConflictPropositions": {
+    "count": 0,
+    "denominator": 8502,
+    "denominatorDefinition": "All recorded propositions; absence of a conflict is not verified",
+    "notCovered": 0,
+    "percentage": 0.0,
+    "unknown": 8502
+   },
+   "sourceDependencyBindings": {
+    "count": 12196,
+    "denominator": 12196,
+    "denominatorDefinition": "Distinct proposition/source/version evidence bindings",
+    "notCovered": 0,
+    "percentage": 100.0,
+    "unknown": 0
+   },
+   "verifiedLegalForce": {
+    "count": 0,
+    "denominator": 8502,
+    "denominatorDefinition": "Propositions in this cohort",
+    "notCovered": 0,
+    "percentage": 0.0,
+    "unknown": 8502
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-dependency-completeness-20261219",
+ "status": "OK"
+}
