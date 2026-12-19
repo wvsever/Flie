@@ -262,7 +262,8 @@ class FreshProjectionCounts(unittest.TestCase):
                        "policyVersion": "1.0.0", "corpusDigest": "b" * 64,
                        "sourceRegistryDigest": "c" * 64, "evidenceValidationPerformed": True,
                        "domains": {"construction": "CURRENT", "cleaning": "CANDIDATE"},
-                       "invalidAssessments": [], "invalidResults": [], "temporalAttestations": {"invalid": []}}
+                       "invalidAssessments": [], "invalidResults": [], "temporalAttestations": {"invalid": []},
+                       "assessmentHistoryCandidates": [], "ledgerProvided": False}
         self.rows = Queries().rows()
 
     def test_combined_counts_equal_normal_retrieval_without_second_build(self):
@@ -343,7 +344,8 @@ class Remote(unittest.TestCase):
 
     def test_diagnostics_share_only_executor_local_assessment_receipts(self):
         report = {"summary": {"propositions": 3}, "invalidAssessments": [], "baseCommit": "a" * 40,
-                  "evidenceValidationPerformed": False, "asOf": AS_OF}
+                  "evidenceValidationPerformed": False, "asOf": AS_OF, "invalidResults": [],
+                  "assessmentHistoryCandidates": [], "ledgerProvided": False}
         from legalfactory import sourcecoverage
         coverage = {"baseCommit": "a" * 40, "metrics": {}, "confirmedCompleteness": False}
         with mock.patch.object(quality, "build", return_value=report) as build, \
@@ -360,7 +362,8 @@ class Remote(unittest.TestCase):
 
     def test_quality_report(self):
         report = {"summary": {"propositions": 3, "dimensions": {}}, "invalidAssessments": [], "baseCommit": "a" * 40,
-                  "evidenceValidationPerformed": False, "asOf": AS_OF}
+                  "evidenceValidationPerformed": False, "asOf": AS_OF, "invalidResults": [],
+                  "assessmentHistoryCandidates": [], "ledgerProvided": False}
         with mock.patch.object(quality, "build", return_value=report) as build, \
                 mock.patch.object(quality, "markdown", return_value="# report\n"):
             summary, files = remote.op_quality_report(self.ex, {}, {"asOf": AS_OF, "validateEvidence": False})
@@ -368,7 +371,8 @@ class Remote(unittest.TestCase):
         self.assertIsInstance(self.ex._assessment_validation_cache, quality.AssessmentValidationCache)
         self.assertIs(build.call_args.kwargs["assessment_cache"], self.ex._assessment_validation_cache)
         self.assertEqual(summary["summary"], {"propositions": 3})
-        self.assertEqual(set(files), {"quality-projection.json", "quality-baseline.md"})
+        self.assertEqual(set(files), {"quality-projection.json", "quality-baseline.md", "assessment-history-index.json"})
+        self.assertEqual(json.loads(files["assessment-history-index.json"])["candidateCount"], 0)
         with self.assertRaises(remote.Refusal):
             remote.op_quality_report(self.ex, {}, {})
 

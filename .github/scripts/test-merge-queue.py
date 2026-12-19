@@ -1163,6 +1163,40 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
 
+    def test_permission_denied_update_does_not_reserve_queue(self):
+        first = self.gh.add(1, behind=1)
+        self.gh.add(2, behind=1)
+        self.gh.main = "m1"
+
+        def api(method, path, body=None, token=None):
+            if method == "PUT" and path == "/pulls/1/update-branch":
+                self.gh.calls.append((method, path, body, token))
+                raise q.urllib.error.HTTPError(
+                    path, 403, "forbidden", {}, io.BytesIO(b'{"message":"Resource not accessible by integration"}'))
+            return self.gh.api(method, path, body, token)
+
+        blocked = set()
+        progress = {}
+        with patch.object(q, "api", side_effect=api):
+            self.assertEqual(q.sweep(OWNER, "app", True, progress=progress, sync_blocked=blocked), 0)
+            self.assertEqual(progress["busy"], 2)
+            self.assertEqual(blocked, {(1, "h1", "m1")})
+            first["labels"].append({"name": "queue:blocked"})
+            self.assertEqual(q.consider(first, OWNER, "app", True, None, sync_blocked=blocked), "skip")
+        self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch", "/pulls/2/update-branch"])
+        self.assertTrue(any(state == "queue:blocked" and "permission denied" in reason
+                            for state, reason in self.decisions(1)))
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_branch_update_rate_limit_is_not_a_permission_blocker(self):
+        pull = self.gh.add(1, behind=1)
+        for status, headers in ((403, {"Retry-After": "60"}), (429, {})):
+            error = q.urllib.error.HTTPError(
+                "/pulls/1/update-branch", status, "rate limited", headers, io.BytesIO(b"rate limit"))
+            self.assertEqual(q.update_refused(pull, error, True), "retry")
+            self.assertEqual(self.decisions(1)[-1][0], "queue:waiting")
+        self.assertEqual(self.gh.merges(), [])
+
     def test_incomplete_factory_manifest_cannot_use_generic_branch_update(self):
         pull, _ = self.publication(1)
         self.gh.main = "m1"
