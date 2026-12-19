@@ -42863,7 +42863,7 @@
    "claimedAt": "2026-12-19T17:57:59Z",
    "completion": null,
    "exclusiveTemporal": true,
-   "expiresAt": "2026-12-19T18:57:59Z",
+   "expiresAt": null,
    "fence": 539,
    "heartbeatAt": "2026-12-19T17:57:59Z",
    "history": [
@@ -42876,6 +42876,16 @@
      "requestDigest": "b4d0e9a5941f75e5b33dafd2a41a97e34e8a3d32baefa027fec772b20592f0ca",
      "requestId": "fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b906",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "gpt-temporal-p2-20261219-b",
+     "at": "2026-12-19T17:59:23Z",
+     "baseCommit": "5a618562c1b68e8a9bbec998e10592009d07d251",
+     "from": "CLAIMED",
+     "reason": "Independent review must be published before temporal attestation; release temporal lease before ordinary reviewer claim.",
+     "requestDigest": "7445973c600ca1e29500e8a3544e8f5e8087323ae83ee07f9f91864259b4504e",
+     "requestId": "fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b910",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -42903,7 +42913,7 @@
    "packageId": "lp-8c4790c7209a54ed4438df44",
    "role": "REVIEWER",
    "session": "gpt-temporal-p2-20261219-b",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "temporalAssessmentIds": [
     "qa-1d10f53d8761d203ab98b3f1c13f9e95fd05b8f48922a272c5fca77049e13ad6",
     "qa-4f3f03e938d35b51aa3c637d0ce58ce76b231be11627b67ae3454f1ec1f6d360",
@@ -43067,5 +43077,5 @@
  },
  "fence": 543,
  "ledgerVersion": "1.0.0",
- "revision": 778
+ "revision": 779
 }
