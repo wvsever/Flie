@@ -225,6 +225,24 @@ class QualityTests(unittest.TestCase):
 
         self.assertEqual(check(), ["TEMPORAL_ATTESTATION_PUBLICATION_PROTOCOL_REQUIRED"])
         self.assertIn("TEMPORAL_ATTESTATION_EXPIRED", check("2026-12-15"))
+        att["sourceDigests"] = t.exact_source_bindings(self.a, review)
+        att["policySha256"] = queue.sha(self.policies[att["policyVersion"]])
+        self.assertIn("TEMPORAL_DIMENSION_COVERAGE_INCOMPLETE", check())
+        att["policySha256"] = OTHER
+        self.assertIn("POLICY_CHANGED", check())
+        att["policySha256"] = queue.sha(self.policies[att["policyVersion"]])
+        att["sourceDigests"]["s"] = OTHER
+        with self.assertRaisesRegex(ValueError, "source digest inventory mismatch"):
+            check()
+        att["sourceDigests"] = t.exact_source_bindings(self.a, review)
+        disputed = copy.deepcopy(att)
+        disputed["continuity"] = "DISPUTED"
+        disputed["blockers"] = ["Synthetic conflict"]
+        self.assertTrue(t.contradictory(att, disputed, self.a))
+        self.assertTrue(t.contradictory(disputed, att, self.a))
+        disputed["applicabilityScope"] = "Different scope"
+        self.assertFalse(t.contradictory(att, disputed, self.a))
+        del att["sourceDigests"], att["policySha256"]
         snapshots[passage]["versionId"] = "changed"
         self.assertIn("TEMPORAL_EVIDENCE_UNVERIFIED", check())
         snapshots[passage]["versionId"] = ""
