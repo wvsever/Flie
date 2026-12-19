@@ -206,6 +206,76 @@ class QualityTests(unittest.TestCase):
         self.a["dimensions"]["correctness"] = dim("UNVERIFIED", refs=[], missing=["unread source"])
         self.assertEqual(q.qualified_dimensions(self.a), ["productRelevance/construction"])
 
+    def test_history_candidates_preserve_stale_and_scope_differences(self):
+        def entry(ident, value, scope, digest=SHA, stale=()):
+            a = copy.deepcopy(self.a)
+            a["propositionDigest"] = digest
+            a["dimensions"]["correctness"] = dim(value)
+            a["dimensions"]["correctness"]["reviewedScope"] = scope
+            return {"id": ident, "assessment": a, "staleReasons": list(stale)}
+        stale = ("TEMPORAL_VERIFICATION_UNKNOWN",)
+        entries = [entry("a", "CORRECT", "scope A", stale=stale),
+                   entry("b", "INCORRECT", "scope A", stale=stale),
+                   entry("c", "CORRECT", "scope B", stale=stale),
+                   entry("d", "UNVERIFIED", "scope C", stale=stale),
+                   entry("e", "INCORRECT", "scope A", digest=OTHER, stale=stale)]
+        def history(ref, disposition, digest=SHA, phase="INITIAL_REVIEW"):
+            return {"phase": phase, "reference": ref, "resultSha256": SHA,
+                    "completedAt": DATE + "T10:00:00Z",
+                    "item": {"inputSha256": digest, "disposition": disposition}}
+        histories = [history("r1", "PASS"), history("r2", "REJECT"),
+                     history("r3", "PASS", OTHER), history("ignored", "IMPROVE", phase="IMPROVEMENT")]
+        out = q.assessment_history_candidates(PID, SHA, entries, histories, DATE)
+        self.assertEqual(out["resolution"], "UNVERIFIED")
+        self.assertEqual(set(out["signals"]), {"SAME_DIGEST_MIXED_DISPOSITIONS",
+                         "CROSS_DIGEST_MIXED_DISPOSITIONS", "SAME_RECORDED_SCOPE_DIFFERENT_VALUES",
+                         "DISTINCT_RECORDED_SCOPES"})
+        group = next(g for g in out["groups"] if g["matchesCurrentDigest"])
+        self.assertFalse(any(a["current"] for a in group["assessments"]))
+        self.assertEqual([o["assessmentId"] for o in group["dimensions"][0]["observations"]], ["a","b","c"])
+        self.assertEqual(len(group["results"]), 2)
+        self.assertEqual(out, q.assessment_history_candidates(PID, SHA, list(reversed(entries)),
+                                                              list(reversed(histories)), DATE))
+        changed_date = copy.deepcopy(entries[1])
+        changed_date["assessment"]["asOf"] = "2026-12-12"
+        temporal = q.assessment_history_candidates(PID, SHA, [entries[0], changed_date], [], DATE)
+        self.assertIn("DIFFERENT_AS_OF_DATES", temporal["signals"])
+        self.assertEqual(temporal["resolution"], "UNVERIFIED")
+        self.assertIsNone(q.assessment_history_candidates(PID, SHA, [entries[0], entries[4]], [], DATE))
+        self.assertIsNone(q.assessment_history_candidates(PID, SHA, [entries[0], entries[3]], [], DATE))
+        cross = q.assessment_history_candidates(PID, SHA, [], [histories[1], histories[2]], DATE)
+        self.assertEqual(cross["signals"], ["CROSS_DIGEST_MIXED_DISPOSITIONS"])
+        self.assertEqual(self.project()["dimensions"]["correctness"], "UNVERIFIED")
+
+    def test_history_index_is_sharded_and_diagnostic(self):
+        candidates = [{"propositionId": str(i), "currentDigest": SHA, "signals": ["SAME_DIGEST_MIXED_DISPOSITIONS"],
+                       "resolution": "UNVERIFIED", "groups": [{"propositionDigest": SHA}]}
+                      for i in range(205)]
+        report = {"assessmentHistoryCandidates": candidates, "baseCommit": SHA,
+                  "asOf": DATE, "evidenceValidationPerformed": False, "ledgerProvided": False,
+                  "invalidAssessments": [], "invalidResults": []}
+        files = q.history_report_files(report)
+        index = json.loads(files["assessment-history-index.json"])
+        self.assertEqual(index["candidateCount"], 205)
+        self.assertEqual([s["count"] for s in index["shards"]], [100, 100, 5])
+        self.assertTrue(index["diagnosticOnly"])
+        self.assertFalse(index["liveClaimsChecked"])
+        self.assertEqual(sum(len(json.loads(files[s["path"]])) for s in index["shards"]), 205)
+        self.assertEqual(files, q.history_report_files(report))
+        rows = [r for shard in index["shards"] for r in json.loads(files[shard["path"]])]
+        self.assertEqual(rows, candidates)
+        for shard in index["shards"]:
+            self.assertEqual(shard["bytes"], len(files[shard["path"]]))
+            self.assertLessEqual(shard["bytes"], 256 * 1024)
+        large = copy.deepcopy(candidates[0])
+        large["groups"][0]["detail"] = "x" * (300 * 1024)
+        report["assessmentHistoryCandidates"] = [large]
+        bounded = q.history_report_files(report)
+        row = json.loads(bounded["assessment-history-0001.json"])[0]
+        self.assertTrue(row["requiresCanonicalRetrieval"])
+        self.assertEqual(row["propositionId"], large["propositionId"])
+        self.assertEqual(row["resolution"], "UNVERIFIED")
+
     def test_scope_independent_of_correctness(self):
         self.assertEqual(self.validate(),[])
         p=self.project(self.a)
@@ -248,6 +318,24 @@ class QualityTests(unittest.TestCase):
 
         self.assertEqual(check(), ["TEMPORAL_ATTESTATION_PUBLICATION_PROTOCOL_REQUIRED"])
         self.assertIn("TEMPORAL_ATTESTATION_EXPIRED", check("2026-12-15"))
+        att["sourceDigests"] = t.exact_source_bindings(self.a, review)
+        att["policySha256"] = queue.sha(self.policies[att["policyVersion"]])
+        self.assertIn("TEMPORAL_DIMENSION_COVERAGE_INCOMPLETE", check())
+        att["policySha256"] = OTHER
+        self.assertIn("POLICY_CHANGED", check())
+        att["policySha256"] = queue.sha(self.policies[att["policyVersion"]])
+        att["sourceDigests"]["s"] = OTHER
+        with self.assertRaisesRegex(ValueError, "source digest inventory mismatch"):
+            check()
+        att["sourceDigests"] = t.exact_source_bindings(self.a, review)
+        disputed = copy.deepcopy(att)
+        disputed["continuity"] = "DISPUTED"
+        disputed["blockers"] = ["Synthetic conflict"]
+        self.assertTrue(t.contradictory(att, disputed, self.a))
+        self.assertTrue(t.contradictory(disputed, att, self.a))
+        disputed["applicabilityScope"] = "Different scope"
+        self.assertFalse(t.contradictory(att, disputed, self.a))
+        del att["sourceDigests"], att["policySha256"]
         snapshots[passage]["versionId"] = "changed"
         self.assertIn("TEMPORAL_EVIDENCE_UNVERIFIED", check())
         snapshots[passage]["versionId"] = ""
@@ -806,9 +894,12 @@ class QualityTests(unittest.TestCase):
             cold = q.build(root, DATE, assessment_cache=cache)
             warm = q.build(root, DATE, assessment_cache=cache)
             self.assertEqual(cold["summary"]["assessmentValidationExecuted"], 1)
+            self.assertEqual(cold["summary"]["assessmentValidationKeyAttempts"], 1)
+            self.assertEqual(warm["summary"]["assessmentValidationKeyAttempts"], 1)
             self.assertEqual(warm["summary"]["assessmentValidationReused"], 1)
             self.assertEqual(warm["summary"]["assessmentValidationExecuted"], 0)
-            for name in ("assessmentValidationExecuted", "assessmentValidationReused"):
+            for name in ("assessmentValidationExecuted", "assessmentValidationReused",
+                         "assessmentValidationKeyAttempts", "assessmentValidationKeySkipped"):
                 cold["summary"].pop(name)
                 warm["summary"].pop(name)
             self.assertEqual(cold, warm)
@@ -816,6 +907,15 @@ class QualityTests(unittest.TestCase):
             self.assertEqual(future["summary"]["assessmentValidationReused"], 0)
             self.assertEqual(future["summary"]["assessmentValidationExecuted"], 1)
             self.assertEqual(future["summary"]["currentlyValidAssessments"], 0)
+            self.assertEqual(cache.passes, {})  # a failed temporal gate removes the receipt
+            from unittest import mock
+            with mock.patch.object(q.AssessmentValidationInputs, "key",
+                                   side_effect=AssertionError("cold stale record must not compute receipt key")):
+                stale = q.build(root, "2026-12-14", assessment_cache=cache)
+                self.assertEqual(stale["summary"]["assessmentValidationExecuted"], 1)
+                self.assertEqual(stale["summary"]["assessmentValidationKeyAttempts"], 0)
+                self.assertEqual(stale["summary"]["assessmentValidationKeySkipped"], 1)
+                self.assertEqual(stale["summary"]["currentlyValidAssessments"], 0)
             q.build(root, DATE, assessment_cache=cache)  # prime again before changing a dependency
             self.assertEqual(before,{p:p.read_bytes() for p in root.rglob("*.json")})
             self.raw[DEP]["title"]="changed"
@@ -823,6 +923,13 @@ class QualityTests(unittest.TestCase):
             changed=q.build(root,DATE,assessment_cache=cache)
             self.assertEqual(changed["summary"]["assessmentValidationReused"],0)
             self.assertEqual(changed["summary"]["staleAssessments"],1)
+            self.assertEqual(cache.passes, {})
+            with mock.patch.object(q.AssessmentValidationInputs, "key",
+                                   side_effect=AssertionError("cold structurally stale record must not compute receipt key")):
+                stale = q.build(root, DATE, assessment_cache=cache)
+                self.assertEqual(stale["summary"]["assessmentValidationKeySkipped"], 1)
+                self.assertEqual(stale["summary"]["assessmentValidationKeyAttempts"], 0)
+                self.assertEqual(stale["summary"]["staleAssessments"], 1)
             row=next(r for r in changed["records"] if r["propositionId"]==PID)
             self.assertEqual(row["dimensions"]["correctness"],"UNVERIFIED")
             path.rename(path.with_name("bad.json"))
