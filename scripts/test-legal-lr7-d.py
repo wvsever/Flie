@@ -750,6 +750,60 @@ class FindingLedgerTests(unittest.TestCase):
         final["actor"]["sessionId"] = "writer"
         self.assertFalse(obs()["closureVerified"])
 
+    def test_projection_rechecks_finding_specific_evidence_and_unambiguous_chain(self):
+        import copy
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        edit = history["lk-test"][1]
+
+        def observation():
+            return mod.finding_ledger.build(p, rows, history)["observations"][0]
+
+        self.assertTrue(observation()["closureVerified"])
+        mutations = [
+            (final["item"], "unreadSources", ["source-a"]),
+            (final["item"], "disposition", "REJECT"),
+            (final["item"]["findings"][0], "resolutionEvidence", ["unread"]),
+            (final["item"]["findings"][0], "resolutionNote", ""),
+            (edit["item"], "changeKind", "EDITORIAL"),
+            (edit["item"]["findings"][0], "id", "different"),
+            (edit["item"]["findings"][0], "resolution", "OPEN"),
+            (edit["item"], "findingMappings", [{"observationId": "other"}]),
+        ]
+        for obj, key, value in mutations:
+            with self.subTest(key=key, value=value):
+                original = copy.deepcopy(obj)
+                obj[key] = value
+                obs = observation()
+                self.assertFalse(obs["closureVerified"])
+                self.assertFalse(obs["resolutionHistory"][0]["projectedChainBindingVerified"])
+                obj.clear()
+                obj.update(original)
+        self.assertTrue(observation()["closureVerified"])
+        entry, = observation()["resolutionHistory"]
+        self.assertEqual(entry["observationId"], observation()["observationId"])
+        self.assertEqual(entry["improvementFindingSha256"], mod.queue.sha(edit["item"]["findings"][0]))
+        self.assertEqual(entry["finalFindingSha256"], mod.queue.sha(final["item"]["findings"][0]))
+        history["lk-test"].append(copy.deepcopy(final))
+        self.assertFalse(observation()["closureVerified"])
+
+    def test_pinned_material_audit_requires_the_exact_archived_ledger(self):
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        ledger = mod.finding_ledger.build(p, rows, history)
+        compare = mod.finding_ledger.compare_material_baseline
+        pin = mod.finding_ledger.MATERIAL_AUDIT_BASELINE
+        missing = compare(ledger)
+        self.assertEqual(missing["expectedBaselineObservations"], 4633)
+        self.assertEqual(missing["legacyBaselineObservations"], 1389)
+        self.assertEqual(missing["auditBaseline"]["verifiedClosures"], 0)
+        self.assertEqual(missing["auditBaseline"]["correctedUnverifiedObservations"], 49)
+        self.assertIsNone(missing["newlyVerified"])
+        ledger["baseCommit"] = pin["baseCommit"]
+        ledger["asOf"] = pin["asOf"]
+        with self.assertRaisesRegex(ValueError, "ledger digest mismatch"):
+            compare(ledger, ledger, pin["baseCommit"])
+        with self.assertRaisesRegex(ValueError, "pinned material baseline observation count mismatch"):
+            compare(ledger, ledger, pin["baseCommit"], expected_count=1)
+
     def test_material_baseline_comparison_keeps_missing_and_reopened_visible(self):
         import copy
         p, rows, history, a, indexed, final = self.resolution_fixture()
