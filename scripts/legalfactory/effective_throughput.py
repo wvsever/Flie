@@ -11,6 +11,7 @@ from . import protocol, quality
 
 HOURS = (1, 6, 24, 168, 720)
 UTC = datetime.timezone.utc
+TEMPORAL_EVIDENCE_GAPS = frozenset(("TEMPORAL_COVERAGE_UNKNOWN", "TEMPORAL_VERIFICATION_UNKNOWN"))
 
 
 def instant(value, anchor):
@@ -38,6 +39,39 @@ def latency_summary(samples, population):
     return {"population": population, "measured": len(values),
             "unknown": population - len(values), "p50Hours": percentile(.5),
             "p95Hours": percentile(.95), "maxHours": percentile(1)}
+
+
+def coverage_blockers(row, assessments, current, as_of):
+    """Diagnostic opportunity, not a new predicate for restoration.
+
+    Use the validator's emitted reasons, never strip them or invent evidence.
+    Reasons are counted both per sidecar and per distinct proposition.
+    """
+    stale = [a for a in assessments if a["staleReasons"]]
+    reason_counts = collections.Counter(reason for a in stale for reason in set(a["staleReasons"]))
+    evidence_only = []
+    for a in stale:
+        reasons = set(a["staleReasons"])
+        temporal = a.get("temporalValidity") or {}
+        if (reasons <= TEMPORAL_EVIDENCE_GAPS
+                and temporal.get("status") == "REASSESS"
+                and temporal.get("evaluatedAsOf") == as_of
+                and set(temporal.get("reasons", [])) == reasons):
+            evidence_only.append(a["id"])
+    structural_pass = row["evidenceValidation"] == "PASS" and row["graphValidation"] == "PASS"
+    if current:
+        state = ("CURRENT_CONFLICT" if row["conflicts"] else
+                 "CURRENT_STRUCTURAL_CHECK_FAILED_OR_UNKNOWN" if not structural_pass else "CURRENT_ASSESSED")
+    elif not assessments:
+        state = "NO_VALIDATED_ASSESSMENT_HISTORY"
+    elif not structural_pass or row["conflicts"]:
+        state = "STRUCTURAL_OR_CONFLICT_BLOCKED"
+    elif evidence_only:
+        state = "TEMPORAL_EVIDENCE_ONLY_CANDIDATE"
+    else:
+        state = "OTHER_OR_UNKNOWN_INVALIDATION"
+    return {"state": state, "staleFiles": len(stale), "staleReasons": dict(sorted(reason_counts.items())),
+            "temporalEvidenceOnlySidecars": len(evidence_only)}
 
 
 def build(projection, reconciliation, acceptance, resolution, history, anchor):
@@ -109,6 +143,19 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
                                          and core[k] not in ("UNKNOWN", "UNVERIFIED", "DISPUTED")
                                          and refs.get(k) for k in quality.DIMENSIONS)
         first = min(dates) if assessed and dates and all(d is not None for d in dates) else None
+        # The earliest partial assessment is not the time when every positive
+        # dimension had support. Attribute only an explicitly named support
+        # set from the current projection, without reconstructing past validity.
+        dated = {a["id"]: d for a, d in zip(qualified, dates)}
+        core_support_dates = []
+        if verified:
+            for k in quality.DIMENSIONS:
+                support = refs.get(k, [])
+                if not support or any(i not in dated or dated[i] is None for i in support):
+                    break
+                core_support_dates.append(min(dated[i] for i in support))
+        verified_at = max(core_support_dates) if len(core_support_dates) == len(quality.DIMENSIONS) else None
+        blockers = coverage_blockers(row, list(assessments.values()), current, projection["asOf"])
         # Conservative latency proxy: first earlier explicit same-digest REJECT
         # result to first currently qualifying assessment completion. Formal
         # status alone, session naming, and missing dates cannot supply a start.
@@ -135,23 +182,42 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
                      "currentResults": len({a["resultReference"] for a in current}),
                      "assessed": assessed, "verified": verified, "persistent": persistent,
                      "durableCore": durable_core, "completeCore": complete_core,
-                     "first": first, "latency": latency, "candidate": ready}
+                     "first": first, "verifiedAt": verified_at, "latency": latency,
+                     "candidate": ready, "blockers": blockers}
     def scope(members, closure):
         selected = [data[p] for p in sorted(members)]
         assessed = [r for r in selected if r["assessed"]]
         windows = {}
         def window(start, stop, hours):
             count = sum(r["first"] is not None and start < r["first"] <= stop for r in assessed)
-            verified = sum(r["verified"] and r["first"] is not None and start < r["first"] <= stop for r in assessed)
+            verified = sum(r["verifiedAt"] is not None and start < r["verifiedAt"] <= stop for r in assessed)
             return {"uniqueCurrentlyAssessedPropositionsByFirstQualifyingCompletion": count,
                     "perHour": round(count / hours, 6),
-                    "currentlyVerifiedCorrectPropositionsByFirstQualifyingAssessmentCompletion": verified,
+                    "currentlyVerifiedCorrectPropositionsByCoreSupportCompletion": verified,
                     "currentlyVerifiedCorrectPropositionsPerHour": round(verified / hours, 6)}
         for hours in HOURS:
             middle = end - datetime.timedelta(hours=hours)
             windows[str(hours)] = {"current": window(middle, end, hours),
                                    "previous": window(middle - datetime.timedelta(hours=hours), middle, hours)}
+        by_priority = collections.defaultdict(collections.Counter)
+        stale_file_reasons = collections.Counter()
+        stale_prop_reasons = collections.Counter()
+        for r in selected:
+            b = r["blockers"]
+            by_priority[r["priority"]][b["state"]] += 1
+            stale_file_reasons.update(b["staleReasons"])
+            stale_prop_reasons.update(b["staleReasons"].keys())
         return {"population": len(selected),
+                "coverageBlockers": {
+                    "propositionsByState": dict(sorted(collections.Counter(r["blockers"]["state"] for r in selected).items())),
+                    "propositionsByPriorityAndState": {p: dict(sorted(v.items())) for p, v in sorted(by_priority.items())},
+                    "staleAssessmentFiles": sum(r["blockers"]["staleFiles"] for r in selected),
+                    "staleAssessmentFilesByReason": dict(sorted(stale_file_reasons.items())),
+                    "distinctPropositionsWithStaleAssessmentByReason": dict(sorted(stale_prop_reasons.items())),
+                    "temporalEvidenceOnlyCandidatePropositions": sum(
+                        r["blockers"]["state"] == "TEMPORAL_EVIDENCE_ONLY_CANDIDATE" for r in selected),
+                    "temporalEvidenceOnlySidecars": sum(r["blockers"]["temporalEvidenceOnlySidecars"] for r in selected)
+                },
                 "validatedAssessmentFiles": sum(r["assessments"] for r in selected),
                 "currentAssessmentFiles": sum(r["current"] for r in selected),
                 "uniquePropositionsWithCurrentAssessment": sum(r["current"] > 0 for r in selected),
@@ -165,6 +231,8 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
                 "additionalSidecarsForSameCurrentResult": sum(r["current"] - r["currentResults"] for r in selected),
                 "uniquePropositionsByPriority": dict(sorted(collections.Counter(r["priority"] for r in selected).items())),
                 "assessedPropositionsWithoutUsableCompletion": sum(r["first"] is None for r in assessed),
+                "verifiedCorrectPropositionsWithoutUsableCoreSupportCompletion": sum(
+                    r["verified"] and r["verifiedAt"] is None for r in selected),
                 "independentlyResolvedMaterialObservations": closure["currentlyVerifiedOriginObservations"],
                 "distinctLegalDefectsResolved": None,
                 "currentSubstantiveRemediationWithoutRecordedAcceptanceBlockers": sum(r["candidate"] for r in selected),
@@ -182,7 +250,9 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
                "currentResultBindings": r["currentResults"],
                "assessed": r["assessed"], "verifiedCorrect": r["verified"],
                "crossDateAssessed": r["persistent"], "crossDateVerifiedCorrect": r["durableCore"],
-               "completeCore": r["completeCore"], "remediationCandidate": r["candidate"]}
+               "completeCore": r["completeCore"], "remediationCandidate": r["candidate"],
+               "coverageBlockerState": r["blockers"]["state"],
+               "staleReasons": sorted(r["blockers"]["staleReasons"])}
               for pid, r in sorted(data.items())]
     return {"schemaVersion": "1.1.0", "baseCommit": projection["baseCommit"],
             "asOf": projection["asOf"], "anchor": end.isoformat(),
@@ -193,7 +263,9 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
                 "Additional assessment files are activity, not necessarily duplicate content or progress.",
                 "Correctness is independently assessed coverage, not measured legal accuracy or retrieval authorization.",
                 "Cross-date assessed coverage requires any older current sidecar; verified-correct coverage requires older current support for every core dimension.",
-                "Windows use first currently qualifying reviewer completion, not publication or historical state transitions.",
+                "Assessment windows use first currently qualifying reviewer completion; verified-correct windows use the latest of the earliest current support completions for every core dimension. Neither reconstructs historical state.",
+                "Temporal-evidence-only candidates have at least one sidecar blocked exclusively by the two missing temporal evidence reasons, with passing structural checks and no current assessment. Potential restoration is not verified restoration.",
+                "Reason counts overlap; coverage blocker states partition propositions. Sidecar counts are not distinct propositions.",
                 "Latency uses the earliest qualifying current assessment after the first same-digest rejection; not claim-to-merge latency.",
                 "Resolved observations are not deduplicated semantic legal defects.",
                 "Remediation candidates are limited to the LR7-D reconciliation population, even in whole-corpus scope.",
@@ -213,7 +285,12 @@ def markdown(report):
                 "uniqueVerifiedCorrectPropositions", "uniqueCrossDateValidAssessedPropositions",
                 "independentlyResolvedMaterialObservations", "currentSubstantiveRemediationWithoutRecordedAcceptanceBlockers")
         lines.append("| " + name + " | " + " | ".join(str(s[k]) for k in keys) + " |")
-    lines += ["", "Formal LR7-D acceptance and distinct legal defects resolved: unknown.",
+    lines += ["", "### Current coverage blockers (whole corpus)", "",
+              "| State | Unique propositions |", "| --- | ---: |"]
+    for state, count in report["scopes"]["wholeCorpus"]["coverageBlockers"]["propositionsByState"].items():
+        lines.append(f"| {state} | {count} |")
+    lines += ["", "Temporal-evidence-only candidates are diagnostic opportunities, not verified restoration.",
+              "", "Formal LR7-D acceptance and distinct legal defects resolved: unknown.",
               "See effective-throughput.json for adjacent windows, latency samples and limitations.", ""]
     return "\n".join(lines)
 
