@@ -439,6 +439,51 @@ class ReadFailureIsolationTest(Fixture):
                          "INVALID")
         self.assertEqual(recovered.store.read(remote.response_path(independent["requestId"])), durable)
 
+    def test_response_cas_exhaustion_isolates_read_and_preserves_original_id(self):
+        ex = self.runner()
+        first = self.request("validate.digests", {"propositionIds": [pid(1)]})
+        dependent = self.request("validate.digests", {"propositionIds": [pid(2)],
+                                                       "queueRequestId": first["requestId"]})
+        independent = self.request("validate.digests", {"propositionIds": [pid(3)]})
+        original = ex.store.write
+        writes = []
+
+        def contend(files, message, *args, **kwargs):
+            writes.append(message)
+            if remote.response_path(first["requestId"]) in files:
+                raise claims.PushRejected("the response branch kept changing while this write ran")
+            return original(files, message, *args, **kwargs)
+
+        with mock.patch.object(ex.store, "write", side_effect=contend):
+            with self.assertRaisesRegex(claims.LedgerError, "1 interrupted read"):
+                self.execute_rows(ex, [first, dependent, independent])
+        self.assertEqual(len(writes), 2)
+        self.assertFalse(ex.store.exists(remote.response_path(first["requestId"])))
+        self.assertFalse(ex.store.exists(remote.response_path(dependent["requestId"])))
+        path = remote.response_path(independent["requestId"])
+        durable = ex.store.read(path)
+        self.assertEqual(json.loads(durable)["status"], "OK")
+
+        recovered = self.runner()
+        self.assertEqual(self.execute_rows(recovered, [first, dependent, independent]), 2)
+        self.assertEqual(json.loads(recovered.store.read(remote.response_path(first["requestId"])))["status"], "OK")
+        self.assertEqual(recovered.store.read(path), durable)
+
+    def test_response_cas_exhaustion_stops_after_three_reads_and_at_mutation_barrier(self):
+        ex = self.runner()
+        reads = [self.request("validate.digests", {"propositionIds": [pid(1)]}) for _ in range(5)]
+        mutations = [self.request("claims.expire", {}) for _ in range(2)]
+        with mock.patch.object(ex, "answer", side_effect=claims.PushRejected("CAS exhausted")) as answer:
+            with self.assertRaises(claims.PushRejected):
+                self.execute_rows(ex, reads)
+            self.assertEqual(answer.call_count, 3)
+            answer.reset_mock()
+            with self.assertRaises(claims.PushRejected):
+                self.execute_rows(ex, mutations, lane="serialized")
+            self.assertEqual(answer.call_count, 1)
+        for body in reads + mutations:
+            self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
+
     def test_lost_acknowledgement_uses_durable_response_for_dependency(self):
         ex = self.runner()
         first = self.request("validate.digests", {"propositionIds": [pid(1)]})
