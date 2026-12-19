@@ -944,9 +944,11 @@ class SourceIdentityRecheckTests(unittest.TestCase):
 
 
 class EffectiveThroughputTests(unittest.TestCase):
-    def fixture(self):
+    def setUp(self):
         from legalfactory import effective_throughput as et
         self.et = et
+
+    def fixture(self):
         snapshot = {"baseCommit": "a" * 40, "asOf": "2026-12-19"}
         anchor = "2026-12-19T10:00:00+00:00"
         digest = "d" * 64
