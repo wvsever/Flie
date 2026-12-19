@@ -134,7 +134,7 @@ def restore(by_pid, report, sidecars, indexed, raw, records, as_of, authenticate
     from . import quality as q
 
     restored, propositions = set(), set()
-    if authenticate is None:
+    if authenticate is None or report["invalid"]:
         return restored, propositions
     by_id = defaultdict(list)
     paths = defaultdict(list)
@@ -193,7 +193,9 @@ def restore(by_pid, report, sidecars, indexed, raw, records, as_of, authenticate
             entry["temporalValidity"] = {**temporal, "status": "VALID", "reasons": [],
                                           "evidenceBoundReuseInterval": window,
                                           "verifiedIntervalsByProposition": alternatives[0][2][1],
-                                          "restoredFromAttestations": [d["id"] for d, _, _ in alternatives]}
+                                          "restoredFromAttestations": [d["id"] for d, _, _ in alternatives],
+                                          "temporalAttestationVerifiedThrough": min(
+                                              att["verifiedThrough"] for _, att, _ in alternatives)}
             if q.assessment_current(entry, as_of):
                 restored.add(entry["id"])
                 propositions.add(pid)
