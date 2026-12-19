@@ -69,3 +69,47 @@ review. A changed record requires a new candidate verification. Apply the
 existing Factory claims, quality contract and independent review workflow
 for any subsequent legal decision. Never merge, delete, modify or promote a
 proposition on the basis of this report alone.
+
+## Version 1.1 follow-up
+
+The initial successful run (50473502259) scanned 8,502 records, emitted 6,252
+groups (129 potential contradictions, 6,123 overlaps, zero duplicates), and
+screened 8,352,168 of 36,137,751 pairs. No structured facts were present.
+This is a historical measured baseline, not a current corpus count.
+
+- Exact Jaccard length-ratio filtering partitions postings without dropping
+  any qualifying lexical match. Other candidate channels remain independent.
+  The new lengthFilteredPostingHits metric counts posting hits, not unique
+  pairs or saved CPU seconds. Pair-screening denominators still reconcile;
+  a lower screened count can mean a more selective lossless lexical filter.
+- Near-action copies (at least four common tokens, Jaccard >= 4/5 and
+  character sequence ratio >= 0.85) can be duplicate candidates only with
+  the existing kind, actor, jurisdiction and no-recorded-difference checks.
+  A separate duplicateReviewCandidate flag retains similar wording even
+  where scope differs, unless a contradiction or number/negation contrast
+  is present. Structured claims and unresolved references are compared too.
+- Same-passage containment retains pairs with at least four shared action
+  tokens and at least 4/5 coverage of the shorter token set, even when
+  overall Jaccard is low. Exact negation-token contrasts suggest possible
+  contradictions; numeric token variation is a review signal only, not a
+  legal contradiction. The signals do not resolve double negation,
+  modality, equivalent numbers, conditions, units or meaning.
+- Candidate rows include token differences and review priority (most
+  urgent member, not a legal severity judgment), with counts by priority
+  and signal. Output hashes are streamed in bounded memory.
+- Version 1.1 remains a deterministic triage algorithm, not a legal
+  classifier. Compare only equivalent metrics across version boundaries.
+
+### Version 1.1.1 corpus execution correction
+
+The v1.1 synthetic suite passed (20 tests), but full-corpus Actions run
+50488321885 failed because priority is a schema 1.2.0 object, not a string.
+Use the existing Factory `priority_of` resolver (explicit level or derived
+register priority) for both review routing and manifest evidence. Add realistic
+schema-shaped and legacy register-linked fixtures. The gate priority is
+unchanged. Suppress near-duplicate suggestions when any number or negation
+tokens differ, even if the remaining text also changes; keep those signals
+advisory and retain overlap candidates. Cache resolved priority per record,
+use constant-time length-bucket membership, reuse action overlap counts and
+avoid redundant empty fact/passage intersections. These optimizations do not
+alter the candidate inclusion thresholds.
