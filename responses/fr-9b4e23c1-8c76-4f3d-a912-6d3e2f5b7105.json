@@ -1,0 +1,135 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-19T09:38:54Z",
+  "executorCommit": "188db5b8b1583c4389ee0ed095fa7843f45e8a08",
+  "requestCommit": "87300bd8e1066b876e77d8b4e02c76981d6c2f5b",
+  "runAttempt": "1",
+  "runId": "50471766076",
+  "startedAt": "2026-12-19T09:38:53Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-9b4e23c1-8c76-4f3d-a912-6d3e2f5b7105",
+ "requestSha256": "dec6365b1dab8e03494e6befbe988eacf3db8453312f26aeda8c707a5b1a8853",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-19T13:19:10Z",
+     "fence": 487,
+     "packageId": "lp-ffc2df38aa91e0d1aa1084ab",
+     "role": "REVIEWER",
+     "session": "chatgpt-lr7c-cpr-20261217-2319",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T13:19:17Z",
+     "fence": 488,
+     "packageId": "lp-691906dd03f816774524e8de",
+     "role": "REVIEWER",
+     "session": "chatgpt-lr7c-env-20261218-a",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T13:19:21Z",
+     "fence": 489,
+     "packageId": "lp-3f58b5288232b5555a2fb1ec",
+     "role": "REVIEWER",
+     "session": "chatgpt-lr7c-environment-20261217-2319",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T13:19:25Z",
+     "fence": 490,
+     "packageId": "lp-fefb8a29397431a5173ed3aa",
+     "role": "REVIEWER",
+     "session": "chatgpt-lr7c-environment-20261217-2319",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T13:19:29Z",
+     "fence": 491,
+     "packageId": "lp-f95d4c513e182efd33842754",
+     "role": "REVIEWER",
+     "session": "gpt-20261218-1151-c-0846",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T13:19:33Z",
+     "fence": 492,
+     "packageId": "lp-e2462717f467093226f8f762",
+     "role": "REVIEWER",
+     "session": "gpt-lr7c-residual-20261218-a",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T13:19:37Z",
+     "fence": 493,
+     "packageId": "lp-a3fa739b3d332303c0aa7416",
+     "role": "REVIEWER",
+     "session": "gpt62-20261218-lr7c-reach-sds",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T13:19:41Z",
+     "fence": 494,
+     "packageId": "lp-497d114d7bcc12b62a39343e",
+     "role": "REVIEWER",
+     "session": "gpt62-lr7c-clp-batch2-20261218-0849",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 389,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 105,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 8,
+     "COMPLETE": 166,
+     "IMPROVING": 0,
+     "QUEUED": 214,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 494
+   },
+   "membersBlocked": 31,
+   "membersCompleted": 1730,
+   "revision": 717,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 8,
+    "COMPLETE": 166,
+    "IMPROVING": 0,
+    "QUEUED": 319,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-lr7c-energy-20261218-0843",
+ "status": "OK"
+}
