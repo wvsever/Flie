@@ -21,7 +21,7 @@ import tempfile
 import threading
 import time
 
-from . import acquisition, claims, contextview, guard, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
+from . import acquisition, claims, contextview, guard, history_reconciliation, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
 from .remotestore import AlreadyExists, git_env
 
 SCHEMA_VERSION = "1.0.0"
@@ -597,6 +597,8 @@ class Executor:
                                           "attempt", "members")}
         if "adversarialBinding" in claim:
             view["adversarialBinding"] = claim["adversarialBinding"]
+        if "reconciliationTargetDigests" in claim:
+            view["reconciliationTargetDigests"] = claim["reconciliationTargetDigests"]
         if "findingTargets" in claim:
             view["findingTargets"] = claim["findingTargets"]
             view["findingTargetsSha256"] = queue.sha(claim["findingTargets"])
@@ -857,6 +859,12 @@ def op_claim(ex, request, given):
         work = adversarial_work(ex, request, {m["id"] for m in package["members"]}, led.load(), 10)
         if not any(k["packageId"] == package["packageId"] and k == package for k in work):
             raise Refusal("CONFLICT", "ADVERSARIAL_PACKAGE_CHANGED", "rediscover adversarial review work")
+    if package.get("scope", "").startswith("reconciliation:"):
+        if p["role"] != "REVIEWER":
+            raise invalid("reconciliation requires an independent REVIEWER claim")
+        checked, _ = op_reconciliation_define(ex, request, {"targets": package["selectors"]})
+        if checked["package"]["packageId"] != package["packageId"]:
+            raise Refusal("STALE", "RECONCILIATION_PACKAGE_CHANGED", "redefine against current main")
     if package.get("scope", "").startswith("temporal:"):
         if p["role"] != "REVIEWER":
             raise invalid("temporal packages require an independent REVIEWER claim")
@@ -1776,6 +1784,8 @@ def op_submit_result(ex, request, given):
     claim = ex.require_live_claim(request, result["packageId"], p["fence"], role)
     if claim.get("exclusiveTemporal"):
         raise invalid("temporal claims submit only temporal attestations, never semantic review results")
+    if claim.get("reconciliationTargetDigests"):
+        raise invalid("reconciliation claims submit only reconciliation records, never semantic review results")
     adversarial = claim.get("adversarialBinding")
     if bool(adversarial) != (result.get("reviewPurpose") == "ADVERSARIAL"):
         raise invalid("adversarial result purpose must match the live claim")
@@ -2132,7 +2142,7 @@ def check_temporal_publication(ex, wt, paths, publication_id, submission_ids=Non
     for rid in submission_ids:
         response = ex.stored_response(rid)
         if not response or response.get("status") != "OK" or response.get("operation") not in (
-                "submit.result", "submit.temporal"):
+                "submit.result", "submit.temporal", "submit.reconciliation"):
             raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", rid)
         if response["operation"] != "submit.temporal":
             continue
@@ -2156,6 +2166,177 @@ def check_temporal_publication(ex, wt, paths, publication_id, submission_ids=Non
             pending.append(json.loads(blob))
     if pending:
         check_temporal_payloads(wt, queue.snapshot(wt), pending, ex.now())
+
+
+def op_reconciliation_define(ex, request, given):
+    try:
+        p = params(given, required={"targets": history_reconciliation.selectors})
+        snap = ex.snapshot(False)
+        targets = history_reconciliation.targets(ex.root, snap, p["targets"], request["sessionId"])
+    except (ValueError, KeyError, TypeError, OSError) as error:
+        raise invalid(str(error)) from None
+    bindings = {t["propositionId"]: queue.sha(t) for t in targets}
+    members = [{"id": t["propositionId"], "digest": t["propositionDigest"]} for t in targets]
+    scope = "reconciliation:" + queue.sha(bindings)
+    version = protocol.CURRENT_PROTOCOL_VERSION
+    package = {"scope": scope, "packageId": pilot.package_id(scope, [(m["id"], m["digest"]) for m in members], version),
+               "protocolVersion": version, "members": members, "size": len(members), "baseCommit": snap["baseCommit"],
+               "selectors": p["targets"], "reconciliationTargetDigests": bindings}
+    manifest = {"purpose": "INDEPENDENT_RECONCILIATION_REQUIRED", "semanticApproval": False,
+                "packageId": package["packageId"], "targets": targets}
+    return {"package": package, "manifestSha256": queue.sha(manifest)}, {
+        "package.json": dumps(package), "reconciliation-review.json": dumps(manifest)}
+
+
+def op_reconciliation_evidence(ex, request, given):
+    p = params(given, required={"passages": reconciliation_list})
+    selected = p["passages"]
+    if (any(set(e) != {"passageId", "provision"} or not isinstance(e["passageId"], str)
+            or not protocol.PASSAGE.fullmatch(e["passageId"])
+            or not history_reconciliation.nonblank(e["provision"]) for e in selected)
+            or len({e["passageId"] for e in selected}) != len(selected)):
+        raise invalid("select distinct passage IDs and explicit provision names")
+    try:
+        bindings = history_reconciliation.evidence_bindings(ex.root, selected)
+    except (ValueError, KeyError, TypeError, OSError) as error:
+        raise Refusal("INVALID", "RECONCILIATION_EVIDENCE_INVALID", str(error)[:1500]) from None
+    result = {"evidence": [bindings[e["passageId"]] for e in selected], "semanticApproval": False}
+    return result, {"reconciliation-evidence.json": dumps(result)}
+
+
+def reconciliation_list(value, name):
+    if not isinstance(value, list) or not 1 <= len(value) <= 10 or not all(isinstance(r, dict) for r in value):
+        raise invalid(f"{name} must list 1 to 10 reconciliation records")
+    return value
+
+
+def check_reconciliation_records(root, snap, records, now):
+    try:
+        history_reconciliation.validate_records(root, snap, records, now.date().isoformat())
+    except (ValueError, KeyError, TypeError, OSError) as error:
+        raise Refusal("INVALID", "RECONCILIATION_BINDING_INVALID", str(error)[:1500]) from None
+
+
+def op_submit_reconciliation(ex, request, given):
+    p = params(given, required={"packageId": PACKAGE, "fence": FENCE, "records": reconciliation_list})
+    claim = ex.require_live_claim(request, p["packageId"], p["fence"], "REVIEWER")
+    if not claim.get("reconciliationTargetDigests"):
+        raise invalid("submit.reconciliation requires an exclusive reconciliation claim")
+    records = p["records"]
+    lease_marker = f"reconciliation-claims/{p['packageId']}/{p['fence']}"
+    if ex.store.exists(lease_marker):
+        raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", "this reconciliation fence already has an accepted submission")
+    try:
+        for record in records:
+            history_reconciliation.validate_shape(record)
+        bindings = {r["target"]["propositionId"]: queue.sha(r["target"]) for r in records}
+        if len(bindings) != len(records) or bindings != claim["reconciliationTargetDigests"]:
+            raise ValueError("records must account for exactly the claimed target digests")
+        if any(r["reviewerSession"] != request["sessionId"] or r["packageId"] != p["packageId"]
+               or r["fence"] != p["fence"] or r["reviewerFamily"] != request.get("actor", {}).get("family")
+               for r in records):
+            raise ValueError("reviewer, family, package and fence must match the request")
+    except (ValueError, KeyError, TypeError) as error:
+        raise invalid(str(error)) from None
+    check_reconciliation_records(ex.root, ex.snapshot(False), records, ex.now())
+    files, ids = {}, []
+    for record in records:
+        ident = history_reconciliation.record_id(record)
+        if ((ex.root / history_reconciliation.DIRECTORY / f"{ident}.json").exists()
+                or ex.store.exists(f"staged-reconciliation/{ident}")):
+            raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{ident} is already staged or published")
+        ids.append(ident)
+        files[f"/submissions/{request['requestId']}/reconciliation/{ident}.json"] = pretty(record)
+        files[f"/staged-reconciliation/{ident}"] = request["requestId"].encode()
+    ex.require_live_claim(request, p["packageId"], p["fence"], "REVIEWER")
+    files[f"/{lease_marker}"] = request["requestId"].encode()
+    return {"packageId": p["packageId"], "fence": p["fence"], "reviewerSession": request["sessionId"],
+            "reconciliations": sorted(ids), "next": "publish.prepare with submissionRequestIds"}, files
+
+
+def accepted_reconciliation(ex, rid, ident):
+    if not history_reconciliation.ID.fullmatch(ident):
+        raise invalid("bad reconciliation identifier")
+    response = ex.stored_response(rid)
+    path = f"submissions/{rid}/reconciliation/{ident}.json"
+    blob = ex.store.read(path)
+    marker = ex.store.read(f"staged-reconciliation/{ident}")
+    if (response is None or response.get("operation") != "submit.reconciliation" or response.get("status") != "OK"
+            or ident not in response["result"]["reconciliations"] or marker != rid.encode() or blob is None
+            or not any(f["path"] == path and f["sha256"] == sha256(blob) for f in response["files"])):
+        raise Refusal("CONFLICT", "RECONCILIATION_SUBMISSION_NOT_BOUND", ident)
+    record = json.loads(blob)
+    result = response["result"]
+    if (history_reconciliation.record_id(record) != ident
+            or record["reviewerSession"] != result["reviewerSession"] or response["sessionId"] != record["reviewerSession"]
+            or record["packageId"] != result["packageId"] or record["fence"] != result["fence"]
+            or ex.store.read(f"reconciliation-claims/{record['packageId']}/{record['fence']}") != rid.encode()):
+        raise Refusal("CONFLICT", "RECONCILIATION_SUBMISSION_NOT_BOUND", ident)
+    return blob
+
+
+def check_reconciliation_publication(ex, wt, paths, publication_id, submission_ids=None):
+    recovering = submission_ids is not None
+    if submission_ids is None:
+        response = ex.stored_response(publication_id)
+        if response and response.get("operation") == "publish.prepare" and response.get("status") == "OK":
+            submission_ids = response["result"].get("submissionRequestIds")
+            if submission_ids is None and not paths and "changedFiles" in response["result"] and not any(
+                    p.startswith(history_reconciliation.DIRECTORY + "/") for p in response["result"]["changedFiles"]):
+                return
+        if submission_ids is None:
+            submission_ids = [p.rsplit("/", 1)[-1] for p in ex.store.list("publications")
+                              if ex.store.read(p) == publication_id.encode()]
+    expected = {}
+    for rid in submission_ids:
+        response = ex.stored_response(rid)
+        if not response or response.get("status") != "OK" or response.get("operation") not in (
+                "submit.result", "submit.temporal", "submit.reconciliation"):
+            raise Refusal("CONFLICT", "RECONCILIATION_SUBMISSION_NOT_BOUND", rid)
+        if response["operation"] != "submit.reconciliation":
+            continue
+        if not recovering and ex.store.read(f"publications/{rid}") != publication_id.encode():
+            raise Refusal("CONFLICT", "RECONCILIATION_SUBMISSION_NOT_BOUND", rid)
+        for ident in response["result"]["reconciliations"]:
+            rel = f"{history_reconciliation.DIRECTORY}/{ident}.json"
+            if rel in expected:
+                raise Refusal("CONFLICT", "RECONCILIATION_SUBMISSION_NOT_BOUND", f"duplicate {rel}")
+            expected[rel] = accepted_reconciliation(ex, rid, ident)
+    if set(paths) - expected.keys():
+        raise Refusal("CONFLICT", "RECONCILIATION_SUBMISSION_NOT_BOUND", "unexpected reconciliation paths")
+    pending = []
+    for rel, blob in sorted(expected.items()):
+        path = wt / rel
+        if path.is_symlink() or not path.is_file() or json.loads(path.read_bytes()) != json.loads(blob):
+            raise Refusal("CONFLICT", "RECONCILIATION_SUBMISSION_NOT_BOUND", f"{rel} missing or modified")
+        if rel in paths:
+            pending.append(json.loads(blob))
+    if pending:
+        check_reconciliation_records(wt, queue.snapshot(wt), pending, ex.now())
+
+
+def verified_reconciliation_publication(ex, path, record):
+    try:
+        ident = path.stem
+        rel = path.relative_to(ex.root).as_posix()
+        if rel != f"{history_reconciliation.DIRECTORY}/{ident}.json":
+            return False
+        rid = ex.store.read(f"staged-reconciliation/{ident}").decode()
+        if not REQUEST_ID.fullmatch(rid):
+            return False
+        pubid = ex.store.read(f"publications/{rid}").decode()
+        if not REQUEST_ID.fullmatch(pubid):
+            return False
+        response = ex.stored_response(pubid)
+        if not response or response.get("operation") != "publish.prepare" or response.get("status") != "OK":
+            return False
+        result = response["result"]
+        checks = result.get("checks", [])
+        return bool(rel in result.get("changedFiles", []) and rid in result.get("submissionRequestIds", [])
+                    and checks and all(c.get("exitCode") == 0 for c in checks + result.get("steps", []))
+                    and json.loads(accepted_reconciliation(ex, rid, ident)) == record)
+    except (Refusal, ValueError, KeyError, TypeError, AttributeError):
+        return False
 
 
 # ---- controlled evidence binding repair (no historical assessment reuse) -------------------------------------------
@@ -2492,7 +2673,7 @@ def op_publish_prepare(ex, request, given):
             for rid in p["submissionRequestIds"]:
                 response = ex.stored_response(rid)
                 if (response is None or response.get("status") != "OK" or
-                        response.get("operation") not in ("submit.result", "submit.temporal")):
+                        response.get("operation") not in ("submit.result", "submit.temporal", "submit.reconciliation")):
                     raise Refusal("NOT_FOUND", "SUBMISSION_NOT_FOUND", f"{rid} is not an accepted Factory submission")
                 earlier = ex.store.read(f"publications/{rid}")
                 if earlier is not None:
@@ -2503,6 +2684,8 @@ def op_publish_prepare(ex, request, given):
             with Worktree(ex, tip) as recovered:
                 check_fresh_publication(recovered, recovered_paths, "publish.prepare.recovery")
                 check_temporal_publication(ex, recovered, temporal_paths, request["requestId"], p["submissionRequestIds"])
+                reconciliation_paths = [path for path in recovered_paths if path.startswith(history_reconciliation.DIRECTORY + "/")]
+                check_reconciliation_publication(ex, recovered, reconciliation_paths, request["requestId"], p["submissionRequestIds"])
             title = message[0]
             body = (f"Recovered legacy Factory publication {request['requestId']} on {parents[0][:12]}.\n\n"
                     f"Submissions: {', '.join(p['submissionRequestIds'])}\n\n"
@@ -2513,16 +2696,20 @@ def op_publish_prepare(ex, request, given):
                         "title": title, "head": branch, "base": ex.main_ref, "body": body}}, {
                         f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
         raise Refusal("CONFLICT", "BRANCH_EXISTS", f"{branch} exists without matching publication metadata")
-    staged, assessments, temporal = [], [], []
+    staged, assessments, temporal, reconciliations = [], [], [], []
     for rid in p["submissionRequestIds"]:
         response = ex.stored_response(rid)
-        if response is None or response.get("operation") not in ("submit.result", "submit.temporal") or response.get("status") != "OK":
+        if response is None or response.get("operation") not in ("submit.result", "submit.temporal", "submit.reconciliation") or response.get("status") != "OK":
             raise Refusal("NOT_FOUND", "SUBMISSION_NOT_FOUND", f"{rid} is not an accepted Factory submission")
         earlier = ex.store.read(f"publications/{rid}")
         if earlier is not None:
             raise Refusal("CONFLICT", "ALREADY_PUBLISHED", f"{rid} was published by {earlier.decode()}; use "
                                                            f"publish.sync on that publication",
                           {"publicationRequestId": earlier.decode(), "branch": PUBLISH_PREFIX + earlier.decode()})
+        if response["operation"] == "submit.reconciliation":
+            for ident in response["result"]["reconciliations"]:
+                reconciliations.append((rid, ident, accepted_reconciliation(ex, rid, ident)))
+            continue
         if response["operation"] == "submit.temporal":
             for ident in response["result"]["attestations"]:
                 temporal.append((rid, ident, accepted_temporal(ex, rid, ident)))
@@ -2580,8 +2767,22 @@ def op_publish_prepare(ex, request, given):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(blob)
                 written.append(str(path.relative_to(wt)))
+        if reconciliations:
+            check_reconciliation_records(wt, queue.snapshot(wt),
+                                         [json.loads(blob) for _, _, blob in reconciliations], ex.now())
+            for _, ident, blob in reconciliations:
+                path = wt / history_reconciliation.DIRECTORY / f"{ident}.json"
+                if path.exists():
+                    raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{ident} already exists in main")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(blob)
+                written.append(str(path.relative_to(wt)))
         format_files(ex, wt, written)
         check_fresh_publication(wt, written, "publish.prepare")
+        if reconciliations:
+            check_reconciliation_publication(ex, wt,
+                [p for p in written if p.startswith(history_reconciliation.DIRECTORY + "/")],
+                request["requestId"], p["submissionRequestIds"])
         steps = []
         if any(props for _, _, _, props in staged):
             steps.append(run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex"))
@@ -2600,8 +2801,8 @@ def op_publish_prepare(ex, request, given):
                           summary)
         retain_evidence_receipts(ex.root, wt)
         sessions = sorted({json.loads(raw)["actor"]["sessionId"] for _, _, raw, _ in staged}
-                          | {json.loads(blob)["reviewerSession"] for _, _, blob in temporal})
-        title = p.get("title") or f"Legal factory: publish {len(staged)} result(s) and {len(temporal)} temporal attestation(s)"
+                          | {json.loads(blob)["reviewerSession"] for _, _, blob in temporal + reconciliations})
+        title = p.get("title") or f"Legal factory: publish {len(staged)} result(s), {len(temporal)} temporal and {len(reconciliations)} reconciliation record(s)"
         message = (f"{title}\n\nPublished by the remote factory executor for request {request['requestId']}.\n"
                    f"Submissions: {', '.join(p['submissionRequestIds'])}\nSessions: {', '.join(sessions)}\n")
         # Validation is bound to the exact main tree. Retry the original request rather than
@@ -2613,6 +2814,7 @@ def op_publish_prepare(ex, request, given):
     body = (f"Remote factory publication {request['requestId']} on main {main_commit[:12]}.\n\n"
             + "\n".join(f"- `{name}` (submission {rid})" for rid, name, _, _ in staged)
             + "\n" + "\n".join(f"- `{ident}` (temporal submission {rid})" for rid, ident, _ in temporal)
+            + "\n" + "\n".join(f"- `{ident}` (reconciliation submission {rid})" for rid, ident, _ in reconciliations)
             + "\n\nDeterministic checks run by the executor: "
             + ", ".join(f"{c['name']} exit {c['exitCode']}" for c in checks)
             + ".\nThis is reviewed research, not a compliance rule. Required CI and review gates still apply.")
@@ -2634,6 +2836,10 @@ PUBLISHABLE = ("docs/legal-knowledge/propositions/", "docs/legal-knowledge/revie
 def publishable(path):
     """A path a publication branch may change. Anything else (scripts, policy, workflows) is refused before any of
     the branch's files is run, so a pushed publication branch cannot bring its own code into the executor."""
+    if path.startswith(history_reconciliation.DIRECTORY + "/"):
+        candidate = pathlib.PurePosixPath(path)
+        return (str(candidate.parent) == history_reconciliation.DIRECTORY and candidate.suffix == ".json"
+                and bool(history_reconciliation.ID.fullmatch(candidate.stem)))
     if path.startswith(temporal_attestation.DIRECTORY + "/"):
         candidate = pathlib.PurePosixPath(path)
         return (str(candidate.parent) == temporal_attestation.DIRECTORY and candidate.suffix == ".json"
@@ -2694,6 +2900,8 @@ def op_publish_sync(ex, request, given):
         check_fresh_publication(wt, changed_paths, "publish.sync")
         temporal_paths = [path for path in changed_paths if path.startswith(temporal_attestation.DIRECTORY + "/")]
         check_temporal_publication(ex, wt, temporal_paths, p["publicationRequestId"])
+        reconciliation_paths = [p for p in changed_paths if p.startswith(history_reconciliation.DIRECTORY + "/")]
+        check_reconciliation_publication(ex, wt, reconciliation_paths, p["publicationRequestId"])
         steps = [run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex")]
         regenerated = status_paths(ex, wt)
         checks = ex.publish_checks(wt, base_ref)
@@ -2792,7 +3000,8 @@ def op_quality_report(ex, request, given):
         raise invalid("temporalCandidatesOnly requires evidence validation")
     report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None,
                            assessment_cache=_assessment_cache(ex),
-                           authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att))
+                           authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att),
+                           authenticate_reconciliation=lambda path, rec: verified_reconciliation_publication(ex, path, rec))
     if p.get("temporalCandidatesOnly"):
         from . import temporal_discovery
         candidates = temporal_discovery.discover(report)
@@ -2884,6 +3093,9 @@ OPERATIONS = {
     "remediation.plan": (op_remediation_plan, "explicit LR7-D rejected-record remediation routing"),
     "remediation.discover": (op_remediation_discover, "source-specific LR7-D reassessment discovery"),
     "submit.result": (op_submit_result, "validate and stage a review result or an improvement with corrections"),
+    "reconciliation.define": (op_reconciliation_define, "pin exact current same-phase disagreement histories"),
+    "reconciliation.evidence": (op_reconciliation_evidence, "prepare exact authoritative archive and passage bindings"),
+    "submit.reconciliation": (op_submit_reconciliation, "stage independent fenced history reconciliation records"),
     "repair.prepare": (op_repair_prepare, "prepare up to ten immutable evidence binding repair proposals"),
     "repair.verify": (op_repair_verify, "validate and retain a receipt bound to a fenced published review"),
     "temporal.define": (op_temporal_define, "pin up to ten historical assessments for exclusive temporal verification"),
@@ -2915,7 +3127,7 @@ OPERATIONS = {
 # Never run an all-lane worker concurrently with these two writer groups.
 PUBLICATION = frozenset({"publish.prepare", "publish.sync"})
 SERIALIZED = frozenset({"claims.claim", "claims.renew", "claims.release", "claims.complete", "claims.expire",
-                        "submit.result", "submit.temporal"})
+                        "submit.result", "submit.temporal", "submit.reconciliation"})
 READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
 
