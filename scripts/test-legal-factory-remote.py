@@ -991,6 +991,65 @@ class PublicationLaneTest(Fixture):
             self.assertEqual(json.loads(ex.store.read(remote.response_path(publish["requestId"])))["status"],
                              "NOT_FOUND")
 
+    def test_deferred_publication_continues_when_other_lane_answers_during_pass(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        submit = self.request("submit.result", {}, SESSION_A)
+        publish = self.request("publish.prepare", {"submissionRequestIds": [submit["requestId"]]}, SESSION_B)
+        for body in (submit, publish):
+            branch = remote.REQUEST_PREFIX + body["sessionId"]
+            git(self.seed, "checkout", "-b", branch, "main")
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "dependent publication")
+            git(self.seed, "push", "origin", branch)
+        ex, other = self.runner(), self.runner()
+        original = cli.process_branch
+        visits = []
+        def arriving(*args, **kwargs):
+            count = original(*args, **kwargs)
+            visits.append(args[2])
+            if len(visits) == 1:
+                self.assertEqual(count, 0)
+                self.send(other, submit)
+            return count
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", side_effect=arriving), \
+                mock.patch.object(cli, "step_summary") as summary:
+            self.assertEqual(cli.main(["--lane", "publication", "sweep", "--drain-passes", "3"]), 0)
+            report = summary.call_args.args[1]
+            self.assertEqual(report["dependencyReadinessRechecks"], 1)
+            self.assertEqual(report["dependencyReadyContinuations"], 1)
+            self.assertEqual(report["responsesWritten"], 1)
+        self.assertEqual(visits[0], visits[1])
+        self.assertEqual(len(visits), 2)
+        self.assertEqual(json.loads(ex.store.read(remote.response_path(publish["requestId"])))["status"],
+                         "NOT_FOUND")  # failed prerequisite is not authorization
+
+    def test_deferred_publication_does_not_poll_when_dependency_stays_missing(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        submit = self.request("submit.result", {}, SESSION_A)
+        publish = self.request("publish.prepare", {"submissionRequestIds": [submit["requestId"]]}, SESSION_B)
+        for body in (submit, publish):
+            branch = remote.REQUEST_PREFIX + body["sessionId"]
+            git(self.seed, "checkout", "-b", branch, "main")
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "dependent publication")
+            git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "request_heads", wraps=cli.request_heads) as scans, \
+                mock.patch.object(cli, "step_summary") as summary:
+            self.assertEqual(cli.main(["--lane", "publication", "sweep", "--drain-passes", "3"]), 0)
+            self.assertEqual(scans.call_count, 1)
+            self.assertEqual(summary.call_args.args[1]["dependencyReadinessRechecks"], 1)
+            self.assertEqual(summary.call_args.args[1]["dependencyReadyContinuations"], 0)
+        self.assertFalse(ex.store.exists(remote.response_path(publish["requestId"])))
+
     def test_publication_waits_for_durable_submission_response(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
