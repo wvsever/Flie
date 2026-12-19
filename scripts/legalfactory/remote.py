@@ -22,6 +22,7 @@ import threading
 import time
 
 from . import acquisition, claims, contextview, guard, history_reconciliation, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
+from . import repair_publication
 from .remotestore import AlreadyExists, git_env
 
 SCHEMA_VERSION = "1.0.0"
@@ -2142,7 +2143,7 @@ def check_temporal_publication(ex, wt, paths, publication_id, submission_ids=Non
     for rid in submission_ids:
         response = ex.stored_response(rid)
         if not response or response.get("status") != "OK" or response.get("operation") not in (
-                "submit.result", "submit.temporal", "submit.reconciliation"):
+                "submit.result", "submit.temporal", "submit.reconciliation", "submit.repair"):
             raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", rid)
         if response["operation"] != "submit.temporal":
             continue
@@ -2291,7 +2292,7 @@ def check_reconciliation_publication(ex, wt, paths, publication_id, submission_i
     for rid in submission_ids:
         response = ex.stored_response(rid)
         if not response or response.get("status") != "OK" or response.get("operation") not in (
-                "submit.result", "submit.temporal", "submit.reconciliation"):
+                "submit.result", "submit.temporal", "submit.reconciliation", "submit.repair"):
             raise Refusal("CONFLICT", "RECONCILIATION_SUBMISSION_NOT_BOUND", rid)
         if response["operation"] != "submit.reconciliation":
             continue
@@ -2463,6 +2464,192 @@ def op_repair_verify(ex, request, given):
     return {"repairId": receipt["repairId"], "proposalId": receipt["proposalId"], "assessmentId": ident,
             "publicationBinding": binding, "proposalRequestId": rid, "assessmentReuseAuthorized": False,
             "findingClosureAuthorized": False}, {"repair-receipt.json": dumps(receipt)}
+
+
+def verified_repair_record(ex, verification_id):
+    """Construct the only publishable sidecar from a trusted successful repair.verify response."""
+    response = ex.stored_response(verification_id)
+    if (not response or response.get("requestId") != verification_id
+            or response.get("operation") != "repair.verify" or response.get("status") != "OK"):
+        raise Refusal("NOT_FOUND", "REPAIR_VERIFICATION_NOT_FOUND", verification_id)
+    try:
+        meta = response["result"]
+        receipt = json.loads(repair_bound_file(ex, response, response_file(verification_id, "repair-receipt.json")))
+        record = {"schemaVersion": "1.0.0", "verificationRequestId": verification_id,
+                  "proposalRequestId": meta["proposalRequestId"], "publicationBinding": meta["publicationBinding"],
+                  "receipt": receipt}
+        ident = repair_publication.validate_shape(record)
+        if (ident != meta["repairId"] or receipt["proposalId"] != meta["proposalId"]
+                or receipt["proposal"]["assessmentId"] != meta["assessmentId"]
+                or response["sessionId"] != receipt["verificationReviewerSession"]
+                or meta["assessmentReuseAuthorized"] is not False or meta["findingClosureAuthorized"] is not False):
+            raise ValueError("verification response does not bind the exact receipt")
+        return record
+    except (ValueError, KeyError, TypeError) as error:
+        raise Refusal("CONFLICT", "REPAIR_VERIFICATION_NOT_BOUND", str(error)[:1500]) from None
+
+
+def check_repair_records(root, records):
+    try:
+        repair_publication.revalidate(root, records)
+    except (ValueError, KeyError, TypeError, FileNotFoundError, protocol.ProtocolError) as error:
+        raise Refusal("STALE", "REPAIR_PUBLICATION_BINDING_CHANGED", str(error)[:1500]) from None
+
+
+def op_submit_repair(ex, request, given):
+    """Stage an already verified fenced review receipt, never create a new semantic attestation."""
+    p = params(given, required={"verificationRequestId": REPAIR_REQUEST})
+    record = verified_repair_record(ex, p["verificationRequestId"])
+    receipt = record["receipt"]
+    if request["sessionId"] != receipt["verificationReviewerSession"]:
+        raise Refusal("CONFLICT", "REPAIR_REVIEWER_MISMATCH", "only the accepted independent reviewer may stage")
+    ident = repair_publication.validate_shape(record)
+    marker = f"staged-repair/{ident}"
+    if ex.store.exists(marker) or (ex.root / repair_publication.path_for(record)).exists():
+        raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{ident} already staged or published")
+    check_repair_records(ex.root, [record])
+    return {"repairs": [ident], "verificationRequestId": p["verificationRequestId"],
+            "reviewerSession": request["sessionId"], "next": "publish.prepare with submissionRequestIds"}, {
+        f"/submissions/{request['requestId']}/repair/{ident}.json": pretty(record),
+        f"/{marker}": request["requestId"].encode()}
+
+
+def accepted_repair(ex, rid, ident):
+    if not repair_publication.ID.fullmatch(ident):
+        raise invalid("invalid repair identifier")
+    response = ex.stored_response(rid)
+    path = f"submissions/{rid}/repair/{ident}.json"
+    if (not response or response.get("requestId") != rid or response.get("operation") != "submit.repair"
+            or response.get("status") != "OK" or response.get("result", {}).get("repairs") != [ident]
+            or ex.store.read(f"staged-repair/{ident}") != rid.encode()):
+        raise Refusal("CONFLICT", "REPAIR_SUBMISSION_NOT_BOUND", ident)
+    blob = repair_bound_file(ex, response, path)
+    record = json.loads(blob)
+    expected = verified_repair_record(ex, response["result"]["verificationRequestId"])
+    if (record != expected or repair_publication.validate_shape(record) != ident
+            or response["sessionId"] != record["receipt"]["verificationReviewerSession"]
+            or response["result"]["reviewerSession"] != response["sessionId"]):
+        raise Refusal("CONFLICT", "REPAIR_SUBMISSION_NOT_BOUND", ident)
+    return blob
+
+
+def check_repair_publication(ex, wt, paths, publication_id, submission_ids=None):
+    recovering = submission_ids is not None
+    if submission_ids is None:
+        response = ex.stored_response(publication_id)
+        if response and response.get("operation") == "publish.prepare" and response.get("status") == "OK":
+            submission_ids = response["result"].get("submissionRequestIds")
+            if submission_ids is None and not paths and "changedFiles" in response["result"] and not any(
+                    p.startswith(repair_publication.DIRECTORY + "/") for p in response["result"]["changedFiles"]):
+                return
+        if submission_ids is None:
+            submission_ids = [p.rsplit("/", 1)[-1] for p in ex.store.list("publications")
+                              if ex.store.read(p) == publication_id.encode()]
+    expected = {}
+    for rid in submission_ids:
+        response = ex.stored_response(rid)
+        if not response or response.get("status") != "OK" or response.get("operation") not in (
+                "submit.result", "submit.temporal", "submit.reconciliation", "submit.repair"):
+            raise Refusal("CONFLICT", "REPAIR_SUBMISSION_NOT_BOUND", rid)
+        if response["operation"] != "submit.repair":
+            continue
+        if not recovering and ex.store.read(f"publications/{rid}") != publication_id.encode():
+            raise Refusal("CONFLICT", "REPAIR_SUBMISSION_NOT_BOUND", rid)
+        for ident in response["result"]["repairs"]:
+            rel = f"{repair_publication.DIRECTORY}/{ident}.json"
+            if rel in expected:
+                raise Refusal("CONFLICT", "REPAIR_SUBMISSION_NOT_BOUND", f"duplicate {rel}")
+            expected[rel] = accepted_repair(ex, rid, ident)
+    if set(paths) - expected.keys():
+        raise Refusal("CONFLICT", "REPAIR_SUBMISSION_NOT_BOUND", "unexpected repair paths")
+    pending = []
+    for rel, blob in sorted(expected.items()):
+        path = wt / rel
+        if path.is_symlink() or not path.is_file() or json.loads(path.read_bytes()) != json.loads(blob):
+            raise Refusal("CONFLICT", "REPAIR_SUBMISSION_NOT_BOUND", f"{rel} missing or modified")
+        if rel in paths:
+            pending.append(json.loads(blob))
+    if pending:
+        check_repair_records(wt, pending)
+
+
+def authenticated_repair(ex, path, record):
+    try:
+        ident = repair_publication.validate_shape(record)
+        rel = path.relative_to(ex.root).as_posix()
+        if path.is_symlink() or rel != repair_publication.path_for(record):
+            return False
+        rid = ex.store.read(f"staged-repair/{ident}").decode()
+        if not REQUEST_ID.fullmatch(rid):
+            return False
+        pubid = ex.store.read(f"publications/{rid}").decode()
+        if not REQUEST_ID.fullmatch(pubid):
+            return False
+        response = ex.stored_response(pubid)
+        if not response or response.get("operation") != "publish.prepare" or response.get("status") != "OK":
+            return False
+        result = response["result"]
+        checks = result.get("checks", [])
+        return bool(rel in result.get("changedFiles", []) and rid in result.get("submissionRequestIds", [])
+                    and checks and all(c.get("exitCode") == 0 for c in checks + result.get("steps", []))
+                    and json.loads(accepted_repair(ex, rid, ident)) == record)
+    except (Refusal, ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
+def op_repair_report(ex, request, given):
+    """Inventory sidecars; bound freshness work separately from publication authentication."""
+    p = params(given, optional={"freshnessLimit": integer(0, 100)})
+    limit = p.get("freshnessLimit", 10)
+    rows, pending = [], []
+    for path in sorted((ex.root / repair_publication.DIRECTORY).glob("*.json")):
+        row = {"repairId": path.stem, "authenticated": False, "freshness": "NOT_CHECKED"}
+        rows.append(row)
+        try:
+            if path.is_symlink():
+                raise ValueError("repair sidecar must not be a symbolic link")
+            record = json.loads(path.read_bytes())
+            ident = repair_publication.validate_shape(record)
+            if path.stem != ident:
+                raise ValueError("repair file identity mismatch")
+            row["assessmentId"] = record["receipt"]["proposal"]["assessmentId"]
+            row["propositionId"] = record["receipt"]["proposal"]["propositionId"]
+        except (ValueError, KeyError, TypeError, FileNotFoundError) as error:
+            row["freshness"] = "INVALID"
+            row["blocker"] = str(error)[:500]
+            continue
+        if not authenticated_repair(ex, path, record):
+            continue
+        row["authenticated"] = True
+        if len(pending) < limit:
+            pending.append((row, record))
+    for start in range(0, len(pending), 10):
+        group = pending[start:start + 10]
+        try:
+            check_repair_records(ex.root, [r for _, r in group])
+        except Refusal:
+            for row, record in group:
+                try:
+                    check_repair_records(ex.root, [record])
+                    row["freshness"] = "CURRENT"
+                except Refusal as error:
+                    row["freshness"] = "BLOCKED_OR_STALE"
+                    row["blocker"] = error.message
+        else:
+            for row, _ in group:
+                row["freshness"] = "CURRENT"
+    current = [r for r in rows if r["authenticated"] and r["freshness"] == "CURRENT"]
+    counts = {"publishedRepairRecords": len(rows),
+              "authenticatedRepairRecords": sum(r["authenticated"] for r in rows),
+              "authenticatedCurrentRepairRecords": len(current),
+              "affectedCurrentAssessments": len({r["assessmentId"] for r in current}),
+              "affectedCurrentPropositions": len({r["propositionId"] for r in current}),
+              "authenticatedNotFreshnessChecked": sum(r["authenticated"] and r["freshness"] == "NOT_CHECKED" for r in rows),
+              "invalidRepairRecords": sum(r["freshness"] == "INVALID" for r in rows),
+              "restorationAuthorizedByRepairs": 0}
+    report = {"baseCommit": ex.head(), "counts": counts, "records": rows, "freshnessLimit": limit,
+              "assessmentReuseAuthorized": False, "findingClosureAuthorized": False}
+    return {k: v for k, v in report.items() if k != "records"}, {"repair-report.json": dumps(report)}
 
 
 # ---- operations: publication --------------------------------------------------------------------------------------
@@ -2673,7 +2860,7 @@ def op_publish_prepare(ex, request, given):
             for rid in p["submissionRequestIds"]:
                 response = ex.stored_response(rid)
                 if (response is None or response.get("status") != "OK" or
-                        response.get("operation") not in ("submit.result", "submit.temporal", "submit.reconciliation")):
+                        response.get("operation") not in ("submit.result", "submit.temporal", "submit.reconciliation", "submit.repair")):
                     raise Refusal("NOT_FOUND", "SUBMISSION_NOT_FOUND", f"{rid} is not an accepted Factory submission")
                 earlier = ex.store.read(f"publications/{rid}")
                 if earlier is not None:
@@ -2686,6 +2873,8 @@ def op_publish_prepare(ex, request, given):
                 check_temporal_publication(ex, recovered, temporal_paths, request["requestId"], p["submissionRequestIds"])
                 reconciliation_paths = [path for path in recovered_paths if path.startswith(history_reconciliation.DIRECTORY + "/")]
                 check_reconciliation_publication(ex, recovered, reconciliation_paths, request["requestId"], p["submissionRequestIds"])
+                repair_paths = [path for path in recovered_paths if path.startswith(repair_publication.DIRECTORY + "/")]
+                check_repair_publication(ex, recovered, repair_paths, request["requestId"], p["submissionRequestIds"])
             title = message[0]
             body = (f"Recovered legacy Factory publication {request['requestId']} on {parents[0][:12]}.\n\n"
                     f"Submissions: {', '.join(p['submissionRequestIds'])}\n\n"
@@ -2696,16 +2885,20 @@ def op_publish_prepare(ex, request, given):
                         "title": title, "head": branch, "base": ex.main_ref, "body": body}}, {
                         f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
         raise Refusal("CONFLICT", "BRANCH_EXISTS", f"{branch} exists without matching publication metadata")
-    staged, assessments, temporal, reconciliations = [], [], [], []
+    staged, assessments, temporal, reconciliations, repairs = [], [], [], [], []
     for rid in p["submissionRequestIds"]:
         response = ex.stored_response(rid)
-        if response is None or response.get("operation") not in ("submit.result", "submit.temporal", "submit.reconciliation") or response.get("status") != "OK":
+        if response is None or response.get("operation") not in ("submit.result", "submit.temporal", "submit.reconciliation", "submit.repair") or response.get("status") != "OK":
             raise Refusal("NOT_FOUND", "SUBMISSION_NOT_FOUND", f"{rid} is not an accepted Factory submission")
         earlier = ex.store.read(f"publications/{rid}")
         if earlier is not None:
             raise Refusal("CONFLICT", "ALREADY_PUBLISHED", f"{rid} was published by {earlier.decode()}; use "
                                                            f"publish.sync on that publication",
                           {"publicationRequestId": earlier.decode(), "branch": PUBLISH_PREFIX + earlier.decode()})
+        if response["operation"] == "submit.repair":
+            for ident in response["result"]["repairs"]:
+                repairs.append((rid, ident, accepted_repair(ex, rid, ident)))
+            continue
         if response["operation"] == "submit.reconciliation":
             for ident in response["result"]["reconciliations"]:
                 reconciliations.append((rid, ident, accepted_reconciliation(ex, rid, ident)))
@@ -2777,8 +2970,19 @@ def op_publish_prepare(ex, request, given):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(blob)
                 written.append(str(path.relative_to(wt)))
+        if repairs:
+            for _, ident, blob in repairs:
+                path = wt / repair_publication.DIRECTORY / f"{ident}.json"
+                if path.exists():
+                    raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{ident} already exists in main")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(blob)
+                written.append(str(path.relative_to(wt)))
         format_files(ex, wt, written)
         check_fresh_publication(wt, written, "publish.prepare")
+        if repairs:
+            check_repair_publication(ex, wt, [p for p in written if p.startswith(repair_publication.DIRECTORY + "/")],
+                                     request["requestId"], p["submissionRequestIds"])
         if reconciliations:
             check_reconciliation_publication(ex, wt,
                 [p for p in written if p.startswith(history_reconciliation.DIRECTORY + "/")],
@@ -2801,8 +3005,9 @@ def op_publish_prepare(ex, request, given):
                           summary)
         retain_evidence_receipts(ex.root, wt)
         sessions = sorted({json.loads(raw)["actor"]["sessionId"] for _, _, raw, _ in staged}
-                          | {json.loads(blob)["reviewerSession"] for _, _, blob in temporal + reconciliations})
-        title = p.get("title") or f"Legal factory: publish {len(staged)} result(s), {len(temporal)} temporal and {len(reconciliations)} reconciliation record(s)"
+                          | {json.loads(blob)["reviewerSession"] for _, _, blob in temporal + reconciliations}
+                          | {json.loads(blob)["receipt"]["verificationReviewerSession"] for _, _, blob in repairs})
+        title = p.get("title") or f"Legal factory: publish {len(staged)} result(s), {len(temporal)} temporal and {len(reconciliations)} reconciliation and {len(repairs)} repair record(s)"
         message = (f"{title}\n\nPublished by the remote factory executor for request {request['requestId']}.\n"
                    f"Submissions: {', '.join(p['submissionRequestIds'])}\nSessions: {', '.join(sessions)}\n")
         # Validation is bound to the exact main tree. Retry the original request rather than
@@ -2815,6 +3020,7 @@ def op_publish_prepare(ex, request, given):
             + "\n".join(f"- `{name}` (submission {rid})" for rid, name, _, _ in staged)
             + "\n" + "\n".join(f"- `{ident}` (temporal submission {rid})" for rid, ident, _ in temporal)
             + "\n" + "\n".join(f"- `{ident}` (reconciliation submission {rid})" for rid, ident, _ in reconciliations)
+            + "\n" + "\n".join(f"- `{ident}` (repair submission {rid})" for rid, ident, _ in repairs)
             + "\n\nDeterministic checks run by the executor: "
             + ", ".join(f"{c['name']} exit {c['exitCode']}" for c in checks)
             + ".\nThis is reviewed research, not a compliance rule. Required CI and review gates still apply.")
@@ -2836,6 +3042,10 @@ PUBLISHABLE = ("docs/legal-knowledge/propositions/", "docs/legal-knowledge/revie
 def publishable(path):
     """A path a publication branch may change. Anything else (scripts, policy, workflows) is refused before any of
     the branch's files is run, so a pushed publication branch cannot bring its own code into the executor."""
+    if path.startswith(repair_publication.DIRECTORY + "/"):
+        candidate = pathlib.PurePosixPath(path)
+        return (str(candidate.parent) == repair_publication.DIRECTORY and candidate.suffix == ".json"
+                and bool(repair_publication.ID.fullmatch(candidate.stem)))
     if path.startswith(history_reconciliation.DIRECTORY + "/"):
         candidate = pathlib.PurePosixPath(path)
         return (str(candidate.parent) == history_reconciliation.DIRECTORY and candidate.suffix == ".json"
@@ -2902,6 +3112,8 @@ def op_publish_sync(ex, request, given):
         check_temporal_publication(ex, wt, temporal_paths, p["publicationRequestId"])
         reconciliation_paths = [p for p in changed_paths if p.startswith(history_reconciliation.DIRECTORY + "/")]
         check_reconciliation_publication(ex, wt, reconciliation_paths, p["publicationRequestId"])
+        repair_paths = [p for p in changed_paths if p.startswith(repair_publication.DIRECTORY + "/")]
+        check_repair_publication(ex, wt, repair_paths, p["publicationRequestId"])
         steps = [run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex")]
         regenerated = status_paths(ex, wt)
         checks = ex.publish_checks(wt, base_ref)
@@ -3098,6 +3310,8 @@ OPERATIONS = {
     "submit.reconciliation": (op_submit_reconciliation, "stage independent fenced history reconciliation records"),
     "repair.prepare": (op_repair_prepare, "prepare up to ten immutable evidence binding repair proposals"),
     "repair.verify": (op_repair_verify, "validate and retain a receipt bound to a fenced published review"),
+    "submit.repair": (op_submit_repair, "stage exact independently verified repair receipt"),
+    "repair.report": (op_repair_report, "report authenticated main-tree repair coverage with bounded freshness checks"),
     "temporal.define": (op_temporal_define, "pin up to ten historical assessments for exclusive temporal verification"),
     "submit.temporal": (op_submit_temporal, "validate and stage exact independent temporal attestation payloads"),
     "validate.propositions": (op_validate_propositions, "schema, exact quotation, evidence and graph checks"),
@@ -3127,7 +3341,7 @@ OPERATIONS = {
 # Never run an all-lane worker concurrently with these two writer groups.
 PUBLICATION = frozenset({"publish.prepare", "publish.sync"})
 SERIALIZED = frozenset({"claims.claim", "claims.renew", "claims.release", "claims.complete", "claims.expire",
-                        "submit.result", "submit.temporal", "submit.reconciliation"})
+                        "submit.result", "submit.temporal", "submit.reconciliation", "submit.repair"})
 READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
 

@@ -424,7 +424,8 @@ class RemoteValidationTest(rt.Fixture):
 class LaneTest(rt.Fixture):
     def test_every_state_changing_operation_has_a_writer_lane(self):
         self.assertEqual(remote.SERIALIZED, {"claims.claim", "claims.renew", "claims.release", "claims.complete",
-                                             "claims.expire", "submit.result", "submit.temporal", "submit.reconciliation"})
+                                             "claims.expire", "submit.result", "submit.temporal", "submit.reconciliation",
+                                             "submit.repair"})
         self.assertEqual(remote.PUBLICATION, {"publish.prepare", "publish.sync"})
         self.assertEqual(remote.READ_ONLY | remote.SERIALIZED | remote.PUBLICATION, set(remote.OPERATIONS))
         self.assertFalse(remote.READ_ONLY & remote.SERIALIZED)
