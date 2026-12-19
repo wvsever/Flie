@@ -1,0 +1,2113 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-941c279a-61b8-4ed1-8c42-000000000017",
+  "sessionId": "chatgpt-lr7c-279-20261218-0842",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 500,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-e0a33ee9183c27372badba0f",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-lr7c-279-20261218-0842"
+      },
+      "baseCommit": "188db5b8b1583c4389ee0ed095fa7843f45e8a08",
+      "startedAt": "2026-12-19T12:19:00Z",
+      "completedAt": "2026-12-19T12:19:00Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "unemployment-ministerial-decree-1991",
+          "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+        }
+      ],
+      "assigned": [
+        "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc",
+        "lk-5c3def68-cf3f-479f-bf39-992551d347bd",
+        "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34",
+        "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+        "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+        "lk-830a6449-8678-4c52-84fc-25b64953de63",
+        "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc",
+          "inputSha256": "b63057aa9ff926d09cbc6e25d6ab6086b3db18bc4bc7983f77f9ad197ffc4009",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "Article 65 base and RD104 eligibility need linked exact context; do not infer official benefit amounts.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Present legal force and complete temporal applicability not established.",
+              "missingSource": "RD104 §1bis and current amendment/transitional chain, reference wage and Art.67 dependencies.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bd2499c88bd94b78f54ae8fa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-71afdcd8107556b947b27397",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-873a4c4b5be6bfdd6850d57d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "RD104 §1bis and current amendment/transitional chain, reference wage and Art.67 dependencies.",
+            "Corpus-wide semantic duplicate/contradiction comparison"
+          ],
+          "attestation": {
+            "propositionSha256": "b63057aa9ff926d09cbc6e25d6ab6086b3db18bc4bc7983f77f9ad197ffc4009",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Art.66 base and all three exceptions are faithfully stated. Art.65 describes last uninterrupted four weeks with same employer, reference wage fallback and career interruption treatment; these and RD104 must not be inferred from this proposition. Rejection for product computation scope is not a legal defect. Keep RESTRICTED; no current LR7-D eligibility asserted."
+        },
+        {
+          "propositionId": "lk-5c3def68-cf3f-479f-bf39-992551d347bd",
+          "inputSha256": "d5aa443cad9e6d61ca321b32660d0378b570b21d9b0e4eb4128d6e2a5d7c5dc1",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/2",
+              "explanation": "One-month extension requires inability to complete and applies only to §2 first paragraph or §3.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "§4 recognized permanent impossibility may make dossier deemed complete; distinguish from ordinary filing clock.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Present legal force and complete temporal applicability not established.",
+              "missingSource": "Exact RD133 §1 4° b/d applicability, authentic readable text and amendment/transition chain.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4433ffbb6664d45953b28a42",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5ef66dabc9e8818e18945b72",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Exact RD133 §1 4° b/d applicability, authentic readable text and amendment/transition chain.",
+            "Corpus-wide semantic duplicate/contradiction comparison"
+          ],
+          "attestation": {
+            "propositionSha256": "d5aa443cad9e6d61ca321b32660d0378b570b21d9b0e4eb4128d6e2a5d7c5dc1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Two months from first day of next month, six months for strike/lockout and three years for specified RD133 categories. §5 extension is not blanket: incomplete dossier and timely notice within §2 first paragraph or §3; §4 recognized permanent impossibility changes completeness treatment. Keep RESTRICTED; no current LR7-D eligibility asserted."
+        },
+        {
+          "propositionId": "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34",
+          "inputSha256": "d578e473e8c422c36d4e00f7d0182888b396f6609a9bf4a0da81aeda63920b22",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Missing permanent impossibility and recognized late refiling within fifth-month limit.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Return incomplete dossier with evidence of impossibility within original clock.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Present legal force and complete temporal applicability not established.",
+              "missingSource": "Readable authentic Dutch/French text, Article 92 dependencies and current amendment/transition chain.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5ef66dabc9e8818e18945b72",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4433ffbb6664d45953b28a42",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Readable authentic Dutch/French text, Article 92 dependencies and current amendment/transition chain.",
+            "Corpus-wide semantic duplicate/contradiction comparison"
+          ],
+          "attestation": {
+            "propositionSha256": "d578e473e8c422c36d4e00f7d0182888b396f6609a9bf4a0da81aeda63920b22",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "One month from day after return, not earlier than art.92 §2 last day. §3 requires returning incomplete dossier with evidence before deadline; recognized temporary impossibility gives two months, permanent impossibility director decides; recognized late filing before fifth month end may be timely. Keep RESTRICTED; no current LR7-D eligibility asserted."
+        },
+        {
+          "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+          "inputSha256": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "Exact correspondence between current Constructiv frost allowances and art.70 compensated days not established; link art.114 and agreements.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Present legal force and complete temporal applicability not established.",
+              "missingSource": "RD114 exact scope, PC124 5 February 2026 agreements and exact allowance mapping, reform/transitional chain.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-dae12658753ef3822b16ec9b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3dab4a68efc9e4d5fc654a94",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "RD114 exact scope, PC124 5 February 2026 agreements and exact allowance mapping, reform/transitional chain.",
+            "Corpus-wide semantic duplicate/contradiction comparison"
+          ],
+          "attestation": {
+            "propositionSha256": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Frost days compensated by construction fund count; same computation as preceding working days; proof by all legal means. This is a career-history component, not a general weather stoppage entitlement or employer benefit computation. Current PC124 payment correspondence unverified. Keep RESTRICTED; no current LR7-D eligibility asserted."
+        },
+        {
+          "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+          "inputSha256": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/quantities",
+              "explanation": "Q/S not defined and cannot be equated to actual hours.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Other wage branches and voluntary part-time overtime exclusion missing.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Present legal force and complete temporal applicability not established.",
+              "missingSource": "Exact Q/S definitions, Labour Act art.29, special wage calculation rules and amendment chain.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-873a4c4b5be6bfdd6850d57d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd2499c88bd94b78f54ae8fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1137812c133c4985a47ec933",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Exact Q/S definitions, Labour Act art.29, special wage calculation rules and amendment chain.",
+            "Corpus-wide semantic duplicate/contradiction comparison"
+          ],
+          "attestation": {
+            "propositionSha256": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Monthly, hourly and variable-pay formula branches match, but Q/S definitions and special categories matter; temporary teachers and forfaitary daily wage omitted, voluntary part-time average hourly wage also excludes statutory overtime pay and corresponding hours. Keep RESTRICTED; no current LR7-D eligibility asserted."
+        },
+        {
+          "propositionId": "lk-830a6449-8678-4c52-84fc-25b64953de63",
+          "inputSha256": "ebe9fe4b1837cd546c2b69ad46b03a7432cbda70d7146834bde3576f858ae472",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "LOGIC",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Second and third paragraph list cases without explicit connective; competing readings remain unresolved.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Late or incomplete filing does not invariably shift start date to complete receipt.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Present legal force and complete temporal applicability not established.",
+              "missingSource": "Authoritative interpretation of art.95 listed conditions and arts.92–93 and current amendment/transition chain.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0ac04d47e12198612b14d4dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-114333a0e050918ec60f96d0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1673668ef490b1c9506693d0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authoritative interpretation of art.95 listed conditions and arts.92–93 and current amendment/transition chain.",
+            "Corpus-wide semantic duplicate/contradiction comparison"
+          ],
+          "attestation": {
+            "propositionSha256": "ebe9fe4b1837cd546c2b69ad46b03a7432cbda70d7146834bde3576f858ae472",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Title overstates late or incomplete dossier rule. Timely incomplete filing and recognized permanent impossibility can retain application date. Third paragraph derogation may preserve late incomplete receipt date; listed second/third paragraph conditions lack explicit connective; do not infer a disjunction or conjunction without authoritative interpretation. Keep RESTRICTED; no current LR7-D eligibility asserted."
+        },
+        {
+          "propositionId": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+          "inputSha256": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "Paper control-card procedure must be distinguished from covered temporary unemployment electronic regime and sector exceptions.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "Verify electronic confirmation timing separately; art.41 earliest month end is not a universal electronic submission deadline.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Present legal force and complete temporal applicability not established.",
+              "missingSource": "RD 9 July 2024 NUMAC 2024203552, current RD71/71ter and sector exceptions/transitional amendments; authoritative archive of applicable version.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b98241ff51f7bb12884055a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a71f82bd3849de776a360dda",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad94885eadd790de933548ef",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "RD 9 July 2024 NUMAC 2024203552, current RD71/71ter and sector exceptions/transitional amendments; authoritative archive of applicable version.",
+            "Corpus-wide semantic duplicate/contradiction comparison"
+          ],
+          "attestation": {
+            "propositionSha256": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Art.41 paper wording is accurate, but electronic eC3.2 is mandatory for covered temporary unemployment since 1 January 2025, subject to special regimes and transition. Worker confirms and transmits, not Flie; avoid treating paper procedure as generally applicable to construction. Keep RESTRICTED; no current LR7-D eligibility asserted."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 188db5b8b1583c4389ee0ed095fa7843f45e8a08",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 8.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 188db5b8b1583c4389ee0ed095fa7843f45e8a08",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.2
+        }
+      ],
+      "notes": "Independent non-blind LR7-C reassessment; prior classification and rejection notes were observed. Archived target passages, selected context and exact digest were inspected. External corroboration: Refli NUMAC 2019012606 and 1992013272, EUR-Lex Directive 2009/132/EC arts 51–57, RVA current electronic control-card guidance. External texts not newly archived; no complete temporal intervals, source blocker closure, retrieval promotion or remediation asserted. See issue #279 checkpoint for detailed statutory dependency gaps."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc",
+        "propositionDigest": "b63057aa9ff926d09cbc6e25d6ab6086b3db18bc4bc7983f77f9ad197ffc4009",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-279-20261218-0842",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e0a33ee9183c27372badba0f-INITIAL_REVIEW-chatgpt-lr7c-279-20261218-0842.json",
+        "resultSha256": "5490cb8bbdeec49b7f1b418e6736d80e0ecd61f8d300796c3ec64b0960810248",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "Art.66 base and all three exceptions are faithfully stated. Art.65 describes last uninterrupted four weeks with same employer, reference wage fallback and career interruption treatment; these and RD104 must not be inferred from this proposition. Rejection for product computation scope is not a legal defect.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "RD104 §1bis and current amendment/transitional chain, reference wage and Art.67 dependencies."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Art.66 base and all three exceptions are faithfully stated. Art.65 describes last uninterrupted four weeks with same employer, reference wage fallback and career interruption treatment; these and RD104 must not be inferred from this proposition. Rejection for product computation scope is not a legal defect.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "RD104 §1bis and current amendment/transitional chain, reference wage and Art.67 dependencies."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the core wording; full authoritative cross-references and versions remain incomplete.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "RD104 §1bis and current amendment/transitional chain, reference wage and Art.67 dependencies."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version is identified, but full present-date applicability and amendment/transition chain are not established.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "RD104 §1bis and current amendment/transitional chain, reference wage and Art.67 dependencies."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Art.66 base and all three exceptions are faithfully stated. Art.65 describes last uninterrupted four weeks with same employer, reference wage fallback and career interruption treatment; these and RD104 must not be inferred from this proposition. Rejection for product computation scope is not a legal defect.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "RD104 §1bis and current amendment/transitional chain, reference wage and Art.67 dependencies."
+            ],
+            "scenario": {
+              "actor": "RVA and payment institutions assessing temporary unemployment",
+              "jurisdiction": "BE",
+              "facts": [
+                "Unemployment MB arts.65–67"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Reviewed narrow substantive rule with related conditions, not a separate employer obligation.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No comprehensive semantic corpus comparison.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and contradiction comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Art.66 base and all three exceptions are faithfully stated. Art.65 describes last uninterrupted four weeks with same employer, reference wage fallback and career interruption treatment; these and RD104 must not be inferred from this proposition. Rejection for product computation scope is not a legal defect.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "RD104 §1bis and current amendment/transitional chain, reference wage and Art.67 dependencies."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Art.66 base and all three exceptions are faithfully stated. Art.65 describes last uninterrupted four weeks with same employer, reference wage fallback and career interruption treatment; these and RD104 must not be inferred from this proposition. Rejection for product computation scope is not a legal defect.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONDITIONAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB arts.65–67",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_DEPENDENCY"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "AMENDMENT_CHAIN_INCOMPLETE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-5c3def68-cf3f-479f-bf39-992551d347bd",
+        "propositionDigest": "d5aa443cad9e6d61ca321b32660d0378b570b21d9b0e4eb4128d6e2a5d7c5dc1",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-279-20261218-0842",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e0a33ee9183c27372badba0f-INITIAL_REVIEW-chatgpt-lr7c-279-20261218-0842.json",
+        "resultSha256": "5490cb8bbdeec49b7f1b418e6736d80e0ecd61f8d300796c3ec64b0960810248",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Two months from first day of next month, six months for strike/lockout and three years for specified RD133 categories. §5 extension is not blanket: incomplete dossier and timely notice within §2 first paragraph or §3; §4 recognized permanent impossibility changes completeness treatment.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Exact RD133 §1 4° b/d applicability, authentic readable text and amendment/transition chain."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Two months from first day of next month, six months for strike/lockout and three years for specified RD133 categories. §5 extension is not blanket: incomplete dossier and timely notice within §2 first paragraph or §3; §4 recognized permanent impossibility changes completeness treatment.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Exact RD133 §1 4° b/d applicability, authentic readable text and amendment/transition chain."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the core wording; full authoritative cross-references and versions remain incomplete.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Exact RD133 §1 4° b/d applicability, authentic readable text and amendment/transition chain."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version is identified, but full present-date applicability and amendment/transition chain are not established.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Exact RD133 §1 4° b/d applicability, authentic readable text and amendment/transition chain."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Two months from first day of next month, six months for strike/lockout and three years for specified RD133 categories. §5 extension is not blanket: incomplete dossier and timely notice within §2 first paragraph or §3; §4 recognized permanent impossibility changes completeness treatment.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Exact RD133 §1 4° b/d applicability, authentic readable text and amendment/transition chain."
+            ],
+            "scenario": {
+              "actor": "Payment institution filing benefit application",
+              "jurisdiction": "BE",
+              "facts": [
+                "Unemployment MB art.92 §§1–5"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple legal branches or procedural outcomes have distinct triggers.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No comprehensive semantic corpus comparison.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and contradiction comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Two months from first day of next month, six months for strike/lockout and three years for specified RD133 categories. §5 extension is not blanket: incomplete dossier and timely notice within §2 first paragraph or §3; §4 recognized permanent impossibility changes completeness treatment.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Exact RD133 §1 4° b/d applicability, authentic readable text and amendment/transition chain."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Two months from first day of next month, six months for strike/lockout and three years for specified RD133 categories. §5 extension is not blanket: incomplete dossier and timely notice within §2 first paragraph or §3; §4 recognized permanent impossibility changes completeness treatment.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONDITIONAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.92 §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "AMENDMENT_CHAIN_INCOMPLETE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34",
+        "propositionDigest": "d578e473e8c422c36d4e00f7d0182888b396f6609a9bf4a0da81aeda63920b22",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-279-20261218-0842",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e0a33ee9183c27372badba0f-INITIAL_REVIEW-chatgpt-lr7c-279-20261218-0842.json",
+        "resultSha256": "5490cb8bbdeec49b7f1b418e6736d80e0ecd61f8d300796c3ec64b0960810248",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "One month from day after return, not earlier than art.92 §2 last day. §3 requires returning incomplete dossier with evidence before deadline; recognized temporary impossibility gives two months, permanent impossibility director decides; recognized late filing before fifth month end may be timely.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Readable authentic Dutch/French text, Article 92 dependencies and current amendment/transition chain."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "One month from day after return, not earlier than art.92 §2 last day. §3 requires returning incomplete dossier with evidence before deadline; recognized temporary impossibility gives two months, permanent impossibility director decides; recognized late filing before fifth month end may be timely.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Readable authentic Dutch/French text, Article 92 dependencies and current amendment/transition chain."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the core wording; full authoritative cross-references and versions remain incomplete.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Readable authentic Dutch/French text, Article 92 dependencies and current amendment/transition chain."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version is identified, but full present-date applicability and amendment/transition chain are not established.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Readable authentic Dutch/French text, Article 92 dependencies and current amendment/transition chain."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "One month from day after return, not earlier than art.92 §2 last day. §3 requires returning incomplete dossier with evidence before deadline; recognized temporary impossibility gives two months, permanent impossibility director decides; recognized late filing before fifth month end may be timely.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Readable authentic Dutch/French text, Article 92 dependencies and current amendment/transition chain."
+            ],
+            "scenario": {
+              "actor": "Payment institution and unemployment office",
+              "jurisdiction": "BE",
+              "facts": [
+                "Unemployment MB art.93 §§1–3"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple legal branches or procedural outcomes have distinct triggers.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No comprehensive semantic corpus comparison.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and contradiction comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "One month from day after return, not earlier than art.92 §2 last day. §3 requires returning incomplete dossier with evidence before deadline; recognized temporary impossibility gives two months, permanent impossibility director decides; recognized late filing before fifth month end may be timely.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Readable authentic Dutch/French text, Article 92 dependencies and current amendment/transition chain."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "One month from day after return, not earlier than art.92 §2 last day. §3 requires returning incomplete dossier with evidence before deadline; recognized temporary impossibility gives two months, permanent impossibility director decides; recognized late filing before fifth month end may be timely.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONDITIONAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.93 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "AMENDMENT_CHAIN_INCOMPLETE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+        "propositionDigest": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-279-20261218-0842",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e0a33ee9183c27372badba0f-INITIAL_REVIEW-chatgpt-lr7c-279-20261218-0842.json",
+        "resultSha256": "5490cb8bbdeec49b7f1b418e6736d80e0ecd61f8d300796c3ec64b0960810248",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "Frost days compensated by construction fund count; same computation as preceding working days; proof by all legal means. This is a career-history component, not a general weather stoppage entitlement or employer benefit computation. Current PC124 payment correspondence unverified.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "RD114 exact scope, PC124 5 February 2026 agreements and exact allowance mapping, reform/transitional chain."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Frost days compensated by construction fund count; same computation as preceding working days; proof by all legal means. This is a career-history component, not a general weather stoppage entitlement or employer benefit computation. Current PC124 payment correspondence unverified.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "RD114 exact scope, PC124 5 February 2026 agreements and exact allowance mapping, reform/transitional chain."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the core wording; full authoritative cross-references and versions remain incomplete.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "RD114 exact scope, PC124 5 February 2026 agreements and exact allowance mapping, reform/transitional chain."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version is identified, but full present-date applicability and amendment/transition chain are not established.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "RD114 exact scope, PC124 5 February 2026 agreements and exact allowance mapping, reform/transitional chain."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Frost days compensated by construction fund count; same computation as preceding working days; proof by all legal means. This is a career-history component, not a general weather stoppage entitlement or employer benefit computation. Current PC124 payment correspondence unverified.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "RD114 exact scope, PC124 5 February 2026 agreements and exact allowance mapping, reform/transitional chain."
+            ],
+            "scenario": {
+              "actor": "RVA assessing salaried professional past for art.114 §2",
+              "jurisdiction": "BE",
+              "facts": [
+                "Unemployment MB art.70 §2 7°, §3–4"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Reviewed narrow substantive rule with related conditions, not a separate employer obligation.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No comprehensive semantic corpus comparison.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and contradiction comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Frost days compensated by construction fund count; same computation as preceding working days; proof by all legal means. This is a career-history component, not a general weather stoppage entitlement or employer benefit computation. Current PC124 payment correspondence unverified.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "RD114 exact scope, PC124 5 February 2026 agreements and exact allowance mapping, reform/transitional chain."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Frost days compensated by construction fund count; same computation as preceding working days; proof by all legal means. This is a career-history component, not a general weather stoppage entitlement or employer benefit computation. Current PC124 payment correspondence unverified.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONDITIONAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.70 §2 7°, §3–4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_DEPENDENCY"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "AMENDMENT_CHAIN_INCOMPLETE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+        "propositionDigest": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-279-20261218-0842",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e0a33ee9183c27372badba0f-INITIAL_REVIEW-chatgpt-lr7c-279-20261218-0842.json",
+        "resultSha256": "5490cb8bbdeec49b7f1b418e6736d80e0ecd61f8d300796c3ec64b0960810248",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Monthly, hourly and variable-pay formula branches match, but Q/S definitions and special categories matter; temporary teachers and forfaitary daily wage omitted, voluntary part-time average hourly wage also excludes statutory overtime pay and corresponding hours.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Exact Q/S definitions, Labour Act art.29, special wage calculation rules and amendment chain."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Monthly, hourly and variable-pay formula branches match, but Q/S definitions and special categories matter; temporary teachers and forfaitary daily wage omitted, voluntary part-time average hourly wage also excludes statutory overtime pay and corresponding hours.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Exact Q/S definitions, Labour Act art.29, special wage calculation rules and amendment chain."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the core wording; full authoritative cross-references and versions remain incomplete.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Exact Q/S definitions, Labour Act art.29, special wage calculation rules and amendment chain."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version is identified, but full present-date applicability and amendment/transition chain are not established.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Exact Q/S definitions, Labour Act art.29, special wage calculation rules and amendment chain."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Monthly, hourly and variable-pay formula branches match, but Q/S definitions and special categories matter; temporary teachers and forfaitary daily wage omitted, voluntary part-time average hourly wage also excludes statutory overtime pay and corresponding hours.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Exact Q/S definitions, Labour Act art.29, special wage calculation rules and amendment chain."
+            ],
+            "scenario": {
+              "actor": "RVA and payment institutions calculating average daily wage",
+              "jurisdiction": "BE",
+              "facts": [
+                "Unemployment MB art.67 §§1–2 and art.66"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple legal branches or procedural outcomes have distinct triggers.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No comprehensive semantic corpus comparison.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and contradiction comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Monthly, hourly and variable-pay formula branches match, but Q/S definitions and special categories matter; temporary teachers and forfaitary daily wage omitted, voluntary part-time average hourly wage also excludes statutory overtime pay and corresponding hours.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Exact Q/S definitions, Labour Act art.29, special wage calculation rules and amendment chain."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Monthly, hourly and variable-pay formula branches match, but Q/S definitions and special categories matter; temporary teachers and forfaitary daily wage omitted, voluntary part-time average hourly wage also excludes statutory overtime pay and corresponding hours.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONDITIONAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.67 §§1–2 and art.66",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_DEFINITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "AMENDMENT_CHAIN_INCOMPLETE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-830a6449-8678-4c52-84fc-25b64953de63",
+        "propositionDigest": "ebe9fe4b1837cd546c2b69ad46b03a7432cbda70d7146834bde3576f858ae472",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-279-20261218-0842",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e0a33ee9183c27372badba0f-INITIAL_REVIEW-chatgpt-lr7c-279-20261218-0842.json",
+        "resultSha256": "5490cb8bbdeec49b7f1b418e6736d80e0ecd61f8d300796c3ec64b0960810248",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Title overstates late or incomplete dossier rule. Timely incomplete filing and recognized permanent impossibility can retain application date. Third paragraph derogation may preserve late incomplete receipt date; listed second/third paragraph conditions lack explicit connective; do not infer a disjunction or conjunction without authoritative interpretation.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Authoritative interpretation of art.95 listed conditions and arts.92–93 and current amendment/transition chain."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Title overstates late or incomplete dossier rule. Timely incomplete filing and recognized permanent impossibility can retain application date. Third paragraph derogation may preserve late incomplete receipt date; listed second/third paragraph conditions lack explicit connective; do not infer a disjunction or conjunction without authoritative interpretation.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Authoritative interpretation of art.95 listed conditions and arts.92–93 and current amendment/transition chain."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the core wording; full authoritative cross-references and versions remain incomplete.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Authoritative interpretation of art.95 listed conditions and arts.92–93 and current amendment/transition chain."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version is identified, but full present-date applicability and amendment/transition chain are not established.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Authoritative interpretation of art.95 listed conditions and arts.92–93 and current amendment/transition chain."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Title overstates late or incomplete dossier rule. Timely incomplete filing and recognized permanent impossibility can retain application date. Third paragraph derogation may preserve late incomplete receipt date; listed second/third paragraph conditions lack explicit connective; do not infer a disjunction or conjunction without authoritative interpretation.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Authoritative interpretation of art.95 listed conditions and arts.92–93 and current amendment/transition chain."
+            ],
+            "scenario": {
+              "actor": "Unemployment office deciding benefit commencement",
+              "jurisdiction": "BE",
+              "facts": [
+                "Unemployment MB art.95 with arts.92–93"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple legal branches or procedural outcomes have distinct triggers.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No comprehensive semantic corpus comparison.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and contradiction comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "AMBIGUOUS",
+            "rationale": "Title overstates late or incomplete dossier rule. Timely incomplete filing and recognized permanent impossibility can retain application date. Third paragraph derogation may preserve late incomplete receipt date; listed second/third paragraph conditions lack explicit connective; do not infer a disjunction or conjunction without authoritative interpretation.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Authoritative interpretation of art.95 listed conditions and arts.92–93 and current amendment/transition chain."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Title overstates late or incomplete dossier rule. Timely incomplete filing and recognized permanent impossibility can retain application date. Third paragraph derogation may preserve late incomplete receipt date; listed second/third paragraph conditions lack explicit connective; do not infer a disjunction or conjunction without authoritative interpretation.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONDITIONAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB art.95 with arts.92–93",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "AMBIGUOUS_LOGIC"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INCORRECT_SCOPE"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "AMENDMENT_CHAIN_INCOMPLETE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+        "propositionDigest": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-279-20261218-0842",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e0a33ee9183c27372badba0f-INITIAL_REVIEW-chatgpt-lr7c-279-20261218-0842.json",
+        "resultSha256": "5490cb8bbdeec49b7f1b418e6736d80e0ecd61f8d300796c3ec64b0960810248",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Art.41 paper wording is accurate, but electronic eC3.2 is mandatory for covered temporary unemployment since 1 January 2025, subject to special regimes and transition. Worker confirms and transmits, not Flie; avoid treating paper procedure as generally applicable to construction.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "RD 9 July 2024 NUMAC 2024203552, current RD71/71ter and sector exceptions/transitional amendments; authoritative archive of applicable version."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Art.41 paper wording is accurate, but electronic eC3.2 is mandatory for covered temporary unemployment since 1 January 2025, subject to special regimes and transition. Worker confirms and transmits, not Flie; avoid treating paper procedure as generally applicable to construction.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "RD 9 July 2024 NUMAC 2024203552, current RD71/71ter and sector exceptions/transitional amendments; authoritative archive of applicable version."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the core wording; full authoritative cross-references and versions remain incomplete.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "RD 9 July 2024 NUMAC 2024203552, current RD71/71ter and sector exceptions/transitional amendments; authoritative archive of applicable version."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version is identified, but full present-date applicability and amendment/transition chain are not established.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "RD 9 July 2024 NUMAC 2024203552, current RD71/71ter and sector exceptions/transitional amendments; authoritative archive of applicable version."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Art.41 paper wording is accurate, but electronic eC3.2 is mandatory for covered temporary unemployment since 1 January 2025, subject to special regimes and transition. Worker confirms and transmits, not Flie; avoid treating paper procedure as generally applicable to construction.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "RD 9 July 2024 NUMAC 2024203552, current RD71/71ter and sector exceptions/transitional amendments; authoritative archive of applicable version."
+            ],
+            "scenario": {
+              "actor": "Unemployed worker subject to applicable control-card procedure",
+              "jurisdiction": "BE",
+              "facts": [
+                "Unemployment MB arts.40–41 and RD71/71ter"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple legal branches or procedural outcomes have distinct triggers.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No comprehensive semantic corpus comparison.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and contradiction comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Art.41 paper wording is accurate, but electronic eC3.2 is mandatory for covered temporary unemployment since 1 January 2025, subject to special regimes and transition. Worker confirms and transmits, not Flie; avoid treating paper procedure as generally applicable to construction.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "RD 9 July 2024 NUMAC 2024203552, current RD71/71ter and sector exceptions/transitional amendments; authoritative archive of applicable version."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Art.41 paper wording is accurate, but electronic eC3.2 is mandatory for covered temporary unemployment since 1 January 2025, subject to special regimes and transition. Worker confirms and transmits, not Flie; avoid treating paper procedure as generally applicable to construction.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONDITIONAL",
+            "rationale": "Administrative or worker-side benefit procedure; relevant to payroll/support only if the domain has covered workers, not an employer calculation duty.",
+            "reviewedScope": "Unemployment MB arts.40–41 and RD71/71ter",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_SCOPE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INCORRECT_TIMING"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "AMENDMENT_CHAIN_INCOMPLETE"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "593c1a2157b5bd278aa2e423653ee62005c3ff3d",
+  "createdAt": "2026-12-19T12:19:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}

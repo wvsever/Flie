@@ -1,0 +1,1135 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-941c279a-61b8-4ed1-8c42-000000000016",
+  "sessionId": "chatgpt-lr7c-279-20261218-0842",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 499,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-1eef2d13c416a35063c4dc07",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-lr7c-279-20261218-0842"
+      },
+      "baseCommit": "41abe35df4260825a95dc400d4254a9968129cdf",
+      "startedAt": "2026-12-19T12:19:00Z",
+      "completedAt": "2026-12-19T12:19:00Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+          "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472"
+        },
+        {
+          "sourceId": "vat-royal-decree-3",
+          "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+        },
+        {
+          "sourceId": "vat-code-art-53",
+          "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca"
+        }
+      ],
+      "assigned": [
+        "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+        "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+        "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+          "inputSha256": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Free availability requires retained ownership; §4 requires auditable accounts and guarantees.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "Rescue units importing for own intervention are also included; §3 suspension requires undertaking to pay if refused. §§5–8 constrain transfers and changes of use.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Present legal force and complete temporal applicability not established.",
+              "missingSource": "Authentic RD 29 June 2015 and subsequent amendment chain, applicable Commission decision and scope; source archived as unofficial secondary coordination.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d4d2c8992ed4877d3f4f1a9e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2cee66137e5ca52693218e00",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-05ba3d8551e74c232a8fca81",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8cce1d4eb68be70179bd92b9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-97e3a0868546138bf82bb59a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5ef93b51aef24a8d32fee4c0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58e9e31ab3e762f51eecb8ca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a488fd8de5a954771c438391",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b445673d9feb6118b40c9452",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic RD 29 June 2015 and subsequent amendment chain, applicable Commission decision and scope; source archived as unofficial secondary coordination.",
+            "Corpus-wide semantic duplicate/contradiction comparison"
+          ],
+          "attestation": {
+            "propositionSha256": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Core exclusion of reconstruction goods is supported, but free availability is conditional on retained ownership, rescue units have distinct scope, and accounts/guarantees and later transfers or changes of use matter. Keep RESTRICTED; no current LR7-D eligibility asserted."
+        },
+        {
+          "propositionId": "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+          "inputSha256": "f54bd15e3c7537d7e6af105f3f264aedd7d1043e5f8827f74d227d958386d20b",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "§2 mandatory inventory and §1 unexpired capital-goods adjustment period and subsequent qualifying use are absent.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "One-fifth or one-fifteenth per year reduction is capital-goods-only; title risks generalisation to unused non-capital goods.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Distinct eligibility branches, reduction and return offset are separable.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f4",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Present legal force and complete temporal applicability not established.",
+              "missingSource": "Full historical application of VAT Code arts.44,45–49 and ministerial modalities; authentic amendment and transitional chain; historical cutoff does not itself establish repeal.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-de2d5b6548d8408aeefc9434",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bfc8a05ec8e3e1c104e6bf5f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-45f75a697a916dd686ccc6e6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c47642cb974816a28d4d756e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fb248562aa689b69141f5ab2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-efd438a3e1d9b1405cd8b5fd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full historical application of VAT Code arts.44,45–49 and ministerial modalities; authentic amendment and transitional chain; historical cutoff does not itself establish repeal.",
+            "Corpus-wide semantic duplicate/contradiction comparison"
+          ],
+          "attestation": {
+            "propositionSha256": "f54bd15e3c7537d7e6af105f3f264aedd7d1043e5f8827f74d227d958386d20b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Historical regularisation concerns pre-2019 chargeability. The non-capital goods branch requires subsequent qualifying use, the two capital-goods branches require an unexpired adjustment period; annual reduction applies only to capital goods. Inventory submission is mandatory; box 71 carry-forward has special 2019 rules. Keep RESTRICTED; no current LR7-D eligibility asserted."
+        },
+        {
+          "propositionId": "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+          "inputSha256": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Three distinct liabilities have different actors and triggers.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Release proportional to payment; prescribed invoice requirement; valuation only for goods/services subject to expert valuation; foreign supplier remains jointly liable.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Present legal force and complete temporal applicability not established.",
+              "missingSource": "Authentic 1980, 1989 and 1992 amending Acts and historical arts.21,50,52,59; no current art.51bis equivalence established.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2fb2125737c8db6ba3b6075f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f472cdf9aad9d7dcca40b304",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c2ca8ad68f1afd1350e766b5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b6bc511c2674667e1628ab6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b37a8ae52a92b6d48ac3a7f7",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic 1980, 1989 and 1992 amending Acts and historical arts.21,50,52,59; no current art.51bis equivalence established.",
+            "Corpus-wide semantic duplicate/contradiction comparison"
+          ],
+          "attestation": {
+            "propositionSha256": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Historical headings delimit 1990–1992; joint liability concerns prescribed invoice and defects; release only to extent of payment, with personal-liability exception. Expert valuation and foreign services are separate mechanisms; foreign supplier remains jointly liable. Keep RESTRICTED; no current LR7-D eligibility asserted."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 41abe35df4260825a95dc400d4254a9968129cdf",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 10.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 41abe35df4260825a95dc400d4254a9968129cdf",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.2
+        }
+      ],
+      "notes": "Independent non-blind LR7-C reassessment; prior classification and rejection notes were observed. Archived target passages, selected context and exact digest were inspected. External corroboration: Refli NUMAC 2019012606 and 1992013272, EUR-Lex Directive 2009/132/EC arts 51–57, RVA current electronic control-card guidance. External texts not newly archived; no complete temporal intervals, source blocker closure, retrieval promotion or remediation asserted. See issue #279 checkpoint for detailed statutory dependency gaps."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+        "propositionDigest": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "vat-royal-decrees-fisconet-collection-2026-02": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+          "vat-royal-decree-3": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+          "vat-code-art-53": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-279-20261218-0842",
+        "resultReference": "docs/legal-knowledge/review/results/lp-1eef2d13c416a35063c4dc07-INITIAL_REVIEW-chatgpt-lr7c-279-20261218-0842.json",
+        "resultSha256": "ccebe04cdcf37183011c4c42dc1829173f886b23bed62e9ef73a3f6a368c863c",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Core exclusion of reconstruction goods is supported, but free availability is conditional on retained ownership, rescue units have distinct scope, and accounts/guarantees and later transfers or changes of use matter.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Authentic RD 29 June 2015 and subsequent amendment chain, applicable Commission decision and scope; source archived as unofficial secondary coordination."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Core exclusion of reconstruction goods is supported, but free availability is conditional on retained ownership, rescue units have distinct scope, and accounts/guarantees and later transfers or changes of use matter.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Authentic RD 29 June 2015 and subsequent amendment chain, applicable Commission decision and scope; source archived as unofficial secondary coordination."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the core wording; full authoritative cross-references and versions remain incomplete.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Authentic RD 29 June 2015 and subsequent amendment chain, applicable Commission decision and scope; source archived as unofficial secondary coordination."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version is identified, but full present-date applicability and amendment/transition chain are not established.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Authentic RD 29 June 2015 and subsequent amendment chain, applicable Commission decision and scope; source archived as unofficial secondary coordination."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Core exclusion of reconstruction goods is supported, but free availability is conditional on retained ownership, rescue units have distinct scope, and accounts/guarantees and later transfers or changes of use matter.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Authentic RD 29 June 2015 and subsequent amendment chain, applicable Commission decision and scope; source archived as unofficial secondary coordination."
+            ],
+            "scenario": {
+              "actor": "Public or approved charitable body importing disaster aid",
+              "jurisdiction": "BE",
+              "facts": [
+                "RD7 art. 27 §§1–8"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Reviewed narrow substantive rule with related conditions, not a separate employer obligation.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No comprehensive semantic corpus comparison.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and contradiction comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Core exclusion of reconstruction goods is supported, but free availability is conditional on retained ownership, rescue units have distinct scope, and accounts/guarantees and later transfers or changes of use matter.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Authentic RD 29 June 2015 and subsequent amendment chain, applicable Commission decision and scope; source archived as unofficial secondary coordination."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Core exclusion of reconstruction goods is supported, but free availability is conditional on retained ownership, rescue units have distinct scope, and accounts/guarantees and later transfers or changes of use matter.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "RD7 art. 27 §§1–8",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "AMENDMENT_CHAIN_INCOMPLETE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+        "propositionDigest": "f54bd15e3c7537d7e6af105f3f264aedd7d1043e5f8827f74d227d958386d20b",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "vat-royal-decrees-fisconet-collection-2026-02": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+          "vat-royal-decree-3": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+          "vat-code-art-53": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-279-20261218-0842",
+        "resultReference": "docs/legal-knowledge/review/results/lp-1eef2d13c416a35063c4dc07-INITIAL_REVIEW-chatgpt-lr7c-279-20261218-0842.json",
+        "resultSha256": "ccebe04cdcf37183011c4c42dc1829173f886b23bed62e9ef73a3f6a368c863c",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Historical regularisation concerns pre-2019 chargeability. The non-capital goods branch requires subsequent qualifying use, the two capital-goods branches require an unexpired adjustment period; annual reduction applies only to capital goods. Inventory submission is mandatory; box 71 carry-forward has special 2019 rules.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Full historical application of VAT Code arts.44,45–49 and ministerial modalities; authentic amendment and transitional chain; historical cutoff does not itself establish repeal."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Historical regularisation concerns pre-2019 chargeability. The non-capital goods branch requires subsequent qualifying use, the two capital-goods branches require an unexpired adjustment period; annual reduction applies only to capital goods. Inventory submission is mandatory; box 71 carry-forward has special 2019 rules.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Full historical application of VAT Code arts.44,45–49 and ministerial modalities; authentic amendment and transitional chain; historical cutoff does not itself establish repeal."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the core wording; full authoritative cross-references and versions remain incomplete.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Full historical application of VAT Code arts.44,45–49 and ministerial modalities; authentic amendment and transitional chain; historical cutoff does not itself establish repeal."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version is identified, but full present-date applicability and amendment/transition chain are not established.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Full historical application of VAT Code arts.44,45–49 and ministerial modalities; authentic amendment and transitional chain; historical cutoff does not itself establish repeal."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Historical regularisation concerns pre-2019 chargeability. The non-capital goods branch requires subsequent qualifying use, the two capital-goods branches require an unexpired adjustment period; annual reduction applies only to capital goods. Inventory submission is mandatory; box 71 carry-forward has special 2019 rules.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Full historical application of VAT Code arts.44,45–49 and ministerial modalities; authentic amendment and transitional chain; historical cutoff does not itself establish repeal."
+            ],
+            "scenario": {
+              "actor": "Taxable person opting for VAT on building letting",
+              "jurisdiction": "BE",
+              "facts": [
+                "RD3 art. 21ter §§1–5"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple legal branches or procedural outcomes have distinct triggers.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No comprehensive semantic corpus comparison.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and contradiction comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Historical regularisation concerns pre-2019 chargeability. The non-capital goods branch requires subsequent qualifying use, the two capital-goods branches require an unexpired adjustment period; annual reduction applies only to capital goods. Inventory submission is mandatory; box 71 carry-forward has special 2019 rules.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Full historical application of VAT Code arts.44,45–49 and ministerial modalities; authentic amendment and transitional chain; historical cutoff does not itself establish repeal."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical regularisation concerns pre-2019 chargeability. The non-capital goods branch requires subsequent qualifying use, the two capital-goods branches require an unexpired adjustment period; annual reduction applies only to capital goods. Inventory submission is mandatory; box 71 carry-forward has special 2019 rules.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "RD3 art. 21ter §§1–5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INCORRECT_SCOPE"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "NON_ATOMIC"
+          },
+          {
+            "findingId": "f4",
+            "subcode": "AMENDMENT_CHAIN_INCOMPLETE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+        "propositionDigest": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "vat-royal-decrees-fisconet-collection-2026-02": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+          "vat-royal-decree-3": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+          "vat-code-art-53": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-279-20261218-0842",
+        "resultReference": "docs/legal-knowledge/review/results/lp-1eef2d13c416a35063c4dc07-INITIAL_REVIEW-chatgpt-lr7c-279-20261218-0842.json",
+        "resultSha256": "ccebe04cdcf37183011c4c42dc1829173f886b23bed62e9ef73a3f6a368c863c",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Historical headings delimit 1990–1992; joint liability concerns prescribed invoice and defects; release only to extent of payment, with personal-liability exception. Expert valuation and foreign services are separate mechanisms; foreign supplier remains jointly liable.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Authentic 1980, 1989 and 1992 amending Acts and historical arts.21,50,52,59; no current art.51bis equivalence established."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Historical headings delimit 1990–1992; joint liability concerns prescribed invoice and defects; release only to extent of payment, with personal-liability exception. Expert valuation and foreign services are separate mechanisms; foreign supplier remains jointly liable.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Authentic 1980, 1989 and 1992 amending Acts and historical arts.21,50,52,59; no current art.51bis equivalence established."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the core wording; full authoritative cross-references and versions remain incomplete.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Authentic 1980, 1989 and 1992 amending Acts and historical arts.21,50,52,59; no current art.51bis equivalence established."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version is identified, but full present-date applicability and amendment/transition chain are not established.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Authentic 1980, 1989 and 1992 amending Acts and historical arts.21,50,52,59; no current art.51bis equivalence established."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Historical headings delimit 1990–1992; joint liability concerns prescribed invoice and defects; release only to extent of payment, with personal-liability exception. Expert valuation and foreign services are separate mechanisms; foreign supplier remains jointly liable.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Authentic 1980, 1989 and 1992 amending Acts and historical arts.21,50,52,59; no current art.51bis equivalence established."
+            ],
+            "scenario": {
+              "actor": "Customer, valuation respondent and foreign-service recipient in distinct historical scenarios",
+              "jurisdiction": "BE",
+              "facts": [
+                "Historical VAT Code art. 53 §§1–3"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple legal branches or procedural outcomes have distinct triggers.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No comprehensive semantic corpus comparison.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and contradiction comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Historical headings delimit 1990–1992; joint liability concerns prescribed invoice and defects; release only to extent of payment, with personal-liability exception. Expert valuation and foreign services are separate mechanisms; foreign supplier remains jointly liable.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Authentic 1980, 1989 and 1992 amending Acts and historical arts.21,50,52,59; no current art.51bis equivalence established."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical headings delimit 1990–1992; joint liability concerns prescribed invoice and defects; release only to extent of payment, with personal-liability exception. Expert valuation and foreign services are separate mechanisms; foreign supplier remains jointly liable.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only historical or scenario-specific VAT context; not a general workforce duty.",
+            "reviewedScope": "Historical VAT Code art. 53 §§1–3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "NON_ATOMIC"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "AMENDMENT_CHAIN_INCOMPLETE"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "593c1a2157b5bd278aa2e423653ee62005c3ff3d",
+  "createdAt": "2026-12-19T12:19:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
