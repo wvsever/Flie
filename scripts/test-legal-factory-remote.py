@@ -248,7 +248,8 @@ class StrandedPublicationRecoveryTest(unittest.TestCase):
                                   "bytes": len(marker), "sha256": hashlib.sha256(marker).hexdigest()}]
         self.assertEqual(self.verify(), self.base)
         self.assertIsNone(self.verify(marker=b"wrong"))
-        self.assertIsNone(self.verify(commit=dict(self.commit, message=self.commit["message"] + "\\nSubmissions: " + self.submission)))
+        duplicate_trailer = self.commit["message"] + "\nSubmissions: " + self.submission
+        self.assertIsNone(self.verify(commit=dict(self.commit, message=duplicate_trailer)))
         original = dict(self.prepare["files"][0])
         for bad in (dict(original, sha256="0" * 64), dict(original, bytes=0),
                     dict(original, path=f"publications/fr-{uuid.uuid4()}")):
