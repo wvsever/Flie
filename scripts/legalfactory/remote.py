@@ -1824,6 +1824,7 @@ def check_assessments(ex, snap, result, name, writers_index, assessments):
     registry = snap["sources"]
     raw = snap["raw"]
     out, seen = [], set()
+    stages_by_pid = {}
     for n, a in enumerate(assessments):
         where = f"assessments[{n}]"
         try:
@@ -1835,6 +1836,10 @@ def check_assessments(ex, snap, result, name, writers_index, assessments):
                        if pid in raw and isinstance(digest, str) else set())
             stale = quality.validate_assessment(a, schema, domains, raw, digests, registry, indexed, policies,
                                                 passages, writers=writers, incoming=incoming)
+            stage = a.get("lifecycleStage")
+            if stage is not None:
+                if stages_by_pid.setdefault(pid, stage) != stage:
+                    raise ValueError("conflicting lifecycle stages for the same proposition and result")
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
             raise Refusal("INVALID", "ASSESSMENT_INVALID", f"{where}: {error}"[:1500]) from None
         if stale:
