@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "b2e58d6ae77f722738fe13d211fe93dce11a39211a044b4bb0f96e9a866fadef",
+    "propositionId": "lk-1c82894b-607d-4eca-9b8f-1aeb4f4e8b82",
+    "results": [
+      {
+        "completedAt": "2026-12-11T22:58:49Z",
+        "disposition": "SPLIT",
+        "itemSha256": "cfe77bfd261f9461302b28550796d579a8b428835b66f1c82e452dc26c3c3a89",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-5d0cfd4ede6265a482e08f58-INITIAL_REVIEW-run-lr5-opus-w2-5d0c-a.json",
+        "resultSha256": "4e870230c2981268c6bd24cbb8967db9c0f0737cae682dca6f6050e236118965",
+        "reviewerSession": "run-lr5-opus-w2-5d0c-a"
+      },
+      {
+        "completedAt": "2026-12-11T22:58:41Z",
+        "disposition": "PASS",
+        "itemSha256": "01446d0edb22450dd21ed23acfeaf5dc7fee8e40b32b3d976b9cbe4d38ce27b6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-5d0cfd4ede6265a482e08f58-INITIAL_REVIEW-run-lr5-opus-w2-5d0c-b.json",
+        "resultSha256": "221d74ba65f8646437f279b236100051c4cc0d56fbcec2e216a814febd6ff376",
+        "reviewerSession": "run-lr5-opus-w2-5d0c-b"
+      }
+    ],
+    "sourceDigests": {
+      "fps-asbestos-faq": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498"
+    }
+  },
+  "packageId": "lp-671351254eac4a5d03f7233f",
+  "fence": 555,
+  "reviewerSession": "gpt62-reconcile-20261219-d1",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-19",
+  "outcome": "UNRESOLVED",
+  "differenceDimensions": [
+    "SCOPE",
+    "ACTOR",
+    "MATERIALITY",
+    "LEGAL_INTERPRETATION",
+    "EVIDENCE_AVAILABILITY"
+  ],
+  "scope": "Archived FPS asbestos FAQ as guidance, and separately binding Well-being Code I.2-26 and VI.3-11; employer and worker actors. No current applicability certification.",
+  "conclusion": "Both results recognize guidance status and the conditional statutory temporary-measures qualification, and distinguish protection when leaving from the employer's closing duty. The archived FAQ explicitly concerns degraded friable asbestos and preventing exposure. The Code's I.2-26 protection has an unavoidable serious and immediate danger trigger and immediate notification; the 19 December 2025 amending decree's VI.3-11 conditional temporary measures are not permission to expose workers to immediate danger. PASS and SPLIT differ on whether the guidance proposition's bundling and omission are material. The FAQ is not authoritative legislation and no complete authenticated VI.3-11 dependency is bound in this package. Preserve the MAJOR findings and do not infer a permission to delay protection.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-5d0cfd4ede6265a482e08f58-INITIAL_REVIEW-run-lr5-opus-w2-5d0c-a.json": "SPLIT distinguishes three separate actor/duty groups, treats omitted VI.3-11 qualification as material and identifies the notice/trigger omission.",
+    "docs/legal-knowledge/review/results/lp-5d0cfd4ede6265a482e08f58-INITIAL_REVIEW-run-lr5-opus-w2-5d0c-b.json": "PASS reads the same FAQ faithfully as guidance and recognizes the binding qualification, but treats the limitation and misplaced worker entitlement as minor; the materiality difference remains."
+  },
+  "evidence": [
+    {
+      "passageId": "p-63ef3bb4b25786522038ba19",
+      "passageSha256": "0900dfe89e30af1e9b9502c65fd6d878e3fc5e97b8be244c00f44458b334e09f",
+      "provision": "Codex welzijn, art. I.2-26",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "versionId": ""
+    }
+  ],
+  "blockers": [
+    "Exact authoritative VI.3-11 amendment and current applicability bindings not established in this package.",
+    "Independent materiality and compound-content decision needed; preserve worker protection and all findings."
+  ]
+}
