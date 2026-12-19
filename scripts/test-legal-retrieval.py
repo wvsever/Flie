@@ -377,5 +377,91 @@ class Remote(unittest.TestCase):
             remote.op_quality_report(self.ex, {}, {})
 
 
+
+class ApplicabilityKernel(unittest.TestCase):
+    """Synthetic Belgian construction scenarios, not reviewed statutory thresholds."""
+
+    def setUp(self):
+        from legalfactory import applicability
+        self.engine = applicability
+        def eq(fact, kind, value):
+            return {"op": "eq", "fact": fact, "type": kind, "value": value}
+        self.rule = {
+            "id": "synthetic-attendance", "kind": "OBLIGATION", "action": "register synthetic attendance",
+            "validFrom": "2026-01-01", "validUntil": "2027-01-01",
+            "condition": {"op": "all", "args": [
+                eq("jurisdiction", "text", "BE"), eq("actor", "text", "contractor"),
+                eq("activity", "text", "construction"), eq("relationship", "text", "subcontractor"),
+                {"op": "ge", "fact": "contractCents", "type": "integer", "value": 50000000}]},
+            "exception": eq("transitionExemption", "boolean", True),
+        }
+        self.facts = {"jurisdiction": "BE", "actor": "contractor", "activity": "construction",
+                      "relationship": "subcontractor", "contractCents": 50000000,
+                      "transitionExemption": False}
+
+    def evaluate(self, **facts):
+        return self.engine._evaluate(self.rule, dict(self.facts, **facts), AS_OF)
+
+    def test_exact_threshold_exception_and_missing(self):
+        self.assertEqual(self.evaluate()["status"], "APPLICABLE")
+        self.assertEqual(self.evaluate(contractCents=49999999)["status"], "NOT_APPLICABLE")
+        self.assertEqual(self.evaluate(contractCents=None)["status"], "UNKNOWN")
+        self.assertEqual(self.evaluate(contractCents=True)["status"], "UNKNOWN")
+        self.assertEqual(self.evaluate(transitionExemption=True)["status"], "EXEMPT")
+        self.assertEqual(self.evaluate(transitionExemption=None)["status"], "UNKNOWN")
+        self.assertEqual(self.evaluate(jurisdiction="FR")["status"], "NOT_APPLICABLE")
+        self.assertEqual(self.evaluate(actor=None)["status"], "UNKNOWN")
+        self.assertEqual(self.evaluate(relationship="employee")["status"], "NOT_APPLICABLE")
+        self.assertEqual(self.evaluate()["compliance"], "UNKNOWN")
+
+    def test_interval_and_deadline(self):
+        self.assertEqual(self.engine._evaluate(self.rule, self.facts, "2027-01-01")["status"], "UNKNOWN")
+        self.rule.update(kind="DEADLINE", deadline={"eventFact": "workStart", "calendarDays": -1})
+        self.assertEqual(self.evaluate()["status"], "UNKNOWN")
+        self.assertEqual(self.evaluate(workStart="2026-12-20")["deadline"], "2026-12-19")
+
+    def test_nested_logic_and_effects(self):
+        for kind in ("PROHIBITION", "PERMISSION", "EXEMPTION", "CONDITIONAL_REQUIREMENT"):
+            self.rule["kind"] = kind
+            self.assertEqual(self.evaluate()["kind"], kind)
+            self.assertEqual(self.evaluate()["status"], "APPLICABLE")
+        self.rule["condition"] = {"op": "any", "args": [
+            {"op": "constant", "value": True},
+            {"op": "not", "arg": {"op": "eq", "fact": "unknown", "type": "text", "value": "x"}}]}
+        self.assertEqual(self.evaluate()["status"], "APPLICABLE")
+        self.rule["condition"]["args"].append({"op": "execute"})
+        self.assertEqual(self.evaluate()["reason"], "INVALID_RULE")
+
+    def test_no_automatic_activation(self):
+        self.assertEqual(self.engine.evaluate(".", "synthetic-attendance", self.facts, AS_OF)["reason"],
+                         "NO_AUTHORIZED_RULE")
+
+    def test_gate_requires_exact_bindings_and_independent_acceptance(self):
+        dimensions = dict(correctness="CORRECT", contextCompleteness="COMPLETE",
+                          evidenceCompleteness="COMPLETE", legalForce="IN_FORCE", applicability="VERIFIED",
+                          atomicity="ATOMIC", uniqueness="UNIQUE", logicalCompleteness="COMPLETE")
+        r = row(dims=dimensions)
+        assessment = {"id": "qa-example", "asOf": AS_OF, "staleReasons": [],
+                      "lifecycleStage": "INDEPENDENT_ACCEPTANCE", "propositionDigest": r["digest"]}
+        record = {"assessments": [assessment]}
+        report = {"asOf": AS_OF, "evidenceValidationPerformed": True, "policyVersion": "p",
+                  "domains": {"construction": "CURRENT"}, "sourceRegistryDigest": "s", "corpusDigest": "c"}
+        self.rule["binding"] = {"propositionId": r["id"], "propositionDigest": r["digest"],
+                                "policyVersion": "p", "sourceRegistryDigest": "s", "corpusDigest": "c",
+                                "evidence": r["evidence"], "assessmentIds": ["qa-example"]}
+        def gate(rr=r, rec=record, rep=report, observations=()):
+            return self.engine._gate(self.rule, rr, rec, rep, observations, AS_OF, "construction")
+        self.assertIsNone(gate())
+        self.assertEqual(gate(rep=dict(report, sourceRegistryDigest="changed")), "BINDING_CHANGED")
+        self.assertEqual(gate(rr=dict(r, digest="changed")), "BINDING_CHANGED")
+        self.assertEqual(gate(rr=dict(r, conflicts=["correctness"])), "RETRIEVAL_RESTRICTED")
+        self.assertEqual(gate(rr=dict(r, evidenceValidation="FAIL")), "RETRIEVAL_RESTRICTED")
+        self.assertEqual(gate(rec={"assessments": [dict(assessment, staleReasons=["EXPIRED"])]}),
+                         "INDEPENDENT_ACCEPTANCE_CHANGED")
+        self.assertEqual(gate(observations=[{"propositionId": r["id"], "closureVerified": False}]),
+                         "UNRESOLVED_MATERIAL_FINDING")
+        self.assertEqual(gate(rep=dict(report, evidenceValidationPerformed=False)), "PROJECTION_NOT_VERIFIED")
+
+
 if __name__ == "__main__":
     unittest.main()
