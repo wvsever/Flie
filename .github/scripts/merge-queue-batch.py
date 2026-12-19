@@ -403,11 +403,19 @@ STANDALONE_BATCH_CODE = {
 }
 
 
+# The remote runner CLI orchestrates requests but is not the remote protocol,
+# queue admission, or workflow policy. Admit it only in engineering-only
+# groups, with its hosted remote regression fixture changed by the same PR.
+REMOTE_RUNNER_BATCH_CODE = "scripts/legal-factory-remote.py"
+REMOTE_RUNNER_BATCH_TEST = "scripts/test-legal-factory-remote.py"
+
+
 def factory_code(path):
     # Ordinary Python modules and regression tests must be in the proven
-    # legal-tooling CI closure. Continue excluding policy and entrypoints.
+    # legal-tooling CI closure. Keep all other entrypoints and policy excluded.
     return _scope.legal_tooling_path(path) and bool(
         path in ACQUISITION_BATCH_CODE or path in STANDALONE_BATCH_CODE
+        or path == REMOTE_RUNNER_BATCH_CODE
         or re.fullmatch(r"scripts/legalfactory/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.py", path)
         and not re.search(r"(?:^|/)(?:remote|cli|__main__|__init__|config|policy|guard|validate|validation)(?:/|\.py$)", path)
         or re.fullmatch(r"scripts/test-legal-[A-Za-z0-9_-]+\.py", path))
@@ -494,6 +502,10 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
                          unsupportedCount=len(unsupported), unsupportedPaths=[p[:240] for p in unsupported[:20]],
                          duplicateCount=len(names) - len(set(names)), mixed=not unsupported and not supported_paths(names))
         raise Ineligible("source contains unsupported code, unknown paths or duplicate paths")
+    # A companion test from a different group member is not sufficient.
+    # This applies to speculative/preparation and final admission alike.
+    require(REMOTE_RUNNER_BATCH_CODE not in names or REMOTE_RUNNER_BATCH_TEST in names,
+            "remote runner change requires same-source regression fixture")
     has_props = any(_scope.PROPOSITION.fullmatch(p) for p in names)
     require(not (set(names) & NAV_PATHS) or has_props, "navigation without proposition changes")
     # The exact local comparison already proves whether a path was removed,
