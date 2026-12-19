@@ -115,6 +115,43 @@ class BindingRepairTests(unittest.TestCase):
         self.indexed["verified"] = review
         return review
 
+    def test_load_inputs_many_isolates_bad_assessments_only_when_requested(self):
+        import json
+        from unittest import mock
+        from legalfactory import quality, policy, rejection_inventory
+        # The real loader still validates IDs and reads immutable assessment bytes.
+        assessment = dict(self.assessment, resultReference=f"{self.queue.RESULTS}/original.json")
+        valid = quality.assessment_id(assessment)
+        missing = "qa-" + "0" * 64
+        malformed = "qa-" + "1" * 64
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            directory = root / quality.ASSESSMENTS
+            directory.mkdir(parents=True)
+            (directory / f"{valid}.json").write_text(json.dumps(assessment))
+            (directory / f"{malformed}.json").write_text("{")
+            snap = {"raw": self.raw, "sources": self.registry}
+            with mock.patch.object(quality, "load_contract", return_value=({}, {})), \
+                    mock.patch.object(rejection_inventory, "_load_results",
+                                      return_value=([("original.json", self.original)], [])), \
+                    mock.patch.object(policy, "load", return_value=self.policies), \
+                    mock.patch.object(self.queue.review_module(), "proposition_digest",
+                                      side_effect=lambda p: self.d), \
+                    mock.patch.object(quality, "index_passages") as index:
+                errors = {}
+                loaded = self.repair.load_inputs_many(root, [missing, valid, malformed],
+                                                       snap=snap, errors=errors)
+                self.assertEqual(list(loaded), [valid])
+                self.assertEqual(errors[missing]["code"], "ASSESSMENT_NOT_FOUND")
+                self.assertEqual(errors[malformed]["code"], "ASSESSMENT_INVALID")
+                index.assert_called_once()
+                with self.assertRaises(ValueError):
+                    self.repair.load_inputs_many(root, [missing, valid], snap=snap)
+                # A shared failure is not a record-level diagnostic or a successful batch.
+                index.side_effect = ValueError("shared index invalid")
+                with self.assertRaisesRegex(ValueError, "shared index invalid"):
+                    self.repair.load_inputs_many(root, [valid], snap=snap, errors={})
+
     def test_missing_result_bindings_are_only_candidates(self):
         p = self.prepare()
         self.assertEqual(p["evidenceBlockers"], [])
