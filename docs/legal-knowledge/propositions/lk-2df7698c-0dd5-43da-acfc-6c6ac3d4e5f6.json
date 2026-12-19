@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
   "kind": "exception",
-  "title": "Expired public-building EPC transitional use",
+  "title": "Energiebesluit art. 12.3.23 (expired transitional rule): until 1 January 2025 at the latest, an existing still-valid EPC for public buildings could be used for public buildings of at most 500 m2 to meet the art. 9.2.10/2 display duty (public buildings of at least 250 m2)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -35,39 +35,62 @@
       "versionStart": "2023-01-01",
       "versionEnd": "",
       "quote": "Als de metingen voor de opmaak van het energieprestatiecertificaat publieke gebouwen opgestart zijn voor 1 januari 2023, mag het EPC publieke gebouwen door de energiedeskundige uiterlijk op 1 februari 2024 ingediend worden en kan de gebruiker het EPC publieke gebouwen gebruiken onder de voorwaarden, vermeld in het eerste en tweede lid, om te voldoen aan de verplichting, vermeld in artikel 9.2.10/2."
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "id": "e4",
+      "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+      "versionId": "1483140",
+      "versionStart": "2023-09-07",
+      "versionEnd": "",
+      "quote": "De gebruiker van een publiek gebouw met een bruikbare vloeroppervlakte van minstens 250 m2 hangt het voorblad van een geldig energieprestatiecertificaat niet-residentiële gebouwen op een plaats die voor het publiek zichtbaar is in het gebouw of de niet-residentiële gebouweenheid waarop het betrekking heeft."
     }
   ],
   "actor": {
-    "text": "User of a qualifying public building",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "User of a public building with a useful floor area of at least 250 m2 (the person bound by art. 9.2.10/2) and at most 500 m2; for the late-submission rule, also the energy expert who submits the EPC for public buildings.",
+    "evidenceIds": ["e1", "e3", "e4"]
   },
   "action": {
-    "text": "Use an existing valid public-building EPC only within the stated transitional window",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Could use an existing, still valid EPC for public buildings (instead of a non-residential EPC) to meet the art. 9.2.10/2 duty to display the cover page of a valid non-residential EPC visibly to the public.",
+    "evidenceIds": ["e1", "e4"]
   },
   "conditions": [
     {
-      "text": "Useful floor area at most 500 m².",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Public building with a useful floor area of at most 500 m2 (500 m2 included); the derogated duty itself applies only from 250 m2, so in practice the window concerned public buildings of 250 to 500 m2.",
+      "evidenceIds": ["e1", "e4"]
     }
   ],
   "exceptions": [
     {
-      "text": "Public-building EPC ceases to be valid when a non-residential or small non-residential EPC is drawn up.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "The validity of the EPC for public buildings lapses when an EPC for non-residential buildings or an EPC for small non-residential buildings is drawn up.",
+      "evidenceIds": ["e2"]
     }
   ],
   "timing": [
     {
-      "text": "Use until no later than 1 January 2025; if measurements started before 1 January 2023, submission by 1 February 2024.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Usable until 1 January 2025 at the latest; the window has ended and gives no current exemption.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "If the measurements for the EPC for public buildings started before 1 January 2023, the energy expert could submit it until 1 February 2024 at the latest, and the user could use it under the conditions of the first and second paragraphs.",
+      "evidenceIds": ["e3"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Archived article 12.3.23., publisher version 1431035; start metadata 2023-01-01T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
     "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
-    "Expired transitional use; no current exemption inferred."
+    "Expired transitional use; no current exemption inferred.",
+    "LR5 improvement 2026-12-16: bound each element to its own paragraph, stated the art. 9.2.10/2 display duty it derogates from (user of a public building of at least 250 m2; linked by EXCEPTION_TO to lk-dedd4148-b177-461e-9a75-4565f64faa8e) and that the window concerned 250 to 500 m2 and ended on 1 January 2025. Art. 12.3.23 version 1431035 and art. 9.2.10/2 version 1483140 are the only archived versions; the article was not repealed but its window has expired."
   ],
-  "review": null
+  "review": null,
+  "relationships": [
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+      "evidenceIds": ["e1", "e4"],
+      "note": "Art. 12.3.23 opens 'In afwijking van artikel 9.2.10/2'; the target states the art. 9.2.10/2 display duty of the user of a public building of at least 250 m2."
+    }
+  ]
 }

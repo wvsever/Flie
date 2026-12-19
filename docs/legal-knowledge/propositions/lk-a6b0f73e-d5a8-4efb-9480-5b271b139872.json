@@ -25,6 +25,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "indien een stof of mengsel voldoet aan de criteria voor indeling als gevaarlijk overeenkomstig Verordening (EG) nr. 1272/2008; of"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-a3c7d6537782822f2fabb8b0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het veiligheidsinformatieblad dient niet te worden verstrekt voor aan het grote publiek aangeboden of verkochte gevaarlijke stoffen of mengsels die vergezeld gaan van voldoende informatie om gebruikers in staat te stellen de nodige maatregelen op het gebied van de bescherming van de gezondheid, de veiligheid en het milieu te nemen, tenzij een downstreamgebruiker of distributeur daarom vraagt."
     }
   ],
   "actor": {
@@ -41,21 +51,17 @@
       "evidenceIds": ["e1", "e2"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Article 31(4): no SDS need be supplied for hazardous substances or mixtures offered or sold to the general public when sufficient accompanying information enables necessary protection of health, safety and the environment, unless a downstream user or distributor requests the SDS.",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Article 31(4) contains a public-sale exception with a downstream-user or distributor request condition. Check CLP classification and all Article 31 triggers.",
+    "Do not infer that a construction company must receive an SDS automatically when a qualifying public-sale exception applies; a request by a downstream user or distributor defeats that exception. Check CLP classification and other Article 31 triggers separately.",
     "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "677a8bc1863f4e49f889c1c6d9df5155f80ea0c9b067aae61b5a872052d54d72",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Article 31(1)-(3) read; the supplier must give the recipient a safety data sheet for a substance or mixture classified as hazardous, which is the sheet the company receives and keeps for its products."
-  }
+  "review": null
 }

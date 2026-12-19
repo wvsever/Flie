@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0412bd98-513a-485d-9df8-28d51d93fe78",
   "kind": "financial",
   "title": "RVA guidance (E29): missing or premature bad-weather communication means no benefits and employer wage liability",
@@ -30,7 +30,8 @@
     "The leaflet states that the law provides these wage sanctions but does not cite the provision; it was not read. Leaflet T66 (ceiling amount) is archived as rva-temporary-unemployment-wage-ceiling-t66 (see the follow-up below).",
     "Current version of the leaflet after the archived update, its effective period and later changes to the underlying rules were not verified. Not legal advice; no executable rule; empty collections mean not recorded, not that none exist.",
     "Second-reader check 2026-12-08: no claim changed; limitation added because the law texts are archived and were compared. Art. 50, last paragraph, of the Employment Contracts Act (employment-contracts-act-1978) makes the employer who does not make the communication pay the normal wage for the days of actual suspension, and the royal decree of 3 May 1999 (normal-wage-bad-weather-royal-decree-1999-05-03, art. 1) defines that wage as the normal wage during seven days from the first day of actual suspension and, in the following period ('in de daaropvolgende periode'), the normal wage capped at the wage ceiling used for unemployment benefits. Neither text limits the capped wage to 'the rest of the month', and neither says that a premature communication counts as none or removes the right to benefits for the month; those are the leaflet's statements (the royal decree of 14 November 2011, art. 1bis, rva-communications-royal-decree-2011, allows the communication at the earliest on the working day before). The law texts prevail over the leaflet.",
-    "Follow-up 2026-12-09: leaflet T66 is archived as `rva-temporary-unemployment-wage-ceiling-t66` (RVA, guidance, French page, last update 1 September 2026) and was read now. It caps the wage taken into account for temporary unemployment benefits at EUR 3,571.18 a month (amount indexed on 1 September 2026). This is the ceiling E29 refers to for the capped wage; T66 says nothing on wage sanctions, premature communications or 'the rest of the month'. Consistent with the action; claims unchanged."
+    "Follow-up 2026-12-09: leaflet T66 is archived as `rva-temporary-unemployment-wage-ceiling-t66` (RVA, guidance, French page, last update 1 September 2026) and was read now. It caps the wage taken into account for temporary unemployment benefits at EUR 3,571.18 a month (amount indexed on 1 September 2026). This is the ceiling E29 refers to for the capped wage; T66 says nothing on wage sanctions, premature communications or 'the rest of the month'. Consistent with the action; claims unchanged.",
+    "LR5 improvement 2026-12-16: split into lk-b00f1931-0547-4f75-9e3d-87eb37df6710 (statutory wage liability: normal wage for the days of actual suspension, seven days full then capped; late communication only before the communication) and lk-d68541fe-80fb-4f67-b7e8-208569b741d5 (RVA practice: premature communication treated as none, no benefits for the month, guidance) after two blind Opus initial reviews (run-lr5-opus-w14-db35-a and -b, package lp-db35dd2f880d411c849b77b4). The cancellation duty stays in lk-20aa9b7a-ac34-4470-838c-8d9d1ab4e433. The first limitation's statement that the statutory rules were not read is superseded. This record is kept as history and is no longer maintained."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
@@ -104,5 +105,13 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-bad-weather-and-the-1991-unemployment-decree"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the statutory wage liability for a missing or late bad-weather communication (Act of 3 July 1978, art. 50, last paragraph; royal decree of 3 May 1999, art. 1) with the RVA's practice of treating a premature communication as none with loss of benefits for the month and a cancellation duty, stated from leaflet E29 although the binding text is archived; two blind Opus initial reviews (run-lr5-opus-w14-db35-a and -b, 16 December 2026). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-b00f1931-0547-4f75-9e3d-87eb37df6710",
+      "lk-d68541fe-80fb-4f67-b7e8-208569b741d5"
+    ]
+  }
 }

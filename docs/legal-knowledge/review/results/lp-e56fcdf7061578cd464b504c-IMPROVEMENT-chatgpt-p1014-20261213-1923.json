@@ -1,0 +1,727 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e56fcdf7061578cd464b504c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1014-20261213-1923"
+  },
+  "baseCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "startedAt": "2026-12-14T11:01:00Z",
+  "completedAt": "2026-12-14T11:13:06.887Z",
+  "assigned": [
+    "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+    "lk-0f5b23f0-24a4-4c08-944e-728af591c98f",
+    "lk-411cbcdb-2ab4-4ace-9993-939465682534",
+    "lk-425dea07-2cdc-4e37-bb59-b524f500fe57",
+    "lk-496e5b3c-98a7-422e-bb49-086c469c521a",
+    "lk-7f7fa54b-d6a5-4eed-bb5b-66de31e49c13",
+    "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+    "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+    "lk-c9cb0632-ec43-47af-bb9a-64318653bf61"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+      "inputSha256": "2bd8a4953fb1bc4829332e8b41ae2955c75bc7cf4166f072d70bc38f1a47f147",
+      "outputSha256": "4762b2d2b082db431ad9e25621def7ce715b8a3af662d9d3f1a3b11f772b1fc5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 9.3.1 §1 second paragraph expressly distinguishes partial transfer (individual components only) from transfer of all units constituting a non-residential building (all components). The record's unconditional exclusion of collective parts would omit work in a whole-building transaction.",
+          "proposedCorrection": "State both branches and use the exact binding provision in p-5eb3bef47bdb76d4e93dd815, not guidance alone.",
+          "evidenceIds": ["e6", "e9"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Individual-component and whole-building scope now explicitly distinguished by primary statutory clauses.",
+          "resolutionEvidence": ["e15", "e16"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/quantities/1",
+          "explanation": "The age threshold for heat generators and cooling installations is assessed at execution of the authentic deed, not at an arbitrary later assessment. The same date qualifies the roof R threshold. Art. 9.3.1 §1 also refers to the heating installation's Annex XII criteria and the refrigerant replacement requirements.",
+          "proposedCorrection": "Bind roof and age thresholds to the deed date; cite the full relevant statutory clauses, distinguishing replacement refrigerant condition and Annex XII.",
+          "evidenceIds": ["e2", "e4", "e5", "e9"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Roof and age tests bound to authentic deed; Annex XII exception and replacement refrigerant condition expressly structured.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20", "e23"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The roof-only transfer of an opstalrecht or erfpacht is expressly exempt in art. 9.3.2; it is mentioned only in limitations. Ministerial art. 93/1 grants the temporary movable non-permanently anchored exemption, not an unconditional two-year duration test. See archived p-1ef7dd0038f80793a0e3108f and sibling lk-425dea07-2cdc-4e37-bb59-b524f500fe57.",
+          "proposedCorrection": "Move roof-only and actual ministerial exemption to structured exceptions with primary evidence; distinguish the guidance's two-year assertion, and link verified exception record without assuming every site cabin qualifies.",
+          "evidenceIds": ["e8", "e12", "e14"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Roof-only exception and ministerial art. 93/1 exemption now stated with binding sources; factual classification remains conditional.",
+          "resolutionEvidence": ["e21", "e22"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-9e9906b1789bf3262c1b895f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Candidate corrected against archived binding evidence; independent final review required. Bounded items remain explicitly restricted. No PASS claimed."
+    },
+    {
+      "propositionId": "lk-0f5b23f0-24a4-4c08-944e-728af591c98f",
+      "inputSha256": "5f296993a227790a31371ac08a1a3cced16da3581fee6899db2b8eef622e0e64",
+      "outputSha256": "73db6f6b8a602b4008a5cfa6d64e095a42a9bb9fb1d70dc7b199e6d39a3f2f22",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The technical conditions and architect-or-certified-contractor alternative are supported by the quoted ministerial text. The application-scope claims and post-February minimum thresholds rely in part on a cross-reference to the housing code and to the continued apartment-common-parts scheme. The operative housing-code provision is named in limitations but not directly cited in evidence.",
+          "proposedCorrection": "Verify and cite the current art. 5.189 §2 and art. 6.4.1/2 §2, including date and applicant scope; keep the two routes separate and retain the conditional certification alternative.",
+          "evidenceIds": ["e11", "e12", "e14", "e15", "e17", "e18"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "missingSource": "Besluit Vlaamse Codex Wonen 2021 art. 5.189 §2, version applicable to applications from 1 March 2026",
+          "resolutionNote": "Added direct enabling provisions of apartment/common-parts and housing-code routes and cited cross-referenced thermal-resistance criteria. Separate validation alternative and applicant eligibility remain expressly outside the claim.",
+          "resolutionEvidence": ["e19", "e20", "e21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e3376ce720750c15229d546",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-7d58df3e39354d818e41cebc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-7663b6b1b853ccb496f6e27b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-c74da19f7d08e35c0cc05983",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Candidate corrected against archived binding evidence; independent final review required. Bounded items remain explicitly restricted. No PASS claimed."
+    },
+    {
+      "propositionId": "lk-411cbcdb-2ab4-4ace-9993-939465682534",
+      "inputSha256": "27670ef79476757a0756c7f5ceec69be93f97e402bc5bc38ee3d4fed422c25de",
+      "outputSha256": "f14e5113697712ab5a64d3c7f6f88e84140679f3f64baed8b516701cfcadbf92",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "This 2025 ministerial provision is stated as historical in limitations (repeal on 1 March 2026, saving earlier applications), while its structured timing only gives the separate 30 June 2026 deadline for the 2025 EPC-label application procedure. A deadline for eligibility does not determine the technical version. The 2026 successor is separately archived; the record may otherwise be retrieved as a live technical requirement.",
+          "proposedCorrection": "Cite and structure arts. 7–8 of the 25 February 2026 decree, distinguish technical-regime transition from label-premium application cutoff and art. 12.3.39 grandfathering, and establish lifecycle/successor relationship to lk-7f7fa54b-d6a5-4eed-bb5b-66de31e49c13 without deleting history.",
+          "evidenceIds": ["e1", "e6"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Repeal and saving provision, procedural cutoff and pre-2025 activation outer limit are explicitly distinguished in structured timing. Retrieval as a general current requirement is expressly excluded. Formal lifecycle/successor classification and precise historical annex applicability remain to verify; no automatic applicability to grandfathered cases.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 4 concerns qualifying ventilation and proof in the residential EPC for a higher premium; the installer is not made a general duty holder by that clause.",
+          "proposedCorrection": "Express the conditional premium eligibility requirement and distinguish installer involvement from the applicant's evidence.",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor is the applicant seeking the higher premium under the saved technical regime, not all ventilation installers.",
+          "resolutionEvidence": ["e1", "e2", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ace72fba864192dc52b19ca2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-557acfb0c41390f261f225fb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-dd3bb0c56b72dfd753577538",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-c7dbdbb58b2a29136d983994",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Candidate corrected against archived binding evidence; independent final review required. Bounded items remain explicitly restricted. No PASS claimed."
+    },
+    {
+      "propositionId": "lk-425dea07-2cdc-4e37-bb59-b524f500fe57",
+      "inputSha256": "cd230b31a92ec6c79e6594ae6775c4ecee15fbdee5ed63c6571b21d1c3f7aa51",
+      "outputSha256": "8e8467c2e896d4b29f942515e8942b70b25e8ef3990cb2cbbaca029b4a035f67",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The exemption in ministerial art. 93/1 is explicitly for temporary movable constructions not permanently anchored. The condition describing the underlying renovation duties as applying to transfers generally omits residential art. 9.3.4's qualifying energy-performance trigger; the exemption itself does not establish that an otherwise eligible transfer occurred.",
+          "proposedCorrection": "State that the exemption operates where the underlying art. 9.3.1 or 9.3.4 would otherwise apply; cite the distinct residential and non-residential triggers, and distinguish the 2019 textual error in the ministerial instrument from the correct 2010 Order.",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Residential deed-date and label trigger distinguished from non-residential scope; exact ministerial textual reference remains preserved.",
+          "resolutionEvidence": ["e2", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Candidate corrected against archived binding evidence; independent final review required. Bounded items remain explicitly restricted. No PASS claimed."
+    },
+    {
+      "propositionId": "lk-496e5b3c-98a7-422e-bb49-086c469c521a",
+      "inputSha256": "ac4c5a06f879772cf490d8d7aadd6c3bacfa1ac5b1b6808671142f7d4ab3282c",
+      "outputSha256": "7b6af4a47f36e98002a3a12b348c5b864243a2825531cdbb93711406f5501b23",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 2 opening words limit this technical regime to the premiums under art. 6.4.1/1/1 of the Energiebesluit. The proposition describes a generic Mijn VerbouwPremie application without identifying this legal route in structured conditions. Art. 5 and the housing-code scheme must be checked separately before generalizing across applicants.",
+          "proposedCorrection": "Cite the opening words of art. 2, its enabling provision and the current application regime, distinguishing the housing-premium route. Keep certification as mandatory only for the relevant premium validation, not all heat-pump installation work.",
+          "evidenceIds": ["e1", "e2", "e3", "e14"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 2 opening words added; the specific art. 6.4.1/1/1 premium route is explicit, not a general installer mandate.",
+          "resolutionEvidence": ["e17"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Items 1–9 are expressly a subset; items 10–16 in adjacent p-64acc00a6cb6cabdeb957933 include 55 °C declaration, validator declaration and refrigerant, plus conditional proofs. A partial record is permissible, but it must not be used as a complete file checklist. Context lists other records from art. 2, so semantic coverage and graph links need reconciliation before extending or splitting.",
+          "proposedCorrection": "Retain explicit subset scope, check lk-99bd0fe1-42a0-466c-849c-52d017d18fbd and other art. 2 records for coverage, link existing records where appropriate rather than duplicate, and cite context for any added obligation.",
+          "evidenceIds": ["e3", "e4", "e13"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Record explicitly describes items 1–9 as a partial checklist; sibling art. 2 records must be reconciled before a complete checklist is retrieved.",
+          "resolutionEvidence": ["e3", "e4", "e13", "p-64acc00a6cb6cabdeb957933"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Candidate corrected against archived binding evidence; independent final review required. Bounded items remain explicitly restricted. No PASS claimed."
+    },
+    {
+      "propositionId": "lk-7f7fa54b-d6a5-4eed-bb5b-66de31e49c13",
+      "inputSha256": "31ffcb078c6c31af160fe4f7c62cafa85344fd73513fce5e547408f1172db7aa",
+      "outputSha256": "e61ed290a915412cd5faac52df0584fdc380cf904bad1928bfd50eafe7d804ff",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 4 supplies the technical condition, not current eligibility for the EPC-label premium. The ordinary 2025 procedure ended on 30 June 2026 under art. 6.4.1/1/4 §5; art. 12.3.39 governs grandfathered pre-2025 activation with a different procedure. Current official consolidation and guidance confirm the distinction. The record's empty timing and general applicant description do not preserve it.",
+          "proposedCorrection": "Cite the binding application cutoff, check the grandfathered procedure and distinguish eligibility from the 2026 technical provision. Do not promise premium eligibility or apply new ventilation requirements automatically to pre-2025 activated cases.",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "missingSource": "Energiebesluit arts. 6.4.1/1/4 §5 and 12.3.39; earlier applicable procedure and 2026 transitional rules",
+          "resolutionNote": "Ordinary application cutoff and grandfathered activation procedure are distinguished, with explicit restriction on extrapolating the 2026 technical provision to historic cases.",
+          "resolutionEvidence": ["e9", "e10", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record explicitly acknowledges unreadable Annex 18/4 IX.2 and a later amendment effective 1 July 2026. A reference-only technical proposition can be retained, but minimum provisions themselves cannot be assessed from these quotations.",
+          "proposedCorrection": "Acquire readable primary annex and successor version, or retain an explicit unknown and prevent technical-compliance conclusions; distinguish 2025 and 2026 versions.",
+          "evidenceIds": ["e1", "e2", "e7", "e8"],
+          "rootCause": "EXTRACTION",
+          "resolution": "BOUNDED",
+          "missingSource": "Readable Annex 18/4 IX.2 and ministerial decree of 15 December 2025 amendment",
+          "resolutionNote": "The proposition is restricted to the express statutory cross-reference and EPC proof; exact Annex 18/4 IX.2 technical criteria and revised annex are still unreadable/unverified and cannot be used for compliance conclusions.",
+          "resolutionEvidence": ["e1", "e2", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea710ca3a7ed2eac07b4f4c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-557acfb0c41390f261f225fb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-dd3bb0c56b72dfd753577538",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-4c38358fa4a3118c20ab83a6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-83dcc83e0af96a036511cedf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-c7dbdbb58b2a29136d983994",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Candidate corrected against archived binding evidence; independent final review required. Bounded items remain explicitly restricted. No PASS claimed."
+    },
+    {
+      "propositionId": "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+      "inputSha256": "1081ab34478e9401335b1818d0064bb832f428665b668d26ba351195c4628f89",
+      "outputSha256": "960742d9c6d1fda1e6db30a45d4bca56ee0dd18ce654db720fa7e9703669d04c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The empty exceptions array omits art. 9.3.1 §3 (small units may opt into §4) and §5 (existing valid EPC demonstrating compliance removes the new-EPC requirement), both recognized only in limitations. Action currently requires a new EPC unconditionally.",
+          "proposedCorrection": "Structure the §3 option and §5 certificate exception or link evidence-backed separate records, qualify the action, and preserve §4 only for the applicable whole-building transfers.",
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Section 3 option and section 5 valid-EPC exception including ongoing performance constraint now structured.",
+          "resolutionEvidence": ["e11", "e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 9.3.1 §2 contains subsequent label steps in 2035, 2040 and 2045; title and quantities present C from 2028 without a terminal boundary. For partial/mixed transfers B begins 2040 and A 2045. Further, the label E equivalence is guidance, not an alternative in §4.",
+          "proposedCorrection": "Bound the D/C bands by deed date and add/link the later steps or explicitly restrict retrieval to dates before 2040. Keep 5% renewable share as the statutory §4 criterion, and label E equivalence as guidance pending verification of EPC calculation method.",
+          "evidenceIds": ["e1", "e4", "e7", "e8", "e9", "e10"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Date bands through 2045 stated with distinct large-unit rule; statutory 5% remains separate from guidance wording.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Candidate corrected against archived binding evidence; independent final review required. Bounded items remain explicitly restricted. No PASS claimed."
+    },
+    {
+      "propositionId": "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+      "inputSha256": "d877801559a8270760e820e2db9d64774067412e93475b23035a353a87ef8cbd",
+      "outputSha256": "8aa5e706849cef820c503d95a2752554a52c279e1e23d8a7054a2dafb845a94e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The claim 'every notarial transfer still needs an EPC NR' is unqualified guidance. Separate binding arts. 9.2.8 §4 and 9.2.10/0 exempt certain expropriations, declaratory deeds and corporate restructurings; art. 9.2.10 permits a valid EPC at construction in specified cases. The general demolition exemption is not itself a transfer exemption, but that does not make every transfer subject to an EPC NR.",
+          "proposedCorrection": "Restrict the exception to the demolition exemption not waiving separate applicable transfer duties, cite the separate statutory provisions and permitted alternative certificates, and preserve their own exceptions.",
+          "evidenceIds": ["e1", "e5", "e6", "e11"],
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "General demolition exemption is distinguished from separate transfer duties and their statutory expropriation/declaratory/corporate and valid construction-EPC provisions.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The general demolition exemptions require a notice containing at least permit copy, location and actor details (confirmed in art. 9.2.7/3). The proposition states only reports the permit and later proves demolition; it is not a full notification checklist.",
+          "proposedCorrection": "Cite the notice-content clauses for all three exemption variants or mark this record as a limited timing claim with a dependency on an evidence-backed notice record.",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Minimum VEKA notification contents added for all three exemption variants.",
+          "resolutionEvidence": ["e14", "e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Candidate corrected against archived binding evidence; independent final review required. Bounded items remain explicitly restricted. No PASS claimed."
+    },
+    {
+      "propositionId": "lk-c9cb0632-ec43-47af-bb9a-64318653bf61",
+      "inputSha256": "12ba30d6dd8e69f9b158c4a9c4647920aaade2bec0c7380b0c22c827df131d87",
+      "outputSha256": "0f248730115290d10a97dacc8a4959346b85fdb6ee013d63336386415a2a37d6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The listed product-label thresholds are not universal: the limitations identify power bands (70 kW, 12 kW for air-air) and alternate seasonal-efficiency criteria above them. In structured conditions and quantities these gates are missing. Guidance cannot substitute for binding annex 1.",
+          "proposedCorrection": "Cite and link exact annex 1 thresholds by pump type and power, or explicitly limit the record to the verified guidance and prohibit use as universal eligibility threshold. Reconcile with existing lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1.",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "missingSource": "Ministerial decree of 25 February 2026 annex 1, complete current version",
+          "resolutionNote": "Added capacity-class and label/efficiency requirements from annex 1, with specific evidence and no universal label assumption.",
+          "resolutionEvidence": ["e20", "e21", "e22", "e23", "e24", "e25"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 2, 1°, c)-d) requires genuinely irreversible disabling of active cooling unless sole central heating and completely fossil-free at the date of the premium application. The guidance-derived statement omits irreversibility/proof and the fossil-free assessment date. The contractor's certificate and validator are distinct roles.",
+          "proposedCorrection": "Add precise conditions only with primary evidence, distinguish quality validation from installation and retain guidance provenance. Cross-check with lk-496e5b3c-98a7-422e-bb49-086c469c521a.",
+          "evidenceIds": ["e1", "e2", "e6", "e7", "e10"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Irreversibility, fossil-free and sole-heating conditions and application date, plus distinct validator/installer role and binding premium route, stated.",
+          "resolutionEvidence": ["e16", "e17", "e18", "e19", "e26"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17a9caa4c2727b2d91e48879",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-5ab7db4e0789ee47e0ddde69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-d2ce736bf1a1c320abb08c75",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        },
+        {
+          "passageId": "p-ecff76706f78f9991acda914",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing and added archived evidence for targeted correction; no new proposition."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Candidate corrected against archived binding evidence; independent final review required. Bounded items remain explicitly restricted. No PASS claimed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "SCHEMA",
+      "command": "remote validate.proposition schema",
+      "result": "PASS",
+      "detail": "Factory fr-0f47ea5b-5660-45f1-b7d7-5396140e9709; 1a511d7b8193d810732c29c7f531de40dde33b43dbca4ac1d5781b6591cd8ddb"
+    },
+    {
+      "kind": "EVIDENCE",
+      "command": "remote validate.proposition evidence",
+      "result": "PASS",
+      "detail": "Factory fr-0f47ea5b-5660-45f1-b7d7-5396140e9709; archived exact-quote validation of all candidates"
+    },
+    {
+      "kind": "GRAPH",
+      "command": "remote validate.proposition graph",
+      "result": "PASS",
+      "detail": "Factory fr-0f47ea5b-5660-45f1-b7d7-5396140e9709; candidate graph checked"
+    },
+    {
+      "kind": "OTHER",
+      "command": "remote validate.history",
+      "result": "PASS",
+      "detail": "Factory fr-9533efca-7fe3-4775-a388-ad70b6653446; no errors; improvement chain warnings satisfied by these input/output items"
+    }
+  ],
+  "notes": "Remediation of the accepted staged initial review fr-c7f15024-6fab-4d7a-843c-bef45b987005. This result writes corrected digests and does not attest factory readiness; independent final review on the published revisions is required. No historical records or prior second opinions removed."
+}

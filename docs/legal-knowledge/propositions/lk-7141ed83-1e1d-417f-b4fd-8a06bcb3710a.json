@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7141ed83-1e1d-417f-b4fd-8a06bcb3710a",
   "kind": "deadline",
   "title": "A controller must notify a personal data breach to the competent supervisory authority without undue delay and where feasible within 72 hours of becoming aware, unless it is unlikely to result in a risk, giving reasons for any delay and the required content, document every breach, and tell affected persons without undue delay where the risk is high; processors must inform the controller without undue delay (GDPR arts. 33 and 34)",
@@ -186,6 +186,7 @@
     "Source: Regulation (EU) 2016/679 (gdpr-2016-679), Dutch text as published in OJ L 119 of 4 May 2016, applicable from 25 May 2018. The passages have no version ID and the registry records no effective dates; corrigenda and any later amendment were not checked. Recitals are cited as interpretive aids only; they are not binding.",
     "The Belgian law of 30 July 2018 on the protection of natural persons with regard to the processing of personal data (archived as privacy-act-2018) and any Belgian employment-specific rules, such as collective agreements on camera surveillance or monitoring, were not read for this proposition.",
     "The competent Belgian authority and its notification form were not researched. Flie's alerts and audit log can help detect and document a breach; the decision to notify remains the company's.",
+    "LR5 improvement 2026-12-16: split into lk-454299dd-0a9e-45bf-956c-dcc770db654c, lk-eb28a4f1-0a30-4def-90ca-5676a9694e97, lk-5504185f-fd0c-41b3-9f8f-3bc447dbbcdd, lk-19bd1531-1897-4fd5-86fa-a87495e7f851 after blind Opus initial reviews run-lr5-opus-w7-6850-a and -b (package lp-685089817f9a23556a9476b0); this record is kept unchanged as history and is superseded in use by its successors.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -196,14 +197,15 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "e16b187f38410084be86164978d31e377d2dc6de486ffc365ff7b691b448a179",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 33 and 34 read in the saved Dutch text of Regulation (EU) 2016/679; the 72-hour notification, its content, the documentation duty, the processor’s duty and the communication to data subjects match. It applies to a company whose Flie data are lost or leaked."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four rules with different actors and triggers: the controller's notification to the supervisory authority (art. 33(1), (3), (4)), the processor's duty to inform the controller (art. 33(2)), the documentation of all breaches (art. 33(5)) and the communication to data subjects (art. 34, only partly stated); two blind Opus initial reviews (run-lr5-opus-w7-6850-a and -b, 16 December 2026) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-454299dd-0a9e-45bf-956c-dcc770db654c",
+      "lk-eb28a4f1-0a30-4def-90ca-5676a9694e97",
+      "lk-5504185f-fd0c-41b3-9f8f-3bc447dbbcdd",
+      "lk-19bd1531-1897-4fd5-86fa-a87495e7f851"
+    ]
   }
 }

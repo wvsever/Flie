@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-d6519cd9-5b6b-4cf4-9b1b-0746765a2c6f",
+  "kind": "deadline",
+  "title": "Brussels Planning Code art. 204: the urban planning certificate lapses if no permit application is filed within two years of its issue, or if the application filed within that period is later finally refused; for a mixed project the certificate is suspended, and the two-year period with it, until a final environmental certificate is obtained, and a negative environmental certificate makes the urban planning certificate void by law",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-4ac4efe40d47e88d026e4c19",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het stedenbouwkundig attest vervalt wanneer er, binnen de twee jaar na de afgifte ervan, geen enkele aanvraag om vergunning is ingediend of wanneer de binnen die termijn ingediende aanvraag om vergunning achteraf het voorwerp is van een definitieve beslissing tot weigering."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-4ac4efe40d47e88d026e4c19",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "� 2. Betreft het een gemengd project, dan wordt het stedenbouwkundig attest geschorst zolang geen definitief milieuattest verkregen werd.\nHet afgeven van een negatief milieuattest houdt van rechtswege de nietigheid van het stedenbouwkundig attest in.\nDe in � 1 bedoelde termijn van twee jaar wordt geschorst zolang het overeenkomstige definitieve milieuattest niet is verkregen."
+    }
+  ],
+  "actor": {
+    "text": "Holder of an urban planning certificate (in practice the owner or developer).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "The certificate lapses unless a permit application is filed within two years of its issue; it also lapses when the application filed within that period is finally refused.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Mixed project: the certificate is suspended, and the two-year period with it, as long as no final environmental certificate has been obtained; a negative environmental certificate makes the urban planning certificate void by law.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Two years from the issue of the certificate, suspended for a mixed project until the final environmental certificate.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Two years.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Archived Justel consolidation of the Brussels Planning Code (BWRO/CoBAT, ordinance of 9 April 2004) in Dutch, SHA-256 35ad18cc…, text updated to 27 October 2026; the passages carry no version ID. Whether the quoted wording is still in force on 16 December 2026, later amendments and the equally authentic French text (not archived) were not verified.",
+    "What a 'mixed project' is (urban planning and environmental permit) is defined elsewhere in the Code and was not re-read. The exemptions that a certificate gives the later permit application (art. 205) are separate records (same split).",
+    "LR5 improvement 2026-12-16: split from the compound record lk-89998fb4-a27a-44c1-bb5c-59c614b95cff, which two blind Opus initial reviews (run-lr5-opus-w21-e9d2-a and -b) (package lp-e9d22bbacab6ad015033bfa6) found bundled separate rules; this record states the two-year lapse of the urban planning certificate and its suspension for mixed projects under art. 204. Quotations re-checked against the archived text. The original keeps its text and history.",
+    "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "verifiedOn": "2026-12-16",
+    "entryIntoForce": {
+      "status": "UNKNOWN",
+      "note": "No Justel insertion or amendment marker; the start date was not established."
+    }
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-89998fb4-a27a-44c1-bb5c-59c614b95cff",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 204 (lapse of the certificate; mixed projects)."
+    }
+  ],
+  "review": null
+}

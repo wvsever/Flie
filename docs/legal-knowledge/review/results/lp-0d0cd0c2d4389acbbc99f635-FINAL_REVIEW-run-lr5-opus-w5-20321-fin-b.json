@@ -1,0 +1,468 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0d0cd0c2d4389acbbc99f635",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-20321-fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "864efe4eae454d53febc41e272caebcad0e0022e",
+  "startedAt": "2026-12-15T21:45:55Z",
+  "completedAt": "2026-12-15T21:47:27Z",
+  "assigned": [
+    "lk-012da4b2-79cf-4f32-9da0-86aa256e502c",
+    "lk-0856a4cc-72e3-4f80-9184-2f0696259190",
+    "lk-2fd4b223-f3ab-4587-a164-505c23a8f4bb",
+    "lk-36fd5317-5208-4faa-809e-fcd7b34a0b83",
+    "lk-3c2f84a8-ec75-40b4-9314-99e4837a8ac0",
+    "lk-44518a42-1cf4-41ef-b19f-926b2c967d00",
+    "lk-5ee55a8a-cd28-4733-9486-f259105555f8",
+    "lk-68763847-532a-4e83-ac63-59a30e762b50",
+    "lk-6dcfc045-5d2a-418e-ab7d-1879aba5eea9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-012da4b2-79cf-4f32-9da0-86aa256e502c",
+      "inputSha256": "73486ef24c3b64bc84e9c1d1c28eca4307baf4602c5e67a5bc3473cca5e5d8cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Taking the special measures (§ 5) and the information and training duties towards workers and third parties (§ 6) are separate paragraphs with distinct consequences; same actor and trigger, so the bundling is tolerable but could be split if § 6 is amended separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Optionally split the § 6 information duties into their own record or add a limitation explaining the non-split.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63ef3bb4b25786522038ba19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2ffa2118c7b2dfe71e0d9e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeba4bf7d2a750aef1e48dd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99fce003013385e573d49fcf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "73486ef24c3b64bc84e9c1d1c28eca4307baf4602c5e67a5bc3473cca5e5d8cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex provision applies to Belgian employers including construction companies; scope article and exclusions read in the archived text.",
+        "blind": true
+      },
+      "notes": "Checked art. I.2-27 §§ 1-7 and chapter VI insertion note; conditions, presumption of § 5 and two-month tail of § 1 match the text. Generic Guide role is stated via the statutory presumption, not as law. No exclusion for construction."
+    },
+    {
+      "propositionId": "lk-0856a4cc-72e3-4f80-9184-2f0696259190",
+      "inputSha256": "f6834d08ba3f6fd5adb26bfd8fdb176aebaf335d43cb1738f61a72454ca7c96f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. III.1-46 § 1 (same chapter VI on social facilities) lets the social facilities of the employer's dwelling replace those of art. III.1-39, including the refectory, where at most five workers use them, no specific soiling/intoxication/contamination risk exists, the dwelling includes or adjoins the workplace, the facilities are actually available, the competent prevention adviser gave a favourable opinion with access, and the inspector has access. § 2 allows common facilities for several employers using the same building. The record lists exceptions as if complete but omits these derogations, which matter to small employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "Add art. III.1-46 § 1 (dwelling facilities replacing the refectory, six cumulative conditions) and § 2 (shared facilities for several employers in one building) as exceptions, with evidence from the art. III.1-46 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The duty to provide a refectory at all comes from art. III.1-39, 2°, with location and layout after advice of the occupational physician and the Committee; art. III.1-58 only governs its arrangement and the Committee waiver. Art. III.1-40 also lets sector rules or an equivalent risk-analysis result displace the annex III.1-1 minimum requirements.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. III.1-39 as the source of the provision duty and mention art. III.1-40 as context.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b675885483b339dec519e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2baf0f771f56030dcdc825f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73bd2121d39f9470dea8614f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff5861b406fdf77e4959d701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a97cb8c4a9b7c252f002552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ff3104d6d2f6932944fab0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51455303ad40b1e13002c864",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f6834d08ba3f6fd5adb26bfd8fdb176aebaf335d43cb1738f61a72454ca7c96f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex provision applies to Belgian employers including construction companies; scope article and exclusions read in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. III.1-58 wording and art. III.1-1 exclusion of temporary or mobile construction sites are correctly stated; the art. III.1-46 derogations are missing."
+    },
+    {
+      "propositionId": "lk-2fd4b223-f3ab-4587-a164-505c23a8f4bb",
+      "inputSha256": "9edbeab83982e06a4ca3ef18bb0c7e9ff3983fa570f0421446dce84d9b59d31f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ea990d5614e5d8d2b625b7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-623d0f17a6e1b823f9d7a048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b69fc134c4838ca38c295ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9edbeab83982e06a4ca3ef18bb0c7e9ff3983fa570f0421446dce84d9b59d31f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex provision applies to Belgian employers including construction companies; scope article and exclusions read in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. IV.4-9 both sentences correctly rendered; actor via art. IV.4-5; non-split of choice and marking explained. No title-wide exclusion found for Book IV title 4."
+    },
+    {
+      "propositionId": "lk-36fd5317-5208-4faa-809e-fcd7b34a0b83",
+      "inputSha256": "8a06ce6c16ac3a7a34ca3b241385e43964bf69c7b33eb64ade387913e9ae672c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-10095ac89e63e527cbf87cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-887df3f08e1bd749be9530ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a6106a699af85a56ea7c22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5e3f75c83ccee2a4f92def",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30a8fb87e84f43be3ba121eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aedfc5afd1cc9b7f694d1c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8a06ce6c16ac3a7a34ca3b241385e43964bf69c7b33eb64ade387913e9ae672c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex provision applies to Belgian employers including construction companies; scope article and exclusions read in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. VI.2-8 and title scope art. VI.2-1 (ionising radiation exclusion, annex VI.2-3 limitation) accurately stated; 2024 amendment date correct."
+    },
+    {
+      "propositionId": "lk-3c2f84a8-ec75-40b4-9314-99e4837a8ac0",
+      "inputSha256": "1aaf8cfaec0c8b61fb1ac44876db6804d58a6a94630fae51e0f1a7d9a6972ad5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2baf0f771f56030dcdc825f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73bd2121d39f9470dea8614f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa1f56790a630683192bb86e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff5861b406fdf77e4959d701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a97cb8c4a9b7c252f002552",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1aaf8cfaec0c8b61fb1ac44876db6804d58a6a94630fae51e0f1a7d9a6972ad5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex provision applies to Belgian employers including construction companies; scope article and exclusions read in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. III.1-59 worker duty and art. III.1-1 exclusion of temporary or mobile construction sites correct; negative scenario given."
+    },
+    {
+      "propositionId": "lk-44518a42-1cf4-41ef-b19f-926b2c967d00",
+      "inputSha256": "6de1463379a5c027464a96306c19b0d17d4e64a331107d27b8223d2944a602cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c04bc041080345d7a888945",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66fdefc9ac47f78bd0e83b8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10095ac89e63e527cbf87cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5e3f75c83ccee2a4f92def",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30a8fb87e84f43be3ba121eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aedfc5afd1cc9b7f694d1c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6de1463379a5c027464a96306c19b0d17d4e64a331107d27b8223d2944a602cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex provision applies to Belgian employers including construction companies; scope article and exclusions read in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. VI.2-6 trigger (foreseeable considerable increase, other measures exhausted), Committee consultation and three measures match the text; scope art. VI.2-1 correct; VI.2-7 and VI.2-8 linked separately."
+    },
+    {
+      "propositionId": "lk-5ee55a8a-cd28-4733-9486-f259105555f8",
+      "inputSha256": "0340271b576caeb8a5c03ff9a700fb54b5edd8a862209e724fa233717f8966ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-544f13940d6ad4faf09f3aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea990d5614e5d8d2b625b7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-623d0f17a6e1b823f9d7a048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0340271b576caeb8a5c03ff9a700fb54b5edd8a862209e724fa233717f8966ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex provision applies to Belgian employers including construction companies; scope article and exclusions read in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. IV.4-8 both rules and the procedure sentence accurately rendered, with the ambiguity of what the last sentence qualifies honestly stated."
+    },
+    {
+      "propositionId": "lk-68763847-532a-4e83-ac63-59a30e762b50",
+      "inputSha256": "75a54f4d81b168b895d8c7aee409f8cfb9c1519515872a65c82ccc35a2854184",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-313c70db84f1b5c0babc80f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d318244f777fa2aef748ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dd9b31d16f11672b1396068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cb19f28e8b0de08efebca09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "75a54f4d81b168b895d8c7aee409f8cfb9c1519515872a65c82ccc35a2854184",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex provision applies to Belgian employers including construction companies; scope article and exclusions read in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. VI.3-42 as amended by RD 19 December 2025 (in force 22 December 2025) and the chapter IX trigger of art. VI.3-41 correctly stated; no future-law version of VI.3-42 in the archive (future versions exist only for VI.3-2, -4, -18, -19, -25)."
+    },
+    {
+      "propositionId": "lk-6dcfc045-5d2a-418e-ab7d-1879aba5eea9",
+      "inputSha256": "6754b9c1c60dd66afecc635fc6d8c1b60c8b2b0cd15db85ebeff1ef41b9d4ca2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-544f13940d6ad4faf09f3aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6754b9c1c60dd66afecc635fc6d8c1b60c8b2b0cd15db85ebeff1ef41b9d4ca2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex provision applies to Belgian employers including construction companies; scope article and exclusions read in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. IV.4-6 correctly rendered; actor via art. IV.4-5."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.9,
+      "detail": "run once by the orchestrator at 864efe4eae454d53febc41e272caebcad0e0022e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.1,
+      "detail": "run once by the orchestrator at 864efe4eae454d53febc41e272caebcad0e0022e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

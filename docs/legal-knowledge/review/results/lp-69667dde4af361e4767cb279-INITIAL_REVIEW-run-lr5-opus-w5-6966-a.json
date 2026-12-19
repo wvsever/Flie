@@ -1,0 +1,554 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-69667dde4af361e4767cb279",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-6966-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "406361ec2ca900b30289fa3c43c186668127a4a4",
+  "startedAt": "2026-12-15T21:08:01Z",
+  "completedAt": "2026-12-15T21:10:50Z",
+  "assigned": [
+    "lk-656adefd-04f1-472c-b156-3cbf7e990400",
+    "lk-b3abddd1-7d2e-4d94-9039-8a706817e531",
+    "lk-c19b80a5-e68e-4cbc-a7e7-029b1a4847e8",
+    "lk-c6e74e41-1743-4e19-9fd1-32a3abd85059",
+    "lk-c77298f4-be82-4a63-9147-f31f6d38ea97",
+    "lk-cb91a56d-c94c-49b7-8435-434980794716",
+    "lk-cfa06dcd-d3c4-47b3-90fb-3cb8a4a81243",
+    "lk-d09670cf-dc36-4de0-9c05-17c6b4cdfef8",
+    "lk-d44e6428-d6b7-4fca-acab-6d77cfe46e03",
+    "lk-df3eb193-1062-4d05-a58a-60b12efc2ff6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-656adefd-04f1-472c-b156-3cbf7e990400",
+      "inputSha256": "1e6e4cfb9fd47bfc2fad35ceef22baf33592a6f8bb7abc8a06eeb6ec1e250512",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5284658070b2ae87342e7430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1745532dc5726ec5f5d50ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4775b7e2266822a4df13efab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8500c178114b0084da7cbfeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01938f4f90145db42b517a21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de5b3799e99f5d5c9c4eef2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24144c6660cac53ccd44004e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56a6aec1b245f343a7d01c6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e6e4cfb9fd47bfc2fad35ceef22baf33592a6f8bb7abc8a06eeb6ec1e250512",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction or landscaping company only where its workers buy, apply, advise on or distribute plant protection products; the federal royal decree applies nationwide.",
+        "blind": true
+      },
+      "notes": "Arts. 34 §§ 1, 4, 5, 37, 38 and 50 read in full with arts. 31-33, 35, 36, 39, 49, 51-55 and Brussels ordinance art. 13; validity, renewal deadline, training counts and historical derogation match the text."
+    },
+    {
+      "propositionId": "lk-b3abddd1-7d2e-4d94-9039-8a706817e531",
+      "inputSha256": "6958f410f8c295c5ae633226b4243ec3098471f43b85ee646705318643af3170",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Brussels ordinance of 20 June 2013, art. 13 § 1 (linked instrument, archived) requires professional users, distributors and advisers active or established in the Brussels Region to show thorough knowledge, except for P2s, by passing the basic exam within the six years before the application, or by an art. 31 diploma less than six years old; it does not repeat the federal route of an older exam or diploma plus art. 38 training activities. The record links the Brussels training records but does not flag this regional difference to the six-year condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a limitation: in the Brussels Region, ordinance art. 13 § 1 states the knowledge proof as an exam passed or a diploma obtained within six years before the application; how it combines with the federal older-exam-plus-training route was not resolved; link lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed as the regional rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ea5fbe14f95ed6f482ec263",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34a0f060d14d5696b9b7cb32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b29656c30d8fcd8d5f76907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8500c178114b0084da7cbfeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01938f4f90145db42b517a21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5284658070b2ae87342e7430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1745532dc5726ec5f5d50ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4775b7e2266822a4df13efab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6958f410f8c295c5ae633226b4243ec3098471f43b85ee646705318643af3170",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction or landscaping company only where its workers buy, apply, advise on or distribute plant protection products; the federal royal decree applies nationwide.",
+        "blind": true
+      },
+      "notes": "Arts. 31, 32, 34 and 36 reproduced correctly; the transitional deemed-compliance arts. 51-56 have lapsed (period ended 31 August 2015). One regional nuance noted."
+    },
+    {
+      "propositionId": "lk-c19b80a5-e68e-4cbc-a7e7-029b1a4847e8",
+      "inputSha256": "9d039018d48ab7dd032a36c3273f7f3139155e095abaa1fcbeded89e2d9a51b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-939c7717cd1fed9448c3b63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cd44caf423fc9b4fbfdab3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d65c939148b93528db4d4065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf148bb367c8797c8e17a3fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d039018d48ab7dd032a36c3273f7f3139155e095abaa1fcbeded89e2d9a51b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction or landscaping company only where its workers buy, apply, advise on or distribute plant protection products; the federal royal decree applies nationwide.",
+        "blind": true
+      },
+      "notes": "Arts. 14 and 15 read in full with arts. 13, 16, 17 and 28; the bundling of the collector's art. 15 § 2 step is justified in the limitations."
+    },
+    {
+      "propositionId": "lk-c6e74e41-1743-4e19-9fd1-32a3abd85059",
+      "inputSha256": "3c0a8ab4a98c44fdc327021d35ed372b40ea9eea8d51bc25840d2b02bda0a65b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7839be2d915e765750a33507",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-890d35b80b54dc9ef9153325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1513416ac67fd75a552969d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bd3df50ccad9047ff71c14e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3c0a8ab4a98c44fdc327021d35ed372b40ea9eea8d51bc25840d2b02bda0a65b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working as contractor in a client employer's establishment is the counterparty who signs the host's prior permission document; title 3 applies to art. III.1-1 workplaces, not temporary or mobile sites, as the record states.",
+        "blind": true
+      },
+      "notes": "Arts. III.3-27 to III.3-29 read; scope III.3-1 and III.1-1 (excluding temporary or mobile construction sites) checked and correctly stated."
+    },
+    {
+      "propositionId": "lk-c77298f4-be82-4a63-9147-f31f6d38ea97",
+      "inputSha256": "d68df09948fabd07f9c6519ab61e511e5f61e7cd7292bfb97c045a8adc1fafe0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The register content is stated as complete from art. V.4-12, but the same chapter changes it: art. V.4-29 (compressed-air caissons, a construction activity) requires register entries 'in afwijking van artikel V.4-12, tweede lid, 5°' (names of caisson workers, the chief of hyperbaric works and site managers, lock-in/lock-out data, effective duration) plus per-worker maximum pressure, start and end times, oxygen use and data on recompression, decompression tables, explosives and open fire; art. V.4-23 adds diving profile, pressure, decompression procedure and diving equipment for diving work. Neither is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e2"],
+          "proposedCorrection": "Add the derogation and additional items of art. V.4-29 for caisson work and art. V.4-23 for diving work (cite their passages), or state explicitly that the register content differs for those activities and link successor records.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Two independently amendable duties are joined: issuing an individual workbook to each worker (art. V.4-9, 1°, with content and post-activity entries in arts. V.4-10 and V.4-11) and keeping a per-activity register on site for 20 years (arts. V.4-9, 2°, and V.4-12). They have different objects, content, keepers' places and retention; the workbook part is stated only in one clause.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) the workbook duty with arts. V.4-10 and V.4-11 content and signature, and (b) the register duty with art. V.4-12 content, rescue-operation exception, 20-year retention and the arts. V.4-23 and V.4-29 additions; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2a189bc584f7b6db5c418ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cf3e8d3f23b079e4a115592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da575c12e154f95951c360c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fe8494df9139715bff1abd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825e69065c58db1905037a48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7b2129d40fa3a9779779aa5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d68df09948fabd07f9c6519ab61e511e5f61e7cd7292bfb97c045a8adc1fafe0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Hyperbaric work includes compressed-air caisson work on construction sites (art. V.4-28 refers to the site safety and health plan), so the duty can apply to a Belgian construction employer doing such work.",
+        "blind": true
+      },
+      "notes": "Arts. V.4-8 to V.4-13, V.4-23, V.4-28 and V.4-29 read; quoted register items and rescue exception are correct."
+    },
+    {
+      "propositionId": "lk-cb91a56d-c94c-49b7-8435-434980794716",
+      "inputSha256": "6ae6bdbfd50eb2dfa28be1206f822345c5dc49495275d0676f070ddc6b3fbd1d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins a restriction on who may carry out asbestos demolition or removal (art. VI.3-50, recognised companies, with the 2025 exception for simple operations by listed companies and own-company employers) with the employer's duty to draw up, follow and amend a work plan for every such job (art. VI.3-51) and an interpretive rule (art. VI.3-52). These have different triggers and consequences and are amended separately (VI.3-50 § 2 by the RD of 19 December 2025, VI.3-51 last paragraph by the RD of 12 February 2023).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e7"],
+          "proposedCorrection": "Split into (a) the authorisation restriction of art. VI.3-50 with its simple-operations exception (arts. VI.3-54, VI.4-20 second paragraph incl. notification to DG HUA and no work for third parties, VI.4-23), and (b) the work-plan duty of art. VI.3-51; keep art. VI.3-52 as context or a limitation.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. VI.3-51 requires the work plan to contain, besides items a) and b), the data of art. VI.3-43 (nature, sequence and probable duration of the works; a plan of the location and collective measures; methods; PPE; characteristics of protection and decontamination equipment). The record omits these items, so the plan content reads as only removal-before-demolition and clearance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that the plan also contains the data of art. VI.3-43, second paragraph b) to f), and cite the VI.3-43 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19e1f3f34c95ff810de28a55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f8037e5e50330c83281713",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-411569aeacdc4f6bc15666f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86184b8f8d5e1edc8249485",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac97b1ac5ba49c1cc99468f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Annex VI.3-2 of the Code (cases and measures for simple operations)"],
+      "attestation": {
+        "propositionSha256": "6ae6bdbfd50eb2dfa28be1206f822345c5dc49495275d0676f070ddc6b3fbd1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Asbestos demolition and removal is construction work; the recognition restriction and work-plan duty apply to Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Arts. VI.3-49 to VI.3-54, VI.3-43, VI.4-20, VI.4-23 and VI.4-24 read; quoted wording and 2025 amendment date correct."
+    },
+    {
+      "propositionId": "lk-cfa06dcd-d3c4-47b3-90fb-3cb8a4a81243",
+      "inputSha256": "84bd2a6c2396be376001f64e08c2f63a3fcbf4d0c6e2495954a4830e13e92605",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Five separate articles with different triggers and consequences are joined: storage of lifting accessories (IV.4-10, chapter II, all lifting), collision measures where working areas overlap (IV.4-11), anti-tipping measures for mobile lifting equipment with supervision (IV.4-12), appointing a signaller when the operator cannot follow the load (IV.4-13), and organising manual slinging (IV.4-14). Each is independently amendable and would be an independent check in a product.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into one record per article (or at least separate the signaller duty and the overlapping-cranes duty, which have distinct triggers), keeping this record as SPLIT with successor edges; consider linking art. IV.4-15 (planning and supervision; coordination procedure for tandem lifts) as a neighbouring duty.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-623d0f17a6e1b823f9d7a048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b69fc134c4838ca38c295ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57e16c0d26bb090dc4cc95a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea3fe353e19c345b8661ada2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c77b62aeb59b31d8537e6e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71078968a03208b400eb6967",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cbe8128e39abd875aa01cbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "84bd2a6c2396be376001f64e08c2f63a3fcbf4d0c6e2495954a4830e13e92605",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Cranes and other lifting equipment for non-guided loads are used on construction sites, so these employer duties apply to Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Wording of arts. IV.4-9 to IV.4-15 read; each statement is correct, only the bundling is defective."
+    },
+    {
+      "propositionId": "lk-d09670cf-dc36-4de0-9c05-17c6b4cdfef8",
+      "inputSha256": "fb1a3e1713e2d00f7436bacd9a905c8f14875934d2b7d31da97425e70ea45bda",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dae3faa5b2269d600f22b666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7d607fa09253d11b44919b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c6fadc9af6c79f37d90ab70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fb1a3e1713e2d00f7436bacd9a905c8f14875934d2b7d31da97425e70ea45bda",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Outdoor workplaces such as construction sites are directly covered by art. V.1-6 from 1 November to 31 March.",
+        "blind": true
+      },
+      "notes": "Art. V.1-6 read with V.1-1, V.1-5 and V.1-7; period, 5 °C trigger and the representatives' agreement option correctly stated."
+    },
+    {
+      "propositionId": "lk-d44e6428-d6b7-4fca-acab-6d77cfe46e03",
+      "inputSha256": "6d6f7831ef9f1b1caccaabfe9718468306af3565ad70373325c3ae79c8175369",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. I.3-3 § 1 holds duties of different actors joined here: the employer takes contact with third parties and the register statements into account in the risk analysis; the confidential person or psychosocial adviser (or the head of the internal service) keeps the register; access is restricted and the register is kept available to the inspector; and the employer keeps the statements for five years from recording. The record makes the keeping, anonymity, access and retention 'conditions' of the employer's account-taking duty, although the register keeper is a different actor and the five-year retention is an independently testable employer duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e7"],
+          "proposedCorrection": "Split into (a) the employer's duty to take third-party contact and the register into account in the risk analysis and prevention measures, and (b) the register of facts by third parties: keeper, content (description and dates, identity only with consent), access, availability to the inspector and five-year retention by the employer; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bf65eea81f95391c935dd98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c119bf2613f85f5adfefef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816e19a7d111cd8fe662f3ea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6d6f7831ef9f1b1caccaabfe9718468306af3565ad70373325c3ae79c8175369",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers meet clients and the public on sites, so the employer's psychosocial risk analysis and the third-party register apply.",
+        "blind": true
+      },
+      "notes": "Arts. I.3-2 to I.3-4 read; quoted wording and five-year retention correct."
+    },
+    {
+      "propositionId": "lk-df3eb193-1062-4d05-a58a-60b12efc2ff6",
+      "inputSha256": "a0d079642701e2167944dd019e3f7d3960e8944ccb2504ccb6aff8714c171a71",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-112e958d123bfbf6fdbf20b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dac543f03a668e62a3d844b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ff4f1b7f73bf156b0f06d4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 13 March 2011 on compulsory inspection of sprayers (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a0d079642701e2167944dd019e3f7d3960e8944ccb2504ccb6aff8714c171a71",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction or landscaping company only where its workers buy, apply, advise on or distribute plant protection products; the federal royal decree applies nationwide.",
+        "blind": true
+      },
+      "notes": "Art. 25 read with arts. 2, 24 and 26; the record correctly states no interval and bounds the unread sprayer-inspection decree of 13 March 2011."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.6,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

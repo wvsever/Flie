@@ -1,0 +1,637 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-eecc14324f728be78754bb4c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1014-20261213-1923"
+  },
+  "baseCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+  "startedAt": "2026-12-14T08:20:00Z",
+  "completedAt": "2026-12-14T08:25:37.393Z",
+  "assigned": [
+    "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+    "lk-0f5b23f0-24a4-4c08-944e-728af591c98f",
+    "lk-411cbcdb-2ab4-4ace-9993-939465682534",
+    "lk-425dea07-2cdc-4e37-bb59-b524f500fe57",
+    "lk-496e5b3c-98a7-422e-bb49-086c469c521a",
+    "lk-7f7fa54b-d6a5-4eed-bb5b-66de31e49c13",
+    "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+    "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+    "lk-c9cb0632-ec43-47af-bb9a-64318653bf61"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+      "inputSha256": "2bd8a4953fb1bc4829332e8b41ae2955c75bc7cf4166f072d70bc38f1a47f147",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 9.3.1 §1 second paragraph expressly distinguishes partial transfer (individual components only) from transfer of all units constituting a non-residential building (all components). The record's unconditional exclusion of collective parts would omit work in a whole-building transaction.",
+          "proposedCorrection": "State both branches and use the exact binding provision in p-5eb3bef47bdb76d4e93dd815, not guidance alone.",
+          "evidenceIds": ["e6", "e9"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/quantities/1",
+          "explanation": "The age threshold for heat generators and cooling installations is assessed at execution of the authentic deed, not at an arbitrary later assessment. The same date qualifies the roof R threshold. Art. 9.3.1 §1 also refers to the heating installation's Annex XII criteria and the refrigerant replacement requirements.",
+          "proposedCorrection": "Bind roof and age thresholds to the deed date; cite the full relevant statutory clauses, distinguishing replacement refrigerant condition and Annex XII.",
+          "evidenceIds": ["e2", "e4", "e5", "e9"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The roof-only transfer of an opstalrecht or erfpacht is expressly exempt in art. 9.3.2; it is mentioned only in limitations. Ministerial art. 93/1 grants the temporary movable non-permanently anchored exemption, not an unconditional two-year duration test. See archived p-1ef7dd0038f80793a0e3108f and sibling lk-425dea07-2cdc-4e37-bb59-b524f500fe57.",
+          "proposedCorrection": "Move roof-only and actual ministerial exemption to structured exceptions with primary evidence; distinguish the guidance's two-year assertion, and link verified exception record without assuming every site cabin qualifies.",
+          "evidenceIds": ["e8", "e12", "e14"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-9e9906b1789bf3262c1b895f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        },
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit Annex XII and authentic 2026 amendment/transitional provisions not fully reviewed."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted legal review for remediation, not a PASS or full-context applicability attestation. No proposition edited."
+    },
+    {
+      "propositionId": "lk-0f5b23f0-24a4-4c08-944e-728af591c98f",
+      "inputSha256": "5f296993a227790a31371ac08a1a3cced16da3581fee6899db2b8eef622e0e64",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The technical conditions and architect-or-certified-contractor alternative are supported by the quoted ministerial text. The application-scope claims and post-February minimum thresholds rely in part on a cross-reference to the housing code and to the continued apartment-common-parts scheme. The operative housing-code provision is named in limitations but not directly cited in evidence.",
+          "proposedCorrection": "Verify and cite the current art. 5.189 §2 and art. 6.4.1/2 §2, including date and applicant scope; keep the two routes separate and retain the conditional certification alternative.",
+          "evidenceIds": ["e11", "e12", "e14", "e15", "e17", "e18"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Besluit Vlaamse Codex Wonen 2021 art. 5.189 §2, version applicable to applications from 1 March 2026"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e3376ce720750c15229d546",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-7d58df3e39354d818e41cebc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-7663b6b1b853ccb496f6e27b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-c74da19f7d08e35c0cc05983",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        }
+      ],
+      "unreadSources": [
+        "Full current housing-code art. 5.189 §2 and authentic amendments not independently verified; no full-context PASS."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted legal review for remediation, not a PASS or full-context applicability attestation. No proposition edited."
+    },
+    {
+      "propositionId": "lk-411cbcdb-2ab4-4ace-9993-939465682534",
+      "inputSha256": "27670ef79476757a0756c7f5ceec69be93f97e402bc5bc38ee3d4fed422c25de",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "This 2025 ministerial provision is stated as historical in limitations (repeal on 1 March 2026, saving earlier applications), while its structured timing only gives the separate 30 June 2026 deadline for the 2025 EPC-label application procedure. A deadline for eligibility does not determine the technical version. The 2026 successor is separately archived; the record may otherwise be retrieved as a live technical requirement.",
+          "proposedCorrection": "Cite and structure arts. 7–8 of the 25 February 2026 decree, distinguish technical-regime transition from label-premium application cutoff and art. 12.3.39 grandfathering, and establish lifecycle/successor relationship to lk-7f7fa54b-d6a5-4eed-bb5b-66de31e49c13 without deleting history.",
+          "evidenceIds": ["e1", "e6"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 4 concerns qualifying ventilation and proof in the residential EPC for a higher premium; the installer is not made a general duty holder by that clause.",
+          "proposedCorrection": "Express the conditional premium eligibility requirement and distinguish installer involvement from the applicant's evidence.",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ace72fba864192dc52b19ca2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-557acfb0c41390f261f225fb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-dd3bb0c56b72dfd753577538",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        }
+      ],
+      "unreadSources": [
+        "Annex 18/4 IX.2 readable historical and revised versions; authentic repeal/saving articles and historical underlying premium procedure need full verification."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted legal review for remediation, not a PASS or full-context applicability attestation. No proposition edited."
+    },
+    {
+      "propositionId": "lk-425dea07-2cdc-4e37-bb59-b524f500fe57",
+      "inputSha256": "cd230b31a92ec6c79e6594ae6775c4ecee15fbdee5ed63c6571b21d1c3f7aa51",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The exemption in ministerial art. 93/1 is explicitly for temporary movable constructions not permanently anchored. The condition describing the underlying renovation duties as applying to transfers generally omits residential art. 9.3.4's qualifying energy-performance trigger; the exemption itself does not establish that an otherwise eligible transfer occurred.",
+          "proposedCorrection": "State that the exemption operates where the underlying art. 9.3.1 or 9.3.4 would otherwise apply; cite the distinct residential and non-residential triggers, and distinguish the 2019 textual error in the ministerial instrument from the correct 2010 Order.",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        }
+      ],
+      "unreadSources": [
+        "Original earlier versions of arts. 9.3.1–9.3.5 and current authentic amendment/erratum history not fully reviewed."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted legal review for remediation, not a PASS or full-context applicability attestation. No proposition edited."
+    },
+    {
+      "propositionId": "lk-496e5b3c-98a7-422e-bb49-086c469c521a",
+      "inputSha256": "ac4c5a06f879772cf490d8d7aadd6c3bacfa1ac5b1b6808671142f7d4ab3282c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 2 opening words limit this technical regime to the premiums under art. 6.4.1/1/1 of the Energiebesluit. The proposition describes a generic Mijn VerbouwPremie application without identifying this legal route in structured conditions. Art. 5 and the housing-code scheme must be checked separately before generalizing across applicants.",
+          "proposedCorrection": "Cite the opening words of art. 2, its enabling provision and the current application regime, distinguishing the housing-premium route. Keep certification as mandatory only for the relevant premium validation, not all heat-pump installation work.",
+          "evidenceIds": ["e1", "e2", "e3", "e14"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Items 1–9 are expressly a subset; items 10–16 in adjacent p-64acc00a6cb6cabdeb957933 include 55 °C declaration, validator declaration and refrigerant, plus conditional proofs. A partial record is permissible, but it must not be used as a complete file checklist. Context lists other records from art. 2, so semantic coverage and graph links need reconciliation before extending or splitting.",
+          "proposedCorrection": "Retain explicit subset scope, check lk-99bd0fe1-42a0-466c-849c-52d017d18fbd and other art. 2 records for coverage, link existing records where appropriate rather than duplicate, and cite context for any added obligation.",
+          "evidenceIds": ["e3", "e4", "e13"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        }
+      ],
+      "unreadSources": [
+        "Current full enabling art. 6.4.1/1/1, housing-code route, annex 1 and all sibling records not independently reconciled."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted legal review for remediation, not a PASS or full-context applicability attestation. No proposition edited."
+    },
+    {
+      "propositionId": "lk-7f7fa54b-d6a5-4eed-bb5b-66de31e49c13",
+      "inputSha256": "31ffcb078c6c31af160fe4f7c62cafa85344fd73513fce5e547408f1172db7aa",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 4 supplies the technical condition, not current eligibility for the EPC-label premium. The ordinary 2025 procedure ended on 30 June 2026 under art. 6.4.1/1/4 §5; art. 12.3.39 governs grandfathered pre-2025 activation with a different procedure. Current official consolidation and guidance confirm the distinction. The record's empty timing and general applicant description do not preserve it.",
+          "proposedCorrection": "Cite the binding application cutoff, check the grandfathered procedure and distinguish eligibility from the 2026 technical provision. Do not promise premium eligibility or apply new ventilation requirements automatically to pre-2025 activated cases.",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Energiebesluit arts. 6.4.1/1/4 §5 and 12.3.39; earlier applicable procedure and 2026 transitional rules"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record explicitly acknowledges unreadable Annex 18/4 IX.2 and a later amendment effective 1 July 2026. A reference-only technical proposition can be retained, but minimum provisions themselves cannot be assessed from these quotations.",
+          "proposedCorrection": "Acquire readable primary annex and successor version, or retain an explicit unknown and prevent technical-compliance conclusions; distinguish 2025 and 2026 versions.",
+          "evidenceIds": ["e1", "e2", "e7", "e8"],
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN",
+          "missingSource": "Readable Annex 18/4 IX.2 and ministerial decree of 15 December 2025 amendment"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea710ca3a7ed2eac07b4f4c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-557acfb0c41390f261f225fb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-dd3bb0c56b72dfd753577538",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        },
+        {
+          "passageId": "p-4c38358fa4a3118c20ab83a6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-83dcc83e0af96a036511cedf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        }
+      ],
+      "unreadSources": [
+        "Annex 18/4 IX.2 and amended annex; historical EPC application procedure not independently reviewed."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted legal review for remediation, not a PASS or full-context applicability attestation. No proposition edited."
+    },
+    {
+      "propositionId": "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+      "inputSha256": "1081ab34478e9401335b1818d0064bb832f428665b668d26ba351195c4628f89",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The empty exceptions array omits art. 9.3.1 §3 (small units may opt into §4) and §5 (existing valid EPC demonstrating compliance removes the new-EPC requirement), both recognized only in limitations. Action currently requires a new EPC unconditionally.",
+          "proposedCorrection": "Structure the §3 option and §5 certificate exception or link evidence-backed separate records, qualify the action, and preserve §4 only for the applicable whole-building transfers.",
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 9.3.1 §2 contains subsequent label steps in 2035, 2040 and 2045; title and quantities present C from 2028 without a terminal boundary. For partial/mixed transfers B begins 2040 and A 2045. Further, the label E equivalence is guidance, not an alternative in §4.",
+          "proposedCorrection": "Bound the D/C bands by deed date and add/link the later steps or explicitly restrict retrieval to dates before 2040. Keep 5% renewable share as the statutory §4 criterion, and label E equivalence as guidance pending verification of EPC calculation method.",
+          "evidenceIds": ["e1", "e4", "e7", "e8", "e9", "e10"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        },
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        }
+      ],
+      "unreadSources": [
+        "Full EPC calculation methodology and authentic amendment history not reviewed; verify exact §3 and §5 wording before remediation."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted legal review for remediation, not a PASS or full-context applicability attestation. No proposition edited."
+    },
+    {
+      "propositionId": "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+      "inputSha256": "d877801559a8270760e820e2db9d64774067412e93475b23035a353a87ef8cbd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The claim 'every notarial transfer still needs an EPC NR' is unqualified guidance. Separate binding arts. 9.2.8 §4 and 9.2.10/0 exempt certain expropriations, declaratory deeds and corporate restructurings; art. 9.2.10 permits a valid EPC at construction in specified cases. The general demolition exemption is not itself a transfer exemption, but that does not make every transfer subject to an EPC NR.",
+          "proposedCorrection": "Restrict the exception to the demolition exemption not waiving separate applicable transfer duties, cite the separate statutory provisions and permitted alternative certificates, and preserve their own exceptions.",
+          "evidenceIds": ["e1", "e5", "e6", "e11"],
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The general demolition exemptions require a notice containing at least permit copy, location and actor details (confirmed in art. 9.2.7/3). The proposition states only reports the permit and later proves demolition; it is not a full notification checklist.",
+          "proposedCorrection": "Cite the notice-content clauses for all three exemption variants or mark this record as a limited timing claim with a dependency on an evidence-backed notice record.",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        }
+      ],
+      "unreadSources": [
+        "Full archived art. 9.2.8, 9.2.8/1, 9.2.10 and 9.2.10/0 passage IDs to acquire for correction; current Codex consolidation read for these clauses."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted legal review for remediation, not a PASS or full-context applicability attestation. No proposition edited."
+    },
+    {
+      "propositionId": "lk-c9cb0632-ec43-47af-bb9a-64318653bf61",
+      "inputSha256": "12ba30d6dd8e69f9b158c4a9c4647920aaade2bec0c7380b0c22c827df131d87",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The listed product-label thresholds are not universal: the limitations identify power bands (70 kW, 12 kW for air-air) and alternate seasonal-efficiency criteria above them. In structured conditions and quantities these gates are missing. Guidance cannot substitute for binding annex 1.",
+          "proposedCorrection": "Cite and link exact annex 1 thresholds by pump type and power, or explicitly limit the record to the verified guidance and prohibit use as universal eligibility threshold. Reconcile with existing lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1.",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Ministerial decree of 25 February 2026 annex 1, complete current version"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 2, 1°, c)-d) requires genuinely irreversible disabling of active cooling unless sole central heating and completely fossil-free at the date of the premium application. The guidance-derived statement omits irreversibility/proof and the fossil-free assessment date. The contractor's certificate and validator are distinct roles.",
+          "proposedCorrection": "Add precise conditions only with primary evidence, distinguish quality validation from installation and retain guidance provenance. Cross-check with lk-496e5b3c-98a7-422e-bb49-086c469c521a.",
+          "evidenceIds": ["e1", "e2", "e6", "e7", "e10"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17a9caa4c2727b2d91e48879",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-5ab7db4e0789ee47e0ddde69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited quotation; full passage/context not universally attested."
+        },
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Targeted statutory/context reading for existing record; no new claim."
+        }
+      ],
+      "unreadSources": [
+        "Full annex 1 and current premium-application scope/eligibility; exact power limits not independently verified from annex."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted legal review for remediation, not a PASS or full-context applicability attestation. No proposition edited."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 34.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.6
+    }
+  ],
+  "notes": "Targeted first factory review of nine queued P1-014 matches. Current digests and schema/evidence/graph checks verified. No full-context PASS asserted; all findings open. Current official Codex https://codex.vlaanderen.be/portals/codex/documenten/1019755.html consulted for arts. 9.2.8, 9.2.10, 9.2.10/0 and 12.3.39; https://codex.vlaanderen.be/PrintDocument.ashx?id=1040340 confirms art. 93/1 amendment. Official guidance https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-epc-labelpremie/stopzetting-mijn-epc-labelpremie is secondary confirmation, not law. Full context and independent final-digest review remain necessary."
+}

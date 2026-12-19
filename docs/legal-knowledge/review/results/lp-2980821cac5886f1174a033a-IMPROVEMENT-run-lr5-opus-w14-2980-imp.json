@@ -1,0 +1,462 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2980821cac5886f1174a033a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-2980-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86da769f73af76a42867233a7350944efa4dce1d",
+  "startedAt": "2026-12-16T11:09:24Z",
+  "completedAt": "2026-12-16T11:17:56Z",
+  "assigned": [
+    "lk-9e084cd6-adbe-47bd-971f-faa71e0311ae",
+    "lk-a63db3cc-dbc8-4edc-ac6d-055db10894d4",
+    "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+    "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9e084cd6-adbe-47bd-971f-faa71e0311ae",
+      "inputSha256": "a4c88106ce9daa8e997406479231057d92a8c66de4d1394b5f8a9961691ef31f",
+      "outputSha256": "18114ad4abf83a6a7c762a58fe44a28c3951a076299b31d1c46375747c5e1130",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The actor's parenthetical ('manual workers' contract suspended for lack of work for economic reasons') and the limitation 'what those paragraphs of the Act now say ... was not verified' leave the trigger open although the Act of 3 July 1978 is archived. In the consolidated text, art. 51 § 7, third paragraph, makes the normal wage owed only when the employer does not comply with § 3quater (immediate electronic notice to the RVA of the first day of actual suspension each calendar month), and the fourth paragraph when the employer fails both the notice formalities (first paragraph) and § 3quater; in both cases late compliance limits the obligation to the period before the communication. Read alone, the record suggests the employer owes the normal wage on every economic-unemployment day.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Rewrite the actor as: employer that did not (or only late) make the art. 51 § 3quater monthly first-day communication (third paragraph) or also failed the notice formalities (fourth paragraph, scale of art. 2); add the late-compliance limit (only the period before the communication) as a condition with evidence from employment-contracts-act-1978 art. 51 § 7; state that art. 1 gives the amount for the third paragraph and art. 2 the scale for the fourth; drop the 'not verified' sentence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Act (art. 51, § 7, third and fourth paragraphs; § 3quater). The actor now names the third-paragraph trigger (no or late § 3quater communication) and the fourth-paragraph combined failure; conditions add the § 3quater duty and the late-communication limit; the exception places art. 2 as the scale for the combined failure (marked as our reading because art. 1 also names the fourth paragraph); the 'not verified' sentence was replaced.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-1b253d1764db47c90e70bbce",
+            "p-d3080e58279770367262458f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] The limitation says the current wording of art. 51 § 7 was not verified, but the consolidated Act is archived (employment-contracts-act-1978). It confirms that § 7 third paragraph (non-compliance with the monthly first-day report of § 3quater, normal wage for actually suspended days, late report limits it to the period before the report) and fourth paragraph (combined failure, seven days normal wage then an amount set by the King) are still in force with the 1999 wording, so the decree still applies. Art. 77/4 § 6 also applies this definition to white-collar economic suspension.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'not verified' sentence with the current content of art. 51 § 7, third and fourth paragraphs, cite them as context, and note the reference in art. 77/4 § 6 of the Act.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Replaced the 'not verified' limitation with the content of art. 51, § 7, third and fourth paragraphs (cited as e9, e11, e12) and noted that art. 77/4, § 6 applies the art. 51, § 7, third-paragraph definition to white-collar employees (lk-e723b887).",
+          "resolutionEvidence": [
+            "e9",
+            "e11",
+            "e12",
+            "p-1b253d1764db47c90e70bbce",
+            "p-1ea0384af18cd8360f326108"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7efe7040072c97d8690e0a87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efe0fea9da9f85170e17e22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Unemployment-benefit wage ceiling (current amount) not archived"],
+      "notes": "LR5 improvement 2026-12-16: art. 51, § 7 trigger, § 3quater duty, late-communication limit and same-month exemption added from the archived Act; art. 2 placed as the combined-failure scale; stale limitations replaced.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a63db3cc-dbc8-4edc-ac6d-055db10894d4",
+      "inputSha256": "f4ba292db707805d0cabd5f99c5d0870259fec5700461674b3377ec84ce29795",
+      "outputSha256": "9a2f1f2a9cf5eb53f5543091799efd6315a3f7f226122e882356bd259c0c4f4c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The record leaves the trigger as 'read in the register ... not verified' although the Act of 3 July 1978 is archived. Art. 50, last paragraph, in force: the employer that does not comply with the third paragraph (immediate electronic communication to the RVA of the first day of actual suspension for bad weather in each calendar month) must pay the normal wage for the days actually suspended; if it complies late, only for the period before the communication. Without this the title and actor ('contract suspended for bad weather') suggest the normal wage is owed on every bad-weather day, which would misstate employer cost.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add as conditions, with evidence from employment-contracts-act-1978 art. 50: the normal wage is owed only where the monthly first-day communication of art. 50, third paragraph, was not made, and only for the period before a late communication; replace the 'not verified' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Act, art. 50, third and last paragraphs. Actor and conditions now state that the normal wage is owed only where the monthly first-day communication was not made, and only for the period before a late communication; the same-month exemption was added as an exception; the 'not verified' limitation was replaced.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "e11", "p-14098c14dd502a9c0e98ccc2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] Art. 50 of the archived consolidated Act shows the trigger: the last paragraph obliges the employer that does not comply with the third paragraph (immediate electronic report to the RVA of the first day of actual bad-weather suspension in each calendar month) to pay the normal wage for the days actually suspended; if the report is late, only for the period before it. The limitation describes the trigger only as a 'bad-weather notice' read from the register and says the wording was not verified although it is archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the limitation with the trigger from art. 50, third and last paragraphs (monthly first-day electronic report; late report limits the wage to the period before the report), citing the Act as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation replaced by the art. 50 trigger (third and last paragraphs) cited as evidence e7 to e9; window of the communication referred to the royal decree of 14 November 2011, art. 1bis (lk-56619d5f).",
+          "resolutionEvidence": ["e7", "e8", "e9", "p-14098c14dd502a9c0e98ccc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7bf94eeb64e80ef78a8dd5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a720149dbb3562e262ba60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Unemployment-benefit wage ceiling (current amount) not archived"],
+      "notes": "LR5 improvement 2026-12-16: art. 50 third and last paragraph trigger, late-communication limit and same-month exemption added from the archived Act; stale limitations replaced.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+      "inputSha256": "1c141e5cc36d3f8aabedbd19e875612b79f2c787b7c216960fac79c86d204d9f",
+      "outputSha256": "273b59e5f59213d3f6e489e0bb7e1168750ca5c62c75e3b8c30de93eabf09f0e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The title ('with training-plan indication') and the only condition state the duty to indicate whether the employer has an art. 77/8 training plan as part of the rule, but the consolidated text marks that sentence (Act of 27 December 2012, art. 49) 'Inwerkingtreding: onbepaald': it is not in force. A provision not in force must not be presented as a current requirement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Remove the training-plan indication from the title and conditions; keep it only in limitations as inserted by the Act of 27 December 2012 art. 49 with entry into force undetermined (not in force in the archived consolidated text).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: footnote (3) to art. 77/4 gives the Act of 27 December 2012, art. 49, entry into force 'onbepaald'. The training-plan indication was removed from title and conditions and kept only as a timing entry stating that it is not in force and not part of the current duty.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "p-1821d77703706ca86a182768",
+            "p-1ea0384af18cd8360f326108"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The consequence of non-compliance (art. 77/4 § 6, third and fourth paragraphs: normal wage, limited to the period before a late communication) is in lk-e723b887; no link is recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a relationship or limitation pointing to lk-e723b887 for the sanction.",
+          "resolutionNote": "A limitation now points to art. 77/4, § 6, third and fourth paragraphs (lk-e723b887) for the consequence; no relationship added because the dependency runs from the sanction record to this one and that record is not assigned.",
+          "resolutionEvidence": ["p-1821d77703706ca86a182768"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The training-plan sentence (Act of 27 December 2012, art. 49) has entry into force 'onbepaald' in the consolidated text, as do art. 77/8 and art. 51ter; no implementing date is archived, so it is not in force. Listing it under conditions, even with a caveat, invites treating it as a current requirement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Move the training-plan sentence from conditions to limitations as 'inserted by the Act of 27 December 2012 but not in force (entry into force undetermined)'.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Training-plan sentence moved out of conditions; stated in timing as inserted by the Act of 27 December 2012 but not in force (entry into force undetermined).",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f1] The title and condition present the training-plan indication as part of the current communication even though art. 49 of the 2012 amendment has undetermined commencement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Keep the current monthly report separate from the non-operative training-plan indication; add binding commencement evidence when found.",
+          "resolutionNote": "The current monthly report and the non-operative training-plan indication are now separate: the title and action carry only the report, and the indication sits in timing as not in force. No commencement instrument for art. 49 of the 2012 Act is archived (stays unknown).",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f2] The statute delegates electronic-report modalities to the King. 'Immediately' must not be interpreted as a complete filing window, and the alternative channels and any applicable exceptions require the actual implementing provision.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cross-reference the implementing legislation and scoped reporting windows; distinguish statutory duty from RVA instructions.",
+          "resolutionNote": "The delegation to the King (e4) and the implementing royal decree of 14 November 2011 were added: art. 2 (electronic form; names art. 77/4, § 1/1 since 1 August 2016, e5 to e7) as a condition, art. 3 (registered letter or fax in listed cases, e9) as an exception, and the art. 1ter window (e8) in timing, marked as applying through the reference to art. 51, § 3quater (our reading). RVA instructions are named as guidance not read.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "p-3f6f20f1d4d1cabc6038cdb5",
+            "p-8b3d3ff67afd7f8765687dd0",
+            "p-4898a6b9595ce88a1bdb7642"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "RVA electronic form and instructions (guidance), not archived",
+        "Commencement instrument for art. 49 of the Act of 27 December 2012, not found"
+      ],
+      "notes": "LR5 improvement 2026-12-16: training-plan sentence (not in force) moved to timing; delegation, royal decree of 14 November 2011 arts. 1ter, 2 and 3 added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+      "inputSha256": "ad5cbf2363fc343860369822fe8ba1b38c9f547cf79c9567f9ee8f5ff7875b40",
+      "outputSha256": "b597885b5104759ddbfee611a8c2ab2f3fdba68eca08d59319a40b8d0636cf3c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Title, actor ('employer applying economic suspension or partial work to white-collar employees') and conditions ('lack of work for economic causes') suggest any employer may suspend white-collar contracts by giving this notice. Under arts. 77/1 § 2 and 77/2 (archived) the regime is limited to undertakings in difficulty (art. 77/1 § 4) bound by a sector or company CAO or an approved company plan, and art. 77/3 requires a registered notice to the RVA at least fourteen days before art. 77/4 can be applied.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add conditions with evidence: the employer meets art. 77/1 § 4 and is bound by a CAO or approved company plan under art. 77/1 § 2 (art. 77/2), and made the art. 77/3 notice at least 14 days earlier (link lk-e0ee7ef8); add a negative scenario (employer not in difficulty or without CAO/plan cannot use art. 77/4).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in arts. 77/1, 77/2 and 77/3. Actor and a scope condition now restrict the regime to undertakings in difficulty bound by a collective agreement or approved company plan (with a negative statement), a condition adds the art. 77/3 fourteen-day prior filing, and DEPENDS_ON links to lk-90154822 and lk-e0ee7ef8 were added.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e20",
+            "p-54af684b8b726a4b28a82c59",
+            "p-b626b711710a1c2f2d0d2670",
+            "p-5effa6e734fa5c29ae711643"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f2] The same-day communication of the economic causes to the works council or union delegation (art. 77/4 § 2) is a distinct obligation to a different recipient, bundled with the posting and RVA communication without a stated reason.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Split § 2 into its own record or explain why it is kept together.",
+          "resolutionNote": "Not split: the § 2 communication has the same actor and trigger (the § 1, second paragraph notice) and the same day; only its addressee differs. The reason is stated in the condition, which also quotes the § 2 trigger (e16).",
+          "resolutionEvidence": ["e7", "e16"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The actor and conditions present white-collar economic suspension as available whenever there is lack of work for economic causes. The archived Act limits the regime: art. 77/1 § 2 restricts it to undertakings in difficulty (art. 77/1 § 4: 10% fall in turnover, production or orders, 10% economic temporary unemployment of manual workers, or ministerial recognition) bound by a sector or company collective agreement or an approved company plan; art. 77/2 repeats this for section 2; art. 77/3 requires the registered notice to the RVA at least fourteen days before art. 77/4 can be applied; art. 77/7 caps full suspension at 16 and partial work at 26 calendar weeks per calendar year (within the periods of the agreement or plan) and requires each notice to cover whole calendar weeks; art. 77/5 requires catch-up rest to be granted first. Without these, the record suggests any employer can suspend white-collar employees on seven days' notice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate the actor as 'employer whose undertaking is in difficulty (art. 77/1 § 4) and is bound by a collective agreement or approved company plan under art. 77/1 § 2, after the art. 77/3 notice' and add conditions for the art. 77/7 maximum durations and calendar-week notices and the art. 77/5 catch-up rest, citing arts. 77/1, 77/2, 77/3, 77/5 and 77/7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the art. 77/1, § 1 scope and § 2 restriction (e20, e11), art. 77/2 (e10), the art. 77/3 prior filing (e12), the art. 77/7 whole-calendar-week notices (e18) and 16/26-week caps within the agreement or plan periods (e17, quantities) and art. 77/5, § 1 catch-up rest (e19), with DEPENDS_ON links to lk-90154822, lk-e0ee7ef8, lk-c9ff8169 and lk-82ec12e6.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "p-ec8dff3b18adb7a8e4c803ab",
+            "p-686e0d4654cc8d01c4c7e3dc"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The record bundles the employee notice (§ 1, second to fourth paragraphs), the same-day RVA communication (§ 1, fifth paragraph), the works-council communication (§ 2) and the repeat duty (§ 4). They share one trigger, so a split is not required, but the works-council duty has a different addressee.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Either keep as one notice procedure with an explicit non-split justification, or move the § 2 works-council communication to its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Kept as one notice procedure with an explicit non-split justification in the § 2 condition (same actor, trigger and day; different addressee).",
+          "resolutionEvidence": ["e7", "e16"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f1] The notice must include the commitment under art. 30quinquies second paragraph, but the cited fragments do not bind the fourth item and its meaning. This is a material condition, not merely a reference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e8", "e9"],
+          "proposedCorrection": "Add the full 4° notice requirement and art. 30quinquies passage; preserve the identification exception for individual notices.",
+          "resolutionNote": "The 4° item is now bound by its own quote (e13), the individual-notice items 2°, 3° and 4° by e14, and the meaning of art. 30quinquies, second paragraph (lack of work independent of the employer's will; not so when the work is outsourced to third parties) by e15; the identification exception for individual notices is kept.",
+          "resolutionEvidence": ["e13", "e14", "e15", "p-3a219d4181e6e7494907924a"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f2] Art. 77/4 §2 separately requires communication to the works council or, in its absence, the trade-union delegation. The §4 repetition refers to §1. The separate art. 77/3 proof filing is not the seven-day notice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Preserve distinct recipients, conditional recipient order, scope of repetition, seven-day exclusion of notification day, and the preliminary 14-day eligibility filing; bind applicable electronic communication modalities.",
+          "resolutionNote": "Distinct recipients and the conditional order (works council, else union delegation) are kept; the action states that § 4 repeats only the § 1 formalities and the § 2 condition says a repeat of § 2 is not stated expressly; the seven-day exclusion of the notification day stays in timing; the art. 77/3 fourteen-day filing is a separate condition; the electronic channel is bound to the royal decree of 14 November 2011, arts. 2 and 3 (e21, e22).",
+          "resolutionEvidence": [
+            "e2",
+            "e4",
+            "e6",
+            "e12",
+            "e16",
+            "e21",
+            "e22",
+            "p-3f6f20f1d4d1cabc6038cdb5",
+            "p-4898a6b9595ce88a1bdb7642"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec8dff3b18adb7a8e4c803ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-90154822-981e-45d2-9d0f-77e692284e3f": "02585d36844d32e7183200a9f48fbd05df046c69cce53b460b7e5c40729cc345",
+        "lk-e0ee7ef8-7827-41a5-baa3-666cf6022180": "84023200e531010ec93ef69c3075c0df93b806a871d65742e6c4ec45e82acd69",
+        "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42": "dee75e46ec24e94cf3dcd11ebb7ace3bccfcfcb7dc75ae3c254b5d2f15d1f6ee",
+        "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7": "b6490469353368a71176a04ebe142b4e58ad64298dbc059faf2a750df2f00713"
+      },
+      "unreadSources": ["Ministerial model form under art. 77/3, not archived"],
+      "notes": "LR5 improvement 2026-12-16: scope and prerequisites of arts. 77/1-77/3, 77/5, 77/7 and art. 30quinquies added with DEPENDS_ON links; works-council duty kept with a stated reason.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-imp/run-lr5-opus-w14-2980-imp",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

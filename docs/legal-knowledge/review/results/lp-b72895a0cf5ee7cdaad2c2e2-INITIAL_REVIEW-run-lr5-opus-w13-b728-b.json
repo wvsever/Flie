@@ -1,0 +1,1086 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b72895a0cf5ee7cdaad2c2e2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-b728-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "66a19eca92b914ab1ee63d58d58d8ed14a59900a",
+  "startedAt": "2026-12-16T08:14:42Z",
+  "completedAt": "2026-12-16T08:18:07Z",
+  "assigned": [
+    "lk-137138b9-cb27-43c5-898e-6c69539b14be",
+    "lk-38cf0f3c-6ea5-4d9f-ba25-6357660b7059",
+    "lk-99682bc1-b7b5-4f2a-813f-e53919a07747",
+    "lk-9d209dad-1ddd-4eb4-9aa2-0dd775f88bd8",
+    "lk-a49056dc-2674-4780-a926-ef016473d693",
+    "lk-cff172e2-abb3-4b0d-b08c-8d51a9719f61",
+    "lk-dddbc857-1eda-4a2d-b6af-035c8a85a150",
+    "lk-de112538-ae54-4ca6-b5eb-a4967b4fc480",
+    "lk-eb12383d-ec40-4de4-ba39-55bdb01eaeef",
+    "lk-f7d6b631-6ac4-474f-8ac6-eda3389e37af"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-137138b9-cb27-43c5-898e-6c69539b14be",
+      "inputSha256": "6ff7bd15dbd3260ef57f941426b1135b1e86c9b3deaf620538462fbc60418f2a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 3(2) (general and special, contributory and non-contributory schemes and employer or shipowner liability schemes, unless Annex XI provides otherwise) and art. 3(3) (special non-contributory cash benefits under art. 70) are part of the material scope but are only partly reflected in the actor text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a condition for art. 3(2) including the Annex XI reservation and mention art. 3(3) special non-contributory benefits."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The frontier-worker definition (art. 1(f), e9) has no role in the material-scope rule and widens the actor text; the actor of a scope definition is the legislation, not persons.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Drop e9 and the frontier-worker example from the actor or move it to its own definition record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55a6f46e3cbab5c871c0016f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac15830d76dc2fd49eb069c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-798648cdda0877be132ed77a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-582f62f6ce19353abb0938bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03977fbbe2e325369a91e424",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7ea572abd5b675cd7f9026d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e63b912f51ab4ff9d2c1799",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022581b920ee3659c8d09a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f497cb4b40d1caa512c1b0ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f79dbe8d64d8b761e4481bfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f880cffeacdecf33a0ece6be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7478eac879f9585eb29ffa0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53052d383bdd498d86d110a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07113991e8f55ed504360849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4071660e424aba3682771012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27486a866acba65c82509887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6ff7bd15dbd3260ef57f941426b1135b1e86c9b3deaf620538462fbc60418f2a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Material scope of the EU coordination rules that decide which social security applies to cross-border and foreign subcontractor staff on Belgian sites.",
+        "blind": true
+      },
+      "notes": "Art. 3(1), 3(5), art. 1(l) and art. 91 verified against the 2019 consolidation and Regulation 2026/2359 (new art. 91 point 2(b): art. 3(1)(a) from 2 November 2028). Only minor completeness and focus points."
+    },
+    {
+      "propositionId": "lk-38cf0f3c-6ea5-4d9f-ba25-6357660b7059",
+      "inputSha256": "4f2a5a8a7a4bd2b0b9f93bf0febc154cd4991bc23f5d1b7541604571b8be57bd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "A definition record is led entirely by an RSZ web page while the binding definition is archived: Programme Act (I) 27 December 2006 art. 137, 2 defines posted workers as persons who temporarily or partially work in Belgium and either habitually work in another country or were recruited abroad, and art. 138 makes the chapter apply to them and their employers, subject to royal-decree exclusions. The guidance adds conditions the Act does not contain ('by a non-Belgian employer', 'in principle not subject to Belgian social security'), so the record can mis-scope who must be declared.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Re-anchor the definition on art. 137, 2 and 3 and art. 138 of the Programme Act (programme-act-2006-12-27), with the art. 2 exemptions of the royal decree of 20 March 2007 as exceptions; keep the RSZ wording only as labelled guidance and state that its extra conditions are not in the Act.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Actor 'employees employed in Belgium' is the object of the definition; the declaration duty lies on the employer (art. 139).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the defined category (posted worker) and name the employer as duty holder by reference to the art. 139 record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20cc3da9dc6f9642bc5e67f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9103f23f00efb2d14bf2e61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d332ea3625beaa2468586069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9aa7a5e22924e3db58de4f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4f2a5a8a7a4bd2b0b9f93bf0febc154cd4991bc23f5d1b7541604571b8be57bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Limosa applies to foreign employers posting workers to Belgian construction sites and to Belgian clients of such workers.",
+        "blind": true
+      },
+      "notes": "Definition record led only by RSZ guidance although the binding definition (Programme Act 27 December 2006 art. 137, 2 and 3, art. 138) is archived and differs."
+    },
+    {
+      "propositionId": "lk-99682bc1-b7b5-4f2a-813f-e53919a07747",
+      "inputSha256": "b567307dddff0a50935272cd1301473be9d9c6672c2828615ab3978142908d36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "Art. 184/1/5 was amended by the Act of 16 March 2026 (art. 49, in force 11 April 2026), inserting a § 3 that allows the court to impose the additional penalties of arts. 106 and 107; the record does not mention this amendment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Add that art. 184/1/5 § 3 (Act of 16 March 2026, in force 11 April 2026) allows the additional penalties of arts. 106-107, noting its cross-reference wording."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f16ac05fe3c1bdfd200400b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ca2888c29d86b4aed519606",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e0dca79927f1109249fa2e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ff5c5779f38de0f53e400f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d249711f7092ec75cd704374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53104fa4b6df17c152813372",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a52cfdce160b41a64ac5616",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b28a6f87ffb036df0e7b20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b567307dddff0a50935272cd1301473be9d9c6672c2828615ab3978142908d36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The ban on financial subcontracting targets subcontractors in contracts mainly concerning construction work.",
+        "blind": true
+      },
+      "notes": "Reference record clearly labelled as SIOD guidance; the offence is quoted from Social Penal Code art. 184/1/5 § 1 (in force 1 January 2025); arts. 184/1/3 and 184/1/4 confirmed as public-contract and concession counterparts."
+    },
+    {
+      "propositionId": "lk-9d209dad-1ddd-4eb4-9aa2-0dd775f88bd8",
+      "inputSha256": "3bcfce58539cfe340a56837559069f667fb112019de1d5158267e9d5013a43a8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "An obligation record is led by an RSZ web page although the binding text is archived: Programme Act (I) 27 December 2006 art. 139, third paragraph (declarant receives a receipt under art. 3 of the Act of 24 February 2003) and art. 141, second paragraph (the client who reports receives a receipt). The printing requirement and the duty to show the client's receipt to inspectors are guidance only and must not be stated as obligations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Base the receipt rules on arts. 139 and 141 of the Programme Act; keep 'must be printed' and 'must be able to show to inspectors' only as labelled RSZ guidance without obligation modality.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two actors and two independently amendable rules are combined: the declarant's Limosa-1 receipt (art. 139) and the client's own report receipt (art. 141).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split into a declarant-receipt record (art. 139) and a client-report-receipt record (art. 141).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-585543c02d3c242254ad06b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-677b5347d45df1aa48182103",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8996b0c22714f4ce766b53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3767af5c3abf2bdb193647fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36f226717bf9dac966336ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3bcfce58539cfe340a56837559069f667fb112019de1d5158267e9d5013a43a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Limosa receipts concern foreign employers and Belgian construction clients of posted workers.",
+        "blind": true
+      },
+      "notes": "Obligation record led by guidance; both receipts are in the archived Programme Act (art. 139 third paragraph for the declarant, art. 141 second paragraph for the client)."
+    },
+    {
+      "propositionId": "lk-a49056dc-2674-4780-a926-ef016473d693",
+      "inputSha256": "50ee9706dd16f41c0ca45dcb812b2e87997286eaa11fcd0cdc9e1e023b436c3b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The institutions' duty under art. 3(4) is a separate rule for another actor and is presented as a condition ('In return'); the text does not make the persons' duty conditional on it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move the art. 3(4) institution duty to a limitation or a separate record and drop 'In return'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a27a636823ece7b84e615162",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3581fd238b792b7c1d5b6601",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bf2f908c0bf21c922a096f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd48f146e30ee87d600803c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03efcfb653f1483a0a809f93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "50ee9706dd16f41c0ca45dcb812b2e87997286eaa11fcd0cdc9e1e023b436c3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Cross-border workers of Belgian construction companies are persons covered by Regulation 883/2004 who must supply information to the competent institution.",
+        "blind": true
+      },
+      "notes": "Art. 3(2) of 987/2009 verified; Regulation 2026/2359 deletes only art. 3(3) (point 8; applicable from 1 November 2026 under new art. 97 point 1(c)); new art. 97 keeps entry into force on 1 May 2010."
+    },
+    {
+      "propositionId": "lk-cff172e2-abb3-4b0d-b08c-8d51a9719f61",
+      "inputSha256": "3a68fe01734cd60d92ba28d92331cfb9517cbed85d363ca7b7ac41e0777590a4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Four independently amendable rules with different triggers and actors are combined: art. 18 (stay in the competent state, frontier workers' family members), art. 19 (necessary benefits in kind during a stay elsewhere), art. 20 (prior authorisation for travel to receive treatment) and art. 21 (cash benefits by the competent institution). Regulation 2026/2359 amends arts. 19(1) and 20(1) but not 18 and 21, which shows they are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into separate records for art. 19 (entitlement during a stay), art. 20 (authorised treatment), art. 21 (cash benefits) and art. 18 (stay in the competent state), each with its own timing.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 18(2) on frontier workers' family members is not an exception to art. 19; it is a separate rule on stays in the competent state. The record is also typed 'obligation' while it states entitlements.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e20"],
+          "proposedCorrection": "Treat art. 18(2) in its own record and use an entitlement kind for the art. 19 and 21 rules."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13c26cfb7d8e0e8960474c7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60f0698ffd2944d0e88f6e44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba9a3fc7521a5a4a06e0629",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-896059878f26463354cbd02d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2797635b6ed0a4d2c5741625",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9b7fd32ca3f89f4e15f780f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7ea572abd5b675cd7f9026d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e63b912f51ab4ff9d2c1799",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022581b920ee3659c8d09a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f497cb4b40d1caa512c1b0ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7478eac879f9585eb29ffa0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05c42a6d7b67f3a66b58ab11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf6124462938c9af618f3c2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22513e23752077b2557c210b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4003bfbf7dedbde7acb2087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b8f846dd7351a78b7854d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-034fb49fbb5afc681e00ff96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db9202dd6678d2fdebfcb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27486a866acba65c82509887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53052d383bdd498d86d110a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3a68fe01734cd60d92ba28d92331cfb9517cbed85d363ca7b7ac41e0777590a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Workers of Belgian construction companies on sites in other member states are insured persons staying outside the competent state.",
+        "blind": true
+      },
+      "notes": "Arts. 18-21 combined in one record; wording and 2028 timing (new art. 91 point 2(g),(h)) are otherwise correct."
+    },
+    {
+      "propositionId": "lk-dddbc857-1eda-4a2d-b6af-035c8a85a150",
+      "inputSha256": "dff0af090eb303a3af3c32096d3c0c74ade6dbe8834d2867c505cde503428f61",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-677b5347d45df1aa48182103",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8996b0c22714f4ce766b53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3767af5c3abf2bdb193647fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dff0af090eb303a3af3c32096d3c0c74ade6dbe8834d2867c505cde503428f61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Checkinatwork registration of persons carrying out work on immovable property concerns Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Reference record, permissive wording, clearly labelled RSZ guidance; quotes match. Limitation already asks to verify the QR route under the 2026 Checkinatwork regime."
+    },
+    {
+      "propositionId": "lk-de112538-ae54-4ca6-b5eb-a4967b4fc480",
+      "inputSha256": "0403f963741c812d58d537ef6f9cd63e995ad99fedce27e191f37cb90e4ff088",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "An obligation record is led entirely by an RSZ web page although the binding rule is archived: Programme Act (I) 27 December 2006 art. 141 (employees) and art. 155 (self-employed) oblige every person at or for whom posted persons work, directly or through subcontracting, to report electronically to the RSZ, before the start of their employment, the identity of those who cannot show the receipt. The guidance timing 'immediately' differs from the statutory 'before the start of the employment', and the duty to ask for the receipt is guidance wording only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e7", "e8"],
+          "proposedCorrection": "Re-anchor the obligation on arts. 141 and 155 of the Programme Act with the statutory timing (before the start of the employment); keep the RSZ 'ask for the Limosa-1' and 'immediately' wording only as labelled guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The archived royal decree of 20 March 2007 art. 8 exempts any natural person employing posted workers or self-employed persons for strictly private purposes from the art. 141/155 reporting duty, and the art. 2 exemptions remove categories from the chapter; the record leaves exemptions as unspecified guidance 'not archived'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the royal decree art. 8 private-purpose exemption and refer to the art. 2 exemptions (limosa-royal-decree-2007-03-20) as exceptions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1fa2e792594f28d1c9b98db0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8c3069e398f709c3c694cea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9a39f2f928d81b2b8f180cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb7d8c1167a8125b44cc9850",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd63dc9dc4bae9bb5bf82092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2118fa043de1507f68af22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-585543c02d3c242254ad06b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-677b5347d45df1aa48182103",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3767af5c3abf2bdb193647fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b36f226717bf9dac966336ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a668afd5f3ea74437e1c245",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0403f963741c812d58d537ef6f9cd63e995ad99fedce27e191f37cb90e4ff088",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies are clients of posted workers and self-employed persons and must report missing Limosa receipts.",
+        "blind": true
+      },
+      "notes": "Obligation led by guidance; binding arts. 141 and 155 Programme Act and royal decree of 20 March 2007 (arts. 7-8) are archived and were read."
+    },
+    {
+      "propositionId": "lk-eb12383d-ec40-4de4-ba39-55bdb01eaeef",
+      "inputSha256": "d9f827985553915d26be24684c777d0bb93aaf9552a6713f967a9b72dc62cbe7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Several independently amendable rules with different actors are combined: art. 65(1) partially unemployed persons, art. 65(2)-(5) wholly unemployed persons, art. 65(6)-(7) reimbursement between institutions and art. 62 benefit calculation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e7"],
+          "proposedCorrection": "Split into records for art. 65(1), art. 65(2)/(5), art. 65(6)-(7) reimbursement and art. 62 calculation, each with its 2 November 2028 timing.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 62(3) derogates from art. 62(1)-(2): for wholly unemployed persons under art. 65(5)(a) the institution of the place of residence takes into account the pay received in the member state of the last activity. The title ('benefits based only on pay for the last activity') and the condition omit this, so the rule is wrong for the very frontier workers the record targets.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e4"],
+          "proposedCorrection": "Add art. 62(3) as an exception to the calculation rule and adjust the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06f6f4e7c6fcd6fcdf1585e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-982b17d48e7c0eaa396f3d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd1dc295ae6c1ddbd42b21de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb0820a190bcc265e9200fe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa26442a76c3dac2a4166ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-130ecd3909defe9223dbfb50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03977fbbe2e325369a91e424",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac15830d76dc2fd49eb069c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-798648cdda0877be132ed77a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7ea572abd5b675cd7f9026d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e63b912f51ab4ff9d2c1799",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022581b920ee3659c8d09a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f497cb4b40d1caa512c1b0ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86a7b71f869fdb76fc34b275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17ff80bf562dfcd8e73f753b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a947aef1f48fd79d4c8d9e56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34d0cc58f341e6b29708001f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db9202dd6678d2fdebfcb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c5c3c371febfc1f4adbe4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46b3f486f30f6833307a1cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b17d642f62be8ff389e3733",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27486a866acba65c82509887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53052d383bdd498d86d110a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9f2e843faa93704c5ff6cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e23a302db7edf9755ea9d8bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b9459fa2b0852f20809d1a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EC) 987/2009 arts. 54-70 (unemployment implementing rules, including reimbursement) not read"
+      ],
+      "attestation": {
+        "propositionSha256": "d9f827985553915d26be24684c777d0bb93aaf9552a6713f967a9b72dc62cbe7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Frontier workers living abroad and working for Belgian construction companies fall under the unemployment coordination rules.",
+        "blind": true
+      },
+      "notes": "Arts. 62 and 65 combined with institution reimbursement; art. 62(3) derogation omitted. Transitional rules (art. 87 ter(6), new art. 91 fourth and fifth paragraphs) correctly stated."
+    },
+    {
+      "propositionId": "lk-f7d6b631-6ac4-474f-8ac6-eda3389e37af",
+      "inputSha256": "aaa83bf0df63e8fffae81df818c71ea0fae7a6b6e459f3db97fd2a0bdc69ec58",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "At least five independently amendable rules with different actors are combined: the mutual information and cooperation duty and the persons' duty to report changes (art. 76(4)-(5)), institutions' duty to answer within a reasonable time (art. 76(4) second subparagraph), the language rule (art. 76(7)), exemptions from fees and legalisation (art. 80) and admissibility of claims filed in another member state (art. 81).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into records for art. 76(4)-(5) reporting duty of persons, art. 76(7) language rule, art. 80 exemptions and art. 81 filing rule.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The language rule and the fee and legalisation exemptions are not exceptions to the information duty; they are separate rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e9"],
+          "proposedCorrection": "Place them in their own records after the split."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-644ca7c8e6cb89d1dd9e6e48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d2d83056b6b62f29313c4d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-713e25923ecc624d59ac5f1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-198b39d2f4a2bf9ede5e4dcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42919a0984a34f964820bc19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ea5fe659eb119c649a05efe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44de46e33e7bb52e60c19a35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7ea572abd5b675cd7f9026d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e63b912f51ab4ff9d2c1799",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022581b920ee3659c8d09a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f497cb4b40d1caa512c1b0ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aaa83bf0df63e8fffae81df818c71ea0fae7a6b6e459f3db97fd2a0bdc69ec58",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Cooperation, language and filing rules affect A1 and other coordination documents used by Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. 76(4), (5), (7), 80 and 81 quoted correctly; not amended by Regulation 2026/2359; record bundles independent rules."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

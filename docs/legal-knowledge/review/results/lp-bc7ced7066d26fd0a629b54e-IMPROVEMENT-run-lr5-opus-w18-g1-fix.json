@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bc7ced7066d26fd0a629b54e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-g1-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9f9f33d2f98d316cfde54cd9603ab7ad6575e347",
+  "startedAt": "2026-12-16T16:59:40Z",
+  "completedAt": "2026-12-16T17:03:24Z",
+  "assigned": [
+    "lk-c999e9f0-88bc-4cd3-9539-5a1beab968ae",
+    "lk-7016b71a-2f4a-42a2-af92-000000000095",
+    "lk-41a60194-8155-41d2-a18a-cf3f41714895",
+    "lk-7016b71a-2f4a-42a2-af92-000000000094"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c999e9f0-88bc-4cd3-9539-5a1beab968ae",
+      "inputSha256": "9fabf79d8e78aa3f1726aae0d313abd0dc3ce280239e42a1285a950a68fc637d",
+      "outputSha256": "6be5f206a1195cd06b7203d973885f08cc33f1f9bf49f4ef80330c6964a9f888",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus fa f1] The exceptions array is empty. VLAREBO art. 21, second paragraph (version 1494946) excludes from the risk-installation concept installations closed before 11 February 1946, temporary and mobile installations (DABM art. 5.1.1, 10° and 11°), functional paving with distinguishable waste and installations within remediation works covered by a conformity certificate, and Annex I footnote (4) incorporates the explanations, remarks and exceptions of the VLAREM I rubric as in force on 31 May 2015 (text not archived). Neither the exclusions nor the unknown historical exceptions are stated, so the record presents the category without its scope article's exclusions. The scope condition also cites no art. 21 evidence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Merge into lk-7016b71a-2f4a-42a2-af92-000000000095, which states the same row 6.3 / category B with the art. 21 scope, all second-paragraph exclusions, footnotes (1) and (4) and the unknown historical VLAREM I text; or add those items here with art. 21 and footnote evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 21, second paragraph (version 1494946) excludes the five categories and Annex I footnote (4) imports the unarchived VLAREM I (31 May 2015) remarks; the record stated neither. Resolved by retiring this record as MERGED into lk-7016b71a-2f4a-42a2-af92-000000000095, which states the art. 21 scope, all five exclusions with the DABM art. 5.1.1, 10 and 11 definitions, footnotes (1) and (4) (UNKNOWN historical text) and legend B.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790",
+            "p-cc72a99eed87cdff45e18dbf"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/",
+          "explanation": "[Opus fa f2] Duplicate of lk-7016b71a-2f4a-42a2-af92-000000000095 (same Annex I row and category).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep one record for row 6.3 (preferably lk-7016b71a-2f4a-42a2-af92-000000000095) and supersede the other.",
+          "rootCause": "OTHER",
+          "resolutionNote": "True duplicate confirmed: rubric 6.3, same wording and category B in the fragment 1540296 and the consolidated Annex I 1356683. lk-c999e9f0 retired as MERGED into lk-7016b71a-...-095 (more complete survivor) with a MERGED_FROM edge on the survivor; the consolidated-row citation carried over as e15.",
+          "resolutionEvidence": ["p-cc72a99eed87cdff45e18dbf", "p-ee7ff1a03f81626150843c72"],
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus fb f1] exceptions is empty, but VLAREBO art. 21, second paragraph (v1494946, from 12 February 2024) excludes from the risk-installation list installations closed before 11 February 1946, temporary installations under DABM art. 5.1.1, 11° (including construction-site installations of up to one year), mobile installations, functional paving with distinguishable waste and installations within remediation works; Annex I footnote (4) also incorporates the historical VLAREM I rubric exceptions. Without them the record presents category B as applying to every matching storage, which overstates scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Supersede this record by lk-7016b71a-2f4a-42a2-af92-000000000095, which states the art. 21 exclusions and footnotes (1) and (4) from the archived text; otherwise add those exclusions citing passage p-b564b7b32e629bfb1133cd69 and the Annex I footnotes.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 21, second paragraph (version 1494946) excludes the five categories and Annex I footnote (4) imports the unarchived VLAREM I (31 May 2015) remarks; the record stated neither. Resolved by retiring this record as MERGED into lk-7016b71a-2f4a-42a2-af92-000000000095, which states the art. 21 scope, all five exclusions with the DABM art. 5.1.1, 10 and 11 definitions, footnotes (1) and (4) (UNKNOWN historical text) and legend B.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790",
+            "p-cc72a99eed87cdff45e18dbf"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus fb f2] Duplicate of lk-7016b71a-2f4a-42a2-af92-000000000095 (same rubric 6.3 category B).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Record a successor edge to lk-7016b71a-2f4a-42a2-af92-000000000095.",
+          "resolutionNote": "True duplicate confirmed: rubric 6.3, same wording and category B in the fragment 1540296 and the consolidated Annex I 1356683. lk-c999e9f0 retired as MERGED into lk-7016b71a-...-095 (more complete survivor) with a MERGED_FROM edge on the survivor; the consolidated-row citation carried over as e15.",
+          "resolutionEvidence": ["p-cc72a99eed87cdff45e18dbf", "p-ee7ff1a03f81626150843c72"]
+        }
+      ],
+      "successorIds": ["lk-7016b71a-2f4a-42a2-af92-000000000095"],
+      "passages": [
+        {
+          "passageId": "p-cc72a99eed87cdff45e18dbf",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "True duplicate of lk-7016b71a-2f4a-42a2-af92-000000000095 (rubric 6.3, category B, same wording in fragment 1540296 and consolidated Annex I 1356683); lifecycle MERGED, schema 1.2.0, merge limitation added; survivor carries the art. 21 scope, exclusions and footnotes.",
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnote (4); not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000095",
+      "inputSha256": "36d486a01436a96c75f6ae19916292da64a4156a8429b9d31703e5ecc8e7de51",
+      "outputSha256": "5c1f57e83fbf4040e467ff19ae5588f41417e65ee03393b56970ac9a979b75b9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fb f1] The record and lk-c999e9f0-88bc-4cd3-9539-5a1beab968ae state the same Annex I rubric 6.3 category B rule; two live records for one rule duplicate retrieval.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep this record and mark lk-c999e9f0-88bc-4cd3-9539-5a1beab968ae as superseded by it, with a successor edge.",
+          "resolutionNote": "True duplicate confirmed: rubric 6.3, same wording and category B in the fragment 1540296 and the consolidated Annex I 1356683. lk-c999e9f0 retired as MERGED into lk-7016b71a-...-095 (more complete survivor) with a MERGED_FROM edge on the survivor; the consolidated-row citation carried over as e15.",
+          "resolutionEvidence": ["p-cc72a99eed87cdff45e18dbf", "p-ee7ff1a03f81626150843c72"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc72a99eed87cdff45e18dbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Survivor of the merge of lk-c999e9f0: schema 1.2.0, MERGED_FROM edge, consolidated Annex I 1356683 row citation (e15) carried over, duplicate limitation replaced, merge limitation added.",
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnote (4); not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-41a60194-8155-41d2-a18a-cf3f41714895",
+      "inputSha256": "cd9f5bc6c31b3b0395ab17d4cf9d45b207292171975e0fd93ddf73c3382fc24b",
+      "outputSha256": "a0e8200e56c0c00201468f232a7a9256ac8e94ae4d6281b299e1daf920cc3b2e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/",
+          "explanation": "[Opus fa f1] This record states the same Annex I row 1.2 / category A rule as lk-7016b71a-2f4a-42a2-af92-000000000094, which carries the same scope, exclusions and footnotes plus the art. 31 and art. 61-64 cross-references. Two validated records of one rule risk diverging later. The content of this record is correct.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Supersede this record by lk-7016b71a-2f4a-42a2-af92-000000000094 (or merge them), keeping one record for row 1.2.",
+          "rootCause": "OTHER",
+          "resolutionNote": "True duplicate confirmed: rubric 1.2, same wording and category A in the fragment 1540185 and the consolidated Annex I 1356683. lk-41a60194 retired as MERGED into lk-7016b71a-...-094 (more complete survivor) with a MERGED_FROM edge on the survivor; the consolidated-row citation (e15) and the mass-threshold caution carried over.",
+          "resolutionEvidence": ["p-cb728d0ab4e198c709a5925f", "p-9aff58caeb21fa7f9a20e3b5"],
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus fb f1] Duplicate of lk-7016b71a-2f4a-42a2-af92-000000000094 (same Annex I rubric 1.2 category A, same art. 21 scope); this record does not link it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Merge into lk-7016b71a-2f4a-42a2-af92-000000000094 or record a successor edge.",
+          "resolutionNote": "True duplicate confirmed: rubric 1.2, same wording and category A in the fragment 1540185 and the consolidated Annex I 1356683. lk-41a60194 retired as MERGED into lk-7016b71a-...-094 (more complete survivor) with a MERGED_FROM edge on the survivor; the consolidated-row citation (e15) and the mass-threshold caution carried over.",
+          "resolutionEvidence": ["p-cb728d0ab4e198c709a5925f", "p-9aff58caeb21fa7f9a20e3b5"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus fb f2] The actor field names the installation, not the responsible party; the legend duties fall on the operator and, at transfer, the transferor of the risk land.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Name the operator (exploitant) of the installation and the transferor of the risk land as in the twin record.",
+          "resolutionNote": "Resolved by the merge: the survivor lk-7016b71a-...-094 names the operator (exploitant) and the transferor of the risk land as actor, as footnote (1) refers to obligations of the exploitant and overdrager.",
+          "resolutionEvidence": ["p-403138232dbe0e5bd7f90790", "p-cb728d0ab4e198c709a5925f"]
+        }
+      ],
+      "successorIds": ["lk-7016b71a-2f4a-42a2-af92-000000000094"],
+      "passages": [
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "True duplicate of lk-7016b71a-2f4a-42a2-af92-000000000094 (rubric 1.2, category A, same wording in fragment 1540185 and consolidated Annex I 1356683); lifecycle MERGED, schema 1.2.0, merge limitation added.",
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnote (4); not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000094",
+      "inputSha256": "958abce4edfe511d57db4e9b6b1b4cda0cb24dfb110a3969fa88a3be07ab60a1",
+      "outputSha256": "22e13135516aa0d8ac37ea605aa57675fd4319e164721ee5ee9dba769e80c26e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fb f1] The record and lk-41a60194-8155-41d2-a18a-cf3f41714895 state the same Annex I rubric 1.2 category A rule; two live records for one rule duplicate retrieval.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge the two records or mark lk-41a60194-8155-41d2-a18a-cf3f41714895 as superseded by this record, with a successor edge.",
+          "resolutionNote": "True duplicate confirmed: rubric 1.2, same wording and category A in the fragment 1540185 and the consolidated Annex I 1356683. lk-41a60194 retired as MERGED into lk-7016b71a-...-094 (more complete survivor) with a MERGED_FROM edge on the survivor; the consolidated-row citation (e15) and the mass-threshold caution carried over.",
+          "resolutionEvidence": ["p-cb728d0ab4e198c709a5925f", "p-9aff58caeb21fa7f9a20e3b5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Survivor of the merge of lk-41a60194: schema 1.2.0, MERGED_FROM edge, consolidated Annex I row citation (e15) and the mass-threshold caution carried over, duplicate limitation replaced, merge limitation added.",
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnote (4); not archived)"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no stderr output"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w18/stage-fix/run-lr5-opus-w18-g1-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

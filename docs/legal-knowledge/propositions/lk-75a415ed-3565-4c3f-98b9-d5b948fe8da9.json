@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-75a415ed-3565-4c3f-98b9-d5b948fe8da9",
+  "kind": "definition",
+  "title": "Brussels Planning Code art. 198: the urban planning certificate (stedenbouwkundig attest) is a document that may be requested before the urban planning permit or the subdivision permit and does not exempt from obtaining that permit",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-06397fea360307b5c3bd6279",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het stedebouwkundig attest is een document dat mag aangevraagd worden v��r de stedenbouwkundige vergunning of v��r de verkavelingsvergunning en dat niet tot vrijstelling van het verkrijgen van deze vergunningen leidt."
+    }
+  ],
+  "actor": {
+    "text": "Anyone who may apply for an urban planning or subdivision permit (in practice the owner or developer) and wants a certificate first.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "May request an urban planning certificate before the permit; the certificate does not exempt from obtaining the permit.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Justel consolidation of the Brussels Planning Code (BWRO/CoBAT, ordinance of 9 April 2004) in Dutch, SHA-256 35ad18cc…, text updated to 27 October 2026; the passages carry no version ID. Whether the quoted wording is still in force on 16 December 2026, later amendments and the equally authentic French text (not archived) were not verified.",
+    "Flie must not treat a certificate as a permit to start works. The lapse of the certificate (art. 204) and its effects on the later permit procedure (art. 205 §§ 1 and 2) are separate records (same split).",
+    "LR5 improvement 2026-12-16: split from the compound record lk-89998fb4-a27a-44c1-bb5c-59c614b95cff, which two blind Opus initial reviews (run-lr5-opus-w21-e9d2-a and -b) (package lp-e9d22bbacab6ad015033bfa6) found bundled separate rules; this record states the definition of the urban planning certificate in art. 198. Quotations re-checked against the archived text. The original keeps its text and history.",
+    "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "verifiedOn": "2026-12-16",
+    "entryIntoForce": {
+      "status": "UNKNOWN",
+      "note": "No Justel insertion or amendment marker; the wording goes back to the 2004 Code or earlier. The start date was not established."
+    }
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-89998fb4-a27a-44c1-bb5c-59c614b95cff",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 198 (nature of the urban planning certificate)."
+    }
+  ],
+  "review": null
+}

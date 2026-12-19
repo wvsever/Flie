@@ -1,0 +1,1219 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-815c7c61e8ef24454360675b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "opus-20261214-rv1"
+  },
+  "baseCommit": "7eb6418e4a37620e499eb5bd2957c386cd0b8979",
+  "startedAt": "2026-12-14T12:20:00Z",
+  "completedAt": "2026-12-14T14:22:14Z",
+  "assigned": [
+    "lk-6c638511-1611-4d17-a2c1-48f80eabeaa7",
+    "lk-6c649284-6a41-4e07-959d-be62d7735f36",
+    "lk-6d01c539-7f20-4888-a7bf-45c678918023",
+    "lk-6dae2550-2efe-4010-974f-b8bb62fc12a2",
+    "lk-6e378f58-8b08-4eb0-9333-39297a10ca43",
+    "lk-6e554dd8-f3b5-4a83-9ca0-a4bc619f272d",
+    "lk-6fccfac5-2bbe-4162-bfc7-ee06eec6bb9d",
+    "lk-714022ba-9dc5-4661-a985-9bb81256b59b",
+    "lk-71c30487-22c2-4086-82e4-2339fc8739b3",
+    "lk-77928660-be24-404a-bd64-61986c2687b2",
+    "lk-77ed87eb-b8d3-45a0-8154-7973da98b7fd",
+    "lk-78c9a23a-d09c-4bdf-9ca7-991a8bf25e92",
+    "lk-78fc8a2f-1e75-4a4d-801e-4c57e563e830",
+    "lk-7a097bd0-d663-42c4-8511-5d5734b0454d",
+    "lk-8063039a-f2ca-4cc2-886b-a0a4a5c5e3d1",
+    "lk-81846585-0f27-4467-9563-a4155a9b50c3",
+    "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7",
+    "lk-834e357f-bfd2-480b-9494-36b9d7eb7d9c",
+    "lk-877bd244-2801-473f-9ea2-90a3044c44db",
+    "lk-884aad15-ff50-404b-8458-feae6782ebc2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6c638511-1611-4d17-a2c1-48f80eabeaa7",
+      "inputSha256": "10354e2ad03b73ac0cd48b7174fb6a4407f56a14dc49a2213d57f38ec29dcdf1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.6.1.2.7 names 'een erkend technicus' for heating storage of flammable liquids; only art. 5.17.4.2.7 names 'een erkende stookolietechnicus' (group 2 heating storage). The title and actor present the fuel-oil technician for both regimes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e9"],
+          "proposedCorrection": "Name 'a recognised technician' for art. 5.6.1.2.7 and 'a recognised fuel-oil technician' for group 2 heating storage under art. 5.17.4.2.7.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c4111dd0b48a358102b8586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de6622e78f87d177e2373dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20c18d93c7eb9423bb9dad51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714f2221e0e89fdcf5244271",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a13f0d5d316d3e7889767ba3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be34f758add79b8a9acbefd7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "All eight checked items, the pre-placement check, the pipework tightness test, the expert supervision and the cathodic-protection co-check match both cited articles (single archived version from 1 January 2025). The record assigns the checks to the operator although the text is passive; the operator is the addressee of the permit duty in the same article, which is a fair reading.",
+      "attestation": {
+        "propositionSha256": "10354e2ad03b73ac0cd48b7174fb6a4407f56a14dc49a2213d57f38ec29dcdf1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Operator of a classified underground tank (VLAREM II ch. 5.6 / section 5.17.4) installed on a construction or depot site in Flanders; the passages apply to every such tank."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-6c649284-6a41-4e07-959d-be62d7735f36",
+      "inputSha256": "a59928adf98322d8155e15d0c5f39d082ae33e31952379a637cc895b004e1f5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b0ab742ce9aa93943027418",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba88d1efc36073f6b147c473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ca0f9d2dedc1862d9fd1a4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ce5229137c394355c292f50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-836b9bd5ba85c05602de1ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b196ea6621681caaf187ca23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-370c3425fda3b2439ee83657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 5.2.1.6 §§ 5, 8 and 9 (single archived version from 1 October 2019) and art. 5.2.1.1 §§ 1 and 6 (from 4 October 2014) match the record word for word in substance; the exclusion of rubrics 2.2.2 h), 2.3.2 f) and 2.3.3 b) is stated as an exception. Currency after the archive date is bounded in the limitations.",
+      "attestation": {
+        "propositionSha256": "a59928adf98322d8155e15d0c5f39d082ae33e31952379a637cc895b004e1f5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-6d01c539-7f20-4888-a7bf-45c678918023",
+      "inputSha256": "a929366470bf8a7dcdeab5b63f240beab5ae6a915bb89caafdc8aaa0ec3530e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e3c10cc98e4a645217a341a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f8b3198ac9d0c083b26ed41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff39ed8846f1a9ed094d5f6e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Annex 5.17.7 point 1 (version from 1 January 2025; mechanically indexed under art. 6.5.7.2 as the record says): the 95%/98% settings, emergency-system character, pre-filling functional check, level determination before filling, independence of overfill system and level measurement, yearly test by the operator or appointee and the periodic expert check all match e2-e8 verbatim.",
+      "attestation": {
+        "propositionSha256": "a929366470bf8a7dcdeab5b63f240beab5ae6a915bb89caafdc8aaa0ec3530e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company that operates its own classified fuel or dangerous-liquid depot tank with an overfill system in Flanders is the operator addressed by annex 5.17.7."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-6dae2550-2efe-4010-974f-b8bb62fc12a2",
+      "inputSha256": "cbdaf67b2a5360edec5d3bc1f16a57fa5ef48e676425f152f362b117a0bcf308",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9f7cbb6acb8603031a222b6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d1f5835c5a2a44116480c61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2147d7cf2eaaf65aa637389c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1a60f2fc07852e24641927f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7101ff7e8ad4340e1dcf302c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-715f114a8cfdd6080769c370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95627f356b66439df1b67ae2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Arts. 4.2.3bis.1-4.2.3bis.4 (from 1 October 2019) and 4.2.3bis.5 (from 1 January 2025) match the record: scope limited to separators imposed by the permit, sizing with automatic shut-off, coalescence filter for surface-water discharge, regular cleaning with VLAREMA disposal, three-monthly inspection with logbook unless an alarm system is fitted. The actor's yard examples are illustrative only.",
+      "attestation": {
+        "propositionSha256": "cbdaf67b2a5360edec5d3bc1f16a57fa5ef48e676425f152f362b117a0bcf308",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company whose depot or yard permit imposes a hydrocarbon separator (refuelling, machine washing) is the operator addressed by arts. 4.2.3bis.1-4.2.3bis.5."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-6e378f58-8b08-4eb0-9333-39297a10ca43",
+      "inputSha256": "506815099d025e27f5d5ad102a9e8e8ac8cde7e7b4959b3945b610b2eef2f0ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d58a594455155148f6d5b568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56417f8f310120af8fbf91e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38c4d7d955ea90bba258eeb4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 4.1.3.1 (from 1 October 2019) is quoted in full; the record restates its four sentences without addition. The text is passive; the operator as addressee is the natural reading of part 4.",
+      "attestation": {
+        "propositionSha256": "506815099d025e27f5d5ad102a9e8e8ac8cde7e7b4959b3945b610b2eef2f0ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to any classified installation or activity a construction company operates in Flanders (permitted or notified yard, depot, fuel storage); the record limits it to classified installations."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-6e554dd8-f3b5-4a83-9ca0-a4bc619f272d",
+      "inputSha256": "a45e58feb3d9cd4cab5d299ad9151d9e490d4739d40b21518faa19e3bcafe64e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9394f3dcd2d465bc22b58fdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ce6a96f227813279c4c5d42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d43225701d011130d74ead4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ebfced2e761c6e9bc7b8a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8448aba6c102db380061212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6944328d13c8ad2c885655ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df3169f40aa954844459463c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21738c00dcb7662a02e1193b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1792b638f9a25af1c84645e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a9ca853e71ca12902216ac6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8378bec699a701a62f7a188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5747bc46679de8f31a8266e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 4.5.4.1 §§ 1-4 (from 23 February 2017) and annexes 4.5.2 art. 2 and 4.5.3 arts. 1-3 match: inspector-ordered full study at the operator's cost, mandatory remediation plan at 10 dB(A) or more over annex 4.5.4, discretionary plan below 10 dB(A) on the advice named in § 3, indoor noise approaching annex 2.2.2, expert involvement, three copies and immediate start after approval. § 1 also names annexes 4.5.5 and 2.2.2 for the limited-study trigger; the title's 'the guide values' covers that.",
+      "attestation": {
+        "propositionSha256": "a45e58feb3d9cd4cab5d299ad9151d9e490d4739d40b21518faa19e3bcafe64e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies where a construction company operates an existing class 1 or 2 installation in Flanders (yard, workshop, crushing installation); the record excludes temporary site noise."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-6fccfac5-2bbe-4162-bfc7-ee06eec6bb9d",
+      "inputSha256": "ebc9ebde4c9673ba1101c4f8947001d56f0d835d705cffe43b82002501aa5b05",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The addressee is the operator of an agricultural slurry or liquid-fertiliser store; a construction company is involved only as builder working to the operator's obligation. Correct content, indirect relevance to construction.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-166c9b961ba257811e573b14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f06e35b4504e7e1307015f69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7e2f59cbedaed342c297ded",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a0143a6ca21ae16048acf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed1d7e72b8e18afafc2d8b8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c556eeecbebdf4e631b0135",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cfc8b8dba7fcb98c24337a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4ee10c1565793dd75f466db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-120de6f30151304b06751eb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcc5abfed1870279cd6c866b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c073a1522e039932ae74d02a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-807547792634a26c2587b41d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76736d960b205d6fccc71ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1a32f77de84946d0b901a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0edc39d8a4e5a0572b2626ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Annex 5.28 chapter III §§ 1-4 (from 1 October 2019): 10-year service life, 1.0 m crest, clearing of turf, rubble and roots, 1.0 mm unreinforced foil, 500 mm anchoring and the 50 mm / 100 mm / 2.5 m soil-gas drainage match e1-e6. The binding route through art. 5.28.2.3 § 2 a) and art. 5.28.4.3 § 2, 1° and the exclusion in art. 5.28.2.1 § 1 for stores attached to rubric 9.3-9.8 installations match e7-e12. The 1 October 2022 start for rubric 28.4 stores permitted before 1 October 2019 is not carried but concerns existing stores only.",
+      "attestation": {
+        "propositionSha256": "ebc9ebde4c9673ba1101c4f8947001d56f0d835d705cffe43b82002501aa5b05",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-714022ba-9dc5-4661-a985-9bb81256b59b",
+      "inputSha256": "d28eae39320da12e533766bbbc76836e2240fee8326c33581a58915fc1159585",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The remark 'De gebruikte verplaatsbare recipiënten moeten worden meegeteld' most naturally means 'the portable containers in use (employed) are counted', not 'used (spent) cylinders'. The record's title renders it as 'used (gebruikte) cylinders count' and relies on art. 1.1.2 (full and empty both count), which is not quoted. The classification thresholds are unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Translate as 'the portable containers employed are counted' and, if the full-and-empty rule is kept, quote art. 1.1.2.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1a937e271eb4082f070f297",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afccabccf53dbfaff318e710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9be80d4a82f87227ffcdeb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c546f5f657a7bfbdd5f52d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bf3607738fe4984153fafef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22135b35a1b520c65918ddbf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Rubric 17.1.1 and 17.1.2.1 thresholds (300/3000/30,000 l net content; 300/1000/10,000 l water capacity) and classes 3/2/1, the rubric 48 exclusion, the pictogram rule for aerosols and the uncounted connected cylinders match the classification-list row (version from 3 November 2026). Permit status and art. 1.1.2 are bounded in the limitations.",
+      "attestation": {
+        "propositionSha256": "d28eae39320da12e533766bbbc76836e2240fee8326c33581a58915fc1159585",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company storing hazard-labelled spray cans or gas cylinders at its yard or depot in Flanders classifies the store under rubric 17.1.1 or 17.1.2.1."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-71c30487-22c2-4086-82e4-2339fc8739b3",
+      "inputSha256": "ba5de786d2055a5af9a5d9c3c591250ca2fb700f166fc920e50bee7c10d2bf0d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e21032e7b07e260e7fcf2426",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b892241991000950654d89c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1689a88b6f29c81e59dd9e26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e48f22b0de3084651765f6aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0adcb8b15ed6ca001f8d8b6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46adb208ecebe19189faf342",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ca56df3a6398a3304a7be65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fac172d8df1ae2369ddd978",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab132c0997e9674239b698ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd99a164b6849e64b904ca4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42f3e3b4c7c7f730f09585cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fedee67080b277e8e2714c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 5.17.3.3.11 §§ 1-9 (from 1 June 2015) read in full: pressure basis (RD 13 June 1999 for non-expanded gas, NBN D 51-006 for expanded gas), seamless metal and steel pipes, 4x/3x hose burst pressure, 1.5x test with 3 kg/cm2 minimum and yearly retest of liquid-phase draw-off hoses, 20% overpressure margin, asphalt-jute coating, LPG-suitable parts and the signed and dated certificate held for the inspector all match. The existing-store regime (art. 5.17.3.3.1 § 2 with art. 5.17.3.3.17) is stated correctly. The 20%/50% divergence from art. 17 of the RD of 21 October 1968 is recorded as a limitation, not resolved.",
+      "attestation": {
+        "propositionSha256": "ba5de786d2055a5af9a5d9c3c591250ca2fb700f166fc920e50bee7c10d2bf0d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A gas installer (construction trade) that lays LPG pipework for a fixed unrefrigerated propane or butane tank in Flanders issues the § 9 certificate; a company operating such a tank holds it."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-77928660-be24-404a-bd64-61986c2687b2",
+      "inputSha256": "b8fb9039b317e5fa5884de0afec8c88a27fc55a1b24b7e1a5212916012537e29",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Arts. 5.17.3.3.5-5.17.3.3.7 speak of 'de houder' without limiting themselves to the non-LPG tanks of art. 5.17.3.3.4; the title frames the hydraulic test, plate and approval certificate as rules for tanks of gases other than propane and butane only. The record's own limitation says this was not settled, so the statements are correct for the tanks it names but may be under-inclusive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e8", "e11"],
+          "proposedCorrection": "Title the hydraulic test, plate and certificate as rules for fixed tanks of subsection 5.17.3.3, with art. 5.17.3.3.4's code-of-good-practice rule limited to non-LPG gases, or keep the open question explicit in the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0cd32d96f43fa77ac217e2da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a334f56fc28a46f47841e213",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94ccf59f5b38b20a6835877b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d244fbc0b5e7bfa761ad6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4678ae5852dbb869977742f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd7bdf29d1cde1758af8fe6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Arts. 5.17.3.3.4-5.17.3.3.7 (from 1 June 2015) read in full: construction to a code of good practice for the gas, 1.33x hydraulic test rounded up in the expert's presence with no leak or permanent deformation, the constructor's written request to raise the test pressure, the six plate marks and the manhole stamping for buried tanks, and the unambiguous approval certificate match. The existing-store regime via art. 5.17.3.3.1 § 2 and art. 5.17.3.3.17 is stated correctly.",
+      "attestation": {
+        "propositionSha256": "b8fb9039b317e5fa5884de0afec8c88a27fc55a1b24b7e1a5212916012537e29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-77ed87eb-b8d3-45a0-8154-7973da98b7fd",
+      "inputSha256": "bc12aef881ee36993a2c69d62b452e9737e229ce7d9e3832d19220913da02025",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4b225703cc9aa0a4195246c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-307d0f253ad09d6c18eb8e82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8a8efde66e8b64ed8fea2b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98fb1e50655a7731af0e6681",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a383daa339fd38230e5c47cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a89774aaa345979d3f1d4cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dcd4af29147fd4b1b79e701",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4accab79f9006ea2d638f861",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ecd083a4a2928bc193ca3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 4.2.8.3.1 1° and 2° (from 4 October 2014) read in full: the sewer/collector discharge ban, delivery to a public treatment plant, and its right to refuse (part of) a load that then goes to a licensed processor all match. VLAREMA art. 4.1.2, 29° (septic-tank sludge as special waste) and annex 1 rubric 3, note 2 f) (a septic tank belonging to a domestic discharge is not classified) were confirmed in the cited passages. The article does not name its addressee; the actor wording as whoever operates or maintains the installation follows from 'de werking en het onderhoud' and is stated with care.",
+      "attestation": {
+        "propositionSha256": "bc12aef881ee36993a2c69d62b452e9737e229ce7d9e3832d19220913da02025",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-78c9a23a-d09c-4bdf-9ca7-991a8bf25e92",
+      "inputSha256": "25cbd3609d1818c7dc9cec4b46c270824ec306a81c1f453037ae0d489cc57a34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6dcc8da2eb557b61ef05032b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c4111dd0b48a358102b8586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de6622e78f87d177e2373dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e7231f6be7d459387cb735e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3354a2dfe06f314e9676a50d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2bf27b160356dc1da3af6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89317f59c41315858f20f74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714f2221e0e89fdcf5244271",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a13f0d5d316d3e7889767ba3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f809e4d717a0251868026453",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9578bb24cdca5cb7a4eb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86de77c570fa47688dc2326d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Arts. 5.6.1.2.6, 5.6.1.3.3, 5.17.4.2.6 and 5.17.4.3.3 (from 1 January 2025) read in full: construction control under annex 5.17.2, the operator's report for an individually built tank, the prototype-per-model option with a declaration of conformity per series tank, the identification plate on above-ground tanks, and the code of good practice for above-ground dangerous-liquid tanks (5.17.4.3.3 only) all match and are attributed to the right articles.",
+      "attestation": {
+        "propositionSha256": "25cbd3609d1818c7dc9cec4b46c270824ec306a81c1f453037ae0d489cc57a34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-78fc8a2f-1e75-4a4d-801e-4c57e563e830",
+      "inputSha256": "1847ddd8e55cccbf0149b10cb42e127946dff5cf782c1d2a1cea7a67318a12c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e3c10cc98e4a645217a341a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f8b3198ac9d0c083b26ed41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff39ed8846f1a9ed094d5f6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe106e8b12ece199312e89e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76d913b130a59cad16b0a94c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f032c885f5f4c0eaf3a4c3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Annex 5.17.7 points 2.1 and 2.6 (from 1 January 2025) read in full: the >= 70 dB signal at the filling place at the alarm level, the 95% filling degree, the visual signal that may go out only below that degree, the whistle that is not sufficient, the low-battery alarm, the scope rule for systems built from 2025, the old-annex rule for earlier systems, the whistle use until 31 December 2027 with replacement by 1 January 2028, and the private fuel-oil tank derogation until 31 December 2035 all match. The record's note that the passage index labels the annex as art. 6.5.7.2 is consistent with the headings in the text.",
+      "attestation": {
+        "propositionSha256": "1847ddd8e55cccbf0149b10cb42e127946dff5cf782c1d2a1cea7a67318a12c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7a097bd0-d663-42c4-8511-5d5734b0454d",
+      "inputSha256": "ffc24388fe5437e1e9bf9cee829bac4945176feb7c2a2f1cf6978b46eb0648dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f23226341a3f3e74ef99d384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5bef836f6ddc9fc88b4faa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8581e719ec0d3b64d2748f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3c10cc98e4a645217a341a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f8b3198ac9d0c083b26ed41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Annex 5.17.3 point 1 and point 6 (from 1 January 2025) read in full: the continuous monitoring with an acoustic and visual signal perceptible where people are present or supervision is ensured, the exclusion of sight glasses, floats and expansion vessels, the periodic inspection by the experts besides the operator's constant supervision, the battery low-battery alarm, the scope rule for systems built from 2025 with the signal-rule carve-out for older systems, and both replacement deadlines (1 January 2028; private fuel-oil tanks under 5,000 kg: 1 January 2036) all match. The record correctly does not add a built-before-2025 condition to the private-tank derogation, which the text does not state.",
+      "attestation": {
+        "propositionSha256": "ffc24388fe5437e1e9bf9cee829bac4945176feb7c2a2f1cf6978b46eb0648dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-8063039a-f2ca-4cc2-886b-a0a4a5c5e3d1",
+      "inputSha256": "a7a49c74a0084bed0e045f6325545ff636cba8179a0011b46d319cbf40ee33dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The § 3 waiver of tests is bounded by more of the same paragraph and its neighbour than the record shows: § 2 lets a category 3 landfill accept only waste expressly admitted in its environmental permit; § 3 itself bars acceptance where listed waste is so polluted or holds so much other material (metals, asbestos, plastics, chemicals) that it belongs on another landfill class, and requires tests whenever conformity with the inert-waste definition and § 4 cannot be established with certainty. The stated conditions are correct but incomplete.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add conditions: acceptance only within the waste expressly admitted by the permit (§ 2); no acceptance where pollution or admixtures such as asbestos raise the risk to another landfill class; tests whenever conformity is uncertain (§ 3, last paragraphs).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78df56ae8cbab3ad7810676c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a55b4f42e840913999887a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c617678c03d143378034239",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 5.2.4.1.7 § 3 (from 8 April 2024) read in full with § 2 and the start of § 4. The listed construction codes, the selected construction and demolition waste restriction, topsoil/peat/contaminated-site exclusion for 17 05 04, single-stream rule, suspected-contamination rule and the two 'o' exclusions for polluted or hazardously painted buildings all match. Non-construction list entries (10 11 03, 15 01 07, 19 12 05, 20 01 02, 20 02 02) are omitted on purpose and the title does not claim a complete list.",
+      "attestation": {
+        "propositionSha256": "a7a49c74a0084bed0e045f6325545ff636cba8179a0011b46d319cbf40ee33dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-81846585-0f27-4467-9563-a4155a9b50c3",
+      "inputSha256": "c59404122195c7cf4bb8adf6f63d3e7e2769dae38a26fe93951add5b826d42c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-37c76a4ba06c11715c73187b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ed13fd1736cbf05b38eccea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16a52bde0981a8a195860b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8154102f2e0792b192dba9f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 5.2.1.7 §§ 1-2 (from 26 November 2022) and art. 5.2.1.1 § 1 read in full: storage only in the intended area, the permitted quantity with fallback to the application, the dilution ban referring to VLAREMA art. 4.4.2 and the chapter's rubric 2 scope all match. The record leaves classification of a construction depot or mobile crusher open, as it should.",
+      "attestation": {
+        "propositionSha256": "c59404122195c7cf4bb8adf6f63d3e7e2769dae38a26fe93951add5b826d42c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7",
+      "inputSha256": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-febb129f11bede889110a7f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5c6d60db8ebe82314cea22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Annex 1 rubrics 12.1 and 12.2 (block 'Rubriek 10 tot 15.6', from 3 November 2026) read in the cited rows: the solar exception, the mobile generating set and mobile emergency set exception for building, demolition or road works, the < 400 kVA / < 100 hours emergency-generator exception with the operator's hour register, the 50 % counting for < 500 hours, and the mobile site transformer exception all match. The 150 kVA / 150 kW thresholds in the limits match rows 12.1.1 and 12.1.2.",
+      "attestation": {
+        "propositionSha256": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Rubric 12.1 and 12.2 exceptions name generating sets and transformers used for the actual execution of building, demolition or road works, so the record addresses construction contractors directly."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-834e357f-bfd2-480b-9494-36b9d7eb7d9c",
+      "inputSha256": "abd848bf840598974eada243aa3054718aed1b07369a989ba087a1a97b9afa04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Art. 6.2.2.1.2 §§ 3-4 is worded passively and names no addressee; the parenthetical 'and the contractor building its drainage' is an interpretive addition. It is reasonable as a pointer to who carries out the separation, but the legal duty rests on whoever discharges.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e97fbcab68be4500a9040df6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27ddae99831f2ceaf0d166c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fa488ce669974468b0ae124",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fd6eb51f9a03d2f66c0ed78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe5f12546ef3572901e53383",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09787f3f20b4f9d28d51b5c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 6.2.2.1.2 §§ 3-4 (from 8 April 2025) read in full: separation when a separate sewer is (re)laid unless the implementation plan provides otherwise, the existing-building rule (before 1 February 2005 or outside the 2004 regional regulation) limited to cases without pipes under or through the building, and the four-step rainwater priority with the public sewer only when best available techniques allow none of them all match.",
+      "attestation": {
+        "propositionSha256": "abd848bf840598974eada243aa3054718aed1b07369a989ba087a1a97b9afa04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-877bd244-2801-473f-9ea2-90a3044c44db",
+      "inputSha256": "1e9a27df207bf70831e94c03787622abf58f16bcbfb5f6a0d160fd142f568857",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-31eb648680af7e78a60457e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd355f6b8c5aa3b9e6eca6b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfa05101451144b877e58355",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aae6ff484820d53a326d2261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47a5a6205711e214ab9e730b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13fec7f716bb24aa71f305ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3345515c47d45ce2666b30a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a670db8708e3fb17d08efb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a81824dcea2fa57d8d5fe02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Annex 4.4.7.1 heading and final rows plus footnotes, and art. 4.4.7.2.1 (both from 1 October 2019) read: the SC1/SC2/SC3 meanings, the play sand and silver sand rows with their moisture contents and footnote 5 (Lundgren method), and the operator's own classification from 1 January 2014 for deviating or unlisted substances with the category and its reasons kept for the supervisor all match. The record openly limits itself to the rows in this package.",
+      "attestation": {
+        "propositionSha256": "1e9a27df207bf70831e94c03787622abf58f16bcbfb5f6a0d160fd142f568857",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-884aad15-ff50-404b-8458-feae6782ebc2",
+      "inputSha256": "69962d95ff3b17cf1014dec4fa41ce748962ce86693589416bdfca52bc9671da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/conditions",
+          "explanation": "Row 43.1 ends with 'opmerkingen:' and no remark text in the extraction; any remark that bears on how the total nominal thermal input is counted could not be read here. The record's figures and class split match the rows shown.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e10a6638b9145b4ea0bf1c5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-865393b7d344774e52d9f749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1fe4bcb45eb84aa382d5bc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-798f11a8784aabc0e5ac34fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4bee0f9e7e53cc4cea14e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b7a3974f7eb33e52dd0c1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Annex 1 rubric 43 and 43.1 (from 3 November 2026) and the explanatory note to annex 1 read: the waste co-classification remark, the 300/500/2000/5000 kW bands with the industrial-area and fuel conditions, class 1 above 5000 kW with M, B, M2 and A, the capacity summation rule, and the meanings of M, B, M2 and A all match.",
+      "attestation": {
+        "propositionSha256": "69962d95ff3b17cf1014dec4fa41ce748962ce86693589416bdfca52bc9671da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.1,
+      "detail": "run by the remote factory executor at 7eb6418e4a37620e499eb5bd2957c386cd0b8979"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run by the remote factory executor at 7eb6418e4a37620e499eb5bd2957c386cd0b8979"
+    }
+  ],
+  "policyVersion": "2.1.0"
+}

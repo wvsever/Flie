@@ -799,3 +799,72 @@ Proposition [lk-0344dcf5](legal-knowledge/propositions/lk-0344dcf5-87c4-4df9-9f9
 
 **Evidence that closes it** — An amendment of annex 1 of the enforcement decree that names Regulation 2024/573, or a published decision of the enforcement authority or a court on the point.
 
+## Q-2a6b60cd-e758-456e-a6e3-1cd6f2507341
+
+**Public-sector PV exemption: less than 10% or more than 10% below the withdrawal threshold**
+
+**Question** — Under Energiebesluit art. 6.7.10/1, §1, does the later public-sector PV exemption require an annual withdrawal below 10% of the applicable threshold, or below 90% of it? The second paragraph uses both formulations, for eligibility and the start of the exemption respectively; the third paragraph refers back to the former.
+
+**Readings and sources** —
+
+- Strict reading: apply the literal eligibility threshold (less than 10% of the threshold), even if the second sentence sets an earlier start date using a different criterion. At a 100 MWh threshold that means below 10 MWh for eligibility.
+- Harmonized reading: interpret the qualification and start criterion consistently as more than 10% below the applicable threshold (below 90 MWh at a 100 MWh threshold). The private-sector parallel in art. 6.7.5/1 and the public restart average condition support considering this interpretation, but do not amend the published words.
+
+Both formulations appear in the Dutch text of art. 53 of the BVR of 12 December 2025, [Belgian Official Gazette of 29 December 2025, p. 97727](https://emis.vito.be/sites/emis/files/legislation/91/2026/sb291225-2.pdf#page=16) (numac 2025009778), visually checked, and in the current [consolidated Energiebesluit](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=true&id=1019755). Archived source `flemish-energy-decree-2010`, passage `p-fa40354d5502996fdc06b9ba`, version 1536396 from 8 January 2026. Targeted searches did not locate an erratum; absence is not established. See [P1-011 context review](legal-knowledge/research-results/p1-011-context-review-2026-12-12.md#f4--public-pv-later-exemption-wording-major-unresolved-interpretation).
+
+**Status** — Open, recorded 12 December 2026. **Kind** — Internal statutory wording ambiguity with a potentially material scope consequence ([D-047877e9-2593-41f5-8123-bc55b8264a28](decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28)). **Owner** — Each company's administrator with its own advisor; the project keeps the record.
+
+**Flie behaviour** — Documentation only today. The disputed interpretation is *unknown*. Do not silently substitute 90% for 10%, equate the separate initial and later exemptions, or certify an exemption. If a later project slice uses it, show both readings; preserve the company's own unvalidated choice and audit trail without blocking workers or reporting it as legal fact. Synthetic distinguishing case: 50 MWh against a 100 MWh threshold (assuming other conditions met); 10 and 90 MWh are strict-boundary cases.
+
+**Evidence that closes it** — A binding correction, amendment or applicable authoritative adjudication clarifying both the eligibility and start clauses, with dates. Guidance can clarify the practical reading but is not a legislative amendment.
+
+## Q-7813be60-b184-4102-a7b6-1ee366c79831
+
+**ASR scenario 2: annual-reassessment-only employer obligation**
+
+**Question** — Does the first temporary unemployment after 30 September, without an independent Article 133 §1 4° a), b) or c) trigger, require the employer's scenario 2 declaration as a binding statutory duty, or as administrative procedure?
+
+**Readings and sources** — [RD 25 November 1991 arts. 133, 137 and 138bis](https://www.ejustice.just.fgov.be/eli/besluit/1991/11/25/1991013192/justel) distinguish the optional higher-benefit application under d), ex officio filing by the payment institution, and the employer certificate duty expressly covering a), b), c). [RD 24 September 2006 art. 3(a), reproduction of NUMAC 2006202973](https://etaamb.openjustice.be/nl/koninklijk-besluit-van-24-september-2006_n2006202973) deliberately narrowed that cross-reference effective 1 October 2006. [MD 26 November 1991 art. 87](https://www.ejustice.just.fgov.be/eli/arrete/1991/11/26/1992013272/justel) describes the broader application form but does not independently establish an unconditional employer filing trigger. [RVA E21](https://www.rva.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---bouwsector), [T32 (25 August 2026)](https://www.rva.be/burgers/tijdelijke-werkloosheid/hebt-u-recht-op-uitkeringen-tijdelijke-werkloosheid) and [ASR scenario 2 administrative instructions](https://www.socialsecurity.be/employer/instructions/drs/nl/latest/instructions/onemrva/scenario_02/when.html) retain the annual declaration procedure. Archived evidence: RD passages p-4119770423d9dea987d8737e, p-03f9c371ff57b0670446cdde and p-b5bba7cf68e41e6eaae4606b; MD p-deff2d08edc2fe25eacb98e1.
+
+**Status** — Open, 14 December 2026. **Flie behaviour** — Documentation only today. The express a/b/c duty remains established; any wider statutory d)-only duty is unknown. Show the administrative procedure separately, not as legislation and not as an exemption. If implemented later, the company administrator may record its own unvalidated value on advice, with an audit trail; never block a worker, certify compliance or send a filing on the basis of that value alone. See [LR5 reconciliation](legal-knowledge/research-results/lr5-asr-scenario2-reconciliation-2026-12-14.md) and [D-047877e9-2593-41f5-8123-bc55b8264a28](decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28).
+
+**Evidence that closes it** — A binding provision or authoritative adjudication specifically establishing the wider d)-only employer scope; official guidance can clarify practice without changing the statutory default. The original 2006 Gazette copy was not retrieved directly; the consolidated RD confirms the wording.
+
+## Q-ab4dd00a-7b9c-4192-98c2-1c5323720b8a
+
+**Temporary-unemployment application: inclusive 36 calendar months**
+
+**Question** — Is the interruption threshold inclusive at 36 calendar months or strictly more than three years?
+
+**Readings and sources** — [RD 25 November 1991 art. 133 §1 4° a)](https://www.ejustice.just.fgov.be/eli/besluit/1991/11/25/1991013192/justel), archive p-4119770423d9dea987d8737e, requires at least 36 calendar months without receipt of temporary-unemployment benefits. [RVA T32](https://www.rva.be/burgers/tijdelijke-werkloosheid/hebt-u-recht-op-uitkeringen-tijdelijke-werkloosheid) says more than three years; [RVA E21](https://www.rva.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---bouwsector) and [ASR instructions](https://www.socialsecurity.be/employer/instructions/drs/nl/latest/instructions/onemrva/scenario_02/when.html) use at least 36 months. Do not equate absence of unemployment with absence of benefit receipt without establishing the relevant facts.
+
+**Status** — Open, 14 December 2026. **Flie behaviour** — Documentation only today; if implemented, use the binding inclusive threshold as default, show the guidance difference and treat missing benefit history as unknown. The company's own unvalidated choice and audit trail follow D-047877e9-2593-41f5-8123-bc55b8264a28. No worker block or automatic filing. See [LR5 reconciliation](legal-knowledge/research-results/lr5-asr-scenario2-reconciliation-2026-12-14.md).
+
+**Evidence that closes it** — A binding amendment, adjudication or official correction harmonising the threshold, with dates. At 35 calendar months the interruption trigger is false; at 36 it is true, subject to the other statutory facts.
+
+## Q-cb3e216f-f556-4e91-9120-307dd97427e9
+
+**ASR scenario 2: ordinary versus exceptional dossier receipt**
+
+**Question** — Should the general two-month administrative instruction be applied to all benefit applications including Article 133 §1 4° b) or d)?
+
+**Readings and sources** — [MD 26 November 1991 art. 92 §§1–2 and 5](https://www.ejustice.just.fgov.be/eli/arrete/1991/11/26/1992013272/justel), archive p-4433ffbb6664d45953b28a42, prescribes payment-institution filing, ordinary two-month receipt and three years for b) or d); the conditional one-month extension is limited to the specified ordinary periods. [ASR scenario 2 instructions](https://www.socialsecurity.be/employer/instructions/drs/nl/latest/instructions/onemrva/scenario_02/when.html) give the general two-month period without that b/d exception; [RVA T32](https://www.rva.be/burgers/tijdelijke-werkloosheid/hebt-u-recht-op-uitkeringen-tijdelijke-werkloosheid) confirms the 36-month exception. The employer's declaration deadline is a different question; the mixed-trigger priority is not inferred.
+
+**Status** — Open, 14 December 2026. **Flie behaviour** — Documentation only today; if implemented, default to the binding differentiated receipt periods, show the guidance difference, distinguish the payment institution from the employer, and keep mixed-trigger classification unknown where needed. Company values are unvalidated and auditable under D-047877e9-2593-41f5-8123-bc55b8264a28. Never block a worker or treat a receipt deadline as an employer filing deadline. See [LR5 reconciliation](legal-knowledge/research-results/lr5-asr-scenario2-reconciliation-2026-12-14.md).
+
+**Evidence that closes it** — A binding change or authoritative clarification of mixed-trigger precedence, and correction of the general instruction's omitted exception.
+
+## Q-815241d0-7ca9-43fa-af7e-952bc450058d
+
+**Economic unemployment in PC 124: which days count as the four working days of notice**
+
+**Question** — For a full suspension for economic reasons, the notice is given "ten laatste vier werkdagen op voorhand, opdat de schorsing de vijfde dag kan beginnen lopen". Which days are *werkdagen*: Monday to Saturday, or Monday to Friday, and how do public holidays and company closures count?
+
+**Readings and sources** — The royal decree of 30 July 2010, art. 2 (`pc124-economic-unemployment-royal-decree-2010`, Justel numac 2010203718, in force 3 September 2010), defines no working day, nor does art. 51, § 1, of the Employment Contracts Act it executes (`employment-contracts-act-1978`); no other saved instrument defines it for this notice. *Reading 1, guidance:* the RVA's leaflet E21 (`rva-infoblad-e21-construction-economic`, update of 18 March 2025): "De zaterdag wordt beschouwd als een werkdag, de zondag niet. De dag van de kennisgeving is inbegrepen in de termijn" (example: a Monday posting allows a start on Friday). A start on Monday 11 January 2027 gives Wednesday 6 January 2027 as the last notice day. *Reading 2, the stricter ordinary reading, no published source:* Monday to Friday, the notice day included, giving Tuesday 5 January 2027. Neither reading says how public holidays and closures count; Flie leaves them out of both, which never gives a later day.
+
+**Related, documentation only** — (a) Art. 1ter of the royal decree of 14 November 2011 (`rva-communications-royal-decree-2011`, as replaced by the royal decree of 3 February 2014) also uses an undefined *werkdag* for the monthly first-day message; E21 counts every day except Sundays, public holidays, replacement days and bridge days. Sending on the first day itself fits every reading, so Flie leads with it and shows E21's dates labelled; nothing depends on a choice. (b) For the prior communication to the RVA, the Act (art. 51, § 1, third paragraph) says "de dag zelf van de aanplakking of van de individuele kennisgeving", and E21 says "binnen dezelfde termijn als de kennisgeving aan de werknemers"; the Act's day lies within E21's term, so Flie shows the Act's value with E21 beside it.
+
+**Status** — Open, 16 December 2026. **Owner** — Each company's administrator with its own advisor, under [D-047877e9-2593-41f5-8123-bc55b8264a28](decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28). **Flie behaviour** — No legal instrument gives a value, so the default is *unknown*: the economic-unemployment page shows both counts with their sources and says a notice by the earlier day meets both. The administrator may record the count the company applies under Settings, Company choices (migration 0098, [ADR 0064 amendment](adr/0064-economic-unemployment-pc124.md#amendment-part-a-as-built-and-the-notice-count-16-december-2026), [ADR 0045 amendment](adr/0045-company-choices.md#amendment-the-notice-count-of-economic-unemployment-16-december-2026)), with the kind of adviser where given; the save is audited, the value is shown as the company's own and unvalidated beside the other count, refuses nothing and is sent nowhere. An RVA answer would be recorded as a further reading and would not change the default.
+
+**Evidence that closes it** — A legal instrument in force that defines the working days of this notice (an amendment of the royal decree of 30 July 2010 or of art. 51), with its effective date.
+

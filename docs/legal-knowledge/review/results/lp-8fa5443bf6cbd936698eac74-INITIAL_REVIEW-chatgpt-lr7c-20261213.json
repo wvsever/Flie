@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8fa5443bf6cbd936698eac74",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-20261213"
+  },
+  "baseCommit": "1010f6d86f5121ce6b42cfc43b64b69c545d7df8",
+  "startedAt": "2026-12-13T12:34:10Z",
+  "completedAt": "2026-12-13T12:34:28Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    }
+  ],
+  "assigned": [
+    "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+    "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+      "inputSha256": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "evidenceIds": ["e2"],
+          "explanation": "Article 38 expressly limited the relevant activities to those falling within the scope of the construction joint committee from 1 January 2008 through 31 May 2009, by derogation from Article 1. Original and consolidated texts agree. The time-limited provision is spent, not the current definition of covered works.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Confirm original rejection for current actionable retrieval; preserve as historical context, do not classify the historic wording as false.",
+          "resolutionEvidence": ["p-5389eafb9fed0852c2824c93", "p-e7c80fe78423304a83701d7e"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The scope turns on activities falling within PC 124, not merely an employer's registration in that committee. The historical parent statute and complete PC 124 activity boundaries have not been independently reconstructed; avoid any claim of exhaustive historical scenario applicability.",
+          "missingSource": "Contemporaneous Article 30bis §7, Article 1 and complete PC 124 scope as applicable in 2008–2009.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Retain as a bounded historical proposition; full historical applicability remains unknown.",
+          "resolutionEvidence": [
+            "p-5389eafb9fed0852c2824c93",
+            "p-e7c80fe78423304a83701d7e",
+            "p-78f66be892dbd91170cfacaf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7c80fe78423304a83701d7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b10b1b65eda8deb8a7c67144",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete contemporaneous Article 30bis §7, Article 1 and PC 124 activity boundaries."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent GPT-6.2 reassessment, non-blind because prior legacy decision was read. Archived Gazette and consolidated passages checked against Refli https://refli.be/nl/lex/2007003609 and Gazette reproduction https://etaamb.openjustice.be/nl/koninklijk-besluit-van-27-december-2007_n2007003609. Official live Justel URL unavailable in web retrieval. Historical core claim supported, current applicability expired; retain contextual knowledge. No formal approval."
+    },
+    {
+      "propositionId": "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+      "inputSha256": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "evidenceIds": ["e3", "e4"],
+          "explanation": "Article 39 was a one-off catch-up declaration before 1 August 2009, for written agreements dated before 1 June 2009 not declarable under Article 38 and works not completed before 1 October 2009. Original and consolidated texts agree. The deadline is spent, not a current obligation.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Confirm original rejection for current actionable retrieval; preserve as historical context, do not classify the historic wording as false.",
+          "resolutionEvidence": ["p-78f66be892dbd91170cfacaf", "p-b10b1b65eda8deb8a7c67144"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "The historical actor and deadline are stated accurately. Article 30 supplies the reporting method and completion-date definition, Article 31 the threshold, and Article 38 the transitional scope. The proposition is not a self-contained reconstruction of the entire historical reporting regime.",
+          "missingSource": "Contemporaneous full Article 30bis §7 and historical scope of Article 1, plus full historical exception chain.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Retain as a bounded historical proposition; full historical applicability remains unknown.",
+          "resolutionEvidence": [
+            "p-5389eafb9fed0852c2824c93",
+            "p-78f66be892dbd91170cfacaf",
+            "p-3d00096320c87b5e785840f7",
+            "p-2700ad5265b9272c50cc0d99"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b10b1b65eda8deb8a7c67144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c80fe78423304a83701d7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d00096320c87b5e785840f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2700ad5265b9272c50cc0d99",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete contemporaneous Article 30bis §7, Article 1 and historical exception chain."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent GPT-6.2 reassessment, non-blind because prior legacy decision was read. Archived Gazette and consolidated passages checked against Refli https://refli.be/nl/lex/2007003609 and Gazette reproduction https://etaamb.openjustice.be/nl/koninklijk-besluit-van-27-december-2007_n2007003609. Official live Justel URL unavailable in web retrieval. Historical core claim supported, current applicability expired; retain contextual knowledge. No formal approval."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "OTHER",
+      "command": "Review factory source.passages response fr-6a24c1b0-2026-4d13-8c70-000000000063 against published original and consolidated text",
+      "result": "PASS",
+      "detail": "Historical wording and expiry of the specified 2009 transitional deadlines checked. No claim of exhaustive historical applicability."
+    }
+  ],
+  "notes": "LR7-C additional independent research; retain historical restrictions and existing gates."
+}

@@ -50,7 +50,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: python3 .github/scripts/ci-retry.py -- npm ci
       - run: npm run build -w frontend
       - name: Write the deployment configuration
         run: node scripts/render-wrangler-config.ts staging
@@ -86,11 +86,11 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Require CI on the requested revision
+      - name: Require full CI on the requested revision
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '[.check_runs[] | select(.name == "Lint, test, build, smoke and browser tests")][0].conclusion // "missing"')
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '[.check_runs[] | select(.app.id == 15368 and .conclusion == "success" and (.check_suite.id | type) == "number")] | group_by(.check_suite.id) | if any(.[]; (map(.name) | index("Lint, test, build, smoke and browser tests") != null) and (map(.name) | index("Static and repository checks") != null) and (map(.name) | index("Build, smoke and operational rehearsals") != null)) then "success" else "missing" end')
           test "$conclusion" = success
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -99,7 +99,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: python3 .github/scripts/ci-retry.py -- npm ci
       - run: npm run build -w frontend
       - name: Check Cloudflare demo quota budget
         id: budget
@@ -150,7 +150,7 @@ jobs:
           DEMO_RELEASE_SHA: ${{ github.sha }}
       - name: Install Chromium for live demo tests
         if: vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off' && steps.budget.outputs.smoke == 'true'
-        run: npx playwright install --with-deps --only-shell chromium
+        run: bash .github/scripts/install-chromium.sh --only-shell
       - name: Test hosted demo as each persona
         if: vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off' && steps.budget.outputs.smoke == 'true'
         run: npx playwright test -c playwright.live.config.ts
@@ -182,7 +182,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: python3 .github/scripts/ci-retry.py -- npm ci
       - run: npm run build -w frontend
       - name: Write the deployment configuration
         run: node scripts/render-wrangler-config.ts production

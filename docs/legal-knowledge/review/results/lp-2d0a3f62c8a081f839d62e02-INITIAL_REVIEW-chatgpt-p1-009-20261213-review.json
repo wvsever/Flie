@@ -1,0 +1,299 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2d0a3f62c8a081f839d62e02",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-009-20261213-review"
+  },
+  "baseCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+  "startedAt": "2026-12-14T08:41:00Z",
+  "completedAt": "2026-12-14T12:25:39Z",
+  "assigned": [
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001",
+      "inputSha256": "37a4727f174a9525ae1c301213954f1dac892cc1fe26835154fc63e7c9184c0b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The operative claim has no structured scope condition. Annex 5/1 point 1 limits it to buildings under Annexes 2/1, 3/1 and 4/1; Article 1 concerns new buildings and extension portions, with Article 2 also providing a later-standard equivalence route. Generic limitations do not establish applicability for a particular permit regime.",
+          "proposedCorrection": "Cite point 1 and Article 1, encode the scope as an evidence-backed condition and explicitly reserve applicable permit/exclusion and Article 2 checks.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "evidenceIds": ["e1"],
+          "explanation": "The 10% limit is correctly translated in action but absent from structured quantities; the denominator is each individual visible wall, ceiling or floor, not the combined room surface.",
+          "proposedCorrection": "Preserve the per-surface denominator in a structured quantity.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing cited claim inspected; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Full building-category exclusions and permit-specific annex applicability are not established for a particular project; no project compliance approval.",
+        "Complete referenced technical standards and authoritative visual tables/figures not exhaustively assessed."
+      ],
+      "notes": "Construction-relevant building design reference, conditionally applicable to the project; substantive findings remain open. No PASS or applicability attestation."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002",
+      "inputSha256": "f50b84d2b0e22f0a038cc0a6589f3d0e60810fb94cb6604f6ada20aaac83659b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The operative claim has no structured scope condition. Annex 5/1 point 1 limits it to buildings under Annexes 2/1, 3/1 and 4/1; Article 1 concerns new buildings and extension portions, with Article 2 also providing a later-standard equivalence route. Generic limitations do not establish applicability for a particular permit regime.",
+          "proposedCorrection": "Cite point 1 and Article 1, encode the scope as an evidence-backed condition and explicitly reserve applicable permit/exclusion and Article 2 checks.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "The conditional E30 exception is correctly present in prose but absent from the exceptions array. It applies only when each subdivided volume's horizontal projection fits in a square of side at most 10 m.",
+          "proposedCorrection": "Separate the obligation and its evidence-backed geometric exception.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing cited claim inspected; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Full building-category exclusions and permit-specific annex applicability are not established for a particular project; no project compliance approval.",
+        "Complete referenced technical standards and authoritative visual tables/figures not exhaustively assessed."
+      ],
+      "notes": "Construction-relevant building design reference, conditionally applicable to the project; substantive findings remain open. No PASS or applicability attestation."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003",
+      "inputSha256": "4b3cf799ea508e3fdfaee80ac8ce431e5055d5e09b33ca81c339ab132b819318",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The operative claim has no structured scope condition. Annex 5/1 point 1 limits it to buildings under Annexes 2/1, 3/1 and 4/1; Article 1 concerns new buildings and extension portions, with Article 2 also providing a later-standard equivalence route. Generic limitations do not establish applicability for a particular permit regime.",
+          "proposedCorrection": "Cite point 1 and Article 1, encode the scope as an evidence-backed condition and explicitly reserve applicable permit/exclusion and Article 2 checks.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The limitation describes the point 6.2 testing alternative without expressly requiring corresponding performance criteria; the pre-1-July-2022 alternative in point 6.4 is conditional on cladding classes and the bounded 5% exemption, not date alone.",
+          "proposedCorrection": "Encode both alternatives with original evidence; point 6.2 requires eligible test plus performance criteria, point 6.4 requires the date and the building-height-specific cladding requirements. Keep Table V and section 6.3 dependencies explicit; do not generalize to all facades.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing cited claim inspected; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Full building-category exclusions and permit-specific annex applicability are not established for a particular project; no project compliance approval.",
+        "Complete referenced technical standards and authoritative visual tables/figures not exhaustively assessed."
+      ],
+      "notes": "Construction-relevant building design reference, conditionally applicable to the project; substantive findings remain open. No PASS or applicability attestation."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004",
+      "inputSha256": "d047a04cefbb34e1687532c12cd9eb8829e0eaa9ecbb5ac465df58ebb058e785",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The operative claim has no structured scope condition. Annex 5/1 point 1 limits it to buildings under Annexes 2/1, 3/1 and 4/1; Article 1 concerns new buildings and extension portions, with Article 2 also providing a later-standard equivalence route. Generic limitations do not establish applicability for a particular permit regime.",
+          "proposedCorrection": "Cite point 1 and Article 1, encode the scope as an evidence-backed condition and explicitly reserve applicable permit/exclusion and Article 2 checks.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The footnote (5) exemption is from Table V requirements, not other fire-safety obligations or the distinct footnote (6) exception for doors and other elements.",
+          "proposedCorrection": "Make the limitation explicit in the operative claim.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Existing cited claim inspected; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope, definition or exception context inspected."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Full building-category exclusions and permit-specific annex applicability are not established for a particular project; no project compliance approval.",
+        "Complete referenced technical standards and authoritative visual tables/figures not exhaustively assessed."
+      ],
+      "notes": "Construction-relevant building design reference, conditionally applicable to the project; substantive findings remain open. No PASS or applicability attestation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "notes": "Independent initial substantive assessment of the four unchanged digests; later consulted historical formal review notes. No blind PASS or formal approval claimed. Candidate revisions submitted separately for read-only validation only."
+}

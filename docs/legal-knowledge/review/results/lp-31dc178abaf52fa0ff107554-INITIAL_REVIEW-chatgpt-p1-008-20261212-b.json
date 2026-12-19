@@ -1,0 +1,316 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-31dc178abaf52fa0ff107554",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-008-20261212-b"
+  },
+  "baseCommit": "e552acefc0180fd016f28578832e5acfb60abab7",
+  "startedAt": "2026-12-15T14:52:00Z",
+  "completedAt": "2026-12-15T14:55:42Z",
+  "assigned": [
+    "lk-0c129510-b685-4d54-bd99-046fb6dbce6a",
+    "lk-272f6b8c-fb0e-49db-98bb-3d47950cb091",
+    "lk-2abf39a1-6a24-4882-acee-d232f47e28b6",
+    "lk-32c087e1-4fa2-43e8-912d-ad5c696170e1",
+    "lk-5eceb366-1c86-4584-b193-6185e497f7e6",
+    "lk-b69d8a60-91d3-4c56-bbcd-4b8ee50f6d41",
+    "lk-d4dce6c7-ad85-4fc7-aafc-02c61f10ab89",
+    "lk-d82348fa-c3a5-47bc-a82a-2116a7ce538b",
+    "lk-f52c9128-6e8d-4c45-8847-1da915c0bb01",
+    "lk-f52c9128-6e8d-4c45-8847-1da915c0bb02"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c129510-b685-4d54-bd99-046fb6dbce6a",
+      "inputSha256": "17caee2f1d45d3ce5f7bebf771ae1d8bf0988b28a8f5fa2d42213f63398c5e98",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "National authorization is limited to specified activities and territory; training alone is insufficient.",
+          "proposedCorrection": "Explicitly bind professional user definition, recognized certificate or other national recognition, point 3 territorial scope; verify Belgian derogation before any permission.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-877766a5e384e0be0e108368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fe7ddde8f96b244b6412dec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Archived original and relevant adjoining paragraphs read during prior assessment; checked unchanged digests and current evidence. Earlier review status visible, not blind.",
+      "unreadSources": ["Belgian national authorization under entry 59(2) not established."]
+    },
+    {
+      "propositionId": "lk-272f6b8c-fb0e-49db-98bb-3d47950cb091",
+      "inputSha256": "93f8e6d5806ba7ec6fac80560086ad206034b8c977471bd6ddf13586619f5e4e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Core threshold and exception are correct; legally prescribed demonstration method is left as a reference only.",
+          "proposedCorrection": "Bind point 4 requirement to the approved CEN method, without asserting the complete standard or product compliance.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2bc2a893a5cdad158f2fcfe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Archived original and relevant adjoining paragraphs read during prior assessment; checked unchanged digests and current evidence. Earlier review status visible, not blind.",
+      "unreadSources": ["Full referenced CEN standard not retrieved."]
+    },
+    {
+      "propositionId": "lk-2abf39a1-6a24-4882-acee-d232f47e28b6",
+      "inputSha256": "164fefaa2ec279ef7eaa78acd40009982627e4303eca958101ba5ce4c1714aeb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c64b487f6aa3e2dfa6dba707",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Archived original and relevant adjoining paragraphs read during prior assessment; checked unchanged digests and current evidence. Earlier review status visible, not blind.",
+      "attestation": {
+        "propositionSha256": "164fefaa2ec279ef7eaa78acd40009982627e4303eca958101ba5ce4c1714aeb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Entry 60 precisely covers supplying or using acrylamide as a substance or constituent of mixtures at or above 0.1% by weight for grouting after 5 November 2012. Applies conditionally to Belgian construction grouting, not to all acrylic products. Archive and authentic amending Regulation (EU) 366/2011 concur: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32011R0366.",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-32c087e1-4fa2-43e8-912d-ad5c696170e1",
+      "inputSha256": "3976f221e89159ba3d2bb527cc133da09cbf025aa0d8fda3bcf67b83962350fb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Only one of ten exceptions captured; chemical identities and material denominator require full context.",
+          "proposedCorrection": "Identify four phthalates and individual/aggregate limit by plasticised material; represent all point 4 exceptions; link existing definition records. Do not equate professional construction with industrial-only use.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1ae219f6e8f5d7819f9ff20",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Archived original and relevant adjoining paragraphs read during prior assessment; checked unchanged digests and current evidence. Earlier review status visible, not blind."
+    },
+    {
+      "propositionId": "lk-5eceb366-1c86-4584-b193-6185e497f7e6",
+      "inputSha256": "2e1c8e261d5a0a0a32d9bc0eaf524325f8644728a8a7e73de95f1c7504d2699f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Date alone is correct but point 1 and scope conditions are insufficiently connected.",
+          "proposedCorrection": "Link synthetic polymer microparticle definition, point 1 as-such/mixture scope and exceptions; clarify point 16 does not grandfather point 6 uses; no installed-field removal deadline.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e33c728e8a70ef1a66119cc8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Archived original and relevant adjoining paragraphs read during prior assessment; checked unchanged digests and current evidence. Earlier review status visible, not blind."
+    },
+    {
+      "propositionId": "lk-b69d8a60-91d3-4c56-bbcd-4b8ee50f6d41",
+      "inputSha256": "718fda5f8775fdef4ecaed9ac3f19009131ea500375bfb105e8e79bd492bc2a1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Action is broader than minimum dimensions, with applicable labelling scope and placement exceptions only referenced.",
+          "proposedCorrection": "Narrow action to label dimensions where legally required; link entry 6(3) and Appendix 7 placement/small-component exceptions. Do not infer marketing permission.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-11d6848d4380a24be99c45ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0af1664dffb62965cb24ed4f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Archived original and relevant adjoining paragraphs read during prior assessment; checked unchanged digests and current evidence. Earlier review status visible, not blind."
+    },
+    {
+      "propositionId": "lk-d4dce6c7-ad85-4fc7-aafc-02c61f10ab89",
+      "inputSha256": "7665be2ae37d13b17ba62f5cea525e94ff08c09f0a0a22dd3f157c22d160a08a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Historical foam derogation omits the four statutory conditions.",
+          "proposedCorrection": "Represent training/testing limitations, containment and stock management under POPs Art 5; retain expiration on 4 July 2025 and no current permission.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-764b50121dafc3ed5ad913f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Archived original and relevant adjoining paragraphs read during prior assessment; checked unchanged digests and current evidence. Earlier review status visible, not blind."
+    },
+    {
+      "propositionId": "lk-d82348fa-c3a5-47bc-a82a-2116a7ce538b",
+      "inputSha256": "9ffd662b85946017090b3f93e393c196fa1fd53d0f3e0ff25112c3c3c0947bec",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "Note N is a classification qualification for assigned table entries, not a standalone contractor duty.",
+          "proposedCorrection": "Bind complete CLP note and particular table assignment; retain contextual procurement/SDS relevance, complete refining history and noncarcinogenic starting substance, no automatic qualification.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8cca7611dc25f0337878d39b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Archived original and relevant adjoining paragraphs read during prior assessment; checked unchanged digests and current evidence. Earlier review status visible, not blind.",
+      "unreadSources": [
+        "Complete current CLP Annex VI Part 1 and particular substance assignments not independently retrieved."
+      ]
+    },
+    {
+      "propositionId": "lk-f52c9128-6e8d-4c45-8847-1da915c0bb01",
+      "inputSha256": "17f90506ec82d9fe74d5ba31f0f07dd39bf0d2d8d6dcc10568e297bfc6159488",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "General future restriction omits materially relevant exclusions and transitional provisions in points 3–7.",
+          "proposedCorrection": "Represent full statutory exceptions and temporal scope; link existing prior-market derogation. Regulation 2026/859 in force since 11 May 2026, general application after 10 May 2027.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eed0b9c2e83f3cc98f37b5e9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Archived original and relevant adjoining paragraphs read during prior assessment; checked unchanged digests and current evidence. Earlier review status visible, not blind."
+    },
+    {
+      "propositionId": "lk-f52c9128-6e8d-4c45-8847-1da915c0bb02",
+      "inputSha256": "b58ec5af73e2778fbb36d8f9f9424d83a230ceb322eb0f2ec2a4ef266c0058df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eed0b9c2e83f3cc98f37b5e9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Archived original and relevant adjoining paragraphs read during prior assessment; checked unchanged digests and current evidence. Earlier review status visible, not blind.",
+      "attestation": {
+        "propositionSha256": "b58ec5af73e2778fbb36d8f9f9424d83a230ceb322eb0f2ec2a4ef266c0058df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The narrowly scoped point 7 exception applies to articles placed on the Union market before 11 May 2027; placement rather than manufacture date, and only point 1. Conditional relevance to Belgian procurement with documented prior market placement; future general restriction and no present product authorization. Authentic Regulation (EU) 2026/859 corroborates archive: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32026R0859.",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at e552acefc0180fd016f28578832e5acfb60abab7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at e552acefc0180fd016f28578832e5acfb60abab7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.5
+    }
+  ],
+  "notes": "Recovered expired claim 238 under fence 271. Rechecked all ten unchanged digests and verified primary amending acts for the two narrow PASS records. Eight correction dispositions. Prior findings documented in issue #39 comment 7730456313. No self-review or final readiness assertion."
+}

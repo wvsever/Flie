@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6755aedb0c0e160c36c9bfa6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w11fin-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c2345a30455c1a03a68e82f174362917abd4e3c6",
+  "startedAt": "2026-12-15T21:46:44Z",
+  "completedAt": "2026-12-15T21:49:28Z",
+  "assigned": ["lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd"],
+  "items": [
+    {
+      "propositionId": "lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd",
+      "inputSha256": "534bb3f906dc14b97082503c789723d396aea81f7f074f5435173bb8781d566f",
+      "outputSha256": "80c30e7f00367d539987c7dc3f86f2d77bac251545c4bca40bea243494fc41d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/5",
+          "explanation": "[run-lr5-opus-fullctx-w11fin-a f1] The new binding-basis condition says the employer obligations borne by the user include 'delivering to the workers a registration means (art. 31sexies, § 2)'. The cited passage p-8e9bd7ac6be1801242e271d9 itself contains a last paragraph of § 2, added by art. 127, 3° of the Programme Act of 30 May 2026 (Justel marker [3], in force 1 January 2027 per art. 129 and art. 8 of the royal decree of 16 September 2026): where the registration means used on the site is the social security online application, every person presenting on the site must, in derogation from the preceding paragraphs, have a registration means of their own. From 1 January 2027 a user undertaking relying on Checkinatwork/the online application therefore no longer bears a statutory duty to supply the agency worker's registration means, contrary to the condition and to RSZ's guidance quoted in condition 3 (which the record presents without noting that it diverges from the law in force from that date). Missing derogation in the very passage cited; a company would act on the stated duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Add to condition 5: 'From 1 January 2027 (Programme Act of 30 May 2026, art. 127, 3°; art. 129; royal decree of 16 September 2026, art. 8), where the registration means used on the site is the social security online application, every person presenting on the site must have a registration means of their own, in derogation from the employer's (and therefore the user's) duty to deliver it.' Quote the paragraph 'Wanneer het registratiemiddel dat op de bouwplaats wordt gebruikt de onlineapplicatie van de sociale zekerheid is, ...' from p-8e9bd7ac6be1801242e271d9 with its [3] footnote; note in condition 3 that RSZ's statement that the user must make the registration means available is guidance that, for the online application, differs from the law from 1 January 2027; link lk-47f4364c-db3f-4846-b262-8988321a843c.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 31sexies, § 2, last paragraph (p-8e9bd7ac6be1801242e271d9, marker [3], Programme Act of 30 May 2026 art. 127, 3°; in force 1 January 2027 per art. 129 and royal decree of 16 September 2026 art. 8) requires each person to have their own registration means where the social security online application is used, in derogation from the employer's delivery duty. Added exception with quote e17 and dates e20/e21; binding-basis condition now states the delivery duty is subject to it; the RSZ-guidance condition shows the law-in-force reading as the default and RSZ's statement as guidance that differs on that point (D-047877e9). Cross-reference to lk-47f4364c and lk-2551526e added in the limitation.",
+          "resolutionEvidence": [
+            "e17",
+            "e20",
+            "e21",
+            "p-8e9bd7ac6be1801242e271d9",
+            "p-28c919c227d4b4a905e3c395",
+            "p-47597634d45b168bbc6e784a",
+            "p-58a882a36626cf89fd8e3060"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[run-lr5-opus-fullctx-w11fin-a f2] The limitation says art. 19 of the Act of 24 July 1987 on temporary work is not archived and was not read. It is archived (temporary-work-act-1987, Art. 19, p-fc06f506f0299ed63b7d6473): during the assignment the user is responsible for applying the provisions on regulation and protection of work at the workplace, including health and safety of workers. Stale limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Replace the limitation's statement on art. 19 with a short summary of the archived art. 19, first and second paragraphs (temporary-work-act-1987, p-fc06f506f0299ed63b7d6473), keeping the implementing royal decrees as not read.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Art. 19 is archived (temporary-work-act-1987, p-fc06f506f0299ed63b7d6473); stale limitation replaced with a summary and quote e23; royal decrees under its third paragraph stay not read.",
+          "resolutionEvidence": ["e23", "p-fc06f506f0299ed63b7d6473"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/5",
+          "explanation": "[run-lr5-opus-fullctx-w11fin-b f1] The binding-basis condition added on 2026-12-15 says that the employer obligations the user bears under art. 31octies include delivering a registration means to the workers (art. 31sexies, § 2). It leaves out the last paragraph of that same § 2, inserted by art. 127, 3° of the Programme Act of 30 May 2026 and in force on 1 January 2027 (RD of 16 September 2026, art. 8): where the registration means used on the site is the social security online application, every person presenting on the site must, in derogation from the preceding paragraphs, have a registration means of their own. That is exactly the Checkinatwork / Check in and out at work regime this record is about. Its guidance claims also describe the 2027 regime. So for an agency worker registering through the online application, the law does not put a duty to deliver the means on the employer, and so not on the user via art. 31octies. The record presents the law as matching RSZ's statement that the user must make the registration means available (e4, e5). It does not record that from 1 January 2027 the binding text differs from that guidance. It also leaves out that art. 31sexies, § 1 changes on that date from 'immediately and daily' to registration at each arrival and departure (Programme Act art. 127, 1° and 2°). A user undertaking would wrongly conclude that it has a statutory duty to supply the means, sanctioned under SPC art. 132, 11°. It would also miss the conflict between the guidance and the law.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e13"],
+          "proposedCorrection": "In the binding-basis condition, add: 'From 1 January 2027 (Programme Act of 30 May 2026, art. 127, 3°; royal decree of 16 September 2026, art. 8), where the registration means used on the site is the social security online application, every person presenting on the site must, in derogation from the preceding paragraphs of § 2, have a registration means of their own; in that case the employer's delivery duty, and with it the user's under art. 31octies, does not apply. From that date § 1 requires registration at each arrival and departure instead of immediately and daily.' Quote the new paragraph from welfare-act-1996 p-8e9bd7ac6be1801242e271d9 and its footnote (3). Add a limitation stating that RSZ's statement that the user must make the registration means available (e4, e5) is guidance and differs from that derogation. Record it as an authority conflict under D-047877e9, with the law as the default. Cross-link lk-2551526e-3b3f-4686-8dfe-486144fecdae, which already states the derogation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified as for a-f1. Additionally, art. 127, 1° and 2° of the Programme Act (e18, e19) replace 'immediately and daily' with registration at each arrival and departure from 1 January 2027; this is now in the binding-basis condition and a timing claim, which also notes that Justel's consolidated § 1 shows only the deletion. RSZ's statement (e4, e5) is kept as guidance and marked as differing from the law in force from that date, with the law as the default reading.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "p-8e9bd7ac6be1801242e271d9",
+            "p-28c919c227d4b4a905e3c395"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "[run-lr5-opus-fullctx-w11fin-b f2] The binding basis refers to 'construction sites within art. 31bis' without stating the scope: the section applies only to the persons of art. 31bis, § 1 and to sites where the total amount of the works excluding VAT is EUR 500,000 or more (art. 31bis, § 2). RSZ's own employer page gives the same EUR 500,000 figure for the 2027 regime. With an unconditional action ('must declare the temporary agency worker's presence'), a reader could apply it to every site.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "State in the binding-basis condition that the section, and so the user's duty, applies only on temporary or mobile construction sites where works with a total amount of EUR 500,000 or more excluding VAT are carried out (welfare-act-1996 art. 31bis, § 2, p-d03fc06e3dd6188a0260f476), and give a negative scenario: an agency worker on a site below that amount.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Scope added from art. 31bis, § 1 and § 2 (p-d03fc06e3dd6188a0260f476, quote e22): persons of § 1 only, sites with works of EUR 500,000 or more excluding VAT; negative scenario (agency worker on a site below that amount) added in the exception claim.",
+          "resolutionEvidence": ["e22", "p-d03fc06e3dd6188a0260f476"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08e7192b9c52777d0f568d10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees under art. 19, third paragraph, of the Act of 24 July 1987 (not archived)",
+        "Wording of art. 31sexies, § 3 before its repeal on 1 January 2027 (not in the saved consolidation)"
+      ],
+      "notes": "Added the 2027 online-application derogation of art. 31sexies, § 2 as an exception, the 2027 § 1 wording as timing, the art. 31bis scope and threshold, and marked RSZ's user-supplies-the-means statement as guidance differing from the law from 1 January 2027 (law as default, D-047877e9). Fixed the stale art. 19 limitation. Review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

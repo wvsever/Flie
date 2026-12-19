@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9d5ec1f3-35f4-48a3-8421-093d6c7f3b03",
   "kind": "definition",
   "title": "Public procurement in the special sectors, fixed and conditional parts and extensions (Public Procurement Act of 17 June 2016, art. 135): a contracting entity may award a contract with fixed and conditional parts and is bound only by the fixed parts; each conditional part is executed only on the entity's decision notified to the contractor as set in the initial contract documents; extensions must be set in those documents and the total term including extensions should generally not exceed eight years",
@@ -96,16 +96,16 @@
     "The article sits in title 3 (public procurement in the special sectors: entities in water, energy, transport and postal services, called 'aanbestedende entiteit'). Whether a given client falls under title 3 or under title 2 (classic sectors, contracting authorities) was not checked, its title 2 counterpart, art. 57 (passage p-94fedc8845b0b4ffbf8cc5b8), differs: the contracting authority must show the need and the total term is generally limited to four years; it is proposed separately.",
     "'Over het algemeen' (generally) leaves room for longer terms; the cases were not researched. The King may set detailed rules (not read).",
     "For Flie: a public project could record fixed and conditional parts separately and plan only the fixed parts until the office records the entity's decision on a conditional part; Flie must not infer that decision.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16: split into lk-ef01f884-4918-4447-8d44-9046bfe80aad (art. 135, first paragraph, fixed and conditional parts) and lk-12095de6-522d-4ead-8d42-1c4787b0e494 (art. 135, second paragraph, extension clauses and the general eight-year term), each with the value exclusion below EUR 30,000 (arts. 94 and 162); this record keeps its original meaning and history and is no longer the record to cite."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "43928bea7a394e501486c207f43f7ef085c2a008e6635d8c3b76aac1d45cd597",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 135 of the Public Procurement Act supports fixed and conditional parts, the notified decision, extensions and the general eight-year limit in the special sectors. It tells a contractor which parts are ordered work."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the conditional-parts rule of art. 135, first paragraph, with the separate extension-clause rule of the second paragraph; blind Opus initial reviews (run-lr5-opus-w10-c4d4-a and -b, package lp-c4d4dec00fbab84b0b6a36f6) asked for a split and for the value exclusion below EUR 30,000. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-ef01f884-4918-4447-8d44-9046bfe80aad",
+      "lk-12095de6-522d-4ead-8d42-1c4787b0e494"
+    ]
   }
 }

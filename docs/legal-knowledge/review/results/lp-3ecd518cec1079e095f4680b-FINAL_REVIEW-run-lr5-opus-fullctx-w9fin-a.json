@@ -1,0 +1,764 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3ecd518cec1079e095f4680b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w9fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3253ec4b140f477c333893be47ece718572cf7e1",
+  "startedAt": "2026-12-15T21:03:43Z",
+  "completedAt": "2026-12-15T21:06:32Z",
+  "assigned": [
+    "lk-06028ed3-7348-42f0-bd77-b0923562beae",
+    "lk-109ac083-a305-425a-a366-743a8d0f4081",
+    "lk-47edbfc0-1d51-4b51-b3fe-927e7eb56f46",
+    "lk-506b6c2c-6180-44c1-8489-fe60bf28ba48",
+    "lk-946a6365-1058-49c3-a086-cb79f17fd260",
+    "lk-af0174e9-e412-49cc-bb8d-41705be70fb7",
+    "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+    "lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06028ed3-7348-42f0-bd77-b0923562beae",
+      "inputSha256": "8c72a64b366778df36e87af2a003cdcf6f1e50d80da24cc211eacfacaf483415",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cebba5999f63dc7685530551",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca632064e5bb74c69b6c0a08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e4f74aed70f9648d39a63fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16aaadc30bee52ba9498429c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff1f1a1f2a6fde50ff2afe7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0065a3f980542b43018764e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-102bdf1dc17fe68004e82955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-842421425a0e4778b6b320ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e94d5a7664ada31b0b6e733",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aaea1793d1ceff5b9e7040eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-688ed51529c9f329a84313f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31eac5397b0fc4067c503a82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aac54a04598046209726d291",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f4073c25848411909a54235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b49bfcde410fed8c4c81433",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45f80c78add78a1c55a4c5f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f63c3d2d75aa830d973c33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-290442e3a81537f9bd75e0da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9672f24ca24cef99a7a281ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8c72a64b366778df36e87af2a003cdcf6f1e50d80da24cc211eacfacaf483415",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CAO 68 is a generally binding NLC agreement applying to every private employer in Belgium, including construction companies that use site or depot cameras.",
+        "blind": true
+      },
+      "notes": "Arts. 2-3 and RD art. 1 match the archived Justel and NLC texts. The corrected camera-act limitation is accurate against the archived Justel text: art. 3, second paragraph, 2° excludes workplace cameras for the four CAO 68 purposes, and art. 3/1 (inserted by the Act of 21 March 2018, in force 25 May 2018) applies both regimes to multi-purpose cameras, with the camera act prevailing on conflict. No new error."
+    },
+    {
+      "propositionId": "lk-109ac083-a305-425a-a366-743a8d0f4081",
+      "inputSha256": "196dcf0a447856d2278a4989d1cc5922e834eae3674d7c0dd4aeaba64e5cb40a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'the PC 149 subcommittees', but art. 1 § 2, 4° of the decree names only art. 1, 1) of the royal decree of 13 March 1985, which is the joint subcommittee for electricians, installation and distribution (PSC 149.01). The preamble also cites only PSC 149.01's advice. The coachwork, precious-metals and metal-trade subcommittees are not covered. The actor text cites art. 1, 1) correctly, but its parenthesis uses the decree's general name and so leaves the same impression.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e31"],
+          "proposedCorrection": "In the title, replace 'the PC 149 subcommittees' with 'PSC 149.01 (electricians)'. In the actor, write 'art. 1, 1) of the royal decree of 13 March 1985 (joint subcommittee for electricians: installation and distribution, PSC 149.01)'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea761e342d3be4ca35fd3495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9f9ef4a6e1ed2f1869562cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f41d707a3b87d586a891fcb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37d321e1b3a0b0cca9f045b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06af2bb9e340670d7f591f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71e905d61bbc49066f9a951c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-113b852e81770eeee189942d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36b798a508a2a69aa05bf051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5ea0ab9f4a550c0ddaf3a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99ed02cb476a0226e91e353f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e724ae7986ec5754f147c238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0542dc753c47b2c702379999",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7703eab45d89716f788bdc62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fda8de635dd50658c7f425a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46bc135223c6fec54420a15c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc00b2de2b37863536feddda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fa13276411003f21c80cdaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7108203ffceec1c9d0494415",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "joint-subcommittees-royal-decree-1985-03-13 (read only art. 1, 1) in the context extract)"
+      ],
+      "attestation": {
+        "propositionSha256": "196dcf0a447856d2278a4989d1cc5922e834eae3674d7c0dd4aeaba64e5cb40a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree covers labour relations for art. 20 § 2 RD No. 1 immovable works within PC 124, PC 126, PC 111 or PSC 149.01, which is core construction activity.",
+        "blind": true
+      },
+      "notes": "Arts. 1 § 2 and 2 checked against the archived Gazette text. The added art. 337/1 § 3 family exclusion and the art. 337/2 § 2 reverse presumption are quoted correctly from the Programme Act. Art. 343 sets 1 January 2013 for art. 337/2 §§ 1-2, which is before the decree. Only a title wording issue remains."
+    },
+    {
+      "propositionId": "lk-47edbfc0-1d51-4b51-b3fe-927e7eb56f46",
+      "inputSha256": "d3599fbaa5c97b04b227ea84957ea549f610d806edeaa8b2a827007e21a055a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 3, § 1, 3° excludes persons in a family undertaking where usually only relatives by blood or marriage or foster children work 'onder het uitsluitend gezag van de vader, de moeder of de voogd'. The record leaves out this cumulative condition of exclusive parental or guardian authority, and quote e13 stops before it. As written, a family construction firm run by siblings or spouses could wrongly read itself as excluded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Write: 'family undertakings where usually only relatives by blood or marriage or foster children work, under the exclusive authority of the father, mother or guardian (art. 3, § 1, 3°)', and extend quote e13 to include 'onder het uitsluitend gezag van de vader, de moeder of de voogd'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6d7aa774c8c5d647972f888",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a5e742519652ba0b24b6d24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dd885806e7bf645e3bb084c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38a6af6c8693b61a41b3aedb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed1b12aafaf41b8b5c4a8df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ae4f9f693d3bea39d1ed126",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree designating managerial and confidential posts (already stated in the record)"
+      ],
+      "attestation": {
+        "propositionSha256": "d3599fbaa5c97b04b227ea84957ea549f610d806edeaa8b2a827007e21a055a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 38bis binds private-sector employers of workers within Labour Act chapter III, section V, which includes construction companies' manual and clerical workers.",
+        "blind": true
+      },
+      "notes": "The art. 38bis text and its eight exceptions match the archived Justel text (amendments 2017 and 2022). The scope exclusions of arts. 3, 3bis, 3ter and 3quater are correctly limited to the sections that include section V. Flexi-job art. 11 checked: the Act of 28 June 2026 (arts. 5-10) does not amend it, so 'last amended 2022' holds. A minor omission remains in the family-undertaking exclusion."
+    },
+    {
+      "propositionId": "lk-506b6c2c-6180-44c1-8489-fe60bf28ba48",
+      "inputSha256": "b79aecd3c2c839bf2a55453f1987695ab254c88df473df1f5079e925a53a1081",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-978a8636a5bbd65fa3ba785a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4d553fb5bbca9df40fa5cb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-251ed14753465ac73626eff0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51072880fcf1d19696f7960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac99cfdccdfe9ea8d0499e3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34c658e79da1f0b87cb66b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9cee5c8d2c750c3d3a3215f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906": "90dee80c2c1de6261ede0c527f186ff226f9eb27ac10af0965fa48d8a4e84c9d",
+        "lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a": "ecfdda10225855485d1d669ed5655b87f2e9afec362446e091dc66a48c3352e8"
+      },
+      "unreadSources": [
+        "lk-4aae1a0a and lk-735d44a9 dependency records: digests bound as given in the bundle; the underlying art. 5 text was read"
+      ],
+      "attestation": {
+        "propositionSha256": "b79aecd3c2c839bf2a55453f1987695ab254c88df473df1f5079e925a53a1081",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to foreign employers posting manual workers to Belgium for PC 124 construction work.",
+        "blind": true
+      },
+      "notes": "The correction is right. The travel-cost limitation is art. 5 § 1, second paragraph, of the Posting Act, a derogation from § 1 only. § 2 (after 12 months, or 18 with a motivated notification) does not repeat it, and it does not appear in the long-term clause of art. 3(1a) of the consolidated Directive 96/71 either. Leaving the post-12-month effect unknown is the right treatment. Art. 6 (initial assembly) does not reach the construction activities the King designates. No new error."
+    },
+    {
+      "propositionId": "lk-946a6365-1058-49c3-a086-cb79f17fd260",
+      "inputSha256": "cd7364d6fb1cfde25442ba1fbc9dfc0b0e1f80657d39d314a43826760032c2da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa7fe89b8fc30ba3f2df7fd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d63293b9d4e6ce0dfc6d6d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cd7364d6fb1cfde25442ba1fbc9dfc0b0e1f80657d39d314a43826760032c2da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns foreign EU employers posting workers in PC 124 construction activities, and the sector's collection body.",
+        "blind": true
+      },
+      "notes": "Art. 3 (added § 3) and art. 2 (replaced § 2, EU-only exemption) match the deposited CAO 151099. The FOD WASO sheet of 13/10/2026 shows the same text as current. The EU-only inference is labelled as an inference. No new error."
+    },
+    {
+      "propositionId": "lk-af0174e9-e412-49cc-bb8d-41705be70fb7",
+      "inputSha256": "253958f02d22fa4dd2795fe5372337bfd30c8df9a0430724829d026517525adc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18982cf9c145b3edc33bfa04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-334bcb8a1bdca3ad7ce53505",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-579f54dc2c108198c38953e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b8997898c0febc1627f19c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04fca2c22aca0347d32e240c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Codex Book X, Title 5, implementing rules (already stated in the record)"],
+      "attestation": {
+        "propositionSha256": "253958f02d22fa4dd2795fe5372337bfd30c8df9a0430724829d026517525adc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Maternity protection under Labour Act arts. 41bis-42 applies to all private employers, including construction companies, and to agency workers used by them.",
+        "blind": true
+      },
+      "notes": "The art. X.2-9 allocation (user: art. 42 § 1, first paragraph, 1° and 3°, and § 2; agency: the rest) matches the archived Codex text. The art. 41bis prerequisite and the alternative triggers are correct. Arts. X.5-9 and X.5-10 and the health-insurance benefit articles change no employer duty stated here. No new error."
+    },
+    {
+      "propositionId": "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+      "inputSha256": "0d3627a19ee0bab3c68ab2bf8decd8228eda3715f732c21aa88d2630e02d28c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85356479ee31cc32260bbe37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d50a498a60e1e7bbb00c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4947b76065dcd2c8b7536c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b134840a047fbe35e48ac8ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de34b6f9f8ab9ab550d87ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da8e1e632877f43541dca2b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d49c0ced609616351d8ab96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e72561bcb6bb98560d00da61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87219bd53a58b6fc85c2ecfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-206e94735a37712e7e019199",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8853fa094cd01972aa43f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e55bd029939f86d6572bca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09ce2ace8ac3091c69eb5092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1d96d38dc79a178d98b200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fb56fdf832ee502b54b5b18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29a693436467980c32bf0ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-634b20584378e56a2efb9a54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14c380063eee24b2bc23893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e2a59ea9e9e8f7313ec3eae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fba6b603f381e55e7e74f7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa28c3572e19e38f7dad0588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81adee40570179287ab541c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8fbfff853629a0e54116226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1240f4a203a0decb3b246ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e94e3231a2fd2049aec1685c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21bf352c5b2fae000b3f8bb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0887930aeafcb8e61b6de9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a039de929563cba248f2d3cd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0d3627a19ee0bab3c68ab2bf8decd8228eda3715f732c21aa88d2630e02d28c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The fidelity-stamp contribution is owed by PC 124 construction employers and by temporary work agencies supplying them.",
+        "blind": true
+      },
+      "notes": "The flexi-job exception was checked against the archived CAO 202768 of 15 October 2026: art. 6 (contributions including fidelity stamps not due, workers excluded from benefits), art. 8 (1 July 2026 to 30 June 2027, exclusions lapse without a new CAO) and art. 9 (replaces the CAO of 16 July 2026). Binding force is correctly left open under Q-e694eb3e. The 9.12% rate and the 100% DmfA base match the sheet and the 2013 CAO. No new error."
+    },
+    {
+      "propositionId": "lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c",
+      "inputSha256": "693f63af805539a2e816a18e4c5090e7fec47247ec08428ea83ed210343a0c04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a22e291fe102061e9a39a9ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73b71d22e5786f312ac47f5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b32d54becb6ec94b15037052",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00a52256106da38214c276ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1717f8aa7ed5e577ebda13dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d0869da185ecb95fbb67f2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1f19cd2e0497565a492c4a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99aa273b1a89e44f0c314ec5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0ba3728bb8fcf49808664c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f4b942733390d437ec934c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0acba0b2675f2f3d92ec3fa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b7a79fb6ceded0e8c9fe24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94d2bec4d8514b1d49e75857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-046873c5553234bdf81b9b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da68a93dc586a20c53ab09c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ba45ddbf2eeb0f0158a3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ee22c1f441bc55334569a5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-222b8229f807b0af64a20df2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc1636ff40310e1a9f2150de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a910bceff0f4254eb4fbd28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50b5ec290cac86673e76c17a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbfdef2d688257b87aea9eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "pc124-barema-a-2026-02-01 and pc124-barema-b-2026-02-01 (amounts not needed for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "693f63af805539a2e816a18e4c5090e7fec47247ec08428ea83ed210343a0c04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The generally binding PC 124 travel CAO 156421 applies to construction employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Arts. 2 § 2, 4 and 6 as reproduced on the 13/10/2026 sheet match the record: own means, scale A and scale B, combined modes, employer vehicle (home to collection point only) and the bicycle substitute. The art. 5 mobility allowance is correctly left to another record. No new error."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 41.1,
+      "detail": "run once by the orchestrator at 3253ec4b140f477c333893be47ece718572cf7e1 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 3253ec4b140f477c333893be47ece718572cf7e1 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

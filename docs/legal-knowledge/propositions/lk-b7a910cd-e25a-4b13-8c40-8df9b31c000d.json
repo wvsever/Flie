@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d",
   "kind": "obligation",
-  "title": "F-gas servicing record retention",
+  "title": "F-gas servicing undertaking retention of records for equipment requiring Article 5(1) leak checks",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
   "evidence": [
@@ -25,17 +25,32 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Tenzij de in lid 1 bedoelde gegevens in een door de bevoegde autoriteiten opgezette databank worden opgenomen, gelden de volgende regels:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-aedb66dee82941a2b87665ca",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Exploitanten van apparatuur die op grond van artikel 5, lid 1, op lekken moet worden gecontroleerd, houden voor elke daaronder vallende apparatuur een register bij met daarin de volgende gegevens:"
     }
   ],
   "actor": {
-    "text": "Undertaking conducting Article 7(1)(e) activities for operators",
-    "evidenceIds": ["e1"]
+    "text": "Undertaking conducting Article 7(1)(e) activities for operators of equipment required to undergo Article 5(1) leak checks.",
+    "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Retain copy of the equipment records for at least five years, subject to competent authority database provision.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Keep a copy of the Article 7(1) equipment records for at least five years, subject to the competent-authority database exception.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Equipment is subject to Article 5(1) leak checks and the undertaking carries out Article 7(1)(e) activities for its operator.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
   "exceptions": [
     {
       "text": "The rule does not apply where the Article 7(1) records are entered in a database set up by the competent authorities.",
@@ -50,25 +65,30 @@
   ],
   "quantities": [],
   "limitations": [
-    "Check equipment classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "This particular retention obligation does not follow solely from servicing equipment outside Article 5(1). Assess other recordkeeping requirements separately; verify whether the Article 7(1) records are actually entered in a competent-authority database. Belgian regional enforcement and any other retention duties are not settled here.",
+    "Research proposition, not an executable compliance rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "184611de15b528cf21f695e39d7904c5dc1f60efe9ad71019800a9a5eb5bf863",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 7(1) and (2) of Regulation 2024/573 were read; undertakings that install, service, repair, leak-check or decommission equipment for operators keep a copy of the equipment records for at least five years unless they are in an authority database, an exception now quoted after a correction. It fits the records scope of the register entry."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Opus",
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+      "evidenceIds": ["e1", "e3"],
+      "note": "Article 7(2)(b) retains a copy of the register records defined by Article 7(1). Distinguish the service undertaking from the operator."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+      "evidenceIds": ["e3"],
+      "note": "Article 7(1) applies to equipment required to undergo Article 5(1) leak checks."
     }
   ]
 }

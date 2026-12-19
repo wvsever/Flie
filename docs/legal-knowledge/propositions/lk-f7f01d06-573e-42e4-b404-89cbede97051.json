@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f7f01d06-573e-42e4-b404-89cbede97051",
   "kind": "obligation",
   "title": "Walloon gas connection regulation ≥250 m³(n)/h (CWaPE-approved 26 March 2015), IV.f and IV.k: the network user or the owner must consult the distribution system operator (GRD) before planned works near the connection that risk damaging the network, must inform third parties of the connection installations on the occasion of works or a change of real rights, and must consult the GRD and follow its advice on works or constructions in the immediate vicinity of the pipes, bearing the cost of resulting connection changes",
@@ -120,7 +120,8 @@
     "The duty falls on the network user or owner, not on the contractor; a contractor working for that customer is one of the 'tiers' to be informed. The parallel general consultation rule of IV.e and the demolition rule of IV.f (request removal of the connection before demolition) are in passages assigned to batch P1-104 (p-5ccaeb58…, p-a34c5f38…) and are not cited here.",
     "No time limit, form or GRD response deadline is given. Utility-plan and excavation rules (for example the Walloon cadastre of underground pipes) are separate and were not read.",
     "Flie could show this as a reminder on a Walloon site with a large gas connection (ask the customer whether the GRD was consulted); it cannot know whether the GRD was consulted or what it advised.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist.",
+    "LR5 improvement 2026-12-16: split after the blind reviews run-lr5-opus-w22-b78f-a (MERGE proposed) and -b (SPLIT): the consultation and information duties, which duplicated lk-f04effd2, are now the shared successors lk-49b550b4 and lk-2883e80f led by R.T. Gaz art. 57; the IV.k duty to consult and follow the GRD's advice, with its cost consequence, is lk-95bc492c. This record is kept unchanged as history."
   ],
   "secondOpinions": [
     {
@@ -136,14 +137,14 @@
       "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "327d7437ebec39c4908f79a316cef9eb8c4b285cee52c2ef03c71d823fb7089b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): main's added R.T. Gaz art. 57 is quoted exactly, so main's limitation saying it was read was adopted, and our punctuation of the first limitation was kept; sections IV.f and IV.k still match. Operator conditions, not law."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the IV.f consultation and information duties (duplicating lk-f04effd2 and R.T. Gaz art. 57) with the separate IV.k consult-and-follow-advice duty; split after the blind reviews run-lr5-opus-w22-b78f-a and -b, the duplicated duties going to successors shared with lk-f04effd2. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-49b550b4-7673-45bd-8e8a-8514c5bdffe8",
+      "lk-2883e80f-a651-4320-a35c-2b90d047ab52",
+      "lk-95bc492c-7c08-4bd0-a504-81f623473f42"
+    ]
   }
 }

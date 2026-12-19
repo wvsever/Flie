@@ -48,20 +48,33 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       # Select only a trusted passing main revision. No passing revision means no remote writes.
-      - name: Find the newest main commit that passed CI
+      - name: Find the newest main commit that passed full CI
         id: pick
         env:
           GH_TOKEN: ${{ github.token }}
           AUTODEPLOY: ${{ vars.DEMO_AUTODEPLOY }}
           EVENT: ${{ github.event_name }}
+          TRIGGER_SUITE: ${{ github.event.workflow_run.check_suite_id }}
           PUBLIC_URL: ${{ vars.PUBLIC_URL }}
         run: |
           set -euo pipefail
+          # Reduced legal/tooling CI has a successful aggregate check, but no
+          # application build/smoke verdict. Do not scan main or contact Cloudflare
+          # on those completions. Scheduled/manual recovery still searches main.
+          if [ "$EVENT" = workflow_run ]; then
+            [[ "$TRIGGER_SUITE" =~ ^[0-9]+$ ]]
+            trigger=$(gh api "repos/$GITHUB_REPOSITORY/check-suites/$TRIGGER_SUITE/check-runs?per_page=100" --jq '[.check_runs[] | select(.app.id == 15368 and .conclusion == "success" and (.check_suite.id | type) == "number")] | group_by(.check_suite.id) | if any(.[]; (map(.name) | index("Lint, test, build, smoke and browser tests") != null) and (map(.name) | index("Static and repository checks") != null) and (map(.name) | index("Build, smoke and operational rehearsals") != null)) then "success" else "missing" end')
+            if [ "$trigger" != success ]; then
+              echo "Reduced or unverified CI completion; no demo deployment."
+              printf 'sha=\nupgrade=false\nreload=false\ndeploy=false\n' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
           sha=""
           if [ "$AUTODEPLOY" != off ]; then
             for candidate in $(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&per_page=20" --jq '.[].sha'); do
               conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$candidate/check-runs?per_page=100" \
-                --jq '[.check_runs[] | select(.name == "Lint, test, build, smoke and browser tests")][0].conclusion // "missing"')
+                --jq '[.check_runs[] | select(.app.id == 15368 and .conclusion == "success" and (.check_suite.id | type) == "number")] | group_by(.check_suite.id) | if any(.[]; (map(.name) | index("Lint, test, build, smoke and browser tests") != null) and (map(.name) | index("Static and repository checks") != null) and (map(.name) | index("Build, smoke and operational rehearsals") != null)) then "success" else "missing" end')
               echo "CI on ${candidate::12}: $conclusion"
               if [ "$conclusion" = success ]; then sha="$candidate"; break; fi
             done
@@ -99,7 +112,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - if: steps.pick.outputs.deploy == 'true'
-        run: npm ci
+        run: python3 .github/scripts/ci-retry.py -- npm ci
       - if: steps.pick.outputs.deploy == 'true'
         run: npm run build -w frontend
       - name: Check Cloudflare demo quota budget
@@ -157,7 +170,7 @@ jobs:
         run: npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file demo-company.sql
       - name: Install Chromium for live demo tests
         if: steps.pick.outputs.deploy == 'true' && vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off' && steps.budget.outputs.smoke == 'true'
-        run: npx playwright install --with-deps --only-shell chromium
+        run: bash .github/scripts/install-chromium.sh --only-shell
       - name: Test hosted demo as each persona
         if: steps.pick.outputs.deploy == 'true' && vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off' && steps.budget.outputs.smoke == 'true'
         run: npx playwright test -c playwright.live.config.ts

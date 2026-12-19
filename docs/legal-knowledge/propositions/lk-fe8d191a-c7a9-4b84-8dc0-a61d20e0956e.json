@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-fe8d191a-c7a9-4b84-8dc0-a61d20e0956e",
+  "kind": "obligation",
+  "title": "Brussels Planning Code art. 305 § 1, second paragraph (in force since 1 August 2014): a permit holder who carried out works that do not conform to the permit issued must carry out the works needed to bring the site into conformity with the permit on simple request of the college of mayor and aldermen or the delegated official, within the period they set; before the request, the authority informs the holder of its intention and invites observations by registered letter within one month",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-c7dea855dfa7d0dd96464403",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De vergunninghouder die werken heeft uitgevoerd die niet beantwoorden aan de vergunning die hem werd uitgereikt, dient de werken om de plaats in overeenstemming te brengen met de vergunning uit te voeren op eenvoudig verzoek van het college van burgemeester en schepenen of van de gemachtigde ambtenaar binnen de termijn die zij hiervoor vaststellen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-c7dea855dfa7d0dd96464403",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Alvorens dit verzoek bekend te maken, licht het college of de gemachtigde ambtenaar de betrokken persoon in betreffende zijn intentie, door hem te verzoeken om binnen de maand zijn opmerkingen bij een ter post aangetekende brief bekend te maken."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-c7dea855dfa7d0dd96464403",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<ORD 2014-04-03/22, art. 15, 016; Inwerkingtreding : 01-08-2014>"
+    }
+  ],
+  "actor": {
+    "text": "The permit holder (vergunninghouder) who carried out works that do not conform to the permit. A contractor is not named.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Must carry out the works to bring the site into conformity with the permit on simple request of the college or the delegated official.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Works were carried out that do not conform to the permit issued to the holder.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Before making the request, the college or the delegated official informs the person of its intention and invites written observations by registered letter within one month.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Within the period set by the college or the delegated official; observations within one month.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "One month for observations.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Archived Justel consolidation of the Brussels Planning Code (BWRO/CoBAT, ordinance of 9 April 2004) in Dutch, SHA-256 35ad18cc…, text updated to 27 October 2026; the passages carry no version ID. Whether the quoted wording is still in force on 16 December 2026, later amendments and the equally authentic French text (not archived) were not verified.",
+    "The quoted observation sentence appears identically after both paragraphs of § 1; the evidence points at its first occurrence, which has the same wording. If the conformity works are not done in time, the authority may act ex officio at the defaulter's expense (art. 305 § 2, separate record of the same split).",
+    "LR5 improvement 2026-12-16: split from the compound record lk-91dc686e-466d-4842-9c87-c2922329fdaf, which two blind Opus initial reviews (run-lr5-opus-w21-e9d2-a: SPLIT; -b: CORRECT on the art. 102 scope) (package lp-e9d22bbacab6ad015033bfa6) found bundled separate rules; this record states the permit holder's conformity duty under art. 305 § 1, second paragraph. Quotations re-checked against the archived text. The original keeps its text and history.",
+    "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "verifiedOn": "2026-12-16",
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2014-08-01",
+      "evidenceIds": ["e3"],
+      "note": "Art. 305 replaced by ORD 2014-04-03/22, art. 15, per the Justel note."
+    }
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-91dc686e-466d-4842-9c87-c2922329fdaf",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 305 § 1, second paragraph (conformity duty of the permit holder)."
+    }
+  ],
+  "review": null
+}

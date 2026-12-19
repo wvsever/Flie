@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-74b150c9c95ec9caf869bfad",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w9p97-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "150d943b568e66327745d4fe4c67fa2c8877d8db",
+  "startedAt": "2026-12-12T02:10:59Z",
+  "completedAt": "2026-12-12T02:12:12Z",
+  "assigned": ["lk-06028ed3-7348-42f0-bd77-b0923562beae"],
+  "items": [
+    {
+      "propositionId": "lk-06028ed3-7348-42f0-bd77-b0923562beae",
+      "inputSha256": "47dcc2449fa30221cb3ab98ab107970a35ce81596146ce4516413624d757f9dd",
+      "outputSha256": "8c72a64b366778df36e87af2a003cdcf6f1e50d80da24cc211eacfacaf483415",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The shared limitation says the camera act of 21 March 2007 does not apply to workplace cameras for the four purposes of this agreement (art. 3, second paragraph, 2°, passage p-ff8ae742e8c66b49f580cf5f) and that the rest of the act was not read. It omits art. 3/1 of that act (passage p-a6d584493e8fc8b72d5c8187, inserted by the law of 21 March 2018, in force 25 May 2018): when the same controller places and uses surveillance cameras for several purposes, one of which is a camera-act purpose of art. 3, first paragraph (preventing, establishing or detecting offences against persons or goods), the different laws apply at the same time and, where their provisions conflict, the camera act prevails. This is the scope and definition record for the agreement, and the limitation states that the camera act does not apply to the agreement's four purposes. A construction company with site or depot cameras against theft (protection of company property under art. 4, 2° of the agreement, which is also prevention of offences against goods under the camera act) would conclude that only the agreement governs and skip the camera act's duties, although art. 3/1 makes both apply and the camera act prevail on conflict.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add to the limitation: 'Art. 3/1 of the camera act (passage p-a6d584493e8fc8b72d5c8187) makes that act apply alongside this agreement when the same controller uses the cameras for several purposes including one of its art. 3, first paragraph (preventing, establishing or detecting offences against persons or goods, for example theft from a site or depot), and the camera act prevails on conflicting provisions; its obligations (such as the retention limit of one month in arts. 5-7) were not reviewed here.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived camera-act-2007 text: art. 3/1 (passage p-a6d584493e8fc8b72d5c8187, inserted by the law of 21 March 2018, art. 65, in force 25 May 2018; 'verwerkingsverantwoordelijke' from the law of 30 July 2018) says that for cameras placed and used by the same controller for several purposes, one of them under art. 3, first paragraph, the laws apply at the same time and the camera act's rules apply on conflict. Art. 3 (p-ff8ae742e8c66b49f580cf5f) first paragraph covers offences against persons or goods and nuisance/public order. The limitation now records this and says the camera act's own obligations were not reviewed; the reviewer's suggested one-month retention detail was not added because arts. 5-7 were not reviewed here. Dated LR5 limitation added; review set to null.",
+          "resolutionEvidence": [
+            "p-a6d584493e8fc8b72d5c8187",
+            "p-ff8ae742e8c66b49f580cf5f",
+            "e1",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6d584493e8fc8b72d5c8187",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff8ae742e8c66b49f580cf5f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Reviewer b passed with no findings. Reviewer a's MAJOR verified and resolved in the limitation; no other camera-act proposition exists to link. Review null pending re-review.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ]
+}

@@ -1,0 +1,612 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f34d15634f117b7e8c066f83",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w12p124-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5329d379e7247fb7439a774606a6305881d5741a",
+  "startedAt": "2026-12-15T21:39:34Z",
+  "completedAt": "2026-12-15T21:41:29Z",
+  "assigned": [
+    "lk-ac060ea5-a2e0-4342-960d-3a3a47a8a8c5",
+    "lk-9c4e1939-a7f8-49de-b85e-c77309bf9baa",
+    "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+    "lk-142913a9-0634-4aa3-a4e1-80164f887643",
+    "lk-1d464a31-d961-4a1a-bb96-94b8707180e4",
+    "lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be",
+    "lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905",
+    "lk-37e35779-fbdf-458a-8bb2-cbaf419c22de",
+    "lk-66dc6d4e-4d98-4b7a-b664-e5788b94b358",
+    "lk-20cffc52-5887-45ff-84c7-ec9fce35f550"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ac060ea5-a2e0-4342-960d-3a3a47a8a8c5",
+      "inputSha256": "a40baf9e18aec261afbde274713358c70aeeb5165c47df4e9e36d0e1964a439f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-238b453d60596a89e11fccc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ae75c8fc9e0f5bdad3b4388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13beed4942e931556e450e3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f0846c235af92d978c9f98b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ee8c68a67ce870175d79c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c53bcc1adedd27f6d3e8864c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Income Tax Code 1992 (consolidated, arts. 68 and 275/1 to 275/12) - not archived in consolidated form"
+      ],
+      "attestation": {
+        "propositionSha256": "a40baf9e18aec261afbde274713358c70aeeb5165c47df4e9e36d0e1964a439f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian income-tax rule on the investment deduction for fixed assets a company builds itself; applies to a Belgian construction company that claims the deduction on own-built assets.",
+        "blind": true
+      },
+      "notes": "Cited passages verified against the archived text; the full legal context (scope, derogations, citing texts, in-force data) shows no provision that changes the rule as stated."
+    },
+    {
+      "propositionId": "lk-9c4e1939-a7f8-49de-b85e-c77309bf9baa",
+      "inputSha256": "fad2bf651949743b8bb116f419fe57eff61caeefc344077a80829139afbbd10b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6bf980779106a5adeb6a37e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-832fa2b5680f41fcc33433a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b039e3ac045e1786116d7cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fad2bf651949743b8bb116f419fe57eff61caeefc344077a80829139afbbd10b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines the construction works subject to the VAT reverse charge, central to Belgian construction invoicing.",
+        "blind": true
+      },
+      "notes": "Cited passages verified against the archived text; the full legal context (scope, derogations, citing texts, in-force data) shows no provision that changes the rule as stated."
+    },
+    {
+      "propositionId": "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+      "inputSha256": "c95976b999517019d432bf7836b8685a00d6f0fec70a752abc9e000eb1d2dfb3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record states without qualification that the chapter (and so the opposition procedure, the 10-day/5-day periods and the bar on withholding after opposition) does not apply when the wage assignment is made in an authentic deed. Code of Economic Law art. VII.147/2, para. 1 (archived economic-law-code-2013, inserted by the Act of 22 April 2016, in force 1 December 2016) provides that any assignment of the amounts of Judicial Code arts. 1409, 1409bis and 1410, para. 1, made in a mortgage credit agreement governed by Book VII 'is onderworpen aan de bepalingen van de artikelen 27 tot 35, met uitzondering van artikel 34' of the Wage Protection Act. For mortgage credit, which is normally concluded by notarial (authentic) deed, the authentic-deed exception therefore does not apply and the employer as ceded debtor must still respect the worker's opposition and withhold nothing until validation. An employer relying on this record would execute such an assignment despite an opposition. Art. VII.89 (consumer credit) refers to arts. 27 to 35 without excluding art. 34. The context reading list flagged VII.147 as limiting art. 27; the record does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add to the exception: 'This exception does not apply to an assignment made within a mortgage credit agreement governed by Book VII of the Code of Economic Law: art. VII.147/2, para. 1 subjects it to arts. 27 to 35 except art. 34, so the procedure applies even if the assignment is in an authentic deed.' Cite economic-law-code-2013 art. VII.147/2 as new evidence and note art. VII.89 for consumer credit (arts. 27 to 35 without excluding art. 34). Mention Civil Code art. 5.183 (assignment of income under the Civil Code, 'onverminderd' arts. 27 to 35) as a related provision.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ed197da2adc8ccb9e20bcd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f398a454ce6fc766591b23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6599dbc135a0302c7ae14e29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2def108539642b26ad3b4e76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4067b01e59c94cc7e9b746",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-888f8acfb006f03cc2aff938",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-703d214a04f4b17b473f04c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1251dd991f9396df77d8b6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e754293551c4721f3e247df9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dd0517f45301911b01584a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c95976b999517019d432bf7836b8685a00d6f0fec70a752abc9e000eb1d2dfb3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any Belgian employer, including a construction company, can be the ceded debtor of a worker's wage assignment.",
+        "blind": true
+      },
+      "notes": "Quotes and deadlines match arts. 27 to 34. Missing counter-exception: ELC art. VII.147/2 makes the procedure apply to mortgage-credit wage assignments even in authentic deeds."
+    },
+    {
+      "propositionId": "lk-142913a9-0634-4aa3-a4e1-80164f887643",
+      "inputSha256": "c36fa39162bb44450ce692519d1dadbc7b9d60f5ce975b1026d21a70c9b5b59e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-703d214a04f4b17b473f04c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1251dd991f9396df77d8b6ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95214bec1a16b8573d9308c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dd0517f45301911b01584a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39d0d6820583596981ad297f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e754293551c4721f3e247df9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c36fa39162bb44450ce692519d1dadbc7b9d60f5ce975b1026d21a70c9b5b59e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any Belgian employer, including a construction company, can be the ceded debtor of a worker's wage assignment.",
+        "blind": true
+      },
+      "notes": "Cited passages verified against the archived text; the full legal context (scope, derogations, citing texts, in-force data) shows no provision that changes the rule as stated."
+    },
+    {
+      "propositionId": "lk-1d464a31-d961-4a1a-bb96-94b8707180e4",
+      "inputSha256": "b7f56b7f248b81856a4c550abf5de7b7d344a8a4c770c6976f1d975465864ef4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2ec43794bc4c2929648b4bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2463e37a1f35e143bfa7c2ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18ec40f5ac68970a4e5c5856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5064abaf3bc68fe3275e1cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b7f56b7f248b81856a4c550abf5de7b7d344a8a4c770c6976f1d975465864ef4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian employers paying by measured output, such as piece-rate construction work.",
+        "blind": true
+      },
+      "notes": "Cited passages verified against the archived text; the full legal context (scope, derogations, citing texts, in-force data) shows no provision that changes the rule as stated."
+    },
+    {
+      "propositionId": "lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be",
+      "inputSha256": "23888be4f75d4660ddb11335f2b7f3e2524b69919fc59c3e0fd9e3fcce177093",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title and action say the employer may deduct 'only' the listed items. Withholdings made to execute a wage assignment (Wage Protection Act chapter VI, which itself speaks of 'inhouden' by the ceded debtor in art. 29) or a wage seizure follow their own regime and limits (Judicial Code arts. 1409 ff.), not the art. 23 list and one-fifth cap. The record does not say so; a reader could take art. 23 as barring or capping them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: 'Withholdings to execute a wage assignment (arts. 27 to 35) or a seizure follow their own procedure and the non-attachable/non-assignable limits of Judicial Code arts. 1409 ff.; they are not governed by this list or the one-fifth cap (not verified against case law here).'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b75928abddb5d21c000b01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2751d491bbf7b924a6bd4afb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d259e16e615a1422b00fd75e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f0bd50622b2b476eb55b328",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dbb4eea20586f59023f1f6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15646291b41d4a0fc3a6de8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f30736457c4763b6ec06b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d30f23caee3e38c50c9fd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bbe38192263c541a949bcf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf93a8d426df4a629ab9b45f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-698215664c3a50b2aa2e7747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0da968be700c53621d3c56b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2885f53596d5e439543c582",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690f3e0d762ca1fef3c8bb73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3874b65e820b4486bed8247a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7cb1aed208936c2a13a36d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Judicial Code arts. 1409 to 1412 (seizure and assignment limits) - not read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "23888be4f75d4660ddb11335f2b7f3e2524b69919fc59c3e0fd9e3fcce177093",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General wage-deduction rule for every Belgian employer, including PC 124 construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 23 list, one-fifth cap and exception verified; 2022 Programme Act and PC 124 points correctly left unresolved. Minor: assignment/seizure withholdings are a separate regime."
+    },
+    {
+      "propositionId": "lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905",
+      "inputSha256": "93487e92cf63a40ec608d5c1b4288a26bdf374873ff6f6cea76235996646523e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e27a51a10b6a5abb5dfa093c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90e60a778c8216a697caccd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4839a7bdee55a6279a9b36",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "93487e92cf63a40ec608d5c1b4288a26bdf374873ff6f6cea76235996646523e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General wage-payment rule for Belgian employers, relevant to construction workers on sites abroad.",
+        "blind": true
+      },
+      "notes": "Cited passages verified against the archived text; the full legal context (scope, derogations, citing texts, in-force data) shows no provision that changes the rule as stated."
+    },
+    {
+      "propositionId": "lk-37e35779-fbdf-458a-8bb2-cbaf419c22de",
+      "inputSha256": "63dbc68a2f68136a56c2fed34c6e0ff71f203ceb7841d1a1231c7fc99a770624",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-389a2403576c4c06cd5d571e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3b0a137c1d49ce64da3cef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbf1257e00c5cbac6cddcc4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-347a9f9b5ef5a0062ec31dfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6df060ba18508a8d30f718b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a307539ce35a4e4b0c004494",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "63dbc68a2f68136a56c2fed34c6e0ff71f203ceb7841d1a1231c7fc99a770624",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies carrying out works under, on or above Walloon roads or watercourses.",
+        "blind": true
+      },
+      "notes": "Cited passages verified against the archived text; the full legal context (scope, derogations, citing texts, in-force data) shows no provision that changes the rule as stated."
+    },
+    {
+      "propositionId": "lk-66dc6d4e-4d98-4b7a-b664-e5788b94b358",
+      "inputSha256": "3f54e9928a024d66effddf6dfd9775b3749fdfcbae62903272c2607efb3be669",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dbf1257e00c5cbac6cddcc4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a60b5f46fa429bf26afa7d1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57522cf34ed07404e7695a62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab54ff10f9ee5baae002281b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f100c1f45734f48fc8b2d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3480c4aefa14aa77c481b5b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f004dccb03670c2ec929bfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4113d48b9b397997514ccfb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3f54e9928a024d66effddf6dfd9775b3749fdfcbae62903272c2607efb3be669",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies carrying out works under, on or above Walloon roads or watercourses.",
+        "blind": true
+      },
+      "notes": "Cited passages verified against the archived text; the full legal context (scope, derogations, citing texts, in-force data) shows no provision that changes the rule as stated."
+    },
+    {
+      "propositionId": "lk-20cffc52-5887-45ff-84c7-ec9fce35f550",
+      "inputSha256": "a32dbfe0f81e6a0b01cb44da846fd294d64d9dd96ef6a1505a3029355ab111f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9980687cec1f2040c117d7ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ebbb5d030129a22cc5405a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9b5ab0a6dfc922d600c3bd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38800c82a51751affcca50c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d69d4f9dff0449e2d535919f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5b30a3430e48f925edb56d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caf16be21a8675f3b111cbbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2ae8ef631628a7b1a0b7977",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a347347c8f07235fd9b73c56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34dec4539801f05026207b0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 4 December 2007 on social elections and the royal decree fixing the reference period for the average number of workers - not read"
+      ],
+      "attestation": {
+        "propositionSha256": "a32dbfe0f81e6a0b01cb44da846fd294d64d9dd96ef6a1505a3029355ab111f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers reaching the 50-worker threshold of the Welfare Act.",
+        "blind": true
+      },
+      "notes": "Cited passages verified against the archived text; the full legal context (scope, derogations, citing texts, in-force data) shows no provision that changes the rule as stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 8.3,
+      "detail": "run once by the orchestrator at 5329d379e7247fb7439a774606a6305881d5741a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.4,
+      "detail": "run once by the orchestrator at 5329d379e7247fb7439a774606a6305881d5741a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

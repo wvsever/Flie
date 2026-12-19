@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7a3a08b2147f756c415d8653",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-g4-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c4825bd75dae304b19ff6bc012e171c90232a237",
+  "startedAt": "2026-12-16T17:13:37Z",
+  "completedAt": "2026-12-16T17:17:42Z",
+  "assigned": ["lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8218 propositions; no warning for the changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w18/stage-fix/run-lr5-opus-w18-g4-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  },
+  "items": [
+    {
+      "propositionId": "lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133",
+      "inputSha256": "9debc243d7fcebd6dfeda172a2f1d1a06005dd1a829dfe0998a0148137ff4d00",
+      "outputSha256": "8063d791fc92a517a8448f61ba613fe36aa1b71819145aaa13581f11d3d1987f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus fa f1] Row 2.1.1 ('Opslag van afvalstoffen niet aan een verwerking van de afvalstoffen verbonden', A, no threshold) sits in group 2.1 of consolidated Annex I 1356683 next to more specific rows for storage not linked to processing: 2.1.2 b) and c) (storage and transfer with a capacity above 1 tonne of waste that may include asbestos, or of bonded asbestos building waste, A) and 2.1.3 (temporary storage site for excavated soil that does not meet a use under the Soil Decree and VLAREBO: 1 up to 10,000 m3 category O, 2 above 10,000 m3 category A). The record presents category A for any waste storage not linked to processing without stating these sibling rows, so a contractor's pre-June 2015 excavated-soil depot of at most 10,000 m3 would read as category A (orienting investigation also every twenty years) although the specific row lists category O. The archived Annex I does not say how such overlap is resolved, and the VLAREM I 31 May 2015 remarks that might settle it (footnote (4)) are not archived. This is the same kind of double-listing defect that was corrected in the brickworks record lk-93fe33b2-6e29-4891-b425-b574fc979746.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e13"],
+          "proposedCorrection": "Add a condition quoting the rubric 2.1 group from consolidated Annex I 1356683 (passages p-d23f48e03108987045f06718 and p-3aef641f254c64256eea8db5): rows 2.1.2 b) and c) (A) and 2.1.3 1 (temporary storage of excavated soil that does not meet a use, up to 10,000 m3: O) and 2 (above 10,000 m3: A). State that an installation may match both 2.1.1 and a more specific row, that the archived text does not resolve the overlap (UNKNOWN, footnote (4) remarks not archived), and that category A must not be assumed to be the only category for such storage, in particular for excavated-soil depots. Optionally also state the rubric 2 heading ('inrichtingen voor de verwerking van afvalstoffen overeenkomstig het decreet van 2 juli 1981', read as in force on 31 May 2015 under footnote (2), not archived).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in consolidated Annex I 1356683 group 2.1: row 2.1.2 'Opslag en overslag van afvalstoffen die niet aan verwerking verbonden zijn' b) and c) above 1 ton, category A; row 2.1.3 'Tussentijdse opslagplaats voor uitgegraven bodem die niet voldoet aan een toepassing als vermeld in het Bodemdecreet en het Vlarebo', 1° up to 10.000 m3 category O, 2° above 10.000 m3 category A. Added a condition stating that an installation may match both 2.1.1 and a more specific row, that the archived text does not resolve the overlap (footnote (4) VLAREM I remarks not archived), resolution UNKNOWN, and that category A must not be assumed to be the only category, in particular for an excavated-soil depot of at most 10,000 m3; pointers to lk-7016b71a-2f4a-42a2-af92-000000000106 and -000000000107. O legend quoted.",
+          "resolutionEvidence": [
+            "e13",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "p-d23f48e03108987045f06718",
+            "p-3aef641f254c64256eea8db5",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus fb f1] The actor is described as an installation rather than a legal party; the Annex I legend and footnote (1) address the operator (exploitant) and transferor (overdrager).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e13"],
+          "proposedCorrection": "State the actor as the operator of a waste storage within historical rubric 2.1.1 and the transferor of risk land on which it is or was located.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor now the operator (exploitant) and transferor (overdrager), quoting Annex I footnote (1) on their obligations under the Soil Decree or VLAREBO.",
+          "resolutionEvidence": ["e14", "p-403138232dbe0e5bd7f90790"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus fb f2] Row 2.1.1 sits under the Annex I rubric 2 heading 'inrichtingen voor de verwerking van afvalstoffen overeenkomstig het decreet van 2 juli 1981 betreffende de voorkoming en het beheer van afvalstoffen en zijn uitvoeringsbesluiten' (same passage p-d23f48e03108987045f06718), which under footnote (2) is read as in force on 31 May 2015 (not archived). Row 2.1.2 next to it sets capacity thresholds (more than 1 ton) for storage not linked to processing. The record does not mention the heading or the neighbouring row, so a reader may take 2.1.1 as covering any waste storage. The DABM 5.1.1, 10° and 11° definitions are also said to be unread although archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the rubric 2 heading as a scope condition (referenced legislation read as of 31 May 2015, UNKNOWN), note row 2.1.2 as a neighbouring row with thresholds, and cite the archived DABM art. 5.1.1, 10° and 11° definitions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a condition quoting the rubric 2 heading and footnote (2) (referenced legislation as in force on 31 May 2015, not archived, UNKNOWN); neighbouring rows 2.1.2 and 2.1.3 stated (see f1); DABM art. 5.1.1, 10° and 11° (version from 3 November 2026) now quoted in the art. 21 exclusion, with the Flemish Government designations they refer to kept UNKNOWN.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e24",
+            "e25",
+            "p-d23f48e03108987045f06718",
+            "p-a3b8677900575155d26288ba"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (imported by Annex I footnotes (1), (3) and (4); not archived)",
+        "Decree of 2 July 1981 on waste and its implementing decrees as in force on 31 May 2015 (rubric 2 heading, footnote (2); not archived)",
+        "Flemish Government designations of mobile/movable and temporary establishments under DABM art. 5.1.1, 10° and 11° (not read)"
+      ],
+      "notes": "Overlap of row 2.1.1 with rows 2.1.2 and 2.1.3 stated, resolution UNKNOWN; actor, rubric 2 heading and DABM definitions corrected. No split."
+    }
+  ]
+}

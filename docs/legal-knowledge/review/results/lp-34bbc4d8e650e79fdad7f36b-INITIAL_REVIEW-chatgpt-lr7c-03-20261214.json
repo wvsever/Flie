@@ -1,0 +1,680 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-34bbc4d8e650e79fdad7f36b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-03-20261214"
+  },
+  "baseCommit": "0215e7fffe1111b039acdd896b6afe2e0e06f344",
+  "startedAt": "2026-12-15T09:17:00Z",
+  "completedAt": "2026-12-15T09:22:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+      "sourceSha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "pc124-frost-allowance-cao-binding-2026-10-22",
+      "sourceSha256": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27",
+      "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+  ],
+  "assigned": [
+    "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+    "lk-7016b71a-2f4a-42a2-af92-000000000110",
+    "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "lk-7016b71a-2f4a-42a2-af92-000000000112",
+    "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+    "lk-830a6449-8678-4c52-84fc-25b64953de63",
+    "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+    "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+    "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6",
+    "lk-c76a76de-f1ba-43c6-a357-aa779370d306"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+      "inputSha256": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 70 §2(7) counts qualifying compensated frost days for RD Art. 114 §2 second paragraph, the sufficient-career test; it is not the ordinary 104-day extension in Art. 114 §1. The broad benefit-duration title obscures this distinction. The latter paragraph uses MD Art. 70 §1, not §2.",
+          "proposedCorrection": "Clarify the 55-year-old sufficient-career scenario and separate the §1 calculation. Bind Art. 114 §2, Art. 119(3), and 2025 transition rules.",
+          "evidenceIds": ["e1", "e2", "e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 70 §3 computes §2 years by division by 312, rounding a remainder of 156 or more upward; §4 treats half days as whole days for eligible voluntary part-time workers, capped at 312/year. RD Art. 114 §2 threshold is 31 career years for 2026 and increases through 35 in 2030; these are not employer-side benefit calculations.",
+          "proposedCorrection": "Record the statutory actor and arithmetic context separately; preserve exact thresholds and distinguish the 104-day/52 remainder computation of §1.",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived binding RD 22 October 2026, annex CAO 199118/CO/124, Art. 1 identifies Constructiv as the fund and Art. 2 limits the special supplementary allowance to specified weather-unemployment periods and days for which frost allowances were received. It corroborates fund identity but does not prove that the special supplementary payment is itself the Art. 70 qualifying payment.",
+          "proposedCorrection": "Verify authentic legislation and the actual compensation category; retain no automatic eligibility inference.",
+          "evidenceIds": ["e2", "e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "The benefit determination belongs to RVA; actual payroll or frost-day records can be indirect supporting context only.",
+          "proposedCorrection": "Retain restricted contextual information for construction and do not compute official benefits.",
+          "evidenceIds": ["e2", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dae12658753ef3822b16ec9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dab4a68efc9e4d5fc654a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-305e02c08e7859900753da55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9d784ee296c1515f31e12b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ecf8d6fe3b0810663b0d6d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e73d117a57c5097c33e3e34c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Law 18 July 2025 art. 203 and related Art. 114 amendment; post-archive changes and transition rules",
+        "Legal verification that the particular Constructiv payment counts under Art. 70 §2(7); no automatic equation with every weather-stoppage day"
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent semantic review, non-blind: legacy rejection notes were visible. No proposition edits, approval or promotion. Archived texts and identified contextual provisions read; current-force verification incomplete. Original P0/P1 cohort and four supplementary P2 records kept distinct."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000110",
+      "inputSha256": "90e7ef72b5cd37e3109767d7c7fe60c3b094288bf7614f644d1992cc3b58503a",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The archived rubric is non-refinery gas production/conversion other than coke-oven gas, strictly more than 100 Nm³/h, category B,I. Legend B means investigation at transfer, closure, bankruptcy and every ten years; footnotes preserve 31 May 2015 VLAREM I definitions/exceptions and treat rubric numbers as indicative. Scope and meaning of I are not resolved in the record.",
+          "proposedCorrection": "Add historical list scope and footnotes, verify I and governing Bodemdecreet provisions; preserve strict >100 Nm³/h and do not interpret as ordinary gas installation or permission.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Ordinary construction service does not operate a gas production plant, but industrial-site ownership/transfer or remediation can make the historic classification contextually relevant.",
+          "proposedCorrection": "Restricted historical/conditional site context only.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic historical and current Annex I, Article 21 and Bodemdecreet applicability; exact meaning and status of label I, referenced 31 May 2015 VLAREM I footnotes and exceptions",
+        "Actual site start date, activity and rated production capacity"
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent semantic review, non-blind: legacy rejection notes were visible. No proposition edits, approval or promotion. Archived texts and identified contextual provisions read; current-force verification incomplete. Original P0/P1 cohort and four supplementary P2 records kept distinct."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "inputSha256": "4dfa343304272900d9886b050d4e6df763bd75971d00ea440218889827c34362",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Historical row 20.3.2(a) concerns industrial activities using asbestos in production/conversion installations, not every construction asbestos encounter. Total installed drive power up to and including 200 kW is A; strictly above 200 kW is B. Historical applicability, cross-rubric 30.6 and corresponding investigation cycles are not expressed.",
+          "proposedCorrection": "Bind same-version scope and legend; preserve boundary exactly and distinguish historic industrial use from asbestos removal or exposure. Verify all cross-references.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Historical risk category may inform brownfield due diligence, not permit asbestos use or create a general obligation for contractors.",
+          "proposedCorrection": "Retain restricted historical site context, distinguish future manufacturing domain from construction.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic historical annex and operative date chain, Article 21 and Bodemdecreet, historical 31 May 2015 rubric 30.6 and exceptions",
+        "Site history and installed total drive power; current asbestos prohibitions and lawful remediation rules"
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent semantic review, non-blind: legacy rejection notes were visible. No proposition edits, approval or promotion. Archived texts and identified contextual provisions read; current-force verification incomplete. Original P0/P1 cohort and four supplementary P2 records kept distinct."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000112",
+      "inputSha256": "0acff7d9390d3123ec3f5246c2530f3d5a7c4fcdad47134748d182f15a046d31",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Archived rows b/c expressly exclude activities under d; d covers asbestos extraction or manufacture. All three are B, but adjacent e separately covers treatment/processing. Actor summary must not erase the hierarchy or extend to all asbestos-related construction work.",
+          "proposedCorrection": "Preserve b/c exclusions, distinct d and e boundaries, same-version legend and governing historic scope; verify legal dates and current prohibitions.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Three different industrial subrubrics share category B but retain distinct conditions.",
+          "proposedCorrection": "Maintain separate subrubric distinctions in any later retrieval mapping; no new claim without source-backed need.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Historical classification is relevant for contaminated industrial-site context but not permission to manufacture asbestos or routine building work.",
+          "proposedCorrection": "Restricted historical site context only; preserve original rejection.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic historical annex, applicable dates, Bodemdecreet and Article 21; current prohibition and remediation law; referenced 31 May 2015 VLAREM I rubric 30.6",
+        "Site production history and subrubric applicability"
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent semantic review, non-blind: legacy rejection notes were visible. No proposition edits, approval or promotion. Archived texts and identified contextual provisions read; current-force verification incomplete. Original P0/P1 cohort and four supplementary P2 records kept distinct."
+    },
+    {
+      "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+      "inputSha256": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "RD Art. 99 defines Q by average contractual weekly hours including specified paid compensatory rest and S by the reference worker's average weekly hours including that rest; Art. 67 formulas need these definitions and their exact applicable cross-reference. The proposition merely says Q/S are typically weekly hours.",
+          "proposedCorrection": "Bind applicable definitions including paid compensatory rest, learner treatment if applicable, and reference-worker scope. Do not equate to raw clocked hours.",
+          "evidenceIds": ["e2", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Archived Art. 67 §1 full text supports the variable-wage formula but e3 stops before excluding overtime hours and multiplying by Q/6; §2 includes an analogous average-hourly-wage calculation. The action contains more than the cited quotation proves alone.",
+          "proposedCorrection": "Extend or split evidence to include the full numerator, denominator and multiplier; add §2 calculation and distinguish other special categories if needed.",
+          "evidenceIds": ["e3", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Calculation is the benefit authority's responsibility, not an ordinary construction employer duty; payroll exports can support it.",
+          "proposedCorrection": "Retain restricted context for payroll inputs, not an executable benefits calculator.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-873a4c4b5be6bfdd6850d57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authenticated current MD Art. 67 and governing definition/cross-reference for Q/S including amendments and sector scenarios",
+        "Applicable reference wage rules under MD Arts. 65–66 and any special calculation case"
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent semantic review, non-blind: legacy rejection notes were visible. No proposition edits, approval or promotion. Archived texts and identified contextual provisions read; current-force verification incomplete. Original P0/P1 cohort and four supplementary P2 records kept distinct."
+    },
+    {
+      "propositionId": "lk-830a6449-8678-4c52-84fc-25b64953de63",
+      "inputSha256": "ebe9fe4b1837cd546c2b69ad46b03a7432cbda70d7146834bde3576f858ae472",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 95 lists cases without an explicit conjunction; previous second-reader note correctly leaves AND/OR unresolved. The action's otherwise wording is overly categorical in light of both incomplete-dossier derogations.",
+          "proposedCorrection": "Model the three dated outcomes without inventing Boolean connective; seek binding interpretation or retain ambiguity.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Art. 92 §2 starts the two-month period on different dates for full and temporary unemployment and specifies longer three-year and six-month exceptions. Art. 93 §2 normally gives one month after return of C51, never earlier than the Art. 92 deadline; temporary impossibility may give an additional two months. These are payment institution and director processes.",
+          "proposedCorrection": "Bind Art. 92–93 exact current provisions, actors and event dates; verify Art. 133 cross-reference before applying exceptions.",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "e6 ends before the two conditions of the third paragraph; e5 is drawn from the preceding paragraph. Full Art. 95 supports the additional outcome but requires direct evidence for its own conditions.",
+          "proposedCorrection": "Quote the third paragraph's complete conditions and separate each exception from the main outcome.",
+          "evidenceIds": ["e5", "e6"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ac04d47e12198612b14d4dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ef66dabc9e8818e18945b72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current Arts. 92–95 and legal authority resolving the listed-case connective; subsequent amendments and applicable transitional rules"
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent semantic review, non-blind: legacy rejection notes were visible. No proposition edits, approval or promotion. Archived texts and identified contextual provisions read; current-force verification incomplete. Original P0/P1 cohort and four supplementary P2 records kept distinct."
+    },
+    {
+      "propositionId": "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+      "inputSha256": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived table row matches gypsum drying/calcination or gypsum-product production using combustion units with total rated thermal input strictly above 20 MW, category A. Opening text limits the list to installations started before 1 June 2015. Current applicability and authentic version history are not established.",
+          "proposedCorrection": "Verify Annex I version 1356683 and current legal chain, including Article 21 and Bodemdecreet triggers; retain >20 MW, not ≥20 MW.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Ordinary construction work is not gypsum manufacturing, but a construction firm may encounter legacy industrial sites or own such a plant; historical soil context may matter to site due diligence.",
+          "proposedCorrection": "Preserve restricted historical knowledge with explicit industrial and site-specific applicability; no permission or routine duty.",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic annex amendment/version history and applicable Bodemdecreet investigation triggers, responsible actor and exceptions",
+        "Site operational start, actual installed combustion units and nominal thermal inputs; present Annex I/other-list status"
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent semantic review, non-blind: legacy rejection notes were visible. No proposition edits, approval or promotion. Archived texts and identified contextual provisions read; current-force verification incomplete. Original P0/P1 cohort and four supplementary P2 records kept distinct."
+    },
+    {
+      "propositionId": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+      "inputSha256": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 41 supports the paper control-card rule; RD Art. 71ter §1 permits fully unemployed people to elect electronic use and §4 requires electronic use for temporary unemployment under Arts. 106–108 as of 1 Jan 2025. The generic title and actor do not distinguish these cases.",
+          "proposedCorrection": "Limit the paper proposition to workers lawfully using a paper card; cross-reference Art. 71ter electronic obligations for temporary unemployment.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Paper submission is at earliest month end; electronic confirmation is normally from the penultimate working day under Art. 71ter §2, with earlier confirmation exceptions and Saturday/Sunday/holiday exclusion. Do not apply paper timing to electronic cases.",
+          "proposedCorrection": "Keep paper and electronic time rules distinct; verify §2 exceptions and §3 fallback/notification.",
+          "evidenceIds": ["e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Worker signs or electronically confirms; employer data may be prefilled but no authority for Flie to sign for worker.",
+          "proposedCorrection": "Keep informational reminders and lawful employer data only; preserve rejection restrictions.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b98241ff51f7bb12884055a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic RD 9 July 2024 art. 2 and later amendment/transitional history; current RVA instructions for exceptions to electronic use"
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent semantic review, non-blind: legacy rejection notes were visible. No proposition edits, approval or promotion. Archived texts and identified contextual provisions read; current-force verification incomplete. Original P0/P1 cohort and four supplementary P2 records kept distinct."
+    },
+    {
+      "propositionId": "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6",
+      "inputSha256": "9a478a4024d23a1e9a70cff0d9f1ad101dae0d5984cb331b0c8d192d184750d6",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 119 §2 requires proof of Belgian exposure; non-mesothelioma claimants also face Fedris exposure/diagnostic criteria. Art. 120 §3 funeral-cost compensation is conditional on no equivalent award under the listed occupational disease/public-sector schemes. Neither condition is fully stated.",
+          "proposedCorrection": "Add the non-mesothelioma proof rule, funeral no-double-compensation condition, and actual payer; distinguish survivor conditions under §2.",
+          "evidenceIds": ["e8", "e9", "e13", "e14"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "Art. 120 §4 expressly indexes benefits in §§1–3. EUR 10,000 and EUR 1,000 are statutory base figures, not verified present payable amounts. Archived RD 11 May 2007 Arts. 10–14 establishes base amounts, per-percent rates, cumulation maximum and beneficiary categories; the record's unarchived-decree limitation is stale.",
+          "proposedCorrection": "Bind the archived implementing decree and indexing basis, then verify authoritative current indexed values; split the multiple benefit and appeal propositions.",
+          "evidenceIds": ["e12", "e13", "e17"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Art. 133 starts the chapter on 1 April 2007 but later amendments introduce the EUR 10,000 capital and other changes. The broad title can imply all listed entitlements applied from 2007. Art. 118 larynx/lung amendments apply 1 June 2019; ovarian cancer 19 August 2022. Art. 120 later changes need separate effective dates.",
+          "proposedCorrection": "Distinguish the chapter's commencement from each operative provision's amendment and effective date. Verify authentic amending statutes.",
+          "evidenceIds": ["e3", "e5", "e6", "e7", "e12", "e16"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Multiple entitlements, actors, eligibility tests, amounts and appeal procedure are bundled.",
+          "proposedCorrection": "Split victim benefit, survivor capital, funeral cost, and appeal into independently verified contextual propositions.",
+          "evidenceIds": ["e10", "e12", "e13", "e15"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39379c05d5e325b280478863",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fdc9ccd29811a01a3e27779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5b33c7758c2bc53eba3362a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03792bb698542c5cca248282",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8e00660d3be5c3fae0beae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f3d727ac83799fa19238233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c660e7e7afb3466975fd4d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e6cf0d41614a816a4acd62e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2659566c8b1d5f888d5e6a1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d33d5be9c1e4193480c6f80d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72e370cd319394e575dc218a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic post-4 June 2024 consolidation and subsequent amendments; indexed amounts and official applicability at the claim date",
+        "Full source/version chain for capital, survivors and health-cost rules; no claim-specific eligibility determination"
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent semantic review, non-blind: legacy rejection notes were visible. No proposition edits, approval or promotion. Archived texts and identified contextual provisions read; current-force verification incomplete. Original P0/P1 cohort and four supplementary P2 records kept distinct."
+    },
+    {
+      "propositionId": "lk-c76a76de-f1ba-43c6-a357-aa779370d306",
+      "inputSha256": "cfe9045c3e1511e1a077a71b41e35441f439fc847e60f95f7b4d51011b3e28d6",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 121 second paragraph expressly excludes reimbursement of healthcare from other compensation triggering the flat-rate reduction. The proposition's exceptions array is empty despite this material carve-out.",
+          "proposedCorrection": "Add healthcare reimbursement exception and retain same-condition and enumerated compensation requirements.",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The archived implementing RD 11 May 2007 Art. 11 sets the reduction at 50% of the Art. 10(2) monthly allowance for same-condition cumulation; Art. 12 separately caps multiple-disease monthly allowances. The limitation claiming the decree is unarchived is stale.",
+          "proposedCorrection": "Link Art. 11 and distinguish it from Art. 12 and Act Art. 120's different reduction concept; verify current legal force and indexing.",
+          "evidenceIds": ["e2", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Fedris/benefit institutions decide cumulation; the employer settlement reference is not an employer benefit-calculation obligation.",
+          "proposedCorrection": "Keep restricted context for affected workers and potential settlement/liability links; no automated entitlement.",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-67449a80ee99bd5ed5fc619f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75d55c62e8e2b079e2777b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f3d727ac83799fa19238233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eadff31b9fbc53e2b2e0d518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c660e7e7afb3466975fd4d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current versions and post-archive amendments of Act and RD, plus claim-specific compensation facts"
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent semantic review, non-blind: legacy rejection notes were visible. No proposition edits, approval or promotion. Archived texts and identified contextual provisions read; current-force verification incomplete. Original P0/P1 cohort and four supplementary P2 records kept distinct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0215e7fffe1111b039acdd896b6afe2e0e06f344",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0215e7fffe1111b039acdd896b6afe2e0e06f344",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.4
+    }
+  ],
+  "notes": "LR7C-10 six original pinned P1 members plus four supplemental rejected P2 industrial-risk records (not part of original 96). No overlap with active claims at selection; all 10 structurally valid with zero diagnostics. This is findings-only review, not a PASS or legal-force determination."
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006",
   "kind": "prohibition",
   "title": "High-GWP equipment export restriction",
@@ -25,6 +25,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het in de eerste alinea vermelde verbod geldt niet voor militaire apparatuur of producten en apparatuur die overeenkomstig bijlage IV in de Unie in de handel kunnen worden gebracht."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-d69e94f822684243af53b00b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van lid 3 kan de Commissie bij wijze van uitzondering op grond van een onderbouwd verzoek van de bevoegde autoriteit van de betrokken lidstaat en rekening houdend met de doelstellingen van deze verordening, door middel van uitvoeringshandelingen de uitvoer van de in lid 3 bedoelde producten en apparatuur toestaan, indien wordt aangetoond dat het uitvoerverbod, gezien de economische waarde en de verwachte resterende levensduur van de goederen in kwestie, zou neerkomen op een buitensporige last voor de exporteur."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-d69e94f822684243af53b00b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dergelijke uitvoer is alleen toegestaan mits de uitvoer overeenkomstig het nationale recht van het land van bestemming gebeurt."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De wederuitvoer van producten en apparatuur waarvoor de niet-naleving van deze verordening is vastgesteld voordat zij in het vrije verkeer worden gebracht, is toegestaan."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In dergelijke gevallen is artikel 22, lid 3, niet van toepassing."
     }
   ],
   "actor": {
@@ -35,11 +75,24 @@
     "text": "Do not export Annex IV foams, technical aerosols, stationary refrigeration or air conditioning equipment or stationary heat pumps containing or relying on F-gases with GWP of at least 1000.",
     "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Actual export of the listed Annex IV product types containing or relying on a gas with GWP at least 1,000.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "Military equipment, products/equipment permitted on the EU market under Annex IV; further Commission derogation under Article 22(4).",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Military equipment or products/equipment that may be placed on the Union market under Annex IV.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Exceptional Commission authorisation under Article 22(4) by implementing act, on a substantiated Member State authority request, if the prohibition would impose excessive burden given value and remaining expected life; export must comply with destination-country law.",
+      "evidenceIds": ["e3", "e4"]
+    },
+    {
+      "text": "Art. 22(3) does not apply to the re-export of products and equipment whose non-compliance with the Regulation was established before their release for free circulation (Art. 11(1)); this covers re-export only, not export of goods already in free circulation.",
+      "evidenceIds": ["e5", "e6"]
     }
   ],
   "timing": [
@@ -50,17 +103,11 @@
   ],
   "quantities": [],
   "limitations": [
-    "Check product classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Conditional relevance only: the actual activity of a Belgian construction or HVAC undertaking determines whether it is an importer, exporter or supplier. Ordinary installation or intra-EU purchase does not automatically make it an importer/exporter. Check the actual transaction, product and gas classification, current legislation and applicable implementing acts. Research only; independent review required.",
+    "Primary source: Regulation (EU) 2024/573, https://eur-lex.europa.eu/eli/reg/2024/573/oj. Commission guidance (not binding): https://climate.ec.europa.eu/areas-action/fluorinated-greenhouse-gases/stakeholder-obligations_en.",
+    "Do not infer a derogation without checking the actual implementing act. Other export requirements remain separate. A contractor may be affected if it exports qualifying used equipment outside the Union, not merely because it dismantles it.",
+    "LR5 improvement 2026-12-16: added the Art. 11(1) re-export exception that disapplies Art. 22(3)."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "bea35ef026fecb97bd094a0ef7a68a9215ded152a0c5546512f2e0dd824ed802",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 22 of Regulation 2024/573 read; the quotes are correct, but the export ban binds exporters. Rejected as of no use to a construction or installation company."
-  }
+  "review": null,
+  "relationships": []
 }

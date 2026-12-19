@@ -1,0 +1,452 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9d0eec0047f16c25bb02dd1c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-9d0e-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0ed52c778b3dbefb0e7494ea506d618673c7c270",
+  "startedAt": "2026-12-16T02:21:42Z",
+  "completedAt": "2026-12-16T02:30:43Z",
+  "assigned": [
+    "lk-0cb01daa-a9a8-4219-8502-3ca91545ca3c",
+    "lk-1dc44907-8b5d-4c0c-94e3-6cd6b7b927e6",
+    "lk-be18b731-4734-456b-b56a-167beb541261"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0cb01daa-a9a8-4219-8502-3ca91545ca3c",
+      "inputSha256": "bb57a72d7eb374aefeef9465300ef08e0efb2887e06a3afa7383a746fe049341",
+      "outputSha256": "701276def73e9ae7653603fc82d8d70087318396900444b34f5f2901bc2d1ec4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record combines two rules from two different contract types and actors: art. 7.3.43 (lender in a loan for use, title 3 ondertitel 2 bruikleen) and art. 7.4.13 (provider under a gratuitous service contract, title 4). Each is independently amendable and has its own actor; the actor field cites only e1 (the lender) while naming both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into one record for art. 7.3.43 (lender, loan for use) and one for art. 7.4.13 (gratuitous service provider), each with its own actor, evidence and exception; retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the archived Act (arts. 7.3.40, 7.3.43, 7.4.1 and 7.4.13): two rules of different contract types and actors. Split into lk-3cd2ae7b-5760-43cd-8cc4-54f8754b173f (art. 7.3.43, lender, loan for use, with the art. 7.3.40 definition) and lk-fedd0073-87dd-4a1f-a76e-62fdf0d9993e (art. 7.4.13, provider under a gratuitous service contract), each with its own actor and evidence, the 1 September 2027 commencement (art. 50) and the art. 49 transition; the original is SPLIT.",
+          "resolutionEvidence": [
+            "p-52baade6e2aa58d41fe29696",
+            "p-febefbfdec5dc1db373c03b3",
+            "p-9422de6dc9e1422e0baed3e8",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Art. 7.4.3 presumes a service contract onerous, unless rebutted, where the provider is an enterprise; this matters for whether art. 7.4.13 can ever apply to a construction company's services.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "In the art. 7.4.13 successor, add the art. 7.4.3 presumption to limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 7.4.3 read: an enterprise's service contract is presumed onerous unless rebutted. Added as a condition in successor lk-fedd0073-87dd-4a1f-a76e-62fdf0d9993e.",
+          "resolutionEvidence": ["p-1828c98c081b0c5167746da2"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record combines two independently amendable rules from different titles with different actors and contract types: art. 7.3.43 (lender under bruikleen, a gratuitous loan for use per art. 7.3.40) and art. 7.4.13 (provider under a gratuitous services contract). The actor field cites only e1 although the action and exception rely on both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into one record for art. 7.3.43 (uitlener, bruikleen) and one for art. 7.4.13 (opdrachtnemer, dienstencontract ten kosteloze titel), each with its own actor and evidence; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: split into lk-3cd2ae7b-5760-43cd-8cc4-54f8754b173f and lk-fedd0073-87dd-4a1f-a76e-62fdf0d9993e.",
+          "resolutionEvidence": ["p-52baade6e2aa58d41fe29696", "p-febefbfdec5dc1db373c03b3"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] For art. 7.4.13 the gratuitous character is a condition; art. 7.4.3 presumes a services contract is onerous when the provider is a business, unless proven otherwise, which matters for a construction company.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the art. 7.4.13 successor, add the art. 7.4.3 rebuttable presumption as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f2: art. 7.4.3 presumption added as a condition in lk-fedd0073-87dd-4a1f-a76e-62fdf0d9993e.",
+          "resolutionEvidence": ["p-1828c98c081b0c5167746da2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9fc166a33c43364f71e7d2a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52baade6e2aa58d41fe29696",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0835d697ef28ff8e6f2fc82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6172bf4061593befbdc45de4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-febefbfdec5dc1db373c03b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40708305c0ff4a439c14c3e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9422de6dc9e1422e0baed3e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c22875a1d9660681881618e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1828c98c081b0c5167746da2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-3cd2ae7b-5760-43cd-8cc4-54f8754b173f",
+        "lk-fedd0073-87dd-4a1f-a76e-62fdf0d9993e"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-3cd2ae7b-5760-43cd-8cc4-54f8754b173f, lk-fedd0073-87dd-4a1f-a76e-62fdf0d9993e; original marked SPLIT with review set to null. Successor digests: lk-3cd2ae7b-5760-43cd-8cc4-54f8754b173f f076f1a13832a7842f42d76d17a0da52ca03a27f6523aba487a6408a2cd3f66a; lk-fedd0073-87dd-4a1f-a76e-62fdf0d9993e 686164918d45e5aaeb3ba7c07ca8dfadeb35c9fca56af9bf2b5a7f2ff5ee6775."
+    },
+    {
+      "propositionId": "lk-1dc44907-8b5d-4c0c-94e3-6cd6b7b927e6",
+      "inputSha256": "8fe630a9c07836c5386a1b167a10ca832d66088c794cde36bf58f6f245c938ab",
+      "outputSha256": "f446e562cd023041e4bc817ed9976c05ccb53101167622fdf25380811737f85b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 7.4.33 § 2 (gratuitous fixed-term contracts: free termination with compensation unless continuation would cause the provider significant harm) is recorded as an exception to § 1, but § 1 only covers onerous contracts; § 2 is a separate rule with a distinct trigger and its own exception, not a derogation from the prohibition. This distorts the Boolean structure of a 'prohibition' record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep this record for art. 7.4.33 § 1 alone (provider may not terminate a fixed-term onerous contract by notice), and create a separate record for § 2 with its compensation duty and the significant-harm exception; record SPLIT successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: § 2 is a separate rule for gratuitous contracts with its own compensation duty and exception. Split into lk-82d18b17-1aa8-43ec-ba32-91f51e1d8bcd (§ 1 prohibition) and lk-8ff3544b-03a4-4626-98eb-9021436c387b (§ 2 termination at any time with compensation unless significant harm); the original is SPLIT.",
+          "resolutionEvidence": ["p-526e8b0da7f02542b5d84c64"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Art. 7.4.3 presumes an enterprise's service contract onerous; relevant to the § 2 successor. The mandate chapter (ondertitel 3) holds special rules that should be checked for mandates.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add art. 7.4.3 to the § 2 successor's limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 7.4.3 presumption added as a condition in lk-8ff3544b-03a4-4626-98eb-9021436c387b; the mandate chapter was read and art. 7.4.40 and 7.4.41 added to lk-82d18b17-1aa8-43ec-ba32-91f51e1d8bcd.",
+          "resolutionEvidence": [
+            "p-1828c98c081b0c5167746da2",
+            "p-f5ecdc5b68a414fef17878d4",
+            "p-acddc37473d64840bb1dd084"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 7.4.40 lets the mandatary (lasthebber) terminate the mandate at any time unless the mandate was concluded in the common interest of both parties, with art. 7.4.33 § 2 second paragraph applying by analogy. Mandates are services contracts (art. 7.4.2), so this special rule displaces the § 1 prohibition for remunerated fixed-term mandates; the record states the prohibition for every provider and only mentions 'special mandates' vaguely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: for a mandate (lastgeving), art. 7.4.40 allows the mandatary to terminate at any time unless concluded in the common interest of both parties, with compensation as in art. 7.4.33 § 2 second paragraph; art. 7.4.41 requires continuing urgent matters.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 7.4.40 lets the mandatary terminate at any time unless the mandate is in the common interest of both parties, and its second paragraph (extracted as passage p-5f51761d66138ac6b899f33d, mislabelled 'Art. 7.4.33' in the passage index) applies art. 7.4.33 § 2, second paragraph, correspondingly; art. 7.4.41 requires continuing urgent matters. Added as an exception in lk-82d18b17-1aa8-43ec-ba32-91f51e1d8bcd (and referenced in lk-8ff3544b-03a4-4626-98eb-9021436c387b), noting that the text does not expressly say it departs from § 1.",
+          "resolutionEvidence": [
+            "p-f5ecdc5b68a414fef17878d4",
+            "p-5f51761d66138ac6b899f33d",
+            "p-acddc37473d64840bb1dd084",
+            "p-d9a4fd07ad5bb25f733d1a68"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Art. 7.4.33 § 2 (gratuitous fixed-term contracts may be terminated at any time, with compensation) is not an exception to § 1 but a separate rule for a different contract type; it is better kept as context or its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move § 2 to a limitation or a separate record and keep this record on § 1.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: § 2 is its own record lk-8ff3544b-03a4-4626-98eb-9021436c387b.",
+          "resolutionEvidence": ["p-526e8b0da7f02542b5d84c64"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f6dd7219c06e0dea0aed233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526e8b0da7f02542b5d84c64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a26caba63ac8eab90ee72f47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5ecdc5b68a414fef17878d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f51761d66138ac6b899f33d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acddc37473d64840bb1dd084",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9a4fd07ad5bb25f733d1a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1828c98c081b0c5167746da2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-82d18b17-1aa8-43ec-ba32-91f51e1d8bcd",
+        "lk-8ff3544b-03a4-4626-98eb-9021436c387b"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-82d18b17-1aa8-43ec-ba32-91f51e1d8bcd, lk-8ff3544b-03a4-4626-98eb-9021436c387b; original marked SPLIT with review set to null. Successor digests: lk-82d18b17-1aa8-43ec-ba32-91f51e1d8bcd ac073ae2df6c89ceab3d7d914f8565167c694b4a08a4ce58b5d6d6bbbfbc7db9; lk-8ff3544b-03a4-4626-98eb-9021436c387b 1892f2f476806021d4ce904a65a9a2365e2ee5a427a84eaadd388ba98edde468."
+    },
+    {
+      "propositionId": "lk-be18b731-4734-456b-b56a-167beb541261",
+      "inputSha256": "1dc10df552ea80b446bf2259cefac5e9daa66cdc71fd02c822688df394b93d4f",
+      "outputSha256": "8ba209edb7c37fbcefbe4e07ee9fa7d2625d70f612db85ca10a967715571d254",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles at least four independently amendable rules from three articles: compensable damage and its private-use condition (art. 6.51 § 1-2), the EUR 500 deductible (art. 6.51 § 2-3, amendable by the King), the ten-year lapse and three-year limitation (art. 6.52), and the nuclear-damage scope exclusion (art. 6.55). Each has its own trigger and consequence and Directive (EU) 2024/2853 changes them differently.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into separate records: (a) compensable damage and private-use condition with the defective-product exclusion (art. 6.51 §§ 1-2), (b) EUR 500 deductible (art. 6.51 § 2 third paragraph and § 3), (c) ten-year lapse (art. 6.52 § 1), (d) three-year limitation (art. 6.52 § 2), (e) nuclear exclusion (art. 6.55); keep the Directive 2024/2853 note on each successor.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. 6.51, 6.52 and 6.55: split into five records as proposed: lk-8ad246a3-417b-4d63-b08c-10054d8888b0, lk-c4d514f7-6507-454e-b74f-c02ef1c4f6d2, lk-c60c9723-20cc-456f-909b-de044ef833c2, lk-2f3a4f0c-5df1-4e82-98e1-2c5dab0bc7c2, lk-f0185e81-d799-4e15-88b1-4351efc6701a (compensable damage; EUR 500 deductible with § 3; ten-year lapse; three-year limitation; nuclear exclusion). Each states the section scope (art. 6.41) and the art. 6.55 exclusion; the Directive 2024/2853 note is kept per successor.",
+          "resolutionEvidence": [
+            "p-081a4372b3bb2dd5305f326c",
+            "p-5ed3ac0901401908de8200c2",
+            "p-256d14015834de5090430f52",
+            "p-51b8e7c0c9bc2c9c0d3f0e6a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Art. 44 of the Act of 7 February 2024 (Book 6 applies to facts occurring after 1 January 2025, not to future effects of earlier facts) and art. 43 (repeal of the Product Liability Act of 25 February 1991) are not stated; older facts stay under the 1991 Act.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the art. 43 repeal and the art. 44 transitional rule to limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 43 (repeal of the Act of 25 February 1991), art. 44 (transition) and art. 45 with the Justel header (in force 1 January 2025) read and added to the timing of each successor.",
+          "resolutionEvidence": [
+            "p-d81baa1f4204da378bbfefa8",
+            "p-5c1b86978080b012ff456302",
+            "p-b2596cb3964db4383b81eb82",
+            "p-6b3cd3df0a6fc1feb985525f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] Old Civil Code art. 2277ter is archived (civil-code-1804-limitation-part) and concerns five-year limitation of public authorities' claims for environmental damage prevention and repair costs; the limitation says it was not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "State what art. 2277ter covers instead of 'not read'.",
+          "resolutionNote": "Old Civil Code art. 2277ter read (five-year limitation and thirty-year long-stop for public authorities' actions for environmental damage costs); its content is stated, with a quote, in the ten-year and three-year successors.",
+          "resolutionEvidence": ["p-0a9379ce44dc4480fb0560b3"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins several independently amendable rules from three articles: compensable damage and the EUR 500 deductible (art. 6.51, amendable by the King under § 3), the ten-year lapse (art. 6.52 § 1), the three-year limitation (art. 6.52 § 2) and the nuclear exclusion (art. 6.55). Kind 'deadline' covers only part of it and the title is a multi-rule summary.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into: (1) art. 6.51 compensable damage, private-use condition, defective-product exclusion and EUR 500 deductible; (2) art. 6.52 § 1 ten-year lapse; (3) art. 6.52 § 2 three-year limitation with old Civil Code suspension and interruption rules; (4) art. 6.55 nuclear exclusion as a scope limit. Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1; the deductible is kept as its own record rather than joined with compensable damage, because the King can change it separately (§ 3).",
+          "resolutionEvidence": [
+            "p-081a4372b3bb2dd5305f326c",
+            "p-5ed3ac0901401908de8200c2",
+            "p-256d14015834de5090430f52"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Art. 44 of the Act of 7 February 2024 applies Book 6 only to facts that occurred after 1 January 2025; earlier facts stay under the repealed Act of 25 February 1991 (art. 43). Art. 6.52 § 2 second paragraph (old Civil Code suspension and interruption rules apply) is omitted. The archived old Civil Code art. 2277ter concerns claims by public authorities for environmental damage costs, so 'not read' can be resolved.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 44 transition, the suspension/interruption sentence, and the content of art. 2277ter.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 44 transition added to every successor; the suspension and interruption sentence of art. 6.52 § 2 added to the three-year record; art. 2277ter content stated.",
+          "resolutionEvidence": [
+            "p-5c1b86978080b012ff456302",
+            "p-5ed3ac0901401908de8200c2",
+            "p-0a9379ce44dc4480fb0560b3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf37b46b3bc6f262ce0cfb77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-081a4372b3bb2dd5305f326c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ed3ac0901401908de8200c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7acc945cb623d1d13123b6e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a8a7aef831473e18fa9c96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-256d14015834de5090430f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb71f9c62f562492e056cd2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b8e7c0c9bc2c9c0d3f0e6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ef38ee7b5d23f007d509644",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d81baa1f4204da378bbfefa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c1b86978080b012ff456302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2596cb3964db4383b81eb82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b3cd3df0a6fc1feb985525f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a9379ce44dc4480fb0560b3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 22 July 1985 on third-party liability in the field of nuclear energy (not archived)",
+        "Belgian transposition of Directive (EU) 2024/2853 (none archived)"
+      ],
+      "successorIds": [
+        "lk-8ad246a3-417b-4d63-b08c-10054d8888b0",
+        "lk-c4d514f7-6507-454e-b74f-c02ef1c4f6d2",
+        "lk-c60c9723-20cc-456f-909b-de044ef833c2",
+        "lk-2f3a4f0c-5df1-4e82-98e1-2c5dab0bc7c2",
+        "lk-f0185e81-d799-4e15-88b1-4351efc6701a"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-8ad246a3-417b-4d63-b08c-10054d8888b0, lk-c4d514f7-6507-454e-b74f-c02ef1c4f6d2, lk-c60c9723-20cc-456f-909b-de044ef833c2, lk-2f3a4f0c-5df1-4e82-98e1-2c5dab0bc7c2, lk-f0185e81-d799-4e15-88b1-4351efc6701a; original marked SPLIT with review set to null. Successor digests: lk-8ad246a3-417b-4d63-b08c-10054d8888b0 e8d8bf60b0c578426f19f61af866eec005adc62a71827dd4a4d1f6c63266b6ea; lk-c4d514f7-6507-454e-b74f-c02ef1c4f6d2 b29b70117c008c714265ad667aa3f80107849865341c05a070a8ed69bf669908; lk-c60c9723-20cc-456f-909b-de044ef833c2 ce677787d473a7059962d884de35f0c41681ca63bacad5de47276c8da7f36d42; lk-2f3a4f0c-5df1-4e82-98e1-2c5dab0bc7c2 6a36bd694b9793e40ef099c108ca9c7a8eb65909b49760a7e7d4697deefb397e; lk-f0185e81-d799-4e15-88b1-4351efc6701a ba92b6f9513f89e3d62509fe04ccd7c72d7cded78d40e46b22cf8dc0b3481560."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error; warnings only for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w9/stage-imp/run-lr5-opus-w9-9d0e-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "baseCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "startedAt": "2026-12-14T11:04:00Z",
+  "completedAt": "2026-12-14T11:10:17Z",
+  "blocked": [],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "packageId": "lp-383fdec40cf50e29c52d25a5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-008-20261212-b"
+  },
+  "assigned": [
+    "lk-8613ef7f-5e55-465e-9675-d79d41c2aacf",
+    "lk-89409f44-e6ed-4f7f-b503-8043ca60f2ad",
+    "lk-8c5759b1-38da-4ea6-81af-7102d452b20e",
+    "lk-d2809d90-b58f-4ba2-93de-0c2875f7a850"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8613ef7f-5e55-465e-9675-d79d41c2aacf",
+      "inputSha256": "b7fb80a66fce958fb67602b7c8c9598673372319e3618e0c4846f2ca704cd579",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f2bc2a893a5cdad158f2fcfe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Entry 47(2)–(3) confirmed in archived text and Regulation (EC) 552/2009, https://eur-lex.europa.eu/eli/reg/2009/552/oj/eng. Other chemical labelling duties remain separate; no claim that a particular contractor supplies this material.",
+      "attestation": {
+        "propositionSha256": "b7fb80a66fce958fb67602b7c8c9598673372319e3618e0c4846f2ca704cd579",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction supplier placing on the market cement containing reducing agents is within paragraph 2. A contractor merely purchasing cement is not thereby the packaging supplier; cement without reducing agents is not triggered by paragraph 2; the paragraph 3 controlled, closed, machine-only no-skin-contact process is a distinct cumulative exception. The original article, paragraph 1 limit and paragraph 4 method were checked; storage-period evidence is not a measured exceedance.",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-89409f44-e6ed-4f7f-b503-8043ca60f2ad",
+      "inputSha256": "ab345db7ef461b0e7fabb12df6ffab756bd55d58500ffbfa413d38592aa70bf2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1caf7eecb6d46ad9688eff62",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Whole entry 65 checked, including the distinct supplier communication and product-emission obligations. Regulation (EU) 2016/1017, https://eur-lex.europa.eu/eli/reg/2016/1017/oj/eng. Existing related supplier record lk-02184638-04e6-420b-9169-c16ce20bef39 was previously read; its linkage is a separate graph refinement, not a missing semantic element.",
+      "attestation": {
+        "propositionSha256": "ab345db7ef461b0e7fabb12df6ffab756bd55d58500ffbfa413d38592aa70bf2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian installer acting as downstream user of a cellulose insulation mixture containing inorganic ammonium salts must respect the supplier-specific maximum loading. Mixtures verified free of the specified salts are outside this trigger; a mixture exclusively for production of insulating articles is covered by the paragraph 2 exception in that manufacturing use. No universal numeric loading limit. The earlier national transition in paragraph 3 is elapsed.",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-8c5759b1-38da-4ea6-81af-7102d452b20e",
+      "inputSha256": "1fa5cadacb0374b6236778e37a6541ada9094adea5b543dccc0dadcf9777c692",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0/evidenceIds",
+          "explanation": "Condition cites the generic derogation lead-in e1 rather than the specific construction-textile text e2. Action already cites both; legal conclusion is supported but the claim-level pointer should be corrected.",
+          "proposedCorrection": "Bind condition to e2, optionally e1; retain exception restricted to paragraphs 1–2 and verify existing underlying restriction record links.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e4b6e673b317d4aebb66fb7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Verified full entry 79 and authentic Regulation (EU) 2024/2462, https://eur-lex.europa.eu/eli/reg/2024/2462/oj/eng. Construction textiles are a specific use; ordinary general-public clothing is not automatically construction textile. No PASS claimed pending evidence-pointer correction."
+    },
+    {
+      "propositionId": "lk-d2809d90-b58f-4ba2-93de-0c2875f7a850",
+      "inputSha256": "622c92d945f6b2b1a353ea4351b57ff7600f979494ab58940aa83c5eee4cc040",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Paragraph 2 disapplies paragraph 1 to the specified production-only mixtures and use in manufacture of insulating articles; it appears only as an unresolved limitation.",
+          "proposedCorrection": "Add exact paragraph 2 evidence and a structured exception; do not extend it to installation of insulation.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Only two of the six modified test conditions are captured, leaving humidity, measurement frequency, suitable measurement method and recording of loading implicit.",
+          "proposedCorrection": "Cite paragraph 4 and its subpoints; record 90% relative humidity, daily measurement, suitable method and recorded thickness/density in addition to the existing test duration and strict threshold. Distinguish product testing from workplace exposure. Full CEN/TS technical standard not independently retrieved.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1caf7eecb6d46ad9688eff62",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Whole entry 65 and authentic Regulation (EU) 2016/1017 checked; <3 ppm by volume, no reading may reach the limit. The national transition is elapsed. No PASS or assumption of test compliance."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.6
+    }
+  ],
+  "notes": "Independent from the authors of these four unchanged records; earlier formal notes were visible so this is not a blind assessment. Relevant complete Annex XVII entries and adjacent text read in archived source/review bundle and compared with official instruments. Mechanical context bundle overextends to broad Art. 135; no claim of exhaustive unrelated Annex review. Two substantive passes and two correction dispositions. No direct release of rejected propositions."
+}

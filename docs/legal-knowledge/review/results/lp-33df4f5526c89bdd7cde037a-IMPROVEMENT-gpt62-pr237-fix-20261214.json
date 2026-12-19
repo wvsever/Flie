@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-33df4f5526c89bdd7cde037a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-pr237-fix-20261214",
+    "assignedBy": "owner-request"
+  },
+  "baseCommit": "68851f0302d5ae81a799ceb3630660978e80fecf",
+  "startedAt": "2026-12-14T09:58:46Z",
+  "completedAt": "2026-12-14T10:00:10Z",
+  "assigned": ["lk-0039a617-357b-4042-8062-0cc9b51403fe"],
+  "items": [
+    {
+      "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+      "inputSha256": "be2ea381c1b684ec87b470f84dbae5ba81a133286e21a2186744ee857f772b97",
+      "outputSha256": "761dde1ab301093c11a23efdfce3628cc2bea1c1e19720c28de7fe13602cb8be",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Original main record conflates four administrative declaration occasions with compulsory personal benefit applications and does not specify the statutory calendar-month boundary.",
+          "evidenceIds": ["e3", "e5", "e10", "e22"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Separate employer guidance from application conditions, explicitly bind the inclusive 36-calendar-month threshold and annual period with higher-benefit condition.",
+          "resolutionEvidence": ["e10", "e11", "e22"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "Original record generalizes the worker's personal filing obligation.",
+          "evidenceIds": ["e8", "e13", "e23"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both b)-only and d)-only, or b/d combined without another trigger, are filed ex officio by the payment institution.",
+          "resolutionEvidence": ["e13", "e23"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Original record does not state statutory ordinary and b/d receipt periods or the conditional extension.",
+          "evidenceIds": ["e9", "e15", "e16", "e17", "e21", "e26", "e27", "e28"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Article 92 §§1–2 and 5 define the payment institution's dossier receipt, not employer ASR timing. Added two-month and three-year rules and ordinary-period-only extension; mixed-trigger precedence and separate strike/lockout and changing-event cases not inferred.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e21", "e26", "e27", "e28"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "RVA E21 and ASR instructions include annual reassessment but RD art. 137 §1 2° c) expressly names a), b) and c). MD art. 87 specifies application forms more broadly, not an independent unconditional employer trigger.",
+          "evidenceIds": ["e5", "e18", "e19", "e24", "e25"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "2006 amending RD art. 3(a) deliberately inserted the a/b/c enumeration; current Justel confirms it. Preserve official practice as INSTRUCTION, bound the wider statutory d)-only obligation to UNKNOWN, and refer the behaviour-changing discrepancy to the open-question register. Do not infer either an unconditional statutory duty or a general exemption; no executable rule.",
+          "resolutionEvidence": ["e5", "e18", "e19", "e24", "e25"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 133 a–d, both b/d ex officio clauses."
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 137 express a/b/c employer certificate duty; current Justel and 2006 amendment reproduction compared."
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 138bis electronic transmission and immediate copy."
+        },
+        {
+          "passageId": "p-deff2d08edc2fe25eacb98e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 87 application form, including electronic replacement, not independent employer duty."
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 92 §§1–5, ordinary/exception deadlines and extension."
+        }
+      ],
+      "unreadSources": [
+        "Original Gazette copy of RD 24 September 2006 NUMAC 2006202973 was not retrieved directly; historical amendment read in reproduction and cross-checked against binding consolidated archive.",
+        "Full ASR technical message contract not validated; no integration or statutory payload is asserted."
+      ],
+      "notes": "Supersedes unpublished PR #237 improvement draft as a current-main, exclusive-claim correction. Current official web guidance is contextual; archive evidence remains the authority for exact claim binding. Independent final-digest review still required, and no closure of the authority question is claimed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Remote Factory validate.proposition fr-22e8d521-7ae4-4a2b-9a7a-f318c42ad007 (schema)",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "Remote Factory validate.proposition fr-22e8d521-7ae4-4a2b-9a7a-f318c42ad007 (evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "28/28 valid, no errors or warnings."
+    },
+    {
+      "command": "Remote Factory validate.proposition fr-22e8d521-7ae4-4a2b-9a7a-f318c42ad007 (graph)",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "Remote Factory checks.duplicates fr-22e8d521-7ae4-4a2b-9a7a-f318c42ad003",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "No candidate pairs; advisory search skipped one bucket, not proof of global uniqueness."
+    }
+  ],
+  "notes": "Exclusive claim fence 92; no self-review or formal gate attestation. Legal uncertainty remains bounded and must receive independent review."
+}

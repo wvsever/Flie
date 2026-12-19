@@ -1,0 +1,607 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-298fff955b4e193ba96d0fe3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-more-20261216"
+  },
+  "baseCommit": "9c54e3cb32ef166e8663c124218b1b1bc3963cf0",
+  "startedAt": "2026-12-16T06:32:48Z",
+  "completedAt": "2026-12-16T06:50:58Z",
+  "assigned": [
+    "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b",
+    "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+    "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+    "lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea",
+    "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+    "lk-a30cfe96-08d6-4b57-97de-5f3bfb5c0c02",
+    "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+    "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+    "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+    "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b",
+      "inputSha256": "544fa5eca3cd3d07784bec5b08ebfad3bc7631c9def708c5cd9762fd05f7c980",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The threshold is a cross-reference, not an ascertainable age from Article 10bis alone. Retrieve Article 6 and instruments defining the minimum age.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Act 24 February 1978 Article 6 and implementing instruments"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The prohibition concerns contracts for paid sportspersons; it must not be used as a general youth-employment or construction employment prohibition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-436105e921b38c5a30d79880",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act 24 February 1978 Article 6 and age-setting implementing instruments; current amendment history of both Acts."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted non-blind reassessment. Prior findings retained; no proposition edit, current legal approval or blanket source blocker closure. Article 10bis explicitly limits the prohibition to paid-sportsperson contracts and delegates the age threshold. Textually supported but the legal rule cannot be fully assessed without the cross-reference; outside current construction operations."
+    },
+    {
+      "propositionId": "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+      "inputSha256": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Report and preamble describe a pending legislative measure and do not themselves enact the suspension. The preamble expressly says the suspension is outside the King's transitional authority.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The one-year description is a plan, not an operative duration. Verify enacted conditional application date and actual activation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "missingSource": "Act 21 December 2007 arts 13-14"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "French abrogation and Dutch opschorting occur in the same explanatory passage. Preserve the wording discrepancy; the adopted law, not either report translation, determines the actual effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7f16d32d3806bef7ad35ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb6a02625dc0f8e2a21399",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aae736c5d95667989f3d3104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d988675a2a09a95dca765643",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act 21 December 2007 NUMAC 2007021149 arts 13-14; old CIR92 arts 402-403; any activation instrument."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted non-blind reassessment. Prior findings retained; no proposition edit, current legal approval or blanket source blocker closure. Both bilingual columns indicate a planned temporary measure; do not treat explanatory terminology or intended timing as binding."
+    },
+    {
+      "propositionId": "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+      "inputSha256": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Article 2 §5 determines the central-commission category; residence or establishment alone is not a complete eligibility test. Read the full contemporaneous cross-reference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The consolidated Article 3 is a distinct meat-sector rule inserted/restored in 2015, not a continuation of registration routing. Historical routing must remain restricted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "RD 3 August 2012 NUMAC 2012003237"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 32 temporarily derogated from the filing method in Article 3; distinguish competent recipient from submission channel.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4b412cdf72881d38420fedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e7b6fdc69fb80c7804dd495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic RD 3 August 2012 NUMAC 2012003237; full contemporaneous Article 2 §5, Article 3 §1 and actual platform activation."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted non-blind reassessment. Prior findings retained; no proposition edit, current legal approval or blanket source blocker closure. The original bilingual routing categories match; historical procedure and actual validity remain incomplete."
+    },
+    {
+      "propositionId": "lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea",
+      "inputSha256": "91b30f17028246e480af26a3e54cf8770ad8fd2f2a5126e71947632b4f6270bd",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The old threshold is textually supported and explicitly below EUR 25000 excluding VAT with no subcontractor. Consolidated Article 31 identifies replacement from 1 January 2014: below EUR 30000 without subcontractor or below EUR 5000 with exactly one. Do not apply the historical version currently.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The historical exemption must be confined to the scope of Article 30bis §7, the contemporary statutory definitions and transition; amount alone is not a complete rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete contemporaneous Article 30bis §7 and §9, Articles 38-39 transition, authentic 2013 amending decree NUMAC 2013207188 and subsequent amendments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted non-blind reassessment. Prior findings retained; no proposition edit, current legal approval or blanket source blocker closure. Directly compared archived original and consolidated threshold texts. Historical version expired from 1 January 2014 per the amendment marker; surrounding legal context still needs review."
+    },
+    {
+      "propositionId": "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+      "inputSha256": "3a7a7c328c602ea2d9b247b5e3b19161752ecffc6e0bf6bf93a41a2c86938c45",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The fixed fee applies without prejudice to the other fixed fees, contribution surcharges and late interest; it is not a replacement for them. The implementing decree establishes both amount and conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 30 expressly allows waiver or reduction under conditions fixed by the King; an unconditional fee rule omits this qualification.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The waiver/reduction decision may be challenged within three months of notification on pain of forfeiture. Treat this as a distinct procedure, not the commencement date of the sanction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 30 future version changes the Article 28 cross-reference; verify the authentic 2026 amendment and its commencement and implementing instruments. Flie is not automatically an employer mandatary.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "missingSource": "Act 30 May 2026 Article 118 and implementing fee decree"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-847566d99cea4f6023123711",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c50b6145b1048f05bb01948d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act 30 May 2026 Article 118 and subsequent amendments; Articles 28-29; implementing decrees defining fee amount, applicability, waiver and reduction."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted non-blind reassessment. Prior findings retained; no proposition edit, current legal approval or blanket source blocker closure. Both current and future archived variants explicitly preserve cumulative sanctions, possible waiver and appeal. Missing implementation and actor scope prevent operational use."
+    },
+    {
+      "propositionId": "lk-a30cfe96-08d6-4b57-97de-5f3bfb5c0c02",
+      "inputSha256": "df436fabee5f28087948a1b19d7edbe5c15716557eba7b867a1d2c32b8a2308e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Article 8 of both authentic archived agreement and binding decree annex expressly reserves Articles 1 and 4 until 31 December 2025; general end 30 June 2025 does not describe the whole agreement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Deposit notice is metadata, but the full CAO and the 18 February 2024 binding decree NUMAC 2024001147 are now indexed and directly read. The previous missing-source statement is obsolete for these two instruments; preserve earlier observations and reassess remaining legal context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The binding agreement concerns employers and manual workers in PSC106.02, not automatically PC124. Articles 2-3 specify entitlement through named time-credit schemes and payment by the concrete social fund, not employer payment to all workers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b9f5b42008d2435eb0ce256",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81c8e4b8700fe60a6a8744cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9edd99b640d33d146e6e504c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d78e622b743edb9651aa83c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb5c59fa05cf90029f17bd84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1037dc27286a88177d66de28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f634e2ec051e97bdc394348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-459a793cc0c5176a80d69959",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete subsequent CAO 199626 and binding status; CAO 103/170/179 applicability, potential early termination and residual effects; current statutory CAO hierarchy."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted non-blind reassessment. Prior findings retained; no proposition edit, current legal approval or blanket source blocker closure. Direct archive verification resolves identity and binding-decree availability, and confirms the two exceptions to general duration. The application deadline and entitlement months are distinct. No current benefit or successor validity asserted."
+    },
+    {
+      "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+      "inputSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Both language versions specify spouse or heirs/successibles in direct line; the broad standalone 'heir' risks expanding the actor set. Cessation and actual continuation are express predicates, not death alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Notice is an application in accordance with Article 3; retain that cross-reference and separate notice duty from temporary validity pending decision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived consolidation explicitly records Article 6 repeal effective 1 September 2012. Preserve historical status, not a current registration duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "RD 3 August 2012 NUMAC 2012003237"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcae1563bd84283be0609ac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic RD 3 August 2012 NUMAC 2012003237; full Article 3 procedural scope and historical succession interpretation."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted non-blind reassessment. Prior findings retained; no proposition edit, current legal approval or blanket source blocker closure. Bilingual comparison resolves the prior death-only characterization: cessation followed by qualifying continuation is the explicit text. Direct repeal marker establishes historical status; complete procedural and succession context remains open."
+    },
+    {
+      "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+      "inputSha256": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The DmfA route requires transmission to RSZ and validation by RSZ before data availability via the Crossroads Bank. Mere data availability is insufficient. Employers outside DmfA must transmit the required declarations to PDOK.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The classification is for application of the same statutory provisions, not a universal fund-debt clearance. EUR 70 is inclusive in the operative historical text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived consolidated §2 is deleted; prior official-source verification identified repeal from 1 April 2019. Authenticate the amending Act and the successor statutory scope before any current use.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Act 21 December 2018 NUMAC 2018206244"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2018 Act NUMAC 2018206244 arts 47-48; parent-law and subsequent Article 30bis §§3 and 3/1 scope and version chain."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted non-blind reassessment. Prior findings retained; no proposition edit, current legal approval or blanket source blocker closure. Original operative passage confirms the omitted RSZ validation condition and inclusive EUR70 ceiling. Current validity not independently established for the successor rule."
+    },
+    {
+      "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+      "inputSha256": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Notice is a new application under Article 3; the cross-reference must be explicit, not generalized as automatic registration transfer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Separate company's notification duty within 15 days of incorporation from deemed application and provisional validity pending decision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Consolidation records Article 6 repeal effective 1 September 2012; no live workflow remains under the old provision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "RD 3 August 2012 NUMAC 2012003237"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f551df350a6a89b7f3ed3d9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic RD 3 August 2012 NUMAC 2012003237; contemporaneous Article 3 and incorporation conditions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted non-blind reassessment. Prior findings retained; no proposition edit, current legal approval or blanket source blocker closure. The original actor, deed trigger and temporary effect are supported. The procedural predicates and direct authentic repeal instrument remain incomplete."
+    },
+    {
+      "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+      "inputSha256": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "PC124 condition substitutes the preceding ceiling only in the specified prior-quarter scenario; Article 34bis governs advances and must be read in its historical version.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Consolidated Article 26 §1 is deleted; prior official-source review identified repeal from 1 April 2019. The original debtor definition cannot establish current liability under later legislation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Act 21 December 2018 NUMAC 2018206244"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2018 Act NUMAC 2018206244 arts 47-48; contemporaneous Article 34bis and parent statutory provisions, later Article 30bis §§3 and 3/1."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted non-blind reassessment. Prior findings retained; no proposition edit, current legal approval or blanket source blocker closure. Original inclusive EUR2500 and derogation are textually supported. Current force and full historical application cannot be asserted without the bound amendment and cross-reference chain."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9c54e3cb32ef166e8663c124218b1b1bc3963cf0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9c54e3cb32ef166e8663c124218b1b1bc3963cf0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.8
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "cao-deposit-notice-2023-12-15",
+      "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484"
+    },
+    {
+      "sourceId": "pc10602-cao-2023-09-22-time-credit-supplement",
+      "sourceSha256": "abe13c39e5e1224e464d15fe25e7c5db6738316c784d7e7ca42d741d0ab8a4c1"
+    },
+    {
+      "sourceId": "pc10602-cao-2023-09-22-time-credit-supplement-binding-royal-decree-2024-02-18",
+      "sourceSha256": "0d36985a0ea4223506a93b1c14eab2862fe3f630a7b7ec8f5d488b6249dcc6e3"
+    }
+  ],
+  "notes": "Targeted non-blind reassessment; historical conclusions consulted. Directly read Factory review bundle and archive passage response 025, including both CAO and binding decree. Existing source blockers for those two instruments require explicit ledger reconciliation, not blanket semantic approval. No PASS or attestation, no current applicability certification, no substantive proposition changes."
+}

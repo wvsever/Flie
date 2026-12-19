@@ -38,7 +38,10 @@ Follow the ordered tickets in the implementation plan, including LR7's increment
 
 ## Follow-up findings
 
-- [Full-context re-review of factory-ready P0 records](fullctx-rereview-2026-12-11.md): all 738 PC 124 and withholding P0 records in seven waves; 56 (7.6%) had a MAJOR, all corrected and re-reviewed. The other 503 factory-ready P0 records follow from wave 8.
+- [Issue #217 primary-source verification](qa-217-source-verification-2026-12-14.md): authentic ASTRID Gazette page, remaining archive import and independent final review.
+- [Reconciled external QA follow-up](external-qa-2026-12-11.md): four current records, remaining source and dependency checks, and withdrawn unverified successors. No new gate attestation.
+
+- [Full-context re-review of factory-ready P0 records](fullctx-rereview-2026-12-11.md): all 738 PC 124 and withholding P0 records in seven waves (56, 7.6%, had a MAJOR) and the other 503 factory-ready P0 records in six more (25, 5.0%); all corrected and re-reviewed.
 
 - [Second spot-check of already-passed packages, 11 December 2026](passed-spot-check-2-2026-12-11.md): 3 of 184 more factory-ready records had a MAJOR defect (7 of 249, 2.8%, over both rounds, all P0); corrected and re-reviewed.
 

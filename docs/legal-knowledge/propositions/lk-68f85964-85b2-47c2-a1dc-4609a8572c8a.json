@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-68f85964-85b2-47c2-a1dc-4609a8572c8a",
   "kind": "obligation",
   "title": "VLAREM II art. 5.16.3.3, §§ 5-6 (version from 1 January 2026): for installations with 3 kg or more of ozone-depleting refrigerant or 5 t CO2-eq or more of F-gases (hermetic labelled systems under 10 t CO2-eq or 6 kg excluded), the relative leak loss is limited to at most 5 % per calendar year and recorded after each refill; a leak is traced and sealed within fourteen days, refilling only after repair and a leak-tightness check, with a new check within a month; above 10 % in two consecutive calendar years the installation is decommissioned within twelve months and the enforcement division notified within fourteen days",
@@ -134,6 +134,7 @@
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); article 5.16.3.3 is shown in the version 'vanaf 2026-01-01', the only version of these provisions in the archived text. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "Article 5.16.3.3 sits in section 5.16.3 of VLAREM II, which applies to classified refrigeration installations and heat pumps (rubric 16.3 of the classification list); non-classified installations fall under chapter 6.8 (see lk-3d7bce21 and lk-14e59202), and the EU F-gas rules apply in parallel. Whether a given installation is classified was not assessed.",
     "Leak-check frequencies themselves are set by Regulation (EU) 517/2014 (now replaced by Regulation (EU) 2024/573) and not by this article; that interaction was not reviewed.",
+    "LR5 improvement 2026-12-16: split into lk-94773bfd-06e6-45ec-9a88-d008cbffba75, lk-329ab7d4-00d2-4e42-ab5d-eb91b83ec40c, lk-54de26cc-088c-43b7-b6b8-b680987aed2c, lk-4842f531-8386-4146-a8c2-76902ec7fce5 after two blind Opus initial reviews (run-lr5-opus-w16-b729-a and -b, package lp-b72945b5900f23e72b6e526a) found four independently triggered duties in one record and the notification above 100 % filed as a condition; each successor keeps the § 5 scope and hermetic exclusion and adds the art. 6.8.1.2 extension to non-classified installations and the decommissioning extension for technical complexity.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -144,14 +145,16 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "00514b6eab804165a44aaa869ae4c03811645b3846b826be3fc64c94510b181b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): main extended the derogation quote to the required refrigeration technician's report; claims unchanged."
-  }
+  "authorityType": "LEGISLATION",
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four independently triggered duties of art. 5.16.3.3, § 6 (5 % limit and logbook entry; leak repair within fourteen days; decommissioning after two years above 10 %; notification above 100 % for installations over 30 kg, which was filed as a condition); two blind Opus initial reviews (run-lr5-opus-w16-b729-a and -b, package lp-b72945b5900f23e72b6e526a) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-94773bfd-06e6-45ec-9a88-d008cbffba75",
+      "lk-329ab7d4-00d2-4e42-ab5d-eb91b83ec40c",
+      "lk-54de26cc-088c-43b7-b6b8-b680987aed2c",
+      "lk-4842f531-8386-4146-a8c2-76902ec7fce5"
+    ]
+  },
+  "review": null
 }

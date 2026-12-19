@@ -1,0 +1,1044 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-497d114d7bcc12b62a39343e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-clp-batch2-20261218-0849"
+  },
+  "baseCommit": "bceff40893313f8355f2c2b998ae6d5418345e96",
+  "startedAt": "2026-12-19T09:30:00Z",
+  "completedAt": "2026-12-19T09:43:55Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+    },
+    {
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+    }
+  ],
+  "assigned": [
+    "lk-0239c51a-606f-4630-9c76-83a564289c92",
+    "lk-07e935be-1f91-45f1-8d58-a8d2ba3706f0",
+    "lk-1bba6d84-4b10-4a05-aa46-20aecb927f69",
+    "lk-2d01b8de-c049-4e4b-9c61-7ff960f63207",
+    "lk-4db6c30e-8e98-4a2d-bdd4-120aa87702bd",
+    "lk-63ea2d02-7d5c-4c0e-b68a-a24b2b9ee3d6",
+    "lk-92c318f5-00e7-4b79-9af7-e6821ea95a22",
+    "lk-a23684f1-b723-4bdb-b7a1-2db884f2e721",
+    "lk-cf893bbb-dcc9-40d1-99ef-5d19c15e390b",
+    "lk-da1a9832-492a-46a8-aea3-c62eccb1c6e8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0239c51a-606f-4630-9c76-83a564289c92",
+      "inputSha256": "61d674e70b9902389e13749bb3816e7fc87e7e599b99dbd499760106d15e5c8b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The rule correctly retains the without-undue-delay requirement and the reasoned request for Article 45 tasks. It does not expressly require receipt of the original A3.1 submission before that request.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add receipt of an A3.1 submission as the trigger, with the Article 45 purpose and existing timing preserved.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Verify complete provision-specific amendment and application history and any subsequent changes; archived consolidated text is dated 1 July 2026. Regulation 2024/2865 Article 2 as amended by 2025/2439 retains 1 January 2027 for Article 1(24)(b),(d) and Annex IV; earlier voluntary application through 31 December 2026 is possible. The later distributor rule concerns cross-border redistribution or rebranding/relabeling, subject to proof of prior equivalent information. Do not treat it as an unconditional duty already applicable on 19 December 2026.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified.",
+          "proposedCorrection": "Record a provision-specific verified validity interval, relevant amending instruments and actor-dependent transitional applicability.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "A3.2 supplementary information after submission."
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "A3.2 supplementary information after submission."
+        },
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-44aac83212310cbe76722f93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        }
+      ],
+      "unreadSources": [
+        "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified."
+      ],
+      "attestation": {
+        "propositionSha256": "61d674e70b9902389e13749bb3816e7fc87e7e599b99dbd499760106d15e5c8b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Core archived rule supported in material part. Prior rejection for product-scope relevance is not proof of legal incorrectness. Retain restricted retrieval; assess LR7-D eligibility after verified context and temporal gaps are resolved. Existing review conclusions were seen before this assessment; no blindness claimed."
+    },
+    {
+      "propositionId": "lk-07e935be-1f91-45f1-8d58-a8d2ba3706f0",
+      "inputSha256": "17b52cb2b1b190b5154ff0347dabd4f4806cf257796077958479b29111845a84",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The 5 percent perfume and 25 percent colouring limits and absence of health-hazard classification are supported. The derogation applies to components exclusively adding perfume or colour, within the Annex VIII notification and component-identification regime; physical hazard alone is not the stated exclusion. The broader reporting routes are not resolved.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Retain the exact aggregate limits and exclusive function condition; explicitly delimit A3.1 and the relationship to B3.2.1/2 and limited or special submission routes.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Verify complete provision-specific amendment and application history and any subsequent changes; archived consolidated text is dated 1 July 2026. Regulation 2024/2865 Article 2 as amended by 2025/2439 retains 1 January 2027 for Article 1(24)(b),(d) and Annex IV; earlier voluntary application through 31 December 2026 is possible. The later distributor rule concerns cross-border redistribution or rebranding/relabeling, subject to proof of prior equivalent information. Do not treat it as an unconditional duty already applicable on 19 December 2026.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "missingSource": "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified.",
+          "proposedCorrection": "Record a provision-specific verified validity interval, relevant amending instruments and actor-dependent transitional applicability.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31a00508d5afcac584a17756",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.2.3 generic component identifiers."
+        },
+        {
+          "passageId": "p-afa9120fb21f51564dd37399",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.2.3 generic component identifiers."
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-44aac83212310cbe76722f93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        }
+      ],
+      "unreadSources": [
+        "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified."
+      ],
+      "attestation": {
+        "propositionSha256": "17b52cb2b1b190b5154ff0347dabd4f4806cf257796077958479b29111845a84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Core archived rule supported in material part. Prior rejection for product-scope relevance is not proof of legal incorrectness. Retain restricted retrieval; assess LR7-D eligibility after verified context and temporal gaps are resolved. Existing review conclusions were seen before this assessment; no blindness claimed."
+    },
+    {
+      "propositionId": "lk-1bba6d84-4b10-4a05-aa46-20aecb927f69",
+      "inputSha256": "1e656e7ada5311dc8b6befe7df0afc2abaf8e655c045552c6eadfa50195a9c18",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "A3.4 supports intended-use description using the Agency harmonised product categorisation system. This is a submission duty and distinct from the consumer, professional and industrial use types; ordinary construction use does not itself trigger notification.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind the categorisation to the A3.1 duty and distinguish product category from B2.4 use types.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Verify complete provision-specific amendment and application history and any subsequent changes; archived consolidated text is dated 1 July 2026. Regulation 2024/2865 Article 2 as amended by 2025/2439 retains 1 January 2027 for Article 1(24)(b),(d) and Annex IV; earlier voluntary application through 31 December 2026 is possible. The later distributor rule concerns cross-border redistribution or rebranding/relabeling, subject to proof of prior equivalent information. Do not treat it as an unconditional duty already applicable on 19 December 2026.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified.",
+          "proposedCorrection": "Record a provision-specific verified validity interval, relevant amending instruments and actor-dependent transitional applicability.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "A3.4 intended-use category."
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "A3.4 intended-use category."
+        },
+        {
+          "passageId": "p-67cc19028c4b748098ba99da",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "A3.4 intended-use category."
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-44aac83212310cbe76722f93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        }
+      ],
+      "unreadSources": [
+        "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified."
+      ],
+      "attestation": {
+        "propositionSha256": "1e656e7ada5311dc8b6befe7df0afc2abaf8e655c045552c6eadfa50195a9c18",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Core archived rule supported in material part. Prior rejection for product-scope relevance is not proof of legal incorrectness. Retain restricted retrieval; assess LR7-D eligibility after verified context and temporal gaps are resolved. Existing review conclusions were seen before this assessment; no blindness claimed."
+    },
+    {
+      "propositionId": "lk-2d01b8de-c049-4e4b-9c61-7ff960f63207",
+      "inputSha256": "133f368c405bbac99db4ea68f2b536b0a531019d7081239774cbf396fefb0422",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The official-language rule and Member State exception are supported. A singular market reference should not obscure the duty covering the Member State or States where the mixture is placed on the market. Belgian accepted languages have not been independently established.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Express the multi-market rule and country-specific exceptions; keep Belgian notification-language requirements distinct from SDS language.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Verify complete provision-specific amendment and application history and any subsequent changes; archived consolidated text is dated 1 July 2026. Regulation 2024/2865 Article 2 as amended by 2025/2439 retains 1 January 2027 for Article 1(24)(b),(d) and Annex IV; earlier voluntary application through 31 December 2026 is possible. The later distributor rule concerns cross-border redistribution or rebranding/relabeling, subject to proof of prior equivalent information. Do not treat it as an unconditional duty already applicable on 19 December 2026.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified.",
+          "proposedCorrection": "Record a provision-specific verified validity interval, relevant amending instruments and actor-dependent transitional applicability.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "A3.3 notification language."
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "A3.3 notification language."
+        },
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-44aac83212310cbe76722f93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        }
+      ],
+      "unreadSources": [
+        "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified.",
+        "Belgian appointed-body accepted notification languages and national exceptions"
+      ],
+      "attestation": {
+        "propositionSha256": "133f368c405bbac99db4ea68f2b536b0a531019d7081239774cbf396fefb0422",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Core archived rule supported in material part. Prior rejection for product-scope relevance is not proof of legal incorrectness. Retain restricted retrieval; assess LR7-D eligibility after verified context and temporal gaps are resolved. Existing review conclusions were seen before this assessment; no blindness claimed."
+    },
+    {
+      "propositionId": "lk-4db6c30e-8e98-4a2d-bdd4-120aa87702bd",
+      "inputSha256": "a148ef503e7d699a5fcdabe2462765810a6d943d90fa631cc33009f4c01d6194",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "B3.1 permits limiting composition information to SDS information, not omitting the remaining submission. A2.3 covers exclusively industrial use or the defined end use not subject to notification. B1.3 requires rapid access, name, telephone and email, appropriate language and telephone availability 24 hours daily, seven days weekly. Professional construction use is not automatically industrial use.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind the option to A2.3/A2.4 and include the B1.3 contact/access conditions; separate composition limitation from remaining submission information.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Verify complete provision-specific amendment and application history and any subsequent changes; archived consolidated text is dated 1 July 2026. Regulation 2024/2865 Article 2 as amended by 2025/2439 retains 1 January 2027 for Article 1(24)(b),(d) and Annex IV; earlier voluntary application through 31 December 2026 is possible. The later distributor rule concerns cross-border redistribution or rebranding/relabeling, subject to proof of prior equivalent information. Do not treat it as an unconditional duty already applicable on 19 December 2026.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified.",
+          "proposedCorrection": "Record a provision-specific verified validity interval, relevant amending instruments and actor-dependent transitional applicability.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.1 limited submission."
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.1 limited submission."
+        },
+        {
+          "passageId": "p-31a00508d5afcac584a17756",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.1 limited submission."
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-44aac83212310cbe76722f93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        }
+      ],
+      "unreadSources": [
+        "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified.",
+        "Applicable REACH Annex II safety data sheet content"
+      ],
+      "attestation": {
+        "propositionSha256": "a148ef503e7d699a5fcdabe2462765810a6d943d90fa631cc33009f4c01d6194",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Core archived rule supported in material part. Prior rejection for product-scope relevance is not proof of legal incorrectness. Retain restricted retrieval; assess LR7-D eligibility after verified context and temporal gaps are resolved. Existing review conclusions were seen before this assessment; no blindness claimed."
+    },
+    {
+      "propositionId": "lk-63ea2d02-7d5c-4c0e-b68a-a24b2b9ee3d6",
+      "inputSha256": "891f905c44bcb9e7022cb311300680d3d5d43490a6de0f4e81c9179cf2bbb1c5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action's identified-component qualification overgeneralises: B3.3 first indent requires reporting health/physical hazardous components at or above 0.1 percent without that qualifier; identification qualifies the below-0.1-percent hazardous branch and the at-least-1-percent non-health/physical-hazard branch. Below 0.1 percent the submitter must demonstrate irrelevance to emergency health response and preventive measures.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Separate the three reportability branches, preserve inclusive boundaries and the burden of demonstrating irrelevance, and account for limited, standard-formula and fuel routes.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Verify complete provision-specific amendment and application history and any subsequent changes; archived consolidated text is dated 1 July 2026. Regulation 2024/2865 Article 2 as amended by 2025/2439 retains 1 January 2027 for Article 1(24)(b),(d) and Annex IV; earlier voluntary application through 31 December 2026 is possible. The later distributor rule concerns cross-border redistribution or rebranding/relabeling, subject to proof of prior equivalent information. Do not treat it as an unconditional duty already applicable on 19 December 2026.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "missingSource": "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified.",
+          "proposedCorrection": "Record a provision-specific verified validity interval, relevant amending instruments and actor-dependent transitional applicability.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31a00508d5afcac584a17756",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.3 component reportability thresholds."
+        },
+        {
+          "passageId": "p-afa9120fb21f51564dd37399",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.3 component reportability thresholds."
+        },
+        {
+          "passageId": "p-f9252e1618283756e02b3c0a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.3 component reportability thresholds."
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-44aac83212310cbe76722f93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        }
+      ],
+      "unreadSources": [
+        "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified."
+      ],
+      "attestation": {
+        "propositionSha256": "891f905c44bcb9e7022cb311300680d3d5d43490a6de0f4e81c9179cf2bbb1c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Core archived rule supported in material part. Prior rejection for product-scope relevance is not proof of legal incorrectness. Retain restricted retrieval; assess LR7-D eligibility after verified context and temporal gaps are resolved. Existing review conclusions were seen before this assessment; no blindness claimed."
+    },
+    {
+      "propositionId": "lk-92c318f5-00e7-4b79-9af7-e6821ea95a22",
+      "inputSha256": "9ea40f3eb3bd2d7c47ac51106b0223c24bdb74845f321cf138715723c0dfc93b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The three MIM fallback routes are supported but the structured conditions do not capture all their inputs. All fallback routes need the Article 18(3)(a) product identifier and concentration; the first two use the UFI; where no prior submission was received by the relevant appointed body, or no UFI exists, SDS and known components plus supplier name, email and telephone are required. Full composition uses B3.2.1.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Represent the complete branch-specific inputs, the relevant appointed body's receipt of prior submission, and the full-composition route without conflating MIM identification with classification.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Verify complete provision-specific amendment and application history and any subsequent changes; archived consolidated text is dated 1 July 2026. Regulation 2024/2865 Article 2 as amended by 2025/2439 retains 1 January 2027 for Article 1(24)(b),(d) and Annex IV; earlier voluntary application through 31 December 2026 is possible. The later distributor rule concerns cross-border redistribution or rebranding/relabeling, subject to proof of prior equivalent information. Do not treat it as an unconditional duty already applicable on 19 December 2026.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "missingSource": "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified.",
+          "proposedCorrection": "Record a provision-specific verified validity interval, relevant amending instruments and actor-dependent transitional applicability.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31a00508d5afcac584a17756",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.2.2 mixtures in mixtures."
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-44aac83212310cbe76722f93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        }
+      ],
+      "unreadSources": [
+        "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified."
+      ],
+      "attestation": {
+        "propositionSha256": "9ea40f3eb3bd2d7c47ac51106b0223c24bdb74845f321cf138715723c0dfc93b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Core archived rule supported in material part. Prior rejection for product-scope relevance is not proof of legal incorrectness. Retain restricted retrieval; assess LR7-D eligibility after verified context and temporal gaps are resolved. Existing review conclusions were seen before this assessment; no blindness claimed."
+    },
+    {
+      "propositionId": "lk-a23684f1-b723-4bdb-b7a1-2db884f2e721",
+      "inputSha256": "b6389f6f7654b3ac6497b050cce83e7b92797024d2f46005161a76d8dab70bef",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "B2.3 supports toxicological effects of the mixture or its components as required by REACH Annex II SDS section 11. The limited-submission option concerns composition and does not disapply this toxicology information. Exact applicable section 11 contents were not independently read.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retain the section 11 cross-reference and make clear that the limited composition option does not remove this requirement; verify the applicable REACH Annex II content.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Verify complete provision-specific amendment and application history and any subsequent changes; archived consolidated text is dated 1 July 2026. Regulation 2024/2865 Article 2 as amended by 2025/2439 retains 1 January 2027 for Article 1(24)(b),(d) and Annex IV; earlier voluntary application through 31 December 2026 is possible. The later distributor rule concerns cross-border redistribution or rebranding/relabeling, subject to proof of prior equivalent information. Do not treat it as an unconditional duty already applicable on 19 December 2026.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified.",
+          "proposedCorrection": "Record a provision-specific verified validity interval, relevant amending instruments and actor-dependent transitional applicability.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-67cc19028c4b748098ba99da",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B2.3 toxicological information."
+        },
+        {
+          "passageId": "p-31a00508d5afcac584a17756",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B2.3 toxicological information."
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-44aac83212310cbe76722f93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        }
+      ],
+      "unreadSources": [
+        "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified.",
+        "Applicable REACH Annex II safety data sheet content"
+      ],
+      "attestation": {
+        "propositionSha256": "b6389f6f7654b3ac6497b050cce83e7b92797024d2f46005161a76d8dab70bef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Core archived rule supported in material part. Prior rejection for product-scope relevance is not proof of legal incorrectness. Retain restricted retrieval; assess LR7-D eligibility after verified context and temporal gaps are resolved. Existing review conclusions were seen before this assessment; no blindness claimed."
+    },
+    {
+      "propositionId": "lk-cf893bbb-dcc9-40d1-99ef-5d19c15e390b",
+      "inputSha256": "e6a71bea69fb97ab52f9a7e8be69977286b9b1acc680e99e445c3beeed76567d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "B3.4.2 permits exact concentrations or Table 2 ranges, descending by mass or volume. Maximum widths are 20, 10, 3 and 1 percentage points for the respective bands in Table 2. Grouped fragrance concentration omission applies only to unclassified fragrances or those classified solely as skin sensitisation 1/1A/1B or aspiration toxicity. The structured proposition does not fully delimit these conditions and special reporting regimes.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Include exact table boundaries, order and units, the narrowly scoped fragrance exception, and B3.5.2 aggregate and other special regimes.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Verify complete provision-specific amendment and application history and any subsequent changes; archived consolidated text is dated 1 July 2026. Regulation 2024/2865 Article 2 as amended by 2025/2439 retains 1 January 2027 for Article 1(24)(b),(d) and Annex IV; earlier voluntary application through 31 December 2026 is possible. The later distributor rule concerns cross-border redistribution or rebranding/relabeling, subject to proof of prior equivalent information. Do not treat it as an unconditional duty already applicable on 19 December 2026.",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified.",
+          "proposedCorrection": "Record a provision-specific verified validity interval, relevant amending instruments and actor-dependent transitional applicability.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-afa9120fb21f51564dd37399",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.4.2 other component concentrations."
+        },
+        {
+          "passageId": "p-c68f64c35e52606cc7ef3cf5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.4.2 other component concentrations."
+        },
+        {
+          "passageId": "p-f9252e1618283756e02b3c0a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.4.2 other component concentrations."
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-44aac83212310cbe76722f93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        }
+      ],
+      "unreadSources": [
+        "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified."
+      ],
+      "attestation": {
+        "propositionSha256": "e6a71bea69fb97ab52f9a7e8be69977286b9b1acc680e99e445c3beeed76567d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Core archived rule supported in material part. Prior rejection for product-scope relevance is not proof of legal incorrectness. Retain restricted retrieval; assess LR7-D eligibility after verified context and temporal gaps are resolved. Existing review conclusions were seen before this assessment; no blindness claimed."
+    },
+    {
+      "propositionId": "lk-da1a9832-492a-46a8-aea3-c62eccb1c6e8",
+      "inputSha256": "b109e995d4c9bb06649ead8dc618e67f9aaaa0a16eccdaf820977293ae1c4ddd",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "B3.4.1 requires exact percentages in descending mass or volume order, or Table 1 ranges for acute toxicity 1-3, STOT single/repeated exposure 1-2, skin corrosion 1/1A/1B/1C and serious eye damage 1. Table 1 has maximum widths 5, 3, 1, 0.3 and 0.1 percentage points for its respective bands. The proposition refers to the table but does not encode the categories and widths or delimit special routes.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Capture the complete category set, table boundaries and units and distinguish the normal rule from interchangeable-component aggregates and other special submission routes.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Verify complete provision-specific amendment and application history and any subsequent changes; archived consolidated text is dated 1 July 2026. Regulation 2024/2865 Article 2 as amended by 2025/2439 retains 1 January 2027 for Article 1(24)(b),(d) and Annex IV; earlier voluntary application through 31 December 2026 is possible. The later distributor rule concerns cross-border redistribution or rebranding/relabeling, subject to proof of prior equivalent information. Do not treat it as an unconditional duty already applicable on 19 December 2026.",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified.",
+          "proposedCorrection": "Record a provision-specific verified validity interval, relevant amending instruments and actor-dependent transitional applicability.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-afa9120fb21f51564dd37399",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.4.1 high-priority component concentrations."
+        },
+        {
+          "passageId": "p-c68f64c35e52606cc7ef3cf5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.4.1 high-priority component concentrations."
+        },
+        {
+          "passageId": "p-f9252e1618283756e02b3c0a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "B3.4.1 high-priority component concentrations."
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        },
+        {
+          "passageId": "p-44aac83212310cbe76722f93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Shared scope, actor or temporal context"
+        }
+      ],
+      "unreadSources": [
+        "Complete provision-specific amendment chain and applicable special submission dependencies not exhaustively verified."
+      ],
+      "attestation": {
+        "propositionSha256": "b109e995d4c9bb06649ead8dc618e67f9aaaa0a16eccdaf820977293ae1c4ddd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Core archived rule supported in material part. Prior rejection for product-scope relevance is not proof of legal incorrectness. Retain restricted retrieval; assess LR7-D eligibility after verified context and temporal gaps are resolved. Existing review conclusions were seen before this assessment; no blindness claimed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at bceff40893313f8355f2c2b998ae6d5418345e96",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at bceff40893313f8355f2c2b998ae6d5418345e96",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.2
+    }
+  ],
+  "notes": "LR7-C independent non-blind reassessment of ten rejected CLP Annex VIII propositions. Archive passages and amending texts were read; incomplete material context and temporal coverage remain explicitly unresolved. No remediation, promotion, or Factory code modification."
+}

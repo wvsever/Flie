@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-c6551a35-e746-449d-97b1-056aa1a05aed",
   "kind": "obligation",
-  "title": "Annual tax on insurance operations (Code of various duties and taxes art. 179/2 § 2 as replaced by the Act of 12 May 2024): when the insurer has no responsible representative or the tax is not paid, the policyholder (for a legal person, the Belgian establishment the contract concerns) pays the tax within three months of each premium due date, files a return by the last working day before that deadline, and owes EUR 12.50 per week of late filing",
+  "title": "Insurance operations tax: policyholder pays and files when the insurer has no responsible representative or the tax is unpaid (Code of various duties and taxes art. 179/2 § 2)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-600e2dda-9c52-4d23-9743-554e20fddcca"],
   "evidence": [
@@ -67,16 +67,11 @@
   },
   "conditions": [
     {
-      "text": "Applies where there is no responsible representative or the tax is not paid.",
-      "evidenceIds": ["e1"]
+      "text": "Applies where either (a) the insurer has no responsible representative, or (b) the tax is not paid. The existence of a responsible representative does not relieve the policyholder when the tax is not paid; the insurer and its responsible representative are jointly and severally liable for every sum due (§ 1 second paragraph), which is not an exception to the policyholder's liability under § 2.",
+      "evidenceIds": ["e1", "e4"]
     }
   ],
-  "exceptions": [
-    {
-      "text": "Where an insurer has a responsible representative, the insurer and that representative are jointly liable for the tax.",
-      "evidenceIds": ["e4"]
-    }
-  ],
+  "exceptions": [],
   "timing": [
     {
       "text": "Article 82 applies from 8 June 2024 per the Justel commencement list.",
@@ -93,9 +88,10 @@
     "Research package rq-645dcf00dcd4ad09db88966566de31fb.",
     "Source: Act of 12 May 2024 on various fiscal provisions (various-fiscal-provisions-act-2024-05-12), Justel consolidated Dutch text with updates to 27 February 2026. The passages have no version ID.",
     "The extracted Justel text replaces accented letters, the degree sign and the section sign with a replacement character; quotes are cut to avoid them, so some stop mid-phrase. Read the original before relying on wording or numbers.",
-    "The article number appears in the extract as '1792' because a superscript is lost; it is read here as art. 179/2 (or 179²) of the Code of various duties and taxes, which was not verified. The tax rates and the Code itself are not archived. The return's content and form are set by the King (not archived).",
+    "The article number appears in the extract as '1792' because a superscript is lost; it is read here as art. 179/2 (or 179²) of the Code of various duties and taxes, which was not verified. The tax rates and the Code itself are not archived. § 2 itself lists the return's minimum content (identification of the taxpayer and any agent, period, taxable base, exemptions, set-offs and balance due); the further rules, form and content set by the King are not archived.",
     "For Flie: no product rule; relevant to the company's insurance administration only.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16: removed the insurer/representative joint liability from exceptions (it does not relieve the policyholder) and stated it inside the alternative condition; corrected the note on the return's content; shortened the title. Payment, return and late-filing fine stay in one record because they form one paragraph with one trigger. Independent review of the new digest is required."
   ],
   "secondOpinions": [
     {
@@ -105,14 +101,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "8c7ddfe54183a16b03745936551e77a275dbb5ac514fab891e3e19485d201729",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 82 of the Act of 12 May 2024 was read; the policyholder's duty to pay and declare the insurance tax where the insurer has no responsible representative, and the EUR 12.50 weekly fine, are as stated, and they concern a company insured with such an insurer."
-  }
+  "review": null
 }

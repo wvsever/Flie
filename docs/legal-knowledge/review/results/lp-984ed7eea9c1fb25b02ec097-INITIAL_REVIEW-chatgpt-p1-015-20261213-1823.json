@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-984ed7eea9c1fb25b02ec097",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-015-20261213-1823"
+  },
+  "baseCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+  "startedAt": "2026-12-14T08:21:00Z",
+  "completedAt": "2026-12-14T08:24:27.888Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    }
+  ],
+  "assigned": [
+    "lk-72eadc8c-4ea3-422e-9e27-56a10b168c76",
+    "lk-e1a89dfb-b2c4-4d3a-a587-014436391b5b",
+    "lk-fc4916c8-bd92-4987-a25d-79b6e3f1aa4e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-72eadc8c-4ea3-422e-9e27-56a10b168c76",
+      "inputSha256": "324dd886d2cb096560c62ce327339999d09fb9d63f5911ff7632150e6ad06872",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6.3.12 last paragraph expressly requires an authorization for full or partial demolition, erection, placement or rebuilding of a building or construction in a protected townscape/village view. The limitation acknowledges the separate route but the structured conditions/exceptions and 30-day commencement claim do not exclude it; a protection decision could list such works. Notification alone cannot be treated as sufficient.",
+          "proposedCorrection": "Add the last paragraph as exact evidence and a structured exclusion from the notification and commencement rule. Link the separate authorization and statutory Art. 6.4.7 regime where applicable; check competent authority and any delegation. Preserve the overlapping protection and management-plan exceptions.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e4e7c7b945e986d367a33cf4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Entire art. 6.3.12: trigger, waiting period, referral, contents, last-paragraph separate authorization."
+        },
+        {
+          "passageId": "p-c287c84370d725990e92141d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.2.5 enumerated acts, point 1 repealed."
+        },
+        {
+          "passageId": "p-b31cb4cab469d51deb5f5793",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Overlapping protections disapply notification."
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.4.4 permit routing and exemptions."
+        },
+        {
+          "passageId": "p-b0cdeb3df3fe6aa0e2e4f79a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.3.5 deemed authorization; clarify converted procedure without imposing express grant only."
+        },
+        {
+          "passageId": "p-22bf7b174dcee510fb97a0a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.4.7 specific demolition/erection regime."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette amending instruments and complete commencement/transitional history not independently verified; archived consolidated articles and official Codex cross-check used for the specific findings.",
+        "Individual protection decisions, site-specific management plans and any specific delegation not inspected; no site-level applicability conclusion.",
+        "Remaining contextual cross-references outside the targeted review not exhaustively assessed."
+      ],
+      "notes": "Negative scenario: partial demolition of a building in a protected townscape cannot be started merely on the thirtieth day following notification. Do not equate conversion of notification to authorization with an automatic grant; distinguish Art. 6.3.5 deemed approval and the special start of its decision period.",
+      "attestation": {
+        "propositionSha256": "324dd886d2cb096560c62ce327339999d09fb9d63f5911ff7632150e6ad06872",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-e1a89dfb-b2c4-4d3a-a587-014436391b5b",
+      "inputSha256": "68700c3449ef0cfbc0e75e0570c15048305f5cecbc2fcece9cd3f8a0ae35d268",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6.2.5 point 2 includes removing or altering structural elements, but Art. 6.3.12 last paragraph separately requires authorization for full or partial demolition, erection, placement or rebuilding of a building or construction. The general limitation mentions this but no operative condition distinguishes overlapping work. A material misclassification as notification-only remains possible.",
+          "proposedCorrection": "Cite the last paragraph of Art. 6.3.12 and explicitly exclude works that constitute full/partial demolition or other separately authorized acts from the notification route; avoid treating every removal of a structural element as demolition. Link the waiting-period record and the applicable authorization rule, without claiming their approval.",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c287c84370d725990e92141d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.2.5 point 2 and list."
+        },
+        {
+          "passageId": "p-b31cb4cab469d51deb5f5793",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Overlapping protection exception."
+        },
+        {
+          "passageId": "p-e4e7c7b945e986d367a33cf4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole Art. 6.3.12 including separate authorization paragraph."
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.4.4 permit routing."
+        },
+        {
+          "passageId": "p-22bf7b174dcee510fb97a0a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Specific statutory demolition regime."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette amending instruments and complete commencement/transitional history not independently verified; archived consolidated articles and official Codex cross-check used for the specific findings.",
+        "Individual protection decisions, site-specific management plans and any specific delegation not inspected; no site-level applicability conclusion.",
+        "Remaining contextual cross-references outside the targeted review not exhaustively assessed."
+      ],
+      "notes": "Negative scenario: structural replacement without partial demolition may fall in notification scope when all other conditions hold; works constituting partial demolition of a building require the separate authorization route.",
+      "attestation": {
+        "propositionSha256": "68700c3449ef0cfbc0e75e0570c15048305f5cecbc2fcece9cd3f8a0ae35d268",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-fc4916c8-bd92-4987-a25d-79b6e3f1aa4e",
+      "inputSha256": "4256da7c376e39dfca597c043ed6df1ffba301f921cc1c6d85fce3308a7b3e07",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 6.2.4 points 1 and 2 describe ordinary heritage authorization. The proposition includes demolition as an act that may commence on agency/municipal authorization with a management-plan exemption. Higher-ranking Heritage Decree Art. 6.4.7 prohibits demolition of a protected monument and provides specific Flemish Government authorization exceptions (partial demolition only if heritage value not substantially impaired; whole demolition of protected property in the specified relocation/protection modification procedure). Neither ordinary authorization nor an approved management plan establishes that the demolition prohibition is displaced.",
+          "proposedCorrection": "Separate ordinary construction/structural interventions from demolition; add exact Art. 6.4.7 evidence and structured conditions/exceptions or a relationship to the existing demolition proposition. Verify delegation/procedure before identifying the decision maker in the special case. Do not represent an ordinary authorization or management plan as sufficient to bypass Art. 6.4.7.",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95941c6eabb820cc45d941a7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.2.4 general listed works."
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.4.4 ordinary and integrated routes."
+        },
+        {
+          "passageId": "p-49750c41df18e486690dea3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.2.2 express management-plan exemption and motivation rule."
+        },
+        {
+          "passageId": "p-22bf7b174dcee510fb97a0a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.4.7 prohibition and special exceptions."
+        },
+        {
+          "passageId": "p-d0b4bff087e168931329fbce",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.4.5 special masterpiece/movement rules; relevant where an intervention concerns such goods."
+        },
+        {
+          "passageId": "p-0e5a990d3a474372ddb8b232",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.3.1 integrated versus standalone route."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette amending instruments and complete commencement/transitional history not independently verified; archived consolidated articles and official Codex cross-check used for the specific findings.",
+        "Individual protection decisions, site-specific management plans and any specific delegation not inspected; no site-level applicability conclusion.",
+        "Remaining contextual cross-references outside the targeted review not exhaustively assessed."
+      ],
+      "notes": "Negative scenario: complete demolition of a protected monument absent the statutory relocation/protection modification exception cannot be justified by an ordinary heritage authorization.",
+      "attestation": {
+        "propositionSha256": "4256da7c376e39dfca597c043ed6df1ffba301f921cc1c6d85fce3308a7b3e07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "notes": "Targeted non-passing review of three P2 heritage records. All three have an OPEN MAJOR finding, notwithstanding successful structural checks. No independent approval, legal-force certification, complete context attestation or author-side correction claimed. Official Codex cross-check: https://codex.vlaanderen.be/Portals/Codex/documenten/1023317.html and https://codex.vlaanderen.be/portals/codex/documenten/1024695.html."
+}

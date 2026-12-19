@@ -1,0 +1,662 @@
+{
+  "schemaVersion": "1.0.0",
+  "assessmentId": "qa-1377b9680a6b2bee7d6f4855",
+  "assessor": {
+    "family": "Opus",
+    "sessionId": "lr7c-opus-03-a"
+  },
+  "baseCommit": "4ab1243bc2aa750021c348575c30a6b0573bd566",
+  "asOf": "2026-12-13",
+  "policyVersion": "2.1.0",
+  "startedAt": "2026-12-12T14:37:06Z",
+  "completedAt": "2026-12-13T09:44:07Z",
+  "items": [
+    {
+      "propositionId": "lk-12652118-1aff-4fa8-9e1b-4f04c856b794",
+      "propositionSha256": "324911b605c13449fa378b89b0f0149be4f75c91a062b7de9b39b1be098748dd",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 47 § 1 (as replaced by KB nr. 37 of 24 June 2020, in force 3 July 2020) sets the half-of-each-side quorum and the alternative one-member-per-organisation quorum with all organisations' agreement and the chair's decision; § 2 requires unanimity of members present unless a special law provides otherwise. Actor, threshold and exception are stated as in the text.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "passageIds": ["p-530ea54b11f6643ccc3e97ba"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Omits § 2 first sentence: only the members referred to in art. 39, 2° (employer and worker representatives) have a deciding vote, which qualifies the unanimity rule (chair, vice-chair and secretaries do not vote). Not a legal error in what is stated.",
+          "passageIds": ["p-530ea54b11f6643ccc3e97ba", "p-cdcdc9510a9f15292356821d"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Every claim (quorum, alternative quorum, unanimity, amendment date) is entailed by the quoted passage, for the scope read.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "passageIds": ["p-530ea54b11f6643ccc3e97ba"]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Wording in force from 3 July 2020 per Justel annotation. It derives from a special-powers royal decree (KB nr. 37); confirmation status and amendments after 27 January 2023 were not verified. Archived Justel consolidation of the Act of 5 December 1968 stops at 27 January 2023; no later version archived, so force on the as-of date 2026-12-12 is not verified."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor (joint committees/subcommittees), one rule on validity of deliberation and decision with its stated exception.",
+          "evidenceIds": ["e1", "e2", "e4"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds joint committee 124 and its subcommittees as bodies; a construction company, its workers and sites do not apply it. Valid background on how sector agreements are adopted."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-530ea54b11f6643ccc3e97ba", "p-cdcdc9510a9f15292356821d"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Actor is the joint body itself; contextual knowledge only for a construction company."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "subcode": "MISSING_CONTEXT",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 47 § 2 first sentence (only art. 39, 2° members have a deciding vote) is not captured."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Reviewer confirmed the quotes and rejected because the rule is the internal quorum/voting procedure of joint committees, not applied by a company. Verified: this is a relevance/actor reason, not a legal defect."
+      }
+    },
+    {
+      "propositionId": "lk-2f15a43f-0660-4662-bfea-4ee397ed377e",
+      "propositionSha256": "2c1815f1953ad79d3bdc0099d96bdcd76e9eca99ebc5690f7b9ce713092dd08e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Annex 1 to the PC 124 agreement of 30 June 2016 (heading verified on PDF page 3, referred to by art. 3 § 2) lists the agreements referring to fvb-ffc Constructiv, including 2° 95393/CO/124 (RD 19 May 2010) and 3° 95394/CO/124 (RD 19 May 2010), each amended by the agreement of 12 June 2014 (123031/CO/124). \"20\"/\"30\" are OCR renderings of 2°/3°.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "passageIds": ["p-bf3a333f478ab3e670d1f455", "p-d7fce8fa962995d157d515b6"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Statement is a partial listing (\"including\") of five items; the purpose (art. 3 § 1 redirects these references to fbz-fse Constructiv) is only in limitations. Content of the listed agreements not researched.",
+          "passageIds": [
+            "p-bf3a333f478ab3e670d1f455",
+            "p-de0686ceaa621cda1c48d079",
+            "p-692c7c1979fa4c79d5cb0de1"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail the two listed items and their registration numbers and decree dates, for the scope read.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Agreement states entry into force 1 October 2016 for an indefinite period; general binding force and replacement by the 2026 statutes agreement not verified. The listed 2009-2013 training agreements are time-limited and likely expired."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "A single reference fact: content of one annex list.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "PC 124 sector context, but a list of cross-references to former training-fund agreements creates no duty or right for a construction company."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-bf3a333f478ab3e670d1f455",
+        "p-d7fce8fa962995d157d515b6",
+        "p-de0686ceaa621cda1c48d079",
+        "p-692c7c1979fa4c79d5cb0de1"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Reference list only; no obligation, right or value a construction company applies."
+        }
+      ],
+      "rejection": {
+        "category": "NON_SUBSTANTIVE",
+        "rationale": "Reviewer confirmed the annex lists these agreements and rejected it as a mere list of 2009 training agreements naming the former fund. Verified: navigation/reference content with no substantive rule."
+      }
+    },
+    {
+      "propositionId": "lk-46be29fb-7c0d-4b2d-90c6-2ec66fd7f912",
+      "propositionSha256": "22abc83be341c3225d01cc0586d5b5b85aef021b2afb14a0e01206866035c6b9",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "PARTIALLY_CORRECT",
+          "rationale": "Art. 24 (as replaced by the Act of 30 December 2009, in force 1 January 2010) is correctly stated: in a joint body an agreement must be concluded by all represented organisations, without prejudice to art. 5bis, third paragraph, of the 1952 NAR Act. But the actor text narrows \"joint body\" to joint committees and subcommittees, whereas art. 1, 3° defines paritair orgaan as including the National Labour Council; the saving clause itself concerns the NAR, so the narrowing is internally inconsistent.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-a7c2d9a5af38a3a91bca6f70", "p-8462a02d0ef836167a2befdd"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "The content of the art. 5bis NAR exception is not read; definition of paritair orgaan (art. 1, 3°) not reflected in the actor.",
+          "passageIds": ["p-8462a02d0ef836167a2befdd"]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Rule and amendment date entailed by quotes; the exception's content depends on an unarchived source.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSources": [
+            "Act of 29 May 1952 establishing the National Labour Council, art. 5bis, third paragraph"
+          ]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "In force from 1 January 2010 per Justel annotation; Archived Justel consolidation of the Act of 5 December 1968 stops at 27 January 2023; no later version archived, so force on the as-of date 2026-12-12 is not verified."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One validity requirement for conclusion of an agreement in a joint body.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds the organisations sitting in a joint body; explains why a PC 124 agreement is valid but gives a company no duty to perform."
+          }
+        }
+      },
+      "remediation": "CORRECTION",
+      "passages": ["p-a7c2d9a5af38a3a91bca6f70", "p-8462a02d0ef836167a2befdd"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "subcode": "INCORRECT_SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Joint body (joint committee or subcommittee)\" omits the National Labour Council, which art. 1, 3° includes in paritair orgaan and to which the art. 5bis saving clause relates."
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "subcode": "MISSING_SOURCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 5bis, third paragraph, of the Act of 29 May 1952 is not archived; exception content unknown."
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Actor is representative organisations, not the construction company."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Reviewer confirmed the text and rejected because it binds only organisations in a joint body. Verified: actor/relevance reason, not a legal defect; the reviewer did not note the minor actor-scope narrowing."
+      }
+    },
+    {
+      "propositionId": "lk-4eb3cba7-761a-4a2d-a955-ec9241decc84",
+      "propositionSha256": "97f46d71400295ca941cf4ae2cc076240fe7d1af5be25109326dd7793a2a0d5e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Both entries (PSC 102.02 slotakte 183444/CS/1020200; slotakte 183480/CS/1020400) are followed by numbered agreements whose registration numbers read \"1834xx/CO/ .\" without committee code.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": ["p-c6ac3e865a8e15f790beaacb", "p-f9f8901cc7b1b4620a98716d"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes show both final-act numbers and a code-less agreement number and the numbered sub-entries.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Observation drawn from two entries only; which identifier is authoritative is unverified (stated in limitations)."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One format observation.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "A layout remark on Gazette deposit notices drawn from quarry subcommittees; identifies no agreement or duty for a construction company. At most a parsing note for tooling."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-c6ac3e865a8e15f790beaacb",
+        "p-f9f8901cc7b1b4620a98716d",
+        "p-b08aee5500dc9b1635cadc07"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Format observation, not a legal proposition; quarry subcommittees 102.02/102.04."
+        }
+      ],
+      "rejection": {
+        "category": "NON_SUBSTANTIVE",
+        "rationale": "Reviewer confirmed quotes and rejected as a layout remark from quarry subcommittees identifying no applicable agreement. Verified: non-substantive format observation, sector outside construction."
+      }
+    },
+    {
+      "propositionId": "lk-a30cfe96-08d6-4b57-97de-5f3bfb5c0c02",
+      "propositionSha256": "df436fabee5f28087948a1b19d7edbe5c15716557eba7b867a1d2c32b8a2308e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Passage shows under PSC for the concrete industry an agreement of 22/09/2023, deposited 17/10/2023, registered 31/10/2023, subject supplementary allowance for landing-job time credit, executing 110211 of 27/06/2012, valid 01/07/2023 to 30/06/2025 with termination clause, registration 183476/CO/1060200.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-2b9f5b42008d2435eb0ce256"]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "The e1 quote stops at \"geldigheidsduur :\" and does not contain the validity dates or the number 183476/CO/1060200, both of which appear in the same passage but outside the quoted text.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-2b9f5b42008d2435eb0ce256"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Notice summary only; agreement text, general binding force and successor not read; \"behoudens andersluidende bepalingen\" qualifier omitted."
+        },
+        "legalForce": {
+          "value": "EXPIRED",
+          "rationale": "Stated validity ended 30 June 2025 per the notice summary (agreement text not read; a prolongation or successor not checked).",
+          "passageIds": ["p-2b9f5b42008d2435eb0ce256"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "Identifies one agreement.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "PSC 106.02 (concrete products industry) is a different joint subcommittee from PC 124; binds employers under that subcommittee only, and has expired."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-2b9f5b42008d2435eb0ce256", "p-df4c734ca63acd00e608a170"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "subcode": "INSUFFICIENT_EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/0/quote",
+          "explanation": "Quote omits the validity dates and registration number 183476/CO/1060200 that the claims rely on; they are present in the passage."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "PSC 106.02, not PC 124; expired 30 June 2025."
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Reviewer confirmed number, dates and subject, and rejected because the concrete-industry subcommittee is not construction/field service and the agreement ended 30 June 2025. Verified: relevance plus historical reason, no legal defect found by reviewer."
+      }
+    },
+    {
+      "propositionId": "lk-d58cbd8b-f61f-4f49-8240-fd66ff6b9d29",
+      "propositionSha256": "1b6faa2fb3309a28167e5cfba9825c597a0c0d70f65f236e1d52df749a549e81",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Concrete-industry subcommittee agreement of 25/03/2022 on transport costs, deposited 05/04/2022, registered 15/07/2022, valid 01/02/2022 to 31/01/2023 with termination clause; the following line gives 174156/CO/1060200, consistent with the notice layout (number follows its entry).",
+          "evidenceIds": ["e1", "e2"],
+          "passageIds": ["p-d10f75546f2641921ece1ff6", "p-37d9ace0c1876636354b51a3"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail every claim; the pairing of the number with the entry follows the layout verified in neighbouring entries.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Notice summary only; agreement text, binding force and successor agreement not read."
+        },
+        "legalForce": {
+          "value": "EXPIRED",
+          "rationale": "Stated validity ended 31 January 2023 per the notice (agreement text and prolongation not verified).",
+          "passageIds": ["p-d10f75546f2641921ece1ff6"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "Identifies one agreement.",
+          "evidenceIds": ["e1"]
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "lk-cf1274b7 cites the same passage but concerns PSC 149.01 agreement 174155, a different agreement.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "PSC 106.02 concrete products industry, not PC 124; expired; binds only employers under that subcommittee."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-d10f75546f2641921ece1ff6", "p-37d9ace0c1876636354b51a3"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "PSC 106.02, not PC 124; expired 31 January 2023."
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Reviewer confirmed the entry and rejected because the subcommittee is not construction/field service and the agreement ended 31 January 2023. Verified: relevance plus historical reason."
+      }
+    },
+    {
+      "propositionId": "lk-d8f14ba0-6748-48a0-bc0d-83084afa2366",
+      "propositionSha256": "28a36a420816f8d6573dca3baffdf10c5fcf01260884d8af058d86b48a593ac0",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 4: representative organisations may act in court in disputes arising from the Act and to defend members' rights under agreements they concluded; members keep their own right to act; damages for non-performance may be claimed from organisations only insofar as the agreement expressly provides.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-8c81dd1adf933828e5de2bb8"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Omits that members may also join an action or intervene, and the fourth paragraph (organisations represented in court by the person in charge of daily management unless statutes provide otherwise); \"organisations\" means representative organisations (art. 1, 4° with art. 3).",
+          "passageIds": ["p-8c81dd1adf933828e5de2bb8", "p-8462a02d0ef836167a2befdd"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail each stated claim.",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Original 1968 wording without amendment annotation in the archived consolidation; Archived Justel consolidation of the Act of 5 December 1968 stops at 27 January 2023; no later version archived, so force on the as-of date 2026-12-12 is not verified."
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Two rules: standing of organisations to litigate, and limitation of damages claims against organisations.",
+          "evidenceIds": ["e1", "e3"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Not a duty of the company, but it means trade unions that signed a PC 124 agreement may sue a construction employer to enforce workers' rights under it; and an employer federation is liable in damages only where the agreement says so. Shapes enforcement exposure rather than a compliance task."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-8c81dd1adf933828e5de2bb8",
+        "p-8462a02d0ef836167a2befdd",
+        "p-773bce9afb1625f27c693bdb"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "subcode": "NON_ATOMIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Combines standing to sue and the damages limitation."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Indirect: union enforcement standing against employers bound by an agreement."
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Reviewer confirmed the text and rejected as concerning only organisations' standing in court. Verified: actor/relevance reason, no legal defect. Not a material construction obligation, though enforcement relevance is indirect rather than nil."
+      }
+    },
+    {
+      "propositionId": "lk-e50ef0a4-f890-4ad1-9203-0b23a7e5f669",
+      "propositionSha256": "f98ff1f3f21b1a3849a3bcf132bf9544e483ae1c6142a106ae47ee240e7fe814",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Title block: Act of 5 December 1968, published 15 January 1969, in force 15 July 1969, Justel text updates to 27 January 2023.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": ["p-0ce0a2af631d6b3b043b734b"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "All dates quoted from the title block.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "Single metadata statement about the archived copy.",
+          "evidenceIds": ["e1"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Source metadata for researchers; states no legal rule."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-0ce0a2af631d6b3b043b734b"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Navigation metadata, not a legal proposition; belongs in the source manifest."
+        }
+      ],
+      "rejection": {
+        "category": "NON_SUBSTANTIVE",
+        "rationale": "Reviewer confirmed the dates and rejected because it describes the archived copy and states no rule. Verified."
+      }
+    },
+    {
+      "propositionId": "lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7",
+      "propositionSha256": "1846cef4c0cf7e831cd54b3b85b994b0d0300e202d516721a15eba973c60ab48",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "As first published (Gazette 31 December 2007), art. 2 § 1 grants registration only to entrepreneurs meeting conditions 1° to 13° at the time of the registration commission's decision; the summarised conditions (KBO/EEA register, VAT number, employer identification, no bankruptcy, no ban, five-year look-back, no arrears save respected repayment plan, sufficient means) match the text. The record correctly frames it as historical.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "passageIds": [
+            "p-1d90a79dc6ea6073883c4dc6",
+            "p-8e3ad3ac1300f77695d06d6e",
+            "p-e3850be47fa7c1f7de2bd9a2",
+            "p-d5ce6fb1c3431e5e1f2d78b9",
+            "p-25aae485c36a402d9a2cc375"
+          ]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Condition 1° (establishment in Belgium/EEA/treaty state) is absent from the conditions; 6°, 7°, 9°, 10° and 13° are compressed; §§ 2-5 (partnerships, social-economy enterprises, temporary-work agencies, foreign applicants) not captured."
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Quotes are line fragments; conditions 1°, 6°, 7°, 9°, 10°, 13° are summarised without quoting.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"]
+        },
+        "legalForce": {
+          "value": "REPEALED",
+          "rationale": "Consolidated copy: arts. 4 to 18 (registration procedure) repealed by RD 3 August 2012, art. 1, from 1 September 2012; art. 2 replaced by a meat-sector rule by RD 22 October 2013 from 1 November 2013. The registration conditions are no longer law. Statutory abolition basis (Programme Act of 29 March 2012) not archived/read.",
+          "passageIds": [
+            "p-01d0268de2b5560e05ca3ee9",
+            "p-209820b78b043e864cdc7609",
+            "p-81f50f6e86ef4be7f3769694"
+          ],
+          "missingSources": [
+            "Programme Act of 29 March 2012 provisions abolishing contractor registration (not read)"
+          ]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One grant condition rule for one decision.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historically a DIRECT condition for construction contractors (registration mattered for art. 30bis/400-403 ITC liability before 2012); today historical context only."
+          }
+        }
+      },
+      "remediation": "HISTORICAL_VERIFICATION",
+      "passages": [
+        "p-1d90a79dc6ea6073883c4dc6",
+        "p-8e3ad3ac1300f77695d06d6e",
+        "p-e3850be47fa7c1f7de2bd9a2",
+        "p-d5ce6fb1c3431e5e1f2d78b9",
+        "p-25aae485c36a402d9a2cc375",
+        "p-01d0268de2b5560e05ca3ee9",
+        "p-81f50f6e86ef4be7f3769694"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "subcode": "OUTDATED_LEGISLATION",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Text as first published; repealed/replaced (2012-2013). Record states this explicitly; no misstatement."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "subcode": "MISSING_CONTEXT",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Condition 1° (establishment) omitted; several conditions compressed."
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Reviewer confirmed the quotes and rejected because art. 2 now holds a meat-sector rule and the registration regime was abolished from 1 September 2012. Verified against the consolidated copy."
+      }
+    },
+    {
+      "propositionId": "lk-ff882596-407a-477e-9f85-2c5ba683ca3f",
+      "propositionSha256": "8b11c971c3018d8d259d53adbb6609310b15eff0030dbd9e44910f07b8cdfc39",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "As first published, art. 5 § 1 last paragraphs: where applicable the enterprise counter asks the applicant for missing documents or those with no useful data in the KBO or another accessible public database, and sets the period for producing them; no fixed number of days.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "passageIds": ["p-b04df1aafecf56af98f92134", "p-8eac12a61656e65e57edb4c5"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes (with the passage) entail both claims.",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        "contextCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Read with art. 5 § 1 first part (documents under penalty of inadmissibility) and § 2, for the scope read; the related document list is in lk-b8f4f1dd.",
+          "passageIds": ["p-af73a8d18ab29068a106cf27", "p-a2c384e0d588b4b090f12f96"]
+        },
+        "legalForce": {
+          "value": "REPEALED",
+          "rationale": "Consolidated copy: art. 5 repealed by RD 3 August 2012, art. 1, in force 1 September 2012.",
+          "passageIds": ["p-81f50f6e86ef4be7f3769694"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor (enterprise counter) and one procedural step with its period.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Bound the enterprise counter in a contractor registration procedure abolished in 2012; historical context only for construction companies."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-b04df1aafecf56af98f92134",
+        "p-8eac12a61656e65e57edb4c5",
+        "p-af73a8d18ab29068a106cf27",
+        "p-81f50f6e86ef4be7f3769694"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "subcode": "OUTDATED_LEGISLATION",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Repealed from 1 September 2012; record states this."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Actor is the enterprise counter."
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Reviewer confirmed the quotes and rejected because it binds only the enterprise counter and the registration regime was abolished from 1 September 2012. Verified: historical (and actor outside domain)."
+      }
+    }
+  ],
+  "notes": "LR7C-03 independent assessment by lr7c-opus-03-a. All ten rejections are relevance, actor, non-substantive or historical reasons; none is a material obligation of a Belgian construction company wrongly rejected. Minor defects: actor scope in lk-46be29fb, quote gap in lk-a30cfe96."
+}

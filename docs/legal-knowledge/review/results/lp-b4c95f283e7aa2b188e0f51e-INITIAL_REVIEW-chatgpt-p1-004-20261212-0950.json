@@ -1,0 +1,311 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b4c95f283e7aa2b188e0f51e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-004-20261212-0950"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:21:36Z",
+  "completedAt": "2026-12-14T19:23:21Z",
+  "assigned": [
+    "lk-340d6feb-27b4-4cee-8b60-813c207649ad",
+    "lk-76d9e26c-53ba-4f89-9d8e-235159c942c9",
+    "lk-af646b77-f456-4391-9ae8-26c67755b243",
+    "lk-ba2598b6-b294-4b12-9abc-4eb3898f0998",
+    "lk-d37908bd-6a41-47d8-a8bc-1290f2f47b2b",
+    "lk-f19ed2f9-2296-4f50-83d6-7d82c99681da",
+    "lk-fe3532b2-0ae9-40b5-b054-3a47aa516c70"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-340d6feb-27b4-4cee-8b60-813c207649ad",
+      "inputSha256": "4d9850ae33d77d544c565bd77b51f7d4e2249e2a4ac50c0690f7dd7156a4434c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The website derogation is substantively close, but e3 only quotes the introduction; it does not evidence the six conditions asserted. Point (f) also qualifies the optional data-carrier/permalink by condition (a).",
+          "proposedCorrection": "Bind the individual points (a)-(f) to exact archived quotations; preserve the cumulative conditions and the permalink qualification.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 16(4) applies the Member-State language requirement across electronic copies, passports and website provision; the existing record has no explicit boundary. Article 13(1) is the baseline declaration trigger. A delivery proposition should not be used to imply any electronic format or language suffices.",
+          "proposedCorrection": "Bind the Article 13(1) declaration scope and Article 16(4) manufacturer language condition; cross-reference the separate other-operator translation obligation rather than conflating actors.",
+          "evidenceIds": ["e1", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8901699a91abd21595c31ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Preserve the batch and compliant DPP alternatives."
+    },
+    {
+      "propositionId": "lk-76d9e26c-53ba-4f89-9d8e-235159c942c9",
+      "inputSha256": "7d76c5e62230eac385a7c343788eb9630c7ce200ad94aaf088d1909f6aab04fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b7b42960d84f0e265c4c0031",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d280928a2a8c580ab0ff56da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6e992fbe69df93d9286223",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-040198ac32462e24fce4bb1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "The limited Article 2(1) scope proposition is correct: used construction products must be considered in the scope assessment, not automatically treated as subject to every manufacturer obligation. Article 2(2)-(3) exclusions and Article 3(1),(4),(5),(20) definitions still govern; the statement is not a full used-product classification or a product-specific compliance decision.",
+      "attestation": {
+        "propositionSha256": "7d76c5e62230eac385a7c343788eb9630c7ce200ad94aaf088d1909f6aab04fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The limited Article 2(1) scope proposition is correct: used construction products must be considered in the scope assessment, not automatically treated as subject to every manufacturer obligation. Article 2(2)-(3) exclusions and Article 3(1),(4),(5),(20) definitions still govern; the statement is not a full used-product classification or a product-specific compliance decision.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-af646b77-f456-4391-9ae8-26c67755b243",
+      "inputSha256": "321c67ecbbec4c667323016f44362ee048a4c6697dcd4d5dd51ad56483c9494c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5a4a80a74904e25d677d44aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1512e4a32292b17e4d355bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7b42960d84f0e265c4c0031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Article 11(1) expressly makes new-product harmonised specifications applicable to third-country used products unless the specification expressly supplies used-product rules. It is not a universal obligation without an applicable specification; Article 95(9) and the existing limitations prevent that inference. Relevant when a Belgian operator handles qualifying imported used products, not mere reuse of any material.",
+      "attestation": {
+        "propositionSha256": "321c67ecbbec4c667323016f44362ee048a4c6697dcd4d5dd51ad56483c9494c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 11(1) expressly makes new-product harmonised specifications applicable to third-country used products unless the specification expressly supplies used-product rules. It is not a universal obligation without an applicable specification; Article 95(9) and the existing limitations prevent that inference. Relevant when a Belgian operator handles qualifying imported used products, not mere reuse of any material.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ba2598b6-b294-4b12-9abc-4eb3898f0998",
+      "inputSha256": "657947a61219775a7749e2d76d319c6b60530c741b12f449f7a3f92cd05d5451",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The quoted first and last sentences of Article 91(2) are accurate, but omit the intervening mandatory DPP delivery route once Article 22(7) establishes the obligation for the Article 76(2) documents. Electronic information is otherwise permitted unless specified differently; the free paper copies are requested by the end user at purchase, not by any recipient at any time.",
+          "proposedCorrection": "Add the conditional DPP route and exact end-user trigger; identify the four document categories, keep the Article 22(7) 18-month delegated-act dependency and do not assume a live DPP framework.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1167034017daba6ff7f9da2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Do not infer an established Article 75(1) system date."
+    },
+    {
+      "propositionId": "lk-d37908bd-6a41-47d8-a8bc-1290f2f47b2b",
+      "inputSha256": "f9b955b4e905a1b2b5bba9f1fccaf273427271de0b407d00188ee17e69e4b47d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 61(1) is an optional alternative for a product satisfying Article 14(a), requiring a specific part of the Article 22(3) technical documentation and equivalent data under the regulation and applicable specification or European assessment document. Article 61(2) additionally requires assessment and certification by a notified body or TAB when the applicable AV system includes notified-body performance assessment. The generic wording may incorrectly be read as a self-certification substitute.",
+          "proposedCorrection": "Make the Article 22(3) document and equivalent-data scope explicit, bind Article 14(a) conditions and Article 61(2) conditional third-party assessment/certification; keep the distinction from a blanket exemption.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72d6e65c487b00ab20cc3034",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Article 61(2) is a conditional constraint, not a universal third-party duty."
+    },
+    {
+      "propositionId": "lk-f19ed2f9-2296-4f50-83d6-7d82c99681da",
+      "inputSha256": "a521b2885118b89a264515be21c4ce57c234ea970bf77b0be0ddabe0f91ef1bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72d6e65c487b00ab20cc3034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Article 14(a) is an optional manufacturer exemption with all four cumulative conditions, not an exemption for all bespoke site works. Article 13(1) supplies the baseline obligation; Article 14(b) is a separate heritage route, outside this narrow record. Actual national rules, product-family activation and safe incorporation remain scenario-dependent.",
+      "attestation": {
+        "propositionSha256": "a521b2885118b89a264515be21c4ce57c234ea970bf77b0be0ddabe0f91ef1bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 14(a) is an optional manufacturer exemption with all four cumulative conditions, not an exemption for all bespoke site works. Article 13(1) supplies the baseline obligation; Article 14(b) is a separate heritage route, outside this narrow record. Actual national rules, product-family activation and safe incorporation remain scenario-dependent.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-fe3532b2-0ae9-40b5-b054-3a47aa516c70",
+      "inputSha256": "c68baa864d55303fd18bf454e32c02ad5e5ff97ca423c5834434e4280c23fa7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Conditional product-family applicability: Article 95(9) distinguishes adoption plus one year (or specified later date) from optional early use from entry into force. Articles 94, 95(3)-(8) and 96 preserve the separate transitional framework. No specific family is claimed activated; the proposition is the conditional timing rule, not a calendar date for a product.",
+      "attestation": {
+        "propositionSha256": "c68baa864d55303fd18bf454e32c02ad5e5ff97ca423c5834434e4280c23fa7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional product-family applicability: Article 95(9) distinguishes adoption plus one year (or specified later date) from optional early use from entry into force. Articles 94, 95(3)-(8) and 96 preserve the separate transitional framework. No specific family is claimed activated; the proposition is the conditional timing rule, not a calendar date for a product.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 761a013fb92a7d40ee6af1d57edd7e87a94862a6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 761a013fb92a7d40ee6af1d57edd7e87a94862a6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.5
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    }
+  ],
+  "notes": "Non-blind independent semantic review of seven unchanged legacy CPR records, using archived operative text and surrounding provisions, with current claim and identical digest checks. PASS applies to bounded conditional propositions only; no specific product-family implementing act, national installation case or DPP system activation asserted. No self-review of records modified by this session."
+}

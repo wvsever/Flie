@@ -1,0 +1,512 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e18047639e68f09cc1909275",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-e180-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d53cacf2fbde0de775ac92ea3991a8c1c8b3214",
+  "startedAt": "2026-12-16T14:04:41Z",
+  "completedAt": "2026-12-16T14:06:55Z",
+  "assigned": [
+    "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+    "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+    "lk-c71e2a9b-e31c-46a9-8db7-d31a6f2c0007",
+    "lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009",
+    "lk-c91d4e08-e25a-4b13-8c40-8df9b31c000e",
+    "lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009",
+    "lk-d31b7e9f-e31c-46a9-8db7-d31a6f2c0008",
+    "lk-d4c2b9f1-a72c-4bd9-8e61-dc39a7b20007",
+    "lk-d84a91e0-a39d-4c72-9b56-8e21d4f9a010",
+    "lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+      "inputSha256": "35e2a86767eed813f22bb74c12d86a9453ed4c06d707d9b55781d922ce3a3e0e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record applies the Article 5(1) leak-check duty to the mobile equipment of Article 5(3), including air conditioning and heat pumps in vans and non-road mobile machinery used in construction (art. 5(3)(c)), but omits the transitional rule of Article 5(5): until 12 March 2027 Article 5(1) and (6) do not apply to operators of mobile equipment under Article 5(3)(b) and (c). As stated, the record would tell a construction company operating such vans or machines that leak checks are required now (December 2026), which the Regulation does not require until 12 March 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add an exception or timing entry citing Article 5(5): until 12 March 2027, Article 5(1) and (6) do not apply to operators of the mobile equipment in Article 5(3)(b) and (c); manufacturers are not covered by this derogation. Optionally add the Article 5(7) deemed-compliance rules (fire protection inspected under ISO 14520 or EN 15004 at the Article 5(6) frequency; Article 5(3)(c) equipment under a regular inspection regime including leak checks).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The switchgear exception tells the user to 'verify the complete criteria' although the cited passage states them in full: a tested leakage rate below 0.1% per year in the manufacturer's specification and labelled as such, online pressure or density monitoring with an automatic alarm, or less than 6 kg of Annex I gases.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the three alternative switchgear criteria of Article 5(1) fourth subparagraph (a)-(c) with quotes.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "A threshold record with an empty quantities array; the 5 tonnes CO2-equivalent (Annex I) and 1 kg (Annex II part 1) triggers appear only in prose.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add quantities: >= 5 t CO2-equivalent Annex I gases; >= 1 kg Annex II part 1 gases; not contained in foams.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-390bfea214050a4fa659cf79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573, other official language versions (only the Dutch consolidated text 02024R0573 version 000.006, with corrigenda C1-C3, is archived; any later amendment not archived or checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "35e2a86767eed813f22bb74c12d86a9453ed4c06d707d9b55781d922ce3a3e0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate stationary air conditioning, heat pumps and refrigeration and mobile equipment such as vans and non-road construction machinery covered by Article 5(2)-(3).",
+        "blind": true
+      },
+      "notes": "Threshold, hermetic and residential exceptions match art. 5(1). Blocking: omitted art. 5(5) operator transition for art. 5(3)(b)-(c) mobile equipment until 12 March 2027."
+    },
+    {
+      "propositionId": "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+      "inputSha256": "f5142a449ba41110b34b1b261d7b2f064376d084f6159793f119e3a80349e663",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exception list says only 'assess other Article 11 derogations'. Article 11 itself states them: military equipment is exempt (art. 11(1) first subparagraph), parts needed to repair or service existing Annex IV equipment may still be placed on the market if capacity, charge and GWP do not increase (art. 11(1) second subparagraph), equipment with lower lifecycle CO2-equivalent emissions under ecodesign requirements is exempt (art. 11(2)), and the Commission may grant an exemption of up to four years by implementing act (art. 11(5)). One year after the Annex IV date, further supply of stock is allowed only with proof that it was lawfully placed on the market before that date (art. 11(1), C2). Article 12(15) requires the safety-exception label for point 9(d).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the Article 11(1) military exemption, the repair-parts derogation, the Article 11(2) ecodesign exemption, the Article 11(5) implementing-act exemption and the one-year proof rule for later supply, and refer to the Article 12(15) label for equipment placed on the market under the safety exception.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573, other official language versions (only the Dutch consolidated text 02024R0573 version 000.006, with corrigenda C1-C3, is archived; any later amendment not archived or checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "f5142a449ba41110b34b1b261d7b2f064376d084f6159793f119e3a80349e663",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installers and HVAC contractors that import or first supply split systems up to 12 kW can be the person placing them on the market; for others the record informs procurement.",
+        "blind": true
+      },
+      "notes": "Annex IV point 9(d) and its 1 January 2035 date match the consolidated text. Footnote (1) of point 9 also treats fixed heat pumps and double-duct air conditioning as split; worth adding."
+    },
+    {
+      "propositionId": "lk-c71e2a9b-e31c-46a9-8db7-d31a6f2c0007",
+      "inputSha256": "c869fdc59b11b3ea42e4c3eae29f40c028fbcb679ac5dd83d38b8fb0a78251ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exception list says only 'assess other Article 11 derogations'. Article 11 itself states them: military equipment is exempt (art. 11(1) first subparagraph), parts needed to repair or service existing Annex IV equipment may still be placed on the market if capacity, charge and GWP do not increase (art. 11(1) second subparagraph), equipment with lower lifecycle CO2-equivalent emissions under ecodesign requirements is exempt (art. 11(2)), and the Commission may grant an exemption of up to four years by implementing act (art. 11(5)). One year after the Annex IV date, further supply of stock is allowed only with proof that it was lawfully placed on the market before that date (art. 11(1), C2). Article 12(15) requires the safety-exception label for point 7(d).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the Article 11(1) military exemption, the repair-parts derogation, the Article 11(2) ecodesign exemption, the Article 11(5) implementing-act exemption and the one-year proof rule for later supply, and refer to the Article 12(15) label for equipment placed on the market under the safety exception.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573, other official language versions (only the Dutch consolidated text 02024R0573 version 000.006, with corrigenda C1-C3, is archived; any later amendment not archived or checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "c869fdc59b11b3ea42e4c3eae29f40c028fbcb679ac5dd83d38b8fb0a78251ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC contractors supplying chillers above 12 kW may be the person placing them on the market; otherwise relevant to procurement and the separate Article 13(19) commissioning ban.",
+        "blind": true
+      },
+      "notes": "Annex IV point 7(d) (as corrected by corrigendum C3) and 1 January 2027 match."
+    },
+    {
+      "propositionId": "lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009",
+      "inputSha256": "eb640eb4edd844e14ff838ceec5a650b333f38bdaf2a5e573559823d55bc639a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exception list says only 'assess other Article 11 derogations'. Article 11 itself states them: military equipment is exempt (art. 11(1) first subparagraph), parts needed to repair or service existing Annex IV equipment may still be placed on the market if capacity, charge and GWP do not increase (art. 11(1) second subparagraph), equipment with lower lifecycle CO2-equivalent emissions under ecodesign requirements is exempt (art. 11(2)), and the Commission may grant an exemption of up to four years by implementing act (art. 11(5)). One year after the Annex IV date, further supply of stock is allowed only with proof that it was lawfully placed on the market before that date (art. 11(1), C2). Article 12(15) requires the safety-exception label for point 9(f).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the Article 11(1) military exemption, the repair-parts derogation, the Article 11(2) ecodesign exemption, the Article 11(5) implementing-act exemption and the one-year proof rule for later supply, and refer to the Article 12(15) label for equipment placed on the market under the safety exception.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573, other official language versions (only the Dutch consolidated text 02024R0573 version 000.006, with corrigenda C1-C3, is archived; any later amendment not archived or checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "eb640eb4edd844e14ff838ceec5a650b333f38bdaf2a5e573559823d55bc639a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC contractors supplying split systems above 12 kW may be the person placing them on the market; otherwise relevant to procurement.",
+        "blind": true
+      },
+      "notes": "Annex IV point 9(f) and 1 January 2033 match. Footnote (1) of point 9 (fixed heat pumps, double-duct units count as split) worth adding."
+    },
+    {
+      "propositionId": "lk-c91d4e08-e25a-4b13-8c40-8df9b31c000e",
+      "inputSha256": "0ed87070442cb51d27f4ccbd020ec0f57cab29d07bc8c3ffcdf5aeef2bc50862",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573, other official language versions (only the Dutch consolidated text 02024R0573 version 000.006, with corrigenda C1-C3, is archived; any later amendment not archived or checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "0ed87070442cb51d27f4ccbd020ec0f57cab29d07bc8c3ffcdf5aeef2bc50862",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction and HVAC companies service air conditioning and heat pumps.",
+        "blind": true
+      },
+      "notes": "Article 13(4): ban from 1 January 2026 and reclaimed/recycled derogation until 1 January 2032 match; 13(4) has no military or -50 C exception. Article 13(6) limitation is accurate."
+    },
+    {
+      "propositionId": "lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009",
+      "inputSha256": "280714aaf9e41f46bcbb864915a60ab2555d4e4ee14e1cb74065e3854e441875",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573, other official language versions (only the Dutch consolidated text 02024R0573 version 000.006, with corrigenda C1-C3, is archived; any later amendment not archived or checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "280714aaf9e41f46bcbb864915a60ab2555d4e4ee14e1cb74065e3854e441875",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that supplies or advertises heat pumps or air conditioning may produce manuals or advertising descriptions; the record limits relevance correctly.",
+        "blind": true
+      },
+      "notes": "Article 12(16) matches; information is that of art. 12(3) and (5); GWP 150 advertising trigger correct. Actor framing as conditional is appropriate."
+    },
+    {
+      "propositionId": "lk-d31b7e9f-e31c-46a9-8db7-d31a6f2c0008",
+      "inputSha256": "00bac5e97c648f8519baf46222b9007790b252868cf5604be5e919ba2097248b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exception list says only 'assess other Article 11 derogations'. Article 11 itself states them: military equipment is exempt (art. 11(1) first subparagraph), parts needed to repair or service existing Annex IV equipment may still be placed on the market if capacity, charge and GWP do not increase (art. 11(1) second subparagraph), equipment with lower lifecycle CO2-equivalent emissions under ecodesign requirements is exempt (art. 11(2)), and the Commission may grant an exemption of up to four years by implementing act (art. 11(5)). One year after the Annex IV date, further supply of stock is allowed only with proof that it was lawfully placed on the market before that date (art. 11(1), C2). Article 12(15) requires the safety-exception label for point 8(b).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the Article 11(1) military exemption, the repair-parts derogation, the Article 11(2) ecodesign exemption, the Article 11(5) implementing-act exemption and the one-year proof rule for later supply, and refer to the Article 12(15) label for equipment placed on the market under the safety exception.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573, other official language versions (only the Dutch consolidated text 02024R0573 version 000.006, with corrigenda C1-C3, is archived; any later amendment not archived or checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "00bac5e97c648f8519baf46222b9007790b252868cf5604be5e919ba2097248b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC contractors supplying self-contained units up to 12 kW may be the person placing them on the market; otherwise relevant to procurement.",
+        "blind": true
+      },
+      "notes": "Annex IV point 8(b), the GWP 750 safety fallback and 1 January 2027 match; point 8 excludes chillers."
+    },
+    {
+      "propositionId": "lk-d4c2b9f1-a72c-4bd9-8e61-dc39a7b20007",
+      "inputSha256": "61c89687c438b218d277bfb95a8bb41ffe9fd7b9431532c18e27450a16d2c410",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The record relies on the official English wording ('other fluorinated greenhouse gases') and on an implementing regulation 2024/2195 for the reporting format; neither text is archived, so both statements are unverified. The Dutch text is equally authentic.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mark the English-language reading and the 2024/2195 reference as unverified until archived, or archive them; keep the Dutch wording as the stated condition.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f035e43d85fcbd96c49bcc2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-007e898595e952ff18898ec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b30ff9f2b5c225d8d4686577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573, other official language versions (only the Dutch consolidated text 02024R0573 version 000.006, with corrigenda C1-C3, is archived; any later amendment not archived or checked)",
+        "Commission Implementing Regulation (EU) 2024/2195 (reporting format; cited in limitations, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "61c89687c438b218d277bfb95a8bb41ffe9fd7b9431532c18e27450a16d2c410",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or HVAC undertaking that imports or first supplies pre-charged equipment can be the placer on the market; the record states that installation alone does not trigger it.",
+        "blind": true
+      },
+      "notes": "Article 26(4) thresholds and 31 March deadline match; art. 37(3) keeps 517/2014 art. 19 only for the 2023 reporting period, consistent with first report by 31 March 2025."
+    },
+    {
+      "propositionId": "lk-d84a91e0-a39d-4c72-9b56-8e21d4f9a010",
+      "inputSha256": "e048dfbb7e762162d03749d1a886fe1cf9da23c2e1b79aa06ef87e66c4b599bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573, other official language versions (only the Dutch consolidated text 02024R0573 version 000.006, with corrigenda C1-C3, is archived; any later amendment not archived or checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "e048dfbb7e762162d03749d1a886fe1cf9da23c2e1b79aa06ef87e66c4b599bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction and HVAC companies may service stationary refrigeration equipment.",
+        "blind": true
+      },
+      "notes": "Article 13(5) ban from 1 January 2032, the military/-50 C/nuclear exceptions and the undated reclaimed/recycled exception match. Article 13(6) temporary Commission exemption could be added as a limitation."
+    },
+    {
+      "propositionId": "lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a",
+      "inputSha256": "4138e734dcdae51f0b5fbcc1d60a5976b8f351fdc5c9ac3704fadc28119a1a22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cd27c8d5630b49354d15a64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-390bfea214050a4fa659cf79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e": "35e2a86767eed813f22bb74c12d86a9453ed4c06d707d9b55781d922ce3a3e0e"
+      },
+      "unreadSources": [
+        "Regulation (EU) 2024/573, other official language versions (only the Dutch consolidated text 02024R0573 version 000.006, with corrigenda C1-C3, is archived; any later amendment not archived or checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "4138e734dcdae51f0b5fbcc1d60a5976b8f351fdc5c9ac3704fadc28119a1a22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate air conditioning, heat pumps and non-road construction machinery within Article 5(2)-(3).",
+        "blind": true
+      },
+      "notes": "Article 5(6)(a) interval, art. 5(5) operator transition to 12 March 2027 and art. 5(7) deemed compliance correctly stated. Dependency on lk-b271f4ad bound at its current digest."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

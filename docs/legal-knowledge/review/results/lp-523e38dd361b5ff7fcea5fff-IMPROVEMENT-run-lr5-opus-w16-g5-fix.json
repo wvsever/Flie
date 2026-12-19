@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-523e38dd361b5ff7fcea5fff",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-g5-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "463869db5aa3869a67d18cf72baff7d08b21e833",
+  "startedAt": "2026-12-16T14:33:41Z",
+  "completedAt": "2026-12-16T14:36:43Z",
+  "assigned": [
+    "lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013",
+    "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 0 dependency cycles; no warning names a changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w16/stage-fix/run-lr5-opus-w16-g5-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a",
+      "inputSha256": "66a29c2c26c2fb15c5dc298104edb93f660197277e0e6a1a46332676d9187218",
+      "outputSha256": "e576b61724887fe4e4f666d0c72158d98b134e6806f697a9862ac47239821863",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus fa f1] lk-f2be4a58 now states the same Annex VI method, including tolerance, default 0 and the emissive-component rule; the two records are full duplicates.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Merge lk-f2be4a58 into this record with a successor edge.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against archived Annex VI (p-e518f234a01eae22fa00e0f9) and Article 38 (p-e618dbead0a7d42b62a6950f): both records state the same mixture-GWP rule. lk-f2be4a58 marked MERGED into this record; this record gains a MERGED_FROM edge, the Article 38 entry-into-force timing (new e9, 'Deze verordening treedt in werking op de twintigste dag ...'), the note that facts under repealed Regulation (EU) No 517/2014 are not covered, and the broader actor wording. The emissive-component rule was already here (e2). Stale 'possible duplicate' note replaced.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e9",
+            "p-e518f234a01eae22fa00e0f9",
+            "p-e618dbead0a7d42b62a6950f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fb f1] This record and lk-f2be4a58 state the same Annex VI mixture-GWP rule with the same elements; duplication is a graph issue, not a legal defect.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Merge the two records, keep this one, record a merge edge from lk-f2be4a58.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Same as f1.",
+          "resolutionEvidence": ["e9", "p-e518f234a01eae22fa00e0f9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2286bc285d1013bedd6b7b35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Survivor of the merge of lk-f2be4a58 (MERGED_FROM added; schemaVersion 1.2.0 for the relationships field). No other record has a typed relationship to lk-f2be4a58."
+    },
+    {
+      "propositionId": "lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013",
+      "inputSha256": "b5b9d9f60c0d1907303b608842d46c4daed149727a2138633e68c73fe617bcee",
+      "outputSha256": "74eaad67c039ddb6fda61fa4e268cf10dd24c33aa449b8c765b235168891bca1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus fa f1] The limitation says lk-9fe2a7c3 lacks the tolerance and default-value elements; it now carries both, so the note is stale and the records are full duplicates.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Correct the note and merge into lk-9fe2a7c3 with a successor edge.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified duplicate against archived Annex VI: every element of this record (e1-e5) is also quoted in lk-9fe2a7c3 (its e1-e4). Lifecycle set to MERGED with successorIds [lk-9fe2a7c3]; stale overlap note corrected; Article 38 timing carried over to the survivor as its e9.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "p-e518f234a01eae22fa00e0f9"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus fb f1] Stale overlap note; the two records are full duplicates of the Annex VI rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Update the limitation and merge into lk-9fe2a7c3.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same as f1.",
+          "resolutionEvidence": ["e2", "e4", "p-e518f234a01eae22fa00e0f9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "notes": "Merged into lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a (survivor new digest e576b617...). grep found no other proposition referring to this record.",
+      "successorIds": ["lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a"]
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-eb394734-5bf4-44ef-81e8-600e71643919",
   "kind": "obligation",
   "title": "Public works, finds during excavation or demolition (royal decree of 14 January 2013, art. 90, with the Report to the King): every find of some importance during excavation or demolition is reported to the contracting authority without delay; pending its decision, and without prejudice to the right to compensation, the contractor interrupts the works in the immediate vicinity and prohibits access; objects of art, archaeological, natural-history, numismatic or other scientific value and rare or precious objects are held at the managing official's disposal pending determination of ownership, unless the contract documents provide otherwise",
@@ -48,16 +48,6 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De woorden \" alle andere elementen \" werden toegevoegd om rekening te houden met andere elementen die een wetenschappelijke waarde hebben."
-    },
-    {
-      "id": "e5",
-      "sourceId": "procurement-execution-rules-2013",
-      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
-      "passageId": "p-496b6325311adb36538eb9cc",
-      "versionId": "",
-      "versionStart": "",
-      "versionEnd": "",
-      "quote": "Wanneer de promotor bovendien eigenaar is van de gronden die als zate dienen voor het bouwwerk, zijn de artikelen 74, 77, eerste lid, en 90 niet van toepassing"
     }
   ],
   "actor": {
@@ -78,10 +68,6 @@
     {
       "text": "The contract documents may provide otherwise for the custody of objects.",
       "evidenceIds": ["e3"]
-    },
-    {
-      "text": "According to the Report to the King, art. 90 does not apply to a works promotion contract when the promoter owns the land on which the work stands.",
-      "evidenceIds": ["e5"]
     }
   ],
   "timing": [
@@ -97,6 +83,9 @@
     "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, subject to art. 6; art. 6 lists exclusions), and many provisions may be derogated from in the contract documents under art. 9; private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules.",
     "Regional heritage and archaeology rules (for example the duty to report archaeological finds to the regional heritage agency) are separate and were not read here.",
     "For Flie: a worker or site supervisor could flag an unexpected find on a site with a work-order note or photo, which alerts the office to inform the contracting authority and stop nearby work; this would be an optional company feature, off by default for worker screens. Flie does not notify the authority itself.",
+    "Historical only, not an exception in force: the Report to the King on art. 96 (p-496b6325311adb36538eb9cc) described art. 96 as excluding arts. 74, 77, first paragraph, and 90 for a works promotion contract where the promoter owns the land. Art. 96 and the whole section on promotion contracts were repealed by the royal decree of 22 June 2017, art. 46, in force 30 June 2017 (consolidated text, p-b26a2f329443e2173adfe552). Whether a contract published before 30 June 2017 keeps the old text depends on the transitional provisions of that amending decree, which is not archived.",
+    "LR5 improvement 2026-12-16: two blind Opus initial reviews (run-lr5-opus-w10-017c-a and -b, package lp-017ce9faa8b3b0a3979222b6) found that the exception for works promotion contracts rested only on the Report to the King on art. 96, which was repealed on 30 June 2017; the exception and its quotation were removed from the claims and the point is kept above as history.",
+    "LR5 improvement 2026-12-16: split into lk-99445b26-ba82-4e45-94d7-6363a9aea5db (reporting a find and interrupting nearby works, art. 90, first and second sentences) and lk-029d8029-e5cd-45d6-b046-2855cbdad25d (custody of valuable objects, art. 90, third sentence, with its contract-documents exception) after two blind Opus final reviews (run-lr5-opus-w10-017c2-fa and -fb, package lp-41b08d747c378a617a37b274) found the record compound; the Report to the King statement on 'other elements' is now only an explanatory limitation of the custody successor. The original text is kept for history and must not be used; read the successors for the current rule.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -113,14 +102,14 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "dda64a90461860e99c5963a33103c2a715e6b7f9158d3fc9a71f0aa5281e0fe1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 90, the Report to the King on it and the Report on art. 96 were read in full with arts. 5, 6 and 9 of the decree; the report without delay, the interruption and ban on access, and the custody of objects are each quoted. It applies to a construction company doing excavation or demolition in public works."
+  "review": null,
+  "authorityType": "LEGISLATION",
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two rules of art. 90 with different scope and exceptions: reporting every find of some importance and interrupting nearby works (first and second sentences), and custody of valuable objects unless the contract documents provide otherwise (third sentence), which was stored as a condition of the reporting duty; two blind Opus final reviews (run-lr5-opus-w10-017c2-fa and -fb, package lp-41b08d747c378a617a37b274) (ATOMICITY, MAJOR), 16 December 2026. Original text and evidence kept.",
+    "successorIds": [
+      "lk-99445b26-ba82-4e45-94d7-6363a9aea5db",
+      "lk-029d8029-e5cd-45d6-b046-2855cbdad25d"
+    ]
   }
 }

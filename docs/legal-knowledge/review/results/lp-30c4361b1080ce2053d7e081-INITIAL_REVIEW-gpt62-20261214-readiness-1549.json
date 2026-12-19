@@ -1,0 +1,465 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-30c4361b1080ce2053d7e081",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-20261214-readiness-1549"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:20:00Z",
+  "completedAt": "2026-12-14T19:23:20Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "assigned": [
+    "lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a",
+    "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+    "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005",
+    "lk-786b0e13-a8d1-42b7-9c3e-ace8f13b0006",
+    "lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c",
+    "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+    "lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d",
+    "lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007",
+    "lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b",
+    "lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a",
+      "inputSha256": "3b49e9ae819d5b0035a48a4d4dbf9d879edf896baed6ada1531a8c16f6e03575",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Article 3(10) defines a holder as a receptacle; the current actor is the container, not the undertaking. Article 12(1)(g) governs labelling when placed on the market, subsequently supplied or made available; Article 12(7) is expressed passively.",
+          "proposedCorrection": "Distinguish the labelled object from the responsible market/supply undertaking; retain the passive product requirement and do not assign an unproven duty to every owner.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "Articles 37(2) and 38 make Article 12 applicable from 1 January 2025, not the general entry-into-force date.",
+          "proposedCorrection": "Add archived evidence for Article 38 and clarify that implementing Regulation 2024/2174 supplies the label format; check applicable current text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 12(7) substance and batch/facility claims match original. Negative: virgin gas does not trigger this reclaimed/recycled-specific label.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+      "inputSha256": "fc476c8e0d804ebeef808ff95eb9006d98f74cc21b28950a92947f9418aae20c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Article 7(1)(a)-(g) prescribes seven groups of register fields, but evidence only supports the introductory obligation and (f). In particular the gas and contractor information asserted in this condition is not quoted.",
+          "proposedCorrection": "Cite and enumerate or link all required fields (gas types/amounts, additions and dates, recovery, recycling/reclamation facility, contractor and natural-person details, checks and repairs, decommissioning); link Article 5(1) trigger and distinguish Article 7(2) retention/database rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aedb66dee82941a2b87665ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74e06c07974f48e5ea039e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Keep one register per covered equipment; negative: equipment not required to undergo Article 5(1) checks does not trigger this specific register.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005",
+      "inputSha256": "64f88ffd7b1266a96f9a5cc2aab60fde2c7749a116b75c168615264b142c42e3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e3"],
+          "explanation": "Article 11(4) includes making arrangements binding on distributors and making the retained declaration available on request to the Member State competent authority or Commission. The record includes five-year retention but omits availability and binding downstream arrangements.",
+          "proposedCorrection": "Capture or explicitly link these distinct duties with exact evidence; keep first-placer obligations separate from supplier evidence retention.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 3(6) first placement includes own use of produced/manufactured items and release for free circulation. Negative: merely buying a previously placed container is not first placement.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-786b0e13-a8d1-42b7-9c3e-ace8f13b0006",
+      "inputSha256": "da707fad57e2c0e7ed5b12ce81802bfcc905d02e28587174a69854ed5ead2d85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 11(4) second subparagraph imposes minimum five years from delivery and availability on request. The supplier is not automatically the first placer. Negative: a technician merely charging equipment without supplying the container is not thereby a supplier of the container. Dependency correction may invalidate this pass later.",
+      "dependencyDigests": {
+        "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005": "64f88ffd7b1266a96f9a5cc2aab60fde2c7749a116b75c168615264b142c42e3"
+      },
+      "attestation": {
+        "propositionSha256": "da707fad57e2c0e7ed5b12ce81802bfcc905d02e28587174a69854ed5ead2d85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional EU research claim, directly applicable in Belgium when its expressly specified equipment/transaction and actor criteria are met; Articles 2, 3 and 38 and target provision checked. No finding of compliance for a specific company. Article 11(4) second subparagraph imposes minimum five years from delivery and availability on request. The supplier is not automatically the first placer. Negative: a technician merely charging equipment without supplying the container is not thereby a supplier of the container. Dependency correction may invalidate this pass later.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c",
+      "inputSha256": "b7b2b35561d985ee13de3902504bdab7877e03180e7401a575aba08a6c52b19c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cd27c8d5630b49354d15a64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 5(6)(c) includes exactly 500 tonnes CO2-equivalent or 100 kg; 3/6 months correct. Article 5(5) operator-only transition and 5(7) deemed compliance retained; Article 6 mandatory detector scope remains explicit. Negative: 499 tonnes alone falls in middle tier if otherwise covered. Mixed-gas classification and national enforcement are not a compliance conclusion. Trigger dependency may require re-review after correction.",
+      "dependencyDigests": {
+        "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e": "35e2a86767eed813f22bb74c12d86a9453ed4c06d707d9b55781d922ce3a3e0e"
+      },
+      "attestation": {
+        "propositionSha256": "b7b2b35561d985ee13de3902504bdab7877e03180e7401a575aba08a6c52b19c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional EU research claim, directly applicable in Belgium when its expressly specified equipment/transaction and actor criteria are met; Articles 2, 3 and 38 and target provision checked. No finding of compliance for a specific company. Article 5(6)(c) includes exactly 500 tonnes CO2-equivalent or 100 kg; 3/6 months correct. Article 5(5) operator-only transition and 5(7) deemed compliance retained; Article 6 mandatory detector scope remains explicit. Negative: 499 tonnes alone falls in middle tier if otherwise covered. Mixed-gas classification and national enforcement are not a compliance conclusion. Trigger dependency may require re-review after correction.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+      "inputSha256": "35e2a86767eed813f22bb74c12d86a9453ed4c06d707d9b55781d922ce3a3e0e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "evidenceIds": ["e1"],
+          "explanation": "A threshold proposition does not state the actual inclusive thresholds in the authored claim: at least 5 tonnes CO2-equivalent Annex I or at least 1 kg Annex II Part 1, excluding foams.",
+          "proposedCorrection": "State both values and units and the OR condition explicitly; add relevant Article 3 and Annex VI links for gas classification.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "evidenceIds": ["e3"],
+          "explanation": "Article 5(1) electrical switchgear exemption is an OR among tested leakage below 0.1% per year plus label, online pressure/density monitoring with automatic alert while in operation, or less than 6 kg Annex I gases. None is stated.",
+          "proposedCorrection": "Add exact evidence and conditions for all three alternative exemptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1", "e7"],
+          "explanation": "Article 5(5) temporarily excludes operators (not manufacturers) of Article 5(3)(b),(c) equipment from paragraphs 1 and 6 until 12 March 2027, directly relevant to vans and non-road construction machinery.",
+          "proposedCorrection": "Add the time-bounded operator exception and Article 5(3) equipment categories; retain Article 5(7) deemed compliance separately or link it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Negative: non-exempt 5 t Annex I qualifies at equality; 4.99 t alone does not. Labelled hermetically sealed and switchgear derogations must be evaluated before scheduling.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d",
+      "inputSha256": "fd08da04d7befd1646ceddfba5d248ff849f78045611cbdc5f36eb5615d02c49",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b74e06c07974f48e5ea039e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aedb66dee82941a2b87665ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 7(2)(b) covers undertakings carrying out (1)(e) activities for operators of covered equipment, retention at least five years, unless competent-authority database contains records. Negative: servicing noncovered equipment does not trigger this specific retention. Article 7(2) final sentence availability on request is a separate duty; this proposition is narrowly retention. Re-review if dependency digest changes.",
+      "dependencyDigests": {
+        "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f": "fc476c8e0d804ebeef808ff95eb9006d98f74cc21b28950a92947f9418aae20c",
+        "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e": "35e2a86767eed813f22bb74c12d86a9453ed4c06d707d9b55781d922ce3a3e0e"
+      },
+      "attestation": {
+        "propositionSha256": "fd08da04d7befd1646ceddfba5d248ff849f78045611cbdc5f36eb5615d02c49",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional EU research claim, directly applicable in Belgium when its expressly specified equipment/transaction and actor criteria are met; Articles 2, 3 and 38 and target provision checked. No finding of compliance for a specific company. Article 7(2)(b) covers undertakings carrying out (1)(e) activities for operators of covered equipment, retention at least five years, unless competent-authority database contains records. Negative: servicing noncovered equipment does not trigger this specific retention. Article 7(2) final sentence availability on request is a separate duty; this proposition is narrowly retention. Re-review if dependency digest changes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007",
+      "inputSha256": "aeddbdbb0d8c4c63eb596265b70a90e0423b600697745deffb4c23fe85cfa655",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b108ad28af82be5833c0044f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0296d85f93483ea16f598fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47831c3dfbd6377bff4ab8d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 23(6) requires Article 11(4) declaration and evidence at submission of release-for-free-circulation customs declaration; not merely later when inspected. Negative: purchase from an EU supplier is not release for free circulation; pre-charged equipment documentation under Article 23(8) is separate. Dependency correction may invalidate this pass later.",
+      "dependencyDigests": {
+        "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005": "64f88ffd7b1266a96f9a5cc2aab60fde2c7749a116b75c168615264b142c42e3"
+      },
+      "attestation": {
+        "propositionSha256": "aeddbdbb0d8c4c63eb596265b70a90e0423b600697745deffb4c23fe85cfa655",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional EU research claim, directly applicable in Belgium when its expressly specified equipment/transaction and actor criteria are met; Articles 2, 3 and 38 and target provision checked. No finding of compliance for a specific company. Article 23(6) requires Article 11(4) declaration and evidence at submission of release-for-free-circulation customs declaration; not merely later when inspected. Negative: purchase from an EU supplier is not release for free circulation; pre-charged equipment documentation under Article 23(8) is separate. Dependency correction may invalidate this pass later.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b",
+      "inputSha256": "cdc44b97e9065236ae48e28f35ef4a5294b3ab334d4cdc38d3e91cab2f229a3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cd27c8d5630b49354d15a64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 5(6)(b) covers inclusive lower and exclusive upper bounds 50 to below 500 tonnes Annex I or 10 to below 100 kg Annex II Part 1. Six/twelve months correct. Negative: 500 t alone is highest tier if otherwise covered. Actor transition, deemed compliance and Article 6 mandatory detector restriction explicit; trigger dependency may require re-review.",
+      "dependencyDigests": {
+        "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e": "35e2a86767eed813f22bb74c12d86a9453ed4c06d707d9b55781d922ce3a3e0e"
+      },
+      "attestation": {
+        "propositionSha256": "cdc44b97e9065236ae48e28f35ef4a5294b3ab334d4cdc38d3e91cab2f229a3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional EU research claim, directly applicable in Belgium when its expressly specified equipment/transaction and actor criteria are met; Articles 2, 3 and 38 and target provision checked. No finding of compliance for a specific company. Article 5(6)(b) covers inclusive lower and exclusive upper bounds 50 to below 500 tonnes Annex I or 10 to below 100 kg Annex II Part 1. Six/twelve months correct. Negative: 500 t alone is highest tier if otherwise covered. Actor transition, deemed compliance and Article 6 mandatory detector restriction explicit; trigger dependency may require re-review.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a",
+      "inputSha256": "4138e734dcdae51f0b5fbcc1d60a5976b8f351fdc5c9ac3704fadc28119a1a22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cd27c8d5630b49354d15a64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 5(6)(a) gives 12/24 months below 50 tonnes Annex I or below 10 kg Annex II Part 1 only when Article 5(1) requires checks. Negative: 4.99 t Annex I alone is below the basic trigger; 50 t alone is middle tier. Transition and deemed-compliance exceptions retained; trigger dependency may require re-review.",
+      "dependencyDigests": {
+        "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e": "35e2a86767eed813f22bb74c12d86a9453ed4c06d707d9b55781d922ce3a3e0e"
+      },
+      "attestation": {
+        "propositionSha256": "4138e734dcdae51f0b5fbcc1d60a5976b8f351fdc5c9ac3704fadc28119a1a22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional EU research claim, directly applicable in Belgium when its expressly specified equipment/transaction and actor criteria are met; Articles 2, 3 and 38 and target provision checked. No finding of compliance for a specific company. Article 5(6)(a) gives 12/24 months below 50 tonnes Annex I or below 10 kg Annex II Part 1 only when Article 5(1) requires checks. Negative: 4.99 t Annex I alone is below the basic trigger; 50 t alone is middle tier. Transition and deemed-compliance exceptions retained; trigger dependency may require re-review.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "notes": "Independent reading of pinned archived Dutch Regulation (EU) 2024/573, full relevant articles 3, 5, 6, 7, 11, 12, 23, 37 and 38, and blind bundle. Current EUR-Lex consolidated text listing and implementing label regulation 2024/2174 identified; direct EUR-Lex full-page retrieval was blocked, so no claim of exhaustive subsequent implementing acts or Belgian regional rules. Those are outside the bounded EU propositions. Read no other review conclusions on these digests. Six scoped PASS results, four requiring improvement; dependency digests intentionally bound to current values, not anticipated revisions. Not professional legal validation or executable compliance."
+}

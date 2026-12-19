@@ -1,0 +1,358 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-61f74301cd85b380186d4f6d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-v2-20261213"
+  },
+  "baseCommit": "d755c6f28622d2dff0268d4c3e3d92512b95c47b",
+  "startedAt": "2026-12-13T18:11:47Z",
+  "completedAt": "2026-12-13T18:12:10Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "chamber-55-3697-010",
+      "sourceSha256": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e"
+    },
+    {
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    },
+    {
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796"
+    },
+    {
+      "sourceId": "rsvz-withholding-press-release-2026-09-28",
+      "sourceSha256": "64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f"
+    }
+  ],
+  "assigned": [
+    "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+    "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+    "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+    "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+      "inputSha256": "80845479be9d32b3a2c5ae633facfda713235d65fd66fbad2f1c39550dfb106a",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The 2023 committee statement is an attributed forecast in a question, not a binding commencement or verified operational date. The record correctly attributes it but must remain contextual. Archived Article 15/1 insertion note gives 1 July 2024; §4 and §6 require debtor database listing following notice and 15 calendar days, and withholding at payment. RSVZ guidance gives operational application 30 October 2026; guidance is not itself proof of a separate commencement decree.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "No executable start-date inference from a parliamentary forecast; retain historical context only.",
+          "resolutionEvidence": [
+            "p-75436baed82338201ac0123a",
+            "p-448779aab39c9265d543089e",
+            "p-d1fd1bc5f33efbce48d7361d",
+            "p-b318df032fa7a5a808cf9e5c",
+            "p-128cadafd96d426933a3f9ca",
+            "p-1240245f018e3618a0ddb72c",
+            "p-9821f76d7f3ab432c9559aba"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The specific legal basis, if any, for the operational rollout date is not verified; no inference that such an instrument necessarily exists. Full current statutory scope, exceptions and phasing not reviewed in this item.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "missingSource": "Any authentic instrument specifically setting or postponing the operational 30 October 2026 start, existence unconfirmed; current complete implementing rules."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Combines separate statements on IT rollout and projected fiscal receipts. Retain as contextual parliamentary record or separate claims, not a compliance proposition.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75436baed82338201ac0123a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-448779aab39c9265d543089e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1240245f018e3618a0ddb72c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9821f76d7f3ab432c9559aba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete current Article 15/1 scope and implementation chain; existence of a separate operational-date instrument unconfirmed."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind independent supplemental GPT-6.2 review; legacy decisions visible. Exact archive passages read and source authority checked. Original restrictions remain; no approval or proposition change."
+    },
+    {
+      "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+      "inputSha256": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Original Article 26 §2 repealed; contemporary Article 30bis §3/1 retains substantively similar PC124 fund-debtor criteria, including maximum EUR70, not a current duty under the old decree. Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical retrieval only; current statutory criteria must be retrieved separately.",
+          "resolutionEvidence": [
+            "p-1c4f02a717c577e3790389c5",
+            "p-6f651bd6c8bdf5b4baa2fc55",
+            "p-07a31f6a647d23be01194a45"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The original and current text specify DmfA data validated by RSZ before availability through the Crossroads Bank; the summary omits explicit validation. It also must retain the limited purpose of Article 30bis §3 seventh paragraph rather than imply universal absence of debt.",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Qualify the definition by statutory purpose and include RSZ validation in the DmfA route."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+        "Full historical/current parent-law and fund scope chain."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind independent supplemental GPT-6.2 review; legacy decisions visible. Exact archive passages read and source authority checked. Original restrictions remain; no approval or proposition change."
+    },
+    {
+      "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+      "inputSha256": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Old Article 26 §1 was repealed. The corresponding archived Article 30bis §3/1 retains the EUR2500 threshold but expresses the PC124 proviso without the old condition of no contributions due in the corresponding quarter of the preceding year. Do not copy the historical qualifier into the current statutory definition without reviewing Article 34bis and current implementing text. Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+          "evidenceIds": ["e4", "e5", "e6", "e7"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical version only; use separately reviewed successor text.",
+          "resolutionEvidence": [
+            "p-8ab81a58ecbbef32588927c8",
+            "p-08b87a9e9be09a817c70876d",
+            "p-2e81f493b150b2b7a3791242"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "Historical exception is accurately summarized. The full historical and current Article 34bis provision-payment mechanics remain unread; not a complete current eligibility decision.",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "resolution": "OPEN",
+          "missingSource": "Historical and current Article 34bis of RD 28 November 1969, including its scope and calculation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+        "Historical/current Article 34bis provision mechanics."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind independent supplemental GPT-6.2 review; legacy decisions visible. Exact archive passages read and source authority checked. Original restrictions remain; no approval or proposition change."
+    },
+    {
+      "propositionId": "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce",
+      "inputSha256": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Explanatory Report to the King, not binding Article 3 despite extraction heading. Binding Article 26 §§1–2 and present Article 30bis §3/1 determine status. Report is interpretative history only.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "proposedCorrection": "Restrict to contextual report summary and link operative historical and current rules."
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Report says fund debts count from EUR70; binding original Article 26 §2 and archived Article 30bis §3/1 instead permit non-debtor classification when contributions owed do not exceed EUR70, subject to all conditions. At exactly EUR70 the wording differs. Do not encode the explanatory threshold as inclusive debtor trigger.",
+          "evidenceIds": ["e8", "e9"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate report wording from operative inclusive maximum EUR70, with scope and conditions."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Report and original Article 26 §1 expressly make the PC124 proviso a derogation from the preceding EUR2500 condition, not an additional requirement. Current Article 30bis §3/1 has different wording. Third-worker DIMONA statement is report context; Article 34bis not read.",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Encode alternative, not cumulative threshold, only for the historical version; independently verify Article 34bis."
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Original Article 26 §§1 and 2 repealed; current operative definitions are in Article 30bis §3/1. Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+          "evidenceIds": ["e1"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical report only; no automatic current applicability.",
+          "resolutionEvidence": [
+            "p-8587f78c7a21df03d57c618d",
+            "p-01fb4e9221323c1c0ea5c5c8",
+            "p-1c4f02a717c577e3790389c5",
+            "p-6f651bd6c8bdf5b4baa2fc55",
+            "p-07a31f6a647d23be01194a45",
+            "p-8ab81a58ecbbef32588927c8",
+            "p-08b87a9e9be09a817c70876d",
+            "p-2e81f493b150b2b7a3791242"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Several distinct debtor-status criteria and explanatory observations are combined; no standalone executable rule.",
+          "evidenceIds": ["e1", "e4", "e5", "e7", "e9"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+        "Historical/current Article 34bis, full statutory applicability context."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind independent supplemental GPT-6.2 review; legacy decisions visible. Exact archive passages read and source authority checked. Original restrictions remain; no approval or proposition change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "OTHER",
+      "command": "Read 15 archived passages from request 078; verify 2018 Act arts 47–48 public Gazette reproduction and RSVZ official operational guidance; use new batch validation request 013",
+      "result": "PASS",
+      "detail": "96 baseline records structurally valid with unchanged expected digests on current main; bounded semantic findings above do not establish exhaustive legal applicability."
+    }
+  ],
+  "notes": "Four independent semantic reviews; no edits or promotions."
+}

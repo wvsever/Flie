@@ -1,0 +1,487 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c4356445764699edc1af3324",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-c435-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "54ba1fb8540020549be7c212be58b4f8b5452775",
+  "startedAt": "2026-12-16T15:23:38Z",
+  "completedAt": "2026-12-16T15:25:31Z",
+  "assigned": [
+    "lk-0b160003-b110-4e16-8016-000000004dbe",
+    "lk-0b160003-b110-4e16-8016-000000004eea",
+    "lk-0b160003-b110-4e16-8016-000000004f51",
+    "lk-0b160003-b110-4e16-8016-00000000526f",
+    "lk-0b160003-b110-4e16-8016-00000000529d",
+    "lk-0b160003-b110-4e16-8016-0000000052ea",
+    "lk-0b160003-b110-4e16-8016-000000005346",
+    "lk-0caf2eab-46d3-4e71-bff6-b34cd0dce7bb",
+    "lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502",
+    "lk-101b714a-cc72-4ae3-836a-5bd982212da1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000004dbe",
+      "inputSha256": "ce9406b1ffec3430476c01e159f9330855769e40d12031d1d1d9c7b2e86f34c1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 47ter §2 (version 1514081, from 2025-12-01) applies only 'in het geval, vermeld in paragraaf 1', i.e. where the remediation project includes activities for which a project-MER must be drawn up under the DABM or an OVAM decision under art. 47bis §3. The conditions array is empty and the action states the advice option and the art. 4.4.5 §2 DABM content requirement for every remediation project, which overgeneralises both rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the condition: the remediation project includes activities requiring a project-MER under the DABM of 5 April 1995 or an OVAM decision under art. 47bis §3; state both the advice option and the content requirement as limited to that case.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins two different rules: an optional procedure (the person undertaking remediation may ask OVAM for scoping advice before notifying the project; OVAM consults and may later ask for more information) and a mandatory content requirement (the project must contain the data of DABM art. 4.4.5 §2: project description, motivated scoping, significant effects, mitigation, reasonable alternatives, non-technical summary, Annex II information).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) an optional advice-request procedure record (e1) and (b) an obligation record that, in the art. 47ter §1 case, the remediation project includes at least the DABM art. 4.4.5 §2 data (e2), each carrying the §1 condition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ac023e6425904203235d8f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69ce5045289f876e7699f356",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80d129330c5a1eba447b446",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ce9406b1ffec3430476c01e159f9330855769e40d12031d1d1d9c7b2e86f34c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the person undertaking remediation (saneringsplichtige or voluntary remediator) of a site it develops.",
+        "blind": true
+      },
+      "notes": "Checked art. 47ter §1-§2 in force from 2025-12-01 (no future version) and DABM art. 4.4.5 §2 (version from 2025-12-01) in legal-sources/flemish-dabm-decree-1995.txt."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000004eea",
+      "inputSha256": "0be99edf1a1e2400af5829b3c37c27e5b3eb452759e4982b6f470c484905f0e2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 3 §2 concerns the 'richtwaarden voor bodemkwaliteit' (values at which soil can fulfil all functions without restriction). The title calls them 'target values' and the action 'remediation target values'. In the same article §3 defines the distinct 'streefwaarden voor bodemkwaliteit' (normal background values), which are the decree's target values; and art. 9 sets the separate 'bodemsaneringsnormen' (remediation standards). The rendering conflates three legally distinct value types, and art. 138 §1 ties free-use values for soil materials to the richtwaarden, so the label can drive a wrong mapping.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Rename to 'soil quality reference values (richtwaarden)' throughout; state that the soil remediation policy aims to achieve them as far as possible, that the Flemish Government sets them, and that they are distinct from the target values (streefwaarden, art. 3 §3) and the remediation standards (bodemsaneringsnormen, art. 9 §1).",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The first sentence of §2 is a policy objective ('is er op gericht ... zoveel mogelijk'), not a duty to achieve the values; only setting the values is mandatory for the Flemish Government, and the approximate values are an option ('kan').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say: soil remediation policy aims to achieve the reference values as far as possible; the Flemish Government sets them and may set approximating values where full multifunctional quality is not feasible for scientific-technical or socio-economic reasons.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c755b3cabfb0f7fb15bca131",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f432ce9c7e03aed3e51b577d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa7ae2b45e6e0cc3b482b6af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0be99edf1a1e2400af5829b3c37c27e5b3eb452759e4982b6f470c484905f0e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The provision addresses the Flemish Government's policy and value setting; it creates no duty for a construction company, though the values matter as context for earth moving.",
+        "blind": true
+      },
+      "notes": "Art. 3 version 1540452 (from 2026-03-23), no future version archived. The numeric values are set in VLAREBO, not read for this record."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000004f51",
+      "inputSha256": "2fcfed5d6913d6d0854b1d5a7c38a8fe9cd39d9a27fc754ab517030747ec29ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says damage incidents are excluded from 'ordinary contamination provisions'; art. 9 §5 only disapplies §2 (descriptive soil investigation without delay) and §4 (remediation criterion) for incidents handled under arts. 74 to 82; §1 and §3 are not excluded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: 'Art. 9 §2 and §4 do not apply to soil damage incidents handled under arts. 74-82'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2fcfed5d6913d6d0854b1d5a7c38a8fe9cd39d9a27fc754ab517030747ec29ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can cause or deal with a schadegeval (art. 2, 26°: unforeseen event causing soil contamination) on its site and handle it under arts. 74-82.",
+        "blind": true
+      },
+      "notes": "Art. 9 version 1540453 (from 2026-03-23), no future version; art. 2, 26° definition of schadegeval checked."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-00000000526f",
+      "inputSha256": "b91fdf65fec55d6504aea87463e9818471148b32af1e03e65c617d9b61de3d2b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The action says 'subject to stated exceptions' but leaves the exceptions array empty; the reservation names art. 174ter (municipalities for the municipal inventory and mayor in damage cases) and art. 174quater (soil remediation experts), the Government's own role, and 'unless expressly provided elsewhere' (e.g. art. 174quinquies for soil management organisations).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the reserved cases in exceptions: art. 174ter, art. 174quater, the second paragraph of §2, and other express provisions such as art. 174quinquies.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41d3e33e8faad16a3d971093",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-486b62f5fbd3a4617881197f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97e356c581d8b16eb736c282",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b91fdf65fec55d6504aea87463e9818471148b32af1e03e65c617d9b61de3d2b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Allocates controller roles to OVAM and the Flemish Government; a construction company is a data subject or source, not a controller under this article.",
+        "blind": true
+      },
+      "notes": "Art. 174bis version 1548632 (from 2026-08-20) read fully; no future version."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-00000000529d",
+      "inputSha256": "16c6ae944306b53b6a64f29411b4e3cfd8e69a2740d008b7e639df8459c4ab8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-82808c1b0ccd3fe2dce39cff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be7638ee59ce44ecbdb628",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-951d4e895821464fccfa67ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "16c6ae944306b53b6a64f29411b4e3cfd8e69a2740d008b7e639df8459c4ab8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Retention limit for OVAM and the Flemish Government as controllers; it does not bind a construction company's own records.",
+        "blind": true
+      },
+      "notes": "Art. 174bis §7 matches the version in force from 2026-08-20; the land information register derogation (art. 5 §1) is correctly stated."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-0000000052ea",
+      "inputSha256": "4c20dde3e92250c76844cfc31d060cf558ac03573decaadbc1e976fb8f6b8992",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b93c3cc6b6d29eba36901813",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0f48091c372d35699b337af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65932e48a1ab600a0e08cd65",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4c20dde3e92250c76844cfc31d060cf558ac03573decaadbc1e976fb8f6b8992",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds soil remediation experts as controllers, not a construction company that commissions them.",
+        "blind": true
+      },
+      "notes": "Art. 174quater §6 matches version 1548634 (from 2026-08-20); permissive maximum ('kunnen ... tot maximaal') correctly rendered."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000005346",
+      "inputSha256": "e952c4f8cc409c649d8a5fea1abb3eadbb4c8f5efe7494478dc44650d382c941",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7ed922426d4d04a81d6debc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e259364e287a571dcfece9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a193f828e9cfdf7050d7f61b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e952c4f8cc409c649d8a5fea1abb3eadbb4c8f5efe7494478dc44650d382c941",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds the soil management organisations of title III, chapter XIII, section II as controllers, not a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 174quinquies §6 matches version 1548635 (from 2026-08-20)."
+    },
+    {
+      "propositionId": "lk-0caf2eab-46d3-4e71-bff6-b34cd0dce7bb",
+      "inputSha256": "19247e89011cff1e673123dbb9566aae75fb3731ac9281bca35160cc48f36920",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The clause 'another person may also undertake investigation' comes from art. 124 §2, which is not quoted in the evidence; it is also a separate permissive rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Either drop the clause or add an evidence quote from §2 (p-22d069a8d846f4560aca6038).",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9c7daf7a5710d6d64bb7bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4ae794f5db6c5d9d931cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22d069a8d846f4560aca6038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "19247e89011cff1e673123dbb9566aae75fb3731ac9281bca35160cc48f36920",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty rests on the beheerder van de waterbodem (art. 2, 40°: the water manager, else a right holder other than the owner, else the owner), which a construction company is rarely; the designations are in implementing measures not read here.",
+        "blind": true
+      },
+      "notes": "Art. 124 version 1083103 (from 2008-06-01), no future version."
+    },
+    {
+      "propositionId": "lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502",
+      "inputSha256": "87f27da1b895fa452da23cd7067854ceedccef69ca87cb6e9040d40178db38bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action states only the historical branch and says 'check full article for other allocation', although e2 quotes the other branch: if the larger part arose after 28 October 1995, only the provisions for new contamination apply. The OVAM decision on the split (art. 27 §1, on the expert's motivated proposal, appealable under arts. 153-155) is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Action: on the basis of the split OVAM decides, if the part from before 29 October 1995 is larger or equal, only the provisions for historical contamination apply; if the part after 28 October 1995 is larger, only those for new contamination apply. Add a limitation that the archived future version of art. 27 (start placeholder 3000-01-01, commencement unknown) removes the appeal sentence from §1 and leaves §2 unchanged.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcb362d4612071d6ae150623",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bacf8683910d5749eca62bf4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "87f27da1b895fa452da23cd7067854ceedccef69ca87cb6e9040d40178db38bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is owner, user or operator of contaminated land can be affected by which regime governs a mixed contamination.",
+        "blind": true
+      },
+      "notes": "Art. 27 version 1248593 is in force (end 2999-12-31 is a Codex placeholder); future version 1429113 with placeholder start 3000-01-01 has unknown commencement and an identical §2."
+    },
+    {
+      "propositionId": "lk-101b714a-cc72-4ae3-836a-5bd982212da1",
+      "inputSha256": "fcfe873d99c9a220a117f17b5ebe640dbd817f4a2021d4e657d3318a44a1412d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archive holds a future version of art. 155 (id 1429135, placeholder start 3000-01-01) whose text is '...', i.e. the article is to be replaced or repealed at an unknown date (as are arts. 153 and 154). The record does not say so; the current version remains the default.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: a future version of arts. 153-155 with unknown commencement is archived; until it commences, the version in force from 2026-08-20 applies.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The marginal-review branch ('In de andere gevallen ... manifeste onredelijkheid') is stated in the action but not quoted in e1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the second paragraph of §1 as an evidence quote.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fcfe873d99c9a220a117f17b5ebe640dbd817f4a2021d4e657d3318a44a1412d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company designated as saneringsplichtige or refused an exemption can lodge an administrative appeal under art. 153.",
+        "blind": true
+      },
+      "notes": "Art. 155 version 1548630 (from 2026-08-20) read fully; the Flemish Government, not the appellant, conducts the review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.0,
+      "detail": "run once by the orchestrator at 54ba1fb8540020549be7c212be58b4f8b5452775 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 54ba1fb8540020549be7c212be58b4f8b5452775 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

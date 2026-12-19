@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-73e38075-a369-497f-b5eb-86b263971eba",
   "kind": "obligation",
   "title": "Transfer of a contract position and of a debt (Civil Code arts. 5.187, 5.188, 5.190, 5.191 and 5.193): a contracting party may transfer its contract position to a third party with the other party's consent, which frees the transferor for debts falling due after the transfer unless agreed otherwise; consent given in advance takes effect only after notification or acknowledgement; without consent only the transferee can exercise the rights but the transferor stays jointly and severally bound; a debt transfer made with the creditor’s consent frees the original debtor for the future unless agreed otherwise, and personal and real securities lapse unless the security provider consents; where the transferee means to bind itself towards a creditor that has not consented, transferor and transferee are jointly and severally bound",
@@ -128,6 +128,7 @@
     "9 December 2026 follow-up: under art. 64 of the Act of 28 April 2022 (in force 1 January 2023), Book 5 governs legal acts and facts after that date, but unless the parties agreed otherwise the old Civil Code still governs the future effects of earlier acts and facts, and later acts and facts concerning an obligation that arose from them (lk-b2febcb4-a032-45aa-ba3f-f40f8833e73d).",
     "Arts. 5.187 and 5.191 (p-bdb7b040f1267f86c597b917, p-bf0b7f0819e99f6cbf650b80) are neighbouring context outside the assignment, added on review on 10 December 2026; art. 5.187, second paragraph (advance consent takes effect after notification or acknowledgement), art. 5.189 (defences) and art. 5.192 (internal takeover, effect between the parties only) are not claimed; public-procurement rules on replacing a contractor were not read.",
     "For Flie: a takeover of a contract (for example another contractor taking over a work order) is office data; Flie could record the date and the client's consent as a document, never infer it.",
+    "LR5 improvement 2026-12-16: split into lk-847b9415-1c13-4b45-98b0-597e01e9b50e (transfer of a contract position, art. 5.193) and lk-11e0af14-8f50-4016-be8b-98123681ab62 (transfer of a debt, arts. 5.187 to 5.192, now with art. 5.187, second paragraph, art. 5.189, art. 5.191, second and third paragraphs, and art. 5.192). The cited Book 5 articles are not amended by the archived Act of 22 July 2026 (it amends only arts. 5.11, 5.74, 5.80, 5.89 and 5.160). Use the successors.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -138,14 +139,13 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "ae2731526c0af97df262f497b4e26768f6f08d274b0b55615335619ffd0c8f6e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.187 to 5.193 of Civil Code Book 5 were read in full; the creditor’s consent to a debt transfer (art. 5.187) and the imperfect transfer (art. 5.191) were added, and every claim now has a quote that says it. It applies to a contractor that takes over or hands over a contract or a debt; Flie records the consent as a document and infers nothing."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the transfer of a contract position (art. 5.193, Chapter 3) with the transfer of a debt (arts. 5.187 to 5.191, Chapter 2); two blind Opus initial reviews (run-lr5-opus-w8-8490-a and -b, 16 December 2026) found separate institutions with different consents, triggers and consequences. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-847b9415-1c13-4b45-98b0-597e01e9b50e",
+      "lk-11e0af14-8f50-4016-be8b-98123681ab62"
+    ]
   }
 }

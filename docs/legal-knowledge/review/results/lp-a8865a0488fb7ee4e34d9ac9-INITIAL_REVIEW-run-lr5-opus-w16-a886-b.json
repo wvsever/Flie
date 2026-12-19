@@ -1,0 +1,472 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a8865a0488fb7ee4e34d9ac9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-a886-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d53cacf2fbde0de775ac92ea3991a8c1c8b3214",
+  "startedAt": "2026-12-16T14:04:42Z",
+  "completedAt": "2026-12-16T14:06:46Z",
+  "assigned": [
+    "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a",
+    "lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009",
+    "lk-a19c3b72-e31c-46a9-8db7-d31a6f2c000a",
+    "lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004",
+    "lk-a2b9c7d1-c7b1-48d3-9a2e-b7c1d9a30007",
+    "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+    "lk-a9e85b13-a16b-46c8-8d3f-7c9e24b10006",
+    "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+    "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a",
+      "inputSha256": "01bf117e380cf2a6f5bd7083de097bc6462b9d7c00a54952b12b284c264daecf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Annex VI also sets a +/- 1 % weight tolerance on the mass fractions and a default GWP of 0 for non-fluorinated substances not listed in the Annex VI table; the record omits both.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the +/- 1 % tolerance and the default value 0 for unlisted non-fluorinated substances, citing Annex VI.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2286bc285d1013bedd6b7b35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "01bf117e380cf2a6f5bd7083de097bc6462b9d7c00a54952b12b284c264daecf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; a construction or HVAC company is bound only when it acts in the role the record names.",
+        "blind": true
+      },
+      "notes": "Annex VI method verified against the archived text; Article 3(1) points to Annex VI for mixtures. Negative scenario: a component that is not emissive or does not serve broadly the same function is left out of the calculation."
+    },
+    {
+      "propositionId": "lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009",
+      "inputSha256": "cccbab27e8e93de7954b0ff421f25247542378271f69ce4ff3d01e8bbf0a6be4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe7a9b03eb815628f1e1989",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cccbab27e8e93de7954b0ff421f25247542378271f69ce4ff3d01e8bbf0a6be4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; a construction or HVAC company is bound only when it acts in the role the record names.",
+        "blind": true
+      },
+      "notes": "Article 13(20) verified; it applies only where the operator relies on a ground in Article 13(19) (safety requirements at the site, or placed on the market before the Annex IV date). Negative scenario: no retention duty under 13(20) when equipment commissioned is not covered by the Annex IV points listed in 13(19). The switchgear derogations have their own retention rule in 13(16)."
+    },
+    {
+      "propositionId": "lk-a19c3b72-e31c-46a9-8db7-d31a6f2c000a",
+      "inputSha256": "87859ac9cbf78164a55c7233adcda31facf0a452e43304da8df25b4ee03743c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 11(1) exempts military equipment and permits spare parts for repair and service of existing equipment, Article 11(2) exempts equipment with lower life-cycle emissions under ecodesign requirements, and Article 11(5) lets the Commission grant time-limited exemptions by implementing act. Commission Implementing Regulations (EU) 2026/1975 (compressed-air drying equipment) and 2026/2520 (commercial laundry heat pumps) reportedly derogate from point 8(d) but are not archived. The limitation names Article 11 in general only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the Article 11(1), 11(2) and 11(5) exceptions explicitly and state that specific implementing-act derogations from point 8(d) exist but are not archived and their scope is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Restricts' does not state the legal effect: under Article 11(1) placing the listed equipment on the market is prohibited from the Annex IV date; the 1 January 2027 date also governs the Article 13(19) commissioning ban for point 8(d).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Rephrase as: placing on the market is prohibited from 1 January 2027 (Article 11(1), Annex IV point 8(d)); cross-reference the separate commissioning rule of Article 13(19).",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex IV footnote (1) treats fixed heat pumps and double-duct air-conditioning equipment as 'split' (category 9) in the Dutch text; the classification boundary between point 8(d) monobloc heat pumps and category 9 should be flagged, including a possible translation divergence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that footnote (1) to point 9 may reclassify certain fixed heat pumps as split systems; verify against other language versions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission Implementing Regulation (EU) 2026/1975",
+        "Commission Implementing Regulation (EU) 2026/2520"
+      ],
+      "attestation": {
+        "propositionSha256": "87859ac9cbf78164a55c7233adcda31facf0a452e43304da8df25b4ee03743c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; a construction or HVAC company is bound only when it acts in the role the record names.",
+        "blind": true
+      },
+      "notes": "Point 8(d), its 750 safety ceiling and 1 January 2027 date verified. Negative scenario: a self-contained unit of 60 kW falls under point 8(e) (2030), not 8(d)."
+    },
+    {
+      "propositionId": "lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004",
+      "inputSha256": "4bb577d8e681011a777bcde6b143254427f049052671261a06eb29b015347164",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "e3 quotes the Article 3(6) definition of placing on the market, which does not support the import/export condition; the relevant definitions are Article 3(7) 'invoer' (which includes temporary storage, excluded again by Article 20(4)(a)) and 3(8) 'uitvoer'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace e3 with the Article 3(7) and 3(8) definitions.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation describes the 2025/0130(COD) change to Article 20(4)(a) as a proposal; the project's acquisition list records its legislative adoption in December 2026 but no Official Journal publication or application date. The amending act is not archived, so its effect stays unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Update the limitation: amending act adopted but not yet established as published or applicable; keep the current Article 20(4)(a) text until the final act is archived and its dates verified. Note also that Implementing Regulation (EU) 2024/2473 on the registration procedure is not archived.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d683eef18976729a43ce29ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b60938ae851225d69f19cce3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-379dcb4c6dcc4cfd904b424d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2071a4eeb35607c0ab541495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0296d85f93483ea16f598fb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Final amending regulation under procedure 2025/0130(COD)",
+        "Commission Implementing Regulation (EU) 2024/2473"
+      ],
+      "attestation": {
+        "propositionSha256": "4bb577d8e681011a777bcde6b143254427f049052671261a06eb29b015347164",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; a construction or HVAC company is bound only when it acts in the role the record names.",
+        "blind": true
+      },
+      "notes": "Article 20(4)(a), 20(4) last subparagraph, 20(5) and 22(1) verified. Negative scenario: buying equipment from an EU distributor is no import and needs no registration under point (a)."
+    },
+    {
+      "propositionId": "lk-a2b9c7d1-c7b1-48d3-9a2e-b7c1d9a30007",
+      "inputSha256": "af7e7ec371263dcfd1e5e0f1cc357438d19f1fae66d472673fc1ac86390d9fbc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The paraphrase drops that all parts containing F-gases must be sealed, that sealing is by welding, brazing or a similar permanent connection, and that the protected valves or ports must allow proper repair or disposal.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate the Article 3(9) elements in full.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "af7e7ec371263dcfd1e5e0f1cc357438d19f1fae66d472673fc1ac86390d9fbc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; a construction or HVAC company is bound only when it acts in the role the record names.",
+        "blind": true
+      },
+      "notes": "Article 3(9) verified. Negative scenario: a system assembled and joined with flare fittings on site is not hermetically sealed."
+    },
+    {
+      "propositionId": "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+      "inputSha256": "118bcfd9a5b1f3504cea278061a8f7c97d672502fefa840a077c3d3a87b5c912",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-148573fc74f6737e62e4608b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb099de30b055b5ccf975f9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-390bfea214050a4fa659cf79",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "118bcfd9a5b1f3504cea278061a8f7c97d672502fefa840a077c3d3a87b5c912",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; a construction or HVAC company is bound only when it acts in the role the record names.",
+        "blind": true
+      },
+      "notes": "Article 4(5) second subparagraph verified, including the mobile-equipment exception. Negative scenario: equipment not subject to Article 5(1) leak checks has no follow-up check duty under this rule."
+    },
+    {
+      "propositionId": "lk-a9e85b13-a16b-46c8-8d3f-7c9e24b10006",
+      "inputSha256": "76565d7b0293e4b709509204b00e756d10ce677f403b98229791dfcda3b085f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc213f520dbafc20b312bb1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0510d2333c24008666f55ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c90cf2a98151712327a058",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "76565d7b0293e4b709509204b00e756d10ce677f403b98229791dfcda3b085f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; a construction or HVAC company is bound only when it acts in the role the record names.",
+        "blind": true
+      },
+      "notes": "Article 8(6) verified in context of Article 8. Separate limits on who may use recycled gas (Article 13(3)-(5)) are distinct records. Negative scenario: reclaimed gas may be used to refill."
+    },
+    {
+      "propositionId": "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+      "inputSha256": "bc21646bb1ab519c6ffd7e8b97f25e1986a04a829257f738183625b3201c60e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The duty to provide justifying evidence on request is stated but not quoted; the sentence 'In dergelijke gevallen verstrekt de gebruiker ... op verzoek bewijsmateriaal ter rechtvaardiging van het gebruik' is in the cited passage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that sentence as evidence.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bc21646bb1ab519c6ffd7e8b97f25e1986a04a829257f738183625b3201c60e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; a construction or HVAC company is bound only when it acts in the role the record names.",
+        "blind": true
+      },
+      "notes": "Article 13(7) verified; Article 13(6) implementing exemptions cover paragraphs 4 and 5 only. Negative scenario: servicing switchgear with reclaimed SF6 after 2035 is allowed."
+    },
+    {
+      "propositionId": "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+      "inputSha256": "6383021af782890bc7e084f3dbc6b9dc37f1b8c9f20b45848d99dd585bb45e5e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex IV footnote (1) to point 9 treats fixed heat pumps and double-duct air-conditioning equipment as 'split' (category 9); this affects which equipment falls under point 9(b) and is not mentioned. The action also says 'lists ... for restriction' rather than the Article 11(1) prohibition on placing on the market.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention footnote (1) and state the Article 11(1) placing-on-the-market prohibition; name Article 11(1) military, 11(2) ecodesign and 11(5) implementing-act exemptions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Commission Implementing Regulation (EU) 2026/2486"],
+      "attestation": {
+        "propositionSha256": "6383021af782890bc7e084f3dbc6b9dc37f1b8c9f20b45848d99dd585bb45e5e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; a construction or HVAC company is bound only when it acts in the role the record names.",
+        "blind": true
+      },
+      "notes": "Point 9(b) and 1 January 2027 verified. Negative scenario: an air-to-water split system above 12 kW falls under point 9(e)/(f), not 9(b)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

@@ -20,6 +20,49 @@ class LegalIndexTests(unittest.TestCase):
         return dict(id="synthetic", title="Example", authority="LEGISLATION",
                     status="VERIFIED", sha256="a" * 64, **fields)
 
+    def test_batch_passage_rendering_extracts_once_and_matches_single(self):
+        source = self.source()
+        blocks = index.html_blocks("<p>Art. 1. First.</p><p>Art. 2. Second.</p>")
+        ids = [row["id"] for row in index.passages(source, blocks)]
+        self.assertEqual(len(ids), 2)
+        with patch.object(index, "manifest", return_value=[source]), \
+                patch.object(index, "load_source", return_value=(blocks, None, None)) as load:
+            batch = index.render_passages(None, source["id"], ids)
+            self.assertEqual(load.call_count, 1)
+            for pid in ids:
+                self.assertEqual(batch[pid], index.render_passages(None, source["id"], [pid])[pid])
+            with self.assertRaisesRegex(ValueError, "passage not found"):
+                index.render_passages(None, source["id"], [ids[0], "p-" + "0" * 24])
+            with self.assertRaises(ValueError):
+                index.render_passages(None, source["id"], [ids[0], ids[0]])
+
+    def test_topics_use_exact_source_tokens(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            (root / "docs").mkdir()
+            ident = "REG-" + "a" * 36
+            (root / "docs/regulations-details.md").write_text(
+                f"## {ident}\n**Example**\n(act) act-2025 prefix-act act-2025-x éacté ACT\n",
+                encoding="utf-8")
+            topics, links = index.topics_for(root, [{"id": "act"}, {"id": "act-2025"}, {"id": "missing"}])
+            self.assertEqual(topics[ident], ("Example", ["act", "act-2025"]))
+            self.assertEqual(links["act"], [ident])
+            self.assertNotIn("missing", links)
+
+    def test_ordered_load_preserves_all_results_and_propagates_failures(self):
+        sources = list(range(20))
+        with patch.object(index, "WORKERS", 2), patch.object(index, "load_source",
+                side_effect=lambda root, source: source * 2):
+            self.assertEqual(list(index.ordered_load(None, sources)), [s * 2 for s in sources])
+            self.assertEqual(list(index.ordered_load(None, [])), [])
+        def fail(root, source):
+            if source == 3:
+                raise ValueError("synthetic extraction failure")
+            return source
+        with patch.object(index, "WORKERS", 2), patch.object(index, "load_source", side_effect=fail):
+            with self.assertRaisesRegex(ValueError, "synthetic extraction failure"):
+                list(index.ordered_load(None, sources))
+
     def test_per_source_passages_roundtrip_and_stale_file(self):
         with tempfile.TemporaryDirectory() as temp:
             out = pathlib.Path(temp)
@@ -214,6 +257,38 @@ class LegalIndexTests(unittest.TestCase):
         self.assertNotIn("<script>", index.md("<script>"))
         missing = dict(self.source(), sha256=None)
         self.assertEqual(index.load_source(pathlib.Path("."), missing)[2], "NO_COPY")
+
+
+    def test_extraction_cache_returns_the_same_blocks_and_recovers_from_a_bad_entry(self):
+        raw = "ART. 1. Eerste regel.\nTweede regel.\n".encode()
+        digest = index.sha(raw)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(index, "CACHE", pathlib.Path(tmp)):
+            fresh = index.extract(pathlib.Path("s.txt"), raw)
+            self.assertEqual(index.cached_extract(pathlib.Path("s.txt"), raw, digest), fresh)
+            (entry,) = pathlib.Path(tmp).glob("extract-*.json.gz")
+            with patch.object(index, "extract", side_effect=AssertionError("not cached")):
+                self.assertEqual(index.cached_extract(pathlib.Path("s.txt"), raw, digest), fresh)
+            entry.write_bytes(b"not gzip")
+            self.assertEqual(index.cached_extract(pathlib.Path("s.txt"), raw, digest), fresh)
+            with patch.object(index, "extractor_digest", return_value="other code"), \
+                    patch.object(index, "extract", return_value=([], ["recomputed"])):
+                self.assertEqual(index.cached_extract(pathlib.Path("s.txt"), raw, digest), ([], ["recomputed"]))
+
+
+    def test_extraction_cache_skips_unencodable_text_and_prunes_other_extractor_versions(self):
+        raw = "ART. 1. Regel.\n".encode()
+        surrogate = ([index.Block("tekst \ud800", "JSON /Tekst block 1")], [])
+        with tempfile.TemporaryDirectory() as tmp, patch.object(index, "CACHE", pathlib.Path(tmp)):
+            with patch.object(index, "extract", return_value=surrogate):
+                self.assertEqual(index.cached_extract(pathlib.Path("s.json"), raw, index.sha(raw)), surrogate)
+            self.assertEqual(list(pathlib.Path(tmp).glob("extract-*")), [])
+            index.cached_extract(pathlib.Path("s.txt"), raw, index.sha(raw))
+            old = pathlib.Path(tmp) / "extract-0000000000000000-old.json.gz"
+            old.write_bytes(b"")
+            (pathlib.Path(tmp) / "pdftotext.txt").write_bytes(b"")
+            self.assertEqual(index.prune_extractions(), 1)
+            self.assertEqual(len(list(pathlib.Path(tmp).glob("extract-*"))), 1)
+            self.assertTrue((pathlib.Path(tmp) / "pdftotext.txt").exists())
 
 
 if __name__ == "__main__":

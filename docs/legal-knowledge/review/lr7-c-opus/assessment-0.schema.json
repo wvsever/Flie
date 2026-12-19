@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/flie/legal-knowledge/quality-assessment-1.0.0.schema.json",
+  "title": "LR7 proposition quality assessment 1.0.0",
+  "description": "Append-only, digest-bound quality assessment (ADR 0061). scripts/legalfactory/quality.py is authoritative; this schema documents the structure. It never changes a proposition, a review result or the readiness gate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "assessmentId",
+    "assessor",
+    "baseCommit",
+    "asOf",
+    "policyVersion",
+    "startedAt",
+    "completedAt",
+    "items"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "assessmentId": {
+      "type": "string",
+      "pattern": "^qa-[a-f0-9]{24}$",
+      "description": "Content hash: quality.assessment_id."
+    },
+    "assessor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "sessionId"],
+      "properties": {
+        "family": { "enum": ["Fable", "Opus", "Sonnet", "Haiku", "GPT-6.2"] },
+        "sessionId": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{4,128}$" },
+        "assignedBy": { "type": "string" }
+      }
+    },
+    "baseCommit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "asOf": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "policyVersion": { "type": "string" },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "completedAt": { "type": "string", "format": "date-time" },
+    "notes": { "type": "string" },
+    "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/item" } }
+  },
+  "$defs": {
+    "ids": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "judgement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "rationale"],
+      "properties": {
+        "value": { "type": "string" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidenceIds": { "$ref": "#/$defs/ids" },
+        "passageIds": { "$ref": "#/$defs/ids" },
+        "missingSources": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "propositionId",
+        "propositionSha256",
+        "digestVersion",
+        "dependencyDigests",
+        "dimensions",
+        "remediation",
+        "passages"
+      ],
+      "properties": {
+        "propositionId": { "type": "string", "pattern": "^lk-[a-f0-9-]{36}$" },
+        "propositionSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "digestVersion": { "const": "2" },
+        "dependencyDigests": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        },
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "correctness": { "$ref": "#/$defs/judgement" },
+            "contextCompleteness": { "$ref": "#/$defs/judgement" },
+            "evidenceCompleteness": { "$ref": "#/$defs/judgement" },
+            "legalForce": { "$ref": "#/$defs/judgement" },
+            "applicability": { "$ref": "#/$defs/judgement" },
+            "atomicity": { "$ref": "#/$defs/judgement" },
+            "uniqueness": { "$ref": "#/$defs/judgement" },
+            "logicalCompleteness": { "$ref": "#/$defs/judgement" },
+            "productRelevance": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/judgement" }
+            }
+          }
+        },
+        "canonicalId": { "type": "string" },
+        "adjudicates": {
+          "description": "An independent later session resolving a conflict between at least two assessments of two other sessions; it replaces their values only for the keys this item states.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["assessmentIds", "rationale"],
+          "properties": {
+            "assessmentIds": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "pattern": "^qa-[a-f0-9]{24}$" }
+            },
+            "rationale": { "type": "string", "minLength": 1 }
+          }
+        },
+        "remediation": {
+          "enum": [
+            "NONE",
+            "CORRECTION",
+            "FULL_CONTEXT_REVIEW",
+            "SOURCE_ACQUISITION",
+            "HISTORICAL_VERIFICATION",
+            "SEMANTIC_MERGE",
+            "CONTEXT_CLASSIFICATION",
+            "EXCLUDE",
+            "DECISION_REASSESSMENT",
+            "NEEDS_HUMAN"
+          ]
+        },
+        "passages": { "$ref": "#/$defs/ids" },
+        "rejection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["category", "rationale"],
+          "properties": {
+            "category": {
+              "enum": [
+                "OUTSIDE_PRODUCT_SCOPE",
+                "ACTOR_OUTSIDE_DOMAIN",
+                "HISTORICAL_ONLY",
+                "NON_SUBSTANTIVE",
+                "INCORRECT_INTERPRETATION",
+                "EVIDENCE_DEFECT",
+                "DUPLICATE",
+                "COMPOUND",
+                "UNKNOWN"
+              ]
+            },
+            "rationale": { "type": "string", "minLength": 1 }
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "code", "severity", "path", "explanation"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^f[1-9][0-9]*$" },
+              "code": { "type": "string" },
+              "subcode": { "type": "string" },
+              "severity": { "enum": ["CRITICAL", "MAJOR", "MINOR", "INFO"] },
+              "path": { "type": "string", "pattern": "^/" },
+              "explanation": { "type": "string", "minLength": 1 },
+              "evidenceIds": { "$ref": "#/$defs/ids" },
+              "missingSource": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

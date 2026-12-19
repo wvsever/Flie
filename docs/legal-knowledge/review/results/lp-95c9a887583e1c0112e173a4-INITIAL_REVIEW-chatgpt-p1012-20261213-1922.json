@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-95c9a887583e1c0112e173a4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1012-20261213-1922"
+  },
+  "baseCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+  "startedAt": "2026-12-14T08:41:00Z",
+  "completedAt": "2026-12-14T08:43:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+    "lk-69297d33-c7b2-4397-a554-7641c3d4e5f6",
+    "lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954",
+    "lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302",
+    "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+    "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+      "inputSha256": "69e13eed1a451f8884c61559a62e2ed031f5f0791e63fc1ed2db597854381884",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The exact quote confines the delegation to application of calculation methods in annexes V–XIII; the actor/action alone omits this qualifier.",
+          "proposedCorrection": "Add an evidence-bound condition for the calculation-method context and distinguish reporter requirements under §9.1.32/2 from contractor requirements under art. 9.1.32/1. This is a discretionary ministerial power, not a standalone certification mandate.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-306f98a9b89c289a9f38de43",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Reporter-specific power"
+        },
+        {
+          "passageId": "p-b6510ac1d79bfd4a053b6b23",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Distinct contractor-specific power"
+        }
+      ],
+      "unreadSources": [
+        "Implementing quality-control decisions and annexes not exhaustively examined."
+      ],
+      "notes": "Current Codex art. 9.1.32/2 agrees with archive. Negative example: ordinary contractor outside reporter role is not subject to this specific delegated power as reporter. Contextual/indirect construction relevance.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"]
+    },
+    {
+      "propositionId": "lk-69297d33-c7b2-4397-a554-7641c3d4e5f6",
+      "inputSha256": "39e6552989eb54442812443899853d7bd8d67987b8885849c9c34bf216c31aeb",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The 2013 trigger concerns notification or permit application for newly erected offices and schools of public organisations, not construction commencement or all public buildings. Section 1 gives the 2014 general trigger and legacy amount; later EPN cohorts require separate treatment.",
+          "proposedCorrection": "Express the exact trigger in structured conditions and timing; link the legacy paragraph 1 requirement separately from subsequent EPN cohorts; retain historical applicability and verify the authentic historical text.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The referenced paragraph 1 obligation and eligible systems in art. 9.1.12/2 are not linked; the amended EPN threshold proposition is not by itself a complete legacy office/school requirement.",
+          "proposedCorrection": "Locate or create the correct legacy prerequisite; use an unresolved reference if no matching record exists.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69297d33c7b22397b5547641",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact public organisation trigger"
+        },
+        {
+          "passageId": "p-423535d35efda6188f7b01cc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "General 2014 threshold and subsequent EPN cohorts"
+        },
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Separate early E-level tightening trigger, not same obligation"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2012/2013 amending publication and historical permit transitions not independently read."
+      ],
+      "notes": "Current Codex 1019755 art. 9.1.12/3 §2 retains wording; non-trigger example: private school or public building with another function is not within this special early trigger. Conditional construction relevance.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"]
+    },
+    {
+      "propositionId": "lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954",
+      "inputSha256": "e1588f85191d3f401036ff59f83b6e3839f3eda85bc7a0e1e122a6bbaf037b90",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Correct delegated specification, but the implementing instrument is not identified beyond a generic limitation. VEKA identifies the ministerial decision of 28 December 2018 and a non-exhaustive list; the actual implementing provision must be located in the binding text, not inferred from guidance.",
+          "proposedCorrection": "Add a first-class implementing-instrument reference and scope as a contextual enabling provision; keep actual document duties separate. Explicitly distinguish minister's specification role from reporter's submission duty.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-178946586d0394fad5f95734",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact §2 delegation"
+        },
+        {
+          "passageId": "p-4ec5adbee88f494fa282b8ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Distinct §1 municipal data rules"
+        }
+      ],
+      "unreadSources": [
+        "Exact applicable implementing article/annex in MB 28 December 2018, including later changes, not fully resolved."
+      ],
+      "notes": "Current Codex art. 9.1.32 §2 and VEKA Stavingsstukken/Opladen guidance; guidance is not substituted for law. Ordinary contractor is not the EPB reporter solely by being contractor. Indirect construction relevance.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"]
+    },
+    {
+      "propositionId": "lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302",
+      "inputSha256": "9e998095356e1597d0c2d1cd78719c1a0cc8c558abc7e8186d9bebcb1d926143",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 9.1.11 §3 and §3/1 specify different exemptions. The current record's scope is not self-contained: §3 refers to §1 as written, while §3/1 explicitly concerns new EPN units and applications from 2017, with industrial or non-residential agricultural location and a distinct denominator. The generic title and action risk applying §3 to modern EPN units.",
+          "proposedCorrection": "State the exact §3 scope and unresolved §1 cross-reference; separate and link §3/1 as applicable, preserving distinct denominators and permit cohort. Neither exemption is a blanket EPB exemption.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Both §3 and §3/1 read"
+        },
+        {
+          "passageId": "p-21aeef9c97b6f61d83299a37",
+          "outcome": "CONTEXT_ONLY",
+          "note": "EPN/public organisation context"
+        },
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Separate tightening consequences"
+        }
+      ],
+      "unreadSources": [
+        "Historical amendment establishing §3 and original transition between office and EPN classification not independently retrieved."
+      ],
+      "notes": "Current Codex art. 9.1.11 §§3 and 3/1 compared; negative example: exactly 800 m³ fails the strict statutory less-than threshold; 40% is inclusive under these exemptions. Distinguish EPB unit grouping rules from E-level exemption.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"]
+    },
+    {
+      "propositionId": "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+      "inputSha256": "1f727a63573c71eed61cc61a08d1c58b8962f8883be30c5d419be4ae8f646341",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception correctly states the whole-dwelling calculation, but omits the linked consequence in art. 9.1.17 §3: the joint E-level must comply with §1 of that article, not the new-build target for the added volume.",
+          "proposedCorrection": "Link the IER target provision with the applicable permit cohort. Keep ordinary extension calculation and the single-dwelling IER exception distinct. Make the actor the EPB calculation/reporting role with appropriate legal evidence.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The source explicitly allows prior demolition, which is not stated in the current condition.",
+          "proposedCorrection": "Clarify that the rule covers extensions with or without prior demolition.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73851119b8901827a81f2cb6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Both §6 paragraphs"
+        },
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Adjacent E-level conditions"
+        }
+      ],
+      "unreadSources": [
+        "Full permit-date applicability and all general EPB exclusions/annex calculation dependencies not resolved."
+      ],
+      "notes": "Current Codex art. 9.1.11 §6 and art. 9.1.17 §3, and VEKA IER guidance compared. Negative example: addition of exactly 800 m³ and no added dwelling does not trigger first paragraph on volume alone. Direct design relevance.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"]
+    },
+    {
+      "propositionId": "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+      "inputSha256": "ec36bf8d6230d80ff9e932852adbe7b06636191acc4dd103780038acfa521aff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Articles 9.1.23 and 9.1.24 expressly derogate from art. 9.1.15 for existing, non-rebuilt parts of protected or inventoried heritage. The blanket condition 'renovation of a building' loses material exemptions.",
+          "proposedCorrection": "Record the protected-monument/landscape rule for renewed and post-insulated parts other than roofs and floors, conditional roof/floor derogation, and inventoried heritage rule for visible facade parts. Cite the applicable versions; link existing exception records where present.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The ordinary-renovation provision can be displaced by art. 9.1.17 (IER) and two discretionary VEKA routes stated in the same article. General EPB scope/exclusions are not specified.",
+          "proposedCorrection": "Limit the default rule to EPB-covered ordinary renovation and link IER, discretionary motivated-request routes and general EPB exclusions. Do not equate any renovation with EPB scope.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Annex VII is the operative component-specific table; no structured dependency or date cohort is recorded.",
+          "proposedCorrection": "Bind applicable Annex VII and identify table/permit version before evaluating numeric compliance.",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-934b696d12b08179bd6f16da",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Ordinary renovation, including two discretionary IER routes"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Protected heritage derogations"
+        },
+        {
+          "passageId": "p-8e9d81d8ca86855053b497fa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inventoried heritage facade exemption"
+        }
+      ],
+      "unreadSources": [
+        "Annex VII complete dated tables not read; general exemption and authentic amending publication comparison not exhaustive."
+      ],
+      "notes": "Current Codex arts. 9.1.15, 9.1.17, 9.1.20–24 reviewed on targeted points. Non-trigger example: an existing non-rebuilt protected monument wall renewed under art. 9.1.23 is not subject to the ordinary maximum U/minimum R requirement. Direct construction relevance.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0c5592085995272b0d6a09617e57d096a9cf1884",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 25.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0c5592085995272b0d6a09617e57d096a9cf1884",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.3
+    }
+  ],
+  "notes": "Targeted non-passing review of six unchanged claimed digests. Archived blind bundle and relevant context excerpts, original archived article versions (previously retrieved in this session), current official Codex 1019755 and VEKA guidance compared. Not an exhaustive reading of every linked instrument or a blind PASS attestation; unread sources explicitly recorded. Prior author's corrections in #261 are not reviewed here. No proposition edits or formal approvals."
+}

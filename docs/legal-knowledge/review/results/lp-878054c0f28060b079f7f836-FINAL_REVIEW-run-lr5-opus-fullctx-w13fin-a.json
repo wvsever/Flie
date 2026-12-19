@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-878054c0f28060b079f7f836",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w13fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fdebb9d5696b191918edd76ce66ad16fd977a794",
+  "startedAt": "2026-12-15T21:58:14Z",
+  "completedAt": "2026-12-15T21:59:34Z",
+  "assigned": ["lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd"],
+  "items": [
+    {
+      "propositionId": "lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd",
+      "inputSha256": "02b00e9a8df7990a9ae5825ca603733c3cc674767510f86ab467c4a1ac3aaa04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ece70ab99569aedae306df63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf05d542fc380a6c0278a3ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddac79f3e0d35030fcc88b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbd65c389457370263d6b869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-704ad14f90013fc9041292c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9373eed659b2de95b7ed0bdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f62e14a21f716067c3ed15c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any royal decree under art. 19, third paragraph, of the Act of 24 July 1987 dividing obligations between user and agency (not archived; the record already states this limitation)"
+      ],
+      "attestation": {
+        "propositionSha256": "02b00e9a8df7990a9ae5825ca603733c3cc674767510f86ab467c4a1ac3aaa04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that uses agency workers on temporary or mobile construction sites with works of EUR 500,000 or more excluding VAT (Welfare at Work Act arts. 31bis, 31octies).",
+        "blind": true
+      },
+      "notes": "Correction verified: the online-application derogation (art. 31sexies, par. 2, last paragraph, Programme Act 30 May 2026 art. 127, 3deg, in force 1 January 2027 by RD 16 September 2026 art. 8, which covers title 6 chapter 1 = arts. 124-131) lifts only the delivery of the registration means; art. 31quinquies, third paragraph (2027 wording art. 126, 2deg; earlier wording Act 8 December 2013 art. 10) still binds each contractor and subcontractor, and whether an agency worker enters on the user's order is correctly left unknown. Checked 31sexies par. 3 (repealed; off-site registration), RD 11 February 2014 arts. 12-17 and the RD 16 September 2026 amendments: no provision on agency workers changes the rule. Quotes match the archived texts; RSZ statements are labelled guidance and the law is stated as the binding basis. No new error found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 7.5,
+      "detail": "run once by the orchestrator at fdebb9d5696b191918edd76ce66ad16fd977a794 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.4,
+      "detail": "run once by the orchestrator at fdebb9d5696b191918edd76ce66ad16fd977a794 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

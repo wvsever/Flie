@@ -1,0 +1,589 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-964ff8e97a0121028c5fba6f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1013-20261213-1922"
+  },
+  "baseCommit": "79f3e181bd9aa7d0ec6aaecf41337a15da0f1ab9",
+  "startedAt": "2026-12-15T13:29:00Z",
+  "completedAt": "2026-12-15T13:31:31Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-0080b41b-efcd-4abf-8aee-7cfc59376363",
+    "lk-4939c8cb-ef7e-4a1a-ab9c-9e4bd3493afc",
+    "lk-53257efd-24ee-4647-9187-ab1e0e079126",
+    "lk-570153cb-6230-44ab-94e7-357d9dad9bc7",
+    "lk-659c91ba-7b99-45c0-8542-dfbccbadc6de",
+    "lk-6aad5cfe-c328-452b-b01b-45a5b74d7aad",
+    "lk-7258998c-f45c-4a8e-94a5-e59327d5d20b",
+    "lk-796c6e3b-a826-48a0-b39c-d79d26eb6bb1",
+    "lk-846bf55e-1991-4447-a182-a66c401ab638",
+    "lk-86e2ecba-7e51-42ab-8453-47ee1dc6c44a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0080b41b-efcd-4abf-8aee-7cfc59376363",
+      "inputSha256": "d6b18bbe3ca6c7a83d2796abeb3a6992cc75905d736eee0fd5edefdae0c6936d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The prohibition correctly binds the project start-date boundary and certificate beneficiary, but the decisive legal status 'undertaking in difficulty' is unbound to the actual criteria in Energiedecreet article 1.1.3, 93°/1. Loss-making alone or a contractor's financial position does not establish this status. The existing limitation expressly records this gap.",
+          "proposedCorrection": "Bind the applicable version of the higher-level statutory definition, including alternative tests for capital losses, insolvency, rescue/restructuring support and the cumulative non-SME ratio tests. Preserve the correct 2020 project boundary and beneficiary distinction.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73e8e46e11c177dc7d3e54b6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§5 filing restriction"
+        },
+        {
+          "passageId": "p-374f6cc4ad1defdd99195159",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Expertise dossier procedure"
+        },
+        {
+          "passageId": "p-1de5fa48c4eec2ea16d5d680",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Standard dossier scope"
+        }
+      ],
+      "unreadSources": [
+        "Exact archived passage and version of Energiedecreet article 1.1.3, 93°/1 not yet bound. Official consolidated text verified at https://codex.vlaanderen.be/portals/codex/documenten/1018092.html; authentic amendment history not exhaustively examined."
+      ],
+      "notes": "Not blind to prior improvement note embedded in record. No assertion that a particular enterprise is in difficulty. Conditional construction relevance for certificate beneficiaries, not an unrelated contractor.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d6b18bbe3ca6c7a83d2796abeb3a6992cc75905d736eee0fd5edefdae0c6936d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4939c8cb-ef7e-4a1a-ab9c-9e4bd3493afc",
+      "inputSha256": "c4a88d1e9c99033bf07e6f347c565094806d27a54b866628531efefd53f4e141",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4835b92e9bf7c8e84d87aed",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§1 exact exclusions"
+        },
+        {
+          "passageId": "p-344d35f5eda7649752b7b69d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§2 seller's central database registration"
+        },
+        {
+          "passageId": "p-b87404fa239ec3b3e87de3d1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§3 transfer mechanics"
+        },
+        {
+          "passageId": "p-a605ad0b784514b91bfe867f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§4 market information"
+        }
+      ],
+      "notes": "Official consolidation article 6.2/3.24 confirmed. Free marketability is not exemption from registration or a statement of entitlement to issue guarantees.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c4a88d1e9c99033bf07e6f347c565094806d27a54b866628531efefd53f4e141",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Narrow marketability classification for holders of guarantees of origin in the Flemish scheme. All three exclusion categories are explicit; separate sale registration and portfolio transfer provisions remain applicable. Contextual relevance for contractors unless trading guarantees.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-53257efd-24ee-4647-9187-ab1e0e079126",
+      "inputSha256": "1d5f3743e16489c2e22883069f7d3e5c129fd01b663803eccb674b2d7a75f4b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2babd7d09e8cf263c577e506",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Article 6.2.6 first paragraph 1° and surrounding duties"
+        },
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 6.2.3 quality, location and inspection conditions"
+        }
+      ],
+      "notes": "Narrow first-paragraph 1° duty is correctly expressed. Other changes in 2°–4°, potential withdrawal, inspection, suspension and appeal are distinct obligations or consequences; this proposition does not purport to exhaust them. Official consolidation confirmed.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1d5f3743e16489c2e22883069f7d3e5c129fd01b663803eccb674b2d7a75f4b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Certificate beneficiary must immediately notify VEKA of changes potentially affecting eligibility under article 6.2.3; no need to wait for actual loss of entitlement. Conditional relevance for cogeneration certificate beneficiaries.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-570153cb-6230-44ab-94e7-357d9dad9bc7",
+      "inputSha256": "7a14897bd9f5fdf855e91905742f9bdf8d29dce96a0ee32584578c4ff215bdc6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 9.2.10 permits a valid EPC at construction covering the whole building/unit to satisfy article 9.2.9 obligations. The unconditional EPC-NR assertion can require an unnecessary second certificate.",
+          "proposedCorrection": "Bind the alternative certificate and its exact conditions. Reconcile the existing exception proposition lk-c8fc7cc6-3b58-4232-8088-fde52a529511; do not extend the exception to any valid certificate.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The statutory definition of letting in article 1.1.1 §2, 103°, b) covers ordinary leases longer than two months, commercial leases, immovable leasing and concessions. It does not impose the two-month threshold on all categories. Article 9.2.10/1 delegates commencement by building type.",
+          "proposedCorrection": "Bind the applicable statutory rental definition and ministerially determined commencement by type; distinguish ordinary short rental from other contract categories. Verify applicable certificate type implementation rather than assume one certificate for every building.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 9.2.9 requires availability at first advertising or, absent advertising, before concluding the new lease; presentation upon candidate request and copy at contract formation are distinct duties.",
+          "proposedCorrection": "Add availability timing, and preserve separate presentation/copy obligations; investigate common-parts EPC under article 9.2.5/3 for apartment units.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Full article and distinct availability, presentation and copy duties"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Alternative certificate"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Delegated commencement"
+        },
+        {
+          "passageId": "p-f336fbbfbc91a41880442467",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Common-parts certificate"
+        }
+      ],
+      "unreadSources": [
+        "Exact archived definition passage/version and ministerial commencement/type rules not independently bound. Official current definition checked; do not infer a future version or an individual obligation."
+      ],
+      "notes": "High practical conditional relevance for property owners and developers, not ordinary contractors. Official consolidated article 9.2.9 and 9.2.10 verified.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7a14897bd9f5fdf855e91905742f9bdf8d29dce96a0ee32584578c4ff215bdc6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-659c91ba-7b99-45c0-8542-dfbccbadc6de",
+      "inputSha256": "a1726a96c6eb093239309d5c25ec8dc02a08da2150ef6a803d56ae4fff36f820",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-699d0fa4901312a54e95c50f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Whole article; first paragraph data retention and availability; second paragraph annual registration"
+        },
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Separate continuous EPC duty and exemptions"
+        }
+      ],
+      "notes": "The record correctly states the first paragraph. Annual web registration for renewable share under second paragraph, appointment of an expert and ministerial methods are distinct duties, not part of this narrow claim. No claim that every building requires metering under all circumstances. Official consolidation confirmed.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a1726a96c6eb093239309d5c25ec8dc02a08da2150ef6a803d56ae4fff36f820",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Owner, real-right holder or user in the non-residential EPC regime must retain meter data needed for preparation and supply these and energy-score data to the type D energy expert. Direct conditional relevance to building owners/operators.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6aad5cfe-c328-452b-b01b-45a5b74d7aad",
+      "inputSha256": "ef03e08e6baeed6cf5f1225d0a0dba20718039a5c72cf9cdd7130d6864e0b216",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 9.2.5 permits both a valid whole-building/unit EPC at construction and, from the archived 2026 version, valid small/non-residential EPC covering the residential unit on a site with at least one non-residential unit. The proposition states an unconditional residential EPC type requirement.",
+          "proposedCorrection": "Add both alternatives with exact coverage, site and ministerial parts conditions; reconcile related residential rental correction.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 9.2.5/0 expressly excludes declarative authentic deeds and specified corporate split/merger/takeover cases from article 9.2.3/1 §1 first paragraph; the additional co-owner transfer cases have their own conditions.",
+          "proposedCorrection": "Bind the statutory exemptions to their exact transaction scope; do not equate any transfer of a real right with transfer of full ownership or extend §1 exemption automatically to all deed duties.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "Certificate must be available at first advertising or before private deed, or before authentic deed if no private deed. No availability deadline is encoded.",
+          "proposedCorrection": "Add exact alternatives and distinguish presentation and transfer duties from mere availability.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50c960768fc6ef558498d9b7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§1 full availability and transfer obligations"
+        },
+        {
+          "passageId": "p-5705be721ee0dc3def9ce6d8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§2 separate private deed duty"
+        },
+        {
+          "passageId": "p-c62e28dd6bb17c1b256a90fc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Both alternative certificates"
+        },
+        {
+          "passageId": "p-b6093259f681a8528336ec55",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Exemptions for specific transactions"
+        },
+        {
+          "passageId": "p-f336fbbfbc91a41880442467",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Common-parts EPC context"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial certificate-parts rules not independently verified; no actual transaction classification."
+      ],
+      "notes": "Conditional high construction relevance for residential real estate development and real rights. Official consolidation confirmed.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ef03e08e6baeed6cf5f1225d0a0dba20718039a5c72cf9cdd7130d6864e0b216",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7258998c-f45c-4a8e-94a5-e59327d5d20b",
+      "inputSha256": "a286f46eb15190f811a0f3d4c5fd474c52ac5c615a90e3fdaafdf45ae0a4fdcd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6335e5fb2627cd1a69946534",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Complete article, notification, conjunctive exception and distinct network operator duty"
+        },
+        {
+          "passageId": "p-f95007a6ebb61a4c924a33ae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Commissioning definition under chapter XIII"
+        }
+      ],
+      "notes": "Separate operator digital-meter installation duty under article 3.1.52/1 and commissioning definition do not change the specified notification exception. Does not waive electrical safety requirements or authorize a specific installation. Official consolidation confirmed.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a286f46eb15190f811a0f3d4c5fd474c52ac5c615a90e3fdaafdf45ae0a4fdcd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Network user connecting plug-in solar panels must notify the distribution operator within 30 days, except if a digital meter already exists at the access point AND power is limited to 800 W. The exception includes exactly 800 W, not 800 W or a meter in isolation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-796c6e3b-a826-48a0-b39c-d79d26eb6bb1",
+      "inputSha256": "992d21b441df074f3e242320dbcbcf6f729ddc819d2e0d7ec536ea6a4fd5f1e9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The 45°C threshold and notification/permit cohort are correct, but the second paragraph requires design supply temperature to be determined under Annexes V and VI. A measured operating temperature is not the legally defined design metric. The record does not bind that method.",
+          "proposedCorrection": "Bind the complete statutory design-temperature sentence and the applicable Annex V/VI method; distinguish design from actual operating temperature, and require the precise permit application or notification date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 9.1.11 §5 sets a distinct E-level tightening of 15% for noncompliance with the design-temperature duty, or 30% if the specified renewable-energy conditions also fail; the standalone threshold must not be used to infer overall EPB outcome.",
+          "proposedCorrection": "Link the related E-level rule and chapter scope, preserving the distinct legal consequences and any general exemptions. Do not equate the separate 130% installation-efficiency rule with this temperature limit.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Article 9.1.12/4, full second paragraph and distinct first/third paragraphs"
+        },
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 9.1.11 context, E-level tightening"
+        },
+        {
+          "passageId": "p-35a41aeef010376e9193425a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Distinct S-level alternative"
+        }
+      ],
+      "unreadSources": [
+        "Annex V/VI technical computation provisions not exhaustively read or bound; precise technical compliance cannot be certified."
+      ],
+      "notes": "Direct construction relevance for applicable new EPW/EPN design. Official consolidation confirms threshold and calculation references.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "992d21b441df074f3e242320dbcbcf6f729ddc819d2e0d7ec536ea6a4fd5f1e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-846bf55e-1991-4447-a182-a66c401ab638",
+      "inputSha256": "7b8807d9ac65819ea138675dec973db54797d979fe8c20f7d5d1e42d55fe8ef9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 9.2.10 expressly allows a valid EPC at construction covering the whole building/unit to satisfy the private deed obligation under article 9.2.8/1 §2. The current record could wrongly require an EPC NR specifically.",
+          "proposedCorrection": "Add the alternative EPC and exact coverage/validity conditions and link the existing exception where valid.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 9.2.10/0 exempts certain declarative authentic deeds and corporate restructuring from §1 first paragraph only. This record concerns §2 private deed disclosure whether a certificate exists, not a duty to obtain a certificate or a blanket exemption from disclosure.",
+          "proposedCorrection": "Clarify the distinction between certificate-holding obligation and private deed disclosure; do not expand §1 derogation into automatic §2 exemption. Keep authentic-deed reporting separate.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10b543eb2f4ecf0c07a452cf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§2 private deed statement"
+        },
+        {
+          "passageId": "p-b8eba2b4a4bbfa5b893cef2d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§1 distinct possession and transfer"
+        },
+        {
+          "passageId": "p-25e85e26cbe9427d4e410880",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§3 authentic deed"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Alternative EPC"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Limited derogations"
+        }
+      ],
+      "unreadSources": [
+        "Specific deed types and corporate restructuring factual classification not independently verified."
+      ],
+      "notes": "Not blind to earlier contextual review of this proposition; no PASS asserted. Conditional relevance for development/real rights deed drafting. Official consolidated text confirmed.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7b8807d9ac65819ea138675dec973db54797d979fe8c20f7d5d1e42d55fe8ef9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-86e2ecba-7e51-42ab-8453-47ee1dc6c44a",
+      "inputSha256": "51c9231955b6eb45e7f5fef8b1100457389fb54e11fa35f02e98fce543ac2661",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The filing deadline concerns the specific Chapter XI investment subsidy call in article 7.11.1 for qualifying solar and wind installations, not every VEKA support application. Generic actor/action with empty conditions lacks this boundary.",
+          "proposedCorrection": "Bind the Chapter XI call reference and project eligibility scope; distinguish the deadline from the complete prescribed electronic application, one-per-installation/connection rules, and support selection/admissibility. Exact opening/closing dates require the applicable call; no generic fixed deadline.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d31a9ffdd1c519ee59434b0c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§1 filing route and deadline"
+        },
+        {
+          "passageId": "p-fceb5029c526cd0302aeb5a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Application content"
+        },
+        {
+          "passageId": "p-d8abfdfbab31553d58e7326e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Specific article 7.11.1 eligibility regime"
+        },
+        {
+          "passageId": "p-677c47f670d676ff4dd30f86",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Later call and connection conditions"
+        }
+      ],
+      "unreadSources": [
+        "Actual call-specific ministerial decision, closing date and detailed technical modalities not verified."
+      ],
+      "notes": "Conditional construction relevance for solar/wind project applicants; ordinary contractors are not automatically applicants. Official consolidation confirmed.",
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "51c9231955b6eb45e7f5fef8b1100457389fb54e11fa35f02e98fce543ac2661",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 92f6a0a54d18627ed884295cdf017bb5c30d7047",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 92f6a0a54d18627ed884295cdf017bb5c30d7047",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.7
+    },
+    {
+      "kind": "OTHER",
+      "command": "Factory validate.proposition fr-381e6c6d-7b6f-4efb-ace4-1cb7ce78c527",
+      "result": "PASS",
+      "detail": "10/10 current digests matched; schema, evidence, graph passed at executor commit 79f3e181bd9aa7d0ec6aaecf41337a15da0f1ab9"
+    }
+  ],
+  "notes": "Ten independent current-digest assessments, four narrow PASS and six CORRECT; official consolidated Energiebesluit (Codex 1019755) and Energiedecreet (1018092) checked on 15 December 2026. Preserve previous results; two records were not blind to earlier contextual notes. No proposition edits or final factory-ready claim. Unread sources recorded and findings routed for remediation."
+}

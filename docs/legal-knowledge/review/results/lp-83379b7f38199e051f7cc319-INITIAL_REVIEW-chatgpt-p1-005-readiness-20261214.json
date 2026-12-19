@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-83379b7f38199e051f7cc319",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-005-readiness-20261214"
+  },
+  "baseCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+  "startedAt": "2026-12-14T14:47:55Z",
+  "completedAt": "2026-12-14T14:51:36Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "assigned": [
+    "lk-c81b7e29-c7b1-48d3-9a2e-b7c1d9a3000a",
+    "lk-d1b3f8e6-a37b-4ce2-9d81-b6c21f3a000b",
+    "lk-f1d8a3c7-a71c-4bd3-9e82-c8d2a7f10004"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c81b7e29-c7b1-48d3-9a2e-b7c1d9a3000a",
+      "inputSha256": "3e69a95dbaf44c93c0a889396e666d3d9c9d811033a0140c4e97d51439ace162",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 9's two dates, Annex I/II gas scope and Member State actor are accurately captured. But it expressly preserves existing extended producer responsibility schemes and refers to financing under Articles 12 and 13 of Directive 2012/19/EU, not every waste-financing arrangement. The new deadline is a Member State duty, not a direct Belgian installer deadline.",
+          "proposedCorrection": "Record the without-prejudice qualification and explicit WEEE Directive Arts 12 and 13 link; separate 11 March 2024 equipment-placement cohort from the 31 December 2027 Member State financing deadline. Retain contextual status, verify Belgian implementing measures independently; no general construction obligation.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f3487d3d62031ab0afd03a52",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Full Article 9: pre-existing EPR schemes preserved, covered WEEE financing, two dates, separate notification of measures."
+        }
+      ],
+      "unreadSources": [
+        "Full Directive 2012/19/EU Articles 12-13 and Belgian implementing measures have not been independently verified in this targeted review. No national applicability conclusion."
+      ],
+      "notes": "Legally substantially accurate within the institutional scope; no material legal error established. Contextual relevance for Belgian construction equipment producers and importers; actual Belgian obligations require separate legal evidence.",
+      "attestation": {
+        "propositionSha256": "3e69a95dbaf44c93c0a889396e666d3d9c9d811033a0140c4e97d51439ace162",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-d1b3f8e6-a37b-4ce2-9d81-b6c21f3a000b",
+      "inputSha256": "31660bf730673128f21cf7be3bea850d60a757e0daa09cb012e8fb63f47b25cc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Annex VII point 3 specifically rounds the aggregate HFC CO2-equivalent reference values and placing-on-market quotas under Articles 16 and 17. The actor and operative action omit that explicit legal boundary. Applying nearest-tonne rounding to ordinary equipment leak-check thresholds or every individual transaction could incorrectly suppress obligations. The index metadata labels this annex passage Art. 20; the actual text is Annex VII point 3.",
+          "proposedCorrection": "State the calculation only for Article 16/17 placing-on-market HFC reference values and quota quantities, rounding the aggregate to nearest tonne of CO2 equivalent. Tie to actual producer/importer quota regime, distinguish equipment charge thresholds and transaction accounting; do not infer rounding for individual charges. Record precise annex locator, not Art. 20.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7b0663cc67e7d822e70d450",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex VII points 2-4 and Annex VIII opening: explicit cumulative quota and reference-value rounding."
+        },
+        {
+          "passageId": "p-65037f2ee55d83843ee7a4fc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art 16(1)-(2): placing-on-market quota and exempt uses."
+        },
+        {
+          "passageId": "p-65d6b850107ef57f44327a77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art 16 remaining provisions and scope."
+        }
+      ],
+      "unreadSources": [
+        "Individual quota allocation decisions, current amendments and detailed portal calculation rules not exhaustively assessed."
+      ],
+      "notes": "Conditional/contextual relevance only when a construction undertaking genuinely participates in quota-regulated HFC trade. Not a general F-gas inventory rounding rule.",
+      "attestation": {
+        "propositionSha256": "31660bf730673128f21cf7be3bea850d60a757e0daa09cb012e8fb63f47b25cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-f1d8a3c7-a71c-4bd3-9e82-c8d2a7f10004",
+      "inputSha256": "62b1944c535d37a19a961532d8f27cda8b67dc0f7447c8f3b5e6a73992c7435b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Article 7(5)'s first subparagraph expressly limits the duty to undertakings producing (including by-product), placing on market, supplying or receiving Annex I section 1 substances intended for Article 16(2) exempt uses. The current actor and condition merely refer circularly to Article 7(5) and cite only the retention sentence, omitting the operative trigger. Ordinary servicing, leak-check, or equipment sale recordkeeping comes from different paragraphs.",
+          "proposedCorrection": "Cite the first subparagraph as additional exact evidence and identify qualifying HFC activity plus exempt-use condition. Specify the as-applicable six record categories (substance/mixture, annual production/import/export/reclamation/destruction, supply/receipt per counterpart, counterparty name/contact, actual annual use, stock on Jan 1 and Dec 31) or narrow the proposition to retention of those defined records. Preserve five-year minimum from production/placing/supply/receipt, authorities/Commission request and separate confidentiality duty. Do not extend Article 7(2)'s database exception to paragraph 5.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b74e06c07974f48e5ea039e4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 7(2)-(5) distinctions and first part of the scope and record contents."
+        },
+        {
+          "passageId": "p-650d8dfae9dcaf59c01ba7ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 7(5) remaining fields, retention, confidentiality; paragraph 6 powers."
+        },
+        {
+          "passageId": "p-65037f2ee55d83843ee7a4fc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 16(2) five exempt use categories."
+        }
+      ],
+      "unreadSources": [
+        "Any implementing act under Article 7(6), later changes to exempt uses and site-specific company facts not exhaustively verified."
+      ],
+      "notes": "Conditional relevance if a construction undertaking performs a qualifying exempt-use HFC transaction; normal HVAC servicing and installation do not establish this trigger.",
+      "attestation": {
+        "propositionSha256": "62b1944c535d37a19a961532d8f27cda8b67dc0f7447c8f3b5e6a73992c7435b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 987ad5b2897aca43aa2312251104ed932557e71b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 987ad5b2897aca43aa2312251104ed932557e71b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.4
+    }
+  ],
+  "notes": "Targeted non-passing review of three unchanged restricted records. Two material scope/actor defects and one minor contextual qualification, not three legally incorrect records. Original and English EUR-Lex primary text cross-check: https://eur-lex.europa.eu/eli/reg/2024/573/oj/eng. No blind/pass or product-specific applicability attestations; known earlier scope rejection not relied upon for legal correctness. The automatic context generator mislabels the Annex VII passage as Article 20, so actual archived text checked."
+}

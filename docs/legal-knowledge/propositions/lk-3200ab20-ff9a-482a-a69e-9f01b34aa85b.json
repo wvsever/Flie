@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3200ab20-ff9a-482a-a69e-9f01b34aa85b",
   "kind": "deadline",
   "title": "A qualified trust service provider that revokes a qualified certificate must record it and publish the revoked status in time and at most within 24 hours of the request, with status information available per certificate at any time, also after expiry; a revoked qualified signature or seal certificate loses validity from revocation and cannot be restored (Regulation (EU) No 910/2014 arts. 24(3)-(4), 28(4) and 38(4))",
@@ -108,7 +108,8 @@
     "Research package rq-086fed9fe7f4196f0ff83a2a7013f631 (arts. 24, 28 and 38).",
     "Sources: Regulation (EU) No 910/2014 (eidas-regulation-910-2014), Dutch text as published in 2014, and the EUR-Lex consolidated Dutch text of 20 May 2024 including Regulation (EU) 2024/1183 (eidas-regulation-910-2014-consolidated-2024-05-20). The passages have no version ID and the registry records no effective dates; amendments after 20 May 2024, implementing acts and the application dates of the 2024 amendments were not verified.",
     "Relevance for Flie: if a company accepts qualified signatures, a signature should be validated against the certificate status at signing time and that validation evidence kept, because status can change later. The original art. 24(2), points d) to j), is in passage p-c9ce22de2f0ed470da00e520 of the 2014 text, which is not cited here; the provider's record-keeping duty in point h) is not part of this proposition.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16: split into lk-0142914c-7d30-4e41-bdcb-b37e22ef2f6d (art. 24(3)-(4) revocation publication within 24 hours and status information), lk-5de542cc-1ea7-4dfc-8964-06f0112365eb (arts. 28(4) and 38(4) loss of validity and no restoration after revocation) and lk-ec5e4306-35c9-4556-a7cd-6a5940ff8edb (arts. 28(5) and 38(5) national temporary suspension, with Code of Economic Law art. XII.33) after two blind Opus initial reviews (run-lr5-opus-w7-0279-a and -b, package lp-0279a1ecb8d8b6cfd8d0f320) found the certificate-status rules wrongly stated as conditions of the provider's duty. This record keeps its text and history; use the successors."
   ],
   "secondOpinions": [
     {
@@ -118,5 +119,14 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the qualified provider's 24-hour revocation duty (art. 24(3)-(4)) with the separate legal status of revoked and suspended qualified certificates (arts. 28(4)-(5), 38(4)-(5)); two blind Opus initial reviews (run-lr5-opus-w7-0279-a and -b, 16 December 2026) required a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-0142914c-7d30-4e41-bdcb-b37e22ef2f6d",
+      "lk-5de542cc-1ea7-4dfc-8964-06f0112365eb",
+      "lk-ec5e4306-35c9-4556-a7cd-6a5940ff8edb"
+    ]
+  }
 }

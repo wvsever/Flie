@@ -1,0 +1,530 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d1ab4a01fa93e00af4833f1a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-fxb-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "20a2278c0f0c7dac8e85f8dc570e918e75cdb304",
+  "startedAt": "2026-12-16T19:58:47Z",
+  "completedAt": "2026-12-16T20:04:50Z",
+  "assigned": [
+    "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5",
+    "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+    "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb",
+    "lk-5f6e1832-311f-4b6f-96d9-50b8e827d823",
+    "lk-de315ef9-8f4d-42a7-9df0-ddb57e4644bb",
+    "lk-a31a7353-7b8d-46e0-b9fc-a2c73f1a2c26",
+    "lk-19a211c0-07b7-41f8-8364-9f1c29a6fb9a",
+    "lk-e99da31f-e1ae-4043-886c-f0a4aed1c71b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5",
+      "inputSha256": "4e2e1960f0389405071a5041fddc3f1eaf3dfe5338432d95562c1e2e89ae591c",
+      "outputSha256": "5b157c69048e8549961220bfdffbbc701354f2f0587c951a0fcf235ece1662e4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus g4-fa f1] The scope condition states chapter 8 only through art. 4.8.1 § 1 (durable bound use, or use not mixing with the soil) and leaves crushing outside it undecided. The same article, § 6 (cited passage p-988c73ae428f0b4152ed934a), provides that recycled aggregates used under chapter 9 of title IV (in or on the soil, art. 4.9.1 § 3) also comply with chapter 8, except subsection 1 of section 4 and arts. 4.8.16-4.8.17. Section 2 (arts. 4.8.2-4.8.3) is not excepted, so the crusher authorisation duties also reach aggregates produced for in-soil use (e.g. backfill crushed from site rubble), the typical construction case. The stated scope boundary is therefore too narrow and would misclassify such crushers as outside or undecided.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend the scope condition: chapter 8 applies under art. 4.8.1 § 1 and, by § 6, also to recycled aggregates used under chapter 9 (in or on the soil), except subsection 1 of section 4 and arts. 4.8.16-4.8.17; section 2 (arts. 4.8.2-4.8.3) is not excepted. Quote § 6 as evidence and drop or reword 'crushing outside that scope is not decided'. Optionally also note § 7 (titles I and III apply unless otherwise provided).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Brudalex art. 4.8.1 (passage p-988c73ae428f0b4152ed934a): § 5 allows temporary worksite use of recycled aggregates meeting sections 4 and 5, and § 6 makes aggregates applied under chapter 9 (in or on the soil) comply with chapter 8 except subsection 1 of section 4 and arts. 4.8.16-4.8.17, so section 2 (arts. 4.8.2-4.8.3) is not excepted. The scope condition now states §§ 1, 5, 6 and 7 with quoted evidence (e6, e7, e8) and no longer leaves crushing for chapter 9 uses undecided; the DEPENDS_ON note on lk-b87d920d now cites § 6.",
+          "resolutionEvidence": ["e2", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus g4-fb f1] Art. 4.8.1 § 6 (same passage p-988c73ae428f0b4152ed934a) makes chapter 8, except subsection 1 of section 4 and arts. 4.8.16-4.8.17, also apply to recycled aggregates used under chapter 9 (in or on the soil); section 2 on crusher authorisations therefore also reaches crushers producing aggregates for chapter 9 uses, so the scope condition quoting only § 1 reads narrower than the chapter.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the scope condition that art. 4.8.1 § 6 extends chapter 8 (including section 2) to recycled aggregates used under chapter 9.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Brudalex art. 4.8.1 (passage p-988c73ae428f0b4152ed934a): § 5 allows temporary worksite use of recycled aggregates meeting sections 4 and 5, and § 6 makes aggregates applied under chapter 9 (in or on the soil) comply with chapter 8 except subsection 1 of section 4 and arts. 4.8.16-4.8.17, so section 2 (arts. 4.8.2-4.8.3) is not excepted. The scope condition now states §§ 1, 5, 6 and 7 with quoted evidence (e6, e7, e8) and no longer leaves crushing for chapter 9 uses undecided; the DEPENDS_ON note on lk-b87d920d now cites § 6.",
+          "resolutionEvidence": ["e2", "e6", "e7", "e8"]
+        }
+      ],
+      "notes": "Final-review findings verified against the archived binding text and resolved in place; no split needed.",
+      "passages": [
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e09bfb412663a20dd55ada",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+      "inputSha256": "506f4df631e69379467e2900a6153bd0991b8ea6907f2978d50124da62050bbc",
+      "outputSha256": "8121efc444bb1e4ea3c003d2f957d5cc01599b31b6dd8a644101b62eb0b0166d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus g4-fa f1] The scope condition states chapter 8 only through art. 4.8.1 § 1 (durable bound use, or use not mixing with the soil) and leaves crushing outside it undecided. The same article, § 6 (cited passage p-988c73ae428f0b4152ed934a), provides that recycled aggregates used under chapter 9 of title IV (in or on the soil, art. 4.9.1 § 3) also comply with chapter 8, except subsection 1 of section 4 and arts. 4.8.16-4.8.17. Section 2 (arts. 4.8.2-4.8.3) is not excepted, so the crusher authorisation duties also reach aggregates produced for in-soil use (e.g. backfill crushed from site rubble), the typical construction case. The stated scope boundary is therefore too narrow and would misclassify such crushers as outside or undecided.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend the scope condition: chapter 8 applies under art. 4.8.1 § 1 and, by § 6, also to recycled aggregates used under chapter 9 (in or on the soil), except subsection 1 of section 4 and arts. 4.8.16-4.8.17; section 2 (arts. 4.8.2-4.8.3) is not excepted. Quote § 6 as evidence and drop or reword 'crushing outside that scope is not decided'. Optionally also note § 7 (titles I and III apply unless otherwise provided).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Brudalex art. 4.8.1 (passage p-988c73ae428f0b4152ed934a): § 5 allows temporary worksite use of recycled aggregates meeting sections 4 and 5, and § 6 makes aggregates applied under chapter 9 (in or on the soil) comply with chapter 8 except subsection 1 of section 4 and arts. 4.8.16-4.8.17, so section 2 (arts. 4.8.2-4.8.3) is not excepted. The scope condition now states §§ 1, 5, 6 and 7 with quoted evidence (e5, e6, e7) and no longer leaves crushing for chapter 9 uses undecided; the DEPENDS_ON note on lk-b87d920d now cites § 6.",
+          "resolutionEvidence": ["e2", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus g4-fb f1] Art. 4.8.1 § 6 (same passage p-988c73ae428f0b4152ed934a) makes chapter 8, except subsection 1 of section 4 and arts. 4.8.16-4.8.17, also apply to recycled aggregates used under chapter 9 (in or on the soil); section 2 on crusher authorisations therefore also reaches crushers producing aggregates for chapter 9 uses, so the scope condition quoting only § 1 reads narrower than the chapter.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the scope condition that art. 4.8.1 § 6 extends chapter 8 (including section 2) to recycled aggregates used under chapter 9.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Brudalex art. 4.8.1 (passage p-988c73ae428f0b4152ed934a): § 5 allows temporary worksite use of recycled aggregates meeting sections 4 and 5, and § 6 makes aggregates applied under chapter 9 (in or on the soil) comply with chapter 8 except subsection 1 of section 4 and arts. 4.8.16-4.8.17, so section 2 (arts. 4.8.2-4.8.3) is not excepted. The scope condition now states §§ 1, 5, 6 and 7 with quoted evidence (e5, e6, e7) and no longer leaves crushing for chapter 9 uses undecided; the DEPENDS_ON note on lk-b87d920d now cites § 6.",
+          "resolutionEvidence": ["e2", "e5", "e6", "e7"]
+        }
+      ],
+      "notes": "Final-review findings verified against the archived binding text and resolved in place; no split needed.",
+      "passages": [
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb",
+      "inputSha256": "86ac24873737e2abcbd028e92ec98eef30fb2a58b7046db58aafa052e7ff409d",
+      "outputSha256": "2d9b2b66fe808a61b62347e4dcb348693888b1e86db0a65218b13b23b07404b8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus g4-fa f1] The scope condition states chapter 8 only through art. 4.8.1 § 1 (durable bound use, or use not mixing with the soil) and leaves crushing outside it undecided. The same article, § 6 (cited passage p-988c73ae428f0b4152ed934a), provides that recycled aggregates used under chapter 9 of title IV (in or on the soil, art. 4.9.1 § 3) also comply with chapter 8, except subsection 1 of section 4 and arts. 4.8.16-4.8.17. Section 2 (arts. 4.8.2-4.8.3) is not excepted, so the crusher authorisation duties also reach aggregates produced for in-soil use (e.g. backfill crushed from site rubble), the typical construction case. The stated scope boundary is therefore too narrow and would misclassify such crushers as outside or undecided.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend the scope condition: chapter 8 applies under art. 4.8.1 § 1 and, by § 6, also to recycled aggregates used under chapter 9 (in or on the soil), except subsection 1 of section 4 and arts. 4.8.16-4.8.17; section 2 (arts. 4.8.2-4.8.3) is not excepted. Quote § 6 as evidence and drop or reword 'crushing outside that scope is not decided'. Optionally also note § 7 (titles I and III apply unless otherwise provided).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Brudalex art. 4.8.1 (passage p-988c73ae428f0b4152ed934a): § 5 allows temporary worksite use of recycled aggregates meeting sections 4 and 5, and § 6 makes aggregates applied under chapter 9 (in or on the soil) comply with chapter 8 except subsection 1 of section 4 and arts. 4.8.16-4.8.17, so section 2 (arts. 4.8.2-4.8.3) is not excepted. The scope condition now states §§ 1, 5, 6 and 7 with quoted evidence (e5, e6, e7) and no longer leaves crushing for chapter 9 uses undecided; the DEPENDS_ON note on lk-b87d920d now cites § 6.",
+          "resolutionEvidence": ["e2", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus g4-fb f1] Art. 4.8.1 § 6 (same passage p-988c73ae428f0b4152ed934a) makes chapter 8, except subsection 1 of section 4 and arts. 4.8.16-4.8.17, also apply to recycled aggregates used under chapter 9 (in or on the soil); section 2 on crusher authorisations therefore also reaches crushers producing aggregates for chapter 9 uses, so the scope condition quoting only § 1 reads narrower than the chapter.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the scope condition that art. 4.8.1 § 6 extends chapter 8 (including section 2) to recycled aggregates used under chapter 9.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Brudalex art. 4.8.1 (passage p-988c73ae428f0b4152ed934a): § 5 allows temporary worksite use of recycled aggregates meeting sections 4 and 5, and § 6 makes aggregates applied under chapter 9 (in or on the soil) comply with chapter 8 except subsection 1 of section 4 and arts. 4.8.16-4.8.17, so section 2 (arts. 4.8.2-4.8.3) is not excepted. The scope condition now states §§ 1, 5, 6 and 7 with quoted evidence (e5, e6, e7) and no longer leaves crushing for chapter 9 uses undecided; the DEPENDS_ON note on lk-b87d920d now cites § 6.",
+          "resolutionEvidence": ["e2", "e5", "e6", "e7"]
+        }
+      ],
+      "notes": "Final-review findings verified against the archived binding text and resolved in place; no split needed.",
+      "passages": [
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-5f6e1832-311f-4b6f-96d9-50b8e827d823",
+      "inputSha256": "e28905546c28cbc6bc25e4d07ccafb2b5199d50004011fd80d25a43dd32a918e",
+      "outputSha256": "9cda74f240444b874b66409345bb7f81cb2638d56e68131ec42e747666c2b035",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus g5-fa f1] The limitation summarises art. 3.1.3 as registration in the Crossroads Bank for Enterprises and no relevant conviction in the last ten years; the archived article also requires establishment under EEA law (legal person) or EEA nationality (natural person) and that the persons concerned are not deprived of civil or political rights, and exempts transporters. The summary is incomplete but sits in a limitation, not in a claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Either list all art. 3.1.3 conditions (EEA establishment or nationality, CBE or trade-register entry, no deprivation of civil or political rights, no final conviction in ten years for an offence affecting professional integrity) or refer to art. 3.1.3 without a partial list.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 3.1.3 in the archived Brudalex (passage p-ffd2d005368bc30435023c4a): transporters excepted; EEA incorporation (legal person) or EEA nationality (natural person); CBE or trade/professional register entry; directors, managers, persons who can bind the company and persons responsible for waste management not deprived of civil or political rights and not finally convicted in the last ten years of an offence affecting professional integrity. The limitation now lists all of them.",
+          "resolutionEvidence": ["p-ffd2d005368bc30435023c4a"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus g5-fb f1] The scope condition states chapter 8 as covering only the durable bound or soil-separated uses of art. 4.8.1 § 1, with no hedge. Art. 4.8.1 extends the chapter: § 5 allows temporary worksite use of recycled aggregates that meet sections 4 and 5, and § 6 provides that recycled aggregates applied under chapter 9 (use in or on the soil) must meet chapter 8 except subsection 1 of section 4 and arts. 4.8.16-4.8.17. Section 2 (arts. 4.8.2-4.8.3) is not excepted. So the art. 4.8.3 form and art. 3.1.3 applicant conditions also reach crusher operators producing aggregates for chapter 9 use, for example a mobile crusher on a worksite producing fill. As written, the record reads as excluding them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Restate the scope condition to include art. 4.8.1 §§ 5-6: chapter 8, including section 2 (arts. 4.8.2-4.8.3), also applies to recycled aggregates for temporary worksite use and, by § 6, to aggregates applied under chapter 9 (in or on the soil). Cite the § 6 sentence of p-988c73ae428f0b4152ed934a. Alternatively, drop the restrictive condition and keep the scope in the DEPENDS_ON target with an explicit note that §§ 5-6 extend it. MINOR, for the same edit: art. 3.1.3 also requires EEA establishment or nationality and that the persons concerned are not deprived of civil or political rights. Complete the limitation's summary or say it is partial.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Brudalex art. 4.8.1 (passage p-988c73ae428f0b4152ed934a): § 5 allows temporary worksite use of recycled aggregates meeting sections 4 and 5, and § 6 makes aggregates applied under chapter 9 (in or on the soil) comply with chapter 8 except subsection 1 of section 4 and arts. 4.8.16-4.8.17, so section 2 (arts. 4.8.2-4.8.3) is not excepted. The scope condition now states §§ 1, 5, 6 and 7 with quoted evidence (e5, e6, e7) and no longer leaves crushing for chapter 9 uses undecided; the DEPENDS_ON note on lk-b87d920d now cites § 6. The same edit completes the art. 3.1.3 summary in the limitations (MINOR part).",
+          "resolutionEvidence": ["e3", "e5", "e6", "e7"]
+        }
+      ],
+      "notes": "Final-review findings verified against the archived binding text and resolved in place; no split needed.",
+      "passages": [
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-de315ef9-8f4d-42a7-9df0-ddb57e4644bb",
+      "inputSha256": "98cf2db02d55a0cb5f563acaf740cfb19bb2a76368cdcb62d01069816f24e81d",
+      "outputSha256": "53ad3c854aa69e30ffc33bfcd96e223f45e808058ffe5392c4f1b101ddd0c84a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus g6-fa f1] VLAREMA art. 5.3.3.5 sits in afdeling 5.3 ('Bepalingen over het beheer van specifieke materialen die geen afvalstof zijn'), whose art. 5.3.1.1 says the section contains the conditions for the use of grondstoffen, and in onderafdeling 5.3.3 'Voorwaarden voor het gebruik van grondstoffen als bouwstoffen' (see art. 5.3.3.1). The rule therefore governs raw materials (grondstoffen, recovered materials with a raw material declaration or recycled aggregates under the unit regulation) used as building materials, not every 'bouwstof' in the sense of art. 1.2.1 § 2, 12°. The record states the duty for any building material and names as actor whoever uses a building material, so it overgeneralises to virgin/primary construction materials. The consequence in art. 5.3.1.2 (if the use conditions are not met the materials are regarded as waste) is also absent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Replace or supplement the condition ''Bouwstof' as defined in 12°' with a quoted condition that the building material is a raw material (grondstof) used as a building material under onderafdeling 5.3.3 (art. 5.3.1.1 / 5.3.3.1); narrow title and actor to the use of raw materials as building materials; optionally note art. 5.3.1.2 (non-compliant use makes the material waste).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified in the archived VLAREMA: art. 5.3.1.1 (version 1191447, from 1 June 2012) limits section 5.3 to conditions for the use of grondstoffen; art. 5.3.3.1 (version 1249632) applies to 'het gebruik van grondstoffen als bouwstoffen'; art. 1.2.1 § 2, 35° defines grondstoffen as by-products or end-of-waste materials. Title, actor and action are narrowed to raw materials used as building materials, a quoted scope condition says primary building materials are outside the article, and art. 5.3.1.2 (version 1191448: non-compliant use makes the materials waste) is added as a condition.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus g6-fb f1] Art. 5.3.3.5 sits in VLAREMA onderafdeling 5.3.3 'Voorwaarden voor het gebruik van grondstoffen als bouwstoffen' within afdeling 5.3, whose scope article 5.3.1.1 (version from 1 June 2012, in force) reads 'Deze afdeling bevat de voorwaarden die moeten zijn vervuld bij het gebruik van grondstoffen'. The rule therefore governs raw materials (grondstoffen, art. 1.2.1 § 2, 35°: by-products or end-of-waste materials under Materialendecreet arts. 36, 37 or 39) used as building material, not every 'bouwstof'. The title, actor and conditions state it for any building material and any user, so a contractor placing virgin (primary) building materials would wrongly be told the rule applies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit title, actor and conditions to raw materials (grondstoffen) used as building material: add a condition citing art. 5.3.1.1 and the onderafdeling 5.3.3 heading (and the grondstof definition, art. 1.2.1 § 2, 35°), e.g. 'A raw material (by-product or end-of-waste material) used as building material must fulfil a construction function ...', and state that primary building materials are outside this article.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREMA: art. 5.3.1.1 (version 1191447, from 1 June 2012) limits section 5.3 to conditions for the use of grondstoffen; art. 5.3.3.1 (version 1249632) applies to 'het gebruik van grondstoffen als bouwstoffen'; art. 1.2.1 § 2, 35° defines grondstoffen as by-products or end-of-waste materials. Title, actor and action are narrowed to raw materials used as building materials, a quoted scope condition says primary building materials are outside the article, and art. 5.3.1.2 (version 1191448: non-compliant use makes the materials waste) is added as a condition.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6"]
+        }
+      ],
+      "notes": "Final-review findings verified against the archived binding text and resolved in place; no split needed.",
+      "passages": [
+        {
+          "passageId": "p-f607fb0027726663b862119b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f66c9b54f33c8add2a385aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1db50ba7883f675d626fc35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf9cab783203a8a1c3a3760d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-a31a7353-7b8d-46e0-b9fc-a2c73f1a2c26",
+      "inputSha256": "5e623a8379426328366d2cb6ceea58305dfd888c9fcceeac97d9a0ad86a2f07f",
+      "outputSha256": "48bfee4f8c1d37ca3c10f518467846f7344573965c144c0c3f939be857974e7b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus g6-fa f1] VLAREMA art. 5.3.3.5 sits in afdeling 5.3 ('Bepalingen over het beheer van specifieke materialen die geen afvalstof zijn'), whose art. 5.3.1.1 says the section contains the conditions for the use of grondstoffen, and in onderafdeling 5.3.3 'Voorwaarden voor het gebruik van grondstoffen als bouwstoffen' (see art. 5.3.3.1). The rule therefore governs raw materials (grondstoffen, recovered materials with a raw material declaration or recycled aggregates under the unit regulation) used as building materials, not every 'bouwstof' in the sense of art. 1.2.1 § 2, 12°. The record states the duty for any building material and names as actor whoever uses a building material, so it overgeneralises to virgin/primary construction materials. The consequence in art. 5.3.1.2 (if the use conditions are not met the materials are regarded as waste) is also absent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition (with a quote of art. 5.3.1.1 and/or the 5.3.3.1 wording as evidence) that the rule applies to raw materials (grondstoffen) used as non-shaped building materials under onderafdeling 5.3.3; narrow the title and actor accordingly ('whoever uses a raw material as a non-shaped building material'); optionally note art. 5.3.1.2 (non-compliant use makes the material waste).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREMA: art. 5.3.1.1 (version 1191447, from 1 June 2012) limits section 5.3 to conditions for the use of grondstoffen; art. 5.3.3.1 (version 1249632) applies to 'het gebruik van grondstoffen als bouwstoffen'; art. 1.2.1 § 2, 35° defines grondstoffen as by-products or end-of-waste materials. Title, actor and action are narrowed to raw materials used as building materials, a quoted scope condition says primary building materials are outside the article, and art. 5.3.1.2 (version 1191448: non-compliant use makes the materials waste) is added as a condition.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus g6-fb f1] Art. 5.3.3.5 sits in VLAREMA onderafdeling 5.3.3 'Voorwaarden voor het gebruik van grondstoffen als bouwstoffen' within afdeling 5.3, whose scope article 5.3.1.1 (version from 1 June 2012, in force) reads 'Deze afdeling bevat de voorwaarden die moeten zijn vervuld bij het gebruik van grondstoffen'. The rule therefore governs raw materials (grondstoffen, art. 1.2.1 § 2, 35°: by-products or end-of-waste materials under Materialendecreet arts. 36, 37 or 39) used as building material, not every 'bouwstof'. The title, actor and conditions state it for any non-shaped building material and any user, so a contractor placing virgin (primary) building materials would wrongly be told the rule applies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition that the non-shaped building material is a raw material (grondstof: by-product or end-of-waste material, art. 1.2.1 § 2, 35°) used as building material under onderafdeling 5.3.3 (scope art. 5.3.1.1), and reword title and actor accordingly; state that primary building materials are outside this article.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREMA: art. 5.3.1.1 (version 1191447, from 1 June 2012) limits section 5.3 to conditions for the use of grondstoffen; art. 5.3.3.1 (version 1249632) applies to 'het gebruik van grondstoffen als bouwstoffen'; art. 1.2.1 § 2, 35° defines grondstoffen as by-products or end-of-waste materials. Title, actor and action are narrowed to raw materials used as building materials, a quoted scope condition says primary building materials are outside the article, and art. 5.3.1.2 (version 1191448: non-compliant use makes the materials waste) is added as a condition.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus g6-fb f2] Art. 1.2.1 § 2, 88° a) speaks of a building material that 'een proefstuk kan omvatten waarvan de afmeting van twee van de drie dimensies groter dan 40 millimeter is'; the condition paraphrases it as the material itself having two of three dimensions above 40 mm.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Paraphrase as 'can contain a test piece with two of its three dimensions larger than 40 mm' (and compressive strength of at least 9.0 N/mm² per the NBN test method), or refer to lk-9790a6e6 for the definition.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Art. 1.2.1 § 2, 88° a) reads 'een proefstuk kan omvatten waarvan de afmeting van twee van de drie dimensies groter dan 40 millimeter is'; the condition now says the material can contain a test piece with two of its three dimensions larger than 40 mm, with the NBN test method for the compressive strength.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "notes": "Final-review findings verified against the archived binding text and resolved in place; no split needed.",
+      "passages": [
+        {
+          "passageId": "p-4ea884d78be7df3cd13ba0d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f66c9b54f33c8add2a385aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1db50ba7883f675d626fc35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf9cab783203a8a1c3a3760d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-19a211c0-07b7-41f8-8364-9f1c29a6fb9a",
+      "inputSha256": "d4ae1434e6b9a08297d06b93fd5f6ef00701e77ffde3979b6b6dc642f94ec172",
+      "outputSha256": "1f9c601b750b9bf97e63acb754789a509f2f8d1e9229e8d32dd6bce10386759b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus g7-fa f1] VLAREMA art. 5.3.3.5 sits in afdeling 5.3 'Bepalingen over het beheer van specifieke materialen die geen afvalstof zijn', onderafdeling 5.3.3 'Voorwaarden voor het gebruik van grondstoffen als bouwstoffen'; art. 5.3.1.1 (p-7f66c9b54f33c8add2a385aa, version 1191447) says 'Deze afdeling bevat de voorwaarden die moeten zijn vervuld bij het gebruik van grondstoffen', and 'grondstoffen' are by-products or end-of-waste materials (art. 1.2.1 § 2, 35°, p-aa31101884c11e8409b33408). The record states the rule for 'building materials' in general and names as actor whoever uses building materials, without this scope limit, so it would wrongly reach primary (virgin) building materials that VLAREMA section 5.3 does not govern. Same issue in the title and action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bound title, actor and action to raw materials (grondstoffen: by-products or end-of-waste materials, including certified recycled aggregates) used as building materials under VLAREMA subsection 5.3.3, e.g. 'Raw materials used as building materials are not eligible for raising ground or backfilling excavations, unless the raw material declaration provides otherwise'; add evidence for art. 5.3.1.1 (p-7f66c9b54f33c8add2a385aa) and state that primary building materials and soil materials are outside this rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREMA: art. 5.3.1.1 (version 1191447, from 1 June 2012) limits section 5.3 to conditions for the use of grondstoffen; art. 5.3.3.1 (version 1249632) applies to 'het gebruik van grondstoffen als bouwstoffen'; art. 1.2.1 § 2, 35° defines grondstoffen as by-products or end-of-waste materials. Title, actor and action are narrowed to raw materials used as building materials, a quoted scope condition says primary building materials are outside the article, and art. 5.3.1.2 (version 1191448: non-compliant use makes the materials waste) is added as a condition.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus g7-fa f2] Unlike § 2, which also accepts the delivery note (afleveringsbon) for recycled aggregates under the unit regulation, § 3 first paragraph names only the raw material declaration as the document that can provide otherwise. The record does not note this difference, which matters for recycled aggregates delivered with a delivery note.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: the exception refers only to the raw material declaration; whether a delivery note under the unit regulation can derogate is not stated in § 3 and is not concluded here.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: § 2 accepts the raw material declaration or, for recycled aggregates under the unit regulation, the delivery note, while § 3, first paragraph, names only the raw material declaration. A limitation now records this difference and that no conclusion is drawn on the delivery note.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus g7-fb f1] VLAREMA art. 5.3.3.5 sits in subsection 5.3.3 'Voorwaarden voor het gebruik van grondstoffen als bouwstoffen' of section 5.3 'Bepalingen over het beheer van specifieke materialen die geen afvalstof zijn', whose art. 5.3.1.1 says the section contains the conditions for the use of grondstoffen (raw materials: by-products or end-of-waste materials, art. 1.2.1 § 2, 35°), and art. 5.3.3.1 applies annex 2.2 section 2 to 'het gebruik van grondstoffen als bouwstoffen'. The record states the rule for building materials generally and names as actor whoever uses building materials, without this scope, so a contractor using primary (virgin) building materials would wrongly be told the rule binds them. Art. 5.3.1.2 adds that raw materials used in breach of these conditions or outside the declared application are treated as waste.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition (evidence: art. 5.3.1.1, passage p-7f66c9b54f33c8add2a385aa, quote 'Deze afdeling bevat de voorwaarden die moeten zijn vervuld bij het gebruik van grondstoffen.'; and art. 5.3.3.1, passage p-f1db50ba7883f675d626fc35) that the ban on raising ground and backfilling excavations applies only to raw materials (grondstoffen: by-products or end-of-waste materials, for example recycled aggregates certified under the unit regulation or materials with a raw material declaration) used as building materials; narrow the title, actor and action to such raw-material building materials; add a limitation that primary building materials are not covered by this subsection and that, under art. 5.3.1.2 (p-bf9cab783203a8a1c3a3760d), raw materials used in breach of the conditions are treated as waste.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREMA: art. 5.3.1.1 (version 1191447, from 1 June 2012) limits section 5.3 to conditions for the use of grondstoffen; art. 5.3.3.1 (version 1249632) applies to 'het gebruik van grondstoffen als bouwstoffen'; art. 1.2.1 § 2, 35° defines grondstoffen as by-products or end-of-waste materials. Title, actor and action are narrowed to raw materials used as building materials, a quoted scope condition says primary building materials are outside the article, and art. 5.3.1.2 (version 1191448: non-compliant use makes the materials waste) is added as a condition.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "notes": "Final-review findings verified against the archived binding text and resolved in place; no split needed.",
+      "passages": [
+        {
+          "passageId": "p-27d22b7550958b4c596182f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f66c9b54f33c8add2a385aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1db50ba7883f675d626fc35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf9cab783203a8a1c3a3760d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-e99da31f-e1ae-4043-886c-f0a4aed1c71b",
+      "inputSha256": "631cae3156f853daab43ebb10ba349670fc4edb9a5a46e8349254d7f1a364892",
+      "outputSha256": "6e971c87f7a01657000c92b3ee03d9197d8145dd2a2c5dc02b489808f9796162",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus g7-fa f1] VLAREMA art. 5.3.3.5 sits in afdeling 5.3 'Bepalingen over het beheer van specifieke materialen die geen afvalstof zijn', onderafdeling 5.3.3 'Voorwaarden voor het gebruik van grondstoffen als bouwstoffen'; art. 5.3.1.1 (p-7f66c9b54f33c8add2a385aa, version 1191447) says 'Deze afdeling bevat de voorwaarden die moeten zijn vervuld bij het gebruik van grondstoffen', and 'grondstoffen' are by-products or end-of-waste materials (art. 1.2.1 § 2, 35°, p-aa31101884c11e8409b33408). The record states the rule for 'building materials' in general and names as actor whoever uses building materials, without this scope limit, so it would wrongly reach primary (virgin) building materials that VLAREMA section 5.3 does not govern. The Flie limitation mentions 'recycled material' only as an example; the title, actor and action remain unbounded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bound title, actor and action to raw materials (grondstoffen, including certified recycled aggregates) used as building materials in temporary site constructions under VLAREMA subsection 5.3.3; add evidence for art. 5.3.1.1 (p-7f66c9b54f33c8add2a385aa) and state that primary building materials are outside this duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREMA: art. 5.3.1.1 (version 1191447, from 1 June 2012) limits section 5.3 to conditions for the use of grondstoffen; art. 5.3.3.1 (version 1249632) applies to 'het gebruik van grondstoffen als bouwstoffen'; art. 1.2.1 § 2, 35° defines grondstoffen as by-products or end-of-waste materials. Title, actor and action are narrowed to raw materials used as building materials, a quoted scope condition says primary building materials are outside the article, and art. 5.3.1.2 (version 1191448: non-compliant use makes the materials waste) is added as a condition.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus g7-fb f1] VLAREMA art. 5.3.3.5 sits in subsection 5.3.3 'Voorwaarden voor het gebruik van grondstoffen als bouwstoffen' of section 5.3 'Bepalingen over het beheer van specifieke materialen die geen afvalstof zijn', whose art. 5.3.1.1 says the section contains the conditions for the use of grondstoffen (raw materials: by-products or end-of-waste materials, art. 1.2.1 § 2, 35°), and art. 5.3.3.1 applies annex 2.2 section 2 to 'het gebruik van grondstoffen als bouwstoffen'. The record states the rule for building materials generally and names as actor whoever uses building materials, without this scope, so a contractor using primary (virgin) building materials would wrongly be told the rule binds them. Art. 5.3.1.2 adds that raw materials used in breach of these conditions or outside the declared application are treated as waste.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition (evidence: art. 5.3.1.1, passage p-7f66c9b54f33c8add2a385aa, quote 'Deze afdeling bevat de voorwaarden die moeten zijn vervuld bij het gebruik van grondstoffen.'; and art. 5.3.3.1, passage p-f1db50ba7883f675d626fc35) that the removal duty for temporary site constructions applies only to raw materials (grondstoffen: by-products or end-of-waste materials, for example recycled aggregates certified under the unit regulation or materials with a raw material declaration) used as building materials; narrow the title, actor and action to such raw-material building materials; add a limitation that primary building materials are not covered by this subsection and that, under art. 5.3.1.2 (p-bf9cab783203a8a1c3a3760d), raw materials used in breach of the conditions are treated as waste.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREMA: art. 5.3.1.1 (version 1191447, from 1 June 2012) limits section 5.3 to conditions for the use of grondstoffen; art. 5.3.3.1 (version 1249632) applies to 'het gebruik van grondstoffen als bouwstoffen'; art. 1.2.1 § 2, 35° defines grondstoffen as by-products or end-of-waste materials. Title, actor and action are narrowed to raw materials used as building materials, a quoted scope condition says primary building materials are outside the article, and art. 5.3.1.2 (version 1191448: non-compliant use makes the materials waste) is added as a condition.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "notes": "Final-review findings verified against the archived binding text and resolved in place; no split needed.",
+      "passages": [
+        {
+          "passageId": "p-27d22b7550958b4c596182f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f66c9b54f33c8add2a385aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1db50ba7883f675d626fc35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf9cab783203a8a1c3a3760d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

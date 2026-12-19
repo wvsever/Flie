@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-dceb3eb0-80a5-4bb0-9565-7ed6393351a4",
   "kind": "obligation",
-  "title": "Codex on well-being at work art. V.5-4: before exposure to ionising radiation the employer has every worker concerned undergo a prior health assessment by an approved occupational physician, decided before employment; it is repeated for each employment of outside workers in a controlled zone of a class I installation and on a move within the company that leads to exposure; it is postponed only for urgent tasks after a radiological emergency",
+  "title": "Codex on well-being at work art. V.5-4: before exposure to ionising radiation the employer has every worker concerned (a worker professionally exposed or liable to be exposed and defined and categorised under the general regulation on ionising radiation, art. V.5-3) undergo a prior health assessment by an approved occupational physician, decided before employment; it is repeated for each employment of outside workers in a controlled zone of a class I installation and on a move within the company that leads to exposure; it is postponed only for urgent tasks after a radiological emergency",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66"],
   "evidence": [
@@ -85,17 +85,80 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "moeten de betrokken werknemers onverwijld worden onderworpen aan een geneeskundig onderzoek dat geldt als periodieke gezondheidsbeoordeling."
+    },
+    {
+      "id": "e9",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-de614ac3e3da6453c6962abc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die beroepshalve aan ioniserende straling worden of kunnen worden blootgesteld en die zijn gedefinieerd en ingedeeld in"
+    },
+    {
+      "id": "e10",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-de614ac3e3da6453c6962abc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in het algemeen reglement ioniserende stralingen, verplicht onderworpen worden aan het gezondheidstoezicht."
+    },
+    {
+      "id": "e11",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-6831bb8afe0e423d842ef7d4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op de activiteiten waarbij werknemers beroepshalve worden of kunnen worden blootgesteld aan een uit ioniserende straling voortkomend risico."
+    },
+    {
+      "id": "e12",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-c4cd61d91d4d2b74bb2fc34b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De externe onderneming waakt, hetzij rechtstreeks, hetzij door middel van overeenkomsten met de exploitant, over het gezondheidstoezicht op zijn werkers"
+    },
+    {
+      "id": "e13",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-b89958b19bb5d7b2057a1a5f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor elke externe werker die in een gecontroleerde zone werkzaamheden uitvoert voorafgaand erop toe zien dat die werker medisch geschikt is bevonden voor het werk dat hem wordt opgedragen"
     }
   ],
   "actor": {
-    "text": "The employer of workers exposed to ionising radiation.",
-    "evidenceIds": ["e7"]
+    "text": "The employer of each worker concerned: a worker who is or may be professionally exposed to ionising radiation and is defined and categorised in categories under the general regulation on ionising radiation (ARBIS), so that he is subject to health surveillance under art. V.5-3. Which categories are covered depends on ARBIS, which was not read.",
+    "evidenceIds": ["e7", "e9", "e10"]
   },
   "action": {
     "text": "Have each worker undergo a prior health assessment by an approved occupational physician; repeat it for every employment of outside workers in a controlled zone of a class I installation and when a move within the company leads to exposure.",
     "evidenceIds": ["e1", "e3", "e5"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Scope of title V.5 (art. V.5-1): activities in which workers are or may be professionally exposed to a risk arising from ionising radiation.",
+      "evidenceIds": ["e11"]
+    },
+    {
+      "text": "'Each worker concerned' refers to the workers of art. V.5-3: professionally exposed or liable to be exposed to ionising radiation and defined and categorised under ARBIS. A worker exposed but not so categorised is not shown by this text to be covered; the ARBIS categories are unknown here.",
+      "evidenceIds": ["e7", "e9", "e10"]
+    },
+    {
+      "text": "For outside workers, the external undertaking ensures the health surveillance of its workers, directly or through agreements with the operator, under arts. V.5-12 to V.5-18 (art. V.5-11); the operator of a controlled zone must ensure beforehand that each outside worker working there has been found medically fit for the work (art. V.5-12). For work in the controlled zone of a class I installation, the external undertaking must conclude agreements with the operator.",
+      "evidenceIds": ["e12", "e13"]
+    }
+  ],
   "exceptions": [
     {
       "text": "Postponed when exposure comes from urgent tasks after a radiological emergency; the workers are then examined without delay.",
@@ -114,7 +177,8 @@
     "Source: Codex on well-being at work of 28 April 2017, Justel consolidated Dutch text updated to 3 June 2026 (archived copy). Amendments after that date and force on 8 December 2026 were not verified. The extraction replaces the section sign, degree sign and some accented letters with U+FFFD; quotes avoid those characters.",
     "Text as amended by the royal decree of 28 April 2020 (in force 1 December 2020). Relevant to construction workers working as outside workers in nuclear or radiography settings; the general regulation on ionising radiation (ARBIS) was not read.",
     "Evidence e4 is a fragment because the word \"vóór\" is broken by the extraction; the reading \"before employment\" relies on the surrounding text of block 5592.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16 (Opus, run-lr5-opus-w13-6765-imp): blind Opus review run-lr5-opus-w13-6765-a found the actor read broader than the text. Verified against the archived arts. V.5-1, V.5-3, V.5-11 and V.5-12: the actor and title now state that 'elke betrokken werknemer' means the workers of art. V.5-3, defined and categorised under ARBIS (not read, so the categories covered stay unknown); the title V.5 scope and the allocation for outside workers between the external undertaking and the operator are added as conditions. Passages p-6831bb8afe0e423d842ef7d4 (V.5-1), p-de614ac3e3da6453c6962abc (V.5-3), p-c4cd61d91d4d2b74bb2fc34b (V.5-11), p-b89958b19bb5d7b2057a1a5f (V.5-12)."
   ],
   "secondOpinions": [
     {
@@ -124,14 +188,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
-    "propositionSha256": "b88aec518d528938e43bda0f8966a07257adc10ba772d5ba3aa875077555ebbb",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. V.5-4 of the Codex was read with arts. V.5-1 and V.5-3; the prior assessment, its repetition for outside workers and the emergency exception are quoted; it applies where workers are exposed to ionising radiation, for example as outside workers in a nuclear installation."
-  }
+  "review": null
 }

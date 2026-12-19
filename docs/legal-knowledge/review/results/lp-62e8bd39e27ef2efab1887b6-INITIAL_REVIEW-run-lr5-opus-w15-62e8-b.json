@@ -1,0 +1,1162 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-62e8bd39e27ef2efab1887b6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-62e8-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1cb8ca1542c2c0337434bcfe34f43f3767f77c87",
+  "startedAt": "2026-12-16T12:43:01Z",
+  "completedAt": "2026-12-16T12:46:43Z",
+  "assigned": [
+    "lk-8ad73718-709b-419a-9d63-ccd02e910c52",
+    "lk-914e81db-7aee-4955-b564-b46b9425c11c",
+    "lk-9e2d08dc-0083-46e4-940c-e20b0772ed28",
+    "lk-a23edc8c-7d33-4079-8c80-fe53b8dba75c",
+    "lk-c30bb3f4-64df-438b-89f8-b4f3e1f73c5b",
+    "lk-d314cbe7-8df9-4606-bcd1-ac80bf777835",
+    "lk-dd6ff8da-5af0-4b61-9ba5-da6c7370e6cf",
+    "lk-e24d6632-194c-424b-be32-4824ecd43e66",
+    "lk-f51fb8cb-46f0-4f20-ba4f-22104c9002f2",
+    "lk-f5ba7c1a-048e-4168-8beb-e26e3fb1b73e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8ad73718-709b-419a-9d63-ccd02e910c52",
+      "inputSha256": "49c6e22fabf299b47b4adb7363ecd6277d5907afa960749c65f231f5db27be96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the report describes no obligation for a client or main contractor to check the register, but the cited member's intervention (p-00eb84032ada171633107ed6) speaks of an 'additional administrative check for clients' (vérification administrative supplémentaire pour les donneurs d'ordre). It is not an obligation, but the report does mention client checks.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Say that the report mentions, in a member's statement, an extra administrative check for clients without describing any legal obligation to consult the register.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13c703deb02a8b788fd7a325",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-235750abc91642c022a11f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f074b874c5ac6b2294b36c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbad506bf35204ea1c32cb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5120472ffe190183744f2aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e57f9c0d5395d24ade267b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e80713ba711c67a5f01ed69b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097f9b453c80f48f32e947f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00eb84032ada171633107ed6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f9994f10c1aa09868aebc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70254f8d67756d2787036707",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "49c6e22fabf299b47b4adb7363ecd6277d5907afa960749c65f231f5db27be96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The register it discusses (RD 38/1967 art. 23bis/1-23bis/2, in force 1 July 2024 per Justel) covers companies and self-employed persons performing art. 30bis § 1, 1°, a) construction works.",
+        "blind": true
+      },
+      "notes": "Reference record on preparatory works, clearly labelled as not law. Quotes match the report. Cross-check against RD 38/1967 art. 17bis §§ 1ter, 1quater, 1quinquies, 2, 2/1 and art. 23bis/3 (Justel, 9 June 2026) confirmed: EUR 500-4,000 per infringement, directors/managers jointly liable for the company fine, EUR 1,000-8,000 on repetition within a year, reduction to 40 %, indexation only in § 1quinquies, and RSVZ self-registration added by the Act of 30 May 2026 art. 144 from 11 June 2026."
+    },
+    {
+      "propositionId": "lk-914e81db-7aee-4955-b564-b46b9425c11c",
+      "inputSha256": "a5e4e60ab1ac7b907dd7d4be530cc070588ecafa1db8eac3fb4c7e0d83f4af25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing says art. 138bis applies 'in this wording' from 8 February 2017, but exception 4° (wage book) was inserted by the royal decree of 2 May 2019 with effect from 1 May 2018 (footnote 3), and footnote 2 (royal decree of 22 October 2017, from 18 April 2017) also amended it. Only the 2025 change is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e8"],
+          "proposedCorrection": "State that the article was replaced from 8 February 2017 and later amended from 18 April 2017, 1 May 2018 (4° wage book) and 1 January 2025.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Exception 4° refers to 'the wage book referred to in art. 137 § 1, first paragraph, 6°', but in the current art. 137 that item is the monthly performance statement for port workers under art. 71bis § 5 (art. 71bis § 5 says a wage book can replace it). The record copies the law correctly. It could note that this exception concerns the port sector only and is irrelevant to construction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add a limitation: exception 4° concerns the port-worker performance statement or wage book (arts. 71bis § 5 and 137 § 1, 6°) and does not concern construction.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557ab57ebb49a58375857ce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6168bb8b8fde9df59a521ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329d1fba27b19a8ac985b972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-992e5d040aacb64d17a06d67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6daa3fa347e1ded26f95aeea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3347caa917c69a32aec35fb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe5910d068de22fade52489a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8f9ff9cf80fdd5e8e83e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8497af63e60caaa96ba540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a55f8e78ed0cb2ceb92fab86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70cf6ba9538e599e5b5d76eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a5e4e60ab1ac7b907dd7d4be530cc070588ecafa1db8eac3fb4c7e0d83f4af25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer, including construction employers placing manual workers on temporary unemployment (ASR scenarios 2 and 5).",
+        "blind": true
+      },
+      "notes": "Checked against art. 138bis in the current Justel text (to 14 October 2026), art. 137 and the royal decree of 9 July 2024 art. 4. The obligation, exceptions 2° to 4° and the copy in an understandable language are correct. The electronic-sending and copy duties share actor and trigger, so the record is kept as one. The guidance (E21, E14) is labelled as guidance."
+    },
+    {
+      "propositionId": "lk-9e2d08dc-0083-46e4-940c-e20b0772ed28",
+      "inputSha256": "37fb39f70d99c49acbab0ff4021d654e7c5fe74bc9aa681333767fc63e1622f2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The record is about the art. 55, 1° bar (customary non-working days), but it lists as an 'exception' the last sentence of art. 55, 5° ('Deze bepaling geldt niet voor periodes van tijdelijk werkloosheid'). That sentence lifts the separate bar for halving work to raise a child, not the 1° bar. Kept in this record's exceptions array, it is attached to the wrong rule. Its placement could also be read as saying art. 55 is lifted during temporary unemployment, the opposite of the 1° rule this record states. The record also adds the separate 7° bar (Saturdays the Minister assimilates) as a 'condition'. That is an independently amendable bar with its own trigger and Minister's implementing act, not a condition of 1°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Remove the 5° sentence from exceptions (if wanted, mention it in limitations as context for another bar). Move the 7° Saturday bar to its own record or to limitations. Keep 1° with its own exception (income-guarantee allowance) and its 30-day rule.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the passage read does not say who pays the rest-day allowance. But the context passage p-42f807f7a2d75532492c81a0 (art. 5 § 2 of the same agreement) says it is charged to Constructiv and paid by the signatory organisations and Constructiv's employer service. The agreement runs from 1 January 2023 to 31 December 2026 (art. 15). It was amended for 2026 by the CAO of 28 October 2025 (royal decree of 5 March 2026; art. 5 § 1 is unchanged). The record should note that the rest days from 2027 depend on a later agreement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Correct the 'who pays' remark using art. 5 § 2. Note that the 2022 agreement ends on 31 December 2026 and its 2026 amendment.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e04fae496b27b975192dd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24a64b2365912b40aca3efb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b801e635a4d96a80223b212d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5301d39faeb2e6bc04fcb3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01a6df808098f09f4262bf61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42f807f7a2d75532492c81a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01a35b63e5140c00c6b3e13a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d781c37cbb6ac87f6a2e5aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb926edbb3ee39a36117c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c37c50a1004146795235031a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad5fe6eb4244821b0ae9f4aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac9044017ecc2ce9862b614",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "37fb39f70d99c49acbab0ff4021d654e7c5fe74bc9aa681333767fc63e1622f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 55, 1° applies to construction workers on temporary unemployment for customary non-working days such as Saturdays or sector rest days.",
+        "blind": true
+      },
+      "notes": "The core 1° statement and the 30-day rule are accurate in the current Justel text. The E14 guidance is labelled. The defect is the 5° and 7° content misattached to this rule."
+    },
+    {
+      "propositionId": "lk-a23edc8c-7d33-4079-8c80-fe53b8dba75c",
+      "inputSha256": "60b5d345dd147e45047882aa17d1bc0deaad8f740621d2c174590ac564807abe",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record bundles separate employer duties with different triggers and timing. (a) The unemployment certificate (C4) is due at the end of the contract, by the last working day at the latest (§ 1, 1°), with its own exception for uninterrupted successive part-time contracts. (b) The monthly temporary-unemployment certificate (§ 1, 2°, b)) is due after the month ends for suspensions under arts. 26, 28, 1°, 49, 50, 51 or 77/4. (c) The second copy for a new benefit application (§ 1, 2°, c)) is due in the cases of art. 133 § 1, 4°. (d) The work certificate and other certificates on the worker's request (§ 2). (e) The apprentice formalities (§ 3). The royal decree of 9 July 2024 amended only some of them, which shows they are independently amendable. The title alone lists four obligations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into at least: end-of-contract unemployment certificate with its part-time exception; monthly temporary-unemployment certificate and second copy (read with art. 138bis electronic sending); certificates on request (§ 2). Keep the 2024 repeal and transition as timing on the temporary-unemployment record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b9ae8025705010d443c2273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d9ed6000c604059b6d5265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88dc21c9f1afd68c8a069119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6189440733cb90049faa1a93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9751d0a51633fe1f252ccadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6022aee4de900ae6d242bb4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295a6f0470d923c044599f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d85170f89f2b8ab76549a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aef2d303c2986f3b6d8a3df4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f833896f767929f10bcdc33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7ac65ae41141d77e2a606ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dea0bc11fc58c6f5e9777fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31201817171b7fd1f1840a10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70cf6ba9538e599e5b5d76eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffdb6549bd3248df172005d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeab3bdc7c3695a9cda0b854",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cee923972f8389559f5daa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c080ddadf45495fa2db3c1dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-150d33eee4dc47899d586650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f40987513daa5e9d1e776667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45530f5b66ad9b0e3aec543b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48e087104c006af6c1cbcf52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6daa3fa347e1ded26f95aeea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe5910d068de22fade52489a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf9050e53d9e29c369e75b08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e08a8d522d506e6f7c8df46",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Repealed wording of art. 137 § 1, 2°, a), § 2, 3°, a), § 3 first paragraph and § 4 (needs a Justel historical version; not archived). The record already states this."
+      ],
+      "attestation": {
+        "propositionSha256": "60b5d345dd147e45047882aa17d1bc0deaad8f740621d2c174590ac564807abe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers must issue C4 and temporary-unemployment certificates (ASR) to their manual workers.",
+        "blind": true
+      },
+      "notes": "The content of each element matches the current art. 137 and the royal decree of 9 July 2024 (arts. 3, 6, 7). Guidance is labelled. The only blocking issue is the compound structure."
+    },
+    {
+      "propositionId": "lk-c30bb3f4-64df-438b-89f8-b4f3e1f73c5b",
+      "inputSha256": "fc5f31611474004712ad32d5569cb9425b3217b6b1a6a0646ed3c841c1709a29",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines three independently amendable eligibility rules with different actors and triggers. Art. 43 governs admission of foreign or stateless workers and the counting of their work. Art. 69 requires continuing compliance and ends benefits 90 days after the work permit expires. Art. 66 sets a residence and actual-stay condition for every unemployed person, foreign or not, with ministerial exemptions and the EU coordination rule. The actor line already needs two populations ('foreign or stateless workers, and all unemployed persons'). The Act of 18 July 2025 amended arts. 43 and 69 separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into: (1) arts. 43 and 69, foreign or stateless workers (admission, counting of lawful work, permit expiry), with the 90-day rules and their exceptions; (2) art. 66, residence and actual stay in Belgium, with the art. 39 ministerial decree cases and the art. 65 Regulation 883/2004 frontier-worker context.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "It says art. 39, 3° of the ministerial decree 'reaches the same result in national law'. But art. 66, second paragraph only empowers the Minister to set cases for an unemployed person 'not actually staying in Belgium'. It does not mention the main-residence requirement of the first paragraph. That the frontier-worker case also lifts the main-residence condition is an inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e12"],
+          "proposedCorrection": "Mark the frontier-worker result under art. 39, 3° as an inference, since the delegation in art. 66 covers only actual stay.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7dbdcf88602cf0cecf45196f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc3e9e7814614fbaa1a62572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dd5ec00b109c5b20e81f3af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2f1e064e42830a43ce243e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-802d8a2c3579759f255d3d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fca3a89962f381bf747ad5e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b67ce3658126f025243170a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05496d590511a6486a63bd8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd5bfa3ae394f4a5c55fe2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a71f82bd3849de776a360dda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdff051562632dc2a5465a0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c380a56c74e81815ad672869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b21d95d9780883c0d20abe15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06f6f4e7c6fcd6fcdf1585e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-982b17d48e7c0eaa396f3d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd1dc295ae6c1ddbd42b21de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "fc5f31611474004712ad32d5569cb9425b3217b6b1a6a0646ed3c841c1709a29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers often employ foreign and frontier workers placed on temporary unemployment.",
+        "blind": true
+      },
+      "notes": "The quotes and the 90-day wording from 1 March 2026 match the current Justel text. Art. 65 of Regulation 883/2004 matches both archived consolidations. The blocking issue is the compound structure."
+    },
+    {
+      "propositionId": "lk-d314cbe7-8df9-4606-bcd1-ac80bf777835",
+      "inputSha256": "bae37ac736c244c41ff6d6930ed86ec32d4ce90ed79937c04f2ef1aba8e06218",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action lists art. 71, first paragraph, 1°, 4°, 5° and 6°, but omits 3° (fill in the control card in indelible ink according to the RVA's instructions). Under the electronic application of art. 71ter only 1° and 5° are lifted, so 3° is still among the applicable duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add 3° to the action.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2f1e064e42830a43ce243e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f661ed3f874831db8177a53d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d1dd5a1ed0dfc0fe0f572e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295a6f0470d923c044599f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee40374eae31705453c6eef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea5fb3808ad512fe6d6ee5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69c96aa6378c10ec3c0517a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1e67b290fd183d736c0c1eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c080ddadf45495fa2db3c1dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-150d33eee4dc47899d586650",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f40987513daa5e9d1e776667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbe2804e413f498ec9b0fab9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e48db583d18f83720dde6e1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12e451ef382f6607a0d0c658",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "bae37ac736c244c41ff6d6930ed86ec32d4ce90ed79937c04f2ef1aba8e06218",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 71, fifth paragraph expressly covers workers of employers under the joint committee for construction (PC 124).",
+        "blind": true
+      },
+      "notes": "Checked art. 71 in the current text, art. 71ter § 4 and the royal decree of 9 July 2024 arts. 1, 6 and 7. The PC 124 'always comply' rule (from 1 July 2009), the electronic-application rule and the ended transitional paper-card regime are correct. The E21 discrepancy is recorded side by side, with the decree leading."
+    },
+    {
+      "propositionId": "lk-dd6ff8da-5af0-4b61-9ba5-da6c7370e6cf",
+      "inputSha256": "7e8e81a135d4312057c1e39b194f78cb7236feeaee797cd7aeeb225961f47a7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 37 § 1 defines work performances 'for the application of this decree' (wording from 1 March 2026), not only for admission. The art. 38 assimilations are likewise general. The actor limits it to 'workers whose working days are counted for admission'. The conditions also list only 2 of the 10 assimilations of art. 38 § 1. The word 'include' makes this acceptable, but it should be said.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Widen the actor to the counting of working days under the decree. Add a limitation that art. 38 § 1 lists ten assimilated categories, of which only two are recorded.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38184e3c1e59d60eb11b386a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630609f8f0500581af69a94f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad824186f22202cae0ad4d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91ca336f898d1309dc37b3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-145af015f50c2b846f46d071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66a1ec8a420b5b91584dcf33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a48d7b463b579f023ff88acf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1ce8706e68be2c9c2d54e9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc3a9502768c8b100693f879",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73df3713619ef354e1a36938",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3fd2bdf70af1226cbb3f35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b411e7b8c53a3c70aa0db990",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3654ebd1fdee8e8983b1961d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da09357910d233b4492d5997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b6a0c31386ce5dd72746892",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7e8e81a135d4312057c1e39b194f78cb7236feeaee797cd7aeeb225961f47a7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Days of construction workers (work, compensatory rest, temporary unemployment) count towards admission and other periods under the decree.",
+        "blind": true
+      },
+      "notes": "Arts. 37, 38 and 41 (current Justel text, from 1 March 2026) and art. 7 of the ministerial decree match. The art. 41 exception is correctly limited to admission under art. 30."
+    },
+    {
+      "propositionId": "lk-e24d6632-194c-424b-be32-4824ecd43e66",
+      "inputSha256": "aac9f1b65e53524203d20b63d774f580e367d34858bc0dcffe6a403315633470",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d9ed6000c604059b6d5265",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a48fb51e73bd2e797c703259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ef66dabc9e8818e18945b72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-347a2130cd42c94d236f99fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4802f96af797152fe5174f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc19792938b915733a37b917",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24822126d46e3a60e76bb320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b60fa64225da59b4314b0ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d85170f89f2b8ab76549a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8aa9c32cf689ecddae214a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fc2acd90e88095f27b27231",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "aac9f1b65e53524203d20b63d774f580e367d34858bc0dcffe6a403315633470",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers whose sites are affected by strikes or lock-outs must report the resulting temporary unemployment.",
+        "blind": true
+      },
+      "notes": "Art. 137 § 6 (current text, from 1 January 2018) is reproduced accurately: the contents, electronic channel, receipt and the three registered-letter cases. The RVA page is labelled as guidance, and its agency-worker statement is confirmed in the context passage. There is no deadline in the text, and the record says so."
+    },
+    {
+      "propositionId": "lk-f51fb8cb-46f0-4f20-ba4f-22104c9002f2",
+      "inputSha256": "dd4190a1dda6cd2bb8637f427ed2247235cd617129a2f4958801c00def78ff04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title marks arts. 114 § 6, 115 § 4 and 118 § 3 together as '(from 1 March 2026)'. Art. 118 § 3 dates from 1 October 2006, and its revision sentence from 1 January 2018. Only arts. 114 § 6 and 115 § 4 are in their 1 March 2026 wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10", "e11"],
+          "proposedCorrection": "Limit '(from 1 March 2026)' in the title to arts. 114 § 6 and 115 § 4.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-305e02c08e7859900753da55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6693f2deeef8759c1b2279f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88b90f2f5689cc6d2c018766",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48425f3c91e5634f2631bb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-385c5f33b12d191bf8266be9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-338b1c5e102fd08ea4b1ea9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952ee0ac7d63fa7d6c270b7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d017be4350202e079ff8c4a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1579940108b1871925fa79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57916093eae115780a5115b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812e7d89a3f267fa8b08755e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc7f3fe174462c882a20fe2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76a8d427dfa981d23dab5dbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d91d213d99ae2c6d64ed6fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3885de1362b61c73ddb90346",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-245f33a0fb74531f9c007ba6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13bf89e0d0ddb8795ff4267a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0fca17e46a8bd6893b0ead5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42cb8f40f594f94bb255e67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77a5d4c15cc277916d26ea88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d75d86872dc8a23300fe5ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00019d76a3ae26aff251f2b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7518340920dceadfa8762f88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d16087473c60ef80c6e9091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-524144880a6043c368bc9a6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15646291b41d4a0fc3a6de8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59f30736457c4763b6ec06b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db7d292a144e1add7e25e15b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66f54174e6fbd204d08b33ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "dd4190a1dda6cd2bb8637f427ed2247235cd617129a2f4958801c00def78ff04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction manual workers on temporary unemployment (bad weather, economic reasons, force majeure) receive these benefits.",
+        "blind": true
+      },
+      "notes": "Rates (65 % for force majeure under art. 26, 60 % otherwise), limit C, the minimums of EUR 38.72 and 35.74 as base amounts under art. 113 (multiplier 1.02^30, 1.8114, giving 70.14 and 64.74) and the art. 118 § 3 revision and its exception match the current Justel text. The guidance figures and their disagreement are kept as guidance, and no figure is chosen."
+    },
+    {
+      "propositionId": "lk-f5ba7c1a-048e-4168-8beb-e26e3fb1b73e",
+      "inputSha256": "638b8702d6414e78330e1c8326530bc7cf307cf113c0f472d14656a5209843ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "It says that because the Court 'rejects the actions for the rest', the 312-day admission condition, the twelve-month limit and the other transitional rules 'stand'. The rejection covers only the provisions that were challenged. The passages read show that the art. 169 general scheme was challenged (B.54). They do not show that art. 98 (new art. 30) was. The accurate statement is that these provisions were not annulled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e20"],
+          "proposedCorrection": "Reword it: the judgment annuls only art. 212 § 1, second paragraph, 4° to 6° (to the extent stated), and the other provisions, including art. 30 as replaced, remain in force because they were not annulled.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9faba6655ada2982482704f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b00c3cf5b71c9cf9f27a4af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-874426532a6b1fafebd749d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61fcc159e358d4a319ffbb44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c734ecdb86d005566dd7348b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-786cafd17b9a85fb46bc64f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1ce8706e68be2c9c2d54e9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dbdcf88602cf0cecf45196f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30cb69966f4b709c4988641b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c5cee74ff3fcd54e58f86b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8349ff01b7b8f63703482921",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebe24ebf3805e4c83facc77c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0248fbfe8e85f927a8679e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13b57b28b333082b4f6a0453",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6345d95e8a5b729bbece2fc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6870d87509b4feb0a693587",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26440d515adca4511ed4ce74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d902262b15c8344036c03534",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40f8fb0a2029586cf8f5ce02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61983bbc908d0494764a38ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199a9e9b8c47004f353761ea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "638b8702d6414e78330e1c8326530bc7cf307cf113c0f472d14656a5209843ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers on temporary unemployment rely on the art. 42bis waiting-period exemption, and those who become fully unemployed need the 312 days.",
+        "blind": true
+      },
+      "notes": "Arts. 30, 33 and 42bis match the current Justel text (from 1 March 2026, Act of 18 July 2025 arts. 98, 101 and 113). The transitional rule and the operative part of Constitutional Court judgment 96/2026 are quoted accurately. The threshold and its exception are kept as one record, which is justified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

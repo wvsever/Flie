@@ -1,0 +1,454 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c4c26a36f17ed1d901e77ee0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-c4c2-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8",
+  "startedAt": "2026-12-16T17:37:44Z",
+  "completedAt": "2026-12-16T17:40:16Z",
+  "assigned": [
+    "lk-ac42b996-1c1b-4223-b5a4-e64be51970d6",
+    "lk-ac621a39-b97f-40f8-aa69-8ca5ba109d29",
+    "lk-ac88b3b7-a466-4243-b583-99b86c65f8e7",
+    "lk-b67ab916-1801-4bd7-96ef-af0e6af87eb7",
+    "lk-baccbdbd-5446-492c-923a-828d4096c1ec",
+    "lk-c00bdeb2-ea83-4b1d-90bb-2209bd34d4ae",
+    "lk-c127ceea-166a-42a6-9518-e5dc3d65e106",
+    "lk-cb0eb8a2-1c80-42ff-b3c4-f18f7c35c55c",
+    "lk-cb31ffc5-6c15-4aed-9752-5e14fdc95920",
+    "lk-cc821e01-60b8-4052-ab29-9a9380ea16b2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ac42b996-1c1b-4223-b5a4-e64be51970d6",
+      "inputSha256": "36e5f42352c1dc4a417fcf9e101e51de4a4f9f6c417c48f7fe748c0b220f11b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-321a38526ba36df224103d6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-063c24b0f5dccc09772e2a04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e888de406db92d0e9b150a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "36e5f42352c1dc4a417fcf9e101e51de4a4f9f6c417c48f7fe748c0b220f11b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acquiring land may hold a transferred art. 53 soil-remediation exemption.",
+        "blind": true
+      },
+      "notes": "Art. 54 (version 2019-04-01, open-ended) quoted verbatim and complete; lapse by operation of law correctly stated; art. 53 transfer conditions read; Bodemdecreet arts. 12/23 current versions read (placeholder end 2999-12-31, future versions with start 3000-01-01 remain unknown)."
+    },
+    {
+      "propositionId": "lk-ac621a39-b97f-40f8-aa69-8ca5ba109d29",
+      "inputSha256": "4dd694a26d161e6ff0442f76e5fd8f91901b60e8c84d8de3ac700160ef070c2c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c21b9303488b3b4e7943c64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4d36ee8808c791007c86619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81a9c9b89244205e13290fee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4dd694a26d161e6ff0442f76e5fd8f91901b60e8c84d8de3ac700160ef070c2c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Destination-type classification governs the soil standards applied to construction earth-moving and remediation sites.",
+        "blind": true
+      },
+      "notes": "Annex IV art. 6 (version 2019-04-01, open-ended) read with arts. 2-5, 4/1 (quarry derogation saving water-abstraction zones) and 7 (de facto use applies only to classifications under arts. 2-4); consistent."
+    },
+    {
+      "propositionId": "lk-ac88b3b7-a466-4243-b583-99b86c65f8e7",
+      "inputSha256": "f2f4cbf17d7a1e9063218546f6a6749946dd2f561f5682784d1decb00ee43e48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The record does not say that art. 164 is a derogation from art. 161, §2 and art. 162 (general conditions for use as soil, stones max. 5 mass-% and 50 mm), nor that the zone itself must be delimited under art. 163 (code of good practice); art. 161, §1 (free use at or below annex V values) is not displaced.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or relationship: derogates from VLAREBO art. 161, §2 and art. 162; zone delimited under art. 163; art. 161, §1 continues to apply.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-190e473b2c77fe39c29bc926",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bd4eaeb9b52bfb1552de0d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f827bd794bd26d7d207b97fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31a7c23e2c6b78c388223247",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f2f4cbf17d7a1e9063218546f6a6749946dd2f561f5682784d1decb00ee43e48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors reuse excavated soil within a cadastral work zone under these arts. 164-165 conditions.",
+        "blind": true
+      },
+      "notes": "Arts. 161-165 (versions 2019-04-01/2024-09-01, open-ended) read. Art. 164 derogates only from art. 161 §2 and art. 162; art. 165 cumulative conditions correctly marked as applying in every case. Combining arts. 164 and 165 is a justified non-split: they state the cumulative conditions of one permission."
+    },
+    {
+      "propositionId": "lk-b67ab916-1801-4bd7-96ef-af0e6af87eb7",
+      "inputSha256": "798da3ef18824e777144c7d9ea2fda89238379783aa6bea1dbe8acb07f783b69",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines three independently triggered consequences of art. 173/1: (a) transport reporting under art. 190, §2 where the technical report is drawn up later at a storage/cleaning facility, (b) transport reporting under art. 200 where no technical report is required, and (c) the contractor holding the client (bouwheer) declaration that no technical report is required. The §2 exception (vehicles below 3.5 t) applies only to the reporting duties, but as written it attaches to the whole record and can be read as also relieving the contractor of holding the declaration.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (1) transport reporting under art. 200 by the uitvoerder before transport where no technical report is required, with the §2 under-3.5 t exception and the §3 mutual-agreement modality; (2) transport reporting under art. 190, §2 where the technical report is drawn up after the works in an intermediate storage site, soil-cleaning centre or dredging facility, with the §2 exception; (3) the uitvoerder holds the bouwheer declaration that no technical report is required (no 3.5 t exception).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "798da3ef18824e777144c7d9ea2fda89238379783aa6bea1dbe8acb07f783b69",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors (uitvoerder van de werken) transport excavated soil and must report it or hold the client declaration.",
+        "blind": true
+      },
+      "notes": "Art. 173/1 (version 2019-04-01) read with art. 190 §2 and art. 200 (version 2025-01-23: the uitvoerder reports before the start of transport). Content is accurate but the record bundles independent duties."
+    },
+    {
+      "propositionId": "lk-baccbdbd-5446-492c-923a-828d4096c1ec",
+      "inputSha256": "b84cfcb4e1e86549c04b64ce36f82e26e2bccf70a17e28845e7c3be0b0bc3193",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Evidence e1 and e2 (items 16 and 17) do not support the claim; only e3 (item 18) does.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Bind actor, action, condition and quantity to e3 only (keep e1/e2 as context or drop them).",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4613ac0cc13557defaa4b94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffd2c1bd1894b612c1eaa928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3997170ee9cfef5e708127",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree amending VLAREBO art. 180 with effect from 2 June 2025 (amending act and any transitional provision not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b84cfcb4e1e86549c04b64ce36f82e26e2bccf70a17e28845e7c3be0b0bc3193",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction earthworks excavating more than 2500 m3 deeper than 2 m-mv require this item in the technical report.",
+        "blind": true
+      },
+      "notes": "Art. 180 version 2025-06-02 (open-ended, in force) read in full; item 18 condition and quantity correct. The amending decree inserting item 18 and any transitional rule for reports in progress are not archived; the record limitation already requires checking the effective period."
+    },
+    {
+      "propositionId": "lk-c00bdeb2-ea83-4b1d-90bb-2209bd34d4ae",
+      "inputSha256": "741aa76f35343b4d1dee5141f87d12e2582fe974aec53ae4e09bf233e46f3c6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4d76ff88a70c20acd83373a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 (classification list, column VLAREBO) as referred to by the historical text"
+      ],
+      "attestation": {
+        "propositionSha256": "741aa76f35343b4d1dee5141f87d12e2582fe974aec53ae4e09bf233e46f3c6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating an A, A* or B* risk installation (e.g. fuel storage) is subject to periodic exploratory investigations.",
+        "blind": true
+      },
+      "notes": "Historical record: art. 62 version 1310286 (2017-02-23 to 2026-12-05) quoted verbatim; the archived successor version 1553778 (from 2026-12-06, now in force) only replaces the VLAREM I annex 1 \"VLAREBO\" column reference by column 8 of the classification list under DABM art. 5.2.1, §1; schedule unchanged. Record correctly bounds its version and names successor lk-7f3e39cc. Art. 21 read for the list split at 1 June 2015."
+    },
+    {
+      "propositionId": "lk-c127ceea-166a-42a6-9518-e5dc3d65e106",
+      "inputSha256": "b55dedd4e459bc95226b19ad9845424b0152041879f21ad1e9d406ec06a944ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 21, second paragraph excludes certain installations from being risk installations (closed before 11 February 1946, temporary, mobile installations, functional paving, remediation-works installations); the record refers only generically to scope exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation pointing to the VLAREBO art. 21, second paragraph exclusions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65bea184d5d14c0141525a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b55dedd4e459bc95226b19ad9845424b0152041879f21ad1e9d406ec06a944ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Carcass or animal-waste destruction above 10 t/day is not a construction activity; record is reference context only.",
+        "blind": true
+      },
+      "notes": "Annex I (version 2019-04-01, open-ended) table row 2.4.7 reads category A; legend and the 1 June 2015 reference date match art. 21, 1° (version 2024-02-12)."
+    },
+    {
+      "propositionId": "lk-cb0eb8a2-1c80-42ff-b3c4-f18f7c35c55c",
+      "inputSha256": "fe79f0c336ccd6ab9c1096ceda341dc41511fa39c832d47caa4fd04a65c964f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f20b21dea9a08b99e90694a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b651ae05f059a743c466d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e8bf9e35721e3e66d14632",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fe79f0c336ccd6ab9c1096ceda341dc41511fa39c832d47caa4fd04a65c964f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may transfer risk land it owns and seek this OVAM decision.",
+        "blind": true
+      },
+      "notes": "Art. 144 (version 2008-06-01, open-ended) quoted verbatim; Bodemdecreet arts. 105 and 110 (versions 2024-07-20, in force) read: §1 elements and §2 derogation exist as referenced. Related §3 pre-transfer filing rule is a separate record."
+    },
+    {
+      "propositionId": "lk-cb31ffc5-6c15-4aed-9752-5e14fdc95920",
+      "inputSha256": "b4f6243347bb4e76c2cb81902f882ae97148d5c4e6ae19f8057ed896225cc709",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a8969f1c5ffec58f557c8391",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-402347c1d482ed3b0251cdc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-321a38526ba36df224103d6a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b4f6243347bb4e76c2cb81902f882ae97148d5c4e6ae19f8057ed896225cc709",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may be operator, user or owner of contaminated land under Bodemdecreet art. 11.",
+        "blind": true
+      },
+      "notes": "Art. 51 (version 2019-04-01, open-ended) quoted verbatim; 90-day inadmissibility deadline and OVAM 60-day decision correct. Bodemdecreet arts. 11 and 12 current versions read; their archived future versions with placeholder start 3000-01-01 remain unknown and are not stated as in force."
+    },
+    {
+      "propositionId": "lk-cc821e01-60b8-4052-ab29-9a9380ea16b2",
+      "inputSha256": "1455710b4aac3f354ae4870c448799d642af013c71d5153b8384965dca56f812",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Art. 54/14 adds a separate cap: over three calendar years the cumulative cofinancing granted to one beneficiary cannot exceed EUR 300,000, and for undertakings the de minimis ceiling applies; a reader may take the art. 54/7 per-contamination cap as the only limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a limitation referring to the art. 54/14 three-year beneficiary cap and de minimis condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a357403f827100c18cab4487",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f75fd3a479c01da0d51a58c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-014281d056adf22a82f4d7b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1455710b4aac3f354ae4870c448799d642af013c71d5153b8384965dca56f812",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company owning contaminated land may apply for remediation cofinancing.",
+        "blind": true
+      },
+      "notes": "Art. 54/7 (version 2025-01-23, open-ended) read in full; quantities correct; arts. 54/5 (20-80 %) and 54/14 read."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.9,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.2,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

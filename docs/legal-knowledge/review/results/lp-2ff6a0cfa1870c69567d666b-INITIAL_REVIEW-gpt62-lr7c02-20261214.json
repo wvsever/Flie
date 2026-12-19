@@ -1,0 +1,683 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2ff6a0cfa1870c69567d666b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c02-20261214"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:25:52Z",
+  "completedAt": "2026-12-14T19:47:48.661Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+    },
+    {
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    }
+  ],
+  "assigned": [
+    "lk-808a60a3-1118-45db-b903-5757fb793623",
+    "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+    "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+    "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+    "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+    "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+    "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+    "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+    "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+    "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-808a60a3-1118-45db-b903-5757fb793623",
+      "inputSha256": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The Report to the King describes the 2007 scheme rather than an operative rule; the later social and fiscal stepped chain liability contradicts an unrestricted abandonment statement.",
+          "proposedCorrection": "Separate historical report from binding withholding and liability provisions.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The 2007 abandonment is historical; Article 30bis section 3/2 and Recovery Code Article 54 section 8 contain stepped chain liability.",
+          "proposedCorrection": "Retain historical restriction and link current separately validated successor.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical operative versions and complete current fiscal withholding scope"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7C-02 non-blind supplemental reconciliation; archive and existing assessments read. Retain original rejection and refer material defects to LR7-D. No proposition changes."
+    },
+    {
+      "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+      "inputSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 6 was repealed effective 2012-09-01.",
+          "proposedCorrection": "Historical-only registration procedure; do not activate.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The fifteen-day notice is contingent on continuation by the spouse or direct-line heirs following death; the procedural competent commission and trigger must remain explicit.",
+          "proposedCorrection": "Clarify actor, event and historical procedure under Article 3.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcae1563bd84283be0609ac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic 2012 repealing instrument in corpus"],
+      "dependencyDigests": {},
+      "notes": "LR7C-02 non-blind supplemental reconciliation; archive and existing assessments read. Retain original rejection and refer material defects to LR7-D. No proposition changes."
+    },
+    {
+      "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+      "inputSha256": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 26 section 2 was repealed effective 2019-04-01; current successor text appears in Article 30bis section 3/1.",
+          "proposedCorrection": "Keep historical and link separately validated successor.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The DmfA data route requires transmission to and validation by RSZ; mere availability through CBSS does not capture the validation condition.",
+          "proposedCorrection": "Add RSZ validation explicitly; distinguish direct declarations by non-DmfA employers and preserve inclusive EUR 70 threshold.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic 2018 amending Act in corpus"],
+      "dependencyDigests": {},
+      "notes": "LR7C-02 non-blind supplemental reconciliation; archive and existing assessments read. Retain original rejection and refer material defects to LR7-D. No proposition changes."
+    },
+    {
+      "propositionId": "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+      "inputSha256": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 5 was repealed on 2012-09-01.",
+          "proposedCorrection": "Retain historical-only; no active registration requirement.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The attachment list is not exhaustive and omits the inadmissibility consequence stated in evidence e1; distinct applicant categories and document requirements need separate treatment.",
+          "proposedCorrection": "Preserve inadmissibility and enumerate applicant-specific requirements.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 5 section 2 allows sworn or solemn declarations for specified documents not issued by the relevant state. The database exception also requires enterprise-counter confirmation, not mere presence of data.",
+          "proposedCorrection": "Add the precise section 2 substitute, its conditions and authorized recipients; consolidate duplicate database wording.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines multiple documentary duties by applicant class and separate substitution rules.",
+          "proposedCorrection": "Split if retained as historical legal propositions.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af73a8d18ab29068a106cf27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c13974912b7010baa8df60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dbd796f4e58768db2d5db8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b04df1aafecf56af98f92134",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2c384e0d588b4b090f12f96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81f50f6e86ef4be7f3769694",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eac12a61656e65e57edb4c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic 2012 repealing instrument in corpus"],
+      "dependencyDigests": {},
+      "notes": "LR7C-02 non-blind supplemental reconciliation; archive and existing assessments read. Retain original rejection and refer material defects to LR7-D. No proposition changes."
+    },
+    {
+      "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+      "inputSha256": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 6 was repealed effective 2012-09-01.",
+          "proposedCorrection": "Historical only.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The notice concerns conversion of the registered individual into a company of which that person is sole partner, and not an unrestricted incorporation; the interim registration and competent commission need their historical procedural context.",
+          "proposedCorrection": "Preserve exclusive actor condition and link historical registration procedure.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f551df350a6a89b7f3ed3d9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Authentic 2012 repealing instrument in corpus"],
+      "dependencyDigests": {},
+      "notes": "LR7C-02 non-blind supplemental reconciliation; archive and existing assessments read. Retain original rejection and refer material defects to LR7-D. No proposition changes."
+    },
+    {
+      "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+      "inputSha256": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 26 section 1 was repealed effective 2019-04-01; successor debtor tests differ.",
+          "proposedCorrection": "Maintain historic restriction and verify Article 30bis section 3/1 independently.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The PC 124 derogation depends on the historically applicable Article 34bis advances. Current consolidated Article 34bis contains changed reference periods and conditions, so it cannot establish the 2007 version.",
+          "proposedCorrection": "Retrieve version applicable at the historical date, distinguish alternative from cumulative conditions and verify successor.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2018 amending Act in corpus",
+        "2007 applicable version of Article 34bis"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7C-02 non-blind supplemental reconciliation; archive and existing assessments read. Retain original rejection and refer material defects to LR7-D. No proposition changes."
+    },
+    {
+      "propositionId": "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+      "inputSha256": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The report is explanatory and cannot determine the operative deadline. Article 12 uses filing through the central platform, while Article 33 uses receipt for transitional direct filing.",
+          "proposedCorrection": "Separate report from operative Articles 12-14 and 32-33.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The debt-based radiation procedure is discontinued only if the entrepreneur actually regularises within the specified period, not merely when that period expires.",
+          "proposedCorrection": "State actual timely regularisation as the condition.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The report's planned 2009 platform date is not evidence of actual activation; the operative transitional rule uses the quarter of activation.",
+          "proposedCorrection": "Record planned versus actual date separately; actual activation remains unknown.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 12 registration procedure was repealed effective 2012-09-01.",
+          "proposedCorrection": "Keep only historical context.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Registration decision, radiation decision, hearing and publication/platform transition are distinct propositions.",
+          "proposedCorrection": "Separate historical duties and actors.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85bfd24048374c8d682b2f56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e43ff4a625d220bc8c8acab7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54d052ca5422b4329d96b204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49959e7566ca8f49d9bbd226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a36e495a0a96c690df0e6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2012 repealing instrument in corpus",
+        "Actual central platform activation record",
+        "Complete historical operative radiation provisions and applicable versions"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7C-02 non-blind supplemental reconciliation; archive and existing assessments read. Retain original rejection and refer material defects to LR7-D. No proposition changes."
+    },
+    {
+      "propositionId": "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+      "inputSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The transitional end depends on actual platform activation, which has not been established. Article 12 was subsequently repealed.",
+          "proposedCorrection": "Preserve the relative inclusive quarter-end and identify actual activation only with evidence.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The registration procedure to which Articles 32-33 refer no longer applies following repeal of Articles 3 and 12; the transitional provisions cannot create an active registration workflow.",
+          "proposedCorrection": "Classify as historical without inventing formal repeal of Articles 32-33.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Direct filing by contractors and the decision clock for the commission have distinct actors and consequences.",
+          "proposedCorrection": "Split if retained.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67125bb44052a12942a457f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a36e495a0a96c690df0e6ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Actual central platform activation record",
+        "Authentic 2012 repealing instrument in corpus"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7C-02 non-blind supplemental reconciliation; archive and existing assessments read. Retain original rejection and refer material defects to LR7-D. No proposition changes."
+    },
+    {
+      "propositionId": "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+      "inputSha256": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 12 was repealed effective 2012-09-01.",
+          "proposedCorrection": "Keep historical only.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 12 section 1 refers to eligibility under Article 2 and requests under Article 10 section 2. Article 33 also provides a historical transitional receipt-based clock.",
+          "proposedCorrection": "Bind the cross-references, eligibility/request scope and transitional trigger; preserve registered-letter notice and objective reasons.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Decision timing and a separate ground for rejecting an application are distinct legal consequences.",
+          "proposedCorrection": "Separate deadline, extension procedure and rejection ground.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba52dbdd6acbe6f65bf92f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72c8ecc0be6b61f69504ce7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a36e495a0a96c690df0e6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2012 repealing instrument in corpus",
+        "Actual platform activation date"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7C-02 non-blind supplemental reconciliation; archive and existing assessments read. Retain original rejection and refer material defects to LR7-D. No proposition changes."
+    },
+    {
+      "propositionId": "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce",
+      "inputSha256": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The Report to the King is not binding; Article 26 and historically applicable Article 34bis govern.",
+          "proposedCorrection": "Use operative provisions for thresholds and timing.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The report says from EUR 70 but operative Article 26 section 2 says no more than EUR 70; exactly EUR 70 is not debt under this test.",
+          "proposedCorrection": "Use the strict greater-than boundary for debtor status, subject to all conditions.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The PC 124 advance criterion is a replacement of the general debt tolerance in the specified case, not an additional universal condition.",
+          "proposedCorrection": "Model the alternative branch and verify the historical Article 34bis version.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The operative Article 26 sections 1 and 2 were repealed in 2019 and successor text must be considered separately.",
+          "proposedCorrection": "Retain historical only.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The report combines RSZ and fund debt criteria and different advance calculations.",
+          "proposedCorrection": "Split distinct tests and actors.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical Article 34bis applicable version",
+        "Authentic 2018 amending Act in corpus"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR7C-02 non-blind supplemental reconciliation; archive and existing assessments read. Retain original rejection and refer material defects to LR7-D. No proposition changes."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition request fr-29d03a61-ae25-4b02-8df1-ff29c7200212",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "10/10 current digest-bound records; zero diagnostics"
+    },
+    {
+      "command": "Factory validate.proposition request fr-29d03a61-ae25-4b02-8df1-ff29c7200212",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "10/10 current digest-bound records; zero diagnostics"
+    },
+    {
+      "command": "Factory validate.proposition request fr-29d03a61-ae25-4b02-8df1-ff29c7200212",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10/10 current digest-bound records; zero diagnostics"
+    }
+  ],
+  "notes": "Reconciliation of LR7C-02; all ten are rejected P0 historical/contextual records. Non-blind; no new PASS attestations. Previously published current-date assessments for first two records reused; new sidecars for remaining eight. Uniqueness and future-sector applicability remain UNKNOWN."
+}

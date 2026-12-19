@@ -1,0 +1,340 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-00d9a429a4557b39e3cb80a1",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1002-20261214"
+  },
+  "baseCommit": "de478217fe2249c2cc1655a47945070391194b2d",
+  "startedAt": "2026-12-14T11:17:21Z",
+  "completedAt": "2026-12-14T12:26:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "construction-liability-insurance-act-2019",
+      "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829"
+    }
+  ],
+  "assigned": [
+    "lk-0ad454e1-c9fc-4ed1-85db-21bbc30f5b48",
+    "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12",
+    "lk-8306a325-c983-4b9a-99d7-83de15fec9d4",
+    "lk-953caae6-39e6-4933-a536-a3f703db20ad",
+    "lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08",
+    "lk-ee26f0d0-675e-4045-af0a-640105c83707"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0ad454e1-c9fc-4ed1-85db-21bbc30f5b48",
+      "inputSha256": "a7d6cfbabf08b472a6bb273d2e7c0ac19cf972af65264eabc87e7f15107eb7eb",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 5 sets an exhaustive statutory list subject to other legally authorised exclusions. The abstract rule is correct as written but not an exhaustive coverage inventory; it must not be used to decide an individual exclusion without reading the full list and relevant implementing law.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Specify that this is a meta-rule rather than a full exclusion list; identify the list and related nonperformance proposition. Verify the 2014 Insurance Act and implementing exclusions before treating coverage as complete.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0700d21ca9adac7f4d0f627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f7017abbd18c125a0c5a22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7222e5753448f40383e695b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-4e0f2326-13fa-43e4-9c47-686b9783b0a4"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full relevant implementing decrees and cross-referenced 2014 Insurance Act not completely verified. Official consolidated text linked by SPF Economie; readable published text and Refli consolidation compared with archive. No independent full-current-law PASS asserted."
+      ],
+      "notes": "Non-blind targeted reassessment of existing archived claims; context and current-law limits explicitly retained. Proposed correction does not itself change the proposition or formal status."
+    },
+    {
+      "propositionId": "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12",
+      "inputSha256": "a02b307e13d037ec64f9ffa744a026c6c8cd0042e8a9657eef38254455c87a0d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Article 2 limits the four regulated professions to specified intellectual services for immovable works in Belgium. Other providers have cumulative independence, remuneration, third-party and non-representation criteria, developer and qualifying own/group/temporary-association exclusions. The actor cites Article 3 alone; generic verification limitations cannot resolve the materially different scope for ordinary execution contractors.",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Bind exact Article 2 definitions and exclusions, with conditional applicability; distinguish named professions from other providers.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 9 is an explicit derogation from Article 3 for officials whose liability is covered by the authority. The listed exception addresses only decennial liability. The employer rule in Article 3 paragraph 3 is distinct.",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Link or cite Article 9 and distinguish the employer subscription rule without imposing a second policy on employees.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived exclusion cites old Civil Code Articles 1792 and 2270. The later Act of 22 July 2026 Article 40 replaces this reference on commencement; the existing wording remains appropriate before commencement, not an immediate error.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the future transition as a bounded limitation; verify Articles 49–50 and successor treatment without prematurely changing current statutory reference.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c893744171e5782bdb819d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a04e18598b0c42384496a347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd339282cd53a018258d208",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae98c82f9a537068d0a700de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f7017abbd18c125a0c5a22c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-4e0f2326-13fa-43e4-9c47-686b9783b0a4"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full relevant implementing decrees and cross-referenced 2014 Insurance Act not completely verified. Official consolidated text linked by SPF Economie; readable published text and Refli consolidation compared with archive. No independent full-current-law PASS asserted."
+      ],
+      "notes": "Non-blind targeted reassessment of existing archived claims; context and current-law limits explicitly retained. Proposed correction does not itself change the proposition or formal status."
+    },
+    {
+      "propositionId": "lk-8306a325-c983-4b9a-99d7-83de15fec9d4",
+      "inputSha256": "a7f19deb07afe26f130d77edbd01c7fd2943820c2c865b9e47af844646d8abf3",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 5 point 3 permits exclusion of total/partial nonperformance, including failure to take or maintain insurance or provide security as well as delay and rework. The two examples in the current record are not presented as exhaustive; no contradictory claim identified.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Include or explicitly bound the omitted example (a), retain the permissive modality, and distinguish permitted exclusion from actual policy terms.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0700d21ca9adac7f4d0f627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f7017abbd18c125a0c5a22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7222e5753448f40383e695b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-4e0f2326-13fa-43e4-9c47-686b9783b0a4"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full relevant implementing decrees and cross-referenced 2014 Insurance Act not completely verified. Official consolidated text linked by SPF Economie; readable published text and Refli consolidation compared with archive. No independent full-current-law PASS asserted."
+      ],
+      "notes": "Non-blind targeted reassessment of existing archived claims; context and current-law limits explicitly retained. Proposed correction does not itself change the proposition or formal status."
+    },
+    {
+      "propositionId": "lk-953caae6-39e6-4933-a536-a3f703db20ad",
+      "inputSha256": "bd329b0df79e8e418161380f02d1a93a200b8caa01e2bb966f0da745986ccac5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 9 paragraph 1 is correctly expressed. The actor refers to a construction professional without explicit Article 2 role boundaries, and a public contract alone is not public-official status. Paragraph 2 concerns authority liability, not a second condition of paragraph 1.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind the Article 2 definitions and restrict this exception to actual official status and authority cover; keep the paragraph 2 authority liability and separate decennial exception distinct.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a04e18598b0c42384496a347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c893744171e5782bdb819d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd339282cd53a018258d208",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-4e0f2326-13fa-43e4-9c47-686b9783b0a4"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full relevant implementing decrees and cross-referenced 2014 Insurance Act not completely verified. Official consolidated text linked by SPF Economie; readable published text and Refli consolidation compared with archive. No independent full-current-law PASS asserted."
+      ],
+      "notes": "Non-blind targeted reassessment of existing archived claims; context and current-law limits explicitly retained. Proposed correction does not itself change the proposition or formal status."
+    },
+    {
+      "propositionId": "lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08",
+      "inputSha256": "a6af1be993bea729ee8124406ec8b68ae6da4e58d0e95886185022984d989a3b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c893744171e5782bdb819d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a04e18598b0c42384496a347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd339282cd53a018258d208",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd3d9f0567ace7562466753",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f7017abbd18c125a0c5a22c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-4e0f2326-13fa-43e4-9c47-686b9783b0a4"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full relevant implementing decrees and cross-referenced 2014 Insurance Act not completely verified. Official consolidated text linked by SPF Economie; readable published text and Refli consolidation compared with archive. No independent full-current-law PASS asserted."
+      ],
+      "notes": "Existing factory-ready review and its four MINOR and one INFO findings remain unchanged. The employer obligation and Article 8/9 references match the archived paragraph. No new material finding established. This targeted follow-up does not replace or re-attest the previous Opus pass; do not unnecessarily change the digest. The Welfare Act Article 2(1) excerpt includes an incomplete Constitutional Court annotation; its operative scope and implementing law have not been independently fully established."
+    },
+    {
+      "propositionId": "lk-ee26f0d0-675e-4045-af0a-640105c83707",
+      "inputSha256": "c13e8e492aa4ba251970713212364756130c0c92fdf4c0447df2633dda4cb423",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The three-year cessation rule is for the professions defined in Article 2, not every construction service provider; Article 9 derogates from Article 3. Neither the defined scope nor this derogation is explicit.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind Article 2 applicability and Article 9 exception, keeping the cessation rule distinct from the employer rule.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The existing timing correctly follows deregistration or activity cessation. Article 6 has a distinct conditional 36-month extended claim-reporting mechanism measured from policy expiry.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Explicitly distinguish Article 3 cessation cover from Article 6 reporting tail; do not conflate the two.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c893744171e5782bdb819d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a04e18598b0c42384496a347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7222e5753448f40383e695b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd339282cd53a018258d208",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-4e0f2326-13fa-43e4-9c47-686b9783b0a4"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full relevant implementing decrees and cross-referenced 2014 Insurance Act not completely verified. Official consolidated text linked by SPF Economie; readable published text and Refli consolidation compared with archive. No independent full-current-law PASS asserted."
+      ],
+      "notes": "Non-blind targeted reassessment of existing archived claims; context and current-law limits explicitly retained. Proposed correction does not itself change the proposition or formal status."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.7
+    }
+  ],
+  "notes": "Targeted follow-up of six insurance propositions. Reviewed archived Act of 9 May 2019, arts. 2–9, and cross-reference leads; incomplete full implementing-law and current-law review explicitly recorded. External reference: https://refli.be/fr/lex/2019013002 and https://refli.be/fr/lex/2026005775 (future amendment). No PASS, no change to previously ready employer record. No new propositions. Original digests verified against latest main review bindings; executor rechecks actual digests."
+}

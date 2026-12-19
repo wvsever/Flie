@@ -1,0 +1,607 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-56d96d00695f62e31a51f3ea",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-g1-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe1b1b2829d369661ea83462c0c9133aa683d83e",
+  "startedAt": "2026-12-16T13:13:27Z",
+  "completedAt": "2026-12-16T13:17:02Z",
+  "assigned": [
+    "lk-180c570b-b6be-4a57-b0b5-1c8701624d8b",
+    "lk-515f8f92-9d98-4e2c-a968-c3f3d09e8241",
+    "lk-9437832d-169e-4b56-a5b8-4f279360bf9e",
+    "lk-9c233a05-673e-42e4-a7f4-9d51babf465f",
+    "lk-9cd11daf-88f5-447a-99c1-5afcb6090d56",
+    "lk-9e2d08dc-0083-46e4-940c-e20b0772ed28",
+    "lk-9fb7d429-0347-47ff-a8af-601df3b3cc76",
+    "lk-04ea1487-e057-4f5e-896b-e3db58107a57",
+    "lk-21a2d5f4-ab1e-403c-ad5a-4ee29669904a",
+    "lk-38b625cf-1e6e-4292-9345-5716467c54a1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-180c570b-b6be-4a57-b0b5-1c8701624d8b",
+      "inputSha256": "37ca2e78770758d8ee4408bb3efee85280f3d03e05dbf986a178d7651be75741",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b9ae8025705010d443c2273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d9ed6000c604059b6d5265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "37ca2e78770758d8ee4408bb3efee85280f3d03e05dbf986a178d7651be75741",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 25 November 1991 governs unemployment benefits and employer certificates for all employers, including Belgian construction employers whose workers are placed on temporary unemployment or leave.",
+        "blind": true
+      },
+      "notes": "Art. 137, § 1, first paragraph, 1°, the second and third paragraphs (part-time exception, KB 31 August 2014, in force 1 January 2016) and § 2, 2°bis match the archived consolidation to 14 October 2026; the royal decree of 9 July 2024 did not touch them; art. 138bis excludes this certificate from electronic transmission. RVA E14 is kept in limitations as guidance. No active duplicate (lk-a23edc8c is SPLIT; lk-c6131cee covers the C4 as benefit application)."
+    },
+    {
+      "propositionId": "lk-515f8f92-9d98-4e2c-a968-c3f3d09e8241",
+      "inputSha256": "2958c7fde452eacf4fe4ae5ec5e5699b386f4a35f2e16af17342c775a44afa6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The archived consolidation regulation-883-2004-consolidated-2026-11-01 states in its own header that the wording of Regulation (EU) 2026/2359 it prints applies only from 2 November 2028 (art. 91 as amended). The record says only that the application date 'was not worked out' and presents both wordings as equivalent sources; until 2 November 2028 the earlier wording (consolidation to 31 July 2019, e15) is the one in force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14", "e15"],
+          "proposedCorrection": "State that art. 65 as reworded by Regulation (EU) 2026/2359 applies from 2 November 2028 and that until then the earlier wording (e15) leads; keep the remark that both give the same result for partial unemployment.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-802d8a2c3579759f255d3d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fca3a89962f381bf747ad5e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b67ce3658126f025243170a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05496d590511a6486a63bd8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd5bfa3ae394f4a5c55fe2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a71f82bd3849de776a360dda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdff051562632dc2a5465a0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c380a56c74e81815ad672869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b21d95d9780883c0d20abe15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06f6f4e7c6fcd6fcdf1585e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-982b17d48e7c0eaa396f3d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd1dc295ae6c1ddbd42b21de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/2359 as published in the Official Journal (only the EUR-Lex consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2958c7fde452eacf4fe4ae5ec5e5699b386f4a35f2e16af17342c775a44afa6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 25 November 1991 governs unemployment benefits and employer certificates for all employers, including Belgian construction employers whose workers are placed on temporary unemployment or leave.",
+        "blind": true
+      },
+      "notes": "Art. 66 (main residence and actual stay; ministerial delegation covering actual stay only) and ministerial decree art. 39, 1° to 6° verified; the frontier-worker reasoning is correctly labelled inference. Not a duplicate of lk-fe69c734 (frontier-worker case only)."
+    },
+    {
+      "propositionId": "lk-9437832d-169e-4b56-a5b8-4f279360bf9e",
+      "inputSha256": "e07bcb766ed966cb840a91ddfa30d7803627f3c6d6d51d4d9439f76a62e18982",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b9ae8025705010d443c2273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e07bcb766ed966cb840a91ddfa30d7803627f3c6d6d51d4d9439f76a62e18982",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 25 November 1991 governs unemployment benefits and employer certificates for all employers, including Belgian construction employers whose workers are placed on temporary unemployment or leave.",
+        "blind": true
+      },
+      "notes": "Art. 137, § 2, 2° verified; no time limit in the decree; art. 138bis, § 1, second paragraph, 3° excludes the arbeidsbewijs from electronic transmission. Guidance E14 kept in limitations. No active duplicate."
+    },
+    {
+      "propositionId": "lk-9c233a05-673e-42e4-a7f4-9d51babf465f",
+      "inputSha256": "39545f91a0f37d66f0bfe54abf5f6a2d4e87316da4239ee0c8ac9c166973e8b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fc3e9e7814614fbaa1a62572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dd5ec00b109c5b20e81f3af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2f1e064e42830a43ce243e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian legislation on foreigners and on the employment of foreign workers (referred to by art. 69, § 1 and § 2, 1°)"
+      ],
+      "attestation": {
+        "propositionSha256": "39545f91a0f37d66f0bfe54abf5f6a2d4e87316da4239ee0c8ac9c166973e8b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 25 November 1991 governs unemployment benefits and employer certificates for all employers, including Belgian construction employers whose workers are placed on temporary unemployment or leave.",
+        "blind": true
+      },
+      "notes": "Art. 69 verified; '90' replaced '60' by art. 143 of the Programme Act of 18 July 2025, which sits in title 5, chapter 1, section 2 brought into force on 1 March 2026 by art. 207, second paragraph; transitional arts. 208 to 212 contain nothing on art. 69 (checked in the archived act). No active duplicate."
+    },
+    {
+      "propositionId": "lk-9cd11daf-88f5-447a-99c1-5afcb6090d56",
+      "inputSha256": "715af131dd101c6c2e3b67bc2dc37c43302a402dd563e7b705bcfa61b7a0356b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Art. 7 of the royal decree of 9 July 2024 kept the former wording of arts. 71, 71ter, 137, 138bis and 154 until 30 June 2025 in two cases: an employer's approved request for paper control cards (§ 2) and a worker's own request for a paper control card (§ 3). The limitation mentions only the employer route.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Say that art. 7, §§ 2 and 3 kept the former wording until 30 June 2025 (extendable by the Minister to 31 December 2025, § 4) for an employer's approved request or a worker's own request for a paper control card, and that the transition has lapsed.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d9ed6000c604059b6d5265",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88dc21c9f1afd68c8a069119",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regional decrees and ordinances on apprenticeship contracts (art. 27, 2°, c))"
+      ],
+      "attestation": {
+        "propositionSha256": "715af131dd101c6c2e3b67bc2dc37c43302a402dd563e7b705bcfa61b7a0356b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 25 November 1991 governs unemployment benefits and employer certificates for all employers, including Belgian construction employers whose workers are placed on temporary unemployment or leave.",
+        "blind": true
+      },
+      "notes": "§ 3 second paragraph and § 5 verified (inserted by KB 1 July 2014, in force 1 July 2015); § 3 first paragraph repealed by KB 9 July 2024 art. 3, 3° from 1 January 2025; art. 6 exclusion (sheltered workshops) irrelevant to construction. No active duplicate."
+    },
+    {
+      "propositionId": "lk-9e2d08dc-0083-46e4-940c-e20b0772ed28",
+      "inputSha256": "8332792cd4dd24620f0d5952abda54060ec4267d891ced29c2719fe049b1aba9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0e04fae496b27b975192dd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24a64b2365912b40aca3efb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b801e635a4d96a80223b212d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8332792cd4dd24620f0d5952abda54060ec4267d891ced29c2719fe049b1aba9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 25 November 1991 governs unemployment benefits and employer certificates for all employers, including Belgian construction employers whose workers are placed on temporary unemployment or leave. Construction customary non-working days (for example collective rest days) are directly relevant.",
+        "blind": true
+      },
+      "notes": "Art. 55, 1° with its thirty-day rule and the part-time income-guarantee exception verified; the 5° 'not for temporary unemployment' sentence is correctly kept out. PC 124 rest-day context in limitations checked against the archived royal decree of 4 October 2026 (six rest days in 2027 and 2028, in force 23 October 2026). lk-eed16d70 is a guidance record linked to the same rule, not a duplicate."
+    },
+    {
+      "propositionId": "lk-9fb7d429-0347-47ff-a8af-601df3b3cc76",
+      "inputSha256": "691cdbe95571333a3e6b250b02d40ca278709085a9634145aec255ea6e9f64d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title speaks of 'a permit gap of more than 90 days'; art. 43, § 2, first paragraph says the worker resumed work under a new permit 'na een termijn van 90 dagen'. The condition text in the body follows the law; the title adds a boundary the text does not state.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Use the wording of the article in the title: 'who resumed work under a new permit after a period of 90 days'.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The actor includes temporarily unemployed workers, but the record does not mention art. 42bis (immediately preceding, in force 1 July 2022, amended 1 March 2026), which admits a full-time or voluntary part-time worker who becomes temporarily unemployed without a waiting period in derogation from arts. 30 and 33. How that waiver interacts with the § 2 duty to meet arts. 30 or 33 again is not settled by the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation naming art. 42bis and stating that its interaction with art. 43, § 2 for a temporarily unemployed foreign worker is not resolved by the saved texts.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7dbdcf88602cf0cecf45196f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian legislation on foreigners and on the employment of foreign workers (referred to by art. 43)",
+        "Act of 13 December 1976 approving bilateral agreements on the employment of foreign workers"
+      ],
+      "attestation": {
+        "propositionSha256": "691cdbe95571333a3e6b250b02d40ca278709085a9634145aec255ea6e9f64d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 25 November 1991 governs unemployment benefits and employer certificates for all employers, including Belgian construction employers whose workers are placed on temporary unemployment or leave.",
+        "blind": true
+      },
+      "notes": "Art. 43 §§ 1-2 verified; § 2, first paragraph replaced by art. 114 of the Programme Act of 18 July 2025 (title 5, chapter 1, section 2, in force 1 March 2026 under art. 207); no transitional rule on art. 43. Minor points only. No active duplicate (lk-c30bb3f4 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-04ea1487-e057-4f5e-896b-e3db58107a57",
+      "inputSha256": "6d64036e621f195b3a7f214f347a5257ef4408bd6b838b9b03a7807572a36530",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The yearly notice of § 3 takes the place of the notice of § 1, which is addressed to the local TWW directorate and to the employer's prevention adviser-occupational physician; art. VI.3-28 also requires prior consultation of the Committee and workers (§ 1) and transmission of the notice to the employer of the undertaking active at the place of work (§ 2). The action names only the TWW directorate. The DEPENDS_ON target lk-9712fb75 states the physician recipient, so this is a completeness point, not a wrong rule; the binding § 3 content also overlaps that target, which is acceptable because this record's own contribution is the FPS single-directorate reading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the prevention adviser-occupational physician as recipient (§ 1) or say that the recipients of § 1 apply, and point to art. VI.3-28 §§ 1-2 as linked duties.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90de5414319118468b365f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd4825aaf65539e0a5f36c5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41b2119d0d8d65b66f98d5fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6dccb877eb938803f29b85c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9712fb75-c4c4-4342-86ac-2ef2135376a4": "e9261fa2eee175cb30003b22e5b53620f7d64887ae5cae940b73180c39a506fd"
+      },
+      "unreadSources": ["The FPS Employment notice form referred to in art. VI.3-27, § 4"],
+      "attestation": {
+        "propositionSha256": "6d64036e621f195b3a7f214f347a5257ef4408bd6b838b9b03a7807572a36530",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers only if their own workers carry out asbestos inventory, fibre measurement, material analysis or waste recycling; the record states this narrow scope.",
+        "blind": true
+      },
+      "notes": "Codex art. VI.3-27 §§ 1, 3, 4 as replaced by art. 17 of the royal decree of 19 December 2025 (in force 22 December 2025, art. 64) verified; FAQ answer correctly labelled guidance and used only for the point the Codex leaves open. Not a true duplicate of lk-9712fb75. Dependency digest bound."
+    },
+    {
+      "propositionId": "lk-21a2d5f4-ab1e-403c-ad5a-4ee29669904a",
+      "inputSha256": "eb6a772fe5414d6c230ec2975a0323f6bae9cd5b62b495dab4309cd9b46dae4d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d301edbd4b275159c069ac56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2fba2723173ccba9091b246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c6c87b18309417acc0e3a2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8b25bafad149baef83f111",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c287c94742d6a704410f9234",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1021c54531de4522bf34e157",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea1fb4337703c7a8a84c0742",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab88a441f6e72d3673616af4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79e03f34c9e05ef215393aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd19196207bd85e22342d353",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-eaed5143-e23d-4a30-8b76-016ae9e6b671": "70f0b50024fbac1ee38f112ab307f67f6fdf1f5a48790d644050071e8a420070"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eb6a772fe5414d6c230ec2975a0323f6bae9cd5b62b495dab4309cd9b46dae4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to companies subject to Belgian corporate or non-resident tax that perform art. 30bis, § 1, 1°, a) construction works and have working partners.",
+        "blind": true
+      },
+      "notes": "Art. 17bis § 1ter verified in the Justel consolidation (copy 9 June 2026): administrative (not criminal) fine EUR 500-4,000 per infringement, directors jointly liable; inserted by Programme Act 22 December 2023 art. 66; Justel gives 1 July 2024 (art. 77: date set by the King, at the latest 1 July 2024); art. 78 § 1 transition verified. No later amendment of § 1ter found (Programme Act 18 July 2025 art. 240 touches only § 1bis; the 2026 Criminal Code harmonisation acts do not amend royal decree no. 38). No active duplicate (lk-9516ac11 SPLIT, lk-a4c3b6d1 SUPERSEDED). Dependency digest bound."
+    },
+    {
+      "propositionId": "lk-38b625cf-1e6e-4292-9345-5716467c54a1",
+      "inputSha256": "0512f8fc1e43994e202f97fd1ca03e08768d8e0e2d639dca61b22bd925db27ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception describes persons of arts. 7 and 7bis as 'excluded helpers, such as the assisting spouse'. Art. 7 lists persons not subject as helpers (the spouse unless art. 7bis applies, young unmarried helpers before the year they turn 20, occasional helpers); art. 7bis covers the assisting spouse, who is subject as a helper. Both are excluded from art. 23bis/2, so the outcome is right, but the label misdescribes art. 7bis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Say: persons referred to in art. 7 (helpers not subject to the decree, such as a spouse outside art. 7bis, young unmarried helpers and occasional helpers) and art. 7bis (the assisting spouse) are not helpers for art. 23bis/2.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2fba2723173ccba9091b246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c6c87b18309417acc0e3a2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480d18105e50960318975559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8b25bafad149baef83f111",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c287c94742d6a704410f9234",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1021c54531de4522bf34e157",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab88a441f6e72d3673616af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e03f34c9e05ef215393aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0609055748760742e101aa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4fc40376c422faa2f6e736c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd19196207bd85e22342d353",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e56a6027-9a83-4511-8447-c6457d227bc3": "756c6ac284e672f2ad9351627f28c69235debbddb9575304a405f9d0f671073a"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0512f8fc1e43994e202f97fd1ca03e08768d8e0e2d639dca61b22bd925db27ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to self-employed persons performing art. 30bis, § 1, 1°, a) construction works who are assisted by helpers.",
+        "blind": true
+      },
+      "notes": "Art. 17bis § 1quater and art. 23bis/2 verified in the Justel consolidation; administrative fine EUR 500-4,000, no directors' liability; in force 1 July 2024; art. 78 § 2 transition verified. No active duplicate. Dependency digest bound."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.7,
+      "detail": "run once by the orchestrator at fe1b1b2829d369661ea83462c0c9133aa683d83e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.9,
+      "detail": "run once by the orchestrator at fe1b1b2829d369661ea83462c0c9133aa683d83e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

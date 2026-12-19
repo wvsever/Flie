@@ -1,0 +1,662 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-763d102e89aedbf1e66dae24",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-763d-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f538009c4e301947002cd5370e73286a9f33bfd7",
+  "startedAt": "2026-12-16T06:02:10Z",
+  "completedAt": "2026-12-16T06:04:32Z",
+  "assigned": [
+    "lk-56f2ac91-3e84-4b57-8da6-0e61c7f93b25",
+    "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000e",
+    "lk-64b49540-c033-409d-b884-0088894ec8db",
+    "lk-681d55c9-644d-421d-91ba-2b4826fbc67c",
+    "lk-68f735df-6c8c-46c5-af3a-0411fcb4a771",
+    "lk-740ab86e-8196-485b-976e-24d3c712254e",
+    "lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28",
+    "lk-784a90e1-53f9-476e-b18d-0a7068b32789",
+    "lk-7cfa99fa-5385-4a54-b2d1-ecf3f890ce35",
+    "lk-8c045b57-94f1-419e-8484-f4e25b2c3195"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-56f2ac91-3e84-4b57-8da6-0e61c7f93b25",
+      "inputSha256": "1404ae48cdd52927db73339d49c65fd848b258aac6c4f9987444ca57ef91e044",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 point 1.2.1 (archived) limits annex 6 to industrial buildings to be erected and extensions (and qualifying non-industrial parts) for which the building application was filed from 15 August 2009, and point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, industrial installations not in buildings and certain non-industrial parts; art. 1 excludes existing buildings. The record states the duty for any 'industrial building operator' with empty conditions, so title and actor suggest blanket applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: industrial building or extension within annex 6 point 1.2.1 with building application filed on or after 15 August 2009; add exceptions for annex 6 point 1.2.2 (single-storey <=100 m2, installations outside buildings, excluded non-industrial parts); cite the annex 6 scope passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The text puts the presence of extinguishing means as a state of the building; only the determination of nature and quantity (in consultation with the territorially competent fire brigade) is assigned to the 'exploitant'. Say so rather than making the operator the sole duty-holder of the presence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Actor: the operator (exploitant) determines nature and quantity in consultation with the territorially competent fire brigade; the presence requirement itself names no duty-holder."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)"
+      ],
+      "attestation": {
+        "propositionSha256": "1404ae48cdd52927db73339d49c65fd848b258aac6c4f9987444ca57ef91e044",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to contractors building or extending industrial buildings, but only within annex 6 scope.",
+        "blind": true
+      },
+      "notes": "Annex 6 point 8.2.1 (as replaced by RD 7 December 2016, in force 1 April 2017) read in full with annex 6 scope 1.2 and RD art. 1-2."
+    },
+    {
+      "propositionId": "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000e",
+      "inputSha256": "0c895803d1ea702fbf5d07666e007d22ff54cb08284927583e18f0161a9eb23e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex 5/1 point 1 limits its reaction-to-fire requirements to buildings referred to in annexes 2/1, 3/1 and 4/1 (so not annex 6 industrial buildings), and Table III columns depend on the occupancy type set under point 2 (default type 1 when not communicated). Worth adding to the limitations of this navigation record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add limitation: annex 5/1 applies to buildings of annexes 2/1, 3/1 and 4/1; Table III column depends on building height class and occupancy type (point 2, default type 1)."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The provision names no actor; 'designer or contractor' is an inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the text names no duty-holder."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3998bfda8b1fc6a75578d037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69606f0b265720f085b50f59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)"
+      ],
+      "attestation": {
+        "propositionSha256": "0c895803d1ea702fbf5d07666e007d22ff54cb08284927583e18f0161a9eb23e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Finish selection in evacuation routes and stairwells is construction work; record is a pointer, not a classification.",
+        "blind": true
+      },
+      "notes": "Annex 5/1 point 4.1 and Table III verified; points 4.2, 4.3 and 5 correctly flagged in limitations."
+    },
+    {
+      "propositionId": "lk-64b49540-c033-409d-b884-0088894ec8db",
+      "inputSha256": "7df17cecc5c075f9809efe6a17db9f8d3c603bd789ae133c881fd35770a4f0a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The signage rule is in point 4.6.3.3.2 (pellet silos); the title reads as applying to every fuel storage room, including liquid fuel rooms. The actor text does restrict it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: 'Pellet fuel storage room entrance signage: authorised access and ventilation before entry'."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "'Ventilate before entry' is the content of the required sign, not a timing of the signage duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move to the action text as sign content; leave timing empty."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Chapter 4 of annex 7 applies to heating departments referred to in point 5.1.2.2 of annexes 2/1, 3/1 and 4/1, which are not archived; the applicability of the chapter to a given building therefore stays unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add limitation naming the unarchived point 5.1.2.2 of annexes 2/1, 3/1 and 4/1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)"
+      ],
+      "attestation": {
+        "propositionSha256": "7df17cecc5c075f9809efe6a17db9f8d3c603bd789ae133c881fd35770a4f0a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Signage at pellet storage rooms is installed during building works.",
+        "blind": true
+      },
+      "notes": "Annex 7 points 4.2, 4.6.3.3.2 and 4.9 (inserted by RD 20 May 2022, in force 1 July 2022) read; the 4.9 exclusion of 4.6.3 for pre-1 July 2022 applications is correctly recorded."
+    },
+    {
+      "propositionId": "lk-681d55c9-644d-421d-91ba-2b4826fbc67c",
+      "inputSha256": "bf701be34bce435447ed224dee6c5a7a1d4410e67a03643087296cef9cf7578c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Point 4.5.2.4 second paragraph prescribes how the manual fuel shutoff is ensured: a manually operated sectioning valve in the gas supply to the heating department, operable without tools in an emergency from an accessible place outside the building or a space reachable without a key, at a maximum distance of '20' (unit missing in the archived text) from the heating department. The record omits these requirements while its 'exception' (gas meter valve may serve 'if the above conditions are met') depends on them, so the record is incomplete and the alternative cannot be applied.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the sectioning-valve requirements of point 4.5.2.4 second paragraph as conditions of the manual fuel shutoff (keeping the distance unit as unknown), and present the gas meter or intermediate gas meter valve as an alternative means meeting those same conditions, not an exception.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The 75 kW aggregate combustion-input threshold and gas-fuel condition of points 4.5 and 4.5.2 are only in limitations; the title reads as any gas boiler room.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add condition: boiler room with combustion appliances of aggregate input >= 75 kW fed with gaseous fuel; also note the unarchived point 5.1.2.2 of annexes 2/1, 3/1, 4/1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)"
+      ],
+      "attestation": {
+        "propositionSha256": "bf701be34bce435447ed224dee6c5a7a1d4410e67a03643087296cef9cf7578c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installation of gas boiler rooms is construction/installation work.",
+        "blind": true
+      },
+      "notes": "Annex 7 points 4.2, 4.5, 4.5.2.4 and 4.9 read; 4.9 transition correctly recorded."
+    },
+    {
+      "propositionId": "lk-68f735df-6c8c-46c5-af3a-0411fcb4a771",
+      "inputSha256": "ba377a47df342eed43ee1b76434e82545bd1bab431d47eb7079f6ac9323a093d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Annex 7 chapter 5 is not a freestanding duty on all green roofs: annex 5/1 point 8.1 and annex 6 point 6.6 require roof coverings of class BROOF(t1) and exempt green roofs that comply with point 5 of annex 7; chapter 5's scope (5.2) is those green roofs. The vegetation-height limit at facade openings is therefore a condition for using the green-roof derogation from BROOF(t1), not an unconditional obligation on a designer or installer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Reframe as a condition of the derogation: a green roof that does not meet BROOF(t1) is exempted under annex 5/1 point 8.1 or annex 6 point 6.6 only if, among the other chapter 5 requirements, vegetation height near facade openings stays within the limit of point 5.7. Cite annex 5/1 point 8.1 and annex 6 point 6.6.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limit 'grens van de omliggende vegetatie' and 'he' are defined in annex 1 (terminology) and plate 7.6, neither of which is archived; the record cannot state the calculated limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Name annex 1 and plate 7.6 as unarchived and the limit as unknown."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)"
+      ],
+      "attestation": {
+        "propositionSha256": "ba377a47df342eed43ee1b76434e82545bd1bab431d47eb7079f6ac9323a093d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Green roof construction is construction work; the rule is an optional compliance route.",
+        "blind": true
+      },
+      "notes": "Annex 7 chapter 5 (inserted by RD 20 May 2022, in force 1 July 2022) read with annex 5/1 point 8.1 and annex 6 point 6.6."
+    },
+    {
+      "propositionId": "lk-740ab86e-8196-485b-976e-24d3c712254e",
+      "inputSha256": "4e2623a75dcac0354d9db4d639861b58daf7466c92adb2d5c87985eb5ca9519d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Chapter 3 scope (point 3.2) refers to parkings of point 5.2.4 of annexes 2/1, 3/1 and 4/1, which are not archived; 'parking within applicable annex scope' should cite 3.2 and name the unread annexes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite annex 7 point 3.2 and mark the scope of annexes 2/1, 3/1, 4/1 point 5.2.4 as unknown."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)"
+      ],
+      "attestation": {
+        "propositionSha256": "4e2623a75dcac0354d9db4d639861b58daf7466c92adb2d5c87985eb5ca9519d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Parking construction and handover documentation.",
+        "blind": true
+      },
+      "notes": "Annex 7 point 3.8.3 (chapter 3 as inserted by RD 20 May 2022, in force 1 July 2022) read; no transitional rule within chapter 3."
+    },
+    {
+      "propositionId": "lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28",
+      "inputSha256": "5affcc2b3116773f029bd6bf402eded89229c47ed233dc755f01cb5aaf94b9c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Chapter 4 scope (point 4.2) depends on point 5.1.2.2 of annexes 2/1, 3/1 and 4/1, not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)"
+      ],
+      "attestation": {
+        "propositionSha256": "5affcc2b3116773f029bd6bf402eded89229c47ed233dc755f01cb5aaf94b9c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Gas boiler room installation work.",
+        "blind": true
+      },
+      "notes": "Annex 7 points 4.2, 4.5, 4.5.2.1 and 4.9 read; threshold, solenoid valve location and transition correctly stated."
+    },
+    {
+      "propositionId": "lk-784a90e1-53f9-476e-b18d-0a7068b32789",
+      "inputSha256": "147ff711cb5765d7684702eeca65488dce9b6c892668d5a1ac3b3da87b2201fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "As for 3.8.3: cite chapter 3 scope point 3.2 and mark the unarchived point 5.2.4 of annexes 2/1, 3/1, 4/1 as unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite annex 7 point 3.2 and name the unread annexes."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)"
+      ],
+      "attestation": {
+        "propositionSha256": "147ff711cb5765d7684702eeca65488dce9b6c892668d5a1ac3b3da87b2201fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Parking construction signage.",
+        "blind": true
+      },
+      "notes": "Annex 7 point 3.8.2 read in context of chapter 3."
+    },
+    {
+      "propositionId": "lk-7cfa99fa-5385-4a54-b2d1-ecf3f890ce35",
+      "inputSha256": "76d48eb080a8368ee1377f1f1aa368935f146ba51f81ed3283ca0e9e80e5d1ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Chapter 4 scope depends on unarchived point 5.1.2.2 of annexes 2/1, 3/1 and 4/1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)"
+      ],
+      "attestation": {
+        "propositionSha256": "76d48eb080a8368ee1377f1f1aa368935f146ba51f81ed3283ca0e9e80e5d1ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Pellet storage installation in buildings.",
+        "blind": true
+      },
+      "notes": "Annex 7 points 4.2, 4.6.3.3 and 4.9 read; exclusion of 4.6.3 for pre-1 July 2022 applications correct."
+    },
+    {
+      "propositionId": "lk-8c045b57-94f1-419e-8484-f4e25b2c3195",
+      "inputSha256": "a9038f3b785367d456b78bc57b896a2b39064ec7cde594ed5ab68ca7500d0335",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines (a) the reference making Codex Book III title 5 apply to liquid fuel storage rooms, also in buildings without workplaces, and (b) a separate duty on a different actor, the building manager, to keep test and leak-tightness reports available to inspectors. The text makes (b) one of the modifications for buildings without workplaces only; the action states it generally, so actor and condition are blurred.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Split: (1) reference record for point 4.6.2 first and second sentence with the art. III.5-8/annex III.5-1 point 2.1 exclusion for buildings without workplaces; (2) obligation record: in buildings without workplaces, the building manager keeps test and leak-tightness reports available to supervising officials. Keep the 4.9 exclusion in both.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Codex art. III.5-1 (archived) has its own exclusions (e.g. quantities below 50/500/3000 litres by flammability class, vehicle tanks); a reference record should note that title 5's own scope applies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add limitation pointing to Codex art. III.5-1 scope and exclusions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)"
+      ],
+      "attestation": {
+        "propositionSha256": "a9038f3b785367d456b78bc57b896a2b39064ec7cde594ed5ab68ca7500d0335",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fuel storage rooms are built and installed by contractors.",
+        "blind": true
+      },
+      "notes": "Annex 7 points 4.2, 4.6.2 and 4.9 read; Codex Book III title 5 art. III.5-1 and III.5-8 checked in wellbeing-at-work-code-2017."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.0,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dd3779fb2d86d5143c4d2593",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-p2-energy-20261214"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:27:31.915Z",
+  "completedAt": "2026-12-14T19:32:34.196Z",
+  "assigned": [
+    "lk-02b5a13e-f524-4f4e-a43a-522b45d09969",
+    "lk-1504c132-0357-48b4-8c6e-71e64caa71ff",
+    "lk-1d350e14-222a-4424-91d0-e8bd2d230633",
+    "lk-36a0bcb2-7751-40f3-af19-e7a1db612c1c",
+    "lk-51db0f17-2309-465c-884e-bc68af2c4c67",
+    "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+    "lk-9bb4c712-ddd2-48c6-a69d-636bd18a58e0",
+    "lk-ced3709d-cd82-46de-a66f-9f378cfa6a62",
+    "lk-e682a680-4854-4652-84d4-d13325a6e583",
+    "lk-e6e9eb9e-04fc-41eb-96ba-79548482bd24"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-02b5a13e-f524-4f4e-a43a-522b45d09969",
+      "inputSha256": "d3aed9dddb62a671c4a58436436afd9137858c73baf63e35abc3244918f3718e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Archived and public Codex §1 expressly limits additional data to those necessary for award and Government determines categories per loan type. Disability status is processed only to determine dependants; energy house is controller and Government sets necessary retention, never exceeding 30 years. Existing excerpt and limitations do not supply these safeguards.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep invoice evidence permission narrowly confined to energy-house statutory task; add/link complete purpose, legal basis, loan-specific conditions, status-only handling and retention maximum; no authority for a contractor to collect household data.",
+          "evidenceIds": ["e1", "e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63acf5654125526d28906da7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited archived excerpt and target-article context; selected current Codex provisions cross-checked. Not an exhaustive reading of every cross-reference."
+        }
+      ],
+      "unreadSources": [
+        "Authentic current amendment history, applicable loan-type data limitations and implementing retention rules; GDPR and linked statutory bases not exhaustively checked."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind supplemental semantic review; existing rejection retained, no proposition changes or PASS."
+    },
+    {
+      "propositionId": "lk-1504c132-0357-48b4-8c6e-71e64caa71ff",
+      "inputSha256": "628d59af913861936ad37fdc6355ef44c960768a50677c1bd242e1a22a013c60",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The whole archived article §2 and public Codex explicitly allow a permit refused by 31 December 2025 but subsequently granted on appeal. Therefore the ordinary three-month registration window did not close absolutely on 31 March 2026; later appeal grants can start a later period. Original rejection's unconditional closed-window rationale is incomplete.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Preserve three calendar months from actual grant, on pain of inadmissibility; distinguish ordinary permit cutoff from appeal exception, conditional eligibility and later payment. Verify natural-person ownership, combined permit, gas connection, asbestos, federal VAT exclusion and current transition text. Retain restricted retrieval and do not infer entitlement.",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The applicant is not an arbitrary business: §1 and §2 specify natural persons, ownership and other cumulative conditions. The cited deadline alone is insufficient to determine eligibility.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Bind applicant and project predicates and link the other article 7.12.1 records after canonical review.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited archived excerpt and target-article context; selected current Codex provisions cross-checked. Not an exhaustive reading of every cross-reference."
+        }
+      ],
+      "unreadSources": [
+        "Authentic 12 December 2025 amending decree and subsequent amendment/transition history; federal VAT and complete project-specific eligibility not verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind supplemental semantic review; existing rejection retained, no proposition changes or PASS."
+    },
+    {
+      "propositionId": "lk-1d350e14-222a-4424-91d0-e8bd2d230633",
+      "inputSha256": "e57829dd47a811d43180ced2edda253f497d42f9f15ea6dc9dc6da644696e2dc",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article designates network operator or operating-company staff within Government-defined conditions; generic designated staff is under-specified.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Specify statutory actor and scope. Occupied-building access needs prior written resident/authorised-person consent OR prior written police-judge authorisation; 05:00–21:00 attaches only to judicial route.",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Obstruction despite consent or authorisation triggers stopping or recovering support. It is a distinct consequence, not an exception to entry safeguards.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate entry right, judicial time constraint and obstruction consequence; do not infer forced entry or generic contractor duty.",
+          "evidenceIds": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4defe7d5b5c1b4072f362bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited archived excerpt and target-article context; selected current Codex provisions cross-checked. Not an exhaustive reading of every cross-reference."
+        }
+      ],
+      "unreadSources": [
+        "Authentic designation/implementing conditions, related article 13.4.11 and full current authority history."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind supplemental semantic review; existing rejection retained, no proposition changes or PASS."
+    },
+    {
+      "propositionId": "lk-36a0bcb2-7751-40f3-af19-e7a1db612c1c",
+      "inputSha256": "ba99ca09611dcd3f6a353bfea717447899eafed1e206555aa9d04102b524ffda",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article §3 restricts access to personnel assigned to assessing support applications; status-only disability data for premium increase and income categories only for income-limited grants. Generic portal processing actors and incomplete excerpt omit these material boundaries.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add/link complete points 5–6 and statutory purposes, designated assessment staff, confidentiality, controller/security provisions. Distinguish ordinary retention up to 15 years after refusal/payment from exception for one-time grants or grants separated by more than 15 years; no private data collection authority.",
+          "evidenceIds": ["e1", "e5", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9db00e05cf8d7cf30f223c69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited archived excerpt and target-article context; selected current Codex provisions cross-checked. Not an exhaustive reading of every cross-reference."
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment chain, exact designated services and relevant implementation, GDPR legal basis and complete related propositions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind supplemental semantic review; existing rejection retained, no proposition changes or PASS."
+    },
+    {
+      "propositionId": "lk-51db0f17-2309-465c-884e-bc68af2c4c67",
+      "inputSha256": "755911aca9166ea30268d6eb9a3f65f1ead031d5116ef33ad5cc637affc4cce6",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The 60-day regulator period after receipt and 15-day operator advisory period are supported. §2 also contains four refusal grounds, additional scrutiny for installations connected before 1 January 2019 changing connection from that date, and five-year automatic lapse without commissioning.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep two actors and clocks distinct. Link complete authorisation conditions and expiry; do not import 90-day extension/tacit authorisation from closed distribution network article 4.6.1.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Two distinct procedural actors and periods are combined.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider separate linked deadline propositions if operationalised.",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3438f2c8ae1829df234f740a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited archived excerpt and target-article context; selected current Codex provisions cross-checked. Not an exhaustive reading of every cross-reference."
+        }
+      ],
+      "unreadSources": [
+        "Authentic current amendment chain, Government conditions and complete linked authorisation provisions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind supplemental semantic review; existing rejection retained, no proposition changes or PASS."
+    },
+    {
+      "propositionId": "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+      "inputSha256": "de33b724d7da9b5395833891cd0dc5f7d125ade2b32bccd99f3ddd77cca52f6f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Prior authorisation for cross-site networks is supported, but full §2 provides 15-day advice, 60-day decision after receipt, reasoned extension to 90 days and tacit grant on no decision. Own-site regime is prior notification. Public-domain or municipal-road crossing has a separate procedure after authorisation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Include procedural alternatives and timing, statutory criteria and withdrawal ground; distinguish prior notification and tacit authorisation from express grant. Preserve role-specific conditional relevance, not generic contractor obligation.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7acb51fee039c93c0d61c2e7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited archived excerpt and target-article context; selected current Codex provisions cross-checked. Not an exhaustive reading of every cross-reference."
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment chain, art 1.1.3 56°/2 definition, arts 4.1.27–28 and current regulatory conditions not exhaustively verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind supplemental semantic review; existing rejection retained, no proposition changes or PASS."
+    },
+    {
+      "propositionId": "lk-9bb4c712-ddd2-48c6-a69d-636bd18a58e0",
+      "inputSha256": "8b8e0e4d6ce8c546cac648e471af46b6842c73498cefe22af83104cd4abb478f",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The own-dossier restriction is correct for archived wording. A construction business could independently be the qualifying expert or owner; not solely a VEKA duty. Other authorised public bodies, network operators, lenders and anonymised research provisions are distinct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Retain conditional role-specific context; no generic database access for Flie or installers. Verify exact qualifications and lawful channels; no broad access grant.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-198001c87f135bd004c5b58f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited archived excerpt and target-article context; selected current Codex provisions cross-checked. Not an exhaustive reading of every cross-reference."
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment chain and implementing access channels; other actor permissions not exhaustively checked."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind supplemental semantic review; existing rejection retained, no proposition changes or PASS."
+    },
+    {
+      "propositionId": "lk-ced3709d-cd82-46de-a66f-9f378cfa6a62",
+      "inputSha256": "1c7576954a05d3af749a4f54dc104e9715e09796f554e9f67bb67397817103b8",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Strict <56 kVA connection and inclusive maximum 10 kVA AC for new decentralised production are supported. Archived full article includes active/new budget meter cases and pilot replacements; point 5 repealed. In case 3 on explicit user request, operator replaces production meter and couples it where applicable; user pays meter, installation and commissioning.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Complete priority list or mark narrow subset; distinguish user-requested production-meter replacement/cost allocation, delegated timing and temporary noncommunicating meter derogation. Do not equate operator duty with generic contractor duty.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea63dd46e505626028aa6840",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited archived excerpt and target-article context; selected current Codex provisions cross-checked. Not an exhaustive reading of every cross-reference."
+        }
+      ],
+      "unreadSources": [
+        "Authentic current amendment chain, rollout timing/implementing order arts 3.1.55–56 and any relevant updated derogations."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind supplemental semantic review; existing rejection retained, no proposition changes or PASS."
+    },
+    {
+      "propositionId": "lk-e682a680-4854-4652-84d4-d13325a6e583",
+      "inputSha256": "41dc0b82ea4312c494f10c9b3db03d85aa63d3b509feebd254f1d1e15bd9eac3",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Archived article classifies construction/installation including infrastructure of cogeneration and renewable production facilities, including wind turbines, as societal interest, subject to contrary law and Government power conditions. Classification is not a permit or automatic exemption.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep authority-facing contextual rule and link applicable permit procedures and verified delegated power conditions; no inferred expropriation/waiver.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cfc7bc71d6f26e9d4a2a057a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited archived excerpt and target-article context; selected current Codex provisions cross-checked. Not an exhaustive reading of every cross-reference."
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment history, Government capacity criteria and current permit-law interaction not exhaustively verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind supplemental semantic review; existing rejection retained, no proposition changes or PASS."
+    },
+    {
+      "propositionId": "lk-e6e9eb9e-04fc-41eb-96ba-79548482bd24",
+      "inputSha256": "0a82d2c9ac3bc3900d3be795a2f066fd65f9f4bbe802053a60ad08dc128b8ee1",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Categories, controller, affected data subjects and delegated security/access conditions are distinct legal statements; contractor is a data subject, not a recipient by virtue of that status.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate or preserve as contextual reference; link §1 purposes, §3 anonymised disclosures and §4 30-year scientific/statistical retention followed by anonymisation. No inferred contractor access or private collection authority.",
+          "evidenceIds": ["e1", "e5", "e9", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fff24569c72a9cdd62ed5752",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected the cited archived excerpt and target-article context; selected current Codex provisions cross-checked. Not an exhaustive reading of every cross-reference."
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment history and complete implementing access/use/security measures, GDPR scope."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind supplemental semantic review; existing rejection retained, no proposition changes or PASS."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "notes": "Additional P2 cohort outside pinned LR7C P0/P1 96 records. Non-blind; old Opus decision notes read. All ten structural evidence/schema/graph checks passed; duplicate scan zero pairs with one skipped bucket, so uniqueness remains UNKNOWN. Archived context target articles inspected; public Flemish Codex current consolidation https://codex.vlaanderen.be/portals/codex/documenten/1018092.html and https://codex.vlaanderen.be/portals/codex/documenten/1019755.html cross-checked, including art 7.12.1 appeal exception. Guidance https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-nieuwbouw/stopgezet-sloop-en-heropbouwpremie is not law. No authentic amendment closure or full contextual review claimed. LR7-D tracker #365."
+}

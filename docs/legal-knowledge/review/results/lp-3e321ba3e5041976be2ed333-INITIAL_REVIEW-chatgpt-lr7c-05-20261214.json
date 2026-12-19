@@ -1,0 +1,523 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3e321ba3e5041976be2ed333",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-05-20261214"
+  },
+  "baseCommit": "0215e7fffe1111b039acdd896b6afe2e0e06f344",
+  "startedAt": "2026-12-14T20:13:40Z",
+  "completedAt": "2026-12-15T09:18:16.742Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999",
+      "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-amendment-2024-04-26-gazette",
+      "sourceSha256": "3bb2fe0dc4f9bfd9d3b8316abf53c3cd7da64d30931f04a3913ab2da09ee8dd7"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-amendment-2024-12-20",
+      "sourceSha256": "68a778f7b05522f9fdeae701f692aca1aac11aa1206be9686007642efc115f51"
+    },
+    {
+      "sourceId": "programme-act-2006-limosa",
+      "sourceSha256": "d5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27",
+      "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48"
+    },
+    {
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66"
+    }
+  ],
+  "assigned": [
+    "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc",
+    "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b",
+    "lk-261193a7-00e0-47cc-a040-54a927cfaccc",
+    "lk-5c3def68-cf3f-479f-bf39-992551d347bd",
+    "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34",
+    "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+    "lk-98f04a28-a263-43c6-9a57-8a463f6159c2",
+    "lk-f6ac47c3-f0e8-47d1-99aa-ce85ef635101",
+    "lk-f9547b27-8111-4f15-b752-f041d732adba",
+    "lk-fb78d612-27a7-4af7-adea-575cf340fdf1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc",
+      "inputSha256": "b63057aa9ff926d09cbc6e25d6ab6086b3db18bc4bc7983f77f9ad197ffc4009",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "e4 stops at article 104; the archived article refers specifically to §1bis and an income guarantee allowance. Exact exception scope cannot be established from the short quotation; the language versions and reform require reconciliation.",
+          "proposedCorrection": "Quote complete operative condition and verify the referenced RD and later amendments.",
+          "evidenceIds": ["e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art.65 includes the reference wage and art.67 defines average daily wage according to wage system; these contextual calculations and eligibility predicates are not established by this summary.",
+          "proposedCorrection": "Bound the definition and cite art.65/67 and their dependencies, without deriving a benefit amount.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71afdcd8107556b947b27397",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-873a4c4b5be6bfdd6850d57d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current ministerial decree, RD 25 November 1991 art.104 §1bis and 2025 reform/transitional rules. FR consolidation https://refli.be/fr/lex/1992013272 consulted; not authentic Gazette."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental non-blind semantic review; prior rejection was visible. Archived clauses checked. No PASS or readiness promotion; no proposition edits."
+    },
+    {
+      "propositionId": "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b",
+      "inputSha256": "ad1db7ef81132c59feb9a82bb2943b11cb00bb47ea0afbc9fb4c0f0da0347b4e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "e1 omits the requirement for a medical statement specifying type and date when recent vaccination is reported.",
+          "proposedCorrection": "Quote full art.VII.1-59(1) and state conditional request explicitly.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art.VII.1-60 applies when recently vaccinated or compulsory vaccinations/revaccinations against different diseases are required. The unconditional scheduling paraphrase omits those predicates.",
+          "proposedCorrection": "Add the triggering conditions and purpose; keep clinician and employer duties distinct.",
+          "evidenceIds": ["e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46ea56786f99c24dd80e85a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf5ef35f1200c6b1839999de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current Codex amendments and applicable exposure regime; FOD official consolidated text VII.1-59/60 corroborates archived text."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental non-blind semantic review; prior rejection was visible. Archived clauses checked. No PASS or readiness promotion; no proposition edits."
+    },
+    {
+      "propositionId": "lk-261193a7-00e0-47cc-a040-54a927cfaccc",
+      "inputSha256": "d2bed541d1367c0e4423a71c4447046e1c2718e28ccbdc559d08986c01642531",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Title describes 2023 wording as in force, but 20 December 2024 amendment replaced 2025 with 2026 effective 31 December 2024, and subsequent amended version is applicable from 1 January 2026. Intermediate wording never applied independently; the record itself acknowledges this.",
+          "proposedCorrection": "Retain historical provenance, explicitly label never independently operative and verify canonical successor; do not reopen settled start-date question.",
+          "evidenceIds": ["e8", "e12", "e13", "e14"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Archived §1 also addresses unauthorised independent activity without qualifying residence/settlement permission. Declaration and due-diligence summary is narrower than source; own statutory penalty is not punishment as if committed offence itself.",
+          "proposedCorrection": "Separate covered actors and offences, include self-employed residence predicate and exact consequence, preserve historical version.",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authenticate complete 27 June 2025 amending decree and current implementing modalities, successor proposition and current penalty framework. Archived 20 December 2024 commencement amendment read."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental non-blind semantic review; prior rejection was visible. Archived clauses checked. No PASS or readiness promotion; no proposition edits."
+    },
+    {
+      "propositionId": "lk-5c3def68-cf3f-479f-bf39-992551d347bd",
+      "inputSha256": "d5aa443cad9e6d61ca321b32660d0378b570b21d9b0e4eb4128d6e2a5d7c5dc1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "§5 one-month extension is for inability to complete within §2 first paragraph or §3 deadline, not all special deadlines. Notification must include identity and benefit start date within applicable period.",
+          "proposedCorrection": "State exact limited extension conditions and quote clean full §5.",
+          "evidenceIds": ["e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Three-year exception needs resolved art.133 §1 4° b/d predicates; §4 permanent impossibility requires evidence and director decision. Default two months, six months for strike/lockout and start day are supported.",
+          "proposedCorrection": "Resolve referenced RD and distinguish permanent impossibility from ordinary extensions.",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ef66dabc9e8818e18945b72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current MB and RD art.133 §1 4° b/d. Amendments reproduced at https://refli.be/fr/lex/2024203028 and https://refli.be/fr/lex/2002012831; authenticate before operational use."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental non-blind semantic review; prior rejection was visible. Archived clauses checked. No PASS or readiness promotion; no proposition edits."
+    },
+    {
+      "propositionId": "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34",
+      "inputSha256": "d578e473e8c422c36d4e00f7d0182888b396f6609a9bf4a0da81aeda63920b22",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "e2 and e3 stop before complete deadline and lower bound; the extracted text corrupts 'een maand'. Full context and French consolidation support one month from day after return and no earlier than art.92 §2 expiry.",
+          "proposedCorrection": "Replace fragments with complete authenticated clauses; preserve source history.",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "§3 additional two months requires timely return with proof of impossibility and director recognition; permanent impossibility and late resubmission before end of fifth month after art.92 deadlines with recognised reasons also matter.",
+          "proposedCorrection": "Record temporary/permanent impossibility and late resubmission separately with actor and boundary conditions.",
+          "evidenceIds": ["e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ef66dabc9e8818e18945b72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic clean Dutch MB art.93 and amendments; French consolidation https://refli.be/fr/lex/1992013272 corroborates one-month wording."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental non-blind semantic review; prior rejection was visible. Archived clauses checked. No PASS or readiness promotion; no proposition edits."
+    },
+    {
+      "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+      "inputSha256": "f8900ff3fb655b65f8d809e27aeb0a7c9e882bd8c63febb6bf690175eae89300",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Original art.139 permitted fax or letter if electronic declaration impossible; receipt and extended posting provisions are adjacent. The historic electronic obligation is not unconditional.",
+          "proposedCorrection": "Add historic alternative means, exact trainee definition, acknowledgment and extended-duration context; preserve repeal.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record correctly states repeal from 1 July 2013 but includes stale pending-review wording and relies on consolidation annotation for repeal. Repeal does not extend to actual posted employee obligations.",
+          "proposedCorrection": "Cite authentic amending Act and preserve historical relation to verified employee successor.",
+          "evidenceIds": ["e6"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc5b7f2bbc1587a0ff64fce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-156fcbfeca561e666804f27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aeeef0ced697c0a0d1007aa8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authenticate 11 November 2013 Act arts.2-4 and 13, Gazette and erratum, and verify employee successor separately. Repeal corroborated by https://refli.be/fr/lex/2013206405."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental non-blind semantic review; prior rejection was visible. Archived clauses checked. No PASS or readiness promotion; no proposition edits."
+    },
+    {
+      "propositionId": "lk-98f04a28-a263-43c6-9a57-8a463f6159c2",
+      "inputSha256": "fb4ddaaa3749f970640f037d3b6306a1f6170070ac280624084bb79a0bbbb744",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "For combinations of economic operators where value cannot be split among beneficiaries, the authority must report count and total value by works/supplies/services. This appears only in limitations; structured rule is incomplete.",
+          "proposedCorrection": "Record separate aggregation rule and confirm strict below-EUR3000 exemption and low-value scope.",
+          "evidenceIds": ["e2", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Publication of compliance indicators is performed by federal digitisation service; not a condition imposed on the reporting buyer.",
+          "proposedCorrection": "Separate publication actor from buyer obligation and identify art.163 contact point.",
+          "evidenceIds": ["e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d33ff4369b92fe151669e06",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 8 February 2023 Act art.10 and current art.92 low-value definition, art.163 §2, implementation and any subsequent amendments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental non-blind semantic review; prior rejection was visible. Archived clauses checked. No PASS or readiness promotion; no proposition edits."
+    },
+    {
+      "propositionId": "lk-f6ac47c3-f0e8-47d1-99aa-ce85ef635101",
+      "inputSha256": "279f429c444098a178dde1fd01020b0a76b891c3cbf5aeaa16211f239fbf4335",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "§2 requires consumer cooperation only to extent reasonably possible and necessary, by least intrusive technically available means. Failure after clear precontractual disclosure shifts burden to consumer; omitted.",
+          "proposedCorrection": "Include cooperation and burden shift as separate conditional rule; verify current predecessor and future commencement.",
+          "evidenceIds": ["e3", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Digital-product supply to consumer, not all digital installations; sector-wide exclusion is too broad. General future commencement needs explicit effective-date evidence.",
+          "proposedCorrection": "Document conditional product scope and preserve future/restricted status.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-390e0805b7582151bd7f8986",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act NUMAC 2026005775, arts.49-50 commencement/transition, art.7.2.38-39 scope, predecessor law and current amendments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental non-blind semantic review; prior rejection was visible. Archived clauses checked. No PASS or readiness promotion; no proposition edits."
+    },
+    {
+      "propositionId": "lk-f9547b27-8111-4f15-b752-f041d732adba",
+      "inputSha256": "7e0a77714f2ddcb69ec5130d5211e3650ff052e0ef14e313887736da6dd45c2e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Quoted amendment establishes default allocation subject to agreement, but referenced Civil Code art.5.80 is not resolved and title obscures Companies and Associations Code art.1:10 §1.",
+          "proposedCorrection": "Identify amended provision and verify legal consequences and contractual exceptions under referenced rule.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Future amendment is not operative now; record omits exact entry into force and transitional scope, with only a limitation to verify.",
+          "proposedCorrection": "Cite authentic commencement provisions and predecessor regime before classifying legal force.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ce86beda78f17f9b5f64360",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act NUMAC 2026005775 commencement arts.49-50, Civil Code art.5.80 and predecessor Companies and Associations Code art.1:10."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental non-blind semantic review; prior rejection was visible. Archived clauses checked. No PASS or readiness promotion; no proposition edits."
+    },
+    {
+      "propositionId": "lk-fb78d612-27a7-4af7-adea-575cf340fdf1",
+      "inputSha256": "7f481afb4a426bc9086e3c4adec5c247b7aac1a5d07c9e6bb3300fdcf7b3175f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "e1 omits express cross-reference to exceptions 1-3. Jointly generated content exception 4 applies to continued use, not to retrieval; the record leaves that distinction only in limitation.",
+          "proposedCorrection": "Quote full retrieval predicate and distinguish continued-use vs retrieval exceptions and personal data rights.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Needs covered consumer digital-product contract and dissolution conditions, not every termination or GDPR portability request; future commencement not verified in structured timing.",
+          "proposedCorrection": "Resolve scope, dissolution triggers and commencement; preserve contextual/future restriction.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d4cf7182e8a0e67d6a90262",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act NUMAC 2026005775, arts.49-50, arts.7.2.38-39 and 7.2.57/62, current predecessor and GDPR interaction."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental non-blind semantic review; prior rejection was visible. Archived clauses checked. No PASS or readiness promotion; no proposition edits."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0215e7fffe1111b039acdd896b6afe2e0e06f344",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0215e7fffe1111b039acdd896b6afe2e0e06f344",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.4
+    }
+  ],
+  "notes": "LR7C-09 supplemental review, original lp-9534634c810cd27714ccf5a8. Prior legacy rejection visible, non-blind. Archived Opus package not assessed. Reclaimed under fence 206; fresh validation all ten unchanged and zero diagnostics. Preserve original REJECTED decisions and historic/future context."
+}

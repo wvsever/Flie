@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-81656e91cd31ab527ad21886",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-g6-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "70b2c4cd17fee14582c9c2adb0199ff1388d555a",
+  "startedAt": "2026-12-16T11:44:03Z",
+  "completedAt": "2026-12-16T11:48:10Z",
+  "assigned": ["lk-b87ee22f-7f5d-447c-acac-074a01f82725"],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-b87ee22f-7f5d-447c-acac-074a01f82725",
+      "inputSha256": "f87f8d85c75376619aefde69e429c64d1275486bc88b065715b0e90c117dffc1",
+      "outputSha256": "38f089c9df5d3b4ccc5796d33c254ffcaf2560197802748b5bec0f64946e93ea",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus fa f1] Art. 51, § 3quater, third paragraph, of the Act of 3 July 1978, in the same cited passage as e6, exempts the employer from this monthly communication where, in the same calendar month, a communication for the worker concerned was already made under art. 49, § 2, first paragraph (technical disruption) or art. 50, third paragraph (bad weather). The record states an unconditional duty and deadline and has no exception, so a construction employer that already reported a bad-weather first day that month would be shown a deadline that does not apply. E21 restates the exemption (guidance).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add an exception quoting art. 51, § 3quater, third paragraph ('De werkgever wordt van deze mededeling vrijgesteld indien gedurende de kalendermaand voor de betrokken werknemer reeds mededeling werd gedaan met toepassing ... van artikel 50, derde lid'), and qualify the actor and action accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 51, § 3quater, of the Act of 3 July 1978 in the archived Justel text: its last paragraph exempts the employer if a communication was already made that calendar month for the worker under art. 49, § 2, first paragraph, or art. 50, third paragraph. Added as an exception quoting that paragraph (e9, e10); the actor now points to it.",
+          "resolutionEvidence": ["e9", "e10", "p-d3080e58279770367262458f"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus fb f1] Art. 51, § 3quater, third paragraph, exempts the employer from this monthly communication where a communication under art. 49, § 2, first paragraph, or art. 50, third paragraph, was already made for that worker in the calendar month; the record's actor presupposes the duty but does not mention the exemption.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the § 3quater exemption as an exception or a pointer to the record that states it.",
+          "resolutionNote": "Verified art. 51, § 3quater, of the Act of 3 July 1978 in the archived Justel text: its last paragraph exempts the employer if a communication was already made that calendar month for the worker under art. 49, § 2, first paragraph, or art. 50, third paragraph. Added as an exception quoting that paragraph (e9, e10); the actor now points to it.",
+          "resolutionEvidence": ["e9", "e10", "p-d3080e58279770367262458f"]
+        }
+      ],
+      "notes": "Added the art. 51, § 3quater, last-paragraph exemption as an exception with two quotations from the cited passage; actor qualified; dated limitation added. Other content unchanged.",
+      "passages": [
+        {
+          "passageId": "p-adc99e681fb677fe9434cb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5a6beed7ad5c0ef5fe03b73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fda79f093db22b6cfdd918e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb0a4d615f797411e7b73f28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e394a853d1b4101fa69f29bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f684ecab8236f9d7563090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc7a9dc33bbf7e97198f1e58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 November 2011 after the archived Justel update of 20 July 2016"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records, none for the assigned record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-fix/run-lr5-opus-w14-g6-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 12
+  }
+}

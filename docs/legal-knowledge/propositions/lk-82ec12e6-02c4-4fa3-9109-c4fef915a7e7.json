@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
   "id": "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
-  "kind": "exception",
+  "kind": "prohibition",
   "title": "Economic suspension of a white-collar employee waits until all full catch-up rest days are granted and average weekly working time is respected",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
@@ -35,6 +35,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De werkgever mag volledige rustdagen toekennen om deze gemiddelde wekelijkse arbeidsduur na te leven."
+    },
+    {
+      "id": "e4",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ingevolge de artikelen 16 en 26bis van de arbeidswet van 16 maart 1971, de artikelen 7, � 3, en 8, � 3, van de wet van 14 december 2000 tot vaststelling van sommige aspecten van de organisatie van de arbeidstijd in de openbare sector en de artikelen 11 en 12 van de wet van 4 januari 1974 betreffende de feestdagen, reeds heeft toegekend gekregen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij W 2011-04-12/05, art. 22, 071; Inwerkingtreding : 01-01-2012>"
     }
   ],
   "actor": {
@@ -42,31 +62,33 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "May suspend only once the employee has received all full catch-up rest days owed (Labour Act arts. 16 and 26bis, public holidays law arts. 11 and 12), and must postpone the suspension while hours worked exceed the average weekly working time under art. 20bis of the Labour Act.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "May not suspend under art. 77/4 until the employee has been granted all the full days of catch-up rest to which he is entitled under arts. 16 and 26bis of the Labour Act of 16 March 1971, arts. 7, § 3, and 8, § 3, of the Act of 14 December 2000 on certain aspects of working-time organisation in the public sector, and arts. 11 and 12 of the Act of 4 January 1974 on public holidays (§ 1).",
+    "evidenceIds": ["e1", "e4"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Where working time is organised under art. 20bis of the Labour Act, the suspension must also be postponed as long as the employee's work exceeds the average weekly working time over the period preceding the suspension (§ 2, first paragraph).",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "The employer may grant full rest days to bring hours back to the average.",
+      "text": "To respect that average weekly working time, the employer may grant full rest days (§ 2, second paragraph); this is a way to reach the average, not a waiver of § 1 or § 2.",
       "evidenceIds": ["e3"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Inserted by art. 22 of the Act of 12 April 2011, in force 1 January 2012; no later amendment marker in the archived consolidated text (updated to 15 June 2026).",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Research package rq-e7f8a3cc3cfcb7bb897526d65ffdb0bc. Source: archived Justel consolidated Dutch text of the Act of 3 July 1978 on employment contracts (law, LEGISLATION). The extractor renders legacy-encoded characters as U+FFFD; quotes keep the extracted characters. Read the original with its declared encoding before independent review.",
-    "Article 77/5 (in force 1 January 2012). Relevant to Flie's working-time balance: a positive catch-up-rest or overtime balance blocks this scheme. The Labour Act provisions were not re-read for this proposition.",
-    "Current applicability and effective period for this proposition are unverified beyond the amendment footnotes in the archived consolidated text; check the authentic publication, later amendments and applicable collective agreements. No executable rule; empty collections do not imply absence."
+    "Article 77/5. Relevant to Flie's working-time balance only as follows: owed full days of catch-up rest under the provisions listed in § 1 postpone the scheme, and, where art. 20bis of the Labour Act applies, so do hours above the average weekly working time over the period before the suspension. Art. 77/5 does not name partial-day balances or overtime outside these provisions, so it does not support a rule that any positive balance blocks the scheme. The cross-referenced provisions of the Labour Act, the public-sector working-time Act of 14 December 2000 and the Public Holidays Act were not re-read for this proposition; whether the public-sector Act can apply to a private construction employer was not examined.",
+    "Applicable collective agreements were not read. No executable rule; empty collections do not imply absence.",
+    "LR5 improvement 2026-12-16: an earlier GPT-6.2 review (gpt62-pr328-review-20261215) and the blind Opus reviews of package lp-f865967f4651dfbbe0842294 found that the § 1 enumeration omitted the Act of 14 December 2000 and that the limitation overgeneralised to any positive catch-up-rest or overtime balance. The action now quotes the full § 1 enumeration, § 2 is a condition limited to working time under art. 20bis, the limitation was narrowed, timing added, and the kind changed from exception to prohibition (no suspension before the conditions are met)."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "b6490469353368a71176a04ebe142b4e58ad64298dbc059faf2a750df2f00713",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 77/5 was read in full and supports that the suspension waits for all full catch-up rest days and for the average weekly working time. It applies to an employer suspending white-collar staff for economic reasons; the Labour Act articles it names were not re-read; not legal advice."
-  }
+  "review": null
 }

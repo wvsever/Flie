@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a6b321a62e122a8bfc0d7d4d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w10p105-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ed14d9ef19cbfdb3c889327ac28ee228ec2e09e1",
+  "startedAt": "2026-12-15T21:18:04Z",
+  "completedAt": "2026-12-15T21:20:17Z",
+  "assigned": ["lk-ec04a31e-7bfc-435a-895a-9afa1c95cc1c"],
+  "items": [
+    {
+      "propositionId": "lk-ec04a31e-7bfc-435a-895a-9afa1c95cc1c",
+      "inputSha256": "64edeb9cd3475c5439bfb9a1e251c1e7dc756e2afe738b8b4b12833bd7e236b2",
+      "outputSha256": "5fee716d41f57e7059fccee43e8ebdff909471b72ab9e532f758110fc0730e7a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The record states as an unconditional employer obligation that the worker must get a full working day of 8 hours (art. 3 § 2 of agreement 80435 as replaced by 96323) and leaves exceptions empty. Art. 4bis § 4, inserted by the same art. 3 of agreement 96323 and generally binding by the royal decree of 13 June 2010 (Gazette annex, passage p-207049a491c4d0ee30d27243), expressly derogates from it: above a pot of 24 hours to be recovered in full days, the weekly duration may be kept by schedules shorter than the duration prescribed in art. 3 § 2, with a minimum of 6 uninterrupted hours a day and no negative balance; under art. 7 § 5 as completed by 96323 (passage p-b5c57316e61ae87e00f7eaf6) that regime needs the agreement of the union delegation or, without one, of the workers approved by the joint committee. The limitations only say that arts. 4bis and 4ter are 'not described here'. A company (or Flie) relying on the record would treat every day under 8 hours as a breach where the binding text allows 6-hour days under these conditions. The companion record lk-fe4d8919-8ee5-46cf-829b-7e29a02ff86d states this regime but is not linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e9", "e12", "e27", "e28"],
+          "proposedCorrection": "Add an exception: 'Art. 4bis § 4 (inserted by agreement 96323, generally binding from 1 October 2009): above a pot of 24 hours of rest to be recovered in full days, the 40-hour average may be kept by schedules shorter than the 8 hours of art. 3 § 2, of at least 6 uninterrupted hours a day, with no negative balance, only if introduced with the agreement of the union delegation or, failing one, of the workers, approved by the joint committee (art. 7 § 5).' Cite the Gazette annex passages p-207049a491c4d0ee30d27243 and p-b5c57316e61ae87e00f7eaf6, qualify the title ('full 8-hour day, save the shorter-schedule regime of art. 4bis § 4'), and add a relationship to lk-fe4d8919-8ee5-46cf-829b-7e29a02ff86d.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the Gazette annex of the royal decree of 13 June 2010: art. 4bis § 4 (replaced arts. 3 and 4 by art. 3 of 96323) allows, above a 24-hour pot recovered as full days, schedules shorter than the art. 3 § 2 duration, minimum 6 uninterrupted hours, no negative balance; art. 7 § 5 (added by art. 5 of 96323) requires agreement of the union delegation or, without one, of the workers, submitted via an employers' organisation to the joint committee for approval. Added this as an exception (e36-e44, with e27), qualified the title and action, referred to lk-fe4d8919 in the exception text (no typed relationship: this record is the rule, not the exception), and added a dated limitation with a negative scenario.",
+          "resolutionEvidence": [
+            "e27",
+            "e36",
+            "e37",
+            "e38",
+            "e39",
+            "e40",
+            "e41",
+            "e42",
+            "e43",
+            "e44",
+            "p-207049a491c4d0ee30d27243",
+            "p-b5c57316e61ae87e00f7eaf6",
+            "p-e912e9fa29063c71aaeaa0eb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41b446d05349fe404d59b5d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c63ccbbc4ca3b9710e677c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-927f346d78496cc2a107dc6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9314f53589aeb32f3931dde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fba98551d6ff4b4a6abe13e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-541d74391833e1f1e27a5fac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9b4d8616997908cff4aecb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d92c63a1e92b15b9297791e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-687f69158c9553dc25e22d3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf6bacf9d2b81d5c8cbabc7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e912e9fa29063c71aaeaa0eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67d96507cd12dc7b40c24541",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-207049a491c4d0ee30d27243",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5c57316e61ae87e00f7eaf6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "No archived binding royal decree for the 2026 amending agreement 199091/CO/124; no archived FOD WASO search for later amendments of arts. 3 and 4."
+      ],
+      "notes": "Added the art. 4bis § 4 shorter-schedule exception (minimum 6 uninterrupted hours above a 24-hour pot, with the art. 7 § 5 agreement) from the 2010 Gazette annex; title and action qualified. Reviewer a raised no findings."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

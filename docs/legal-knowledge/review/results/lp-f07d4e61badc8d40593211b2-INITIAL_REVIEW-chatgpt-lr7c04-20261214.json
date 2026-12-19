@@ -1,0 +1,625 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f07d4e61badc8d40593211b2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c04-20261214"
+  },
+  "baseCommit": "8aff18631bdd5ac9056da9f84bd47e9a165ba9f2",
+  "startedAt": "2026-12-15T09:39:11Z",
+  "completedAt": "2026-12-15T09:42:13Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-07a566ee-9ec6-4792-8f17-f60914ff0e71",
+    "lk-17685048-6e38-4b93-b391-935ea8d267dc",
+    "lk-17915250-6cd2-41f4-b088-a46d43abdce1",
+    "lk-1d4800d5-c6f7-4cec-ad9e-0771e27fefe0",
+    "lk-30ce6cb7-70a0-42d9-9668-a3349544aa41",
+    "lk-7e985126-a3ba-44d8-96c9-60c5bf945218",
+    "lk-a64b99d2-c1d2-476f-8a81-41e212bc62be",
+    "lk-b57cc4c3-b328-43ac-93c6-e1d2dc3b5dd2",
+    "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+    "lk-e15163c6-e1d7-4360-97e0-5d3f26a9aab5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-07a566ee-9ec6-4792-8f17-f60914ff0e71",
+      "inputSha256": "40cfe29a09467c207b114588ee84ffb73ff685477a127c25b728be4f697c63b0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Three material study conditions are accurately summarized but not sufficient for a grant. Art 54/15/2 limits applicant to operator, user or owner of contaminated land and excludes remediation-duty exempt persons, enterprises failing de minimis rules, and persons cited for violations. Art 54/15/1 limits awards to available budget and Regulation EU 2023/2831. Art 54/15/4 separates invoice timing and costs for undertakings and natural persons. These are not interchangeable with general PFAS remediation grants. Public consolidated text checked 15 Dec 2026: https://codex.vlaanderen.be/portals/codex/documenten/1016744.html ; related decree https://codex.vlaanderen.be/portals/codex/documenten/1015384.html . External current comparison not represented as a new archived source.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate material conditions from applicant eligibility, budget, state aid, expenditure and application restrictions; link Art 54/15/2 and 54/15/4, verify Bodemdecreet Art 38 §2 and funding procedure."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Conditional eligibility of such a company, not ordinary construction activity or guaranteed award.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep restriction; distinguish legal actor and product relevance, no automatic promotion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32fe4d9f049133800344ea4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4f99ba1f8518db6985d277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45d9d12c95c41ef1527833bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment commencing 1 Feb 2025, applicable EU de minimis regulation and statutory standard procedure, complete current grant procedure and version history.",
+        "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent judgement; original rejected status known, no blind PASS or readiness attestation. External Codex cross-check, archived passage evidence, and limitations distinguished."
+    },
+    {
+      "propositionId": "lk-17685048-6e38-4b93-b391-935ea8d267dc",
+      "inputSha256": "d0952976434f49cf73cd036a162c49315d4d818de63de93c4b97b9f31a2dcaf6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art 9 governs initial OVAM calculation and discretionary lower/higher amount, not subsequent modification of an existing security. Art 10 governs duration; Arts 11–12 separately govern applications to reduce amount/duration or required adaptation. Current Codex Arts 9–12 confirm this distinction. Title implies broader adjustment. Public consolidated text checked 15 Dec 2026: https://codex.vlaanderen.be/portals/codex/documenten/1016744.html ; related decree https://codex.vlaanderen.be/portals/codex/documenten/1015384.html . External current comparison not represented as a new archived source.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Rename/narrow Art 9 record, distinguish subsequent adjustment under Arts 11–12 and identify the specific statutory security trigger; split discretion if used as rules."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Indirect OVAM determination, conditionally relevant when the company is the security provider; not a standard contractor deposit.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep restriction; distinguish legal actor and product relevance, no automatic promotion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-268a926d5ed17ad29ad4e22e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b626190e0ed247c9d1224a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current security provisions of Bodemdecreet for the specific obligation, full Arts 8, 11–12 version and decision context.",
+        "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent judgement; original rejected status known, no blind PASS or readiness attestation. External Codex cross-check, archived passage evidence, and limitations distinguished."
+    },
+    {
+      "propositionId": "lk-17915250-6cd2-41f4-b088-a46d43abdce1",
+      "inputSha256": "ed8e25b885b9d2cbe118acbc5aba6a327399617fc25bab8c8872011d9998a746",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art 147 distinguishes three routes for assuming execution: buyer with consent, legally valid title to cause transfer with copy notified to OVAM, third party with consent. Accelerated transfer security is a separate rule under Art 115 §4(2), requiring buyer and transferor or third party to notify mutual consent; generic consent wording omits this distinction. Art 148 has a specific public-sale resolutory condition and 45-day deadline. Current Bodemdecreet Art 102 includes co-ownership and exemption routes; Art 115 has a future end marker contingent on government commencement, not an actual known date. Public consolidated text checked 15 Dec 2026: https://codex.vlaanderen.be/portals/codex/documenten/1016744.html ; related decree https://codex.vlaanderen.be/portals/codex/documenten/1015384.html . External current comparison not represented as a new archived source.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Split ordinary assumption and accelerated security; state precise notifying actors, title, written scope and Art 148 public-sale conditions. Bind underlying Arts 102–112, 114–115 and exceptions before execution."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Conditional real-estate transfer relevance; no assumption merely from contractor status.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep restriction; distinguish legal actor and product relevance, no automatic promotion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bee78df6ed9bf8b52ad72cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e8bf9e35721e3e66d14632",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current Bodemdecreet Arts 102–115, implementing and transitional provisions, current transfer facts and security conditions.",
+        "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent judgement; original rejected status known, no blind PASS or readiness attestation. External Codex cross-check, archived passage evidence, and limitations distinguished."
+    },
+    {
+      "propositionId": "lk-1d4800d5-c6f7-4cec-ad9e-0771e27fefe0",
+      "inputSha256": "a984afce6d573284dfb6180e0320d0f1e115a7d6e5a87ec540d97e38de7b029c",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived and current Art 130 support the procurement duty of the recognised remediation organisation for awards of works, supplies and services in its stated activity. It is not a duty of every construction bidder. Public-procurement thresholds, procedural exceptions and the current 2016 Act/implementing instruments cannot be derived from Art 130 alone. Public consolidated text checked 15 Dec 2026: https://codex.vlaanderen.be/portals/codex/documenten/1016744.html ; related decree https://codex.vlaanderen.be/portals/codex/documenten/1015384.html . External current comparison not represented as a new archived source.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Retain actor-limited context; identify applicable procurement law and exceptions for any tender workflow; do not make a contractor a contracting authority merely because it bids."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Indirect tender relevance only; obligation lies on the awarding organisation.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep restriction; distinguish legal actor and product relevance, no automatic promotion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d90202769edaa939dbd1c1a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic public procurement Act of 17 June 2016 and implementing instruments, actor/activity and applicable award regime.",
+        "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent judgement; original rejected status known, no blind PASS or readiness attestation. External Codex cross-check, archived passage evidence, and limitations distinguished."
+    },
+    {
+      "propositionId": "lk-30ce6cb7-70a0-42d9-9668-a3349544aa41",
+      "inputSha256": "8568a4f27712735b2628711e5859f485921d953a2fb19ab6145ce5e26864ea48",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art 125/1 is a list of eligible activities, not a recognition or financing decision. Vehicle construction means vehicle workshops, not the building trade. Bodemdecreet Art 95 requires a legal person and representative founding organisations; VLAREBO Arts 126–127 specify additional conditions and dossier. Public consolidated text checked 15 Dec 2026: https://codex.vlaanderen.be/portals/codex/documenten/1016744.html ; related decree https://codex.vlaanderen.be/portals/codex/documenten/1015384.html . External current comparison not represented as a new archived source.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep sector scope explicit and separate recognition prerequisites; retain context for dry-cleaning and vehicle repair industries."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "No direct building trade requirement; contextual for construction firms dealing with former sites or remediation organisations.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep restriction; distinguish legal actor and product relevance, no automatic promotion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61f94e0923bdfb8e9952685b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10950bc071fc0f987e5915e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Bodemdecreet Art 95 and Art 125/1 insertion by BVR 16 March 2018; current recognition and applicability facts.",
+        "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent judgement; original rejected status known, no blind PASS or readiness attestation. External Codex cross-check, archived passage evidence, and limitations distinguished."
+    },
+    {
+      "propositionId": "lk-7e985126-a3ba-44d8-96c9-60c5bf945218",
+      "inputSha256": "a7c8bb3ce50af16210fdb417c3d5944015fce2f3a12407338c7a7c8bc918570a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Thirty days after Gazette publication is correct, but Art 128 makes the recognition decision automatically suspended until the insurance contract is presented. Merely concluding it within 30 days is not sufficient to exercise recognition. Articles 96–97 define tasks covered; Art 126 current conditions distinguish remediation organisations from soil management organisations. Public consolidated text checked 15 Dec 2026: https://codex.vlaanderen.be/portals/codex/documenten/1016744.html ; related decree https://codex.vlaanderen.be/portals/codex/documenten/1015384.html . External current comparison not represented as a new archived source.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Bind Article 128 suspension and presentation condition separately from the contract deadline; preserve actor restriction and verify covered tasks."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Indirect relevance when checking whether a counterparty may exercise recognition; no general construction insurance rule.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep restriction; distinguish legal actor and product relevance, no automatic promotion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4859bcdb8f21300d8d9494a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96e1d4c02782262e0270e4fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Art 128/129 amendment and Bodemdecreet Arts 96–97, current recognition decision and insurance submission evidence.",
+        "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent judgement; original rejected status known, no blind PASS or readiness attestation. External Codex cross-check, archived passage evidence, and limitations distinguished."
+    },
+    {
+      "propositionId": "lk-a64b99d2-c1d2-476f-8a81-41e212bc62be",
+      "inputSha256": "858c9ab4f2ccf8fa3d8a241de6d4659188f76c3b68652ab669bcbe6c59f71f81",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The non-exhaustive summary is true but cannot serve as a minimum dossier checklist. Art 127 §1 also requires business plan, specified activity, proof of representativeness and good conduct evidence; financial plan has four specific elements; agreement must satisfy Art 132 §2. §§2–3 provide separate 30-day admissibility/resubmission and request for additional documents, distinct from applicant duties. Public consolidated text checked 15 Dec 2026: https://codex.vlaanderen.be/portals/codex/documenten/1016744.html ; related decree https://codex.vlaanderen.be/portals/codex/documenten/1015384.html . External current comparison not represented as a new archived source.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Split or model complete eight-item admissibility checklist and financial subelements, link Art 132 and Art 95 §2; separate ministerial deadlines and additional-document power."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Specialised institutional context, not ordinary employer filing.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep restriction; distinguish legal actor and product relevance, no automatic promotion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10950bc071fc0f987e5915e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64514ea019097174a0773b8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c0a413d54c0398fd4cf62cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d504e2d0df8cef99c9e1869",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic recognition decree, Bodemdecreet Arts 95 and 97, current ministerial procedure and dossier facts.",
+        "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent judgement; original rejected status known, no blind PASS or readiness attestation. External Codex cross-check, archived passage evidence, and limitations distinguished."
+    },
+    {
+      "propositionId": "lk-b57cc4c3-b328-43ac-93c6-e1d2dc3b5dd2",
+      "inputSha256": "60726f7f3cd712a8e75b21fd0fd6f473064e5e59ab6d00f27268a2158a2e3f99",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art 132 §2 is a minimum model, not a generic contract. Summary omits annual reporting, recognition suspension or withdrawal notice, payment and security, agreement duration, contractor obligations and sanctions including return of remediation duty; repealed items 5 and 8 must not be reconstructed. §3 identifies the contractant, §4 separates model amendment. Bodemdecreet Art 97 distinguishes mandatory-person transfer of duty and voluntary engagement, with return upon termination. Public consolidated text checked 15 Dec 2026: https://codex.vlaanderen.be/portals/codex/documenten/1016744.html ; related decree https://codex.vlaanderen.be/portals/codex/documenten/1015384.html . External current comparison not represented as a new archived source.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate agreement model requirements, contractant obligations and termination effects; preserve defined roles and source-backed minimum fields, no automatic transfer of liability."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Conditionally relevant to a company that is the eligible contractant, not a works contractor merely by title.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep restriction; distinguish legal actor and product relevance, no automatic promotion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d504e2d0df8cef99c9e1869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be535c0623892a52ab3706cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-889728ae937d1d485e49a283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10950bc071fc0f987e5915e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current Bodemdecreet Arts 11, 22, 92, 97; current approved model, recognition and specific contract circumstances.",
+        "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent judgement; original rejected status known, no blind PASS or readiness attestation. External Codex cross-check, archived passage evidence, and limitations distinguished."
+    },
+    {
+      "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+      "inputSha256": "aaf14060267dbaca8420f9421efe8c12b85b92ca1f6ad23eafe529e670d3a655",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art 202 includes all fourteen conditions, not just form, representation and purpose. Omitted staff qualifications/experience, quality assurance, sampling/site checks, six registers and relevant five-year retention, tracing through unrecognised intermediaries, closed volume balance, insurance, directors' eligibility and OVAM data provision plus proof of qualifications. This is a different legal actor from a bodemsaneringsorganisatie; current Codex Art 202 is version 23 Jan 2025. Public consolidated text checked 15 Dec 2026: https://codex.vlaanderen.be/portals/codex/documenten/1016744.html ; related decree https://codex.vlaanderen.be/portals/codex/documenten/1015384.html . External current comparison not represented as a new archived source.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Represent full recognition criteria in structured subrules and separate actor from contractor; distinguish relevant five-year records from registers without that period; verify status before any counterparty workflow."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Indirect traceability and counterparty verification relevance; not recognition duties of every earthworks contractor.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep restriction; distinguish legal actor and product relevance, no automatic promotion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-063c3a200428a00c97dc32d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4d207450cb8abac0a457b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic version of Article 202, current recognition procedures Arts 204–208 and applicable role/registry evidence.",
+        "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent judgement; original rejected status known, no blind PASS or readiness attestation. External Codex cross-check, archived passage evidence, and limitations distinguished."
+    },
+    {
+      "propositionId": "lk-e15163c6-e1d7-4360-97e0-5d3f26a9aab5",
+      "inputSha256": "98e04909491e8eb802568bd440def010eddf9d478c01657fb908436d36f17e27",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art 83 confirms 14 days after receipt of an admissible and complete project involving classified facilities requiring a permit, and relevant advisory bodies excluding OVAM. Arts 84–85 separately govern planning, MER and safety advice; Art 86 covers publication and advisory deadlines (including deemed favourable advice in specified cases). Do not apply 14 days to permit determination or the construction company's own filing. Public consolidated text checked 15 Dec 2026: https://codex.vlaanderen.be/portals/codex/documenten/1016744.html ; related decree https://codex.vlaanderen.be/portals/codex/documenten/1015384.html . External current comparison not represented as a new archived source.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep OVAM process deadline separate; link applicable permit category, Art 37 advisory authority list and Arts 84–86 with current dates."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Indirect project scheduling relevance, not contractor deadline or approval.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep restriction; distinguish legal actor and product relevance, no automatic promotion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4d76ff88a70c20acd83373a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fc2bfc4af2f7289ea659fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-705838911676df81f79b59bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current permit decree Art 6, implementing decree Art 37 advisory list and classification, applicable procedural and project facts.",
+        "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Supplemental independent judgement; original rejected status known, no blind PASS or readiness attestation. External Codex cross-check, archived passage evidence, and limitations distinguished."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 8aff18631bdd5ac9056da9f84bd47e9a165ba9f2",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 8aff18631bdd5ac9056da9f84bd47e9a165ba9f2",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.2
+    }
+  ],
+  "notes": "Supplemental ten-member rejected P2 cohort after original LR7C-04 merged. Findings-only. Read-only validation 016 allValid; duplicate advisory 017 zero pairs, one skipped bucket. No proposition changes, no qualifying PASS."
+}

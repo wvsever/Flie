@@ -1,0 +1,597 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-82faf003448614bb85573cf2",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c06-20261214"
+  },
+  "baseCommit": "0215e7fffe1111b039acdd896b6afe2e0e06f344",
+  "startedAt": "2026-12-15T09:20:07Z",
+  "completedAt": "2026-12-15T09:24:37.705Z",
+  "assigned": [
+    "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+    "lk-1dc8a4c9-dc89-48ce-8f39-e095733cd52e",
+    "lk-2eb0dc24-67bf-4c16-913b-117b2a1c9df5",
+    "lk-62a7f441-f130-46d8-b255-b67d4586673e",
+    "lk-63a50c8e-cc4d-4c27-b668-1915feb58224",
+    "lk-683792ff-44cf-446d-baca-24f1f24535e7",
+    "lk-7628c901-a4fc-45d2-9b44-5be09e802fd4",
+    "lk-87a74bb6-197e-4bcd-8fe9-293c62f06fd1",
+    "lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef",
+    "lk-e71d8c46-fb83-4d27-a029-e9bc6920b6d7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+      "inputSha256": "45e4de0bfb54ca1f023df713a1f0bf16ff8a1c88a554aa763ce4502fd73ca8c6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The owner's conditional installation and maintenance duty is conflated with the permitting authority's dossier transmission duty and the commission's assessment power. Distinct actors and triggers are present.",
+          "proposedCorrection": "Split the authority and commission actions or retain them as explicitly linked context, not owner duties.",
+          "evidenceIds": ["e8", "e9", "e10", "e17", "e18", "e27"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Archived criterion wording for surface area loses the squared unit; current authentic instrument and commencement basis remain unresolved. The thresholds are strict, not inclusive.",
+          "proposedCorrection": "Obtain the authentic 2013 decree, check commencement and 2018 amendment, preserve strictly greater thresholds and hazardous mixture qualification; do not infer owner duty absent a necessary-coverage decision.",
+          "evidenceIds": ["e12", "e7", "e16", "e25"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9803644a99f0b72d98f36d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2070678e1514a4aed5aef86c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b162989cfa9a7cfda08c0d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbcef822b7fc835adab00540",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b36e98e446acc5d5384b31e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic commencement instrument, 2013 original and 2018 amendment, current referenced hazardous-mixture instrument."
+      ],
+      "notes": "Findings only; full legal force and context not attested. No proposition changes.",
+      "attestation": {
+        "propositionSha256": "45e4de0bfb54ca1f023df713a1f0bf16ff8a1c88a554aa763ce4502fd73ca8c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-1dc8a4c9-dc89-48ce-8f39-e095733cd52e",
+      "inputSha256": "9178c371a5b934d8ad8fef199c5f8cbbb013d035c39d872520be7608092128af",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 9(1) exception cannot be used independently of cumulative article 9(4) safeguards and subsequent notice requirement. The protected-site distances and parcel boundary are otherwise supported by archived text.",
+          "proposedCorrection": "Link the existing derogation record lk-85eaf370-389b-474a-8ec2-2b7c8c49e016 after verifying its digest; distinguish owner/manager obligations and applicator notice, verify 2024 decree article 5. Exactly 50/10m or beyond parcel is not caught by this prohibition alone.",
+          "evidenceIds": ["e11", "e12", "e13", "e33", "e34", "e35", "e36"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Annex IV membership and authentic 2024 amendment and later amendment chain."
+      ],
+      "notes": "Findings only; full legal force and context not attested. No proposition changes.",
+      "attestation": {
+        "propositionSha256": "9178c371a5b934d8ad8fef199c5f8cbbb013d035c39d872520be7608092128af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-2eb0dc24-67bf-4c16-913b-117b2a1c9df5",
+      "inputSha256": "792d006319193db79e24015e0b820b75eb4adfc0187203609524a3440db73f99",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The archived article 8(2) supports three buffer categories, including minimum 6m or greater authorization width, 1m and upstream slope at least 10%; separate article 8(1) risk-area prohibitions expanded by 2017 decree must not be conflated with buffers. Current authorization reference requires checking.",
+          "proposedCorrection": "Link the separate expanded protected-area rules; verify current consolidated scope and authorization instrument. Outside a buffer is not by itself permission.",
+          "evidenceIds": ["e9", "e10", "e13", "e31", "e32"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2017 decree and later amendments; current product authorization instrument."
+      ],
+      "notes": "Findings only; full legal force and context not attested. No proposition changes.",
+      "attestation": {
+        "propositionSha256": "792d006319193db79e24015e0b820b75eb4adfc0187203609524a3440db73f99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-62a7f441-f130-46d8-b255-b67d4586673e",
+      "inputSha256": "3a3ebb9595ddd3b1f802c59016e0174dc6183378aeb0e585200b12658f63b183",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Constructiv FAQ wording about everyone/delivery drivers is overbroad compared with the FPS Employment FAQ, which distinguishes delivery-only drivers from participation in placing construction materials. RD 50bis targets work realizing the structure; 50sexies separately covers working self-employed persons/employers.",
+          "proposedCorrection": "Separate FAQ guidance from binding provisions, qualify drivers by actual tasks, distinguish contractor/worker and self-employed duties; retain EU establishment/comparable proof exception, not nationality.",
+          "evidenceIds": ["e10", "e11", "e12", "e15", "e16", "e17", "e18", "e19"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ec8569322046c04afae798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aa60028a47ea8f1f503c0e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b4a8341c0e538ea8017548",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c11a246032ae44f2024424d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Acquire and index FPS FAQ https://werk.belgie.be/sites/default/files/content/documents/Welzijn%20op%20het%20werk/Thema%20files/FAQ_BVO_NL.pdf; extracted text and rendered header dates differ; verify version and later legislation."
+      ],
+      "notes": "Findings only; full legal force and context not attested. No proposition changes.",
+      "attestation": {
+        "propositionSha256": "3a3ebb9595ddd3b1f802c59016e0174dc6183378aeb0e585200b12658f63b183",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-63a50c8e-cc4d-4c27-b668-1915feb58224",
+      "inputSha256": "d97638cd326f0aaee8caf9e14ef133a18f9b5e29fdb5a3c7ddb1ac724943a690",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Distributor prohibition of supply of known or professionally knowable unsafe products and participation in safety monitoring/traceability/cooperation have distinct triggers.",
+          "proposedCorrection": "Separate supply prohibition from ongoing monitoring, information and cooperation duties with cross-links.",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Archived Book IX wording does not resolve application after GPSR became applicable 13 December 2024. The product definition alone cannot determine the residual national regime.",
+          "proposedCorrection": "Verify current Book IX and GPSR arts 2,12,51, including consumer/foreseeable consumer use, specific sector rules and transitional products.",
+          "evidenceIds": ["e8", "e9"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Belgian consolidation and complete GPSR scope, distributor and transitional provisions."
+      ],
+      "notes": "Findings only; full legal force and context not attested. No proposition changes.",
+      "attestation": {
+        "propositionSha256": "d97638cd326f0aaee8caf9e14ef133a18f9b5e29fdb5a3c7ddb1ac724943a690",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-683792ff-44cf-446d-baca-24f1f24535e7",
+      "inputSha256": "6e5b5ecdb3ca84289b07d05608acfa1bec28f7f183f46cddb785b5e6e8edbb5a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Warning/information duty is supported within archived IX.8(1) scope; applicability of the residual Belgian regime versus GPSR after 13 December 2024 has not been established. A foreseeable consumer-use product and professional-only product cannot automatically be treated alike.",
+          "proposedCorrection": "Retain atomic warning duty and non-absolution of other obligations, verify producer definition, current Book IX and GPSR arts 2,9(7),51. Do not equate obvious risk with absence of all safety obligations.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Current Belgian consolidation and full GPSR scope and transitions."],
+      "notes": "Findings only; full legal force and context not attested. No proposition changes.",
+      "attestation": {
+        "propositionSha256": "6e5b5ecdb3ca84289b07d05608acfa1bec28f7f183f46cddb785b5e6e8edbb5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7628c901-a4fc-45d2-9b44-5be09e802fd4",
+      "inputSha256": "5dd9c899155e66a14985e2cdbaef687d039270c7b083c8cc1fc25fd670bf6cee",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "General user prohibition, public-space manager affirmative measures and derogation notification/assurance have different actors and triggers.",
+          "proposedCorrection": "Separate or explicitly cross-link manager duties; verify existing derogation record and link rather than duplicate. Preserve public-space exclusions and avoid implying all contractors are managers.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e19"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Textual reference alone does not establish all cumulative article 9(4) conditions and 2024 notice obligation for the actor.",
+          "proposedCorrection": "Verify and bind the existing exception record and 2024 amendment; retain restrictions and actor distinctions.",
+          "evidenceIds": ["e11", "e12", "e13", "e33", "e34", "e35", "e36"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2024 decree, current article 6 and article 9 amendment history and dependency digest."
+      ],
+      "notes": "Findings only; full legal force and context not attested. No proposition changes.",
+      "attestation": {
+        "propositionSha256": "5dd9c899155e66a14985e2cdbaef687d039270c7b083c8cc1fc25fd670bf6cee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-87a74bb6-197e-4bcd-8fe9-293c62f06fd1",
+      "inputSha256": "4140b41be6cf7b064551e9e69c16021a55466c03578b0781e64c200092cc5775",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Risk monitoring and response, product identification/marking, sample tests, complaint handling and register are combined although their triggers and qualifications differ.",
+          "proposedCorrection": "Split linked duties, retain justified marking exception and applicable-only sampling/register qualifications; distinguish authority-compelled action from automatic recall.",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Archived Belgian producer duties do not establish post-GPSR applicability.",
+          "proposedCorrection": "Verify current Book IX, GPSR arts 2,9,51 and sector-specific exclusions before affirmative use.",
+          "evidenceIds": ["e9", "e10"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Current Belgian consolidation and complete GPSR provisions."],
+      "notes": "Findings only; full legal force and context not attested. No proposition changes.",
+      "attestation": {
+        "propositionSha256": "4140b41be6cf7b064551e9e69c16021a55466c03578b0781e64c200092cc5775",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef",
+      "inputSha256": "ea5af8d9244704e4741989415f97b8e3ce9029025edf4b9a4f1a31369732f88c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Exposure measurement method and duration, sample/filter-loading requirement and laboratory accreditation deadline are distinct rules, with different responsible actors.",
+          "proposedCorrection": "Split VI.3-19 measurement, VI.3-25 sample duration and VI.3-18 laboratory accreditation; retain conditional short-work exception and exact inclusive transition dates.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e8", "e9", "e10", "e11", "e12"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 61 supports the VI.3-19 transition only; VI.3-25 sunset requires article 62. Electron microscopy wording is guidance, while legal text permits equivalent or more precise alternatives.",
+          "proposedCorrection": "Add exact art 62 evidence p-76091c9e4c311b278c5bd5b0, verify quotations, keep FPS guidance distinct from legal rule, preserve 4h default and 1000 fibres/m3 and Dec 20 2027 inclusive transition.",
+          "evidenceIds": ["e5", "e6"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d6e007c77b9d4ce3a49fc49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c033d484843fbeb0de0a350c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff7f308878bf1748fbdc56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e17037c1a653c7cacf7409",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-521d555cba5c97866f08f22b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e65a4932c593fd34a3007b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-709125ebd270c58bde7f4280",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full standards, book II title 6, exact art 62 passage and later amendment chain."
+      ],
+      "notes": "Findings only; full legal force and context not attested. No proposition changes.",
+      "attestation": {
+        "propositionSha256": "ea5af8d9244704e4741989415f97b8e3ce9029025edf4b9a4f1a31369732f88c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-e71d8c46-fb83-4d27-a029-e9bc6920b6d7",
+      "inputSha256": "725765ba9b61e205c7708d59e580c28b9ff39aa355ace9bcd5755ffbbce60c3c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 8(1) protected areas cannot be treated as exhaustively enumerated by the 2014 archive. 2017 implementing decree adds aquatic risk zones, connected hard surfaces and qualifying runoff slopes; these are protected-area prohibitions, not article 8(2) widths.",
+          "proposedCorrection": "Acquire authentic 2017 decree article 1; retain 10m diameter (not radius), >=10% slope condition and correct adjacency/connectivity tests. Search and link existing coverage before adding.",
+          "evidenceIds": ["e25", "e26", "e27", "e28", "e29", "e30", "e47", "e48"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Do not infer article 9(1) derogations for added zones; a-c and d-f have distinct regimes, and cumulative article 9(4) conditions and subsequent notice must be checked.",
+          "proposedCorrection": "Verify current exceptions against authentic texts; link applicable existing record only after scope and digest checked.",
+          "evidenceIds": ["e11", "e12", "e13", "e33", "e34", "e35", "e36", "e37"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2017 decree and current force, 2024 amendment, existing linked rules."
+      ],
+      "notes": "Findings only; full legal force and context not attested. No proposition changes.",
+      "attestation": {
+        "propositionSha256": "725765ba9b61e205c7708d59e580c28b9ff39aa355ace9bcd5755ffbbce60c3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0215e7fffe1111b039acdd896b6afe2e0e06f344",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0215e7fffe1111b039acdd896b6afe2e0e06f344",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.2
+    }
+  ],
+  "notes": "Independent findings-only review of ten current P1 revisions. Non-blind because historic notes appeared in the source records. No PASS or readiness assertions, no changes to propositions. Source and current-force limitations are recorded explicitly. Corrections require a distinct improver."
+}

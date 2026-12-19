@@ -4,6 +4,7 @@
 Thin command line over scripts/legalfactory/. No model calls and no network."""
 import argparse
 import json
+import os
 import pathlib
 import sys
 import time
@@ -138,7 +139,18 @@ def cmd_guard(args):
     start = time.monotonic()
     try:
         problems, checked = guard.run(ROOT, args.base, args.worktree)
-    except guard.GuardError as error:
+        if not args.worktree:
+            # Required CI validates the checked-out exact merge tree. Remote
+            # publication worktrees have already run this gate before checks.
+            from legalfactory import quality
+            merge_base = guard._git(ROOT, "merge-base", args.base, "HEAD").decode().strip()
+            added = [path for status, path in guard.changed_files(ROOT, merge_base, False)
+                     if status == "A" and path.endswith(".json")]
+            assessments = [path for path in added if path.startswith(quality.ASSESSMENTS + "/")]
+            results = [path for path in added if path.startswith(queue.RESULTS + "/")]
+            blockers = quality.fresh_publication_blockers(ROOT, assessments, results)
+            problems += ["(f) " + json.dumps(blocker, sort_keys=True) for blocker in blockers]
+    except (guard.GuardError, OSError, ValueError, KeyError) as error:
         print(f"guard: {error}", file=sys.stderr)
         return 1
     for problem in problems:
@@ -401,7 +413,10 @@ def main(argv=None):
     s.add_argument("--output", required=True, help="directory outside the repository")
     def cmd_quality_assessment(args):
         from legalfactory import quality
-        return quality.run(ROOT, args.output, args.as_of, args.ledger, args.ledger_at, args.validate_evidence)
+        # The LR7 CI job requests counts only on its evidence-validated projection.
+        include_counts = args.validate_evidence and os.environ.get("LR7_CI_RETRIEVAL_COUNTS") == "true"
+        return quality.run(ROOT, args.output, args.as_of, args.ledger, args.ledger_at, args.validate_evidence,
+                           retrieval_counts=include_counts)
 
     s = add("quality-assessment", cmd_quality_assessment, help="LR7-B read-only assessment quality projection")
     s.add_argument("--output", required=True, help="directory outside the repository")
@@ -409,6 +424,114 @@ def main(argv=None):
     s.add_argument("--ledger", help="optional read-only claims ledger snapshot")
     s.add_argument("--ledger-at", help="explicit ledger observation timestamp")
     s.add_argument("--validate-evidence", action="store_true", help="run full evidence validation with external cache")
+
+    def cmd_source_coverage(args):
+        from legalfactory import sourcecoverage, quality
+        output = pathlib.Path(args.output).resolve()
+        quality.require(not output.is_relative_to(ROOT), "output must be outside repository")
+        output.mkdir(parents=True, exist_ok=True)
+        report = json.loads(pathlib.Path(args.projection).read_bytes())
+        quality.require(report["baseCommit"] == queue.base_commit(ROOT), "projection must bind to current checkout")
+        result = sourcecoverage.build(ROOT, report, cache_dir=output / "passage-cache")
+        for name, data in sourcecoverage.files(result).items():
+            (output / name).write_bytes(data)
+        print(sourcecoverage.markdown(result))
+        return 0
+
+    s = add("source-coverage", cmd_source_coverage, help="Known legal source and dependency coverage")
+    s.add_argument("--projection", required=True, help="LR7 quality-projection.json from current checkout")
+    s.add_argument("--output", required=True, help="directory outside repository")
+
+    def cmd_source_rechecks(args):
+        import datetime
+        from legalfactory import improvement, quality, source_recheck
+        output = pathlib.Path(args.output).resolve()
+        quality.require(not output.is_relative_to(ROOT), "output must be outside repository")
+        projection = json.loads(pathlib.Path(args.projection).read_bytes())
+        inventory = json.loads(pathlib.Path(args.inventory).read_bytes())
+        quality.require(projection["evidenceValidationPerformed"], "use evidence-validated LR7 projection")
+        rows = {r["propositionId"]: r for r in projection["records"]}
+        verdict = {"PASS": True, "FAIL": False, "NOT_VALIDATED": None}
+        snap = queue.snapshot(ROOT, with_commit=True,
+                              graph_ok={i: verdict[r["graphValidation"]] for i, r in rows.items()},
+                              evidence_ok={i: verdict[r["evidenceValidation"]] for i, r in rows.items()})
+        quality.require(projection["baseCommit"] == snap["baseCommit"] == inventory["baseCommit"],
+                        "reports must bind to current checkout")
+        quality.require(projection["sourceRegistryDigest"] == snap["sourcesDigest"]
+                        and projection["corpusDigest"] == queue.sha(sorted(
+                            (i, r["digest"]) for i, r in snap["records"].items()))
+                        and {i: r["propositionDigest"] for i, r in rows.items()} ==
+                        {i: r["digest"] for i, r in snap["records"].items()},
+                        "report digests must match current corpus and registry")
+        now = datetime.datetime.fromisoformat(projection["asOf"]).replace(tzinfo=datetime.timezone.utc)
+        plan = improvement.plan_from_reports(ROOT, snap, None, None, projection, inventory,
+                                             {"claims": []}, now)
+        data = source_recheck.discovery(plan)
+        # CI is a reproducible snapshot, not the live claim authority. Never emit
+        # a claimable response or hide this distinction.
+        data["advisoryOnly"] = True
+        data["claimLedgerProvided"] = False
+        data["candidatePackages"] = data.pop("recheckPackages")
+        data["remediationCandidates"] = improvement.remediation_candidates(plan, snap["records"])
+        data["planningPackages"] = improvement.discovery_planning_packages(data["remediationCandidates"], plan["asOf"])
+        output.mkdir(parents=True, exist_ok=True)
+        (output / "source-rechecks.json").write_bytes(queue.dump(data))
+        print(f"Source rechecks (advisory): {len(data['items'])} affected records, "
+              f"{len(data['candidatePackages'])} candidate packages; "
+              f"{len(data['remediationCandidates'])} material correction candidates; "
+              "refresh remediation.discover against the live ledger before planning or claiming.")
+        return 0
+
+    s = add("source-rechecks", cmd_source_rechecks, help="Advisory LR7 source-triggered reassessment discovery")
+    s.add_argument("--projection", required=True, help="evidence-validated LR7 quality projection")
+    s.add_argument("--inventory", required=True, help="LR7 rejection inventory from the same checkout")
+    s.add_argument("--output", required=True, help="directory outside repository")
+
+    def cmd_retrieve(args):
+        from legalfactory import retrieval
+        meta, rows = retrieval.build(ROOT, args.as_of, not args.skip_evidence_validation)
+        if args.domain not in meta["domains"]:
+            sys.exit(f"unknown domain {args.domain}; registered: {', '.join(sorted(meta['domains']))}")
+        committed = tuple(meta["committedDomains"])
+        if args.counts:
+            print(retrieval.dumps(dict(meta, **retrieval.counts(rows, args.as_of, args.domain, committed))).decode(), end="")
+            return 0
+        if args.navigate:
+            found = retrieval.neighbours(rows, args.navigate)
+            if found is None:
+                sys.exit(f"unknown proposition {args.navigate}")
+            print(retrieval.dumps(found).decode(), end="")
+            return 0
+        where = dict(w.split("=", 1) for w in args.where or [])
+        found = retrieval.query(rows, args.as_of, args.domain, tuple(args.mode or retrieval.DEFAULT_MODES), args.text,
+                                args.actor, args.authority, args.jurisdiction, args.priority, args.register,
+                                args.source, where, args.id, args.limit, committed)
+        for r in found:
+            print(json.dumps(r if args.full else retrieval.compact(r), ensure_ascii=False, sort_keys=True))
+        print(f"{len(found)} result(s) at {args.as_of} for {args.domain}; modes {args.mode or list(retrieval.DEFAULT_MODES)}. "
+              + retrieval.NOTICE, file=sys.stderr)
+        return 0
+
+    s = add("retrieve", cmd_retrieve, help="LR7-E query propositions by domain, mode, date, actor, authority and quality")
+    s.add_argument("--as-of", required=True, help="explicit ISO query date")
+    s.add_argument("--domain", default="construction")
+    s.add_argument("--mode", nargs="+", choices=("ACTIONABLE", "CONTEXTUAL", "HISTORICAL", "RESTRICTED", "EXCLUDED"),
+                   help="default ACTIONABLE CONTEXTUAL HISTORICAL; RESTRICTED and EXCLUDED only when asked")
+    s.add_argument("--text", help="every word must occur in the title, actor or action")
+    s.add_argument("--actor")
+    s.add_argument("--authority", help="authority type of the record or of a cited source (LEGISLATION, GUIDANCE, ...)")
+    s.add_argument("--jurisdiction")
+    s.add_argument("--priority", nargs="+")
+    s.add_argument("--register", nargs="+")
+    s.add_argument("--source", help="a source ID cited as evidence")
+    s.add_argument("--where", nargs="+", metavar="KEY=VALUE", help="dimension or domain, e.g. correctness=CORRECT construction=DIRECT")
+    s.add_argument("--id", nargs="+")
+    s.add_argument("--limit", type=int, default=50)
+    s.add_argument("--navigate", metavar="ID", help="relationships, successors and evidence pointers of one record")
+    s.add_argument("--counts", action="store_true", help="mode counts with denominator and restriction reasons")
+    s.add_argument("--full", action="store_true", help="print full rows")
+    s.add_argument("--skip-evidence-validation", action="store_true",
+                   help="faster, but then no record is factory-ready, so nothing is ACTIONABLE or HISTORICAL")
     s = add("queue", cmd_queue, help="build deterministic review packages")
     s.add_argument("--scope", default="all")
     s.add_argument("--size", type=int, default=20)

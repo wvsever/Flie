@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1bb038fa-e822-4352-a57b-f2bc7427ebd2",
   "kind": "obligation",
   "title": "VLAREMA arts. 5.2.16.1, 5.2.16.3 §§ 2-3 and 5.2.16.4 § 1 (version from 1 July 2024): a container of mixed construction and demolition waste is always taken to a permitted installation where it and any opaque bags and big bags are emptied and fully checked; hazardous waste, WEEE, small hazardous waste and asbestos-cement, asbestos-containing or asbestos-suspect materials found at the visual check mean compulsory refusal, and other wrongly mixed waste, packaging or household contents lead to a non-conformity and either refusal or post-sorting; private persons' small quantities via municipal channels are outside the collection rules",
@@ -114,7 +114,8 @@
     "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); arts. 5.2.16.1, 5.2.16.3 and 5.2.16.4 are shown in their versions 'vanaf 2024-07-01'; art. 5.2.16.3 § 2 (p-6b440d07304bad0abd01c46d) lies outside the batch and was cited as context. Later amendments were not verified.",
     "The non-conformity register of art. 5.2.16.5 (producer name, address and enterprise number; next-working-day notice; central register data erased after 18 months) was read but not separately claimed.",
     "For Flie: a refused mixed container could be logged on the site with the collector's notice attached, so the office can organise separate removal of asbestos-suspect or hazardous items; Flie must not identify asbestos.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-15: split into three atomic successors, each with a SPLIT_FROM edge, the original's regulatory links and both scope exclusions of art. 5.2.16.1: lk-f8855136-d40e-41af-8a9b-fe01672cd565 (zero-tolerance refusal after the surface check at pick-up or direct acceptance, art. 5.2.16.3 §§ 1-2), lk-30702c3b-45a2-4310-97bb-89b655c0ab97 (non-conformity and refusal or post-sorting for other wrongly mixed waste, § 3) and lk-6cd198fd-b6b6-4daa-83bd-fc0387c964ef (emptying and full check at a permitted installation, with a non-conformity for new findings, art. 5.2.16.4). The title of this record wrongly linked the refusal to the full check after emptying; the refusal follows the surface check of art. 5.2.16.3 § 1. This record keeps its text, evidence and history otherwise; read the successors for the current rules."
   ],
   "secondOpinions": [
     {
@@ -124,14 +125,14 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "956dea872f1ba2c31f6df732474f22c45ed635fd42237d7aca9be147c16999e5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREMA arts. 5.2.16.1, 5.2.16.3 §§ 2 and 3 and 5.2.16.4 § 1 (versions from 1 July 2024) were read and the quotes match. The checks bind the collector or processor, but a contractor's mixed container is refused and it is asked to remove zero-tolerance waste, so it concerns the company."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the scope of VLAREMA art. 5.2.16.1, the zero-tolerance refusal and refuse-or-post-sort choice of art. 5.2.16.3 §§ 2-3 and the emptying and full check of art. 5.2.16.4, with different actors and triggers, and attaching the refusal to the wrong check; LR5 reviews (ATOMICITY and EVIDENCE/CONDITIONS, MAJOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-f8855136-d40e-41af-8a9b-fe01672cd565",
+      "lk-30702c3b-45a2-4310-97bb-89b655c0ab97",
+      "lk-6cd198fd-b6b6-4daa-83bd-fc0387c964ef"
+    ]
   }
 }

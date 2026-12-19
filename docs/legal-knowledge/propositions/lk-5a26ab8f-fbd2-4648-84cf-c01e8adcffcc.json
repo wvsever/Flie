@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc",
   "kind": "obligation",
   "title": "REACH Annex XVII entry 74: diisocyanate training records and renewal",
@@ -25,6 +25,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De opleiding wordt ten minste om de vijf jaar vernieuwd."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-ca5978705e2a22911784e130",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Mogen na 24 augustus 2023 niet als stoffen als zodanig, als bestanddeel in andere stoffen of in mengsels voor industrieel en beroepsmatig gebruik worden gebruikt, tenzij:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-ca5978705e2a22911784e130",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de concentratie aan diisocyanaten, afzonderlijk en in combinaties, lager is dan 0,1 gewichtsprocent, of"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-ca5978705e2a22911784e130",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de werkgever of de zelfstandige ervoor zorgt dat industriële of beroepsmatige gebruikers vóór het gebruik van de stof(fen) of mengsel(s) met succes een opleiding over het veilig gebruik van diisocyanaten hebben voltooid."
     }
   ],
   "actor": {
@@ -35,7 +65,12 @@
     "text": "Document successful completion of the training in points 4 and 5.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Industrial or professional use covered by entry 74 point 1, for which the concentration exception does not apply (0.1% by weight or more, individually or in combination).",
+      "evidenceIds": ["e3", "e4", "e5"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -45,17 +80,22 @@
   ],
   "quantities": [],
   "limitations": [
-    "Entry 74 point 8. Link to point 1 training trigger and appropriate training tier. Supports evidence and reminder workflows without automatic job blocking.",
+    "Entry 74 point 8. This retains completion documentation and the renewal interval as linked training-record requirements; a further atomic split would require a separately verified need. A verified combined concentration below 0.1% by weight does not trigger point 1 training; unknown composition is not an exception. Supports evidence and reminders without automatic job blocking.",
     "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "dbf47b221386b9e3fc55f2c4131b2da877826c045584ebc4c66cbc356abadad7",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: REACH Annex XVII entry 74 points 1 to 9 were read; point 8 requires the employer or self-employed person to document the training and renew it at least every five years, as stated. It applies to a company running Flie whose workers use diisocyanate products such as foams and sealants."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-e3d1db20-1294-4f85-87fb-b8797cb21f32",
+      "evidenceIds": ["e3", "e4", "e5"],
+      "note": "Point 1 supplies the professional-use training trigger."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-f7738340-e560-4d7a-9232-113c839d0115",
+      "evidenceIds": ["e1"],
+      "note": "Point 8 documents completion of the application-specific training referred to in points 4 and 5."
+    }
+  ]
 }

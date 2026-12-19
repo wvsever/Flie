@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "baseCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "startedAt": "2026-12-14T11:04:00Z",
+  "completedAt": "2026-12-14T11:10:17Z",
+  "blocked": [],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "packageId": "lp-5b5c3d9069ad31811bf1b0fc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-008-20261212-b"
+  },
+  "assigned": [
+    "lk-9f4f2de0-3c5d-4fc6-873c-ce41b580a430",
+    "lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9",
+    "lk-c1fc9b76-17f2-4979-b969-6c134df986a0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9f4f2de0-3c5d-4fc6-873c-ce41b580a430",
+      "inputSha256": "b5d95c0a6f7f85ad7e36945bd9cfca8f639901ad24bae03f8c1f0bb4bb4bfcc0",
+      "outputSha256": "e90230e4d97931c68d996b1e1886484ac8b89d3139fcae0f76af406c52a5198f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The structured trigger omitted benzene as a substance in its own right; the 0.1% by weight threshold belongs to the constituent/mixture alternative.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added exact evidence e8 and explicit OR trigger.",
+          "resolutionEvidence": ["e2", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Three substantive paragraph 4 exceptions were referenced generically, not explicitly described.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Structured each exception independently, including consumer natural gas strictly below 0.1% by volume, not weight.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0bbf8f74fd1c0b2606ad83a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9",
+      "inputSha256": "b97ee3c59c5bc7a87820d2505adf679f21457fdd72c45b5d0aab95b2572b92f3",
+      "outputSha256": "d64316a59b9fd48e34a4d4ab595a6c7d40c8b95e8c7be99de8783489029c01d6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "Paragraph 2 refers to paragraph 1 DNELs but the original omitted both numerical values.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added long-term inhalation 13 mg/m³ and dermal 1.8 mg/kg body weight/day; exposure strictly below each. Paragraph 1 documentation is distinct.",
+          "resolutionEvidence": ["e1", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f7cef38ac2831358a42b610",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c1fc9b76-17f2-4979-b969-6c134df986a0",
+      "inputSha256": "11e44e84332f2f928d185c1896778b73eae17cdc7955750e99e5bd8d692c9cfd",
+      "outputSha256": "26c18a67d151351b4705c8784db738ba4636c167ea8a966a172af6ad5b303804",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Mandatory management-plan content was left unresolved despite the operative requirement in paragraph 7(d)(i)–(v).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added all five content groups and cross-referenced paragraphs 7(b) and (c).",
+          "resolutionEvidence": ["e2", "e4", "e5", "e6", "e7", "e8", "e9", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Generic reference to covered use did not explicitly distinguish paragraph 7 from portable extinguisher transition in paragraph 6(b).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition states use pursuant to paragraphs 1 and 6(c); limitation excludes automatic generalization to portable units and preserves separate paragraph 9 duty.",
+          "resolutionEvidence": ["e1", "p-b196152b124e0262551535e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b196152b124e0262551535e7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "kind": "SCHEMA",
+      "command": "Remote validate.proposition fr-c08c5b1d-54f0-47a6-b3bc-b2f6d225f9eb",
+      "result": "PASS",
+      "detail": "3/3 corrected candidates passed schema, evidence and graph on pinned main 8d4bf7c."
+    },
+    {
+      "kind": "OTHER",
+      "command": "Remote validate.history fr-d6bd10ab-d421-4d77-844b-af4b9cb72cf8",
+      "result": "PASS",
+      "detail": "3/3 inline history validations passed. Full publication checks remain required."
+    }
+  ],
+  "notes": "All three claimed inputs unchanged on 746e230. Source context bundles mechanically resolve Annex XVII to the broad Art. 135 section, so the specific archived original entry and adjacent paragraphs were read directly, and DMAC and PFAS checked against Regulations (EU) 2025/1090 and 2025/1988. No formal independent final review or rule asserted."
+}

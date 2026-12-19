@@ -1,0 +1,466 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4ef9187cf16ba146709dcff8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-fix2-pest-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4ba91715f99f82d3a9b8c7002ec13d57a3c928fd",
+  "startedAt": "2026-12-15T22:10:36Z",
+  "completedAt": "2026-12-15T22:16:05Z",
+  "assigned": [
+    "lk-1e8885a9-388a-47ef-940a-b6c3cc909f87",
+    "lk-1f0fa8a6-5424-40f0-92be-75198743443d",
+    "lk-3a3c004a-b05d-4661-81bb-0c73395f029a",
+    "lk-431c47ac-671b-4d0b-ae3c-94c8781f690e",
+    "lk-4be84188-b0f6-4d44-9349-21caf578763f",
+    "lk-656adefd-04f1-472c-b156-3cbf7e990400",
+    "lk-b3abddd1-7d2e-4d94-9039-8a706817e531",
+    "lk-c19b80a5-e68e-4cbc-a7e7-029b1a4847e8",
+    "lk-df3eb193-1062-4d05-a58a-60b12efc2ff6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e8885a9-388a-47ef-940a-b6c3cc909f87",
+      "inputSha256": "ca0b3a57cde5eb13d5739c2c5040c2796a04621a332b75defbdaf05f96ac7dc5",
+      "outputSha256": "48fbc41ca06758b6f1a0e5df33d3ae24086b81c6df15d4d08d0f2ef84b9b3f3c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 gpt62-pesticide-federal10-20261214] Article 20(2) derogates from paragraph 1, not paragraph 3. Record correctly distinguishes them but the current youth/trainee occupational-safety cross-references and actual product authorisation scope are not established.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Verify current successor occupational-safety provisions and distinguish product-specific restricted use; no blanket exemption.",
+          "resolutionNote": "Confirmed against art. 20: § 2 reads 'wordt een afwijking van paragraaf 1 toegestaan aan jongeren op het werk ... en stagiairs' (e5), so it lifts only § 1. The exception now says it does not exempt from § 3, art. 22 or a product's authorisation and is no blanket permission. A dated limitation records that art. 20 § 2 still cites the royal decrees of 3 May 1999 and 21 September 2004, that the young-worker rules now appear in Code book X title 3 (archived only as a ministry consolidation, not analysed) and title 4 (not archived), and that the current cross-references stay unknown. Also added the art. 57 entry into force (25 November 2015, e9) and pointers to art. 21 (lk-3eabb200) and art. 41, 2°.",
+          "resolutionEvidence": [
+            "e5",
+            "e7",
+            "e9",
+            "p-2385c5aab363991831f34174",
+            "p-138507b0152a03c63b2b6479",
+            "p-29e2627cbdd6553b8d565e67"
+          ],
+          "evidenceIds": ["e5", "e7", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-138507b0152a03c63b2b6479",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2385c5aab363991831f34174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29e2627cbdd6553b8d565e67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b600c202122cca67e32fc22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5925d8675fa9c3bf01c4863",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EC) No 1107/2009 and Commission Implementing Regulations (EU) 2023/564 and 2025/2203 (not archived)",
+        "Consolidated texts of the royal decree after 1 July 2025 (not archived)"
+      ],
+      "notes": "Derogation bounded to § 1; Codex successor provisions named as unverified; art. 57 entry into force added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-1f0fa8a6-5424-40f0-92be-75198743443d",
+      "inputSha256": "8a1a521c97648abb5047aac7b6cd01eb97d43602cae258b5ceefd5c297b1a030",
+      "outputSha256": "e65e6703428643b1f3ac95d00b30e851d9b9efd48a753e396299a77465d26886",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[GPT-6.2 gpt62-pesticide-federal10-20261214] Article 24 incorporates Regulation 1107/2009, but the record lacks the retention minimum and current implementing regulation 2023/564 as amended by 2025/2203. Additional fields apply from 2026; Belgian FPS July 2026 guidance describes paper/electronic choice in 2026, electronic transfer before 31 January following the use year in 2027–2029, and within 30 days from 2030. The domestic legal basis for the phased implementation must be established separately from guidance.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Acquire primary EU texts and Belgian legal basis; specify exact dates, retention, conditional data and customer access without generalizing food-chain-specific rules.",
+          "resolutionNote": "Art. 24 §§ 1 and 4 refer to the Regulation for the content and retention of the registers ('zoals voorzien door de verordening', 'gedurende een termijn zoals bepaald in de verordening', e1, e3); the decree gives no number or format. Regulation (EC) No 1107/2009, Implementing Regulation (EU) 2023/564 and 2025/2203 and the FPS July 2026 guidance are not archived (checked legal-sources/), so the retention minimum, data fields and the reported 2026-2030 electronic phasing cannot be stated as law here. A dated limitation now names these texts and the reported phasing as unread and unknown in this record, separates guidance from the Belgian legal basis, and says a record of them needs the primary texts. The art. 57 entry into force (25 November 2015, e5) is added.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e5",
+            "p-112e958d123bfbf6fdbf20b0",
+            "p-29e2627cbdd6553b8d565e67"
+          ],
+          "evidenceIds": ["e1", "e3", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-112e958d123bfbf6fdbf20b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29e2627cbdd6553b8d565e67",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EC) No 1107/2009 and Commission Implementing Regulations (EU) 2023/564 and 2025/2203 (not archived)",
+        "Consolidated texts of the royal decree after 1 July 2025 (not archived)"
+      ],
+      "notes": "Unarchived EU implementing rules and FPS phasing bounded as unknown in a dated limitation; art. 57 timing added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3a3c004a-b05d-4661-81bb-0c73395f029a",
+      "inputSha256": "8269a9a126e1224372975a7a5dcc31af87bb7cc34b8186a93674b039e6592da3",
+      "outputSha256": "8269a9a126e1224372975a7a5dcc31af87bb7cc34b8186a93674b039e6592da3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 gpt62-pesticide-federal10-20261214] The archived Article 34(2),(7) supports the data and twenty calendar days; the start event is not explicitly specified. No material textual error identified, but legal force after the 1 July 2025 consolidation remains unverified.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Confirm current authentic version and keep the inferred trigger explicit.",
+          "resolutionNote": "No edit needed: the record already states the twenty calendar days and the art. 34 § 2 data from the archived text (e1 to e4), keeps the start event explicit as an unstated reading ('the text does not say from when the period runs (the change itself is the natural reading, not stated)'), and limitation 1 states that the source is the Justel consolidation updated to 1 July 2025 and that later amendments were not verified. A newer authentic version is not archived; legal force after 1 July 2025 stays bounded by that limitation.",
+          "resolutionEvidence": ["e1", "p-e17c5e617a4b56cb2cc30fa5"],
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EC) No 1107/2009 and Commission Implementing Regulations (EU) 2023/564 and 2025/2203 (not archived)",
+        "Consolidated texts of the royal decree after 1 July 2025 (not archived)"
+      ],
+      "notes": "No textual error; inferred trigger and currency limit already explicit. Unchanged."
+    },
+    {
+      "propositionId": "lk-431c47ac-671b-4d0b-ae3c-94c8781f690e",
+      "inputSha256": "cb6943175d8b9d914c78b2488037fed4650757a895996b7722d47b37aeffa824",
+      "outputSha256": "a2ff706db9cce77bfc6e218de72331acb864503e56cf8320570aa9daa3462177",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[GPT-6.2 gpt62-pesticide-federal10-20261214] Article 40(2)(3–4) requires a factually and legally reasoned objection with supporting documents and hearing or proper summons before advice, with representation allowed. Article 40(3) also requires immediate registered notification of suspension; these are absent from this otherwise broad procedure record.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add safeguards and notification or link dedicated procedural records; distinguish authority discretion from holder obligations, preserve exact 30/60-day rules.",
+          "resolutionNote": "Confirmed in art. 40 § 2, 3° ('Het bezwaarschrift is gemotiveerd in feite en rechte en vergezeld van alle nuttige bewijsstukken', e14), § 2, 4° ('De betrokkene wordt gehoord of tenminste behoorlijk opgeroepen voordat een advies wordt verleend, waarbij de betrokkene zich kan laten bijstaan of vertegenwoordigen door een advocaat ...', e15) and § 3 ('onverwijld de beslissing tot onmiddellijke schorsing ter kennis van de betrokkene bij een ter post aangetekend schrijven en stelt ... de procedure van intrekking in', e16). Added to timing/1, timing/2 and the title as authority procedure and holder safeguards, not holder duties; the 30- and 60-day rules are unchanged.",
+          "resolutionEvidence": ["e14", "e15", "e16", "p-54236a3c751d516e19213135"],
+          "evidenceIds": ["e14", "e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54236a3c751d516e19213135",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EC) No 1107/2009 and Commission Implementing Regulations (EU) 2023/564 and 2025/2203 (not archived)",
+        "Consolidated texts of the royal decree after 1 July 2025 (not archived)"
+      ],
+      "notes": "Objection form, hearing/representation and immediate registered notice of suspension added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-4be84188-b0f6-4d44-9349-21caf578763f",
+      "inputSha256": "6f1cb70c603c554eae60e744cc1f1a856fe7f85d0b30a864b4a64323d68f5110",
+      "outputSha256": "a062475f560e6954764b5e09b3879fc08b2cda8592d85e05dc12209df4cc8bd4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 gpt62-pesticide-federal10-20261214] Article 27(1)(1°) additionally requires suitable layout to ensure preservation of stored products. Article 27(3)(2°) expressly excludes nonprofessional users' access to professional products at points of sale; the actor scope includes points of sale but this constraint is omitted.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add preservation/layout and retail-specific restriction, maintain distinction between locked ordinary storage and the conditional 72-hour lockable delivery store.",
+          "resolutionNote": "Confirmed in art. 27 § 1, 1° ('De inrichting is doelmatig, zodanig dat de goede bewaring van de opgeslagen producten is verzekerd', e16) and § 3, 2° ('waarbij geldt dat in verkooppunten de producten voor professioneel gebruik niet toegankelijk zijn voor niet-professionele gebruikers', e17). Added to conditions/0, conditions/3 and the title. The distinction between the locked art. 27 store and the lockable 72-hour art. 28 delivery store (which must meet § 1, 1° including the layout rule) is kept. Also added the art. 57 entry into force (e18) and a pointer to the employer rule of art. 41, 2°, b) for reserved products.",
+          "resolutionEvidence": [
+            "e16",
+            "e17",
+            "e18",
+            "p-01737e112189c2e7b7b6987f",
+            "p-29e2627cbdd6553b8d565e67"
+          ],
+          "evidenceIds": ["e16", "e17", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01737e112189c2e7b7b6987f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29e2627cbdd6553b8d565e67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ea5fbe14f95ed6f482ec263",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d9509a3f0de662320da1776",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f36198d10ba0f85ba77244a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e73c67c514c20a207c977999",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EC) No 1107/2009 and Commission Implementing Regulations (EU) 2023/564 and 2025/2203 (not archived)",
+        "Consolidated texts of the royal decree after 1 July 2025 (not archived)"
+      ],
+      "notes": "Layout/preservation and point-of-sale access rule added; art. 57 timing and art. 41, 2°, b) pointer.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-656adefd-04f1-472c-b156-3cbf7e990400",
+      "inputSha256": "1e6e4cfb9fd47bfc2fad35ceef22baf33592a6f8bb7abc8a06eeb6ec1e250512",
+      "outputSha256": "f753ebd666fbe8fbf2e668fd7922b465b4fe1bb7121abd22e7594f8cbd43a6f0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 gpt62-pesticide-federal10-20261214] Article 34(4) is without prejudice to the application data in paragraph 2. Article 36(2) permits a specific-professional licence grant or renewal to be limited in duration; the general six-year statement omits this qualification.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add or link Article 34(2) and Article 36(2), retaining the general 30-day and training-count requirements.",
+          "resolutionNote": "Confirmed: art. 34 § 4 begins 'Onverminderd paragraaf 2' and § 2 reads 'Een aanvraag tot een toekenning of vernieuwing van een fytolicentie bevat minstens :' (e8), so a renewal application also contains the § 2 data; art. 36 § 2 reads 'Een toekenning of vernieuwing van een fytolicentie \" Specifiek professioneel gebruik \" kan worden beperkt tot :' with 5° 'een bepaalde duur' (e9, e10). Action and title now include the § 2 data; a new exception states that a P2s grant or renewal may be limited in duration by the delegated official, so its own end date governs the renewal deadline. The 30-day deadline and training counts are unchanged.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "p-e17c5e617a4b56cb2cc30fa5",
+            "p-5284658070b2ae87342e7430"
+          ],
+          "evidenceIds": ["e8", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24144c6660cac53ccd44004e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4775b7e2266822a4df13efab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5284658070b2ae87342e7430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1745532dc5726ec5f5d50ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EC) No 1107/2009 and Commission Implementing Regulations (EU) 2023/564 and 2025/2203 (not archived)",
+        "Consolidated texts of the royal decree after 1 July 2025 (not archived)"
+      ],
+      "notes": "Renewal application data of art. 34 § 2 and the art. 36 § 2, 5° duration limit added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b3abddd1-7d2e-4d94-9039-8a706817e531",
+      "inputSha256": "6958f410f8c295c5ae633226b4243ec3098471f43b85ee646705318643af3170",
+      "outputSha256": "9647a114d17c94bc8f19a97145879565abdd821ffa38f5905eac31fe22932534",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 gpt62-pesticide-federal10-20261214] Article 32 specifies at least two federal officials from the named health and employment departments on the specific-use exam jury. Record mentions only a jury; Article 36(2) is authority discretion rather than an applicant exemption.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add bounded jury context or cross-reference separate procedural claim; classify discretion appropriately. Verify current version.",
+          "resolutionNote": "Confirmed in art. 32: the jury is 'samengesteld uit tenminste' an official of the FPS Public Health (e20) and an official of the FPS Employment (e21). Added to conditions/2. Art. 36 (grant by the delegated official, discretionary limitation of a P2s licence) moved from exceptions to conditions and labelled as the authority's decision, not an applicant exemption. Quantity for age 21 now cites e7. The 1 July 2025 consolidation limit is unchanged.",
+          "resolutionEvidence": [
+            "e7",
+            "e20",
+            "e21",
+            "e17",
+            "e18",
+            "p-3b29656c30d8fcd8d5f76907",
+            "p-5284658070b2ae87342e7430"
+          ],
+          "evidenceIds": ["e7", "e20", "e21", "e17", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34a0f060d14d5696b9b7cb32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b29656c30d8fcd8d5f76907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4775b7e2266822a4df13efab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5284658070b2ae87342e7430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EC) No 1107/2009 and Commission Implementing Regulations (EU) 2023/564 and 2025/2203 (not archived)",
+        "Consolidated texts of the royal decree after 1 July 2025 (not archived)"
+      ],
+      "notes": "Jury composition added; art. 36 reclassified as authority discretion; quantity evidence fixed.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c19b80a5-e68e-4cbc-a7e7-029b1a4847e8",
+      "inputSha256": "9d039018d48ab7dd032a36c3273f7f3139155e095abaa1fcbeded89e2d9a51b2",
+      "outputSha256": "92f8aa6087084424bca58d74ac833eed7dffadc0744039df715e9104733fc61f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 gpt62-pesticide-federal10-20261214] Article 15(1) also provides for sending the invoice, where applicable, to the person or company for whom the adult collects/purchases the products. This condition is omitted; seller and collector have separate responsibilities.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Include or link the conditional invoicing duty and distinguish seller/distributor and collector actors; do not extend Article 15 to reserved products.",
+          "resolutionNote": "Confirmed in art. 15 § 1: 'In voorkomend geval verstuurt de distributeur de factuur naar de in artikel 14, § 1, bedoelde persoon of onderneming voor wie ... de producten voor professioneel gebruik aankoopt' (e6). Added as a conditional step of the distributor (conditions/2), replacing the limitation that called it an unanalysed permission. Seller and collector stay distinct; art. 15 is still limited to art. 14 § 1 products, not the reserved products of § 2.",
+          "resolutionEvidence": ["e6", "p-d65c939148b93528db4d4065"],
+          "evidenceIds": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cd44caf423fc9b4fbfdab3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d65c939148b93528db4d4065",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EC) No 1107/2009 and Commission Implementing Regulations (EU) 2023/564 and 2025/2203 (not archived)",
+        "Consolidated texts of the royal decree after 1 July 2025 (not archived)"
+      ],
+      "notes": "Conditional invoicing duty of the distributor added as a condition.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-df3eb193-1062-4d05-a58a-60b12efc2ff6",
+      "inputSha256": "a0d079642701e2167944dd019e3f7d3960e8944ccb2504ccb6aff8714c171a71",
+      "outputSha256": "1a0e66b6fdada9ca38e6973f5b4a891d42a510d35669e3419b63b0e0ff907c4d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 gpt62-pesticide-federal10-20261214] Article 25 supports regular calibration and technical checks but sets no interval. No material textual defect identified. Separate inspection regime and 2026 drift rules not fully verified, current consolidated law remains unestablished.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Confirm current Article 25 and distinguish inspection and drift reduction from calibration; no invented numeric interval.",
+          "resolutionNote": "The finding confirms no textual defect: art. 25 reads 'Professionele gebruikers voeren regelmatig kalibraties en technische controles uit aan de apparatuur voor de toepassing van producten' (e1) with no interval. A dated limitation now distinguishes art. 25 from the compulsory sprayer inspection (royal decree of 13 March 2011, not read) and from the future art. 9/1 (royal decree of 3 June 2025, in force 1 January 2026: a 75% drift-reduction minimum that every sprayer subject to inspection meets), and repeats that no interval is inferred and that amendments after 1 July 2025 were not verified.",
+          "resolutionEvidence": ["e1", "p-1dac543f03a668e62a3d844b"],
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1dac543f03a668e62a3d844b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EC) No 1107/2009 and Commission Implementing Regulations (EU) 2023/564 and 2025/2203 (not archived)",
+        "Consolidated texts of the royal decree after 1 July 2025 (not archived)"
+      ],
+      "notes": "Calibration distinguished from inspection and drift reduction; no interval invented.",
+      "changeKind": "NON_MATERIAL"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "run by the improver after editing the eight changed propositions; exit 0, warnings only for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3,
+      "detail": "run by the improver after editing: 7333 records, 842 edges, 0 errors, 13 warnings, 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

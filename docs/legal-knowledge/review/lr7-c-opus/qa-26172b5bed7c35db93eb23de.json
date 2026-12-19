@@ -1,0 +1,801 @@
+{
+  "schemaVersion": "1.0.0",
+  "assessmentId": "qa-26172b5bed7c35db93eb23de",
+  "assessor": {
+    "family": "Opus",
+    "sessionId": "lr7c-opus-05-b"
+  },
+  "baseCommit": "4ab1243bc2aa750021c348575c30a6b0573bd566",
+  "asOf": "2026-12-13",
+  "policyVersion": "2.1.0",
+  "startedAt": "2026-12-12T14:37:06Z",
+  "completedAt": "2026-12-13T09:48:15Z",
+  "items": [
+    {
+      "propositionId": "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18",
+      "propositionSha256": "ca1ec4bfc358d0fb938268cb315a47668e0d499c1bb618a425b28d92443165d8",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Read whole art. 8 (§§ 1-4) in the archived consolidation: written agency contract by the start (§ 2), qualified or other identity/consent/integrity e-signature with burden of proof on the agency, open-ended rules and seven-day exit without writing (§ 3), the three remaining cumulative conditions 2°-4° (electronic draft sent, start at the drafted time, Dimona by start) and five-year free archiving (§ 4) are stated as the text says; the 18 May 2026 repeals are reflected.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e11", "e12", "e14"],
+          "passageIds": ["p-e04a92885deedab6ceea2b3f", "p-004a668fe9eaa50f9aba4cb3"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "§ 4 duties beyond the five-year term are omitted (worker access at any time, registered letter three months before expiry, transfer to SIGeDIS on request, immediate production to inspectors, qualified-archiving requirement); the § 1 irrebuttable presumption is cast as a condition although it is a separate rule.",
+          "passageIds": ["p-e04a92885deedab6ceea2b3f"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Every material claim is entailed by quotes e1-e14 from art. 8 and its amendment footnote.",
+          "evidenceIds": ["e1", "e8", "e9", "e13", "e14"]
+        },
+        "legalForce": {
+          "value": "IN_FORCE",
+          "rationale": "Art. 8 as replaced by Act of 30 Aug 2016 (in force 1 Oct 2016) and amended by Act of 18 May 2026 art. 26 (in force 11 June 2026); no repeal annotation as of 2026-12-12.",
+          "evidenceIds": ["e9"],
+          "passageIds": ["p-004a668fe9eaa50f9aba4cb3"]
+        },
+        "applicability": {
+          "value": "VERIFIED",
+          "rationale": "Binds the temporary work agency (uitzendbureau) in Belgium as named.",
+          "evidenceIds": ["e1", "e3"]
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Combines the writing duty, e-signature equivalence, civil consequence with its carve-out, and the separate § 4 archiving duty."
+        },
+        "uniqueness": {
+          "value": "OVERLAPPING",
+          "rationale": "Shares passage p-e04a92885deedab6ceea2b3f with lk-24ca045a-49c6-4a52-8e8b-182f70caabc7 (art. 5 trial period, which references the § 3 carve-out); different main rule, not a duplicate."
+        },
+        "logicalCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Cumulative character of the § 3 conditions is stated correctly.",
+          "evidenceIds": ["e14"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Valid duty of the agency; a construction company is only the user. Useful as background for onboarding agency workers, not a duty of the company.",
+            "evidenceIds": ["e1"]
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-e04a92885deedab6ceea2b3f",
+        "p-004a668fe9eaa50f9aba4cb3",
+        "p-ddac4ba095c1cfb9a5c6b7ed"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Actor is the agency, not the construction user; relevance-only, not a legal defect.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "§ 4 archiving obligations other than the five-year term (access, registered notice, SIGeDIS transfer, production to inspectors) are not captured.",
+          "subcode": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Writing duty and archiving duty are distinct obligations in one record.",
+          "subcode": "NON_ATOMIC"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Formal decision accepted the legal content as exact and rejected only because the duties bind the agency, not the construction company as user. Relevance-only; no legal defect. Valid contextual knowledge."
+      }
+    },
+    {
+      "propositionId": "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+      "propositionSha256": "207a783dd8a3e4c9f85f4d90de1ec5570aaf0dea3fabc929c3c65934c0d13b6f",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Matches art. 9: user name, reason, where applicable duration and replacement reason, qualification, workplace, working-time arrangement, agreed wage and allowances, and (since 10 Nov 2022) trial-period duration and rules.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": ["p-136acb4e7fc0f1e45e27952e"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Art. 9bis (possible additional mentions) and art. 8ter § 1 (the same mentions in a mission letter for open-ended agency contracts) were not linked; not material to the stated rule.",
+          "passageIds": ["p-1be59d853ac438320f9e79d5"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "e1-e4 entail every listed element and the 2022 amendment date.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "legalForce": {
+          "value": "IN_FORCE",
+          "rationale": "Art. 9 with the 2022 insertion in force from 10 Nov 2022; no later amendment or repeal annotation.",
+          "evidenceIds": ["e4"]
+        },
+        "applicability": {
+          "value": "VERIFIED",
+          "rationale": "Duty attaches to the agency contract concluded by the agency.",
+          "evidenceIds": ["e1"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one duty (mandatory content of the agency contract).",
+          "evidenceIds": ["e1"]
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "No other record cites this passage. Checked by grepping the passage ID across all proposition files.",
+          "passageIds": ["p-136acb4e7fc0f1e45e27952e"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Agency duty; the construction user supplies part of the information under art. 17 but is not bound by art. 9.",
+            "evidenceIds": ["e1"]
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-136acb4e7fc0f1e45e27952e", "p-1be59d853ac438320f9e79d5"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Binds the agency only; relevance-only rejection.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions",
+          "explanation": "Arts. 9bis and 8ter § 1 not cross-referenced.",
+          "subcode": "MISSING_CONTEXT"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Rejected because the content requirement binds the agency only; legal content confirmed correct. Not a legal defect."
+      }
+    },
+    {
+      "propositionId": "lk-5eb18683-842c-4bc0-a9fe-06a311b0a502",
+      "propositionSha256": "1d06fc01a67b88b4da224075ad0a0cee8a3f43444781dc20907334565c5deddf",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Arts. 7.12-7.13: cash pay deemed wage, paid by the art. 7.6 applicant into an individualised savings account in the child's name with capitalised interest, any other payment void, by the fourth working day of the following month, disposal only by the holder subject to royal rules for withdrawals in the child's interest; Wage Protection Act applies by analogy.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "passageIds": ["p-7b7b4e6eb61a3da721b2ce49", "p-3263da25f47b8d74d8508dc5"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Art. 7.12 1.3 (benefits from prohibited child work are also deemed wage) is compressed; art. 7.14 (referenced \"without prejudice\") not read in the record.",
+          "passageIds": ["p-7b7b4e6eb61a3da721b2ce49"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail the stated claims.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        },
+        "legalForce": {
+          "value": "IN_FORCE",
+          "rationale": "Inserted by Act of 5 Aug 1992, in force 1 Feb 1993; no repeal annotation in the 2026 consolidation.",
+          "evidenceIds": ["e3"],
+          "passageIds": ["p-3263da25f47b8d74d8508dc5"]
+        },
+        "applicability": {
+          "value": "VERIFIED",
+          "rationale": "Applicant of an individual derogation for art. 7.2 activities.",
+          "evidenceIds": ["e3"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor and one payment duty with timing; the deemed-wage rule is a supporting condition.",
+          "evidenceIds": ["e3", "e5"]
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "No other record cites these passages. Checked by grepping the passage ID across all proposition files.",
+          "passageIds": ["p-7b7b4e6eb61a3da721b2ce49"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Derogations exist only for cultural, media, photo and fashion activities (art. 7.2); construction work by children cannot be derogated.",
+            "passageIds": ["p-1c1aa5f9cdfd7bbb7db4ce61"]
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-7b7b4e6eb61a3da721b2ce49",
+        "p-3263da25f47b8d74d8508dc5",
+        "p-9f7469cc6cb38d950e3de93f"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Child-performer regime; no bearing on construction.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Rejected solely because construction companies do not engage child performers; content confirmed correct."
+      }
+    },
+    {
+      "propositionId": "lk-7f42eb38-afa4-4582-9a31-1f08e5d7b8e8",
+      "propositionSha256": "400d2a3235cd257df4bc26d5203272c8c9d32b3ee4f3ab5b326d2c86eab452ab",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 4: the King, on proposal of competent joint committees and after NLC advice, may declare art. 3 provisions wholly or partly applicable to the workers art. 3 names, or inapplicable; when the NLC acts in their place: half of each side present, only those representatives vote, unanimity.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": ["p-0a57ed0212a3f3bb5ba3e222"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Art. 3 itself (which provisions and which workers) is not summarised and no implementing royal decree is identified, so the practical effect on any sector, including construction, is unknown.",
+          "passageIds": ["p-a4d828ee38eeebc38b66f114"],
+          "missingSources": ["Royal decrees made under Labour Act art. 4"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail the power and the procedural conditions.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "legalForce": {
+          "value": "IN_FORCE",
+          "rationale": "No amendment or repeal annotation on art. 4 in the 2026 consolidation.",
+          "passageIds": ["p-0a57ed0212a3f3bb5ba3e222"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One power-conferring rule with its procedural conditions.",
+          "evidenceIds": ["e2"]
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "No other record cites this passage. Checked by grepping the passage ID across all proposition files.",
+          "passageIds": ["p-0a57ed0212a3f3bb5ba3e222"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Enabling provision: a decree made under it could change which working-time rules apply to excluded categories (e.g. managerial staff) in construction; by itself it imposes nothing on the company.",
+            "evidenceIds": ["e2"]
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-0a57ed0212a3f3bb5ba3e222", "p-a4d828ee38eeebc38b66f114"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Binds the King and social partners; relevance-only.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Implementing royal decrees not identified; effect on construction unknown.",
+          "subcode": "MISSING_CONTEXT",
+          "missingSource": "Royal decrees made under Labour Act art. 4"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Rejected because it binds only the King and advisory bodies and gives the company nothing to apply absent a decree. Content correct; the decision is scope/actor-based, possibly also NON_SUBSTANTIVE (power-conferring)."
+      }
+    },
+    {
+      "propositionId": "lk-883752e0-a43d-432d-a5b7-f221dab1f76e",
+      "propositionSha256": "d8ff0ffd5d868e7552ae1f3634bc1ccc46fc25b611b5ba83a9dfd896ac3b2297",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Arts. 7.6, 7.7, 7.9, 7.10 read whole: written request by a natural person domiciled in Belgium responsible for the activity, examination, written grant, prohibition before obtaining it, official answer within one month of a valid request, production on request at time and place. Minor: art. 7.9 prohibition is addressed to anyone who has the child perform, not only the applicant.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e9"],
+          "passageIds": [
+            "p-0ec5088b892517cd43f0ded6",
+            "p-0f07f6c1861030e82e10e41e",
+            "p-9f7469cc6cb38d950e3de93f"
+          ]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Art. 7.8 conditions and art. 7.3-7.5 (age-related limits) are left to other records or unread.",
+          "passageIds": ["p-6b4a079e62415b622caf782f"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail each claim.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e8", "e9"]
+        },
+        "legalForce": {
+          "value": "IN_FORCE",
+          "rationale": "Inserted 1992, in force 1 Feb 1993; no repeal annotation.",
+          "evidenceIds": ["e3"]
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Applicant duty, prohibition, official's deadline and inspection duty combined."
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "No other record cites these passages. Checked by grepping the passage ID across all proposition files.",
+          "passageIds": ["p-0ec5088b892517cd43f0ded6"]
+        },
+        "logicalCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "The Child Labour Advisory Council is recorded as a \"condition\" though it is an institutional provision, not a condition of the duty.",
+          "evidenceIds": ["e7"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Art. 7.2 limits derogations to cultural, media, photo and fashion activities.",
+            "evidenceIds": ["e8"]
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-1c1aa5f9cdfd7bbb7db4ce61",
+        "p-9f7469cc6cb38d950e3de93f",
+        "p-6b4a079e62415b622caf782f",
+        "p-0ec5088b892517cd43f0ded6",
+        "p-0f07f6c1861030e82e10e41e"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Child-performer regime; no bearing on construction.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 7.9 prohibition binds anyone who has a child perform, not only the applicant.",
+          "subcode": "INCORRECT_ACTOR",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Advisory Council misclassified as a condition.",
+          "subcode": "AMBIGUOUS_LOGIC",
+          "evidenceIds": ["e7"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Several actors and duties in one record.",
+          "subcode": "NON_ATOMIC"
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Rejected because the activities are cultural/media/fashion only; quotes confirmed. Relevance-only."
+      }
+    },
+    {
+      "propositionId": "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+      "propositionSha256": "3a7a7c328c602ea2d9b247b5e3b19161752ecffc6e0bf6bf93a41a2c86938c45",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 30: without prejudice to the employer's own fixed fees, surcharges and interest, employer mandataries that breach their mandate obligations or the implementing decrees owe RSZ a fixed fee set by royal decree; future version from 1 Jan 2027 only updates the cross-reference to art. 28 § 2.",
+          "evidenceIds": ["e1", "e2"],
+          "passageIds": ["p-847566d99cea4f6023123711", "p-c50b6145b1048f05bb01948d"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Omits the King's power to set conditions for remission or reduction by RSZ and the three-month appeal deadline on pain of forfeiture (added 2015); amount decree not read.",
+          "passageIds": ["p-847566d99cea4f6023123711"],
+          "missingSources": ["Royal decree setting the art. 30 fixed fee"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Stated claims entailed by e1-e2.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        "legalForce": {
+          "value": "IN_FORCE",
+          "rationale": "In force from 16 Feb 1999, amended 2004 and 2015; 2027 amendment is future and changes only a cross-reference.",
+          "evidenceIds": ["e2"]
+        },
+        "applicability": {
+          "value": "VERIFIED",
+          "rationale": "Mandataries of employers under the Act of 27 June 1969.",
+          "evidenceIds": ["e1"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one sanction trigger.",
+          "evidenceIds": ["e1"]
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "No other record cites this passage. Checked by grepping the passage ID across all proposition files.",
+          "passageIds": ["p-847566d99cea4f6023123711"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds the social secretariat or other mandatary, not the construction employer; useful context only.",
+            "evidenceIds": ["e1"]
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-847566d99cea4f6023123711", "p-c50b6145b1048f05bb01948d"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Binds mandataries, not the employer.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Remission/reduction power and three-month appeal deadline not captured.",
+          "subcode": "MISSING_CONTEXT"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Rejected because it binds only service-provider mandataries, not the employer; content confirmed correct."
+      }
+    },
+    {
+      "propositionId": "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+      "propositionSha256": "f54bd15e3c7537d7e6af105f3f264aedd7d1043e5f8827f74d227d958386d20b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "PARTIALLY_CORRECT",
+          "rationale": "Stated elements match art. 21ter §§ 1, 3-5 (lessor under VAT Code art. 44 § 3 2° d), tax chargeable before 1 Jan 2019, one-fifth/one-fifteenth reduction, box 71, full mention in the last 2019 return). But § 2 makes the regularisation conditional on filing a detailed inventory with the VAT office, which the proposition omits while presenting the right as available; the capital-goods limb also requires the art. 48 § 2 revision period not to have expired.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "passageIds": [
+            "p-bfc8a05ec8e3e1c104e6bf5f",
+            "p-efd438a3e1d9b1405cd8b5fd",
+            "p-45f75a697a916dd686ccc6e6"
+          ]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Inventory condition (§ 2) and revision-period limit (§ 1 2°-3°) missing; no-refund rule for the first 2019 periods omitted.",
+          "passageIds": ["p-efd438a3e1d9b1405cd8b5fd"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "The claims that are made are entailed by the quotes.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Article inserted 27 May 2019 and limited to tax chargeable before 2019, settled through 2019 returns; no repeal verified against the Official Gazette. Effectively spent, but formal status not verified."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one transitional right with its mechanics.",
+          "evidenceIds": ["e2"]
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "No other record cites these passages. Checked by grepping the passage ID across all proposition files.",
+          "passageIds": ["p-de2d5b6548d8408aeefc9434"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Spent transitional VAT rule for building lessors; Flie does not compute deductions.",
+            "evidenceIds": ["e1"]
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-de2d5b6548d8408aeefc9434",
+        "p-bfc8a05ec8e3e1c104e6bf5f",
+        "p-efd438a3e1d9b1405cd8b5fd",
+        "p-45f75a697a916dd686ccc6e6",
+        "p-c47642cb974816a28d4d756e",
+        "p-fb248562aa689b69141f5ab2"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "§ 2 inventory filing is a condition precedent of the regularisation and is omitted (severity limited because the rule is spent).",
+          "subcode": "MISSING_CONDITION"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Historical, lessor-specific; no product use.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Rejected because it only covers tax chargeable before 2019 and was settled in 2019 returns. The decision note says the proposition matches the article; this assessment finds a missing § 2 condition, but the rejection itself rests on historical scope."
+      }
+    },
+    {
+      "propositionId": "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+      "propositionSha256": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "The 1990 version of art. 53 (HTML lines 509-519) states: § 1 joint liability of the co-contractor for missing/defective invoices, release to the extent of proven identity and payment, not applicable where personally liable under art. 52 last para; § 2 supplementary tax after expert valuation; § 3 recipient owes VAT on art. 21 § 3 7 services by foreign suppliers, supplier jointly liable. Replaced from 1 Jan 1993.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "passageIds": [
+            "p-2fb2125737c8db6ba3b6075f",
+            "p-f472cdf9aad9d7dcca40b304",
+            "p-c2ca8ad68f1afd1350e766b5",
+            "p-4b6bc511c2674667e1628ab6",
+            "p-b37a8ae52a92b6d48ac3a7f7"
+          ]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Start date per FisconetPlus \"gewijzigd met ingang van 01.01.1990\" was not verified against the Official Gazette; earlier version and successor joint-liability rules not traced.",
+          "passageIds": ["p-4b6bc511c2674667e1628ab6"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "All claims entailed by e1-e8.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        },
+        "legalForce": {
+          "value": "REPEALED",
+          "rationale": "Version replaced with effect from 1 Jan 1993 (Act of 28 Dec 1992 art. 58) per the administrative consolidation.",
+          "evidenceIds": ["e8"],
+          "passageIds": ["p-b37a8ae52a92b6d48ac3a7f7"]
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Three paragraphs with different actors (customer, person subject to valuation, service recipient)."
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "No other record cites these passages. Checked by grepping the passage ID across all proposition files.",
+          "passageIds": ["p-2fb2125737c8db6ba3b6075f"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Historical text only; current customer joint-liability rules (not assessed here) would be the relevant knowledge.",
+            "evidenceIds": ["e8"]
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-2fb2125737c8db6ba3b6075f",
+        "p-f472cdf9aad9d7dcca40b304",
+        "p-c2ca8ad68f1afd1350e766b5",
+        "p-4b6bc511c2674667e1628ab6",
+        "p-b37a8ae52a92b6d48ac3a7f7"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "Historical version, replaced 1 Jan 1993; correctly labelled as historical.",
+          "subcode": "OUTDATED_LEGISLATION",
+          "evidenceIds": ["e8"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Three distinct liability rules in one record.",
+          "subcode": "NON_ATOMIC"
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Rejected because the 1990-1992 text was replaced on 1 Jan 1993; quotes confirmed. Historical, not a legal defect."
+      }
+    },
+    {
+      "propositionId": "lk-b740989b-154d-4f4b-aef6-7ffb31326279",
+      "propositionSha256": "4e403bcd29749c0ae27323fd3fb2d5745c7f75a4714c1f0015cd0722b760b333",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 7.11 forbids anyone acting as intermediary or broker, paid or not, to make proposals, perform legal acts or advertise to promote art. 7.2 activities for which no individual derogation is requested.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-abb8772fdeca0eb1eabd55b5"]
+        },
+        "contextCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Whole article is one sentence; scope via art. 7.2 read.",
+          "evidenceIds": ["e1"],
+          "passageIds": ["p-abb8772fdeca0eb1eabd55b5", "p-1c1aa5f9cdfd7bbb7db4ce61"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Single quote is the whole operative text.",
+          "evidenceIds": ["e1"]
+        },
+        "legalForce": {
+          "value": "IN_FORCE",
+          "rationale": "Inserted 1992, in force 1 Feb 1993; no repeal annotation.",
+          "evidenceIds": ["e1"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor, one prohibition.",
+          "evidenceIds": ["e1"]
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "No other record cites this passage. Checked by grepping the passage ID across all proposition files.",
+          "passageIds": ["p-abb8772fdeca0eb1eabd55b5"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Child-performer intermediaries only.",
+            "evidenceIds": ["e1"]
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-abb8772fdeca0eb1eabd55b5", "p-1c1aa5f9cdfd7bbb7db4ce61"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "No bearing on construction.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Rejected for irrelevance to construction; content confirmed correct."
+      }
+    },
+    {
+      "propositionId": "lk-ecb35ede-df15-407e-b77d-40b916fa75a4",
+      "propositionSha256": "d1b16573d3484256411a232eb025d22f76fd6097cf54d9746dc20849737291f3",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 7.8: the official sets additional specific conditions, among others on hours, duration, frequency incl. preparation, waiting, rest and travel time, supervision, school absence (only if indispensable and after the head teacher's advice), expert examination, insurance, protective measures and the child's consent.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "passageIds": ["p-45521bacb179f4b394b39679"]
+        },
+        "contextCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Whole article read; the non-exhaustive list (\"onder meer\") is reflected by \"among others\".",
+          "evidenceIds": ["e1", "e2"],
+          "passageIds": ["p-45521bacb179f4b394b39679"]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Supervision (2.2), expert examination (2.4) and protective measures (2.6) are asserted without a quote, though present in the passage.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        "legalForce": {
+          "value": "IN_FORCE",
+          "rationale": "Inserted 1992, in force 1 Feb 1993; no repeal annotation.",
+          "passageIds": ["p-45521bacb179f4b394b39679"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor (official), one duty to set conditions.",
+          "evidenceIds": ["e1"]
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "No other record cites this passage. Checked by grepping the passage ID across all proposition files.",
+          "passageIds": ["p-45521bacb179f4b394b39679"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Binds the authority for child-performer derogations.",
+            "evidenceIds": ["e1"]
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": ["p-45521bacb179f4b394b39679"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Authority duty in child-performer regime.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Items 2.2, 2.4 and 2.6 lack quotes.",
+          "subcode": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "rejection": {
+        "category": "OUTSIDE_PRODUCT_SCOPE",
+        "rationale": "Rejected because it binds the authority and concerns artistic activities; content correct. Also actor outside domain."
+      }
+    }
+  ],
+  "notes": "LR7C-05 assessment by lr7c-opus-05-b. All ten formal rejections are relevance, actor or historical based; none rests on a legal defect and none is a material obligation of a Belgian construction company wrongly rejected. Legal defects found: missing § 2 inventory condition in lk-a625e791 (RD 3 art. 21ter), minor actor/logic issues in lk-883752e0. Research, not legal advice."
+}

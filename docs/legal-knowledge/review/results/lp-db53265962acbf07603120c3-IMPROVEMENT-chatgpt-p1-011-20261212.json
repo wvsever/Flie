@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-db53265962acbf07603120c3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-011-20261212"
+  },
+  "baseCommit": "d755c6f28622d2dff0268d4c3e3d92512b95c47b",
+  "startedAt": "2026-12-13T18:20:05Z",
+  "completedAt": "2026-12-13T18:20:24Z",
+  "assigned": ["lk-4160b06e-7988-43dd-a4b5-86e905631c13"],
+  "items": [
+    {
+      "propositionId": "lk-4160b06e-7988-43dd-a4b5-86e905631c13",
+      "inputSha256": "d6301afe1ae68094db6269de0796de006351917cdae22fbdd42b4c2155cf80c9",
+      "outputSha256": "e9c4d9fba2087dd53a7745f2fc13aff9f77d4296f65a610f39506e997e234c00",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Binding rooftop-only building-right and emphyteutic lease exemption previously present only in limitations; other statutory exemptions not structured.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Added binding rooftop, demolition and heritage provisions, and distinguished the delegated temporary-construction exception; ministerial implementing and proof rules not verified.",
+          "resolutionEvidence": ["p-bdb3ba48f2d6c801703815bc"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Binding liable parties and qualification of successor duties needed more explicit legal grounding.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added art. 9.3.3 and decree successor evidence; no contractor liability solely by executing work.",
+          "resolutionEvidence": ["p-d16733db86b5d91cd6bb3562", "p-1efe61c28f2d8c5a7b11cbe0"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Guidance-only interpretations were mixed with statutory transaction categories and historical deadlines.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Added exact operative trigger list and six-year period; separated circular and website interpretations. Earlier cohorts and transitional provisions remain bounded.",
+          "resolutionEvidence": [
+            "p-5eb3bef47bdb76d4e93dd815",
+            "p-e5d0a6be45e5193416b10c54",
+            "p-c2f308e27cda6bcac8716eac"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-449b15b4d242690870e003f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2f308e27cda6bcac8716eac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d0a6be45e5193416b10c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "unreadSources": [
+        "Applicable historic amendment and transition rules for prior deed cohorts; ministerial exemption and proof rules for temporary movable constructions."
+      ],
+      "notes": "Targeted correction, no new record. Old review preserved in git history; all second opinions retained. Independent final review needed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "EVIDENCE",
+      "command": "remote validate.proposition fr-53fb8ae5-6d3f-4fa9-8c31-aa72bdc786d2",
+      "result": "PASS",
+      "detail": "All 25 evidence references valid; no errors, schema and graph passed."
+    },
+    {
+      "kind": "GRAPH",
+      "command": "remote validate.proposition fr-53fb8ae5-6d3f-4fa9-8c31-aa72bdc786d2",
+      "result": "PASS",
+      "detail": "Per-record graph passed; validate.history fr-d9cc8a61-52ef-4a56-930e-392bd747f817 also passed. Full publication checks pending."
+    }
+  ],
+  "notes": "No new proposition or self-review. Revised digest checked on current main by structured validation."
+}

@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1bb03934a23e04e6fb1d37b1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-1bb0-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cee53d3e4ff45f04bc00b57f59bd9e1531e50663",
+  "startedAt": "2026-12-16T06:10:42Z",
+  "completedAt": "2026-12-16T06:18:11Z",
+  "assigned": [
+    "lk-2c3c9576-cd77-4bcc-bc6e-9760bba2aa29",
+    "lk-35ab5f0f-d627-4ead-814e-44243d328da2",
+    "lk-3bb1916e-f6cb-46c7-9ea9-18ad0374bda3",
+    "lk-70808b07-b008-41cc-92df-8de9303dfe02"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2c3c9576-cd77-4bcc-bc6e-9760bba2aa29",
+      "inputSha256": "1329f343f1a59a1e12e34254e5abbb9ba48ac60aa2e33f6316ab3d0d0ad5d141",
+      "outputSha256": "25ea6523334115dc451d79c2265065d7c83cc271b8eba057dbd373d9e4f72014",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w11-1bb0-a] Title and actor state that every contractual document drawn up by any architect, contractor or other construction service provider must carry the insurer details, and the 'For Flie' limitation proposes printing them on any private customer's quotation and contract. In art. 12 § 1/1 'aannemer' and 'andere dienstverlener' are the defined terms of art. 2, 1° and 3° (immovable work on dwellings in Belgium for which an architect is compulsory under art. 4 of the Act of 20 February 1939), and the details presuppose the compulsory insurance of art. 5. The scope is only stated in a limitation, so title and actor alone suggest a broader obligation than the operative text (SELF_CONTAINED probe).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Qualify title and actor: 'a contractor, architect or other construction service provider within the Act (work on dwellings in Belgium for which an architect is compulsory)'; state as unknown whether documents for works outside that scope are covered; limit the 'For Flie' note to contracts for in-scope projects, with the company deciding scope.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Confirmed: art. 12 § 1/1 uses 'architect, aannemer of andere dienstverlener in de bouwsector', terms defined in art. 2 (1°, 2°, 3°) by reference to immovable work on dwellings in Belgium for which an architect is compulsory under art. 4 of the Act of 20 February 1939, and art. 5 imposes the insurance on that group. Title and actor now carry that scope, a condition quotes art. 2 and art. 5 (new e5-e7) and states coverage of out-of-scope documents as unknown, and the 'For Flie' note is limited to projects the company marks as in scope.",
+          "resolutionEvidence": [
+            "p-c3a5d10aed5edf6ffc7b318a",
+            "p-dacbaa59b1ff199b163302fa",
+            "p-1ae061e0838f27ad45322ee4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3a5d10aed5edf6ffc7b318a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dacbaa59b1ff199b163302fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ae061e0838f27ad45322ee4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette text of the Act of 31 May 2017 (only Justel consolidation archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: scope of the defined actors (art. 2, art. 5) carried into title, actor and a condition; formal review set to null."
+    },
+    {
+      "propositionId": "lk-35ab5f0f-d627-4ead-814e-44243d328da2",
+      "inputSha256": "0eb98aa5c44cabb4105eb1383e9b420aa8bf3ce970c62173a75189a4607ee3fa",
+      "outputSha256": "3df283ac7218b967a4d4e0463ed78b3dced1f9dc94e547e22817e8d3514e1d4d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-lr5-opus-w11-1bb0-a] The record presents the criminal fine as EUR 26 to 10,000 'before surcharges' (opdeciemen) and the settlement cap as the maximum fine plus opdeciemen, and says the multiplier was not researched. Since 1 September 2026 (art. 38 of the Act of 29 February 2024 introducing Book I of the Criminal Code) art. 78 § 1 of the new Criminal Code applies to special laws that set no penalty level: a maximum consisting of a fine above EUR 25 is read as a level 1 penalty, and the minimum and maximum fine are the amounts of the special law multiplied by 8, instead of opdeciemen, unless the facts predate the Code's entry into force (then the opdeciemen in force at the time of the facts apply). The art. 14 § 5 fine must be read through art. 78 for facts from 1 September 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add timing/quantity: for facts from 1 September 2026, art. 14 § 5 is read under Criminal Code art. 78 § 1 (level 1 penalty; fine EUR 26 x 8 to 10,000 x 8 = EUR 208 to 80,000, without opdeciemen); for earlier facts EUR 26 to 10,000 plus the opdeciemen then in force. Cite criminal-code-book-1-introduction-act-2024-02-29 art. 78 (p-2c025f9cf55afa75c207eb8e/p-106075a4d6f6db30207f0222) and its art. 38. Leave the effect on the 'verhoogd met de opdeciemen' settlement cap of § 4 as an open point.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Confirmed in the archived Criminal Code Book I (introducing Act of 29 February 2024): art. 77 applies Book I to special laws, art. 78 § 1, first paragraph, 9° reads a maximum fine above EUR 25 as level 1, and its second paragraph multiplies the special-law minimum and maximum by 8 unless the facts predate the Code, then opdeciemen apply; art. 38 sets entry into force on 1 September 2026. Successor lk-eb8c6a75-6817-4a8c-8932-a37e232d063f states EUR 26-10,000 nominal, EUR 208-80,000 for facts from 1 September 2026 (own arithmetic), opdeciemen for earlier facts, art. 78 § 6 and the most-favourable-law rule of art. 2. The reading of the settlement cap is stated as unknown in lk-0fd81a15-df02-4ffe-8230-8dd7492e8a4b.",
+          "resolutionEvidence": [
+            "p-8d8af8f09169ad230105d279",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-dfc34090c97f54c48e6d52ac"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w11-1bb0-a] Supervision, warning content, evidential value and service of the official report, settlement and the criminal fine are distinct consequences with partly different actors (officials vs offender) in one record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e7"],
+          "proposedCorrection": "Consider keeping this record to the sanction (fine and settlement) and moving the officials' procedure (warning, report) to limitations or a separate record.",
+          "resolutionNote": "Split into the fine (lk-eb8c6a75-6817-4a8c-8932-a37e232d063f) and the officials' procedure (lk-0fd81a15-df02-4ffe-8230-8dd7492e8a4b)."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus run-lr5-opus-w11-1bb0-b] From 1 September 2026 Book I of the Criminal Code (Act of 29 February 2024, archived, in force 1 September 2026) art. 78 § 1, first paragraph, 9°, reads a special-law main penalty whose maximum is a fine of more than EUR 25 as a level-1 penalty, and its second paragraph sets the minimum and maximum fine at the amount in the special law multiplied by 8, the 1952 surcharges (opdeciemen) applying only to facts before the Code entered into force. The record states art. 14 § 5 (EUR 26 to 10,000) only \"before surcharges\" and the settlement cap \"plus surcharges\", without this reading, so the fine range and the settlement cap are stated under a superseded framework for current facts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add the Criminal Code Book I art. 78 reading (level 1; EUR 26 x 8 to EUR 10,000 x 8 for facts from 1 September 2026; surcharges for earlier facts), cite the archived criminal-code-book-1-introduction-act-2024-02-29 passage, and state that how art. 14 § 4 (cap \"verhoogd met de opdeciemen\") is read after 1 September 2026 is not established unless a source is found.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same as the review-a fine finding (f1 of this item): art. 78 reading added in lk-eb8c6a75-6817-4a8c-8932-a37e232d063f; the art. 14 § 4 cap 'verhoogd met de opdeciemen' after 1 September 2026 is stated as unknown in lk-0fd81a15-df02-4ffe-8230-8dd7492e8a4b.",
+          "resolutionEvidence": [
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-8d8af8f09169ad230105d279"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w11-1bb0-b] The record bundles distinct actors and independently amendable rules: the officials' supervisory power (§ 1), the content of a warning (§ 2), the evidential value of the official report and its 15-day dispatch (§ 3), the settlement procedure (§ 4, actor: officials) and the criminal fine for contractor breaches (§ 5, actor: contractor).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7"],
+          "proposedCorrection": "Split into (a) the criminal fine for breaches by contractors and other construction service providers (art. 14 § 5 read with Criminal Code art. 78) and (b) the officials' warning, official report and settlement procedure (art. 14 §§ 1-4), with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed: lk-eb8c6a75-6817-4a8c-8932-a37e232d063f (art. 14 § 5 fine, actor contractor) and lk-0fd81a15-df02-4ffe-8230-8dd7492e8a4b (art. 14 §§ 1-4, actor officials), each with SPLIT_FROM, and a DEPENDS_ON from the procedure to the fine for the settlement cap; the original is marked SPLIT and kept as history.",
+          "resolutionEvidence": ["p-8d8af8f09169ad230105d279"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w11-1bb0-b] Art. 14 § 4 last paragraph: payment does not end the prosecution if a complaint was already filed with the public prosecutor, an investigating judge was seized or the matter was brought before a court; the amounts are then refunded. Not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add this exception to the settlement claim (in the procedure record after the split).",
+          "resolutionNote": "The exception of art. 14 § 4, last paragraph (pending complaint, investigation or court case; refund of the sums paid) is an exception in lk-0fd81a15-df02-4ffe-8230-8dd7492e8a4b."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d8af8f09169ad230105d279",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc34090c97f54c48e6d52ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees appointing the officials and fixing the settlement tariffs under art. 14 § 4 (not archived)",
+        "Acts harmonising special legislation with Criminal Code Book I as they may affect art. 14 (not established)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-eb8c6a75-6817-4a8c-8932-a37e232d063f (art. 14 § 5 fine read under Criminal Code art. 78) and lk-0fd81a15-df02-4ffe-8230-8dd7492e8a4b (officials' warning, report and settlement, §§ 1-4, with the § 4 exception); original kept as history with a limitation line; formal review set to null.",
+      "successorIds": [
+        "lk-eb8c6a75-6817-4a8c-8932-a37e232d063f",
+        "lk-0fd81a15-df02-4ffe-8230-8dd7492e8a4b"
+      ]
+    },
+    {
+      "propositionId": "lk-3bb1916e-f6cb-46c7-9ea9-18ad0374bda3",
+      "inputSha256": "55796ac3223f81c0f5919e0ef78fbe6766fc82dc3c1c80cb2ed6413e6812156e",
+      "outputSha256": "48f9bbff35a10184f653c85ab25376985a34e1e591fe776b64e7bce08d040508",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus run-lr5-opus-w11-1bb0-a] The limitation says the publication date 23 September 2026 comes only from the source registry title, but the archived Justel copy of the Book 7 Act itself states 'Publicatie: 23 september 2026' and 'Inwerkingtreding : 1 september 2027' in its header; art. 50, second paragraph, brings forward only arts. 6, 8, 11, 14 and 15, not arts. 38-39.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Cite the archived header for publication and entry-into-force dates and note that the early-entry exception of art. 50 does not cover arts. 38-39.",
+          "resolutionNote": "Confirmed: the archived header of civil-code-book-7-act-2026 states 'Publicatie: 23 september 2026' and 'Inwerkingtreding : 1 september 2027'; art. 50, second paragraph brings forward only arts. 6, 8, 11, 14 and 15. Successor lk-9ba672dc-336b-4de4-a8d6-77af3888638e cites the header and art. 50, second paragraph, in timing.",
+          "resolutionEvidence": ["p-da7fd04b0ab41bd3c847781a", "p-a1b1b703e0b194d9db44abbe"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w11-1bb0-b] An amendment record (Book 7 Act arts. 38-39, entry into force 1 September 2027 per art. 50 and the archived header) also carries the unamended cover scope and exclusion list of art. 3 (aesthetic damage, known or visible damage at provisional acceptance, damage below EUR 2,500 ABEX-indexed). The exclusions and the EUR 2,500 threshold are independently amendable and not touched by the amendment, so the record combines the cover-definition rule with the change of its liability basis and period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Keep this record as the amendment of arts. 3 and 7 (old and new wording, 1 September 2027, art. 49 applicability unknown) and move the cover limits and exclusions, including the EUR 2,500 ABEX threshold, into a separate cover-scope record (or link an existing one) with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: arts. 38-39 of the Act of 22 July 2026 replace only the liability-basis and period words of art. 3, first paragraph, introductory sentence, and of art. 7; the limits, the nine exclusions and the EUR 2,500 ABEX threshold are untouched (last amended by the Act of 9 May 2019, art. 23). Split into lk-0cfef628-0d3b-4647-84a3-9d3d8986eb28 (cover limits and all exclusions, 2019 marker) and lk-9ba672dc-336b-4de4-a8d6-77af3888638e (amendment of liability basis and period, 1 September 2027, art. 49 transition unknown), each with SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-ed06e887faccc786deb35a7d",
+            "p-46474f927ee10df92f9b9ae7",
+            "p-a312a9d3346a8a92a60875d6",
+            "p-ca60cab7189bb50d0496d2fe",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed06e887faccc786deb35a7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46474f927ee10df92f9b9ae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a312a9d3346a8a92a60875d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca60cab7189bb50d0496d2fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ae061e0838f27ad45322ee4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dacbaa59b1ff199b163302fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Exclusions of the insurance Act of 4 April 2014 (not researched)",
+        "Official Gazette texts (only Justel copies archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-0cfef628-0d3b-4647-84a3-9d3d8986eb28 (art. 3 limits and exclusions) and lk-9ba672dc-336b-4de4-a8d6-77af3888638e (arts. 3 and 7 liability basis and period amended from 1 September 2027, header dates, art. 50 second paragraph, art. 49 transition); original kept as history; formal review set to null.",
+      "successorIds": [
+        "lk-0cfef628-0d3b-4647-84a3-9d3d8986eb28",
+        "lk-9ba672dc-336b-4de4-a8d6-77af3888638e"
+      ]
+    },
+    {
+      "propositionId": "lk-70808b07-b008-41cc-92df-8de9303dfe02",
+      "inputSha256": "a016d96cfe4d7967d882fa7ce95db49b7bc6c3566f05e8ea21cc33c29fb8ff56",
+      "outputSha256": "d4fc370d1281b8d829ecfd5753ba2acab5c9993fdc76dba29194326a4af28015",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w11-1bb0-a] Art. 21, fourth paragraph (inserted by the Act of 9 May 2019, effective 1 July 2018), derogates for one year for Breyne Act contracts: the Act applies only to works whose planning permission application was filed after the entry into force. It is mentioned only in limitations, while the title states the permit-issued criterion unconditionally; art. 21 also ties the contract rule to the entry into force of the implementing decrees.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the Breyne one-year derogation as an exception (relevant for projects still within the ten-year period) and add 'and of its implementing decrees' to the contract criterion.",
+          "resolutionNote": "Confirmed: art. 21, fourth paragraph (W 2019-05-09/16, art. 30, in force 1 July 2018) applies the Act, during one year from its entry into force and for contracts under art. 1 of the Breyne Act, to works whose permit application is later than the entry into force; and art. 21, first paragraph, refers to the entry into force of the Act 'en van haar uitvoeringsbesluiten'. Added as an exception with quote and marker (e5, e6), and title/action now mention the implementing decrees.",
+          "resolutionEvidence": ["p-9f11a10424ff3fdb970c429d"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w11-1bb0-b] Art. 21, fourth paragraph (W 2019-05-09/16 art. 30, effective 1 July 2018), derogates from the third paragraph for contracts under art. 1 of the Breyne Act of 9 July 1971: during one year from entry into force the Act applies only to works whose planning permission application was made after entry into force. A Breyne project whose permit was applied for before 1 July 2018 and issued between 1 July 2018 and 30 June 2019 is therefore outside the Act, contrary to the general application rule the record states. The exceptions array is empty and the limitation only names the rule without its effect.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the art. 21, fourth paragraph, derogation as an exception quoting its text (Breyne contracts, one year from 1 July 2018, permit application after entry into force) and a negative scenario.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception added quoting art. 21, fourth paragraph, with its 2019 marker and the textual consequence for a Breyne project whose permit was applied for before 1 July 2018; the reference event of the one-year period is stated as unknown rather than guessed.",
+          "resolutionEvidence": ["p-9f11a10424ff3fdb970c429d"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w11-1bb0-b] Entry into force (art. 22) and the application rule for contracts and works (art. 21) are separate rules; acceptable as one commencement record but could be split.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Optionally split art. 22 entry into force from art. 21 application scope.",
+          "resolutionNote": "Optional per the reviewer: art. 22 (entry into force) and art. 21 (application in time) together form the commencement rule that art. 21 refers to ('vanaf de inwerkingtreding van deze wet'); kept as one commencement record, as stated in the improvement limitation.",
+          "resolutionEvidence": ["p-cfb8434f6b28a7693cba052f", "p-9f11a10424ff3fdb970c429d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cfb8434f6b28a7693cba052f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1483bd9845a33ecda1a8f72f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f11a10424ff3fdb970c429d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decrees of the Act of 31 May 2017 and their entry into force (not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: Breyne one-year derogation of art. 21, fourth paragraph, added as an exception; 'and its implementing decrees' added; formal review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

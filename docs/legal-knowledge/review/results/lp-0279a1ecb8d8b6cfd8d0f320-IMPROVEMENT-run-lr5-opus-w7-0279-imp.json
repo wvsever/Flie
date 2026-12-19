@@ -1,0 +1,364 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0279a1ecb8d8b6cfd8d0f320",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-0279-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "151239dbde0407530c2dabef522cfae1e62b193b",
+  "startedAt": "2026-12-16T00:22:30Z",
+  "completedAt": "2026-12-16T00:29:49Z",
+  "assigned": [
+    "lk-223bf4d6-3cd2-4cd0-bfc7-6005d2a498aa",
+    "lk-3200ab20-ff9a-482a-a69e-9f01b34aa85b",
+    "lk-f6fab798-a537-4f2b-ada9-1a40f12db5e0"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; only pre-existing version-window warnings on unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7515 records, 1076 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w7/stage-imp/run-lr5-opus-w7-0279-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-223bf4d6-3cd2-4cd0-bfc7-6005d2a498aa",
+      "inputSha256": "5093a39d94369ea47e8a8118813db82c66e75099226a0c1bba35333eb068288c",
+      "outputSha256": "cf79f0baaf11211683bc57a1939e92a43af531a5adee2c4b88357041a7bf2f3a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins two independently amendable consequences with different effects: the art. 2(2) exclusion of trust services used only in closed systems (unchanged in 2024) and the art. 2(3) without-prejudice reservation for contract formation/validity and form requirements (reworded by Regulation (EU) 2024/1183, which added sector-specific form requirements); the action also restates art. 2(1). Kind 'definition' fits neither. The art. 2(3) reservation is already carried as an exception in lk-06fbea06.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6"],
+          "proposedCorrection": "Split into (a) a scope record for art. 2(1)-(2) (closed-system exclusion) and (b) a record for the art. 2(3) reservation in its 2014 and consolidated wording, with art. 2(4) (GDPR) as context; use a scope/exception kind, not 'definition'.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 2(2) (unchanged, ▼B) and art. 2(3) (reworded, ▼M1, adding sector-specific form requirements) are separate paragraphs with separate consequences. Split into lk-3ef2926c-b350-46cc-ad02-8f6f0ebb6e0c (kind exception: art. 2(2) closed-system exclusion within the art. 2(1) scope) and lk-fcef39cc-a70f-4e83-b34b-079b4e8e2d20 (kind exception: art. 2(3) reservation in both wordings, art. 2(4) GDPR as context only); original marked SPLIT.",
+          "resolutionEvidence": ["p-9c780a2a76fcf35abbcd5193", "p-78fab9a7c0806617578c78c7"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Belgium used art. 2(2): CEL art. XII.24 par. 3 (passage p-a6bb4307c7c4ecf0a7782f2d) excludes from the scope of the Regulation all components for electronic signatures, registered delivery, timestamps and archiving supplied by an administrative authority in performing its statutory tasks, while arts. 25(1), 41(1) and 43(1) still apply to them. The record does not mention this linked national rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add CEL art. XII.24 par. 3 as a linked national application of art. 2(2), with its carve-back of arts. 25(1), 41(1) and 43(1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in CEL art. XII.24 § 3: components supplied by an administrative authority are excluded 'bij toepassing van artikel 2, paragraaf 2', with arts. 25(1), 41(1) and 43(1) still applying. Added to successor lk-3ef2926c-b350-46cc-ad02-8f6f0ebb6e0c as a condition (Belgian application) and an exception (carve-back).",
+          "resolutionEvidence": ["p-a6bb4307c7c4ecf0a7782f2d"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action restates art. 2(1) in its 2014 wording (e6). In the consolidated text art. 2(1) (M1) also covers European Digital Identity Wallets provided by Member States; the condition notes the changes to paras 3 and 4 but not to para 1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e3"],
+          "proposedCorrection": "Add that, as amended by Regulation (EU) 2024/1183, art. 2(1) also covers European Digital Identity Wallets provided by Member States, citing passage p-78fab9a7c0806617578c78c7.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: consolidated art. 2(1) (▼M1) adds European Digital Identity Wallets provided by the Member States. Stated as a condition in successor lk-3ef2926c-b350-46cc-ad02-8f6f0ebb6e0c with the consolidated quote.",
+          "resolutionEvidence": ["p-78fab9a7c0806617578c78c7"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f2] Belgium's use of art. 2(2) is archived: Code of Economic Law art. XII.24 §3 excludes components supplied by administrative authorities in performing statutory tasks from eIDAS and Title 2, while keeping arts. 25(1), 41(1) and 43(1). The kind 'definition' also fits a scope rule poorly.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention art. XII.24 §3 as the Belgian application of art. 2(2) (not relevant to a private company's own sign-offs) and consider kind 'exception' or 'scope'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "CEL art. XII.24 § 3 added to successor lk-3ef2926c-b350-46cc-ad02-8f6f0ebb6e0c; both successors use kind 'exception' instead of 'definition'.",
+          "resolutionEvidence": ["p-a6bb4307c7c4ecf0a7782f2d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7678a267165bbf31055485c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c780a2a76fcf35abbcd5193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c593901c6c1263b5da8d0bdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-161dd191316140187eb30e2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78fab9a7c0806617578c78c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1ade3c3f134a14dc089273c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (only the non-authentic EUR-Lex consolidation of 20 May 2024 is archived); later consolidations and implementing acts"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-3ef2926c-b350-46cc-ad02-8f6f0ebb6e0c (art. 2(2) closed-system exclusion with CEL art. XII.24 § 3) and lk-fcef39cc-a70f-4e83-b34b-079b4e8e2d20 (art. 2(3) reservation). No other record points at the original.",
+      "successorIds": [
+        "lk-3ef2926c-b350-46cc-ad02-8f6f0ebb6e0c",
+        "lk-fcef39cc-a70f-4e83-b34b-079b4e8e2d20"
+      ]
+    },
+    {
+      "propositionId": "lk-3200ab20-ff9a-482a-a69e-9f01b34aa85b",
+      "inputSha256": "1a718ef355f6330123b6f6704ad3c20848da689a92379a7b48a5917d63781192",
+      "outputSha256": "711f077d9c85f398e7150ce6378328d4c179e36095733b0cf1d576493f5e3f92",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Two rules with different actors and consequences are joined across three articles: the qualified provider's duty to record and publish a revocation within 24 hours and provide status information (art. 24(3)-(4)), and the legal status of a revoked or suspended qualified signature or seal certificate (arts. 28(4)-(5), 38(4)-(5)), which addresses no provider and is no condition of the provider's duty. Kind 'deadline' fits only the first.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) QTSP revocation recording/publication within 24 hours and per-certificate status information, art. 24(3)-(4) (and 24(4 bis) in the consolidation); (b) loss of validity of a revoked qualified signature or seal certificate from revocation, no restoration, and invalidity during a national suspension, arts. 28(4)-(5) and 38(4)-(5), linked to CEL art. XII.33 (Belgian suspension procedure).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 24(3)-(4) bind the qualified provider; arts. 28(4)/38(4) state the validity effect of revocation and arts. 28(5)/38(5) a separate permission for national suspension rules with conditions. Split into lk-0142914c-7d30-4e41-bdcb-b37e22ef2f6d (deadline, art. 24(3)-(4) and 24(4 bis)), lk-5de542cc-1ea7-4dfc-8964-06f0112365eb (revocation: loss of validity, no restoration) and lk-ec5e4306-35c9-4556-a7cd-6a5940ff8edb (national suspension, with CEL art. XII.33); revocation and suspension are kept apart because they have different triggers and suspension depends on national rules.",
+          "resolutionEvidence": [
+            "p-9b203b33a1e619f0b63e7cc2",
+            "p-7b8dea2ed5d5c928210effe4",
+            "p-c947b9ae3d5d6d6f23268da5",
+            "p-20cef7523ad284bff1369f2c",
+            "p-bef7d1fcbbf11cc0ae191944",
+            "p-1a4a6fb1cbd009fa65359da6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Belgian CEL art. XII.31 (grounds on which a qualified provider must revoke, stated as without prejudice to arts. 24(3)-(4), 28(4) and 38(4)) and art. XII.33 (suspension) are the national complements and are not linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Link CEL arts. XII.31 and XII.33 as related national provisions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "CEL art. XII.33 is stated with its own quote in successor lk-ec5e4306-35c9-4556-a7cd-6a5940ff8edb. CEL art. XII.31 has no proposition to link to, so it is named with its passage in the limitations of lk-0142914c-7d30-4e41-bdcb-b37e22ef2f6d and lk-5de542cc-1ea7-4dfc-8964-06f0112365eb as a linked Belgian rule; no relationship is invented.",
+          "resolutionEvidence": ["p-b78ae914b8d67091129603ce", "p-81fb9cf859a7ca20d5546096"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The record combines the qualified provider's duties to register and publish a revocation within 24 hours and to provide status information (art. 24(3)-(4), section on qualified providers) with the separate legal effect that a revoked qualified signature or seal certificate loses validity and cannot be restored, and that a suspended one is invalid during suspension (arts. 28(4)-(5)(a), 38(4)-(5)(a)). The latter are stated as 'conditions' of the provider's duty, which misstates the logic: the 24-hour publication duty does not depend on revocation after initial activation, and the loss of validity has no actor and its own trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) an obligation of the qualified provider under art. 24(3)-(4) (register, publish within 24 hours, effective on publication, status info per certificate at any time, also after expiry) and (b) a rule on the validity of qualified signature and seal certificates after revocation or suspension (arts. 28(4)-(5)(a), 38(4)-(5)(a)), each citing both versions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as Opus a f1: lk-0142914c-7d30-4e41-bdcb-b37e22ef2f6d (provider duty, both versions), lk-5de542cc-1ea7-4dfc-8964-06f0112365eb (arts. 28(4), 38(4), both versions) and lk-ec5e4306-35c9-4556-a7cd-6a5940ff8edb (arts. 28(5)(a)-(b), 38(5)(a)-(b), both versions for (a)).",
+          "resolutionEvidence": [
+            "p-9b203b33a1e619f0b63e7cc2",
+            "p-7b8dea2ed5d5c928210effe4",
+            "p-c947b9ae3d5d6d6f23268da5",
+            "p-20cef7523ad284bff1369f2c",
+            "p-bef7d1fcbbf11cc0ae191944",
+            "p-1a4a6fb1cbd009fa65359da6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9ce22de2f0ed470da00e520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b203b33a1e619f0b63e7cc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff0114a4c31de5a0e47075c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-720d2bb18bd6e01bfcf6d559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c947b9ae3d5d6d6f23268da5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54820b4fdec60993579a490a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0dbc21a695e20f3d0645fea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20cef7523ad284bff1369f2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e8330add7ff924ecfc316e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43034cccaf205fe78d0cf4a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b8dea2ed5d5c928210effe4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6b0a724d4c51c400eb15907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a269a5cb43af42cae11c389f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bef7d1fcbbf11cc0ae191944",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcdb95c32ddc97a31a8db0ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (only the non-authentic EUR-Lex consolidation of 20 May 2024 is archived); later consolidations and implementing acts"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-0142914c-7d30-4e41-bdcb-b37e22ef2f6d (art. 24(3)-(4) 24-hour revocation publication), lk-5de542cc-1ea7-4dfc-8964-06f0112365eb (arts. 28(4), 38(4) revocation effect) and lk-ec5e4306-35c9-4556-a7cd-6a5940ff8edb (arts. 28(5), 38(5) suspension, CEL art. XII.33). No other record points at the original.",
+      "successorIds": [
+        "lk-0142914c-7d30-4e41-bdcb-b37e22ef2f6d",
+        "lk-5de542cc-1ea7-4dfc-8964-06f0112365eb",
+        "lk-ec5e4306-35c9-4556-a7cd-6a5940ff8edb"
+      ]
+    },
+    {
+      "propositionId": "lk-f6fab798-a537-4f2b-ada9-1a40f12db5e0",
+      "inputSha256": "31da98efb762c408b9e9f2f1364c0a52561a906c16975cd532c194bb28cfd229",
+      "outputSha256": "34a93da07191f8cbffcba5f828ae021c82c04515221fc9930369c9d527695ef3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] CEL art. XII.32 is in Book XII Title 2, whose scope article XII.24 par. 2 (passage p-a6bb4307c7c4ecf0a7782f2d) limits the title to signature, seal, archiving, registered-delivery and timestamp services provided by a trust service provider established in Belgium (and archiving run for own account by Belgian entities); par. 3 further excludes administrative-authority components. The title and actor state the holder's duty for any signature or seal certificate, which is broader than the operative scope; a company holding a certificate from a provider established elsewhere is not shown to be covered.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add a condition that the certificate is issued by a trust service provider established in Belgium (CEL art. XII.24 par. 2), note the par. 3 exclusion, and restrict the title accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. XII.32 is in Book XII Title 2 (heading 'Titel 2. - Bepaalde regels in verband met het juridisch kader voor vertrouwensdiensten', chapter 1 'Toepassingsgebied'), whose art. XII.24 § 2 covers services 'verleend door een vertrouwensdienstverlener die in België gevestigd is'. Title, condition and exception now state the Title 2 scope and the § 3 exclusion of administrative-authority components; application to certificates of providers established elsewhere is recorded as not established.",
+          "resolutionEvidence": ["p-a6bb4307c7c4ecf0a7782f2d", "p-f8916dbcef1ed57edb521737"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f2] The one-month notice before a qualified certificate expires is a duty of the qualified trust service provider, a different actor, filed under the holder's timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the provider's one-month expiry notice to a separate record or a clearly labelled related-duty note.",
+          "resolutionNote": "The provider's one-month expiry notice is kept (its quote must stay used) but relabelled as a related duty of a different actor, not a timing rule for the holder.",
+          "resolutionEvidence": ["p-f8916dbcef1ed57edb521737"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Art. XII.32 is in Book XII Title 2, whose scope article XII.24 §2 says the title lays down rules supplementing Regulation 910/2014 for electronic signature, seal, archiving, registered delivery and timestamp services provided by a trust service provider established in Belgium (or archiving run for own account by a Belgian entity). The record states the holder's duty to revoke and stop using creation data for every certificate holder without that scope limit, so it overstates applicability, for example to a company holding a certificate from a provider established in another member state.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add a condition that the rule applies within the scope of Book XII Title 2 (art. XII.24 §2): certificates of services provided by a trust service provider established in Belgium; cite art. XII.24 and state that application to certificates from providers established elsewhere was not established.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1: scope condition citing art. XII.24 § 2 and statement that application to providers established elsewhere was not established.",
+          "resolutionEvidence": ["p-a6bb4307c7c4ecf0a7782f2d"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] The one-month expiry notice is a duty of the qualified trust service provider, a different actor from the holder; it is recorded as timing of the holder's duty. The action also omits that after expiry or revocation the holder may not have the creation data signed or certified by another trust service provider.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e3"],
+          "proposedCorrection": "Move the provider's one-month notice to a limitation or its own record, and add the 'or have these data signed or certified by another trust service provider' limb to the action.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Notice relabelled as a related duty of the provider; the action now includes the limb 'of om deze gegevens te ondertekenen of te laten certificeren door een andere vertrouwensdienstverlener' (new evidence e6).",
+          "resolutionEvidence": ["p-f8916dbcef1ed57edb521737"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b78ae914b8d67091129603ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8916dbcef1ed57edb521737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81fb9cf859a7ca20d5546096",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: added Title 2 scope (CEL art. XII.24 § 2) and § 3 exclusion, the 'another provider' limb, and relabelled the provider's one-month notice. Formal Fable review set to null."
+    }
+  ]
+}

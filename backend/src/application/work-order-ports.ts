@@ -14,6 +14,15 @@ export interface WorkOrder {
   readonly version: number;
   readonly createdAt: string;
   readonly updatedAt: string;
+  /** Marked as mechanical ground works by the office (BC27, ADR 0066); read-only here. */
+  readonly groundWorks: boolean;
+  /** Findings of unexpected cables or pipes the office has not yet recorded telling anyone. */
+  readonly groundFindingsOpen: number;
+  /**
+   * Marked and a day recorded for the plans received (BC27, ADR 0069): the ready-to-start note
+   * "ground works planned, no plans recorded as received" reads it; never the day itself.
+   */
+  readonly groundPlansReceived: boolean;
 }
 
 export interface WorkOrderChange {
@@ -28,7 +37,10 @@ export interface WorkOrderChange {
 }
 
 /** The stored fields a change writes; names are filled in on read. */
-export type WorkOrderFields = Omit<WorkOrder, 'worksiteLabel' | 'assigneeName'>;
+export type WorkOrderFields = Omit<
+  WorkOrder,
+  'worksiteLabel' | 'assigneeName' | 'groundWorks' | 'groundFindingsOpen' | 'groundPlansReceived'
+>;
 
 /** Persistence for work orders and their append-only history. */
 export interface WorkOrderStore {
@@ -39,6 +51,8 @@ export interface WorkOrderStore {
   listForAssignee(workerId: string, plannedOnOrBefore: string): Promise<WorkOrder[]>;
   /** Orders in one state across all sites, oldest change first, at most 200. */
   listByState(state: WorkOrder['state']): Promise<WorkOrder[]>;
+  /** Orders planned on the day across all sites, at most 500 (ADR 0069, ready-to-start). */
+  listPlannedOn(date: string): Promise<WorkOrder[]>;
   getChange(id: string): Promise<WorkOrderChange | null>;
   /** Inserts the order with its 'create' change; 'duplicate-id' when either id exists. */
   create(order: WorkOrderFields, change: WorkOrderChange): Promise<'created' | 'duplicate-id'>;

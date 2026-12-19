@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cccbfab5a0811822998b9b10",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7d-v2-20261213"
+  },
+  "baseCommit": "d755c6f28622d2dff0268d4c3e3d92512b95c47b",
+  "startedAt": "2026-12-13T18:12:24Z",
+  "completedAt": "2026-12-13T18:40:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "sourceSha256": "d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9"
+    }
+  ],
+  "assigned": ["lk-e546e0a5-1212-46c9-aa62-e0a6f9c7c2f7"],
+  "items": [
+    {
+      "propositionId": "lk-e546e0a5-1212-46c9-aa62-e0a6f9c7c2f7",
+      "inputSha256": "f527381f7586a085a0e0701d6d7599ad7db329c2eb3fc08eecca83e4c0477189",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "The commencement decree of 14 September 2023 (NUMAC 2023045404), arts 1–2, activated arts 9, 11, 12, 14, 15, 17 and 18 on 13 October 2023. Art 10 and the repeal in art 24 were omitted. The 2022 short-duration start/end and 0.5 dB invalidation requirement cannot be asserted as an operative general requirement from this instrument. Brussels Environment current guidance corroborates the mixed 2002/2022 regime. The original commencement Gazette was previously visually verified; the authoritative excerpt has not been registered in the repository.",
+          "proposedCorrection": "Separate commenced arts 9, 11 and 15 from uncommenced art 10; archive and bind the commencement act. Assess the residual 2002 rules and other specific instruments separately.",
+          "resolution": "OPEN",
+          "missingSource": "Official Gazette 13 October 2023 ed 1 pp 92702–92705, NUMAC 2023045404, and 2002 decree NUMAC 2002031591"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "Equipment conformity and periodic inspection, short and long duration calibration, and measurement-report content impose distinct requirements with different conditions and legal force. A single executable rule would conflate them.",
+          "proposedCorrection": "Split by operative requirement, duration condition and legal force. Keep enacted but uncommenced Article 10 as restricted contextual knowledge.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "The 0.5 dB invalidation is part of Article 10 for measurements up to seven days; the standalone exception and quantity can be incorrectly applied to longer measurements under Article 11. Moreover Article 10 was not commenced by the 2023 decree.",
+          "proposedCorrection": "Make the short-duration condition explicit in every related claim; do not activate that invalidation rule from this decree unless later commencement is verified.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e4"],
+          "explanation": "Article 15 requires a measurement report with five listed elements plus the parent inspection code art 15 §1 indications. The proposition cites only item 4 (last equipment inspection date). The remaining report requirements and the parent code are not represented. This is a material gap if the claim is used for report validation.",
+          "proposedCorrection": "Separate the narrow equipment inspection date requirement from a complete measurement-report rule. Verify the parent code and all art 15 items before asserting report completeness.",
+          "resolution": "OPEN",
+          "missingSource": "Brussels environmental inspection code of 25 March 1999, current art 15 §1; official source binding"
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e4"],
+          "explanation": "The equipment article does not independently establish a general obligation for every construction company. Applicability depends on the legal measurement regime, the actor performing measurements, the source of noise and relevant permit or nuisance instrument. Brussels Environment guidance advises use of the mixed regime when commissioning measurements; this is indirect construction relevance, not a universal contractor obligation.",
+          "proposedCorrection": "Bound actor and scenario to measurements under the applicable Brussels legal regime; verify parent and sector-specific rules, do not infer direct contractor duty.",
+          "resolution": "OPEN",
+          "missingSource": "Applicable noise-limit and permit instruments and inspection code for the concrete construction-site scenario"
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 9 explicitly requires an approved body to issue written proof of the periodic check and qualifies latest standard version/name with where applicable. These details are omitted or flattened in the structured claims although the archived passage contains them.",
+          "proposedCorrection": "Record written proof and retain the conditional qualification of the standard's most recent version and designation.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-599b795587c4a2d63f1400a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4548109c36c51c3e53cc2d76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23eb08420d3c2015cd3e38fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60508cde33a6aabe8cd50e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45aadfcf05974237cdf56ff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4101a110fb2b95b090fe8e65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7da8192aa31604fe7af1cf94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6021e49340f3b85d0319a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d45ed5205f6209f3f536e0f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authoritative archive bytes and passage IDs for NUMAC 2023045404 and NUMAC 2002031591 not registered; authentic Gazette previously visually verified and published-text reproductions checked again. Direct acquisition failed.",
+        "Complete current inspection code Article 15 §1, all amendments/derogations and site-specific permit/noise-limit instruments not verified exhaustively."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent review of blind bundle, original archived passages and the relevant context; irrelevant Gazette co-publication articles excluded. External cross-checks: https://refli.be/fr/lex/2023045404 arts 1–2, https://refli.be/fr/lex/2002031591 arts 7,9,11–12, https://refli.be/fr/lex/2022034553 arts 9–15,24–25 and https://environnement.brussels/citoyen/reglementation-et-inspection/obligations-et-autorisations/quels-sont-les-seuils-de-bruit-et-de-vibrations-pour-les-installations-classees. Official Gazette https://www.ejustice.just.fgov.be/mopdf/2023/10/13_1.pdf#Page424 and https://www.ejustice.just.fgov.be/mopdf/2002/12/21_1.pdf#Page25 previously visually verified; current direct Justel access failed. Narrow enacted text supported but current mixed legal force and applicability not completely bound to archived evidence. No PASS or automatic approval."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9d36e91daf2f6ff499127cdc4880c79a9d39c4de",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9d36e91daf2f6ff499127cdc4880c79a9d39c4de",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "notes": "LR7-D P2 third Brussels noise measurement record. Current digest and all five evidence items independently validated by structured remote request fr-202f93cb-fef1-41c5-9bd0-9c2c62839af5; deterministic checks are not legal approval."
+}

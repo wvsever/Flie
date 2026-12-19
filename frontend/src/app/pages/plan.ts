@@ -22,6 +22,7 @@ import { PlanZones } from './plan-zones';
 import { ReadyCheckSection } from './ready-check';
 import { SitePermitGaps } from './site-permit-gaps';
 import { PlanVehiclePapers } from './plan-vehicle-papers';
+import { PlanWorkRules } from './plan-work-rules';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 
 interface PlanShift {
@@ -50,6 +51,8 @@ interface PlanAbsence {
   readonly category: AbsenceCategory | null;
   /** Marked as a catch-up rest day (BC22, ADR 0044 amendment); absent from an older server. */
   readonly catchUpRest?: boolean;
+  /** A day of "no work, economic reasons" (BC42 Part B, ADR 0064); absent from an older server. */
+  readonly kind?: 'other' | 'economic-unemployment';
 }
 interface Plan {
   readonly shifts: PlanShift[];
@@ -68,6 +71,7 @@ interface Plan {
     PlanLending,
     PlanSafety,
     PlanVehiclePapers,
+    PlanWorkRules,
     PlanZones,
     ReadyCheckSection,
     RouterLink,
@@ -406,9 +410,18 @@ interface Plan {
             <p class="small calendar-link">
               <a routerLink="/plan/catch-up-rest">{{ i18n.t('plan.catchUpRestLink') }}</a>
             </p>
+            <p class="small calendar-link">
+              <a routerLink="/plan/economic-unemployment">{{
+                i18n.t('plan.economicUnemploymentLink')
+              }}</a>
+            </p>
+            <p class="small calendar-link">
+              <a routerLink="/economic-unemployment">{{ i18n.t('plan.economicDaysLink') }}</a>
+            </p>
           </section>
 
           <flie-ready-check />
+          <flie-plan-work-rules [shifts]="plan()?.shifts ?? []" [week]="week()" />
           <flie-site-permit-gaps [shifts]="plan()?.shifts ?? []" />
           <flie-absence-review [workers]="workers()" (changed)="reload()" />
           <flie-plan-safety [shifts]="plan()?.shifts ?? []" />
@@ -776,9 +789,21 @@ interface Plan {
                     <input
                       type="checkbox"
                       [checked]="catchUpRest()"
+                      [disabled]="economic()"
                       (change)="catchUpRest.set($any($event.target).checked)"
                     />
                     <span>{{ i18n.t('plan.catchUpRest') }}</span>
+                  </label>
+                  <!-- BC42 Part B (ADR 0064): the worker still just sees no work. -->
+                  <label class="choice">
+                    <input
+                      type="checkbox"
+                      data-testid="plan-economic"
+                      [checked]="economic()"
+                      [disabled]="catchUpRest()"
+                      (change)="economic.set($any($event.target).checked)"
+                    />
+                    <span>{{ i18n.t('plan.economic') }}</span>
                   </label>
                 }
                 <button type="submit" class="btn btn-primary" [disabled]="busy() || !canAdd()">
@@ -858,6 +883,8 @@ export class PlanPage implements OnInit {
   protected readonly reason = signal('');
   /** Whether a new absence is a catch-up rest day for the working-time ledger (BC22). */
   protected readonly catchUpRest = signal(false);
+  /** Whether a new absence is a day of "no work, economic reasons" (BC42 Part B). */
+  protected readonly economic = signal(false);
   /** The days off on the form's date, which may lie outside the week on screen (BC12). */
   protected readonly formDaysOff = signal<CalendarEntry[]>([]);
   protected readonly dayOffReason = signal('');
@@ -982,6 +1009,8 @@ export class PlanPage implements OnInit {
       absence.category === null
         ? absence.reason
         : this.i18n.t(`absence.category.${absence.category}`);
+    if (absence.kind === 'economic-unemployment')
+      return `${this.i18n.t('plan.economicShort')}${label === '' ? '' : ` · ${label}`}`;
     return absence.catchUpRest === true
       ? `${this.i18n.t('plan.catchUpRestShort')}${label === '' ? '' : ` · ${label}`}`
       : label;
@@ -1056,6 +1085,7 @@ export class PlanPage implements OnInit {
             : {
                 reason: this.reason().trim(),
                 ...(this.catchUpRest() ? { catchUpRest: true } : {}),
+                ...(this.economic() ? { kind: 'economic-unemployment' } : {}),
               }),
         }),
       shift ? 'plan.shiftAdded' : 'plan.absenceAdded',

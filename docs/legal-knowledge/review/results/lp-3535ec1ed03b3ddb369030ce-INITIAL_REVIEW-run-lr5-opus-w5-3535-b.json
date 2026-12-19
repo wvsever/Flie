@@ -1,0 +1,616 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3535ec1ed03b3ddb369030ce",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-3535-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "406361ec2ca900b30289fa3c43c186668127a4a4",
+  "startedAt": "2026-12-15T21:12:53Z",
+  "completedAt": "2026-12-15T21:15:41Z",
+  "assigned": [
+    "lk-edf4a2b5-1262-4fa6-a38a-439250ed19d9",
+    "lk-ee420971-18f2-4316-b777-1be575aa8d5b",
+    "lk-ef3a086a-563d-4c56-a5d2-4463642efaf5",
+    "lk-f07901f4-cd33-49ca-a4f6-964a92526589",
+    "lk-f3e612b9-b0c5-49b1-858e-e7d5949f7853",
+    "lk-f6653f1d-29de-428d-b31f-56057c575e06",
+    "lk-f80c5fb1-8cee-4461-be64-869526d3313d",
+    "lk-f89020c7-0ca1-42de-965b-4dc183b8b4a2",
+    "lk-f9a7bb47-5767-4911-9086-b86a998a8fc4",
+    "lk-fc8470d3-445c-40ab-ad04-af41a2d36a16"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-edf4a2b5-1262-4fa6-a38a-439250ed19d9",
+      "inputSha256": "93dabc8cc791c66e148a32778a58def82984d5fec8b04281360da3f7750b22e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. VI.1-3 makes title 1 apply to carcinogenic, mutagenic, reprotoxic and endocrine-disrupting agents only without prejudice to the stricter or more specific provisions of book VI title 2; the slight-risk exemption of art. VI.1-14 removes chapters IV, V and IX of title 1 only and does not lift title 2 duties. The record does not say so, so a reader could treat a slight CMR exposure as exempt from all specific measures.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation: the exemption covers only chapters IV, V and IX of book VI title 1; for CMR agents the stricter provisions of title 2 still apply (art. VI.1-3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-076db34b10e8c097ef805278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b2b9e6c44b5df1da858196e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd6fe646ac7e3baeccbf39c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "93dabc8cc791c66e148a32778a58def82984d5fec8b04281360da3f7750b22e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 1 applies wherever chemical agents are present at work (art. VI.1-1), including construction work with paints, solvents, mortars and fuels.",
+        "blind": true
+      },
+      "notes": "Text, conditions and the contest rule (art. VI.1-18 third and fourth paragraphs) match art. VI.1-14; chapter IV is arts. VI.1-15 to VI.1-20 per the table of contents."
+    },
+    {
+      "propositionId": "lk-ee420971-18f2-4316-b777-1be575aa8d5b",
+      "inputSha256": "15f0b4d509187053f3d877386f7f330fe4a6204a6b28f1e62c5716c8f736b904",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2060053dd88018c56973cf64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70ea019241d36a0431a38850",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2d37ffc8c5bd8959347aa61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "15f0b4d509187053f3d877386f7f330fe4a6204a6b28f1e62c5716c8f736b904",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IX title 2 applies to PPE as defined (art. IX.2-1, excluding ordinary work clothing, road-vehicle PPE and similar), which construction workers routinely share.",
+        "blind": true
+      },
+      "notes": "Wording of art. IX.2-19 matches; the record flags the ambiguous attachment of the radioactive condition. Scope exclusions of art. IX.2-1 do not change the claim."
+    },
+    {
+      "propositionId": "lk-ef3a086a-563d-4c56-a5d2-4463642efaf5",
+      "inputSha256": "ea67bba16f156de837463867088b0f683ffd9cb5c47b8618f5141736c049a157",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Arts. VI.1-18 and VI.1-19 sit in chapter IV of book VI title 1 (arts. VI.1-15 to VI.1-20, 'Bijzondere preventiemaatregelen'). Under art. VI.1-14 chapter IV does not apply where the risk analysis shows only a slight risk given the quantities present and the general measures of arts. VI.1-11 and VI.1-12 suffice; only if the workers' representatives in the Committee contest that result do the third and fourth paragraphs of art. VI.1-18 apply. The record omits this exemption and its actor 'every employer with chemical agents that may endanger health' states the duty without it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Add an exception (linked EXCEPTION_TO from lk-edf4a2b5-1262-4fa6-a38a-439250ed19d9): arts. VI.1-18 and VI.1-19 do not apply when art. VI.1-14's slight-risk finding holds, except that on contest by the workers' representatives the on-request measurement and recognised-laboratory rules (art. VI.1-18, third and fourth paragraphs) still apply. Narrow the actor accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record bundles at least five independently amendable duties with different triggers from two articles: periodic and change-triggered measurement (VI.1-18 para 1), setting frequency under NBN EN 689 (para 2), measurement on request of the prevention adviser or workers' representatives (para 3), use of a recognised laboratory on dispute, doubt, inspector's request or lacking facilities (para 4), taking results into account in the risk analysis (VI.1-19 para 1) and immediate action on exceeding an annex VI.1-1 limit value (VI.1-19 para 2).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into at least: (a) periodic/change-triggered measurement with frequency under NBN EN 689 and the alternative-evaluation exception; (b) measurement on request; (c) recognised laboratory in the four listed cases; (d) immediate remedial measures when a limit value is exceeded, with (e) use of results in the risk analysis kept with (a) or separate.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The 'unless other evaluation methods clearly show optimal prevention and protection' clause qualifies only the measurements of the first paragraph; it does not remove the on-request measurements of the third paragraph or the laboratory rule. The record states it as 'Measurement is not needed' without that limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Scope the exception to the first-paragraph measurements only.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2400559655e178cf2df27867",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7262cde386f59474be758ba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76726f3e460545ac21fe09cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21502be364fd046c7b7c0a7f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["NBN EN 689 (paid standard, not archived)"],
+      "attestation": {
+        "propositionSha256": "ea67bba16f156de837463867088b0f683ffd9cb5c47b8618f5141736c049a157",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 1 applies wherever hazardous chemical agents are present at work, including construction sites (art. VI.1-1).",
+        "blind": true
+      },
+      "notes": "Quotes are accurate; the art. VI.1-14 exemption of chapter IV is missing and the record is compound."
+    },
+    {
+      "propositionId": "lk-f07901f4-cd33-49ca-a4f6-964a92526589",
+      "inputSha256": "16afb686030a7f6d0b36f6b45f5d7a04b6edb0a9c12979e6de14d1fa1608bdd5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. IV.5-2 has five separate principles (paras 2 to 6) with different triggers; the record bundles the working-floor duty, fall-protection priority, choice of access means, and the paragraph 6 regime that is triggered only when a collective fall protection is temporarily removed for specific work and carries its own prohibition (no work until substitutes are in place) and restoration duty. Para 6 is an independent trigger and consequence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split at least the paragraph 6 regime (substitute protection before work, no work until in place, restore afterwards) from the general paragraphs 2 to 5 duties; consider separate records for fall protection (para 4) and access means (para 5).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Paragraph 3 (dimensions and characteristics of the equipment adapted to the work and foreseeable loads), paragraph 4 second sentence (configuration and strength must prevent or arrest a fall so as to prevent injury) and paragraph 5 third sentence (stepping between access means and platforms must add no fall risk) are not covered and not noted as omitted. Paragraph 1 frames paras 2 to 6 as principles the employer takes into account when setting material measures.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Cover or list as uncovered §3, §4 second sentence and §5 third sentence in the successor records.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6db2d698c9b283a7f624174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149bf87c41266bd6a5a1312f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daed01908bd41ccc62149a43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "16afb686030a7f6d0b36f6b45f5d7a04b6edb0a9c12979e6de14d1fa1608bdd5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV title 5 governs temporary work at height with equipment made available to workers, a core construction activity.",
+        "blind": true
+      },
+      "notes": "Quotes accurate; record is compound across independent triggers."
+    },
+    {
+      "propositionId": "lk-f3e612b9-b0c5-49b1-858e-e7d5949f7853",
+      "inputSha256": "fada07d6c7fc037c470c85c07afe9e0405e7a42f3e2fc3709fc0ff1fda99eda6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b9d7dc4fecae0bc5a4a3273",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a64bf8505561d597cd502fff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb742eab4573fdba157aeacd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["welfare-act-1996 art. 53 (not read for this record)"],
+      "attestation": {
+        "propositionSha256": "fada07d6c7fc037c470c85c07afe9e0405e7a42f3e2fc3709fc0ff1fda99eda6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Small construction employers often lack a Committee, so the fallback to union delegation or workers determines who receives the Committee's tasks.",
+        "blind": true
+      },
+      "notes": "Definition and the chapter IV and V derogation from art. I.1-3, 14° match art. II.7-1."
+    },
+    {
+      "propositionId": "lk-f6653f1d-29de-428d-b31f-56057c575e06",
+      "inputSha256": "b3c8b186e6158d63da2bcf2dd9ea5a6d241501b00c173188e521aa720dd738f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The written-record, retention and inspector-availability duty and the duty that equipment used outside the undertaking carries physical proof of its last check are separate obligations of art. IV.2-14, not conditions of the check duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Move conditions 2 and 3 into the action (or separate obligations); keep only the competent-person and EDTC clause as a condition.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7586f37d419926793e19420b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598c73bea55d29eda00e9247",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffe7d147ee3d03bdcc690d55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b3c8b186e6158d63da2bcf2dd9ea5a6d241501b00c173188e521aa720dd738f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers provide installed and deterioration-prone work equipment (e.g. hoists, scaffolds) used on sites outside the undertaking.",
+        "blind": true
+      },
+      "notes": "All claims are entailed by art. IV.2-14; one coherent inspection regime, so not split."
+    },
+    {
+      "propositionId": "lk-f80c5fb1-8cee-4461-be64-869526d3313d",
+      "inputSha256": "5fad761a3784ea3bde7afa51c52ab655f8aac6b527e0c37a0c820bfe1bcdb448",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Seven articles with different objects (all fixed reservoirs, above-ground tanks only, existing reservoirs) and different consequences are bundled: pressure protection (III.5-16), bonding and earthing (III.5-20), static prevention (III.5-21), identification plate (III.5-24), refilling prohibition (III.5-25), bund (III.5-40) and transitional continued-use and tightness-test rules (III.5-66).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7", "e9", "e11", "e14", "e17", "e19"],
+          "proposedCorrection": "Split per article (or at least: general reservoir equipment III.5-16/20/21; plate III.5-24; refill prohibition III.5-25; bund for tanks III.5-40; transitional rules III.5-66).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. III.5-67 (shown as context) lets tanks existing on 25 May 1998 that do not fully meet arts. III.5-39 to III.5-44 stay in use if they are permitted tanks; this is a transitional exception to the bund requirement of art. III.5-40 and is omitted, so the record states the bund as unconditional for every above-ground tank. Art. III.5-5 (ministerial derogations from the technical rules) is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add the art. III.5-67 transitional exception to the bund claim and note art. III.5-5 derogations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor relies only on the quantity thresholds of art. III.5-1, 3°. Title 5 also excludes transport vehicles, production apparatus and linked buffer vessels, vehicle and engine fuel tanks, liquefied flammable gases and dispensing pumps (art. III.5-1, 1°, 2°, 4° to 6°) and short-term storage linked to transport (art. III.5-3), and 'opslag' means keeping more than the daily (24 h) consumption (art. III.5-2, § 1, 1°).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Add the other art. III.5-1 exclusions, art. III.5-3 and the 'opslag' definition to the scope.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The refilling prohibition of art. III.5-25 is filed as an exception and the bund duty of art. III.5-40 as a condition; both are independent obligations or prohibitions, not derogations or prerequisites of the equipment duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "Record them as their own prohibition and obligation in the successor records.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-811f8ce8ac5cf99da1c6add9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c7196fc6571ce705f9ddedb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7acf51384c3dbdc5697ab503",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55c608d094742ea88fa2226d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4142965a99236ae41489d51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b2d17f77336d434ee34b1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fde3b7c5b91ab73e5915e2cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11326da907d3f3a403d3c045",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4afd5ffdbab1bda3d7d4cbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efa2527174e8e9ddc1e0cd86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b256772f7407c7a4252127f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d6f34532a7926da3bf0120f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5654f86ce8ed754c5d0f4250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8dfc8b593f38390887dc844",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3200e2b6847505a0f49f13df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5a08be3da453993f01f47ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe04fc1f0fa84e69984aecee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes III.5-2 to III.5-4 of the Code (bund capacity and double-walled tank conditions)"
+      ],
+      "attestation": {
+        "propositionSha256": "5fad761a3784ea3bde7afa51c52ab655f8aac6b527e0c37a0c820bfe1bcdb448",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company keeping a fixed fuel tank above the art. III.5-1 thresholds at its depot is covered by book III title 5.",
+        "blind": true
+      },
+      "notes": "Quotes accurate; compound record missing the art. III.5-67 transitional exception for the bund."
+    },
+    {
+      "propositionId": "lk-f89020c7-0ca1-42de-965b-4dc183b8b4a2",
+      "inputSha256": "39b5812833822d0f18fd28fb4a2bb71d5da24d70c25bfe562dbc2a9a5e6df6d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-66e6ac9574ef68d8f4527c9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec5c9937cfac600d0b7a18f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49a3599cfb56c7682e1eee54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["ARAB arts. 52.6 and 52.8 (preserved by art. III.3-9, § 3)"],
+      "attestation": {
+        "propositionSha256": "39b5812833822d0f18fd28fb4a2bb71d5da24d70c25bfe562dbc2a9a5e6df6d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. III.3-1 limits title 3 to the workplaces of art. III.1-1, which excludes temporary or mobile construction sites but covers the company's own buildings and depots.",
+        "blind": true
+      },
+      "notes": "Verified art. III.3-1 and art. III.1-1, 2° (construction sites excluded); the record states this limit correctly."
+    },
+    {
+      "propositionId": "lk-f9a7bb47-5767-4911-9086-b86a998a8fc4",
+      "inputSha256": "d5bcdacd9da1effd07fceb5b6fb3a4b90cbd501cdae76fc899127f65f4a0543a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f011e9bb235d13734e7a55be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e1d632445ab2aa7730b9525",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44cdd56b368d19b98ba00953",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f877ed8226495ca3167a7f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89462a497601aba8de3ce736",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8944b7009570aea86b4ba040",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0f1d69657ae3aed42e1b51d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-594bf35437be6fd8e339f920",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5716650b89f3fdddafa7ca4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cf3691478be5d4e346367b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9142c973ab519ae51f0a8330",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df56bb43394b3598c3ac2b2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d5bcdacd9da1effd07fceb5b6fb3a4b90cbd501cdae76fc899127f65f4a0543a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers whose workers suffer fatal or permanent-injury accidents linked to annex I.6-1 deviations or annex I.6-2 objects (scaffolds, falls from height) are covered.",
+        "blind": true
+      },
+      "notes": "Checked against Codex arts. I.6-2 and I.6-3 and Welfare Act arts. 94bis and 94nonies; Fedris statements are correctly marked as guidance and the 2°, b) limit is right."
+    },
+    {
+      "propositionId": "lk-fc8470d3-445c-40ab-ad04-af41a2d36a16",
+      "inputSha256": "04bc3ce59e9514d409aa24807752eb40d173d18864e055bea12c9c426ac7080e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-74e75b700ad873916b7963ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4090e8b9a22df166bf1439a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82813ef9b903c17dfb2876d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian Official Gazette of 2 June 2017, p. 61516 (formula image)"],
+      "attestation": {
+        "propositionSha256": "04bc3ce59e9514d409aa24807752eb40d173d18864e055bea12c9c426ac7080e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction work often exposes workers to several chemical agents at once (solvents, dusts), so the combined assessment applies.",
+        "blind": true
+      },
+      "notes": "Claims match art. VI.1-9; the record correctly states the formula image was not readable and gives no unverified threshold."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.6,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

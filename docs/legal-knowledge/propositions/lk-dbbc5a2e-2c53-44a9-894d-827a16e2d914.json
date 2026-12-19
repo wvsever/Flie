@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-dbbc5a2e-2c53-44a9-894d-827a16e2d914",
   "kind": "reference",
-  "title": "RVA E74 and T71 guidance: access to the eC3.2 via the social-security portal or app, login methods, a declaration on honour to use only the electronic card, and acceptance of the terms at first login",
+  "title": "RVA E74 and T71 guidance (not law): access to the eC3.2 via the social-security portal or app, login methods, the declaration on honour the RVA asks before first use, and acceptance of the terms at first login; for the temporarily unemployed the electronic application itself is compulsory under art. 71ter, section 4, of the royal decree of 25 November 1991",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
   "evidence": [
@@ -115,6 +115,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Kies de werkgever voor wie u uw niet-verzonden kaart wilt bekijken en kies vervolgens de gewenste maand."
+    },
+    {
+      "id": "e12",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De tijdelijk werkloze die aanspraak maakt op uitkeringen overeenkomstig de artikelen 106, 107 of 108 moet de verplichtingen voorzien in artikel 71 naleven via een elektronische toepassing"
+    },
+    {
+      "id": "e13",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De volledig werkloze die aanspraak maakt op uitkeringen overeenkomstig de artikelen 100 of 103 kan de verplichtingen voorzien in artikel 71, naleven via een elektronische toepassing"
+    },
+    {
+      "id": "e14",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De volledig werkloze die opteert voor deze elektronische techniek, dient deze keuze elektronisch via de daartoe door de Rijksdienst ter beschikking gestelde toepassing te bevestigen."
+    },
+    {
+      "id": "e15",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-1fafe2f78a23b33d5b92142d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(4)<KB 2024-07-09/07, art. 2, 326; Inwerkingtreding : 01-01-2025>"
+    },
+    {
+      "id": "e16",
+      "sourceId": "temporary-unemployment-control-card-royal-decree-2024-07-09",
+      "sourceSha256": "9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85",
+      "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit is niet van toepassing op de werkgevers en de werknemers die ressorteren onder het paritair comit"
     }
   ],
   "actor": {
@@ -127,26 +177,37 @@
   },
   "conditions": [
     {
-      "text": "Before first use the worker makes a declaration on honour to use only the electronic card from the current or next month onwards; the agreement is forwarded to the payment institution and the RVA.",
-      "evidenceIds": ["e2", "e3"]
+      "text": "RVA guidance (E74; not law): before first use the worker makes a declaration on honour to use only the electronic card from the current or next month onwards; the agreement is forwarded to the payment institution and the RVA. This is the RVA's described application step, not a legal choice: since 1 January 2025 art. 71ter, section 4, of the royal decree of 25 November 1991 obliges a temporarily unemployed worker claiming benefits under art. 106, 107 or 108 to meet the art. 71 duties through the electronic application; the opt-in and its confirmation in art. 71ter, section 1, concern the fully unemployed (arts. 100 or 103).",
+      "evidenceIds": ["e2", "e3", "e12", "e13", "e14", "e15"]
     },
     {
-      "text": "At first login the worker confirms having read and accepted the manual and the general terms of use.",
+      "text": "RVA guidance (T71; not law): at first login the worker confirms having read and accepted the manual and the general terms of use.",
       "evidenceIds": ["e8"]
     },
     {
-      "text": "A worker who already used the electronic control card for full unemployment needs a new declaration on honour for the eC3.2.",
+      "text": "RVA guidance (E74; not law): a worker who already used the electronic control card for full unemployment needs a new declaration on honour for the eC3.2.",
       "evidenceIds": ["e10"]
     }
   ],
-  "exceptions": [],
-  "timing": [],
+  "exceptions": [
+    {
+      "text": "The royal decree of 9 July 2024, which made the electronic application compulsory for the temporarily unemployed, does not apply to employers and workers under the joint committee for sheltered workshops, social workshops and 'maatwerkbedrijven' (its art. 6).",
+      "evidenceIds": ["e16"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The compulsory electronic application for the temporarily unemployed (art. 71ter, section 4, as replaced by the royal decree of 9 July 2024) applies from 1 January 2025.",
+      "evidenceIds": ["e15"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Research packages rq-a41d08681495226b11ae9a4798e8adb6 (p-4bbc12c9ece54411245580b3) and rq-74eb24a3836ee4c80f7b0b9b7ac675a6 (p-0e59aa0dc51ba6fe1a6eb107, p-3dec282236dca0338731f468, p-3db7d8eed270a7e58add3e50, p-42714a041a551cf6a4d2ad9b).",
     "Source type: RVA/ONEM employer information sheet E74 on the electronic control card eC3.2 (last update 1 July 2026); administrative guidance, not legislation.",
     "Source type: RVA/ONEM worker information sheet T71 on the electronic control card eC3.2 (last update 1 July 2026); administrative guidance, not legislation.",
     "Describes a government application's access methods; it creates no duty for the employer. For Flie: no integration with the eC3.2 exists or is proposed; Flie must not ask workers for their government login credentials.",
+    "LR5 improvement 2026-12-16: following two blind Opus initial reviews (run-lr5-opus-w15-7e7b-a and -b, package lp-7e7b4176090b164ab966c075), art. 71ter, sections 1 and 4, of the royal decree of 25 November 1991 (read in the archived consolidation) and art. 6 of the royal decree of 9 July 2024 are now cited: the declaration on honour is presented as the RVA's application step, the compulsory electronic application for the temporarily unemployed from 1 January 2025 and the sheltered-workshop exclusion are stated from the decrees, and each guidance point is labelled. The binding duty itself is held in lk-8e536d0f-d8af-4fc5-967d-33b0eea3cd9f and lk-d5c114f0-b082-438b-b34c-d15747e36503.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -157,14 +218,5 @@
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "74be7190751ed92f4754c4115b2fc5fca182b118d97a6c92a57c6e9f9b5df7c1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: access to the electronic control card and its login steps match the cited guidance passages."
-  }
+  "review": null
 }

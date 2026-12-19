@@ -1,0 +1,750 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-93afe822d87d28d3ffffcea3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-009-20261213-review"
+  },
+  "baseCommit": "92f6a0a54d18627ed884295cdf017bb5c30d7047",
+  "startedAt": "2026-12-14T20:19:20Z",
+  "completedAt": "2026-12-15T09:19:20Z",
+  "assigned": [
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000a",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000b",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000c",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000d",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000e",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000f",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0010",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0016",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000a",
+      "inputSha256": "288f68722829b1f49124cf3815e0d3184c9bfd893728697766563f9ee82f9d57",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 govern qualifying new industrial buildings and qualifying extensions for construction applications from 15 August 2009, including only conditionally included non-industrial spaces and excluding specified premises (including small single-storey industrial buildings <=100 m2 and outdoor industrial activity). Articles 1 and 2 also apply. Generic limitations do not encode this material statutory scope.",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "explanation": "Section 7.1.3 prose says more than 500 persons; Table 5 in the official FPS Interior coordinated 20 May 2022 PDF p.246 gives three exits for 500 to fewer than 1000 users. The record's 'above 500' paraphrase can imply that two suffice at exactly 500, despite the table. The exception for fewer than 50 also requires travel strictly below the permitted common distance, not merely compliance with any maximum path length. Table 6 gives common/total 30/60 m without sprinklers and 45/90 m with sprinklers.",
+          "proposedCorrection": "Acquire authoritative Gazette Table 5 and 6 evidence (15 July 2009 p.49396), verify subsequent amendments and reconcile the prose/table discrepancy at exactly 500 without inventing a legal hierarchy. Preserve the two alternative one-exit conditions, the permitted common initial portion, strict inequalities and special 7.2.2 regime. Until resolved, do not assert that two suffice at 500. For conservative design planning flag three, not a resolved legal interpretation.",
+          "missingSource": "Authentic Gazette tables and reconciliation of exact-500 boundary",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and any individual derogation not established.",
+        "Authentic Gazette tables and reconciliation of exact-500 boundary",
+        "Official FPS Interior coordinated PDF table inspected, but original Gazette image not yet archived and bound as Factory evidence."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable. No PASS or applicability attestation; open material finding."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000b",
+      "inputSha256": "b120ac20178894bc8a72676dbc3d9390d6bb14b63bad489f8a44be65ee20dcaa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 govern qualifying new industrial buildings and qualifying extensions for construction applications from 15 August 2009, including only conditionally included non-industrial spaces and excluding specified premises (including small single-storey industrial buildings <=100 m2 and outdoor industrial activity). Articles 1 and 2 also apply. Generic limitations do not encode this material statutory scope.",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The proposition correctly captures the rule but routes themselves are not responsible actors. Distinguish design/location of unobstructed paths and operational upkeep/immediate availability; it does not mean every building exit irrespective of statutory scope.",
+          "proposedCorrection": "Name responsible project/design and operational parties as applicable, without inventing an allocation of legal liability. Preserve continuous clear routes, immediate usability in a fire and the safe-place destination.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and any individual derogation not established."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable. No PASS or applicability attestation; open material finding."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000c",
+      "inputSha256": "0d20913f008f5b5218eab57a9128d7e4034dfe577ba42c1108016f3a198a0f78",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 govern qualifying new industrial buildings and qualifying extensions for construction applications from 15 August 2009, including only conditionally included non-industrial spaces and excluding specified premises (including small single-storey industrial buildings <=100 m2 and outdoor industrial activity). Articles 1 and 2 also apply. Generic limitations do not encode this material statutory scope.",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Point 7.4 supports visible recognisable signage and safety lighting for exits, evacuation routes and fire protection equipment, but incorporates workplace safety and health signage provisions. The applicable current workplace provisions are not identified in the evidence or linked; the claim is not a complete signage specification.",
+          "proposedCorrection": "Identify and cite current Belgian workplace safety-signalling provisions, distinguish the signage requirement from lighting and the separately recorded floor-number rule. Retain the three objects and do not infer unspecified technical specifications.",
+          "missingSource": "Applicable current Belgian workplace safety and health signalling provisions",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and any individual derogation not established.",
+        "Applicable current Belgian workplace safety and health signalling provisions"
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable. No PASS or applicability attestation; open material finding."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000d",
+      "inputSha256": "fd451a27e223128a958d9fd82ccfdb7fdb752cc17c7eda221a0bcf7c9f5771bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 govern qualifying new industrial buildings and qualifying extensions for construction applications from 15 August 2009, including only conditionally included non-industrial spaces and excluding specified premises (including small single-storey industrial buildings <=100 m2 and outdoor industrial activity). Articles 1 and 2 also apply. Generic limitations do not encode this material statutory scope.",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The 500 m2 inclusive threshold applies to the suitable alarm installation only. Point 7.5 requires timely warning of all users in covered industrial buildings regardless of this threshold; it also requires users to be able to alert the fire brigade and the brigade to contact a responsible person. Point 5.2 is a separate detection regime. A thresholded action alone risks implying no warning is required below 500.",
+          "proposedCorrection": "Explicitly distinguish general warning and conditional installation, preserve >=500 m2, avoid confusing alarm with automatic detection, and link or separately cover the other 7.5 obligations after deduplication.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and any individual derogation not established."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable. No PASS or applicability attestation; open material finding."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000e",
+      "inputSha256": "f09a642c08fd82f8a685710e333322aab3bd17db8d5df2690892658c0b3a279a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 3.2 restricts chapter 3 to parking referred to in Annexes 2/1, 3/1 and 4/1 point 5.2.4, subject to Article 1 new-building/extension and Article 2 later-standard equivalence rules. The 2022 amendment took effect 1 July 2022. Generic limitations do not encode this material statutory scope.",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The area threshold applies to total parking area, not floor area; the alternative 625 m2 requires both no car lift and every point no further than 45 m from designated intervention entrance (Annex 1 point 7.2). Above the applicable threshold each level must use a type allowed by the table; the table varies by depth, largest subcompartment and total area. Non-open levels within the above-ground group and within the underground group must use a consistent type, although those groups may differ.",
+          "proposedCorrection": "Encode strict area triggers and inclusive 45 m condition; acquire Gazette table (23 June 2022 p.52259), verified visually in FPS Interior PDF p.256. Link distinct floor consistency rule and table/Annex 1 definitions; do not treat any listed type as universally selectable.",
+          "missingSource": "Authoritative parking protection table and Annex 1 point 7.2 distance definition",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5058ee12799d18401111187b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-7d971c4afcfeeff80f5b67e5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and any individual derogation not established.",
+        "Authoritative parking protection table and Annex 1 point 7.2 distance definition",
+        "Official FPS Interior coordinated PDF table inspected, but original Gazette image not yet archived and bound as Factory evidence."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable. No PASS or applicability attestation; open material finding."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000f",
+      "inputSha256": "2901eb32c5d9d1541d330f244c1323fc17ff16fa89416900e7cae0721e18cf14",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 3.2 restricts chapter 3 to parking referred to in Annexes 2/1, 3/1 and 4/1 point 5.2.4, subject to Article 1 new-building/extension and Article 2 later-standard equivalence rules. The 2022 amendment took effect 1 July 2022. Generic limitations do not encode this material statutory scope.",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "explanation": "The two exemptions in 3.3.2 are alternatives. The second requires exclusively qualifying Open/Ventilation opening type, no subcompartments, no other equipment needing detector actuation except fire self-closing doors, and no car lift, all cumulatively. Point 3.3.2.1 also permits sprinkler-based detection only in protected zones and with six specified conditions, not as a general exemption from alarm or monitoring.",
+          "proposedCorrection": "Pin dependency on 3.3.1 threshold; maintain the two alternative exemptions and cumulative tests. Add a bounded reference to the sprinkler detection implementation route (quick-response <=68 C, zone and detector requirements, test valves, smoke detectors at specified doors) rather than conflating it with an exemption. Check existing propositions before expanding.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5058ee12799d18401111187b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-7d971c4afcfeeff80f5b67e5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and any individual derogation not established."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable. No PASS or applicability attestation; open material finding."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0010",
+      "inputSha256": "2303a39c4ce8ecd5fed819a5bea8b118e4b727f919c83cfeb80da6c3e094708f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 3.2 restricts chapter 3 to parking referred to in Annexes 2/1, 3/1 and 4/1 point 5.2.4, subject to Article 1 new-building/extension and Article 2 later-standard equivalence rules. The 2022 amendment took effect 1 July 2022. Generic limitations do not encode this material statutory scope.",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Full application without mixing specifications is correct for the chosen standard or equivalent good-practice rule. But point 3.3.4.2 explicitly derogates from named standards for qualifying type-2 Sprinkler subcompartments; an absolute paraphrase of full application can conceal that statutory route. Point 3.3.4.1.1 contains distinct pump-power derogation.",
+          "proposedCorrection": "Retain no mixing of standards while explicitly subjecting it to the statutory type-2 derogation: Sprinkler type, <=1250 m2 and above-ground or depth <=7 m, total parking <=10000 m2; verify standard-specific hazard/density and water supply conditions. Link distinct power derogation where relevant; avoid implying arbitrary mixing.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89445d89c39bc4ad17761097",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-e8d893a58b89e6a4f1454dbf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-1f82148e90e52876bb7df46f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and any individual derogation not established."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable. No PASS or applicability attestation; open material finding."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015",
+      "inputSha256": "e43153c70c34211ccbf0abea9e0e7830a0a62f6b4df1cfdce0428ad8be563e11",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 govern qualifying new industrial buildings and qualifying extensions for construction applications from 15 August 2009, including only conditionally included non-industrial spaces and excluding specified premises (including small single-storey industrial buildings <=100 m2 and outdoor industrial activity). Articles 1 and 2 also apply. Generic limitations do not encode this material statutory scope.",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The staging-position rule is supported, but point 8.1.1 further requires agreement with the competent fire brigade on count/location, limited distance from the building fire-service entrance, vehicle safety, accessibility of at least half the exterior walls at ground area >=2500 m2 and all exterior walls plus non-dead-end access roads at >=5000 m2. The ground-area denominator is not total floor area.",
+          "proposedCorrection": "Preserve one or more positions, all-times accessibility, brigade agreement and conditional criteria, with evidence; distinguish the enhanced accessibility option under 8.1.2. Check for overlapping existing records before splitting.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and any individual derogation not established."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable. No PASS or applicability attestation; open material finding."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0016",
+      "inputSha256": "d2945e487b34bd20e752e954d68afbb7231f251e0813b0f3c012f631f3ad7f36",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 govern qualifying new industrial buildings and qualifying extensions for construction applications from 15 August 2009, including only conditionally included non-industrial spaces and excluding specified premises (including small single-storey industrial buildings <=100 m2 and outdoor industrial activity). Articles 1 and 2 also apply. Generic limitations do not encode this material statutory scope.",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Point 7.4 supports floor numbering on landings and in evacuation routes at stairs and lifts. The actor is phrased as building components rather than the responsible party and the action should explicitly cover each floor, not merely any indicated floor.",
+          "proposedCorrection": "Keep the narrow obligation and exact locations, specify each floor; clarify project/operational responsibility without inventing a statutory actor. No need to add unrelated signage requirements already separately recorded.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and any individual derogation not established."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable. No PASS or applicability attestation; open material finding."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017",
+      "inputSha256": "7d59e0126d715da90bb97d6c89e51bd0495883356486758ad9e4eb4af593e840",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 govern qualifying new industrial buildings and qualifying extensions for construction applications from 15 August 2009, including only conditionally included non-industrial spaces and excluding specified premises (including small single-storey industrial buildings <=100 m2 and outdoor industrial activity). Articles 1 and 2 also apply. Generic limitations do not encode this material statutory scope.",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Point 7.3 is a calculation exclusion, not a universal obligation that every door must swing in the escape direction. It concerns useful width of doors and evacuation routes leading outdoors or to a safe place; both >=0.8 m and >= required useful width br calculated according to Annex 1 using maximum normal compartment occupancy apply.",
+          "proposedCorrection": "Explicitly restrict the door-counting rule to point 7.3 calculation and link existing width proposition lk-f9011f22-d116-4de8-b33a-c13dc73441bc after verifying current digest; distinguish 0.8 m floor and required calculated width, do not turn the exclusion into a blanket door-swing rule. Verify Annex 1 method.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read existing claim or surrounding statutory context; no new record authored."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and any individual derogation not established."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable. No PASS or applicability attestation; open material finding."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 92f6a0a54d18627ed884295cdf017bb5c30d7047",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 92f6a0a54d18627ed884295cdf017bb5c30d7047",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.2
+    }
+  ],
+  "notes": "Independent substantive review of 10 pinned records, no PASS or blind attestation. Compared archived original provisions with official FPS Interior coordinated version dated 20 May 2022, pp. 246–247 and 256–257 (https://civieleveiligheid.be/sites/default/files/imported_files/1994-07-07kb_basisnormen.pdf). External tables are not yet bound archived evidence; exact 500-occupant prose/table conflict must be resolved against Gazette."
+}

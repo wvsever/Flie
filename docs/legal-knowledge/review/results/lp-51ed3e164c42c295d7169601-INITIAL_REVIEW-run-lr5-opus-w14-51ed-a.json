@@ -1,0 +1,508 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-51ed3e164c42c295d7169601",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-51ed-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2c34eac2223138238beb5168c694bb3c7e12ad1a",
+  "startedAt": "2026-12-16T10:59:27Z",
+  "completedAt": "2026-12-16T11:01:37Z",
+  "assigned": [
+    "lk-3b38bf97-6164-4dc3-b0e3-48763abd4a35",
+    "lk-63abf4b5-78e6-4ec2-a5a9-90cdd85eb771",
+    "lk-742b6ea0-c85c-451b-a551-3b5b56f56587",
+    "lk-7c821843-028c-41f9-a81f-43ee4a858532",
+    "lk-8635ea07-6f3a-409a-822e-9314a02154ac",
+    "lk-91db312c-7e82-47f5-b6bf-7979e68665cc",
+    "lk-a6280b58-3113-428d-9920-2a4757b43f3b",
+    "lk-f3313f0f-9669-470b-8c32-3079d474ae23",
+    "lk-fb4a76d0-a38d-42a9-ad64-4f392a61caf1",
+    "lk-fe69c734-cfe8-414c-8b1e-836d986c038c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3b38bf97-6164-4dc3-b0e3-48763abd4a35",
+      "inputSha256": "a802c4df60d618fa1235cb69ae5e7a89dcd300b94b080de13d7efc0fae54ba3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The cancellation option (art. 1ter, third paragraph, inserted separately by the royal decree of 3 February 2014) is an independently amendable entitlement bundled with the communication deadline; acceptable as one article, but a separate record would be cleaner.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e10"],
+          "proposedCorrection": "Optionally split the cancellation window into its own record linked to this one."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a58f6f3ea0c46bc44dc4907e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e78a55482818a6a8dfe866b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9961f4647ddb527360b0167",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a802c4df60d618fa1235cb69ae5e7a89dcd300b94b080de13d7efc0fae54ba3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1ter of the royal decree of 14 November 2011 applies to every employer suspending under art. 51 of the Act of 3 July 1978, including PC 124 construction employers.",
+        "blind": true
+      },
+      "notes": "Verified against Justel consolidation (update 20-07-2016; no later amending decree found in the archive) and the 2014 amending decree; art. 51 para. 3quater of the Act (archived, updated 15-06-2026) still requires the monthly electronic first-day communication."
+    },
+    {
+      "propositionId": "lk-63abf4b5-78e6-4ec2-a5a9-90cdd85eb771",
+      "inputSha256": "3a906e38edb231dad52907eda26c345a5ef1234cd9f235df5ae479d98976dac2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived Justel page of the royal decree of 30 July 2010 shows no amendment annotations or archived versions, and art. 51 of the Act of 3 July 1978 is archived (updated to 15-06-2026); the limitation that later amendments and the interaction with art. 51 were not verified is stale. Art. 51 para. 3 of the Act sets the same three-month and two-working-day rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that Justel records no amendment of the 2010 decree and that art. 51 para. 3 of the Act contains the matching default rules."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d3e89c08df0e2067bb0d40b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3a906e38edb231dad52907eda26c345a5ef1234cd9f235df5ae479d98976dac2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree's art. 1 covers employers and blue-collar workers of PC 124 undertakings.",
+        "blind": true
+      },
+      "notes": "Art. 4 read in full; conditions and quantities match the text."
+    },
+    {
+      "propositionId": "lk-742b6ea0-c85c-451b-a551-3b5b56f56587",
+      "inputSha256": "9d7548579cfbc080e7372f375812320ee93277704d5192f090e589946410f7a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d7548579cfbc080e7372f375812320ee93277704d5192f090e589946410f7a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree's art. 1 covers employers and blue-collar workers of PC 124 undertakings.",
+        "blind": true
+      },
+      "notes": "Art. 2, third and fourth paragraphs, match; the separate same-day electronic RVA communication of art. 51 para. 1 of the Act is a different rule."
+    },
+    {
+      "propositionId": "lk-7c821843-028c-41f9-a81f-43ee4a858532",
+      "inputSha256": "c6caa01b157743d91b97da348c41adf602b000589f558ec822b711ae8f0f686d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-167348023427a3cf703009b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f684ecab8236f9d7563090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45184e3b57c06a97c47f0a82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-810522306311c6ccc674cd1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93acf1e3734afad9e035ad45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a58f6f3ea0c46bc44dc4907e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d5783cf41b932077064294",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-beea7ca68d37595900f81359",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dba39893f0091c200714ddf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e394a853d1b4101fa69f29bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e78a55482818a6a8dfe866b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9961f4647ddb527360b0167",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c6caa01b157743d91b97da348c41adf602b000589f558ec822b711ae8f0f686d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The amended royal decree of 14 November 2011 applies to all employers using arts. 49-51 of the Act of 3 July 1978, including PC 124 employers.",
+        "blind": true
+      },
+      "notes": "Amendment record; arts. 1-3, 6 and 7 of the 2012 decree and arts. 1-4 of the 2014 decree checked; dates 1 October 2012 and 23 March 2014 match the Justel annotations."
+    },
+    {
+      "propositionId": "lk-8635ea07-6f3a-409a-822e-9314a02154ac",
+      "inputSha256": "1bdde4e0f93b5662bb1dcc2b5083551e4f3569015d7b9c8ab7a1b6143c88ee4f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f433197792a43328bd0072b8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1bdde4e0f93b5662bb1dcc2b5083551e4f3569015d7b9c8ab7a1b6143c88ee4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree's art. 1 covers employers and blue-collar workers of PC 124 undertakings.",
+        "blind": true
+      },
+      "notes": "Art. 3 matches; Justel records no amendment of the 2010 decree."
+    },
+    {
+      "propositionId": "lk-91db312c-7e82-47f5-b6bf-7979e68665cc",
+      "inputSha256": "45b763798f4090599d6ba9169e919801dbbe0b73ca58e1f53cc6e1cbbb7480b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Combines three independently stated rules (worker notice, eight-week maximum, registered copy to the RVA) in one record; tolerable because the decree is expired and historical only, but the current-regime records split the same topics.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Optionally split or state the justified non-split for a historical record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14272cf856eed6cef0cd8f62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69a922011347120e4bde28aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-891ec3e063d3584d7b1b30f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9991731915a3f8bc48272048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a37ef78f49b68b4839ec08e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffb0389bcaac6c53b3b4149f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "45b763798f4090599d6ba9169e919801dbbe0b73ca58e1f53cc6e1cbbb7480b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The decree applied to PC 124 only from 1 June 1999 to 1 June 2000 and has no current effect.",
+        "blind": true
+      },
+      "notes": "Arts. 1-6 read; content, dates and expiry match."
+    },
+    {
+      "propositionId": "lk-a6280b58-3113-428d-9920-2a4757b43f3b",
+      "inputSha256": "f01a7eda446c2c9acc72769e927b68db0df9b7b78c9baa588fbbf563f93db66f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3402840c7199f4b1e01110",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f01a7eda446c2c9acc72769e927b68db0df9b7b78c9baa588fbbf563f93db66f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree's art. 1 covers employers and blue-collar workers of PC 124 undertakings.",
+        "blind": true
+      },
+      "notes": "Art. 2 first and second paragraphs and art. 5 match."
+    },
+    {
+      "propositionId": "lk-f3313f0f-9669-470b-8c32-3079d474ae23",
+      "inputSha256": "5819439582e41b3deddb55f92904b3df9e1e2931536f868fe01a32d780a7b367",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 4 of the royal decree of 14 November 2011 (rva-communications-royal-decree-2011, passage p-c2b4a63e0c2d0bf2160597fc; in force on publication, 30 November 2011, art. 6) amended art. 3 of this decree: it deleted 'by registered letter or fax to the unemployment office', replaced the RSZ number by the enterprise number, deleted the identity-card reference and the worker's postcode, and repealed the third paragraph on electronic communication. From 30 November 2011 to 30 September 2012 the method was the electronic communication of arts. 2-3 of the 2011 decree (registered letter or fax only in the listed cases). The title and conditions present the original 2011 wording as the rule for the decree's whole life.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "proposedCorrection": "Date the registered-letter/fax method, the RSZ number and the postcode to the original text (applicable from publication on 28 March 2011, ten-day rule unverified, until 29 November 2011); add that from 30 November 2011 art. 4 of the royal decree of 14 November 2011 removed them, so that communication followed arts. 2-3 of that decree (electronic, registered letter or fax only in the listed cases) until the repeal on 1 October 2012; adjust the title accordingly.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-167348023427a3cf703009b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1736148401d4666772e026de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd1c4f2e4f5d73b731d9123",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b773abc0e2296a577a06ce7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e394a853d1b4101fa69f29bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eacdd6aefb9520adadf08bc7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5819439582e41b3deddb55f92904b3df9e1e2931536f868fe01a32d780a7b367",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The decree concerned PC 124 employers but was repealed from 1 October 2012 and is historical only.",
+        "blind": true
+      },
+      "notes": "Repeal by art. 6 of the 2012 decree and replacement of the 3 May 1999 decree confirmed; the intermediate 2011 amendment is missing."
+    },
+    {
+      "propositionId": "lk-fb4a76d0-a38d-42a9-ad64-4f392a61caf1",
+      "inputSha256": "3d0feda9661932489fbb216b1dba656754d62730ac79d42842174ec2cb86b9bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b9d784ee296c1515f31e12b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29dcde44c655e801fa4cba10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b414d13ba3c8d114aa4c723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68463ed5995582570f8cc08d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720d476872879c25be56962e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5298f5f76e3e046bbf545e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aaca73633bd0c594d0a9885b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce04b1587e2c6c7ba1095a3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1b317f43f114b740cfd560b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f25afb6117ae18f7e10ebd5f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3d0feda9661932489fbb216b1dba656754d62730ac79d42842174ec2cb86b9bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The generally binding agreement applies to employers of PC 124 undertakings and their blue-collar workers.",
+        "blind": true
+      },
+      "notes": "Decree art. 1, annex arts. 1-4 and 7 read (EUR 6.00 gross, 6-day week, June 2026/2027, 1 Oct 2025 - 30 Sep 2027, repeal of 181716/CO/124); 2024 decree annex matches the stated EUR 5.35 and term. Date from which general binding effect applies is correctly left open."
+    },
+    {
+      "propositionId": "lk-fe69c734-cfe8-414c-8b1e-836d986c038c",
+      "inputSha256": "ae1c9ed540217c59f9332c56c57cc3e532e36de0929e90c3d98633a56a2015f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 39 of the ministerial decree implements only the second paragraph of art. 66 of the royal decree of 25 November 1991 (archived, updated to 14-10-2026), which lets the Minister waive effective residence; the first paragraph also requires a main residence in Belgium, which art. 39, 3 deg., does not itself waive. 'Despite foreign residence' rests on the residence fiction of art. 65(1) of Regulation 883/2004 for frontier workers from other Member States, which the record already quotes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e6"],
+          "proposedCorrection": "Cite art. 66 of the royal decree of 25 November 1991 and state that art. 39, 3 deg., waives the effective-residence condition while the main-residence condition is met for EU frontier workers through art. 65(1) of Regulation 883/2004 (as if residing in the competent State)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-982b17d48e7c0eaa396f3d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac15830d76dc2fd49eb069c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdea923da86d7c383b886656",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd5bfa3ae394f4a5c55fe2fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae1c9ed540217c59f9332c56c57cc3e532e36de0929e90c3d98633a56a2015f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies may employ frontier workers living in neighbouring Member States who are placed in temporary unemployment.",
+        "blind": true
+      },
+      "notes": "Art. 39 unchanged in the consolidation updated to 23-10-2026; Regulation 883/2004 art. 1(f) and 65(1) quotes verified; open reading on art. 65(1) applicability correctly stated as limitation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.5,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.7,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

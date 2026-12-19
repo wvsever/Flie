@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-9b3c2f71-e31c-46a9-8db7-d31a6f2c0005",
   "kind": "prohibition",
-  "title": "Self-contained refrigeration equipment GWP 150 restriction",
+  "title": "F-gas self-contained refrigeration equipment (excluding chillers) with GWP 150 or more: placing on the market prohibited from 2025",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
   "evidence": [
@@ -25,21 +25,92 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "1 januari 2025"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het in de handel brengen van de in bijlage IV vermelde producten, met inbegrip van onderdelen daarvan, en apparatuur, met een vrijstelling voor militaire apparatuur, is met ingang van de in die bijlage vastgestelde datum verboden"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van de eerste alinea is het in de handel brengen van onderdelen van producten en apparatuur die nodig zijn voor de reparatie en de service van de in bijlage IV vermelde bestaande apparatuur toegestaan, mits de reparatie of de service niet leidt tot:"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het in de eerste alinea van lid 1 bedoelde verbod geldt niet voor apparatuur waarvoor op grond van uit hoofde van Richtlijn 2009/125/EG vastgestelde eisen inzake ecologisch ontwerp is vastgesteld dat de CO2-equivalente emissies tijdens de levenscyclus ervan lager zijn dan die van equivalente apparatuur die aan die desbetreffende eisen inzake ecologisch ontwerp voldoet."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-d86417ec4d5d718aa243d0c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan de Commissie, bij wijze van uitzondering, door middel van uitvoeringshandelingen, een vrijstelling van maximaal vier jaar toestaan teneinde het in de handel brengen mogelijk te maken van de in de lijst van bijlage IV vermelde producten en apparatuur"
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-94a5840cd3e622a298e83846",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "“autonoom opererend”: een volledig in de fabriek gemaakt systeem dat in een passend geraamte of in een passende behuizing zit, in één geheel of in twee of meer delen wordt gefabriceerd en vervoerd, mogelijk afsluitkleppen bevat en waaraan ter plekke geen onderdelen die gas bevatten worden aangesloten;"
     }
   ],
   "actor": {
-    "text": "Person placing covered equipment on market",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Undertaking placing the covered equipment on the Union market (Art. 3(6): release for free circulation, first supply or making available in the Union, or own use)",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
   "action": {
-    "text": "Annex IV point 4 restricts self-contained refrigeration equipment other than chillers containing F-gases with GWP at least 150.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Art. 11(1) prohibits, from the date in Annex IV, placing on the market the products and equipment listed there, including their parts; Annex IV point 4 lists all self-contained refrigeration equipment, except chillers, containing F-gases with GWP of 150 or more.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Self-contained: a fully factory-made system in a suitable frame or enclosure, made and transported in one or more parts, possibly with shut-off valves, to which no gas-containing parts are connected on site (Art. 3(38)); chillers are excluded and covered by Annex IV point 7.",
+      "evidenceIds": ["e7", "e1"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "Where necessary to meet safety requirements at site; assess other Article 11 derogations.",
+      "text": "Unless necessary to meet safety requirements at the site ('veiligheidseisen' as defined in Art. 3(42)).",
       "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Military equipment is exempt from the Art. 11(1) prohibition.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Parts needed for the repair and service of existing Annex IV equipment may still be placed on the market, provided the repair or service does not increase the capacity of the equipment, the quantity of F-gas in it, or the GWP of the gas used (Art. 11(1), second subparagraph, points a to c).",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "The prohibition does not apply to equipment for which ecodesign requirements adopted under Directive 2009/125/EC establish lower life-cycle CO2-equivalent emissions than equivalent equipment meeting those requirements (Art. 11(2)).",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "On a substantiated request of a Member State competent authority, the Commission may exceptionally grant, by implementing act, an exemption of up to four years where alternatives are unavailable or cannot be used for technical or safety reasons, or where technically feasible and safe alternatives would entail disproportionate costs (Art. 11(5)). No exemption may be assumed without an adopted act.",
+      "evidenceIds": ["e6"]
     }
   ],
   "timing": [
@@ -50,17 +121,11 @@
   ],
   "quantities": [],
   "limitations": [
-    "Verify Annex IV equipment category, Article 11 scope and exceptions, Article 13(19) commissioning restrictions separately, and subsequent amendments.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Separate rules not stated here: the Art. 13 commissioning and servicing restrictions, Art. 12(15) safety-requirement labelling, and later amendments of Annex IV.",
+    "Related rule not stated as a claim here: Art. 11(1), last subparagraph (C2 corrigendum text, passage p-72af2cdf20072e9576b288ef), allows later supply or making available in the Union, from one year after the Annex IV date, of equipment lawfully placed on the market before that date only if it is shown that it was lawfully placed on the market before that date; equipment unlawfully placed on the market after the date may not be used, supplied or exported (re-export rules in Art. 11(1)). For point 4 that later-supply proof rule applies from 1 January 2026.",
+    "Commission implementing acts granting Art. 11(5) exemptions for Annex IV categories are not archived in the legal-sources collection (a reviewer cited Implementing Regulations (EU) 2025/33 and 2026/2486); whether such an exemption covers given equipment, and for which period, is unknown here and must be checked in the Official Journal. A reviewer reports that Implementing Regulation (EU) 2025/33 allowed certain self-contained refrigeration categories from 1 January 2025 to 30 June 2026 subject to labelling; this is unverified here because the act is not archived.",
+    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-16: stated the Art. 11(1) prohibition with the Art. 3(38) self-contained definition and the Art. 11(1)-(2) and (5) exceptions with evidence; the reported Implementing Regulation (EU) 2025/33 derogation is not archived and is flagged as unknown. Review reset because the digest changed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "ec10484f74cdc4837848468e0de6772643b6f3a8f6a74f75c76990a8646c2ce1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 11(1) and Annex IV points 3 to 7 of Regulation 2024/573 read; point 4 and its date of 1 January 2025 are quoted correctly and matter to a refrigeration installer."
-  }
+  "review": null
 }

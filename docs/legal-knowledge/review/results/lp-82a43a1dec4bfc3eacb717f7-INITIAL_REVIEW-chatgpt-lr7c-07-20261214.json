@@ -1,0 +1,462 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-82a43a1dec4bfc3eacb717f7",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-07-20261214"
+  },
+  "baseCommit": "9e49014a40d043372274f9664f10897b1a4b6374",
+  "startedAt": "2026-12-14T17:28:00Z",
+  "completedAt": "2026-12-14T17:36:35.418Z",
+  "assigned": [
+    "lk-19502389-9964-4096-aa79-87a759e5f83c",
+    "lk-2865ad83-b079-4dd2-a617-bdb2add1c791",
+    "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+    "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+    "lk-84de28ce-e750-4067-979b-662591f31b3c",
+    "lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548",
+    "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+    "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+    "lk-ed3839c4-8dd3-45a6-b4f3-534907370e31",
+    "lk-fb36561a-db60-4f6e-a37c-6223d45f0275"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-19502389-9964-4096-aa79-87a759e5f83c",
+      "inputSha256": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The §6 relaxation is conditional: category 3 fitting-out AND closure remain mandatory, other asbestos building materials require procedure A and category 3 acceptance criteria, whereas asbestos cement has the specified test waiver. The title and operative fields are incomplete, even though limitations warn of this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate §5 and §6. Add complete permit conditions, category 3 acceptance and procedure A; daily AND before every compaction covering and unpackaged waste sprinkling. Do not treat all suitable asbestos waste as §6 eligible.",
+          "evidenceIds": ["e6", "e7", "e8", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Combines two landfill acceptance regimes and multiple operational/closure duties.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into scoped propositions, preserving source and historical ID links.",
+          "evidenceIds": ["e1", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3e2f212336cc5af7e07b22e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        },
+        {
+          "passageId": "p-d19519476fa43ea7b7859d92",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        },
+        {
+          "passageId": "p-e69e5ce90cac69c18c5c68d3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        }
+      ],
+      "unreadSources": [
+        "Authentic current Gazette text and complete applicable acceptance/permit regime (art. 5.2.4.1.7 §4 and procedure A)."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained. Non-blind independent reconciliation of lr7c-opus-07-a/b; archive statements are not my attestations. No PASS or readiness change."
+    },
+    {
+      "propositionId": "lk-2865ad83-b079-4dd2-a617-bdb2add1c791",
+      "inputSha256": "f5ae213eb0d40d8ea2599ba4289995dca904068336c0675ac9ff39b7a029fd92",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Article 42 expressly commences 11 December 2026, already elapsed on assessment date; arts 2,27,38(5) amend/repeal named references. Remaining annex 4.4.1 cross-reference not resolved; no direct company obligation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Verify authentic consolidated text, annex 4.4.1 and whether annexes 2.5.1/2.5.2 remain unchanged; preserve date and link asbestos ambient standard.",
+          "evidenceIds": ["e1", "e2", "e4", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b941a2d4822eb027685c83ba",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        },
+        {
+          "passageId": "p-567b2133b12a2204ce04e989",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        },
+        {
+          "passageId": "p-373cbabf766284d31a30f363",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette decree (NUMAC 2026008291), complete current consolidation and cross-reference in annex 4.4.1."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained. Non-blind independent reconciliation of lr7c-opus-07-a/b; archive statements are not my attestations. No PASS or readiness change."
+    },
+    {
+      "propositionId": "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+      "inputSha256": "49ea35bff308a3d69cf71ac668dbdd0ebe144f8e53b90f0a6f96a4ac1b8399cf",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Archived 15-day deadline and registered notice to Federal Council are textually supported. Royal decree 25 April 2024 repeals old 2003 council laws effective 1 January 2025; the 27 March 2023 Act creates the Order. Current recipient and continuing operation of 2019 art.13 are not resolved. Do not infer repeal of art.13 or automatic substitution.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Acquire and reconcile authentic transition provisions and insurance measures. Keep deadline at latest 15 days BEFORE cancellation takes effect with date, distinguish quarterly insurer list, record historical recipient and verified successor if established.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51cb3af4b6e610df2a75dd09",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        }
+      ],
+      "unreadSources": [
+        "2023-03-27 Order of surveyors-experts Act NUMAC 2023041904; 2024-04-25 implementing decree NUMAC 2024005013; current transitional and successor-recipient provisions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained. Non-blind independent reconciliation of lr7c-opus-07-a/b; archive statements are not my attestations. No PASS or readiness change."
+    },
+    {
+      "propositionId": "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+      "inputSha256": "b7db074843dc6f25f4899ee60a1b262ec185982b0c71bd6f965bc24982d06f9b",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Three months runs from receipt of infringement report and is a prosecutor non-decision trigger, not a deadline imposed on the deciding officials; it is not 90 days.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Reclassify deadline as procedural condition; distinguish clock owner and exact receipt event.",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Other statutory alternatives are only referred to; scope is architect chapter and officials decide WHETHER to initiate procedure, not automatic fine.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Include complete art.19/2 alternative logic and architect scope; keep authority procedure outside ordinary contractor workflow.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64b3d5dff0545d8db522019b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        }
+      ],
+      "unreadSources": [
+        "Current complete 2019 act and Economic Law Code XV.60/4, full amendment history."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained. Non-blind independent reconciliation of lr7c-opus-07-a/b; archive statements are not my attestations. No PASS or readiness change."
+    },
+    {
+      "propositionId": "lk-84de28ce-e750-4067-979b-662591f31b3c",
+      "inputSha256": "b911992e4bbc44f371d3148789d26f6264b1bbfc273b7ed8e1422feb4baef16b",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Archived mandatory contract contact information names Federal Council. Old council laws repealed from 1 January 2025 under decree 25 April 2024; successor Order established by law 27 March 2023. Current correct recipient not established.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Verify official transition and current consolidated art.13; retain historical wording and only replace recipient with verified legal authority. Preserve the contract-content duty without inventing joint liability of all parties.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51cb3af4b6e610df2a75dd09",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        }
+      ],
+      "unreadSources": [
+        "2023-03-27 Act NUMAC 2023041904, 2024-04-25 decree NUMAC 2024005013 and current transition/recipient provisions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained. Non-blind independent reconciliation of lr7c-opus-07-a/b; archive statements are not my attestations. No PASS or readiness change."
+    },
+    {
+      "propositionId": "lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548",
+      "inputSha256": "6e34e3ab30a689c25098f86a7aab799ef87f127d74f5fbc5f1559ee683199576",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Headelijk gehouden is jointly AND severally liable; jointly contribute does not unambiguously convey the legal liability. No fixed contribution rate or amount is supplied by the quoted provision.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Express joint and several liability, required mission and operating costs, art.10 priced risks; include ministerial calculation context without inventing a rate or due date.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b5a14f1f0db0017e80fc5e4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        }
+      ],
+      "unreadSources": [
+        "Current consolidated act, art.10 tariff regime and ministerial/implementing measures for fund."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained. Non-blind independent reconciliation of lr7c-opus-07-a/b; archive statements are not my attestations. No PASS or readiness change."
+    },
+    {
+      "propositionId": "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+      "inputSha256": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Mini-park prohibition applies to all asbestos-containing material and is independent of the bonded-asbestos storage/sorting rule; not an exception authorising collection.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split separate storage, sorting-only and prevention duty from mini-park collection prohibition; distinguish operator from delivering contractor; no small-quantity waiver inferred.",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Bundles distinct facility conditions and duties.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Preserve separate propositions and applicability.",
+          "evidenceIds": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-370c3425fda3b2439ee83657",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        },
+        {
+          "passageId": "p-e7999b777417aa49f2cd29ca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        },
+        {
+          "passageId": "p-be1234e9a5ebb748a76f1e2c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        }
+      ],
+      "unreadSources": [
+        "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained. Non-blind independent reconciliation of lr7c-opus-07-a/b; archive statements are not my attestations. No PASS or readiness change."
+    },
+    {
+      "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+      "inputSha256": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/2",
+          "explanation": "Extraction labels the annex under unrelated art.5.32.7bis; values appear in annex table, not that article.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Repair source segmentation and anchor; verify original visual table and exact units.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "500 guide and 1000 limit annual means both use 24h or 48h sampling; 5000 maximum 24h mean. Fibre length >5 micrometre, diameter <3 micrometre, strict endpoints excluded; reference volume 293 K, 101.3 kPa. Equivalent methods require conversion of values where applicable. These are ambient, not workplace limits.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate guide/annual limit/24h limit; add equivalent-method conversion and applicable geographical context, link amendment proposition; never present as workplace safety threshold.",
+          "evidenceIds": ["e1", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ddf005a2d77a379d1bc69f7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        }
+      ],
+      "unreadSources": [
+        "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained. Non-blind independent reconciliation of lr7c-opus-07-a/b; archive statements are not my attestations. No PASS or readiness change."
+    },
+    {
+      "propositionId": "lk-ed3839c4-8dd3-45a6-b4f3-534907370e31",
+      "inputSha256": "e34b920f52373c529c4fdbbfd90ad9ebe6f6a0cbfd0d497c991e0741e7dca548",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The quoted ceiling is already accurately present in quantities: amount <= criminal fine maximum for established infringement PLUS statutory surcharges. It is discretionary, not automatic; King determines payment and collection methods.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Retain ceiling and inclusive equality; document implementing provisions and actor scope. No invented fixed euro amount or rate.",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13ad20cbb7c05652c4593104",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        }
+      ],
+      "unreadSources": [
+        "Current consolidated 2019 act, Economic Law Code XV.61 and applicable surcharge/payment implementation."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained. Non-blind independent reconciliation of lr7c-opus-07-a/b; archive statements are not my attestations. No PASS or readiness change."
+    },
+    {
+      "propositionId": "lk-fb36561a-db60-4f6e-a37c-6223d45f0275",
+      "inputSha256": "d10757beb1191a07b240c08fcba61191d1f08f91fca7cc6085b494a83c2efa8d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Literal bands 1-5 inclusive EUR10k/year, 6-25 EUR50k, 26-262 EUR100k; 0 unaddressed. Strict below EUR4/m2 for site activates manager discretion to request particular EUR4/m2; equality is not below. Replenishment within 30 days from draw, tacit annual renewal. Municipality count change does not rewrite statutory text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Preserve literal bands, distinguish site area definition and authority discretion, annual proof and 30-day trigger. Verify municipal mergers without altering 262 absent amendment; obtain 2009 decree and separate §1 site guarantee including emergency exception.",
+          "evidenceIds": ["e1", "e2", "e6", "e7", "e11", "e12", "e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Bundles annual evidence, replenishment, municipality-based amount, additional guarantee discretion and renewal.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into linked scoped propositions; retain distinction between utility and ordinary contractor.",
+          "evidenceIds": ["e1", "e6", "e7", "e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b813fd5b9b3d9befe825903",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        },
+        {
+          "passageId": "p-79af082e491e321ae334be26",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        },
+        {
+          "passageId": "p-8b1f74bf98c2b0089274eb18",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        },
+        {
+          "passageId": "p-b91bdcdd744c87fab167c66b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        },
+        {
+          "passageId": "p-0e6386bf43d20f66067e2ac8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        },
+        {
+          "passageId": "p-2bc894f3cfd2e49679c40cce",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        },
+        {
+          "passageId": "p-ec7fee2b29c314e6d8eb0a88",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation."
+        }
+      ],
+      "unreadSources": [
+        "Underlying Walloon 30 April 2009 decree, current amendment/municipal merger context and current force."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained. Non-blind independent reconciliation of lr7c-opus-07-a/b; archive statements are not my attestations. No PASS or readiness change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9e49014a40d043372274f9664f10897b1a4b6374",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9e49014a40d043372274f9664f10897b1a4b6374",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.2
+    }
+  ],
+  "notes": "LR7C-07 only; exact ten original package lp-f1999201a6d2c511104c2609 members under remote scope. Non-blind reconciliation after reading both archived Opus assessments. All archived/current digests matched; structural checks passed; duplicate scan zero pairs, one bucket skipped; uniqueness remains unknown. Evidence/force gaps explicitly retained. External checks: https://www.ejustice.just.fgov.be/eli/loi/2019/05/09/2019013002/justel ; https://www.ejustice.just.fgov.be/eli/arrete/2024/04/25/2024005013/justel ; https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=fr&numac_search=2023041904 ; https://wallex.wallonie.be/eli/arrete/2015/07/16/2015203921 ; https://codex.vlaanderen.be/zoeken/Document.aspx?DID=1042471&param=inhoud . No claim of full authentic current source closure."
+}

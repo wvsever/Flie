@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "baseCommit": "987ad5b2897aca43aa2312251104ed932557e71b",
+  "startedAt": "2026-12-14T12:24:00Z",
+  "completedAt": "2026-12-14T14:55:30Z",
+  "packageId": "lp-4452dcfb12bd6ac30c68e705",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-008-20261212-b"
+  },
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-8c5759b1-38da-4ea6-81af-7102d452b20e",
+    "lk-d2809d90-b58f-4ba2-93de-0c2875f7a850"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8c5759b1-38da-4ea6-81af-7102d452b20e",
+      "inputSha256": "1fa5cadacb0374b6236778e37a6541ada9094adea5b543dccc0dadcf9777c692",
+      "outputSha256": "34bce75b196c66640f3b49540200857df004e1bde7ef026e8b657af27feefb62",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0/evidenceIds",
+          "explanation": "Condition previously referenced the general derogation lead-in but not the specific construction-textile limb.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Bind both paragraph 3 lead-in and point (d) evidence to the condition.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e4b6e673b317d4aebb66fb7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d2809d90-b58f-4ba2-93de-0c2875f7a850",
+      "inputSha256": "622c92d945f6b2b1a353ea4351b57ff7600f979494ab58940aa83c5eee4cc040",
+      "outputSha256": "25eaeb29313ec164a676bc3ac72935f4e40019e2ec553c75f8e043cf5fcca578",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Paragraph 2 manufacturing exception was omitted from the structured record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added exact quotation and structured exception; ordinary installation remains outside the manufacturing derogation.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Only two test adaptations were captured; missing frequency, humidity, suitable method and loading documentation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added all statutory test adaptations and 2.12 mg/m³ equivalent, with exact evidence. The referenced technical specification itself is not claimed to have been retrieved.",
+          "resolutionEvidence": ["e2", "e3", "e5", "e6", "e7", "e8", "e9", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1caf7eecb6d46ad9688eff62",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full CEN/TS 16516 technical specification not retrieved; all six statutory modifications read and represented."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "SCHEMA",
+      "command": "Remote validate.proposition fr-1265299c-9b82-4c0e-b3d2-8e536bb579cb",
+      "result": "PASS",
+      "detail": "2/2 candidates passed schema, evidence and graph on de478217; claimed inputs verified unchanged on 987ad5b."
+    },
+    {
+      "kind": "OTHER",
+      "command": "Remote validate.history fr-1ae96513-7cf8-4aeb-9715-00b2fb8d95c9",
+      "result": "PASS",
+      "detail": "2/2 inline history validations passed, publication guard remains required."
+    }
+  ],
+  "notes": "Implementation of previous review findings. Uses exactly the already validated candidate JSON; no self-review or final approval. Archived complete entries previously read and official amendment instruments checked."
+}

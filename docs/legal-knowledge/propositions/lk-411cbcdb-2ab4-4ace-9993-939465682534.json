@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-411cbcdb-2ab4-4ace-9993-939465682534",
   "kind": "reference",
-  "title": "Ministerial decree of 26 June 2025 on energy-premium technical requirements, art. 4: the ventilation provisions of Energy Decree art. 6.4.1/1/4, § 2, fourth subparagraph must meet the minimum ventilation provisions of part IX.2 of annex 18/4 to the ministerial decree of 28 December 2018, as shown by the residential energy performance certificate",
+  "title": "Historical/saved technical condition under ministerial decree of 26 June 2025 art. 4: EPC-label premium ventilation, for applications under the preserved 2025 technical regime",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
   "evidence": [
@@ -65,11 +65,51 @@
       "versionStart": "2026-01-01",
       "versionEnd": "",
       "quote": "De premies waarop de aanvraagprocedure uit dit artikel, zoals van kracht op 1 januari 2025, van toepassing is, kunnen worden aangevraagd tot en met 30 juni 2026."
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+      "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+      "versionId": "1539781",
+      "versionStart": "2026-03-01",
+      "versionEnd": "",
+      "quote": "Het ministerieel besluit van 26 juni 2025 tot vaststelling van de nadere regels en technische vereisten, vermeld in artikels 6.4.1/1, 6.4.1/1/1, 6.4.1/5, 6.4.1/1/4 en 6.4.1/5/1 van het Energiebesluit van 19 november 2010 wordt opgeheven.",
+      "id": "e7"
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+      "passageId": "p-785b981678b3fbf508619d1c",
+      "versionId": "1539782",
+      "versionStart": "2026-03-01",
+      "versionEnd": "",
+      "quote": "blijven van toepassing op de premie-aanvragen die zijn aangevraagd voor 1 maart 2026.",
+      "id": "e8"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-c7dbdbb58b2a29136d983994",
+      "versionId": "1536101",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Voor de labelpremies die zijn geactiveerd vóór 1 januari 2025,",
+      "id": "e9"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-c7dbdbb58b2a29136d983994",
+      "versionId": "1536101",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "en niet later dan 30 juni 2030.",
+      "id": "e10"
     }
   ],
   "actor": {
-    "text": "Premium applicant and the contractor installing ventilation provisions.",
-    "evidenceIds": ["e1"]
+    "text": "Applicant claiming the higher EPC-label renovation-premium amount with ventilation, under the applicable preserved technical regime; this is not a general installation duty on contractors.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e8"]
   },
   "action": {
     "text": "Ventilation provisions meet part IX.2 of annex 18/4 to the ministerial decree of 28 December 2018.",
@@ -85,11 +125,24 @@
       "evidenceIds": ["e3", "e4", "e5"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Major energy renovations always use the amounts without ventilation provisions in the cited January 2026 enabling provision.",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "timing": [
     {
-      "text": "Premiums under the application procedure as in force on 1 January 2025 can be requested until 30 June 2026 (Energy Order art. 6.4.1/1/4, § 5).",
-      "evidenceIds": ["e6"]
+      "text": "The 26 June 2025 decree was repealed with effect from 1 March 2026; its provisions continue for applications made before 1 March 2026. Do not apply this record as the general current technical rule.",
+      "evidenceIds": ["e7", "e8"]
+    },
+    {
+      "text": "Separate procedural cutoff: art. 6.4.1/1/4 §5 allows applications under the procedure in force on 1 January 2025 through 30 June 2026. This is not a saving of the 2025 ministerial technical regime beyond its own transition.",
+      "evidenceIds": ["e6", "e8"]
+    },
+    {
+      "text": "Pre-2025 activation has a separately grandfathered procedure under art. 12.3.39, with its own relative deadline and outer date of 30 June 2030; the applicable historical technical version must be separately established.",
+      "evidenceIds": ["e9", "e10"]
     }
   ],
   "quantities": [],
@@ -97,7 +150,8 @@
     "Archived Belgian Official Gazette text of the ministerial decree of 26 June 2025 (SHA-256 c4f09bd4…), in force 1 July 2025 (art. 8); later amendments were not checked. The underlying premium articles 6.4.1/1, 6.4.1/1/1, 6.4.1/5 and 6.4.1/5/1 of the Energy Decree of 19 November 2010 (premium amounts, Rd or U minimums, who may apply, application deadlines) are not in this source and were not verified.",
     "The decree of 26 June 2025 is repealed from 1 March 2026 by art. 7 of the ministerial decree of 25 February 2026 (archived as mvp-technical-ministerial-decree-2026, passage p-5a4c2e1b8e259c7b110d8d88), and art. 8 of that decree (p-785b981678b3fbf508619d1c) keeps the 2025 rules only for premium applications made before 1 March 2026; arts. 6.4.1/5 and 6.4.1/5/1 of the archived Energy Order (version from 1 January 2026) also say those premiums can be applied for until 28 February 2026 at the latest. The rules quoted here therefore govern applications made from 1 July 2025 to 28 February 2026; later applications follow the 2026 decree.",
     "Energy Order art. 6.4.1/1/4 is archived (flemish-energy-decree-2010) and quoted as context: it is the renovation premium for an improved EPC label paid by the electricity distribution system operator. In its archived version from 1 January 2026 the minister's power on ventilation provisions is the sixth subparagraph of § 2 and the fourth is the rule on major energy renovations; the ministerial decree of 25 February 2026 (mvp-technical-ministerial-decree-2026, art. 4, passage p-ea710ca3a7ed2eac07b4f4c3) repeats this rule with a reference to the sixth subparagraph, so the 'fourth subparagraph' of the 2025 text reflects the earlier numbering. § 5 of the article (passage p-dd23119c…, quoted) says premiums under the application procedure in force on 1 January 2025 can be requested until 30 June 2026. Annex 18/4, part IX.2, is not acquired in the archived 2018 decree and was not read.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "Historical applicability is structured, not a claim that the 2025 technical text governs all grandfathered cases. The successor reference is lk-7f7fa54b-d6a5-4eed-bb5b-66de31e49c13; formal lifecycle/relationship migration and exact annex versions still need the factory improvement plan. No executable rule."
   ],
   "secondOpinions": [
     {

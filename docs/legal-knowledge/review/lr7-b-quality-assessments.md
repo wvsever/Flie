@@ -36,4 +36,4 @@ Follow-up hardening: require direct dependency binding in the linked review resu
 4. Calculate the immutable file name with `PYTHONPATH=scripts python3 -c 'import json,sys; from legalfactory.quality import assessment_id; print(assessment_id(json.load(open(sys.argv[1]))))' candidate.json`. Append the file to the assessment directory, never overwrite a previous assessment. Run the projection and inspect invalid/stale/conflict diagnostics. Distinct scopes are not a global legal conclusion. Publish independent assessments and their evidence; formal status and readiness change only through the original review process.
 5. LR7-D corrects verified findings through the existing improvement and final-review flow, creating new digest-bound assessments as required. Historical files remain immutable.
 
-Remote publication and retrieval-filter enforcement are separate LR7-F/E work; these sidecars do not grant any new retrieval mode.
+Remote publication and retrieval-filter enforcement are separate LR7-F/E work ([implemented 14 December 2026](lr7-e-retrieval.md)); these sidecars do not grant any new retrieval mode.

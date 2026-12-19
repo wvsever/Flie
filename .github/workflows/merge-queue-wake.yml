@@ -1,0 +1,96 @@
+name: Flie merge queue wake-up
+
+# Wakes the merge queue as soon as a person or agent enqueues, withdraws or readies a pull request. GitHub's
+# five-minute schedule is best effort (it skipped hours on 13 and 14 December 2026) and labels start no queue run
+# by themselves, so a PR labelled queue:ready could wait from minutes to hours before its first sweep.
+#
+# It listens to pull_request, not pull_request_target: on 14 December 2026 every pull_request_target run of this file
+# ended in startup_failure without creating a job (runs 49260352441, 49260358265, 49260392963). A pull_request run
+# takes this file from the PR's merge ref, which holds main's copy unless the PR changes it. The job checks out
+# nothing, reads no pull-request content and holds no secret: it only dispatches the trusted merge-queue.yml on
+# main, which re-reads the whole durable queue itself. Fork PRs are skipped (their token is read-only).
+# Labels written by the queue (workflow token) start no workflow.
+on:
+  pull_request:
+    types: [labeled, unlabeled, ready_for_review, converted_to_draft, reopened, synchronize]
+  pull_request_review:
+    types: [submitted, dismissed]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  wake:
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository) ||
+      (github.event_name == 'pull_request_review' && github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'queue:ready') &&
+      github.event.pull_request.draft == false) ||
+      (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository && (
+        ((github.event.action == 'labeled' || github.event.action == 'unlabeled') &&
+          (github.event.label.name == 'queue:ready' || ((github.event.label.name == 'queue:priority' ||
+            (github.event.action == 'unlabeled' && github.event.label.name == 'queue:blocked')) &&
+            contains(github.event.pull_request.labels.*.name, 'queue:ready')))) ||
+        ((github.event.action == 'ready_for_review' || github.event.action == 'converted_to_draft' ||
+          github.event.action == 'reopened' || github.event.action == 'synchronize') &&
+          contains(github.event.pull_request.labels.*.name, 'queue:ready'))))
+    # Only relevant jobs enter this group; keep the active router running. A
+    # replacement pending router re-reads the whole durable queue.
+    concurrency:
+      group: flie-merge-queue-wake
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      actions: write
+      pull-requests: read
+    steps:
+      - name: Dispatch a merge-queue sweep on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          CI_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          CI_HEAD: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          # Never trust a stale cached event: read queue membership from GitHub.
+          # An unrelated CI completion must not start a worker when there is no work.
+          if [[ "$EVENT" == workflow_run ]]; then
+            if members=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main&per_page=100" --jq '.[] | select((.draft == false and any(.labels[]; .name == "queue:ready")) or (.head.ref | startswith("merge-queue/group/"))) | [.head.ref, .head.sha] | @tsv'); then
+              if [[ -z "$members" ]]; then
+                echo "No queued PR or integration group."
+                exit 0
+              fi
+              # Ignore unrelated or superseded source CI. Main completion still
+              # wakes a nonempty queue; incomplete event data fails open.
+              if [[ -n "$CI_BRANCH" && "$CI_BRANCH" != main && "$CI_HEAD" =~ ^[0-9a-f]{40}$ ]]; then
+                matched=false
+                complete=true
+                while IFS=$'\t' read -r branch sha; do
+                  if [[ -z "$branch" || ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+                    complete=false
+                  elif [[ "$branch" == "$CI_BRANCH" && "$sha" == "$CI_HEAD" ]]; then
+                    matched=true
+                  fi
+                done <<<"$members"
+                if [[ "$complete" == true && "$matched" == false ]]; then
+                  echo "CI completion is not for a current queued head."
+                  exit 0
+                fi
+              fi
+            fi
+          fi
+          # One durable pending successor is enough even while the worker is active.
+          # Do not suppress solely because a worker is running: it may be about to exit.
+          # On a failed read, dispatch conservatively; the queue's concurrency is still the fence.
+          if runs=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/merge-queue.yml/runs?per_page=100"); then
+            if jq -e 'any(.workflow_runs[]; .status == "queued" or .status == "pending" or .status == "requested" or .status == "waiting")' <<<"$runs" >/dev/null; then
+              echo "Coalesced wake-up into existing queued worker."
+              exit 0
+            fi
+          fi
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/merge-queue.yml/dispatches" -f ref=main

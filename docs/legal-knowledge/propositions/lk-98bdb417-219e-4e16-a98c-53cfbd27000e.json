@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-98bdb417-219e-4e16-a98c-53cfbd27000e",
+  "kind": "threshold",
+  "title": "Parking box area and ventilation requirements",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2f34daf29b79eeea15044877",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De oppervlakte van een parkeerbox is beperkt tot maximaal twee parkeerplaatsen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2f34daf29b79eeea15044877",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Elke parkeerbox moet uitgerust zijn met twee verluchtingsopeningen:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2f34daf29b79eeea15044877",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bovenaan, met een oppervlakte van minstens 500 cm2 en een hoogte van minstens 15 cm;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2f34daf29b79eeea15044877",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- de andere onderaan, met een oppervlakte van minstens 200 cm2."
+    },
+    {
+      "id": "e5",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2f34daf29b79eeea15044877",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verluchtingsopeningen verbinden elke parkeerbox rechtstreeks met een circulatieweg van de parking."
+    }
+  ],
+  "actor": {
+    "text": "Parking box designer",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+  },
+  "action": {
+    "text": "Limit box area to at most two parking spaces. Provide two ventilation openings, one above of at least 500 cm2 and 15 cm high and one below of at least 200 cm2, both connecting directly to a parking circulation route.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Dutch consolidated Royal Decree. Confirm applicable annex, classification, permit date, exclusions, referenced tables, standards and fire authority interpretation. Missing figures require authentic publication. Not a design certificate.",
+    "LR5 improvement 2026-12-16: split into lk-8dc96bfd-17e5-4667-9bb2-f63d346f18b0 (parking box limited to two parking places) and lk-e5847c6e-4c02-4fb3-ad0b-2eeca2d0accd (two ventilation openings); both successors state the chapter scope of annex 7 point 3.2, the art. 1 scope and the 1 July 2022 insertion of chapter 3. Use the successors, not this record.",
+    "Proposed research; independent full-context review and applicability verification remain pending. Empty claim arrays are not proof that no conditions or exceptions exist."
+  ],
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two independently amendable requirements of annex 7 point 3.6.2 (the parking-box size limit and the two ventilation openings); two blind Opus initial reviews (run-lr5-opus-w11-41e4-a and -b, package lp-41e47743ede97b41b0fdd216) recommended a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-8dc96bfd-17e5-4667-9bb2-f63d346f18b0",
+      "lk-e5847c6e-4c02-4fb3-ad0b-2eeca2d0accd"
+    ]
+  }
+}

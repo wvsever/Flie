@@ -1,0 +1,690 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b4401bb4a45eb7ba6ecf55e0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-b440-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cee53d3e4ff45f04bc00b57f59bd9e1531e50663",
+  "startedAt": "2026-12-16T06:10:41Z",
+  "completedAt": "2026-12-16T06:25:56Z",
+  "assigned": [
+    "lk-0faa9958-ab8f-4b8a-87b9-e38424403c71",
+    "lk-22ee3c05-a395-4cff-b881-735c7c51d416",
+    "lk-2af511a5-e3dc-45ce-8dbb-9287b3f00319",
+    "lk-4e4f2021-b636-4185-85aa-66294586b02f",
+    "lk-c519893b-b944-4256-9149-e4e7bdd47a1c",
+    "lk-cb021da8-9626-4c37-bd24-00a2e51e8e4c",
+    "lk-f3149e24-c99e-44a9-b77e-5fec74f373c2"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned records or the 27 successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w11/stage-imp/run-lr5-opus-w11-b440-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  },
+  "items": [
+    {
+      "propositionId": "lk-0faa9958-ab8f-4b8a-87b9-e38424403c71",
+      "inputSha256": "13e54d0b117a35d71e59ae80f2ce7083d7183bdc780495271b75068169129d25",
+      "outputSha256": "b1230c252a5e50c91052c67be5dd4b05fd36e9a5fa8339b958630b5337c8cb1f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles at least five independently operable rules of art. 70 with different actors and triggers: (a) the authority's duty to state the required recognition in the notice or contract documents (§1 first para); (b) the content of the request or tender (§1 second para, 1°-3°) with the authority's duty to inform the Recognition Commission; (c) the authority's option to select on recognition alone in an open or simplified negotiated procedure with prior publication (§1 last para); (d) the ESPD regime for recognised, unrecognised and other-Member-State operators (§§2-4) including the duty of the competent federal service and the authority to pass on evidence; (e) the derogation for works below the European threshold and listed negotiated cases. The probe requires a separate record per distinct actor/trigger/consequence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e6", "e7", "e8", "e9", "e10", "e11", "e12"],
+          "proposedCorrection": "Retain this composite as SPLIT and create successors: (1) authority states required recognition; (2) tender/request states how recognition is met (1°-3°, with Commission notification); (3) authority may select on recognition alone (open / simplified negotiated with prior publication); (4) ESPD content for recognised, foreign-certified and unrecognised operators (§§2-4, including §4 not covered now); (5) no ESPD below the European works threshold or in the listed art. 42 cases, information passed to the authority.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified art. 70 §§ 1-4 in the consolidated decree (no amendment marker): split into one record per rule: authority states the required recognition (lk-9a2b7acb-8f63-4eb1-8631-25f7b4976a55), content of the request or tender 1° to 3° (lk-72f4d3a8-20c2-4859-b312-12fda5cb000c), immediate notice to the Recognition Commission (lk-9bb7ba6d-8687-46f9-90a3-e76582be2047), selection on recognition alone in the open or simplified negotiated procedure (lk-f3d21807-9795-4704-8d1d-22dfba30e6fc), and the ESPD rules of § 2 (recognised), § 3 (unrecognised) and § 4 (other Member State), each with its own derogation for the listed negotiated cases and works below the European threshold (lk-80460c59-1120-48e5-9fd4-4690604e21ac, lk-15f46cb5-db53-45bc-b38f-f2247f6c0d07, lk-b778b998-0a55-49f5-9969-d45ecfe24597). Each successor states the art. 4 § 1 scope, the art. 4 § 3 low-value exclusion, the art. 93 second-paragraph exception and commencement (arts. 131 and 133).",
+          "resolutionEvidence": [
+            "p-32a6f7741d143511f5869b2f",
+            "p-75eaaf94e46e3ca9e5eb684e",
+            "p-65ebdaf484d626a18e1ae296",
+            "p-9f3d2d98d91bc5050790b0f1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f2] Art. 4 § 3 of the decree makes only arts. 6, 7 and 124 applicable to contracts of limited value (Act art. 92, below EUR 30,000), so art. 70 does not apply to them; the scope note mentions only title 2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to the scope limitation that art. 70 does not apply to contracts of limited value (art. 4 § 3 of the decree; art. 92 of the Act).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 4 § 3 ('alleen de artikelen 6, 7 en 124') and Act art. 92 (below EUR 30,000): every successor has the low-value exclusion as an exception with quotes.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f3] § 4 (holders of a certificate or official list in another Member State may refer to a web address or attach a copy for ESPD parts III-V, and must deliver it with the ESPD if the authority has no online access) is not reflected although the foreign-certificate route is in the record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Cover § 4 in the ESPD successor record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 70 § 4 (three paragraphs): now its own successor lk-b778b998-0a55-49f5-9969-d45ecfe24597 (reference to web address or copy, delivery with the ESPD without online access, forwarding to the federal service, derogation).",
+          "resolutionEvidence": ["p-32a6f7741d143511f5869b2f"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record bundles at least four independently operable rules with different actors and triggers: the authority's duty to state the required recognition in the notice (art. 70 § 1, first paragraph); the candidate's or tenderer's statement of recognition, foreign certificate or reliance on art. 3, first paragraph, 2° of the 1991 Act with the authority's duty to inform the Recognition Commission (§ 1, second paragraph); the authority's option to select on recognition alone in open and simplified negotiated procedures (§ 1, third paragraph); and the ESPD regime for recognised, foreign-certified and unrecognised contractors including the below-threshold derogation (§§ 2-4).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e6", "e7", "e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Split into separate records: (1) authority states required recognition in notice or contract documents; (2) tender or request states recognition, foreign certificate with equivalence evidence, or reliance on art. 3, first paragraph, 2° (authority informs the Commission); (3) authority may select on recognition alone in open/simplified negotiated procedures; (4) ESPD treatment of recognised, EU-certified (§ 4, currently omitted) and unrecognised contractors with the below-threshold and listed negotiated-procedure derogation. Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same verification as Opus a f1: split into lk-9a2b7acb-8f63-4eb1-8631-25f7b4976a55, lk-72f4d3a8-20c2-4859-b312-12fda5cb000c, lk-9bb7ba6d-8687-46f9-90a3-e76582be2047, lk-f3d21807-9795-4704-8d1d-22dfba30e6fc, lk-80460c59-1120-48e5-9fd4-4690604e21ac, lk-15f46cb5-db53-45bc-b38f-f2247f6c0d07, lk-b778b998-0a55-49f5-9969-d45ecfe24597; § 4, which the original omitted, is lk-b778b998-0a55-49f5-9969-d45ecfe24597.",
+          "resolutionEvidence": ["p-32a6f7741d143511f5869b2f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32a6f7741d143511f5869b2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74dae1394d56495c60025c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ebdaf484d626a18e1ae296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 17 June 2016, art. 42 (listed negotiated cases): not read; numbering in the decree damaged",
+        "Royal decree of 26 September 1991 (recognition classes and amounts): not re-read for this improvement",
+        "Commission Implementing Regulation (EU) 2016/7 (ESPD model): not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-9a2b7acb-8f63-4eb1-8631-25f7b4976a55, lk-72f4d3a8-20c2-4859-b312-12fda5cb000c, lk-9bb7ba6d-8687-46f9-90a3-e76582be2047, lk-f3d21807-9795-4704-8d1d-22dfba30e6fc, lk-80460c59-1120-48e5-9fd4-4690604e21ac, lk-15f46cb5-db53-45bc-b38f-f2247f6c0d07, lk-b778b998-0a55-49f5-9969-d45ecfe24597; lifecycle SPLIT, schemaVersion 1.2.0, original text kept with a dated limitation; formal review set to null. Successor digests: lk-9a2b7acb-8f63-4eb1-8631-25f7b4976a55 f6548e8c96c465b5ed161b48805f85e72bf25874229778d90998ab190cbd0eb0; lk-72f4d3a8-20c2-4859-b312-12fda5cb000c b5ea43700238dcb74ce50fefba251513a8a1569c12a2387ba5e79fd088f686a0; lk-9bb7ba6d-8687-46f9-90a3-e76582be2047 ef2dc78ecae9d827c1e1e63b35e4f16977df968b54f69045ae632160764f5419; lk-f3d21807-9795-4704-8d1d-22dfba30e6fc 1943fd9f5ce9278c1c01fb8a9ea1037b1c70ab335cf19d9bd5ae2fa32ac02fd2; lk-80460c59-1120-48e5-9fd4-4690604e21ac 3d6c70bf4a31f85c37fe2f294e978d8bf9832316cd4f601290a734e40cf27264; lk-15f46cb5-db53-45bc-b38f-f2247f6c0d07 cb464647cf15a163fa9ed148bd226c07e099e0e33503ddb4d04e3bf134c23e16; lk-b778b998-0a55-49f5-9969-d45ecfe24597 3d9ea5f12747f7dd50ca10c4517dfb540fc72ff1a6a9965d6a6bc375a632fa4a.",
+      "successorIds": [
+        "lk-9a2b7acb-8f63-4eb1-8631-25f7b4976a55",
+        "lk-72f4d3a8-20c2-4859-b312-12fda5cb000c",
+        "lk-9bb7ba6d-8687-46f9-90a3-e76582be2047",
+        "lk-f3d21807-9795-4704-8d1d-22dfba30e6fc",
+        "lk-80460c59-1120-48e5-9fd4-4690604e21ac",
+        "lk-15f46cb5-db53-45bc-b38f-f2247f6c0d07",
+        "lk-b778b998-0a55-49f5-9969-d45ecfe24597"
+      ]
+    },
+    {
+      "propositionId": "lk-22ee3c05-a395-4cff-b881-735c7c51d416",
+      "inputSha256": "4d37c35df8c4ec2c42ef6f6fc5643ef69f8e2ad40543178e64c0a9cde0e0dd73",
+      "outputSha256": "2c3730ab1d3df87b01052f83d108fdfbf48a33127fa0b943088613851b4b2406",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines the European threshold amounts of art. 11 (amended every two years by ministerial decree; current amounts from MB 5 January 2026, in force 1 January 2026) with the method for estimating contract value of art. 7 (§§1, 3, 4, 7) and the anti-splitting rule. These are independently amendable provisions with different functions (amount table versus calculation method), so a threshold update would force re-review of the stable estimation rules and vice versa.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6", "e7", "e12", "e13", "e14"],
+          "proposedCorrection": "Retain as SPLIT: (1) threshold record (art. 11, amounts from 1 January 2026, ministerial adjustment); (2) estimated-value calculation (art. 7 §§1, 4, 7: total excl. VAT, elements included, works supplies made available, moment of validity); (3) prohibition on choosing a method or splitting to evade the publication rules (art. 7 §3).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified art. 11 (amounts with Justel markers, current amounts by MB 2026-01-05/02 in force 1 January 2026) and art. 7 in full (no amendment marker): split into the threshold record lk-fb83e89c-05a5-43c2-9c8f-f19a6bbcc42a, the calculation method (art. 7 §§ 1, 2, 4, 5, 7) lk-ebbbafff-933a-48b1-b9c5-c769b1c4c07b and the § 3 prohibition lk-fe3ad145-6163-4562-bb80-b00b095c2617. The successors also state that art. 7 applies to low-value contracts (art. 4 § 3 lists it) while art. 11 does not.",
+          "resolutionEvidence": [
+            "p-120d471b3cebf79da3a0886b",
+            "p-64b290fc0c62084df8fa8a67",
+            "p-75eaaf94e46e3ca9e5eb684e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Art. 12 allows lots individually below EUR 1,000,000 (works) to be published only at Belgian level, provided their aggregate value does not exceed 20 percent of all lots, even where the total reaches the art. 11 threshold. The record presents the threshold comparison as decisive without this derogation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. 12 as an exception in the threshold successor record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 12: the lot derogation (lots below EUR 1,000,000 for works, EUR 80,000 for supplies and services, aggregate at most 20 percent; Belgian publication then applies) is an exception in lk-fb83e89c-05a5-43c2-9c8f-f19a6bbcc42a.",
+          "resolutionEvidence": ["p-e5ff6f4b4a29974ea3f5b215"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record combines the European threshold amounts of art. 11 (amended every two years by ministerial decree) with the estimation method and anti-splitting prohibition of art. 7 (stable royal-decree text, actor the contracting authority). These are independently amendable rules: the threshold amounts will change on the next EU revision while the estimation rules will not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e7", "e14"],
+          "proposedCorrection": "Split into (1) the art. 11 European threshold amounts with their effective date and ministerial adjustment, and (2) the art. 7 estimation rules (elements counted, works including authority-supplied supplies and services, validity moment, no splitting or method choice to avoid publication rules). Link (2) to (1).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same verification as Opus a f1: split into lk-fb83e89c-05a5-43c2-9c8f-f19a6bbcc42a, lk-ebbbafff-933a-48b1-b9c5-c769b1c4c07b, lk-fe3ad145-6163-4562-bb80-b00b095c2617; the calculation and splitting records point to the threshold record in limitations.",
+          "resolutionEvidence": ["p-120d471b3cebf79da3a0886b", "p-64b290fc0c62084df8fa8a67"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] The action states that comparing the estimated value with the European threshold decides whether European publication applies, but art. 12 of the same decree (neighbouring passage p-e5ff6f4b4a29974ea3f5b215) lets the authority derogate from European publication for lots below EUR 1,000,000 (works) or EUR 80,000 (supplies and services) as long as their aggregate does not exceed 20 % of the total value of all lots; Belgian publication then applies to those lots. This derogation directly changes the consequence for lotted works contracts, which are common in construction. Art. 7 § 2 (operational units) is also omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add an exception citing art. 12: for contracts at or above the threshold divided into lots, the authority may apply Belgian instead of European publication to lots below EUR 1,000,000 for works (EUR 80,000 for supplies and services) whose aggregate value does not exceed 20 % of all lots.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 12 (exception now in lk-fb83e89c-05a5-43c2-9c8f-f19a6bbcc42a) and art. 7 § 2 (operational units, now a condition of lk-ebbbafff-933a-48b1-b9c5-c769b1c4c07b).",
+          "resolutionEvidence": ["p-e5ff6f4b4a29974ea3f5b215", "p-64b290fc0c62084df8fa8a67"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-120d471b3cebf79da3a0886b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5ff6f4b4a29974ea3f5b215",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64b290fc0c62084df8fa8a67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex 2 of the decree (federal authorities) and the EU delegated regulation behind the 2026 amounts: not read",
+        "Ministerial decrees of 13 December 2023 and earlier: not archived; earlier amounts unknown"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-fb83e89c-05a5-43c2-9c8f-f19a6bbcc42a, lk-ebbbafff-933a-48b1-b9c5-c769b1c4c07b, lk-fe3ad145-6163-4562-bb80-b00b095c2617; lifecycle SPLIT, schemaVersion 1.2.0, original text kept with a dated limitation; formal review set to null. Successor digests: lk-fb83e89c-05a5-43c2-9c8f-f19a6bbcc42a 7c9c046fa5a03f72d0eace26993a8df73ffbc9d622858c2d4bb5358194322783; lk-ebbbafff-933a-48b1-b9c5-c769b1c4c07b dfe286abb1c86a8ac9972141c05e699a4e4fc6e3544bea7eac0f8f409727237f; lk-fe3ad145-6163-4562-bb80-b00b095c2617 72fb02502c7780945ce9d384925f2fa60e73ab352e6c1cc464afe22d4cd15d08.",
+      "successorIds": [
+        "lk-fb83e89c-05a5-43c2-9c8f-f19a6bbcc42a",
+        "lk-ebbbafff-933a-48b1-b9c5-c769b1c4c07b",
+        "lk-fe3ad145-6163-4562-bb80-b00b095c2617"
+      ]
+    },
+    {
+      "propositionId": "lk-2af511a5-e3dc-45ce-8dbb-9287b3f00319",
+      "inputSha256": "6280e77e610192123af44b5a2a27ba15ca3a0712dcc86509c742d04f01f5ca6a",
+      "outputSha256": "d23d23a8b4119d7dbd460d9f81a6bfc9522f4162ea7059ea21f5f8802b0359ae",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record merges independently operable rules with different actors and triggers: the tenderer's duty to submit the ESPD at or above the European threshold (art. 38 § 1, § 3); the prohibition on the authority to ask for the ESPD below the threshold (art. 39 § 1, fourth paragraph); the implicit sworn statement and its limitation to documents freely available in the art. 73 § 4 databases with the duty to submit other evidence before the deadline (art. 39 § 1, first and third paragraphs); the corrective-measures description (art. 39 § 1, second paragraph); and the selection-evidence deadline (art. 39 § 2). Art. 39 was amended separately in 2018.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e8", "e9"],
+          "proposedCorrection": "Split into: (1) ESPD submission at or above the threshold with the listed negotiated-procedure exceptions; (2) below the threshold the authority may not ask for the ESPD; (3) implicit sworn statement on exclusion grounds, limited to freely consultable databases unless the documents provide otherwise, other exclusion evidence before the deadline; (4) written description of corrective measures; (5) selection-criteria documents before the deadline in the implicit-statement contracts (subject to art. 93, second paragraph).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified arts. 38 and 39 in the consolidated decree (art. 39 amended by the royal decree of 15 April 2018, arts. 33-34, in force 28 April 2018). Reviewer a's view that the two branches form one switch is noted, but the rules have different actors (tenderer vs authority) and triggers and art. 39 was amended separately, so the record is split into: ESPD at or above the threshold with the negotiated exception lk-7ed0a3d1-a2df-49e0-93c6-490fbff7e1f9; no ESPD request below the threshold lk-04fea849-69c9-484e-af2b-d0ed298c3d37; implicit sworn statement with its database limit and deadline lk-f6a8b0ca-366f-42eb-8f32-9dc1ac822671; corrective-measures description lk-5501903a-ce7d-4e98-b9c2-f965acbb235a; selection documents before the deadline with the art. 93 reservation lk-ced52a00-a021-468f-8b10-439647b057cf. Each has the art. 4 §§ 1 and 3 scope and commencement.",
+          "resolutionEvidence": [
+            "p-3b7ca74810ac7c63ea25148e",
+            "p-8275e343a24204ee65edf0b4",
+            "p-65ebdaf484d626a18e1ae296",
+            "p-75eaaf94e46e3ca9e5eb684e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b7ca74810ac7c63ea25148e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8275e343a24204ee65edf0b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ebdaf484d626a18e1ae296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-865015621a5d1133245c9fea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 15 April 2018 amending art. 39: not archived; its transitional rules unknown",
+        "Act of 17 June 2016, art. 42: not read"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-7ed0a3d1-a2df-49e0-93c6-490fbff7e1f9, lk-04fea849-69c9-484e-af2b-d0ed298c3d37, lk-f6a8b0ca-366f-42eb-8f32-9dc1ac822671, lk-5501903a-ce7d-4e98-b9c2-f965acbb235a, lk-ced52a00-a021-468f-8b10-439647b057cf; lifecycle SPLIT, schemaVersion 1.2.0, original text kept with a dated limitation; formal review set to null. Successor digests: lk-7ed0a3d1-a2df-49e0-93c6-490fbff7e1f9 bb3eac5b42354a4ba7469c7c2d05bb414fe1cd6b42fb463d7e84ac689b84e844; lk-04fea849-69c9-484e-af2b-d0ed298c3d37 c80aa8b4429165969701fcf21937caaa9e1b9c2a4c14d1352ecee01b6bcf143f; lk-f6a8b0ca-366f-42eb-8f32-9dc1ac822671 2b3030956f3ca7646f0c950485191e8e8945bb6ee8e0345bc8ac6cf2b790d347; lk-5501903a-ce7d-4e98-b9c2-f965acbb235a 04e8426956c092413e89038ad14b56ad9b1ce2aabbb8625bcd6323cd31ae13e6; lk-ced52a00-a021-468f-8b10-439647b057cf 7639428fa3c007e2b4be9c30a397140fb2c2562277556cd1016f2decb4368fed.",
+      "successorIds": [
+        "lk-7ed0a3d1-a2df-49e0-93c6-490fbff7e1f9",
+        "lk-04fea849-69c9-484e-af2b-d0ed298c3d37",
+        "lk-f6a8b0ca-366f-42eb-8f32-9dc1ac822671",
+        "lk-5501903a-ce7d-4e98-b9c2-f965acbb235a",
+        "lk-ced52a00-a021-468f-8b10-439647b057cf"
+      ]
+    },
+    {
+      "propositionId": "lk-4e4f2021-b636-4185-85aa-66294586b02f",
+      "inputSha256": "0586857602a096ba74e98ad6a6dd5513667fe742a6e333c794b10ffae7d6233d",
+      "outputSha256": "b09e693c1ab1089c05bb5c8fd6e8a9d9db0a943592410bae24aa70649bcc7e91",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The ten-day limit is evidenced only by the Report to the King (e2), although binding art. 81 states it ('Alleszins verwittigt hij haar ten laatste tien dagen'). Binding text should lead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add an evidence quote from art. 81 for the ten-day limit (quote up to the corrupted character, e.g. 'Alleszins verwittigt hij haar ten laatste tien dagen v') and cite it for timing and quantities.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified art. 81: the ten-day limit is now quoted from the binding text ('Alleszins verwittigt hij haar ten laatste tien dagen v...') in lk-62e7d777-6a7c-4eff-9d92-6e0e0579800e; the Report to the King example is a labelled limitation, not a claim.",
+          "resolutionEvidence": ["p-aa93c6c1a929c1ab3fc2a51e"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus a f2] The art. 82 preclusion (no reliance on errors in the bill of quantities or in one's own tender after the deadline) operates independently of the art. 81 reporting duty; combining them is tolerable as one topic but they are separately amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Consider a separate record for art. 82 at the next edit.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Art. 82 is now its own record lk-75a5e74a-1bb0-4637-ba45-345a24c74535.",
+          "resolutionEvidence": ["p-4751e9858686f9e794d258d7"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 81 (duty to report errors or omissions immediately and at the latest ten days before the tender deadline) and art. 82 (forfeiture, after the possibly extended deadline, of reliance on errors in the authority's bill of quantities or inventory and on formal defects, errors or omissions in one's own tender) are separate articles with different triggers and consequences; art. 82 was amended separately in 2018 and the forfeiture applies whether or not anything was reported.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6", "e7"],
+          "proposedCorrection": "Split the art. 82 forfeiture into its own record (deadline with the 2018 wording 'limietdatum en limietuur'), and keep this record for the art. 81 reporting duty, adding the authority's assessment and possible extension under art. 81, second paragraph, as context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified arts. 81 and 82 (art. 82 amended by the royal decree of 15 April 2018, art. 39, in force 28 April 2018): split into the reporting duty with the authority's assessment and possible extension as context lk-62e7d777-6a7c-4eff-9d92-6e0e0579800e and the forfeiture with its 2018 wording, not conditioned on a report, lk-75a5e74a-1bb0-4637-ba45-345a24c74535. Both state that the articles sit in title 2 of the decree (open or restricted procedure) and the low-value exclusion.",
+          "resolutionEvidence": [
+            "p-aa93c6c1a929c1ab3fc2a51e",
+            "p-4751e9858686f9e794d258d7",
+            "p-75eaaf94e46e3ca9e5eb684e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] The ten-day timing and the action are evidenced partly by the non-binding Report to the King (e1, e2, e3), although binding art. 81 (p-aa93c6c1a929c1ab3fc2a51e, already cited) contains the same wording ('ten laatste tien dagen v... de uiterste datum voor de ontvangst van de offertes').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Quote the binding art. 81 text for the ten-day limit and keep the Report only as an explanatory example.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Binding art. 81 quotes now carry the action, timing and quantity in lk-62e7d777-6a7c-4eff-9d92-6e0e0579800e; the Report is cited only as an explanatory example in limitations.",
+          "resolutionEvidence": ["p-aa93c6c1a929c1ab3fc2a51e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa93c6c1a929c1ab3fc2a51e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4751e9858686f9e794d258d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1a29b6ebc809c5edf0ca19d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6d2b28c5ccbcf388b204119",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 15 April 2018 amending art. 82: not archived; its transitional rules unknown",
+        "Decree art. 9 (publication periods): not read"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-62e7d777-6a7c-4eff-9d92-6e0e0579800e, lk-75a5e74a-1bb0-4637-ba45-345a24c74535; lifecycle SPLIT, schemaVersion 1.2.0, original text kept with a dated limitation; formal review set to null. Successor digests: lk-62e7d777-6a7c-4eff-9d92-6e0e0579800e 692d4687fc2692374b5c3d3aa82eaedc04f6b79d3ae12549d4dcf638bbd3ad36; lk-75a5e74a-1bb0-4637-ba45-345a24c74535 9a6036504086595142c435b29379eb9e78708813889cd7437febf2f53e787a0e.",
+      "successorIds": [
+        "lk-62e7d777-6a7c-4eff-9d92-6e0e0579800e",
+        "lk-75a5e74a-1bb0-4637-ba45-345a24c74535"
+      ]
+    },
+    {
+      "propositionId": "lk-c519893b-b944-4256-9149-e4e7bdd47a1c",
+      "inputSha256": "83240bb17414798f3ab8b4e47da3a579958d778fbf107607a73902d2ec0cb675",
+      "outputSha256": "ca15820df9426efdcd163f1f74b70d4614cc238d007e18b304433cce7f9ae6c4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f1] The record merges two provisions of different titles with different actors: art. 150 (title 3, special sectors, 'aanbestedende entiteit') and art. 78 (title 2, classic sectors, 'aanbestedende overheid'). Art. 78 is modelled as a 'condition' of the special-sector rule, which it is not; it is an independent, separately amendable rule and the one most construction tenders fall under. The articles also differ in wording (supplies vs services for critical siting/installation tasks; art. 150 §1 qualification systems).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e7", "e8", "e9"],
+          "proposedCorrection": "Retain as SPLIT: one record for art. 78 (classic sectors) and one for art. 150 (special sectors), each with its own reliance, joint-liability-with-written-acceptance, critical-tasks and 'other joint liability schemes unaffected' elements, linked as counterparts.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified Act arts. 78 and 150 in the consolidated text: split by title and rule into classic-sector reliance and joint liability lk-2febcd81-8b85-434e-ac91-e10d81d6abee, classic-sector critical tasks lk-ce6e8f40-8cd4-4c22-a3ab-ee2a791f45f1, special-sector reliance and joint liability (including the qualification-system paragraph) lk-aec55c85-e94f-49c9-ab30-ea67ee1bae94 and special-sector critical tasks lk-d42f0e75-7eeb-4517-a618-a14f23ef4638; counterparts are cross-referenced; the supplies/services wording difference is reproduced in each critical-tasks record. Scope: art. 92 (title 2) and arts. 162 and 94 (title 3).",
+          "resolutionEvidence": [
+            "p-fdbf943c15acaf6f12a06d14",
+            "p-085f416429408b468a5cda2c",
+            "p-a87745043ee071a5a07da9ba",
+            "p-8d409594d3837d1cd5617de5",
+            "p-c96226db47a06e49498ca210"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f1] The record states the special-sector rule (title 3, art. 150, actor 'aanbestedende entiteit') and folds the classic-sector rule (title 2, art. 78, actor 'aanbestedende overheid') into a condition. These are different scope titles, different actors and independently amendable articles; for most Belgian construction companies the classic-sector art. 78 is the more relevant rule, and as a 'condition' it reads as a prerequisite of the special-sector rule. The record also joins the reliance/joint-liability rule with the separate critical-tasks power.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7", "e9"],
+          "proposedCorrection": "Split into a classic-sector record (art. 78) and a special-sector record (art. 150), each with the reliance and joint-liability rule; put the critical-tasks reservation (art. 78, third paragraph; art. 150 § 2) in its own record or records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same verification as Opus a f1; the critical-tasks power has its own records (lk-ce6e8f40-8cd4-4c22-a3ab-ee2a791f45f1, lk-d42f0e75-7eeb-4517-a618-a14f23ef4638) as reviewer b proposed.",
+          "resolutionEvidence": ["p-fdbf943c15acaf6f12a06d14", "p-085f416429408b468a5cda2c"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f2] The authority's power to require critical tasks to be performed by the tenderer or a member of the combination is not an exception to the reliance rule but a separate power; listing it under exceptions misstates the logic.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the critical-tasks rule out of exceptions (into its own record after the split).",
+          "rootCause": "OTHER",
+          "resolutionNote": "The critical-tasks power is no longer an exception: it is the action of lk-ce6e8f40-8cd4-4c22-a3ab-ee2a791f45f1 and lk-d42f0e75-7eeb-4517-a618-a14f23ef4638.",
+          "resolutionEvidence": ["p-fdbf943c15acaf6f12a06d14", "p-085f416429408b468a5cda2c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fdbf943c15acaf6f12a06d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-085f416429408b468a5cda2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c96226db47a06e49498ca210",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 18 June 2017 (special-sector award) on reliance: not read",
+        "EU directives 2014/24 and 2014/25 (supplies/services wording): not compared"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-2febcd81-8b85-434e-ac91-e10d81d6abee, lk-ce6e8f40-8cd4-4c22-a3ab-ee2a791f45f1, lk-aec55c85-e94f-49c9-ab30-ea67ee1bae94, lk-d42f0e75-7eeb-4517-a618-a14f23ef4638; lifecycle SPLIT, schemaVersion 1.2.0, original text kept with a dated limitation; formal review set to null. Successor digests: lk-2febcd81-8b85-434e-ac91-e10d81d6abee 21b1fc475c56123acc996bd0614c93fdfa533ffec19bf88122869ec6c4614d45; lk-ce6e8f40-8cd4-4c22-a3ab-ee2a791f45f1 2cfda2b473edacd74d6616331e302df2e4f06a0f65691275885118265be83d6d; lk-aec55c85-e94f-49c9-ab30-ea67ee1bae94 762020643a05b4b67f76eb8157b3e4b2747a4bc5b26819904a2f36f32e475978; lk-d42f0e75-7eeb-4517-a618-a14f23ef4638 8ca227255c03ae2e047612d0e8c78dbcdb6dc9503aefa667164bc80a007f8b7e.",
+      "successorIds": [
+        "lk-2febcd81-8b85-434e-ac91-e10d81d6abee",
+        "lk-ce6e8f40-8cd4-4c22-a3ab-ee2a791f45f1",
+        "lk-aec55c85-e94f-49c9-ab30-ea67ee1bae94",
+        "lk-d42f0e75-7eeb-4517-a618-a14f23ef4638"
+      ]
+    },
+    {
+      "propositionId": "lk-cb021da8-9626-4c37-bd24-00a2e51e8e4c",
+      "inputSha256": "7a1c96b2554e49cae1b0cdacec2e3064f30154ab8ed9d4df0e07c504fee901c3",
+      "outputSha256": "ab8c2ed1c9b3873ee9e54a9a4b28559df7fcacf3fbfa0165400bb6981bbde723",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The record merges art. 145 (title 3, special-sector contracting entities) and art. 64 (title 2, classic-sector contracting authorities) and models the classic-sector rule as a condition of the special-sector one. Actor, exceptions (mutual-agreement deadline exception exists only in art. 145) and cross-references differ (art. 64 §2: accelerated procedures of arts. 36 §3 and 37 §5, information to all operators participating; art. 145 §4: accelerated open procedure of art. 118 §3, all tenderers). These are separately amendable rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e9", "e10", "e11"],
+          "proposedCorrection": "Retain as SPLIT: one record for art. 64 (classic sectors) and one for art. 145 (special sectors), each with access, five-day extension and its own exceptions, and the six/four-day additional-information deadline, linked as counterparts.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified Act arts. 64 and 145: split by title and, within each, by rule (as reviewer b proposed): access lk-491b1b84-0026-461a-8041-d5e9d4d954d8 / lk-5ea6ed2f-d234-41d2-9c24-d41f199bd1aa, five-day extension with its exceptions (urgency only in art. 64; urgency and mutual agreement in art. 145) lk-41f02ffd-9924-468b-ac1c-226732f533b4 / lk-8d178a55-8844-4796-b740-3efe668a29e0, additional information six days, four in the accelerated procedure (art. 64: all operators, arts. 36 § 3 and 37 § 5; art. 145: all tenderers, art. 118 § 3) lk-2cbd709b-dbc6-4f8e-ad1e-4a19bd2d6ce2 / lk-bde360a7-0bd0-40f3-a1d9-89726f5ccc15. Scope: art. 92 and arts. 162 and 94.",
+          "resolutionEvidence": [
+            "p-8c65337f55e3e09f410fe906",
+            "p-a97ae5f5b7190caf397e644a",
+            "p-a87745043ee071a5a07da9ba",
+            "p-8d409594d3837d1cd5617de5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The record combines the special-sector art. 145 (actor contracting entity) with the classic-sector art. 64 (actor contracting authority, different exceptions) as a 'condition', and within each article it combines three independent rules: free electronic access from publication, the five-day extension when documents are sent otherwise or need confidentiality measures, and the six-day (four-day accelerated) deadline for additional information. Different scope titles, actors, triggers and exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e9", "e10", "e11"],
+          "proposedCorrection": "Split by title (art. 64 classic sectors; art. 145 special sectors) and, within each, into (1) electronic access duty, (2) five-day extension with its exceptions, (3) additional-information deadline of six days (four days accelerated).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same verification as Opus a f1: six successors lk-491b1b84-0026-461a-8041-d5e9d4d954d8, lk-41f02ffd-9924-468b-ac1c-226732f533b4, lk-2cbd709b-dbc6-4f8e-ad1e-4a19bd2d6ce2, lk-5ea6ed2f-d234-41d2-9c24-d41f199bd1aa, lk-8d178a55-8844-4796-b740-3efe668a29e0, lk-bde360a7-0bd0-40f3-a1d9-89726f5ccc15.",
+          "resolutionEvidence": ["p-8c65337f55e3e09f410fe906", "p-a97ae5f5b7190caf397e644a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c65337f55e3e09f410fe906",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a97ae5f5b7190caf397e644a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c96226db47a06e49498ca210",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 17 June 2016, arts. 13, 14, 36-38, 118-120 and 144 (cross-referenced): not read"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-491b1b84-0026-461a-8041-d5e9d4d954d8, lk-41f02ffd-9924-468b-ac1c-226732f533b4, lk-2cbd709b-dbc6-4f8e-ad1e-4a19bd2d6ce2, lk-5ea6ed2f-d234-41d2-9c24-d41f199bd1aa, lk-8d178a55-8844-4796-b740-3efe668a29e0, lk-bde360a7-0bd0-40f3-a1d9-89726f5ccc15; lifecycle SPLIT, schemaVersion 1.2.0, original text kept with a dated limitation; formal review set to null. Successor digests: lk-491b1b84-0026-461a-8041-d5e9d4d954d8 fb73204b7c0fdab55cdd8f60d2af7e17c7a66281cfd2193c794c85463fb53fae; lk-41f02ffd-9924-468b-ac1c-226732f533b4 eed6f3801329b07eb76dcdcc5e71cf5129ce53c66cfb5406031be4e6f3be0f8f; lk-2cbd709b-dbc6-4f8e-ad1e-4a19bd2d6ce2 932294d3866c095d8f00f6b86f68146d911c619f5b76787d2da6c836f89f520b; lk-5ea6ed2f-d234-41d2-9c24-d41f199bd1aa 0e502e9f0035d17e507fad372cad152be40f37db34d324174f74e4451bb1cf99; lk-8d178a55-8844-4796-b740-3efe668a29e0 d729e31b226b512ac69c0086aea6b4205324f4e5a469ea9260ddb3318b453eb4; lk-bde360a7-0bd0-40f3-a1d9-89726f5ccc15 c9b05683c6dc436e1615215f32a56670318843f61f89dcc6590139076cf84823.",
+      "successorIds": [
+        "lk-491b1b84-0026-461a-8041-d5e9d4d954d8",
+        "lk-41f02ffd-9924-468b-ac1c-226732f533b4",
+        "lk-2cbd709b-dbc6-4f8e-ad1e-4a19bd2d6ce2",
+        "lk-5ea6ed2f-d234-41d2-9c24-d41f199bd1aa",
+        "lk-8d178a55-8844-4796-b740-3efe668a29e0",
+        "lk-bde360a7-0bd0-40f3-a1d9-89726f5ccc15"
+      ]
+    },
+    {
+      "propositionId": "lk-f3149e24-c99e-44a9-b77e-5fec74f373c2",
+      "inputSha256": "88b2c00b77680101d0ddb87ffcca087e62e42a3e253ec6e3078b7cbcb5e10cf7",
+      "outputSha256": "d9b505ffeb1d083f97b1ab8de346b5442f285bcb550cc1064c633f4ba635d0d3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Title, actor and action state an unconditional duty for all candidates and tenderers to submit the ESPD. Under the royal decree of 18 April 2017, art. 38 (§1 and §3) the ESPD is only submitted for contracts at or above the European publication threshold (EUR 5,404,000 for works since 1 January 2026) and not in the listed negotiated procedures without prior publication; below the threshold art. 39 §1 forbids the authority to ask for it and replaces it with the implicit sworn statement; and art. 92 of the Act excludes contracts below EUR 30,000 from art. 73 altogether. This limitation, which governs most Belgian construction tenders, sits only in the limitations text, so the self-contained title and action overstate the scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate the title and action as conditional: 'for contracts at or above the European publication threshold (royal decree 18 April 2017, art. 38 §3), except the listed negotiated procedures without prior publication'; add as exceptions the below-threshold implicit statement and prohibition on requesting the ESPD (art. 39 §1, lk-2af511a5-e3dc-45ce-8dbb-9287b3f00319) and the art. 92 limited-value exclusion.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified decree art. 38 §§ 1 and 3, art. 39 § 1 (first and fourth paragraphs) and Act arts. 74 and 92: title, actor and action now state the ESPD duty only at or above the European threshold and outside the listed negotiated procedures (new condition, e11-e12); the below-threshold implicit sworn statement and ESPD prohibition with the art. 74 basis (e13-e16, e20) and the art. 92 exclusion below EUR 30,000 (e17-e19) are exceptions; limitations point to the art. 38/39 successors lk-7ed0a3d1-a2df-49e0-93c6-490fbff7e1f9, lk-04fea849-69c9-484e-af2b-d0ed298c3d37, lk-f6a8b0ca-366f-42eb-8f32-9dc1ac822671.",
+          "resolutionEvidence": [
+            "p-3b7ca74810ac7c63ea25148e",
+            "p-8275e343a24204ee65edf0b4",
+            "p-865015621a5d1133245c9fea",
+            "p-a87745043ee071a5a07da9ba"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Title, actor and action state the ESPD duty for every candidate and tenderer in every public procurement procedure. Binding implementing and statutory limits narrow it: art. 38 § 3 of the royal decree of 18 April 2017 confines the ESPD to contracts at or above the European threshold and excepts listed negotiated procedures without prior publication; art. 39 § 1, fourth paragraph, forbids the authority to ask for the ESPD below the threshold (Act art. 74 authorises this alternative regime); and Act art. 92 with decree art. 4 § 3 leaves contracts below EUR 30,000 outside these rules. These limits appear only in the limitations, so the self-contained statement overstates the duty for the many sub-threshold works tenders.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Qualify title, actor and action: the ESPD duty applies to classic-sector contracts at or above the European threshold (decree art. 38 § 3), except the listed negotiated procedures without prior publication; add as exceptions that below the threshold the authority may not request the ESPD and the implicit sworn statement applies (decree art. 39, Act art. 74), and that limited-value contracts below EUR 30,000 are outside it (Act art. 92). Link lk-2af511a5-e3dc-45ce-8dbb-9287b3f00319.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same correction as for Opus a f1 (conditional title, actor and action; exceptions from decree art. 39 § 1, Act art. 74 and Act art. 92, quoted). The art. 4 § 3 decree exclusion is covered through Act art. 92, which excludes art. 73 itself.",
+          "resolutionEvidence": [
+            "p-3b7ca74810ac7c63ea25148e",
+            "p-8275e343a24204ee65edf0b4",
+            "p-865015621a5d1133245c9fea",
+            "p-a87745043ee071a5a07da9ba"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8eac3e0abf51e19952f2bf60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b7ca74810ac7c63ea25148e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8275e343a24204ee65edf0b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-865015621a5d1133245c9fea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 17 June 2016, art. 75 (supporting documents): not read",
+        "Commission Implementing Regulation (EU) 2016/7 (ESPD model): not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-16: title, actor and action made conditional on the European threshold and the listed negotiated procedures; below-threshold and art. 92 exceptions added with ten new quotes (e11-e20); limitations updated; formal review set to null."
+    }
+  ]
+}

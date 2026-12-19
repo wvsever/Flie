@@ -1,0 +1,645 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-293f638e940b6c3fb7033550",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-293f-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "670cca295e92276c4ad784e79f9d66b19d287b8e",
+  "startedAt": "2026-12-16T03:08:28Z",
+  "completedAt": "2026-12-16T03:10:52Z",
+  "assigned": [
+    "lk-7194b290-db3b-4958-a76d-b9f5a94aa089",
+    "lk-90eb83fd-6c7a-4222-8140-c5cf29fd7b19",
+    "lk-d96207e3-47d8-42da-b8e7-db575758c725",
+    "lk-da3115be-7ccf-4538-b9ff-1d31323a2f15",
+    "lk-dc04cf35-9863-4808-8bd2-bf47e087581e",
+    "lk-e0725af2-ec2d-4281-a50c-d75289a66a8b",
+    "lk-eff63446-0ece-49de-ba12-e35e7a7cf48b",
+    "lk-fbf291b9-9e19-4d46-b6c9-bba040904668",
+    "lk-fe67b449-e9ee-426a-8b0c-4581ce95657b",
+    "lk-ff8353eb-d786-4c3f-afae-d46744de8718"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7194b290-db3b-4958-a76d-b9f5a94aa089",
+      "inputSha256": "75a16f0543345771f63fa89056155b2fcfa81f7c7604c9a9361c8a674b9a8ccc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines two independently amendable rules of art. 5.47/1: the ministerial subsidy itself (discretionary 'kan', within budget credits, 30% of market rent, 27 years, eligible project types, § 3) and the housing company's application and document duties (§§ 4-6: principle application, final application within five years, permit age, deeds of provisional acceptance, EPCs). They have different modality (entitlement/discretion vs filing obligation) and different triggers; the kind 'obligation' fits only the second.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) a financial/entitlement record for § 3 (discretionary subsidy within budget credits, 30% of the market rent determined by the agency's estimation model, 27 years counted from the entry into force of the first lease of a dwelling in the project, annual indexation) and (b) an obligation record for §§ 4-6 (documents and deadlines of the principle and final applications through the Projectportaal and the later EPC at construction).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The six-year maximum age of the permit (§ 4, 3°) applies only to new build, rebuild, partial rebuild or major energy renovation, not to a grondige renovatie; the condition states it for every unbuilt project.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Limit the six-year permit condition to the project types listed in § 4, 3°."
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The 27-year term runs from the entry into force of the first lease concluded for a dwelling of the project; the start point is missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the start point of the 27-year term."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-604611f2af038687e2c91510",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dd752881562e2fb4969e3d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2cd5d1f368c7139696587d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05528fb9d30e33cb8802c28a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68982e5d1b88febc895be375",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe03cd4569d24403cd5ed74b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energiebesluit van 19 november 2010 (definitions in art. 1.1.1, § 2 and EPC at construction art. 9.2.11): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "75a16f0543345771f63fa89056155b2fcfa81f7c7604c9a9361c8a674b9a8ccc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited archived binding text was read in its latest archived version and its addressees and scope articles checked against a Belgian construction company's position.",
+        "blind": true
+      },
+      "notes": "Text read in version 1530695 (from 26 September 2025), the latest archived version of art. 5.47/1; no future version in the archive. Actor is the housing company; contractor relevance only via provisional acceptance."
+    },
+    {
+      "propositionId": "lk-90eb83fd-6c7a-4222-8140-c5cf29fd7b19",
+      "inputSha256": "b0df470c432546e2de0981a9f8cb3ad078206c1315b641660462c421ddc1c00d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title lists the permit for 'new build, rebuild or major energy renovation' and omits partial rebuild (gedeeltelijke herbouw), which § 1, 3° and § 2, 3° also cover.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add partial rebuild to the project types in the title."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The fourteen-day completeness decision is an agency duty, not a duty of the private initiator; it is context rather than part of the initiator's obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Mark the completeness term as the agency's step or move it to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e326c1bd5b693c3d3e1a7473",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f0faca7d8e843940af516c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a38ab5b782c8adc9ee7252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6664160ac24388cf20e44292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eecb88b83751e1795ac4f036",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed4cf9ee49fe549d2120c0ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64afa111a91bbdd89e1196ea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energiebesluit van 19 november 2010 (definitions in art. 1.1.1, § 2 and EPC at construction art. 9.2.11): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "b0df470c432546e2de0981a9f8cb3ad078206c1315b641660462c421ddc1c00d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited archived binding text was read in its latest archived version and its addressees and scope articles checked against a Belgian construction company's position.",
+        "blind": true
+      },
+      "notes": "Art. 5.47/4 read in version 1514913 (from 30 August 2024), the latest archived version. The record selects construction-relevant documents and says the list is not exhaustive (intentieovereenkomst and hoofdhuurovereenkomsten are omitted but flagged by the limitations)."
+    },
+    {
+      "propositionId": "lk-d96207e3-47d8-42da-b8e7-db575758c725",
+      "inputSha256": "af38e3514d79fe769eafedd1ad8eb9146e6eb012118b6a5b8c37f5c9ca00486c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. XVI.4 § 3 applies to every undertaking whose consumer dispute is not resolved within a reasonable time under art. XVI.3, not only to undertakings bound to out-of-court resolution: it requires the undertaking to say whether it is bound to or willing to use out-of-court resolution, with the competent entity's details and, if that entity is not qualified, the Consumer Ombudsman Service's details. The title ('An undertaking bound to ... must ... and when a complaint stays unresolved must ...') and the action ('Where it is bound ...') make the § 3 duty depend on being bound, which would wrongly exclude most construction firms that are not bound to any ADR scheme.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) the § 1-2 disclosure duty of an undertaking bound to out-of-court resolution (information, entity contact details and website, repeated on its website and in its general terms where applicable) and (b) the § 3 duty of any undertaking, when a consumer dispute is not resolved within a reasonable time under art. XVI.3, to inform the consumer on its own initiative, in writing or on another durable medium, whether it is bound or willing to use out-of-court resolution, naming the competent entity, whether it is qualified and, if not, the Consumer Ombudsman Service's contact details. Keep the § 4 burden of proof as a condition of both.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record joins two triggers (being bound to ADR; an unresolved dispute) with different actors' scope; see f1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dac090bb612c628e4e235156",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83418f0ad020a68b910c4bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51a9e6359ff32a10e3ddfc7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ff5ea5724839653ba6ff32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751f1b223270e64b59ee7bdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4217a5e6c544dd383cec162f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6e6bd6be906efe8845d61a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "af38e3514d79fe769eafedd1ad8eb9146e6eb012118b6a5b8c37f5c9ca00486c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited archived binding text was read in its latest archived version and its addressees and scope articles checked against a Belgian construction company's position.",
+        "blind": true
+      },
+      "notes": "Art. XVI.4 last amended 2017; ODR Regulation 524/2013 repealed from 20 July 2025 (Regulation 2024/3228 art. 1), so the § 4 reference to its art. 14 is spent; record handles this as a reading. Art. XVI.2 read: the complaint-service data duty applies only where a complaint service exists."
+    },
+    {
+      "propositionId": "lk-da3115be-7ccf-4538-b9ff-1d31323a2f15",
+      "inputSha256": "df440c84c93795749e2e269b372581f5f912bfa70291e183f83c3e6c30751811",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Interpretation in the light of directly related commercial practices (§ 2, second subparagraph) is an interpretation aid, not a condition of the drafting duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move it to limitations or a note."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-deed8164f9f003587f4de70f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fed95d4f430412551d168b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da1049eedbb8f3a7c2acdaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df440c84c93795749e2e269b372581f5f912bfa70291e183f83c3e6c30751811",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited archived binding text was read in its latest archived version and its addressees and scope articles checked against a Belgian construction company's position.",
+        "blind": true
+      },
+      "notes": "Art. VI.37 unchanged since 2014 in the archived consolidation; Title 3 chapter 1 general provisions on consumer contracts; Book XVII exclusion of the contra proferentem rule captured."
+    },
+    {
+      "propositionId": "lk-dc04cf35-9863-4808-8bd2-bf47e087581e",
+      "inputSha256": "46b62a0ee0d312e72848b3a269a569b64f019ef2c2c29f301f90640a2052f42c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Since the Act of 22 July 2026 (in force 27 September 2026) art. VI.46 § 2 also refers to art. VI.45 § 1, 22° (producer's commercial durability guarantee of more than two years, shown with the harmonised label). The action lists main characteristics, total price, duration and minimum duration and omits item 22°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the durability-guarantee information of art. VI.45 § 1, 22°, where applicable, to the list of items shown immediately before the order."
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "'Not bound' is the consequence of breaching the second subparagraph (acknowledgement and button label), not an exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Record it as the consequence of non-compliance."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b486450fa2c0652d6ea10fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c4804c10787c0c09983f33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-048ca0d4969ab32f1fcc952e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "46b62a0ee0d312e72848b3a269a569b64f019ef2c2c29f301f90640a2052f42c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited archived binding text was read in its latest archived version and its addressees and scope articles checked against a Belgian construction company's position.",
+        "blind": true
+      },
+      "notes": "Scope of chapter 2 (art. VI.44/2) excludes only notarial/bailiff deeds and lawyers' legal aid; no construction exclusion."
+    },
+    {
+      "propositionId": "lk-e0725af2-ec2d-4281-a50c-d75289a66a8b",
+      "inputSha256": "ebee4d60beade96ea7a1979d67ef2323579b02ab02cfa2865556b3f3f6e48fdd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-04f1b9c25fbed2fedd643c08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53853f18702b433692b4f396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe2aa6032ca0a5d40d3e9fea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ebee4d60beade96ea7a1979d67ef2323579b02ab02cfa2865556b3f3f6e48fdd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited archived binding text was read in its latest archived version and its addressees and scope articles checked against a Belgian construction company's position.",
+        "blind": true
+      },
+      "notes": "Art. VI.53 read in full (items 1-14); items 1, 3, 6 and 8 and the item 8 carve-back correctly reported. Chapter 2 scope article VI.44/2 has no construction exclusion, which supports the limitation's observation."
+    },
+    {
+      "propositionId": "lk-eff63446-0ece-49de-ba12-e35e7a7cf48b",
+      "inputSha256": "88d40f1e8970eade83209ee5b2084b91e2010a17ead39d77c90befd3b87c68b6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The fines are stated as EUR 26-10,000 (level 2) and EUR 26-25,000 (level 3) and the limitations leave the multiplier unchecked. Art. XV.69 applies Book I of the Criminal Code to Code of Economic Law offences, and from 1 September 2026 the new Criminal Code Book I art. 78 § 1 reads a penalty in a special law that is not described as a level 1-8 penalty as a Criminal Code level, and fixes the minimum and maximum fine as the amount in the special law multiplied by 8 (for facts before entry into force, the opdeciemen applicable at the time of the facts). The record therefore misstates the fine range applicable to facts after 1 September 2026 and does not mention the conversion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "State the art. XV.70 amounts as the base amounts and add that, for facts from 1 September 2026, Criminal Code Book I art. 78 § 1 multiplies the minimum and maximum by 8 (EUR 208-80,000 for level 2; EUR 208-200,000 for level 3) and converts the penalty to a Criminal Code level; for earlier facts the opdeciemen of the Act of 5 March 1952 apply. Record as unknown how art. 78 applies to the turnover-based alternative maximum (4% or 6%) and to the Code's own sanction levels.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. XV.78 (level 3 for continuing after refusal or deletion) is a separate sanction rule with its own trigger and is placed as a condition of the XV.77 record; it also omits XV.78, 2° and the sealing measure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Move art. XV.78 to its own record or mark it clearly as a separate rule."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ee5255265893412c20fad10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9100c36f23c18fa73bb439f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21ac27d6fb1bbf52375d036e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e077bc5c3297e02887ebf28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf1b7c17010c3a6f2ba98d78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b844882c0869616b4a7374e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3212e2bc6c3863da6aea2233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00b4f282c2ab4d0867afe357",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-409edcbf7e062856dc7ad7db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44641bc4b9ac36fbd24eb59b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60e437bbe9db01a9118aaf24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bab0aa799dbf90193488db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71dcf1325456ea3fb3f61659",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of Code of Economic Law amendments after 4 August 2026: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "88d40f1e8970eade83209ee5b2084b91e2010a17ead39d77c90befd3b87c68b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited archived binding text was read in its latest archived version and its addressees and scope articles checked against a Belgian construction company's position.",
+        "blind": true
+      },
+      "notes": "XV.77 and XV.78 read in the archived consolidation; XV.70 last replaced 2022. No harmonisation act amending Book XV found in the archive."
+    },
+    {
+      "propositionId": "lk-fbf291b9-9e19-4d46-b6c9-bba040904668",
+      "inputSha256": "c28cdd5846cdbdcec4de5667ff128c53fa44f8a682bacba0e7aaa6afc83c2778",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The third subparagraph of art. X.47 (where the carrier points out damage or partial loss at delivery, the consignee must allow immediate inspection) is omitted; it bears on the non-visible damage exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the consignee's duty to allow immediate inspection when the carrier points out damage at delivery."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5328bcd4f3cf5cd8b1f8b62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46630e795877f465f9b9234d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5466b2c4795067f9c8ec6b9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dc6aa52f053ef219d476b3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-929d97b4baf2d35ebd6b523a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0835eda27c306e9750c28c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 15 July 2013 on road haulage and CMR Convention: not read"],
+      "attestation": {
+        "propositionSha256": "c28cdd5846cdbdcec4de5667ff128c53fa44f8a682bacba0e7aaa6afc83c2778",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited archived binding text was read in its latest archived version and its addressees and scope articles checked against a Belgian construction company's position.",
+        "blind": true
+      },
+      "notes": "Title 4 of Book X (contract of carriage) read X.41-X.49; scope limitation for CMR and road-haulage law is flagged as unknown by the record."
+    },
+    {
+      "propositionId": "lk-fe67b449-e9ee-426a-8b0c-4581ce95657b",
+      "inputSha256": "618771bd1c6517f0b1d6037f6d440f8b80e05b3f75a621f2c23ca05463d2c4ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ccea8b01b203f0ed203fa1e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-590e22e59a606ad65bc2e0cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216ad7a63a589f8342d6f417",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "618771bd1c6517f0b1d6037f6d440f8b80e05b3f75a621f2c23ca05463d2c4ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited archived binding text was read in its latest archived version and its addressees and scope articles checked against a Belgian construction company's position.",
+        "blind": true
+      },
+      "notes": "Art. XVII.12 matches the archived text; procedural reference record; relevance to construction limited to shared sector model terms."
+    },
+    {
+      "propositionId": "lk-ff8353eb-d786-4c3f-afae-d46744de8718",
+      "inputSha256": "9812ba3a589a57802428158b35651bb4408ba92a325ece574db9adc66ee61f61",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. VI.71 § 4, 1° also frees the consumer from costs when the enterprise failed to give the withdrawal information of art. VI.64 § 1, 7° and 9°; only the missing-request limb is stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the alternative limb (a) of art. VI.71 § 4, 1°."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1573eae39ef6933e42bf803b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19a6cad51a92b5b1c757de61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb21379f0360e6394b80a747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726448d68da9af4d4b143b3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92adad804eed7cc165cff70c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9705091efaebe8b9f3f9b9b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9812ba3a589a57802428158b35651bb4408ba92a325ece574db9adc66ee61f61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited archived binding text was read in its latest archived version and its addressees and scope articles checked against a Belgian construction company's position.",
+        "blind": true
+      },
+      "notes": "Art. VI.65 read; chapter 3 exclusions in VI.66 (insurance, credit, daily household rounds, charity sales) do not affect construction services. The three formal duties of VI.65 share actor and trigger (an off-premises contract), so no split is required."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

@@ -1,0 +1,587 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-96db0a552979bef0a8032f77",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-92481-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a398f3a9cafbd58ca0d1f10c78db7e7b6bc39c4d",
+  "startedAt": "2026-12-15T23:25:27Z",
+  "completedAt": "2026-12-15T23:37:25Z",
+  "assigned": [
+    "lk-222bbab8-d91c-4b3c-afc5-14136ee818d9",
+    "lk-27c54307-c659-4b69-bd93-9be625436ca4",
+    "lk-493a7dbb-ec88-4b0a-94b2-1469ece838d9",
+    "lk-639f2579-f4a1-4a6c-8e50-935d48f454ac",
+    "lk-7fb9da2f-f061-4d37-95d4-514a72f91369"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-222bbab8-d91c-4b3c-afc5-14136ee818d9",
+      "inputSha256": "2aed93f6d64d10ab5446f20a65ad0d54a5160476e934b70e117577c00b1c24e1",
+      "outputSha256": "3277cf51cc5c0a3b816d1d17635c3962ce64578194de5e020289948e3163fcc0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-a f1] Art. 6.13.2.2 § 1 bundles four independently amendable requirements with different objects, triggers and exception regimes: a PCB/PCT prohibition (with its own § 2 derogation and five extra conditions), protection against rain and groundwater, fire resistance of the room (with its own open-air/metal-cabinet exception) and a liquid-tight bund (with its own trigger for existing transformers at first renewal, modification, replacement or move). The record gives no justification for not splitting; the sibling improvement split art. 5.17.4.3.2 by paragraph on the same standard.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into successor records per requirement (at least: PCB/PCT ban with the § 2 VLAREMA derogation and its extra conditions; rain/groundwater protection; room fire resistance with the open-air/metal-cabinet exception; bund with the existing-transformer trigger), each with the art. 6.13.1.1, 1°-2° scope and Part 6 context, keeping this record as SPLIT with successor edges; or state an explicit reasoned non-split.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 6.13.2.2 (version from 12 December 2022): § 1, 1° to 4° are four requirements with their own exception or trigger. Split into lk-61918ca0-8c5b-40d3-840a-f1462164a8a3 (1° with § 2 and the VLAREMA art. 5.2.8.5 § 2 text), lk-1f7c115e-0aa6-4f3d-8d5b-2e383318ff0a (2°), lk-fe5a8477-c0f9-457c-982e-07297d947d85 (3° with the open-air/metal-cabinet exception) and lk-f95631e8-ba65-4817-8479-089fe8b7ff1d (4° with the existing-transformer trigger), each with the Part 6, art. 6.13.2.1 and art. 6.13.1.1, 1°-2° scope and the 1986 royal decree reservation; the original is marked SPLIT with successor IDs.",
+          "resolutionEvidence": [
+            "p-3dfc7ebd22b1cfd32256f987",
+            "p-e6e80961ced80856567e1114",
+            "p-e0ec376cb411efd47c1f27e0",
+            "p-8aebb31d879d55fb1eab2bea",
+            "p-36e238dc91ad289c98f8ff58"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-b f1] The record bundles four independently amendable requirements of art. 6.13.2.2 § 1 (1° PCB/PCT ban, 2° protection against rain and groundwater, 3° fire resistance of the room, 4° liquid-tight bund) with distinct subject matter, each carrying its own exception or transition: the open-air/metal-cabinet exception applies only to 3°, the VLAREMA art. 5.2.8.5 § 2 derogation with the extra § 2 conditions applies only to 1°, and the existing-transformer timing applies only to 4°. The record gives no justification for keeping them together.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into successor records per requirement (at least: PCB/PCT ban with the § 2 derogation and its conditions; room fire resistance with the open-air/metal-cabinet exception; liquid-tight bund with the existing-transformer timing; protection against rain and groundwater), each with the Part 6 and art. 6.13.1.1, 1°-2° scope, and keep this record as SPLIT origin.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 6.13.2.2 (version from 12 December 2022): § 1, 1° to 4° are four requirements with their own exception or trigger. Split into lk-61918ca0-8c5b-40d3-840a-f1462164a8a3 (1° with § 2 and the VLAREMA art. 5.2.8.5 § 2 text), lk-1f7c115e-0aa6-4f3d-8d5b-2e383318ff0a (2°), lk-fe5a8477-c0f9-457c-982e-07297d947d85 (3° with the open-air/metal-cabinet exception) and lk-f95631e8-ba65-4817-8479-089fe8b7ff1d (4° with the existing-transformer trigger), each with the Part 6, art. 6.13.2.1 and art. 6.13.1.1, 1°-2° scope and the 1986 royal decree reservation; the original is marked SPLIT with successor IDs.",
+          "resolutionEvidence": [
+            "p-3dfc7ebd22b1cfd32256f987",
+            "p-e6e80961ced80856567e1114",
+            "p-e0ec376cb411efd47c1f27e0",
+            "p-8aebb31d879d55fb1eab2bea",
+            "p-36e238dc91ad289c98f8ff58"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-b f2] The § 2 conditions for remaining PCB transformers are summarised 'among others'; § 2, 1° also requires no non-PCB transformers in the same room without an EI1 30 separation and warning signs of at least 8 cm, and § 2, 5° b) limits maintenance. These belong in the PCB successor record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "In the PCB successor record state § 2, 1° to 5° in full.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "§ 2, 1° to 5° (including the EI1 30 separation, the 8 cm warning text, the EI60 grille and the 5° b) maintenance limit) are stated in full, with quotes, in lk-61918ca0-8c5b-40d3-840a-f1462164a8a3.",
+          "resolutionEvidence": ["p-e0ec376cb411efd47c1f27e0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3dfc7ebd22b1cfd32256f987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6e80961ced80856567e1114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0ec376cb411efd47c1f27e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aebb31d879d55fb1eab2bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a03672c99efb4141d08120",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33ec1df4e571c584a66080c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ceb006e840b8c29a7e7fe96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c9c0ada545d8e0344a64f72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-61918ca0-8c5b-40d3-840a-f1462164a8a3",
+        "lk-1f7c115e-0aa6-4f3d-8d5b-2e383318ff0a",
+        "lk-fe5a8477-c0f9-457c-982e-07297d947d85",
+        "lk-f95631e8-ba65-4817-8479-089fe8b7ff1d"
+      ],
+      "unreadSources": [
+        "Royal decree of 9 July 1986 on PCBs/PCTs (not archived)",
+        "VLAREMA arts. 5.2.8.1 and 5.2.8.7 § 2 (not read)",
+        "VLAREM I classification list, rubric 12 (not read)"
+      ]
+    },
+    {
+      "propositionId": "lk-27c54307-c659-4b69-bd93-9be625436ca4",
+      "inputSha256": "31d25b7c69ec8d0e3869e54e4f21853d0d829648388d7262ae510c3c6a5b41e2",
+      "outputSha256": "850a155cd99bba12bc0a852fa6fe6e54f6c67090db52ee9d78263749d3aaf450",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-a f1] The record says the article applies to any safety screen of the store and cites art. 5.17.3.2.6 § 4 (walls of a closed store meet art. 5.17.3.2.2), but omits the last paragraph of the same § 4: in closed stores the safety screens, partitions or walls around the storage zones either reach the ceiling or are at least 3 m high and exceed the gas containers by at least 1 m. For those screens the 2 m / 0.5 m height of art. 5.17.3.2.2 § 2 is not sufficient, so the record as written would lead a reader to an under-height screen in a closed store.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e8"],
+          "proposedCorrection": "Add, with a quote of art. 5.17.3.2.6 § 4, fifth paragraph ('De veiligheidsschermen, tussenschotten of muren rondom de stockeringszones, reiken ofwel tot aan de zoldering of hebben een minimale hoogte van drie meter en overstijgen de gasrecipiënten met ten minste een meter'), that in closed stores screens around storage zones must meet this stricter height rule in addition to the material rule of § 1; narrow the 'any safety screen' condition accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.17.3.2.6 § 4, last paragraph, requires screens, partitions or walls around storage zones in closed stores to reach the ceiling or be at least 3 m high and exceed the containers by at least 1 m. Added with a quote as a condition, in the title and quantities, stating that it applies alongside § 2 of this article; the general condition now cites § 4, second paragraph, for the walls.",
+          "resolutionEvidence": ["e11", "p-4665d6b6ecf51740dfb890d0"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-b f1] Art. 5.17.3.2.6 § 4, last paragraph, sets a stricter height for safety screens, partitions or walls around storage zones in closed stores (to the ceiling or at least 3 m and at least 1 m above the containers). It applies cumulatively with § 2 of this article and is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add a limitation that in closed stores the screens around storage zones must reach the ceiling or be at least 3 m high and exceed the containers by at least 1 m (art. 5.17.3.2.6 § 4), stated in its own record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.17.3.2.6 § 4, last paragraph, requires screens, partitions or walls around storage zones in closed stores to reach the ceiling or be at least 3 m high and exceed the containers by at least 1 m. Added with a quote as a condition, in the title and quantities, stating that it applies alongside § 2 of this article; the general condition now cites § 4, second paragraph, for the walls.",
+          "resolutionEvidence": ["e11", "p-4665d6b6ecf51740dfb890d0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950dbf47c240ce4bd0e433d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e03e56d50c8a497c5ab9568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4665d6b6ecf51740dfb890d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85fb285e0fb4d786b5312277",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["VLAREM I classification list, rubric 17.1.2.1 (not read)"]
+    },
+    {
+      "propositionId": "lk-493a7dbb-ec88-4b0a-94b2-1469ece838d9",
+      "inputSha256": "cee12ae312adbd126cef652441d354e8a5559a7377a302eece857f03974b4b28",
+      "outputSha256": "7dbdec60c1f968253a27e1a883ad5e79a005d4109a0893a2bb9d033c221bb016",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-b f1] Art. 5.17.4.3.19 § 1, third paragraph, also treats as existing tanks the gasoil or heating-oil tanks within rubric 17.3.2.1.1, 1°, a) that were first filled before 1 August 1995. The record covers all liquid groups, presents the existing-tank categories as complete and concludes that the construction rule does not apply to them; omitting this category misstates the rule for diesel and heating-oil tanks, the commonest tanks at a contractor's depot.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Add to the existing-tank exception: gasoil or heating-oil tanks within rubric 17.3.2.1.1, 1°, a) first filled before 1 August 1995 are also existing tanks (art. 5.17.4.3.19 § 1, third paragraph); quote that paragraph as evidence and adjust the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.17.4.3.19 § 1, third paragraph, also makes gasoil or heating-oil tanks within rubric 17.3.2.1.1, 1°, a) first filled before 1 August 1995 existing tanks. Quoted (e12) and added to the existing-tank exception and the title, with the second paragraph (tanks stay existing on permit renewal).",
+          "resolutionEvidence": ["e11", "e12", "p-baad0e64b29a1faf9b81c653"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-b f2] Art. 5.17.4.3.20 § 3 (newly classified tanks deemed existing tanks under art. 5.17.4.3.19 § 2 on renewal of the permit) is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Mention art. 5.17.4.3.20 § 3 in the newly-classified exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.17.4.3.20 § 3 quoted (e13) and added to the newly-classified exception and title; § 4 quoted (e14) with the note that it does not list art. 5.17.4.3.2.",
+          "resolutionEvidence": ["e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57bd58de6c89a0dc0bd54b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e62d95ccffd0aba44f67e897",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d1b6525b1e1bc812229b220",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 5.17.2 (construction codes, not read)",
+        "VLAREM I classification list, rubric 17 incl. 17.3.2.1.1 (not read)",
+        "Pre-1 June 2015 VLAREM II arts. 5.17.3.6-5.17.3.8 referred to by art. 5.17.4.3.19 § 7 (not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-639f2579-f4a1-4a6c-8e50-935d48f454ac",
+      "inputSha256": "32d015abe9bc56d24c49e6da8f9ffe9c199426e6cde209e2b7555120137060d7",
+      "outputSha256": "ca0b2a28292605374c8d288557512e1281347513fd440e1b3fc0af0273245ab0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-a f1] Art. 5.17.4.3.1 § 2 contains two separate prohibitions in two paragraphs with different objects and exception regimes: (a) group 1 stores in fixed tanks in cellars, above-ground rooms, under a building or its projection, subject to a permit exception and to the existing-tank and newly-classified-tank transitional exemptions; (b) group 1 stores in portable containers in basement floors, with no permit exception and with unclear reach of the tank-based transitional rules. The record itself has to qualify each exception per prohibition, which shows they are independently amendable rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e6", "e8"],
+          "proposedCorrection": "Split into one record for the fixed-tank location ban (permit exception, canopy rule, arts. 5.17.4.3.19 §§ 1, 3, 6 and 5.17.4.3.20 §§ 1-2) and one record for the portable-container basement ban (no permit exception; whether art. 5.17.4.3.19 § 3 reaches it stays unknown), keeping this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-cfc2b2b3-7982-4221-ba55-9a8a715b413a (fixed-tank ban with the permit exception and canopy rule) and lk-0d2c6c13-8562-4a5b-82b6-af9c107906ac (portable-container basement ban, no permit exception named; reach of the tank-based transitional rules stated as not settled), each with the section scope (art. 5.17.4.1.1), the transport exclusion (art. 5.17.4.1.2 § 2) and the group 1 definition; the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "p-f809e4d717a0251868026453",
+            "p-bed215324516fc36b4f4ceb3",
+            "p-87ff9921f54b4ffc71c6d2eb"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-b f1] The record states without qualification that the distance and prohibition rules do not apply to tanks newly classified from 1 June 2015 (art. 5.17.4.3.20 § 1), and the title repeats it. But art. 5.17.4.3.20 § 4, 'in afwijking van paragraaf 1', requires those tanks that are not part of a tank park to meet art. 5.17.4.3.1 (this article) by 1 June 2020 at the latest unless the permit says otherwise. For most depot tanks (no tank park) the location ban therefore applies; the record states the opposite.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Quote art. 5.17.4.3.20 § 4 and state that newly classified tanks not part of a tank park meet art. 5.17.4.3.1 from 1 June 2020 unless the permit says otherwise; limit the § 1 exemption to tanks in a tank park (more than 250 m3 in one bund) and correct the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.17.4.3.20 § 4, by derogation from § 1, makes newly classified tanks not part of a tank park meet art. 5.17.4.3.1 by 1 June 2020 unless the permit says otherwise. lk-cfc2b2b3-7982-4221-ba55-9a8a715b413a quotes § 4 and the tank-park definition of art. 1.1.2 (more than 250 m3 in one bund) and limits the § 1 exemption to tanks within a tank park or where the permit provides otherwise; title corrected. It also adds art. 5.17.4.3.19 § 1, third paragraph, § 5 and § 7 (pre-2015 references not archived, effect unknown) and art. 5.17.4.3.20 § 3.",
+          "resolutionEvidence": [
+            "p-93f969338ba0a6e5517597ce",
+            "p-7fe55cd0474f3b2d6fe48c65",
+            "p-547f0786e1f04932729c69b5",
+            "p-5d1b6525b1e1bc812229b220"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-b f2] The paragraph's two location bans (fixed tanks, derogable by permit; portable containers in basement floors, no permit derogation and uncertain existing-tank exemption) differ in exceptions; acceptable as one paragraph but could be separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Consider separate records for the fixed-tank ban and the portable-container basement ban.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-cfc2b2b3-7982-4221-ba55-9a8a715b413a (fixed-tank ban with the permit exception and canopy rule) and lk-0d2c6c13-8562-4a5b-82b6-af9c107906ac (portable-container basement ban, no permit exception named; reach of the tank-based transitional rules stated as not settled), each with the section scope (art. 5.17.4.1.1), the transport exclusion (art. 5.17.4.1.2 § 2) and the group 1 definition; the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "p-f809e4d717a0251868026453",
+            "p-bed215324516fc36b4f4ceb3",
+            "p-87ff9921f54b4ffc71c6d2eb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f8d0bf10539dc2ec82eda533",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f809e4d717a0251868026453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d1b6525b1e1bc812229b220",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-cfc2b2b3-7982-4221-ba55-9a8a715b413a",
+        "lk-0d2c6c13-8562-4a5b-82b6-af9c107906ac"
+      ],
+      "unreadSources": [
+        "VLAREM I classification list, rubric 17 incl. 17.3.2.1.1 (not read)",
+        "Pre-1 June 2015 VLAREM II arts. 5.17.3.6-5.17.3.8 referred to by art. 5.17.4.3.19 § 7 (not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-7fb9da2f-f061-4d37-95d4-514a72f91369",
+      "inputSha256": "7e6722c566ff052a0e727e7af1ecb4a8c4df6a154b838bee800f631c438f929c",
+      "outputSha256": "c80eb83f4131ca416fed71cc1c4ccfc0c8f46ce71ceddb37e23f0378c768d7bd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-a f1] The existing-tank exception omits art. 5.17.4.3.19 § 7: by derogation from § 5, existing tanks that are not part of a tank park had to meet arts. 5.17.3.6, 5.17.3.7 and 5.17.3.8 'as applicable before 1 June 2015' by 1 January 2003. Those are the pre-2015 numbers of the bund/foundation, bund capacity and distance articles (compare art. 5.17.4.3.20 § 4, which names the current 5.17.4.3.6-5.17.4.3.8 for the same purpose, and the 2026-10-16 technical amending decree, art. 4, which corrected the reference in § 7). So existing non-tank-park tanks are not simply outside the bund/foundation rules; they remain bound by the pre-2015 version, whose text is not archived. The record instead says only that the reach of § 3 'stays unknown'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e10", "e14"],
+          "proposedCorrection": "Add art. 5.17.4.3.19 § 7 with a quote, state that existing tanks outside a tank park had to meet the pre-1 June 2015 version of the corresponding bund/foundation article by 1 January 2003, and record that pre-2015 text as unread/unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.17.4.3.19 § 7 (by derogation from § 5, existing tanks outside a tank park meet arts. 5.17.3.6, 5.17.3.7 and 5.17.3.8 as applicable before 1 June 2015 by 1 January 2003) and § 1, third paragraph (pre-August 1995 gasoil/heating-oil tanks), quoted in both successors with § 5 and the tank-park definition. The 2026-10-16 technical decree (art. 4) only corrected the reference numbers; the pre-2015 text is not archived, so the successors state that whether it imposed comparable bund, foundation or support requirements stays unknown instead of asserting it.",
+          "resolutionEvidence": [
+            "p-547f0786e1f04932729c69b5",
+            "p-ca8ab011699a36bf880a2977",
+            "p-baad0e64b29a1faf9b81c653",
+            "p-7fe55cd0474f3b2d6fe48c65"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-a f2] § 1 (expert-supervised bund and foundation for tanks from 10,000 l, certificate for class 1-2 stores) and § 2 (support block for every fixed tank, stability study from 50,000 l) are separately amendable requirements with different objects and capacity triggers; the improvement split art. 5.17.4.3.2 § 1 and § 2 into separate records on the same standard.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into a § 1 record (bund and foundation, 10,000 l, certificate) and a § 2 record (support, stability study from 50,000 l), each with the transitional rules, keeping this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-4d26eb44-c013-41e4-a91d-05eefacd8cf6 (§ 1: bund and foundation from 10,000 l, expert certificate for class 1-2) and lk-bd3436e8-b658-45d8-9577-1b3631758646 (§ 2: support for every fixed tank, stability study from 50,000 l), each with the section scope, the transport exclusion and the transitional rules; the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "p-b3e127f17c10b0f05f73f2cc",
+            "p-8445d48035b3d15a8ac0eafb",
+            "p-bed215324516fc36b4f4ceb3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-b f1] The existing-tank exception omits art. 5.17.4.3.19 § 1, third paragraph (gasoil or heating-oil tanks of rubric 17.3.2.1.1, 1°, a) first filled before 1 August 1995 are existing tanks) and § 7 (existing tanks outside a tank park meet the pre-2015 art. 5.17.3.6-5.17.3.8 by 1 January 2003). Because the record leaves the reach of § 3 unknown, the effect is limited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e10"],
+          "proposedCorrection": "Add the gasoil/heating-oil category of § 1, third paragraph, and note § 7 with its pre-2015 references as not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.17.4.3.19 § 7 (by derogation from § 5, existing tanks outside a tank park meet arts. 5.17.3.6, 5.17.3.7 and 5.17.3.8 as applicable before 1 June 2015 by 1 January 2003) and § 1, third paragraph (pre-August 1995 gasoil/heating-oil tanks), quoted in both successors with § 5 and the tank-park definition. The 2026-10-16 technical decree (art. 4) only corrected the reference numbers; the pre-2015 text is not archived, so the successors state that whether it imposed comparable bund, foundation or support requirements stays unknown instead of asserting it.",
+          "resolutionEvidence": [
+            "p-547f0786e1f04932729c69b5",
+            "p-ca8ab011699a36bf880a2977",
+            "p-baad0e64b29a1faf9b81c653",
+            "p-7fe55cd0474f3b2d6fe48c65"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-92481-fin-b f2] § 1 (expert-supervised bund and foundation from 10,000 l, certificate for class 1-2) and § 2 (support for every tank, stability study from 50,000 l) have different triggers and, for the certificate and study, a second actor (the expert); kept together as related foundation rules, which is defensible but could be split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Consider splitting § 1 and § 2 into separate records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-4d26eb44-c013-41e4-a91d-05eefacd8cf6 (§ 1: bund and foundation from 10,000 l, expert certificate for class 1-2) and lk-bd3436e8-b658-45d8-9577-1b3631758646 (§ 2: support for every fixed tank, stability study from 50,000 l), each with the section scope, the transport exclusion and the transitional rules; the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "p-b3e127f17c10b0f05f73f2cc",
+            "p-8445d48035b3d15a8ac0eafb",
+            "p-bed215324516fc36b4f4ceb3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9ed5dd257ba3d9fa7a8bb6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e127f17c10b0f05f73f2cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8445d48035b3d15a8ac0eafb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d1b6525b1e1bc812229b220",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-4d26eb44-c013-41e4-a91d-05eefacd8cf6",
+        "lk-bd3436e8-b658-45d8-9577-1b3631758646"
+      ],
+      "unreadSources": [
+        "Code of good practice for bunds and foundations (not identified)",
+        "VLAREM I classification list, rubric 17 incl. 17.3.2.1.1 (not read)",
+        "Pre-1 June 2015 VLAREM II arts. 5.17.3.6-5.17.3.8 referred to by art. 5.17.4.3.19 § 7 (not archived; flemish-environment-technical-amending-decree-2026-10-16 art. 4 read)"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w6/stage-fix/run-lr5-opus-w6-92481-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "Successors: lk-222bbab8 -> lk-61918ca0-8c5b-40d3-840a-f1462164a8a3, lk-1f7c115e-0aa6-4f3d-8d5b-2e383318ff0a, lk-fe5a8477-c0f9-457c-982e-07297d947d85, lk-f95631e8-ba65-4817-8479-089fe8b7ff1d; lk-639f2579 -> lk-cfc2b2b3-7982-4221-ba55-9a8a715b413a, lk-0d2c6c13-8562-4a5b-82b6-af9c107906ac; lk-7fb9da2f -> lk-4d26eb44-c013-41e4-a91d-05eefacd8cf6, lk-bd3436e8-b658-45d8-9577-1b3631758646. No unassigned record has a typed relationship to a split original. Free-text mentions remain in lk-5bc32aa7-4b80-402f-94c5-670d521c196d and lk-4d5b82ac-534d-4181-af60-a68009b434b2 (SPLIT predecessors listing them as successors) and lk-ddb77f9f-4190-49b3-be58-f30eb8e41d9b (mentions lk-222bbab8); not edited (unassigned)."
+}

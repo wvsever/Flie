@@ -1,0 +1,938 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-35ef9e1cae05297609850fcc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-35ef-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9a892b031b7ebd7a4a51311b949bdfd1e7fc328d",
+  "startedAt": "2026-12-15T22:53:10Z",
+  "completedAt": "2026-12-15T23:05:40Z",
+  "assigned": [
+    "lk-b41805ad-658b-48e7-9833-2a7f554db564",
+    "lk-c3acfe3f-c5af-4a23-9299-4e6a274328e9",
+    "lk-ca835b0c-ce69-4a9d-bce8-0c6db48a93b6",
+    "lk-cdb4c753-d822-49eb-856c-689ebf9df9ff",
+    "lk-cf8c6ccb-622e-4ea6-a1dd-349166794efa",
+    "lk-d0bc6c7b-d5a0-40f1-9354-645c60d89483",
+    "lk-de557c70-7e07-4158-83a1-c55b6ebec0b9",
+    "lk-deb5acad-1ee4-4256-906a-17370f0b9c32"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b41805ad-658b-48e7-9833-2a7f554db564",
+      "inputSha256": "834456b3c85902a56879123a79224114847153189518636419eead81e78d42f2",
+      "outputSha256": "cd693c2cacdb895fe2bf14fd423583009dfcf3c93788919ddef52296231b9e3b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f1] Art. 6.4.0.1 sits in Part 6 (environmental conditions for non-classified installations, generally applicable under art. 6.1.0.1 unless otherwise provided); the identical prohibition for classified installations is art. 4.7.0.1 § 5. Neither is named.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name Part 6 in the title or limitations and note the parallel art. 4.7.0.1 § 5 for classified installations.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 6.4.0.1 is in Part 6 ('DEEL 6 MILIEUVOORWAARDEN VOOR NIET-INGEDEELDE INRICHTINGEN'), whose conditions are 'behoudens andersluidende bepaling van algemene toepassing' (art. 6.1.0.1), and art. 4.7.0.1, § 5 has the same wording for classified installations. Part 6 heading and art. 6.1.0.1 quoted (e2, e3); title, actor and a condition state the scope; the first limitation names art. 4.7.0.1, § 5.",
+          "resolutionEvidence": [
+            "p-b91530af477835aa355d543a",
+            "p-9976044fa3d49ebaa757daec",
+            "p-783ef937ceb5564dc2b2c54b"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f1] Art. 6.4.0.1 sits in VLAREM II part 6 (environmental conditions for non-classified installations), whose conditions are of general application unless otherwise provided (art. 6.1.0.1); the record does not name this scope, which explains why no specific actor is named.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the actor or limitations that art. 6.4.0.1 is in part 6 and applies generally under art. 6.1.0.1, so also to a contractor removing asbestos outside a classified installation.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 6.4.0.1 is in Part 6 ('DEEL 6 MILIEUVOORWAARDEN VOOR NIET-INGEDEELDE INRICHTINGEN'), whose conditions are 'behoudens andersluidende bepaling van algemene toepassing' (art. 6.1.0.1), and art. 4.7.0.1, § 5 has the same wording for classified installations. Part 6 heading and art. 6.1.0.1 quoted (e2, e3); title, actor and a condition state the scope; the first limitation names art. 4.7.0.1, § 5.",
+          "resolutionEvidence": [
+            "p-b91530af477835aa355d543a",
+            "p-9976044fa3d49ebaa757daec",
+            "p-783ef937ceb5564dc2b2c54b"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1020 f1] The regional prohibition in article 6.4.0.1 §5 is accurately reproduced, and article 4.7.0.1 §5 has parallel wording. The federal worker-protection Codex has a separate derogation for specified sealed-zone work subject to conditions; the regional text does not express that derogation. The proposition needs an explicit boundary between these regimes, rather than a single universally actionable ban.",
+          "proposedCorrection": "Add evidence-backed regional scope and parallel classified-installation provision; record the separate federal regime and unresolved interaction. Do not assume the federal derogation overrides the regional environmental ban.",
+          "evidenceIds": [],
+          "id": "f3",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Confirmed in the archived Codex (latin-1, HTML stripped): art. VI.3-14 bans the same tools for workers and, inserted by the royal decree of 19 December 2025 (in force 22 December 2025), allows tools forming fine particles only for removal under Title VI.3, chapter X, section 5 (hermetically sealed zone) with integrated absolute-filter extraction, manufacturer instructions, a risk analysis showing better protection and the derogation stated in the art. VI.3-27 notification. VLAREM II art. 6.4.0.1, § 5 and 4.7.0.1, § 5 have no derogation. The regional scope (Part 6, art. 6.1.0.1) and the parallel art. 4.7.0.1, § 5 are now stated; the federal regime and its derogation are recorded in the limitations as a separate regime whose interaction with the regional ban is unresolved, without treating it as an exception to the regional ban.",
+          "resolutionEvidence": [
+            "p-9976044fa3d49ebaa757daec",
+            "p-783ef937ceb5564dc2b2c54b",
+            "p-a951546ba7c47a5e220f9a98"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cd4d0620b084098af773fd9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f84dab34b15f00cb59817e5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a259ad0f5685d821a2f4d40b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Corrected in place; review set to null for re-review."
+    },
+    {
+      "propositionId": "lk-c3acfe3f-c5af-4a23-9299-4e6a274328e9",
+      "inputSha256": "d44398cca81cc408b474812d6b78b17360e8d2589264f1254fbea30271644068",
+      "outputSha256": "54c92a47c8890bda5913fa12dacd27a177bd8743684ca64e982a6bedfdc17b30",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f1] § 1 (repair every damage as soon as possible) and § 2 (hot or spark-producing repair work in the no-open-fire zone only after shutdown and below one fifth of the LEL, continuously monitored) have different triggers and consequences and are independently amendable.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into a § 1 record (damage repair) and a § 2 record (hot-work conditions in the no-open-fire zone).",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: § 1 (repair of damage) and § 2 (hot or spark-producing work in the no-open-fire zone after shutdown, below 1/5 LFL, continuously checked) are separate paragraphs with different triggers. Split into lk-70feceeb-715c-42bd-8de8-4bfa092e5579 (§ 1) and lk-b1926e16-2ba8-4b54-8d64-bdec0961bba8 (§ 2); § 1bis kept as context in the § 2 record's limitations; original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-13b39b2c8127604693b577ce",
+            "p-c9ffa5f2eab02809d73146bb",
+            "p-564430d35758da4dc5ae8da9"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f2] Section 5.16.4 applies to installations of subrubric 16.4 and not to loading and unloading of tank trucks, tank wagons and loading vessels (art. 5.16.4.1.1); not stated.",
+          "proposedCorrection": "Add the section scope from art. 5.16.4.1.1 to the conditions or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 5.16.4.1.1 applies section 5.16.4 to subrubric 16.4 and not to loading and unloading of tank trucks, tank wagons and loading vessels. Both successors quote it as condition and exception, together with art. 5.16.4.4.0 (subsection scope) and its 6° (permit may deviate for in-company LPG refuelling).",
+          "resolutionEvidence": ["p-f3480a381e2960978446f584", "p-856abbf196f87981d9073c1f"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f1] The record combines § 1 (every damage to the LPG refuelling station is repaired as quickly as possible) with § 2 (hot or spark-producing repair and maintenance work in the no-open-fire zone only after shutdown and below 1/5 of the lower flammability limit, checked continuously). These are separate paragraphs with different triggers (damage vs. hot work) and consequences, independently amendable.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) § 1 repair-of-damage duty and (b) § 2 hot-work condition with the shutdown, < 1/5 LFL and continuous monitoring conditions; consider linking § 1bis (risk analysis and written instructions when departing from the explosion-safety document) to (b).",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: § 1 (repair of damage) and § 2 (hot or spark-producing work in the no-open-fire zone after shutdown, below 1/5 LFL, continuously checked) are separate paragraphs with different triggers. Split into lk-70feceeb-715c-42bd-8de8-4bfa092e5579 (§ 1) and lk-b1926e16-2ba8-4b54-8d64-bdec0961bba8 (§ 2); § 1bis kept as context in the § 2 record's limitations; original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-13b39b2c8127604693b577ce",
+            "p-c9ffa5f2eab02809d73146bb",
+            "p-564430d35758da4dc5ae8da9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13b39b2c8127604693b577ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9ffa5f2eab02809d73146bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764765c0dde88617c79289b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-456e951fd3b2b9ba0805da11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-564430d35758da4dc5ae8da9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3074215f617b90ae0bdd7641",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-70feceeb-715c-42bd-8de8-4bfa092e5579",
+        "lk-b1926e16-2ba8-4b54-8d64-bdec0961bba8"
+      ],
+      "notes": "Split into lk-70feceeb-715c-42bd-8de8-4bfa092e5579, lk-b1926e16-2ba8-4b54-8d64-bdec0961bba8; original kept as history with lifecycle SPLIT, a dated limitation line and review set to null. New digests: lk-70feceeb-715c-42bd-8de8-4bfa092e5579 7a8adcba83096bfb52681d3b6f890cf4107d21007ed856abc59c9312ddde7996; lk-b1926e16-2ba8-4b54-8d64-bdec0961bba8 90c9938a88a3622b981c24f235bc58cf458b92b6ae46a150207dc2d521352870."
+    },
+    {
+      "propositionId": "lk-ca835b0c-ce69-4a9d-bce8-0c6db48a93b6",
+      "inputSha256": "3cf55f1f0ab06b838f2bdb6cb328a8cc1089e5ac10dcdb884ab47490be19f7d0",
+      "outputSha256": "75812e9b0761428cd284c3360affbe442941e0609854cf7dc3f9e6dd5125053d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f1] The rubric 2 heading (p-313e72fbca6825a3a6c88a65) excepts temporary storage and sorting of waste at its place of production for an organised regular removal, the operating seat counting as place of production for a producer working at external locations, and storage and sorting at one operating seat of business waste from several seats of the same person (not for processors, collectors, dealers or brokers). The actor describes exactly a contractor storing or sorting its own construction waste at its yard, which these exceptions normally take out of the rubric; the record has empty exceptions and only a truncated limitation reference (lk-d6c12e1c-…) without a dependency edge.",
+          "proposedCorrection": "Add the rubric 2 title exceptions with evidence from p-313e72fbca6825a3a6c88a65, or bind lk-d6c12e1c-9674-46c8-829e-599379e9cec3 as a dependency with its digest, and narrow the actor to operators not covered by those exceptions (for example waste processors or companies sorting third-party waste).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in the rubric 2 heading (p-313e72fbca6825a3a6c88a65): exception 2 (temporary storage and sorting at the place of production for an organised regular removal; the operating seat counts as place of production for a producer working at external locations) and exception 3 (storage and sorting at one seat of business waste from several seats of the same person, not for processors, collectors, dealers or brokers) take a contractor's own-waste yard out of rubric 2. Both exceptions are quoted (e6 to e8) and stated as exceptions, the actor is narrowed to operators outside them, the title names them, and the limitation points to lk-d6c12e1c-9674-46c8-829e-599379e9cec3 in full.",
+          "resolutionEvidence": ["p-313e72fbca6825a3a6c88a65", "p-be700103fc8829b8136b1ea3"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f1] The actor (\"a company that sorts construction and demolition waste ... at its yard\") points at exactly the case the rubric-2 title exceptions take out of rubric 2: temporary storage and sorting at the place of production for an organised regular removal is not waste processing, and for a producer working at external locations (a contractor) the operating seat counts as the place of production; storage and sorting at one seat of business waste from several seats of the same person is also excepted (not for processors, collectors, dealers, brokers). The exceptions array is empty and the dependency lk-d6c12e1c-9674-46c8-829e-599379e9cec3 is only mentioned in a limitation, so the record read alone suggests a contractor sorting its own waste at its yard is classified under 2.2.1.",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Rewrite the actor as the operator of a waste storage and sorting installation; add the rubric-2 title exceptions 2 and 3 to exceptions (citing p-313e72fbca6825a3a6c88a65) or bind lk-d6c12e1c-9674-46c8-829e-599379e9cec3 as a dependency, and state that 2.2.1 applies only where those exceptions do not.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in the rubric 2 heading (p-313e72fbca6825a3a6c88a65): exception 2 (temporary storage and sorting at the place of production for an organised regular removal; the operating seat counts as place of production for a producer working at external locations) and exception 3 (storage and sorting at one seat of business waste from several seats of the same person, not for processors, collectors, dealers or brokers) take a contractor's own-waste yard out of rubric 2. Both exceptions are quoted (e6 to e8) and stated as exceptions, the actor is narrowed to operators outside them, the title names them, and the limitation points to lk-d6c12e1c-9674-46c8-829e-599379e9cec3 in full.",
+          "resolutionEvidence": ["p-313e72fbca6825a3a6c88a65", "p-be700103fc8829b8136b1ea3"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f2] Subrubrics b) (recycling parks) and d) (sorting of one specific non-hazardous stream: class 2 up to 100 t, class 1 above) are omitted from the title although the title reads as the whole of 2.2.1; a yard sorting one stream falls under d).",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State in the title that only 2.2.1 a), c) and e) are covered, or add d).",
+          "rootCause": "OVERGENERALISED",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: subrubrics b) (recycling parks) and d) (sorting of one specific non-hazardous stream) exist in the same block and are not claimed. The title now says it covers 2.2.1 a), c) and e) and not b) and d), and the limitation states the d) thresholds.",
+          "resolutionEvidence": ["p-be700103fc8829b8136b1ea3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be700103fc8829b8136b1ea3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313e72fbca6825a3a6c88a65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2241d167f93a8b2a551daca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Corrected in place; review set to null for re-review."
+    },
+    {
+      "propositionId": "lk-cdb4c753-d822-49eb-856c-689ebf9df9ff",
+      "inputSha256": "92cc3920ebaf6f8c15f7d34c81ef8fb47922976c68934bb8d63587ee13e833e6",
+      "outputSha256": "ba82ee27b7475b7742f5957f83e71baf7fd6cf0e0ed226e3aef7d633288a828c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f1] Rubrics 2.1.1 (storage not linked to processing) and 2.1.2 (storage and transfer) are separate, independently amendable rubrics with different thresholds.",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Split into one record per rubric (2.1.1 and 2.1.2), each keeping the capacity-addition rule from the rubric 2 heading.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: 2.1.1 and 2.1.2 are separate rubrics with their own rows and thresholds. Split into lk-16e677a0-7214-4132-b257-1fd1745abfbd (2.1.1) and lk-ee459143-ff74-42a6-a1e8-f0d23d6f2367 (2.1.2), each with the summation rule, the storage-capacity definition and the 2.1 exclusions (animal by-products, vehicle wrecks); original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": ["p-313e72fbca6825a3a6c88a65"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f2] The rubric 2 heading (p-313e72fbca6825a3a6c88a65) excepts temporary storage and sorting of waste at its place of production for an organised regular removal, the operating seat counting as place of production for a producer working at external locations, and storage and sorting at one operating seat of business waste from several seats of the same person (not for processors, collectors, dealers or brokers). The actor describes exactly a contractor storing or sorting its own construction waste at its yard, which these exceptions normally take out of rubric 2.1, and the passage is cited (e2-e4) yet its exceptions are not claimed; the record has empty exceptions and only a truncated limitation reference (lk-d6c12e1c-…) without a dependency edge.",
+          "proposedCorrection": "Add the rubric 2 title exceptions with evidence from p-313e72fbca6825a3a6c88a65, or bind lk-d6c12e1c-9674-46c8-829e-599379e9cec3 as a dependency, and narrow the actor example.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in the rubric 2 heading (p-313e72fbca6825a3a6c88a65): exception 2 (temporary storage and sorting at the place of production for an organised regular removal; the operating seat counts as place of production for a producer working at external locations) and exception 3 (storage and sorting at one seat of business waste from several seats of the same person, not for processors, collectors, dealers or brokers) take a contractor's own-waste yard out of rubric 2. Both successors quote and state the exceptions and narrow the actor to operators outside them; the limitation points to lk-d6c12e1c-9674-46c8-829e-599379e9cec3 in full.",
+          "resolutionEvidence": ["p-313e72fbca6825a3a6c88a65"]
+        },
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f3] The VLAREMA fibre-content criterion is a definition of asbestos-containing waste for 2.1.2 e), not an exception.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move it to conditions.",
+          "rootCause": "OTHER",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Agreed: the fibre-content reference in row 2.1.2 e) defines asbestos-containing waste. In lk-ee459143-ff74-42a6-a1e8-f0d23d6f2367 it is a condition, not an exception; VLAREMA art. 2.3.2.1, § 1, 5° itself stays unread and unknown.",
+          "resolutionEvidence": ["p-313e72fbca6825a3a6c88a65"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f1] Rubrics 2.1.1 (storage not linked to processing) and 2.1.2 (storage and transfer/overslag not linked to processing) are two separate classification rubrics with their own definitions, rows and thresholds; combining them in one threshold record mixes two independently amendable triggers.",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Split into one record for rubric 2.1.1 and one for rubric 2.1.2, each with the shared rubric-2 summation remark.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: 2.1.1 and 2.1.2 are separate rubrics with their own rows and thresholds. Split into lk-16e677a0-7214-4132-b257-1fd1745abfbd (2.1.1) and lk-ee459143-ff74-42a6-a1e8-f0d23d6f2367 (2.1.2), each with the summation rule, the storage-capacity definition and the 2.1 exclusions (animal by-products, vehicle wrecks); original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": ["p-313e72fbca6825a3a6c88a65"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f2] The actor (\"a company storing ... at its yard or depot ..., for example collected construction and demolition waste or asbestos-cement waste before removal\") describes the case covered by the rubric-2 title exceptions (temporary storage at the place of production for organised regular removal; for a contractor the operating seat counts as the place of production; storage at one seat of waste from several seats of the same person). The exceptions array omits them; a limitation names lk-d6c12e1c but it is not bound as a dependency, so the record alone suggests such storage is classified.",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Rewrite the actor as the operator of a waste storage or transfer installation not linked to processing; add the rubric-2 title exceptions (p-313e72fbca6825a3a6c88a65) to exceptions or bind lk-d6c12e1c-9674-46c8-829e-599379e9cec3 as dependency.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in the rubric 2 heading (p-313e72fbca6825a3a6c88a65): exception 2 (temporary storage and sorting at the place of production for an organised regular removal; the operating seat counts as place of production for a producer working at external locations) and exception 3 (storage and sorting at one seat of business waste from several seats of the same person, not for processors, collectors, dealers or brokers) take a contractor's own-waste yard out of rubric 2. Both successors quote and state the exceptions and narrow the actor to operators outside them; the limitation points to lk-d6c12e1c-9674-46c8-829e-599379e9cec3 in full.",
+          "resolutionEvidence": ["p-313e72fbca6825a3a6c88a65"]
+        },
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f3] The VLAREMA art. 2.3.2.1 § 1, 5° fibre-content criterion is a definition of asbestos-containing waste for 2.1.2 e), not an exception.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move it to conditions as a definition.",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Agreed: the fibre-content reference in row 2.1.2 e) defines asbestos-containing waste. In lk-ee459143-ff74-42a6-a1e8-f0d23d6f2367 it is a condition, not an exception; VLAREMA art. 2.3.2.1, § 1, 5° itself stays unread and unknown.",
+          "resolutionEvidence": ["p-313e72fbca6825a3a6c88a65"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313e72fbca6825a3a6c88a65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be700103fc8829b8136b1ea3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-16e677a0-7214-4132-b257-1fd1745abfbd",
+        "lk-ee459143-ff74-42a6-a1e8-f0d23d6f2367"
+      ],
+      "notes": "Split into lk-16e677a0-7214-4132-b257-1fd1745abfbd, lk-ee459143-ff74-42a6-a1e8-f0d23d6f2367; original kept as history with lifecycle SPLIT, a dated limitation line and review set to null. New digests: lk-16e677a0-7214-4132-b257-1fd1745abfbd 1bde435ff2481c6faaf18beb1e3c8977d8dd17b69a14a61c8ee5ce789ea6a260; lk-ee459143-ff74-42a6-a1e8-f0d23d6f2367 cfddbd39b917019de163ea54407f0fdf6c7590391f0c02ce9ffee984e9b2acdf.",
+      "unreadSources": [
+        "VLAREMA art. 2.3.2.1, § 1, 5° (fibre-content limit) not read for this improvement"
+      ]
+    },
+    {
+      "propositionId": "lk-cf8c6ccb-622e-4ea6-a1dd-349166794efa",
+      "inputSha256": "67fc5d448a2991e0051afa4f94ea11645e22e155dd9ea7c889a52b13d3e9c474",
+      "outputSha256": "613f96677b81bf7a5da2c2b4cc7da1a586da24ff8aba01ff93f76bf16a87cfbf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f1] Art. 5.17.4.1.5 §§ 1-4 hold separately amendable duties: preventing dangerous contact (§ 1), compartments per hazard pictogram (§ 2), a ban on manufacturing or treatment in the store (§ 3), storage only in the designated store and a marked place for empty contaminated containers (§ 4). The § 3 prohibition is also put under conditions.",
+          "evidenceIds": ["e2", "e4", "e6", "e7", "e8"],
+          "proposedCorrection": "Split per paragraph (at least § 1, § 2, § 3 and § 4) and record the § 3 ban as a prohibition, not a condition.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: §§ 1 to 4 of art. 5.17.4.1.5 hold separately amendable duties. Split into lk-7ded26e6-1205-440e-9693-78943f3b85bb (§ 1), lk-015ae90d-efaf-4c9a-a7e2-05767200d01d (§ 2), lk-24f9ebc8-2137-4f18-8d5d-b66e2b50fec7 (§ 3, now kind prohibition) and lk-d29a38a8-3a90-4388-8dd4-0ff0486e1d6f (§ 4, both sentences kept together as the designated-store rule); original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-c26f9bfb08b51290131f44b3",
+            "p-a209d0c092ca5b2359008444",
+            "p-ea87a60c85f77c79822a97e0",
+            "p-9c68a88d9cea30c73006e2d3"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f2] Art. 5.17.4.1.2 § 1 (for liquid fuels only pictogram GHS02 counts, which matters for compartments with diesel) and § 2 (short-term storage linked to transport excluded) qualify the section and are not mentioned.",
+          "proposedCorrection": "Add both as conditions or limitations of the § 2 compartment record.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 5.17.4.1.1 limits section 5.17.4 to rubric 17 installations for dangerous solids or liquids; art. 5.17.4.1.2, § 1 counts all CLP pictograms but only GHS02 for liquid fuels; § 2 excludes short-term storage linked to transport, with a counter-rule for regular port, quay and rail-yard stores. Each successor quotes the scope (condition) and the transport exclusion (exception); lk-015ae90d-efaf-4c9a-a7e2-05767200d01d (compartments) also states the pictogram rule. Transitional rules for existing tanks (arts. 5.17.4.2.11, § 3, 5.17.4.3.19, § 3) are noted as not determined for this article.",
+          "resolutionEvidence": [
+            "p-bed215324516fc36b4f4ceb3",
+            "p-256c0827eccaf30608e03f3f",
+            "p-87ff9921f54b4ffc71c6d2eb"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f1] Art. 5.17.4.1.5 §§ 1-4 hold five independent duties: preventing dangerous contact (§ 1), compartments by hazard pictogram per annex 5.17.1 (§ 2), a ban on manufacturing or treatment in the store and separation zones (§ 3), storage only in the designated store (§ 4, first sentence) and a marked place for empty contaminated containers (§ 4, second sentence). The § 3 prohibition is modelled as a condition rather than a prohibition.",
+          "evidenceIds": ["e2", "e4", "e6", "e7", "e8"],
+          "proposedCorrection": "Split at least into §§ 1, 2, 3 and 4 (the two § 4 sentences may stay together), modelling § 3 as a prohibition.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: §§ 1 to 4 of art. 5.17.4.1.5 hold separately amendable duties. Split into lk-7ded26e6-1205-440e-9693-78943f3b85bb (§ 1), lk-015ae90d-efaf-4c9a-a7e2-05767200d01d (§ 2), lk-24f9ebc8-2137-4f18-8d5d-b66e2b50fec7 (§ 3, now kind prohibition) and lk-d29a38a8-3a90-4388-8dd4-0ff0486e1d6f (§ 4, both sentences kept together as the designated-store rule); original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-c26f9bfb08b51290131f44b3",
+            "p-a209d0c092ca5b2359008444",
+            "p-ea87a60c85f77c79822a97e0",
+            "p-9c68a88d9cea30c73006e2d3"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f2] Art. 5.17.4.1.2 (same subsection) is not reflected: § 1 says that for liquid fuels only pictogram GHS02 counts when applying the section (decisive for the compartment duty of § 2 for diesel or heating oil, the very case the Flie limitation names), and § 2 excludes short-term storage linked to transport (loading, unloading, transfer). The scope article 5.17.4.1.1 (rubric 17 installations, dangerous solids or liquids) is also not stated.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the GHS02-only rule for liquid fuels and the transport-related short-term storage exclusion from art. 5.17.4.1.2 as exceptions/conditions, and the scope of art. 5.17.4.1.1, to each successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 5.17.4.1.1 limits section 5.17.4 to rubric 17 installations for dangerous solids or liquids; art. 5.17.4.1.2, § 1 counts all CLP pictograms but only GHS02 for liquid fuels; § 2 excludes short-term storage linked to transport, with a counter-rule for regular port, quay and rail-yard stores. Each successor quotes the scope (condition) and the transport exclusion (exception); lk-015ae90d-efaf-4c9a-a7e2-05767200d01d (compartments) also states the pictogram rule. Transitional rules for existing tanks (arts. 5.17.4.2.11, § 3, 5.17.4.3.19, § 3) are noted as not determined for this article.",
+          "resolutionEvidence": [
+            "p-bed215324516fc36b4f4ceb3",
+            "p-256c0827eccaf30608e03f3f",
+            "p-87ff9921f54b4ffc71c6d2eb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26f9bfb08b51290131f44b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a209d0c092ca5b2359008444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea87a60c85f77c79822a97e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c68a88d9cea30c73006e2d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-750236ff5f2b8dee08f70630",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-7ded26e6-1205-440e-9693-78943f3b85bb",
+        "lk-015ae90d-efaf-4c9a-a7e2-05767200d01d",
+        "lk-24f9ebc8-2137-4f18-8d5d-b66e2b50fec7",
+        "lk-d29a38a8-3a90-4388-8dd4-0ff0486e1d6f"
+      ],
+      "notes": "Split into lk-7ded26e6-1205-440e-9693-78943f3b85bb, lk-015ae90d-efaf-4c9a-a7e2-05767200d01d, lk-24f9ebc8-2137-4f18-8d5d-b66e2b50fec7, lk-d29a38a8-3a90-4388-8dd4-0ff0486e1d6f; original kept as history with lifecycle SPLIT, a dated limitation line and review set to null. New digests: lk-7ded26e6-1205-440e-9693-78943f3b85bb 82a4f67cb6373d2f32770342f4f6c1b8ceae0ecc81779ec1597b246bd262efd4; lk-015ae90d-efaf-4c9a-a7e2-05767200d01d 3e43fc4a0982ccec3316ba492bd1359c352b14992dd5adc8122ea1ca8d1a6b98; lk-24f9ebc8-2137-4f18-8d5d-b66e2b50fec7 ff88e935eacbc5b123ce4dd3df4694133df1d127b0018dfbc1c5ddca0c06e142; lk-d29a38a8-3a90-4388-8dd4-0ff0486e1d6f 37d77a19d08c869d4e9f3858a6aca84ae5cb0254f1f67bfea5b16eb86f05ee7e.",
+      "unreadSources": ["VLAREM II annex 5.17.1 (separation table) not reread for this improvement"]
+    },
+    {
+      "propositionId": "lk-d0bc6c7b-d5a0-40f1-9354-645c60d89483",
+      "inputSha256": "d0fcfa6b4a53af6440a8f936751b1ceb5c9783fdd91cc133ee74be314d748c65",
+      "outputSha256": "35c849f7834c77bf89583a503391a263b1654df53d3192ac4e30a7e031e246d0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f1] § 8 (prior consent of an approved environmental expert for any change to the tank or welding of fittings) has a different trigger (any change, not only a risky repair) and involves a third-party approval; it is independently amendable from the repair preparation duties of §§ 1 and 7.",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Split § 8 into its own record; §§ 1 and 7 may stay together as repair preparation.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: § 8 (prior consent of an approved environmental expert for any change or welding of fittings) has a different trigger from the repair preparation of §§ 1 and 7. Split into lk-cd5dc716-6aac-47c8-9997-3e4fcb160e70 (§§ 1 and 7) and lk-44c60545-86d6-4d70-b303-15d6612a0c59 (§ 8); original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-b59540112c8caac23cf12108",
+            "p-274e78d9ee7623c1b849d0f2",
+            "p-cd95106dffec1588818dde70"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f2] Subsection 5.17.3.3 applies to stores of rubric 17.1.2.2 in fixed tanks, without prejudice to the royal decree of 21 October 1968; stores existing on 1 May 1999 are excluded by art. 5.17.3.3.1 § 2, but art. 5.17.3.3.17 reapplies art. 5.17.3.3.12 to them. Not stated.",
+          "proposedCorrection": "Add the subsection scope and the existing-store rule (which keeps art. 5.17.3.3.12 applicable) to conditions or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 5.17.3.3.1, § 1 applies the subsection to rubric 17.1.2.2 stores in fixed tanks without prejudice to the royal decree of 21 October 1968; § 2 excludes stores existing on 1 May 1999 except as provided in art. 5.17.3.3.17, which lists art. 5.17.3.3.12 among the articles they must meet. Both successors quote all three as conditions; the 1968 royal decree is not archived and stays unknown.",
+          "resolutionEvidence": [
+            "p-aebfeaa35e2e35ad48ad398b",
+            "p-bb132bcccdcf5aa0f9698a4a",
+            "p-5aaf83faa9b0096411424869"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f1] The record joins § 1 (empty, blind-flange and clean before a risky repair) and § 7 (air draught during cleaning and repair) with § 8, which has a different trigger (any change to the tank or welding of fittings, whether or not a repair) and a different consequence (prior consent of an approved environmental expert).",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Split § 8 into its own record; keep §§ 1 and 7 together (or with §§ 2-6) as the repair procedure.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: § 8 (prior consent of an approved environmental expert for any change or welding of fittings) has a different trigger from the repair preparation of §§ 1 and 7. Split into lk-cd5dc716-6aac-47c8-9997-3e4fcb160e70 (§§ 1 and 7) and lk-44c60545-86d6-4d70-b303-15d6612a0c59 (§ 8); original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-b59540112c8caac23cf12108",
+            "p-274e78d9ee7623c1b849d0f2",
+            "p-cd95106dffec1588818dde70"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f2] The scope article 5.17.3.3.1 is not stated: the subsection applies to storage of dangerous gases of rubric 17.1.2.2 in fixed tanks, without prejudice to the royal decree of 21 October 1968, and art. 5.17.3.3.17 makes art. 5.17.3.3.12 apply also to storages existing on 1 May 1999 (which § 2 otherwise excludes).",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the rubric 17.1.2.2 scope, the reservation of the 1968 royal decree and the existing-storage rule (5.17.3.3.1 § 2 with 5.17.3.3.17) to conditions or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 5.17.3.3.1, § 1 applies the subsection to rubric 17.1.2.2 stores in fixed tanks without prejudice to the royal decree of 21 October 1968; § 2 excludes stores existing on 1 May 1999 except as provided in art. 5.17.3.3.17, which lists art. 5.17.3.3.12 among the articles they must meet. Both successors quote all three as conditions; the 1968 royal decree is not archived and stays unknown.",
+          "resolutionEvidence": [
+            "p-aebfeaa35e2e35ad48ad398b",
+            "p-bb132bcccdcf5aa0f9698a4a",
+            "p-5aaf83faa9b0096411424869"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1309ce0598ea5f664496fa23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b59540112c8caac23cf12108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274e78d9ee7623c1b849d0f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd95106dffec1588818dde70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f983229eba08444a4a6e629f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44417223883389ff075be2b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e722061f1f41c17b3f648223",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-cd5dc716-6aac-47c8-9997-3e4fcb160e70",
+        "lk-44c60545-86d6-4d70-b303-15d6612a0c59"
+      ],
+      "notes": "Split into lk-cd5dc716-6aac-47c8-9997-3e4fcb160e70, lk-44c60545-86d6-4d70-b303-15d6612a0c59; original kept as history with lifecycle SPLIT, a dated limitation line and review set to null. New digests: lk-cd5dc716-6aac-47c8-9997-3e4fcb160e70 32709ca3caed4c0bfb9b8436c33ea57ac05a5c2d9538c4867c317145e65b3682; lk-44c60545-86d6-4d70-b303-15d6612a0c59 d2d9040882e71e51eaac6679253caa5257f992b769da9863cdc240e3ab92d5e9.",
+      "unreadSources": [
+        "Royal decree of 21 October 1968 on stores of liquefied commercial propane and butane (not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-de557c70-7e07-4158-83a1-c55b6ebec0b9",
+      "inputSha256": "15fc156d0a32b077c281a691761cc70916afc949d5d8f95913a24f967d0b93bb",
+      "outputSha256": "802dbc959df696c287879e82e964aff002f85146f578d0bbaf2b900ef7651417",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f1] The record merges two articles with different scopes (art. 6.13.2.5 for non-classified installations of art. 6.13.1.1 and art. 5.12.0.4 for rubric 12) and five independent duties (heating, extinguishers, fire permit, smoking ban, A1 chimneys). The Synergrid C2/112 extinguisher exception exists only in art. 6.13.2.5, yet the merged record lets it read as applying to rubric 12; art. 5.12.0.4 also has an outward-opening escape-door rule not covered.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split by article and by duty (at least fire permit, smoking ban, extinguishers with the C2/112 exception for 6.13.2.5 only, heating, chimneys).",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 6.13.2.5 (Part 6, installations of art. 6.13.1.1, 1° to 4°) and art. 5.12.0.4 (rubric 12) have different scopes and each holds separate duties. Split into lk-daae251f-783b-4133-bd5b-b2253e6ccc8e (heating), lk-c3b4f36e-e210-43dd-a3fe-809ecb75e6d8 (extinguishers with the C2/112 exception), lk-67fd18a5-8c1c-4406-b75b-96906307bddd (fire permit), lk-e1900a81-44fe-4ab1-ab38-34707b0e5a74 (smoking ban) and lk-1c826bf5-d630-44b4-9401-6c7eb476f5ce (A1 chimneys) for art. 6.13.2.5, and lk-b98fd70f-b0bb-47ee-beab-49e468d8cebf (fire permit) for art. 5.12.0.4; the other art. 5.12.0.4 duties, including outward-opening escape doors, are named as not proposed. Original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": ["p-3f0768264cf97e3ae5065c08", "p-9f8abc3ddf83b9fa326fb8a3"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f2] Chapter 6.13 scope (art. 6.13.1.1 and 6.13.2.1: transformers of 100 to 1000 kVA, mobile transformers of 100 kVA or more on construction sites, fixed batteries above 10 000 Ah x V, fixed charging installations above 10 kW) is not stated.",
+          "proposedCorrection": "Add the scope thresholds as conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 6.13.1.1, 1° to 4° and art. 6.13.2.1 set the scope (mobile transformers of 100 kVA or more on construction, demolition or road-works sites; other transformers 100-1000 kVA; fixed batteries above 10,000 Ah x V; fixed charging installations above 10 kW). Each art. 6.13.2.5 successor quotes them, with the Part 6 heading, as a condition; the art. 5.12.0.4 successor quotes the rubric 12 scope of art. 5.12.0.1.",
+          "resolutionEvidence": [
+            "p-36e238dc91ad289c98f8ff58",
+            "p-8aebb31d879d55fb1eab2bea",
+            "p-dc719c6bfb40c75903eb283e"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f1] The record merges two articles with different scopes (art. 6.13.2.5 in part 6 for non-classified transformers, batteries and charging installations of art. 6.13.1.1, and art. 5.12.0.4 for rubric 12 classified installations) and, within them, at least five independent duties: safe heating, extinguishers per 150 m2, fire permit for hot work, smoking ban with signage and A1 chimneys/ducts (plus outward-opening escape doors in 5.12.0.4, not covered).",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split by article and by duty; at minimum one record for the fire-permit rule per article, one for extinguishers, one for heating and one for the smoking ban.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 6.13.2.5 (Part 6, installations of art. 6.13.1.1, 1° to 4°) and art. 5.12.0.4 (rubric 12) have different scopes and each holds separate duties. Split into lk-daae251f-783b-4133-bd5b-b2253e6ccc8e (heating), lk-c3b4f36e-e210-43dd-a3fe-809ecb75e6d8 (extinguishers with the C2/112 exception), lk-67fd18a5-8c1c-4406-b75b-96906307bddd (fire permit), lk-e1900a81-44fe-4ab1-ab38-34707b0e5a74 (smoking ban) and lk-1c826bf5-d630-44b4-9401-6c7eb476f5ce (A1 chimneys) for art. 6.13.2.5, and lk-b98fd70f-b0bb-47ee-beab-49e468d8cebf (fire permit) for art. 5.12.0.4; the other art. 5.12.0.4 duties, including outward-opening escape doors, are named as not proposed. Original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": ["p-3f0768264cf97e3ae5065c08", "p-9f8abc3ddf83b9fa326fb8a3"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f2] The Synergrid C2/112 exception for transformers in closed electricity cabins is in art. 6.13.2.5 only; art. 5.12.0.4 has no such exception. Stated unqualified in a record that also covers rubric 12 rooms, it extends the exception to classified installations.",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Limit the exception to art. 6.13.2.5 (non-classified installations under chapter 6.13).",
+          "rootCause": "OVERGENERALISED",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: the C2/112 sentence appears only in art. 6.13.2.5; art. 5.12.0.4 has no such exception. The exception is now only in lk-c3b4f36e-e210-43dd-a3fe-809ecb75e6d8 (art. 6.13.2.5) and the limitations state it has no counterpart in art. 5.12.0.4.",
+          "resolutionEvidence": ["p-3f0768264cf97e3ae5065c08", "p-9f8abc3ddf83b9fa326fb8a3"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f3] Chapter 6.13 applies only to the installations of art. 6.13.1.1 (e.g. transformers 100-1000 kVA, batteries above 10,000 Ah x V, charging installations above 10 kW) and section 6.13.2 to points 1° to 4° (art. 6.13.2.1); these thresholds are not given.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 6.13.1.1 / 6.13.2.1 scope thresholds to the conditions of the 6.13.2.5 successors.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 6.13.1.1, 1° to 4° and art. 6.13.2.1 set the scope (mobile transformers of 100 kVA or more on construction, demolition or road-works sites; other transformers 100-1000 kVA; fixed batteries above 10,000 Ah x V; fixed charging installations above 10 kW). Each art. 6.13.2.5 successor quotes them, with the Part 6 heading, as a condition; the art. 5.12.0.4 successor quotes the rubric 12 scope of art. 5.12.0.1.",
+          "resolutionEvidence": [
+            "p-36e238dc91ad289c98f8ff58",
+            "p-8aebb31d879d55fb1eab2bea",
+            "p-dc719c6bfb40c75903eb283e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f0768264cf97e3ae5065c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8abc3ddf83b9fa326fb8a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aebb31d879d55fb1eab2bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e2c2e692efa65a0db5cc381",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e1c7f43835c4003fa42e83b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e012a4dc4b62d959ec8faaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e991e972327ae414f5c237",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-daae251f-783b-4133-bd5b-b2253e6ccc8e",
+        "lk-c3b4f36e-e210-43dd-a3fe-809ecb75e6d8",
+        "lk-67fd18a5-8c1c-4406-b75b-96906307bddd",
+        "lk-e1900a81-44fe-4ab1-ab38-34707b0e5a74",
+        "lk-1c826bf5-d630-44b4-9401-6c7eb476f5ce",
+        "lk-b98fd70f-b0bb-47ee-beab-49e468d8cebf"
+      ],
+      "notes": "Split into lk-daae251f-783b-4133-bd5b-b2253e6ccc8e, lk-c3b4f36e-e210-43dd-a3fe-809ecb75e6d8, lk-67fd18a5-8c1c-4406-b75b-96906307bddd, lk-e1900a81-44fe-4ab1-ab38-34707b0e5a74, lk-1c826bf5-d630-44b4-9401-6c7eb476f5ce, lk-b98fd70f-b0bb-47ee-beab-49e468d8cebf; original kept as history with lifecycle SPLIT, a dated limitation line and review set to null. New digests: lk-daae251f-783b-4133-bd5b-b2253e6ccc8e 25efdaf3bfb740b9b1abaefaee79a3d9aab321a85de15254dcac3519cd2c631c; lk-c3b4f36e-e210-43dd-a3fe-809ecb75e6d8 59c0a96ad71260cfc1151f6b972078a28094f76bcbb86e7d89d7269f864a6350; lk-67fd18a5-8c1c-4406-b75b-96906307bddd 66d9a6f1b4a54de363a147cd0f21efe4d48514def28ecad851cf376c8ad23c79; lk-e1900a81-44fe-4ab1-ab38-34707b0e5a74 725dabe488fdd2d3fc7882a48c7931a92dcc656ae60125335c852af3d64aa5f8; lk-1c826bf5-d630-44b4-9401-6c7eb476f5ce eb93efa80f759d6cd7c688837a4f9b51f21317e0cf31748a56a4695dded64d7e; lk-b98fd70f-b0bb-47ee-beab-49e468d8cebf de0777bd04e5c193c7d73349fe5e7a4493c71b643d0da4ba7a30c39e73102f9e.",
+      "unreadSources": ["Synergrid C2/112 (technical prescription, not archived)"]
+    },
+    {
+      "propositionId": "lk-deb5acad-1ee4-4256-906a-17370f0b9c32",
+      "inputSha256": "9930e5257baa8994fd8a9e87a74bcafd1cd8e622f54ea78130566e5861438f0c",
+      "outputSha256": "b9d0438e74b4c4a08252474a193310b42960dafd4686c387ec83cad61d95dc14",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f1] Three articles and an annex with separate duties are merged: cleaning procedure before repairing group 1 tanks (5.17.4.1.14 § 1), ban on storing group 1 liquids in the repair workshop (§ 2), certificates (5.17.4.1.19), transport and placement standards (5.17.4.1.20) and construction codes with precedence (annex 5.17.2). Prohibitions and annex rules are put under conditions.",
+          "proposedCorrection": "Split per article (and § 2 of 5.17.4.1.14 separately), with annex 5.17.2 in its own record.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 5.17.4.1.14, § 1 and § 2, art. 5.17.4.1.19, art. 5.17.4.1.20 and annex 5.17.2 have different triggers and consequences. Split into lk-041e8aaa-7279-480a-a750-4e47c0a8e3f2 (§ 1), lk-ee5cb6f5-5550-4f6a-9290-bb89260eada3 (§ 2, kind prohibition), lk-234cf32d-6df9-4ffc-9756-0b7076994f6b (art. 5.17.4.1.19), lk-dd4b3da4-a3ce-4b28-bb11-5de193c44ae0 (art. 5.17.4.1.20, with the existing-tank rules of arts. 5.17.4.2.11, § 3 and 5.17.4.3.19, § 3) and lk-3838cabb-89b5-4db1-84d9-0f97d9e12e50 (annex 5.17.2); original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-377c0826076a7dc89276e34f",
+            "p-ff2e23733695354c79573c96",
+            "p-f917756f147a7a12c03d2d71",
+            "p-fee2f6996f72f27854259829",
+            "p-fd31c82a7a5c35d1e4e534e7"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-a f2] Annex 5.17.2 allows departing from the order of codes after a detailed written justification by the expert, with equivalent protection; not stated.",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add the derogation to the annex record.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in annex 5.17.2, point 1: the order may be departed from only after a detailed written reasoning of the expert doing the construction control or prototype test, giving equivalent soil and groundwater protection; the attestation is shown on request, added to the report and a copy is sent by the operator to the afdeling Milieu; superseded standards are replaced by the current ones. lk-3838cabb-89b5-4db1-84d9-0f97d9e12e50 quotes these and states the derogation as an exception and the replacement rule as a condition.",
+          "resolutionEvidence": ["p-da22ed0b9544e428d3702f4d"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f1] The record combines four provisions with different triggers and consequences: art. 5.17.4.1.14 § 1 (cleaning procedure before repair or internal inspection of group 1 tanks), § 2 (no group 1 liquids in the repair workshop), art. 5.17.4.1.19 (certificates kept available), art. 5.17.4.1.20 (transport, placement and connection per standards) and annex 5.17.2 (codes for construction and its control). The title also cites only § 1 of art. 5.17.4.1.14 although § 2 is claimed.",
+          "evidenceIds": ["e2", "e4", "e5", "e7", "e9"],
+          "proposedCorrection": "Split into separate records per article (and § 2 of 5.17.4.1.14 separately), with annex 5.17.2 in its own record.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 5.17.4.1.14, § 1 and § 2, art. 5.17.4.1.19, art. 5.17.4.1.20 and annex 5.17.2 have different triggers and consequences. Split into lk-041e8aaa-7279-480a-a750-4e47c0a8e3f2 (§ 1), lk-ee5cb6f5-5550-4f6a-9290-bb89260eada3 (§ 2, kind prohibition), lk-234cf32d-6df9-4ffc-9756-0b7076994f6b (art. 5.17.4.1.19), lk-dd4b3da4-a3ce-4b28-bb11-5de193c44ae0 (art. 5.17.4.1.20, with the existing-tank rules of arts. 5.17.4.2.11, § 3 and 5.17.4.3.19, § 3) and lk-3838cabb-89b5-4db1-84d9-0f97d9e12e50 (annex 5.17.2); original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-377c0826076a7dc89276e34f",
+            "p-ff2e23733695354c79573c96",
+            "p-f917756f147a7a12c03d2d71",
+            "p-fee2f6996f72f27854259829",
+            "p-fd31c82a7a5c35d1e4e534e7"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-35ef-b f2] The title says annex 5.17.2 sets construction codes \"in a fixed order of precedence\", but the annex allows departure from the order after a detailed written reasoning of the expert performing the construction control or prototype test, giving equivalent protection against soil and groundwater pollution, with the reasoning attested and a copy sent by the operator to the environmental permit department. Also omitted: superseded standards are replaced by the current ones.",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "State the derogation from the order (expert written reasoning, equivalence, attestation, copy to the afdeling Milieu) in the annex 5.17.2 successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in annex 5.17.2, point 1: the order may be departed from only after a detailed written reasoning of the expert doing the construction control or prototype test, giving equivalent soil and groundwater protection; the attestation is shown on request, added to the report and a copy is sent by the operator to the afdeling Milieu; superseded standards are replaced by the current ones. lk-3838cabb-89b5-4db1-84d9-0f97d9e12e50 quotes these and states the derogation as an exception and the replacement rule as a condition.",
+          "resolutionEvidence": ["p-da22ed0b9544e428d3702f4d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ffa5b5d16b5b38545c5541f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-377c0826076a7dc89276e34f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff2e23733695354c79573c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f917756f147a7a12c03d2d71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee2f6996f72f27854259829",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da22ed0b9544e428d3702f4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c05e27222905a508a4cacee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16ca438af7bda20adcfe51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898beabcb97888fa6bf65810",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-041e8aaa-7279-480a-a750-4e47c0a8e3f2",
+        "lk-ee5cb6f5-5550-4f6a-9290-bb89260eada3",
+        "lk-234cf32d-6df9-4ffc-9756-0b7076994f6b",
+        "lk-dd4b3da4-a3ce-4b28-bb11-5de193c44ae0",
+        "lk-3838cabb-89b5-4db1-84d9-0f97d9e12e50"
+      ],
+      "notes": "Split into lk-041e8aaa-7279-480a-a750-4e47c0a8e3f2, lk-ee5cb6f5-5550-4f6a-9290-bb89260eada3, lk-234cf32d-6df9-4ffc-9756-0b7076994f6b, lk-dd4b3da4-a3ce-4b28-bb11-5de193c44ae0, lk-3838cabb-89b5-4db1-84d9-0f97d9e12e50; original kept as history with lifecycle SPLIT, a dated limitation line and review set to null. New digests: lk-041e8aaa-7279-480a-a750-4e47c0a8e3f2 856aed1f497facfc436b6ccbe94b9476e200b20c507f6570447b25bd681949e7; lk-ee5cb6f5-5550-4f6a-9290-bb89260eada3 9bee80b87beb414aa4786ce1c99fe396c158e56a38bdb6f78517b8a84c79823a; lk-234cf32d-6df9-4ffc-9756-0b7076994f6b 842e772d406c2615d5387c836e217f8ce86d813342e291bbb41d0e29da436d9a; lk-dd4b3da4-a3ce-4b28-bb11-5de193c44ae0 680b4b7368d539d2a7565ecea0838e7349106abb56901b4f6142349303a33056; lk-3838cabb-89b5-4db1-84d9-0f97d9e12e50 ba377cd4ca868f837340b0f376648d4d9a298dbafd645d147d4101f7e5e0782c."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "run in the improvement worktree after all edits and formatting"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "0 errors, 0 cycles in the improvement worktree; warnings are pre-existing and none concern the assigned records or successors"
+    }
+  ],
+  "notes": "Two assigned records corrected in place (b41805ad, ca835b0c), six split into 21 successors. No other proposition holds a typed relationship to a split original; textual mentions remain in limitations of lk-1e041aa8-6be6-4be1-8f17-9cb781c4da8a (d0bc6c7b), lk-0a2b09e7-1e5b-406e-b7f4-0a657df8da10, lk-52c91f99-e62f-491c-8352-cacd052dd937, lk-56bae9d2-af87-4602-bb2b-d06c8d524195, lk-ac6b03ad-0e0c-41a8-942b-36915c6f4c4f (de557c70) and lk-4d5b82ac-534d-4181-af60-a68009b434b2, lk-5eb64146-ae50-4668-8dc3-f6dac509f450, lk-d5855840-ce1c-4a09-8096-9120c0e0c765 (deb5acad); they were not edited (unassigned)."
+}

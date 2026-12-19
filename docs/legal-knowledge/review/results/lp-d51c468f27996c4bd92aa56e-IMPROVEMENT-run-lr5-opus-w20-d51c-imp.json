@@ -1,0 +1,406 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d51c468f27996c4bd92aa56e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-d51c-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9160e2aa4af4538308198df1efc157e89261ac5d",
+  "startedAt": "2026-12-16T19:25:58Z",
+  "completedAt": "2026-12-16T19:36:37Z",
+  "assigned": [
+    "lk-0a19d790-0cf4-4641-8dd5-0b27404585cd",
+    "lk-12d6d195-b602-4d5e-a6df-fd68db546352",
+    "lk-2ad7c532-8559-4778-bba3-cda998627889",
+    "lk-3a827f1b-c250-46e2-9585-f75981ce9848"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0a19d790-0cf4-4641-8dd5-0b27404585cd",
+      "inputSha256": "e3628c73b9c635f1a2c019a42a2a8b8e67678405d9b3ce684adb4e25b7a2a891",
+      "outputSha256": "4c95d56f60559e7ac6e27591a97a11f0c8ad507bf606d91495161ba786a97e38",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-ec53492b-3e83-4a90-ab4c-c4ff77db4858",
+        "lk-975381cf-f9db-4694-bbc7-f704285ed112",
+        "lk-8926333a-3849-4fe7-86d8-51a9458ed729"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 197/19 § 1, last paragraph: for property under art. 123/2 § 1, 3° chapter IIIter applies only to solar applications (1°); this scope limit is only in the limitations and the title states the heat-pump periods without it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the heritage-property restriction (art. 123/2 § 1, 3°: only 1° applications) into conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 197/19 § 1, last sentence, limits chapter IIIter for art. 123/2 § 1, 3° property to 1° applications. Moved into the conditions of successors lk-ec53492b (periods) and lk-8926333a (no consultation).",
+          "resolutionEvidence": ["p-854df7ed0e3b3575aea4aa98"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The record combines the decision period, the exclusion of consultation/publicity and the tacit-grant consequence. Accepted as one special procedure for one actor and trigger (consequence of the same period), but the no-consultation rule could stand alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Optionally split the art. 197/21 fourth paragraph (no consultation or special publicity for 1°-3°) into its own record.",
+          "resolutionNote": "Verified: the no-consultation rule is a separate paragraph (art. 197/21, fourth) with its own scope (1° to 3° only, derogating from arts. 126 § 11, 177 § 2, 207 § 3, 237 § 1). Split into its own successor lk-8926333a; review b's MAJOR on the same compound is resolved by the same split.",
+          "resolutionEvidence": ["p-2d53381212edcff5113b3b4d"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The record combines the delegated official's 30/90-day decision deadline (art. 197/21 first and second paragraphs) with a distinct, independently amendable legal consequence in a separate article: the deemed grant of a solar-only permit on silence, subject to the grid-connection-capacity condition, derogating from the art. 178/1 deemed refusal (art. 197/22). It also bundles the no-consultation/no-publicity rule (art. 197/21 fourth paragraph), which applies only to 1°-3°. A deemed permit changes legal status (works may start) and needs its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 197/21 decision deadlines with the inapplicability of arts. 177/1, 178 § 2 second paragraph and 191 as conditions, and (b) art. 197/22 deemed grant for 197/19 § 1, 1° applications within existing connection capacity, otherwise art. 178/1 deemed refusal; optionally (c) the no-consultation rule for 1°-3°. Link (b) DEPENDS_ON (a).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 197/22: the deemed grant is a separate legal consequence, limited to 197/19 § 1, 1° applications within the existing grid-connection capacity, derogating from art. 178/1 (deemed refusal, p-58bf4fb76387e435dd5dc56d). Reviewers disagreed (a: PASS, accepting one procedure; b: SPLIT); decided for the split because art. 197/22 changes legal status on its own trigger and the fourth paragraph of art. 197/21 has a different scope. Successors: lk-ec53492b (art. 197/21 periods with arts. 177/1, 178 § 2 second paragraph and 191 inapplicable), lk-975381cf (art. 197/22 deemed grant, DEPENDS_ON lk-ec53492b), lk-8926333a (art. 197/21 fourth paragraph).",
+          "resolutionEvidence": [
+            "p-2d53381212edcff5113b3b4d",
+            "p-db949777b8ed824b76538354",
+            "p-58bf4fb76387e435dd5dc56d"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Art. 197/19 § 1 last paragraph (for property under art. 123/2 § 1, 3°, only solar applications under 1° follow chapter IIIter) is a scope condition but is only in the limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the heritage restriction into conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f1: heritage restriction now a condition in lk-ec53492b and lk-8926333a.",
+          "resolutionEvidence": ["p-854df7ed0e3b3575aea4aa98"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1eb7a260d242e6b55bb152d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06397fea360307b5c3bd6279",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)",
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived",
+        "brussels-permit-architect-exemption-decree-2008-11-13 (archived; not re-read, claims limited accordingly)"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, review reset to null) with a dated LR5 limitation naming the successors; each successor states one rule with scope, exceptions and entry into force from the archived Dutch Justel text. No other proposition points at this original."
+    },
+    {
+      "propositionId": "lk-12d6d195-b602-4d5e-a6df-fd68db546352",
+      "inputSha256": "c044093d2e497f873847574578a3697a46fc60a4d41b8a9e71f232ec55eeaa2b",
+      "outputSha256": "9fe5a21114c1a66d6ceb62f5095c229dca76776f67180b5630049b20322bf5f2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-f05a9841-9a3f-4582-b02b-e2929113c545",
+        "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Two distinct actors and rules from two articles are combined: the college's decision periods (art. 156 § 2, counted from the art. 125 acknowledgement; default leads to automatic referral to the delegated official under art. 156/1) and the delegated official's periods (art. 178 § 2, counted from the art. 176 acknowledgement; default is a deemed refusal under art. 178/1, with the 60-day KCML/Brussels Mobility extension only for the delegated official). Each is independently amendable and has a different consequence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 156 § 2 college periods 75/90/160 days plus 30-day summer extension, and (b) art. 178 § 2 delegated-official periods 75/160/450 days plus summer extension and the § 4 60-day extension; in each, state the consequence of default (art. 156/1 referral handled under art. 178/2 within 45 days; art. 178/1 deemed refusal) and link the solar/heat-pump procedure (arts. 197/19-197/22) and mixed projects (art. 176/1) as exceptions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 156 § 2 (college, from art. 125 acknowledgement) and art. 178 § 2 (delegated official, from art. 176 acknowledgement) have different actors and defaults: art. 156/1 automatic referral handled under art. 178/2 (45 days, then deemed refusal) versus art. 178/1 deemed refusal. Split into lk-f05a9841 (art. 156, with 156/1 and 178/2 §§ 1-2) and lk-6ceff5ed (art. 178 §§ 1, 2 and 4 with 178/1, the public-procurement and study-duration adjustments, the 60-day extension, the art. 176/1 reserve and the chapter IIIbis/IIIter derogations of arts. 197/13 and 197/21).",
+          "resolutionEvidence": [
+            "p-631deef28d2a6a11b6eff2b6",
+            "p-7f056e690b5dcfbff3294f9d",
+            "p-47c6cd4f2f957a589262ab1c",
+            "p-1e3678ddc1410edde10c20a6",
+            "p-58bf4fb76387e435dd5dc56d",
+            "p-86fd3ca07e2e09a6d84c60e9",
+            "p-fa18fd6ddf09ea7842a11b55"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Suspensions of the period by an applicant amendment (art. 177/1 § 2) or an authority request to amend (art. 191 § 1) are not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add these period suspensions as limitations or exceptions in the successor records.",
+          "resolutionNote": "Verified: art. 126/1 § 2 suspends the art. 156 period, art. 177/1 § 2 the art. 178 period, and art. 191 § 1 both from the authority's request. Added as exceptions with quotes in both successors, linking the existing records lk-fdf0866c and lk-b2c970c1 instead of restating them.",
+          "resolutionEvidence": [
+            "p-0ed1a49e3decca9d56fbcbde",
+            "p-3cb84e9f8b71a217e1d0c1ce",
+            "p-7189edd1c71d96e5fd760930"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Two distinct rules with different actors, articles and consequences are combined: art. 156 § 2 (college of mayor and aldermen: 75/90/160 days, counted from the art. 125 acknowledgement; on silence the file passes automatically to the delegated official under art. 156/1) and art. 178 § 2 (delegated official: 75/160/450 days counted from the art. 176 acknowledgement, with the public-procurement and study-duration adjustments, the 60-day extension for an additional study, and on silence deemed refusal under art. 178/1). Each is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Split into one record for art. 156 § 2 (college) and one for art. 178 § 2 (delegated official), each with its own summer extension, and link the missed-deadline consequences (arts. 156/1 and 178/1).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: split into lk-f05a9841 (college) and lk-6ceff5ed (delegated official), each with its own summer extension and default consequence.",
+          "resolutionEvidence": [
+            "p-631deef28d2a6a11b6eff2b6",
+            "p-1e3678ddc1410edde10c20a6",
+            "p-7f056e690b5dcfbff3294f9d",
+            "p-58bf4fb76387e435dd5dc56d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e500eb781bcbfc6bcb6d858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631deef28d2a6a11b6eff2b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f056e690b5dcfbff3294f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1803b404342554f5dca1dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e3678ddc1410edde10c20a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)",
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, review reset to null) with a dated LR5 limitation naming the successors; each successor states one rule with scope, exceptions and entry into force from the archived Dutch Justel text. No other proposition points at this original."
+    },
+    {
+      "propositionId": "lk-2ad7c532-8559-4778-bba3-cda998627889",
+      "inputSha256": "b72bdbafa5808b7e20751b4b860ac27522d77343a5ca8bd4d031c11c2f7391e4",
+      "outputSha256": "b9d3d2dfa02dc74b6e7512a6e03f2f91bd8c449096c9f3b3622560dba18f2545",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb",
+        "lk-f158739d-2da4-4bc4-95fe-e4a0080eadf6",
+        "lk-14f48186-3d96-4960-8e1f-f030e843d6c8"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Three independently amendable rules with different triggers are combined: (a) a permit condition obliging the holder to let the Region or municipality dig or survey (art. 245 § 2), (b) the holder's duty to notify the owner, tenant/user and those charged with the works within five days by registered letter after a Government extension decision (§ 3 third paragraph, an offence under art. 300, 12°), and (c) the suspension and lapse of permits threatening the archaeological goods (§ 3 fourth paragraph).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Split into three records: § 2 permit condition (with the 21-day cap and its suspension), § 3 holder notification duty (five days, registered letter, art. 300, 12°), and § 3 suspension/lapse effect (with art. 247 compensation as context).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 245 §§ 2-3 and art. 300, 12°. Split into lk-74ac8214 (§ 2 permit condition, 21 days, suspension, early start; § 1 and § 4 as context; art. 300, 10°), lk-f158739d (§ 3 five-day registered-letter notice by the holder; art. 300, 12°) and lk-14f48186 (§ 3 suspension and lapse, with art. 247 compensation).",
+          "resolutionEvidence": [
+            "p-76f59b1277de55795b53cbb9",
+            "p-3d1af81072f7a12b6fe5693c",
+            "p-5ff89f29eaa1adf0fb208f5f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] The record states that archaeological operations last 'no more than 21 days'. Art. 245 § 2 third paragraph suspends that period when the operations are impossible through force majeure or through the fault of the permit holder, provided the Region or municipality notifies the holder of the facts within 5 days on pain of lapse. The cap is therefore not absolute, and the holder's own fault extends it, which matters for site scheduling.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add as exception: the 21-day period is suspended for force majeure or the holder's fault if the Region/municipality notifies the facts to the holder within 5 days of their occurrence (on pain of lapse); also note that prior surveys may start as soon as the permit is issued (§ 2 fourth paragraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 245 § 2, third paragraph, suspends the period for force majeure or the holder's fault if the Region or municipality notifies the facts within 5 days on pain of lapse; fourth paragraph allows prior surveys from issue of the permit. Both added to lk-74ac8214 (exception and condition), with a limitation that the text does not say expressly what lapses.",
+          "resolutionEvidence": ["p-76f59b1277de55795b53cbb9"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record combines three independently amendable rules with different triggers and actors: the permit condition allowing the Region or municipality to carry out surveys or excavations for at most 21 days (§ 2), the permit holder's duty to inform the owner, tenant or user and the contractors by registered letter within five days of a Government extension decision (§ 3 third paragraph, an offence under art. 300, 12°), and the suspension or lapse of the permit by operation of law (§ 3 fourth paragraph).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. 245 § 2 archaeological condition and 21-day period, (b) art. 245 § 3 holder notification duty within five days, and (c) art. 245 § 3 suspension and lapse of the permit; link (b) and (c) to (a).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: three successors lk-74ac8214, lk-f158739d (DEPENDS_ON lk-74ac8214) and lk-14f48186.",
+          "resolutionEvidence": ["p-76f59b1277de55795b53cbb9", "p-3d1af81072f7a12b6fe5693c"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] The timing states that archaeological operations last no more than 21 days, but art. 245 § 2 third paragraph suspends that period when the surveys or excavations are not feasible through force majeure or through the fault of the permit holder, provided the Region or municipality notifies the holder of the facts within five days on pain of lapse; § 2 fourth paragraph also lets prescribed surveys start as soon as the permit is issued. The 21-day boundary is therefore overstated for a contractor planning the site.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add as exception: the 21-day period is suspended for force majeure or the holder's fault, if the Region or municipality notifies the holder of the justifying facts within five days of their occurrence (otherwise the suspension lapses); add that prescribed prior surveys may begin once the permit is issued.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f2: suspension of the 21-day period and early start of prior surveys added to lk-74ac8214.",
+          "resolutionEvidence": ["p-76f59b1277de55795b53cbb9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3fbb203e3288de2a105cc253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)",
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, review reset to null) with a dated LR5 limitation naming the successors; each successor states one rule with scope, exceptions and entry into force from the archived Dutch Justel text. No other proposition points at this original."
+    },
+    {
+      "propositionId": "lk-3a827f1b-c250-46e2-9585-f75981ce9848",
+      "inputSha256": "93af7d81a9589d1ad7a34577dfa9bd67acb98f1671b87e42aa6a0dea25f5fe03",
+      "outputSha256": "1583a6aadb94a839fdb21a9cc5220e959f0df9893b58ef23ae51a83cf0ebeca9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-986928f9-feed-44e9-9c1b-71a9707d4d34",
+        "lk-e9557f6b-5f3e-46cd-a5e8-b2912b81c645"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Two rights of distinct actors with different triggers and effects are combined: the applicant's appeal against an express decision or a tacit refusal (art. 188/1 first paragraph) and the college's suspensive appeal against a delegated-official decision, limited to cases where the municipality was neither applicant nor initially competent authority, to be sent to the applicant at the same time on pain of inadmissibility (second paragraph). The college's suspensive appeal is also a condition on when the applicant may use a delegated-official permit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) applicant's appeal (30 days from receipt; 30 days after expiry of the delegated official's period for a tacit refusal; hearing on request) and (b) college's suspensive appeal (conditions, 30 days, suspensive effect of the appeal and its period, simultaneous registered letter to the applicant), linking (b) to the start-of-works records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 188/1. Split into lk-986928f9 (applicant's appeal, 30 days from receipt or from expiry of the delegated official's period, hearing on request; chapter IIIbis derogation of art. 197/15 with its 13 May 2021 to 30 June 2025 scope from art. 197/1) and lk-e9557f6b (college's suspensive appeal: conditions, 30 days, suspensive effect, simultaneous registered letter on pain of inadmissibility). No start-of-works record for delegated-official permits was found to link; the start-date limitation refers to record lk-797f65bf (art. 194/2).",
+          "resolutionEvidence": [
+            "p-11129c323ebae28893181ca0",
+            "p-b918896c32795eccb1afb8c4",
+            "p-fa18fd6ddf09ea7842a11b55"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Two rules with distinct actors, triggers and consequences are combined: the applicant's right to appeal to the Government within thirty days of receipt of a decision or of the expiry of the delegated official's decision period (art. 188/1 first paragraph), and the college's suspensive appeal against a delegated-official decision where the municipality is neither applicant nor initially competent, which must be sent simultaneously to the applicant by registered letter on pain of inadmissibility (second paragraph). The hearing before the Planning College is a third procedural rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) the applicant's appeal and its 30-day periods and (b) the college's suspensive appeal with its service requirement; keep the hearing as a condition of (a) or its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1; the hearing is kept as a condition of the applicant's appeal record lk-986928f9.",
+          "resolutionEvidence": ["p-11129c323ebae28893181ca0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa8c9794f73cc586aefb5835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11129c323ebae28893181ca0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e1525ddd11f4a062167b3e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)",
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, review reset to null) with a dated LR5 limitation naming the successors; each successor states one rule with scope, exceptions and entry into force from the archived Dutch Justel text. No other proposition points at this original."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8270 propositions; no warning for the assigned records or successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w20/stage-imp/run-lr5-opus-w20-d51c-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

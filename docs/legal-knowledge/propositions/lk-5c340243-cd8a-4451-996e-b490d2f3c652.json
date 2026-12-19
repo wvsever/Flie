@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5c340243-cd8a-4451-996e-b490d2f3c652",
   "kind": "deadline",
   "title": "Brussels road works ordinance arts. 74-75: a conciliation request to the Conciliation Committee of the Coordination Commission must be lodged within ten working days after the contested decision (or after the deadline by which the decision should have been entered in the IT system); the Committee sits within ten days of receiving the request after summoning the parties, may obtain any information and documents and hear witnesses, and meets behind closed doors under confidentiality",
@@ -78,7 +78,8 @@
     "The art. 95 note in the archive lists 'Boek V, betreffende het beroep' among provisions that enter into force on a later date to be fixed; in this text Book V is the conciliation book (arts. 72-76) and Book VI the appeal book, so whether arts. 74-75 were in force on 9 December 2026 must be checked (see p-9fa5b573c948299ee2a1d3ec, not quoted here). The saved implementing decree of 4 April 2019 (source brussels-road-works-implementing-decree-2019-04-04, art. 49 § 1, 5°) defers 'Le livre VI, relatif aux recours', not Book V, so on the saved texts arts. 74-75 entered into force on 1 October 2019 with the rest of the ordinance; the appeal of art. 77 (Book VI) is among the deferred provisions, and whether it has since entered into force was not verified.",
     "Art. 76 (record of agreement or reasoned opinion within five working days) and art. 77 (appeal to the Government within twenty working days, also after failed conciliation) follow in neighbouring passages outside this batch; whether conciliation is a precondition for appeal was not established.",
     "The extracted Justel text replaces some characters (§, °, diacritics) with U+FFFD; quotations keep the extracted characters. Check wording against the authentic Moniteur belge publication or the French text.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-16: two blind Opus initial reviews (run-lr5-opus-w21-f64c-a and -b, package lp-f64cc47fcd1d3a09e15da830, 16 December 2026) found this record compound; it joined the party's deadline to lodge a conciliation request (art. 74) and the Conciliation Committee's own procedure (art. 75). It is split into atomic successors (art. 74; and art. 75): lk-1c37d8a1-e197-4268-94bd-fae2ce96723b, lk-d4dcefa8-7422-41fd-a975-52dd9dc8dba4. This record is kept unchanged as history and must not be used as a rule."
   ],
   "secondOpinions": [
     {
@@ -94,14 +95,13 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8bf215eb7a6d01dbd9f6e9916f488d68c261425fab35abe2033d83a5bf1be1ea",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): arts. 74-75 still support the ten-working-day conciliation request and the Committee's procedure; the kept limitation on the Book V/Book VI difference between the Dutch and French texts matches the saved texts (main's shorter wording not adopted)."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the party's deadline to lodge a conciliation request (art. 74) and the Conciliation Committee's own procedure (art. 75); two blind Opus initial reviews (run-lr5-opus-w21-f64c-a and -b, package lp-f64cc47fcd1d3a09e15da830, 16 December 2026). Original meaning and history are kept.",
+    "successorIds": [
+      "lk-1c37d8a1-e197-4268-94bd-fae2ce96723b",
+      "lk-d4dcefa8-7422-41fd-a975-52dd9dc8dba4"
+    ]
   }
 }

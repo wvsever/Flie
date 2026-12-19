@@ -5,6 +5,7 @@ import collections
 import concurrent.futures
 import dataclasses
 import functools
+import gzip
 import hashlib
 import html
 import json
@@ -16,6 +17,7 @@ import sys
 import threading
 import xml.etree.ElementTree as ET
 import zipfile
+import zlib
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -138,6 +140,14 @@ def codex_text_dates(blocks):
 CACHE = ROOT / ".cache/legal-index"
 
 
+def touch(path):
+    """Mark a cache entry as used, so CI can drop the entries a full pass no longer reads."""
+    try:
+        os.utime(path)
+    except OSError:
+        pass
+
+
 @functools.cache
 def pdftotext_version():
     """Version banner of the pdftotext on PATH; poppler and xpdf lay out text differently."""
@@ -150,7 +160,9 @@ def pdf_text(path, raw):
     key = sha(pdftotext_version() + b"\0pdftotext -layout -enc UTF-8\0" + raw)
     cached = CACHE / (key + ".txt")
     try:
-        return cached.read_bytes()
+        out = cached.read_bytes()
+        touch(cached)
+        return out
     except OSError:
         pass
     out = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(path), "-"],
@@ -519,6 +531,51 @@ def manifest(root=ROOT):
     return sorted(data, key=lambda x: x["id"])
 
 
+@functools.cache
+def extractor_digest():
+    """Identifies the extraction code: this file and the Python version, whose html.parser it uses."""
+    return sha(pathlib.Path(__file__).read_bytes() + b"\0" + sys.version.encode())
+
+
+def cached_extract(path, raw, digest):
+    """extract(path, raw), cached under CACHE by the extraction code, the file type, the content's SHA-256 and, for
+    a PDF, the pdftotext version, so an entry can only stand for the same extraction. A failed extraction is not
+    cached; an unreadable entry is recomputed and rewritten atomically."""
+    ext = path.suffix.lower()
+    key = sha("\0".join([extractor_digest(), ext, digest]).encode()
+              + (b"\0" + pdftotext_version() if ext == ".pdf" else b""))
+    cached = CACHE / f"extract-{extractor_digest()[:16]}-{key}.json.gz"
+    try:
+        rows, notes = json.loads(gzip.decompress(cached.read_bytes()))
+        blocks = [Block(*row) for row in rows]
+        touch(cached)
+        return blocks, notes
+    except (OSError, ValueError, TypeError, EOFError, zlib.error):
+        pass
+    blocks, notes = extract(path, raw)
+    try:  # a failed write only costs the next run an extraction; it never fails this one
+        CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = cached.with_name(f"{cached.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+        rows = [dataclasses.astuple(block) for block in blocks]
+        tmp.write_bytes(gzip.compress(json.dumps([rows, notes], ensure_ascii=False).encode(), 6))
+        os.replace(tmp, cached)
+    except (OSError, ValueError):  # ValueError covers UnicodeEncodeError, e.g. a lone surrogate in a JSON source
+        pass
+    return blocks, notes
+
+
+def prune_extractions(cache=None):
+    """Delete cached extractions made by other extraction code (another legal-index.py or Python version), so a
+    cache that is restored and saved again does not keep one full set per extractor version. Returns the count."""
+    keep = f"extract-{extractor_digest()[:16]}-"
+    removed = 0
+    for entry in pathlib.Path(cache or CACHE).glob("extract-*"):
+        if not entry.name.startswith(keep):
+            entry.unlink(missing_ok=True)
+            removed += 1
+    return removed
+
+
 def load_source(root, source):
     file = source.get("file")
     if not file:
@@ -527,10 +584,11 @@ def load_source(root, source):
         return [], ["No archived copy; consult the registry and recheck date."], "NO_COPY"
     path = root / "legal-sources" / file
     raw = path.read_bytes()
-    if sha(raw) != source.get("sha256"):
+    digest = sha(raw)
+    if digest != source.get("sha256"):
         raise ValueError("source hash differs: " + source["id"])
     try:
-        blocks, notes = extract(path, raw)
+        blocks, notes = cached_extract(path, raw, digest)
     except (ValueError, KeyError, TypeError, ET.ParseError, zipfile.BadZipFile,
             subprocess.SubprocessError, UnicodeError) as error:
         return [], ["Extraction failed (" + type(error).__name__ + "); open original and review manually."], "MANUAL_REVIEW"
@@ -577,43 +635,61 @@ def source_md(source, rows, notes, state, topics):
 def topics_for(root, sources):
     content = (root / "docs/regulations-details.md").read_text()
     matches = list(REG.finditer(content))
-    ids = [s["id"] for s in sources]
-    pattern = re.compile(r"(?<![a-z0-9-])(?:" +
-                         "|".join(re.escape(x) for x in sorted(ids, key=len, reverse=True))
-                         + r")(?![a-z0-9-])")
+    ids = {s["id"] for s in sources}
+    # Manifest IDs are ASCII tokens. Set intersection preserves the exact
+    # boundary rule without repeatedly matching a huge regex alternation.
+    pattern = re.compile(r"[a-z0-9-]+")
     topics, links = {}, collections.defaultdict(list)
     for index, match in enumerate(matches):
         section = content[match.end():matches[index + 1].start() if index + 1 < len(matches) else len(content)]
         title = re.search(r"^\*\*(.+?)\*\*", section, re.M)
-        related = sorted(set(pattern.findall(section)))
+        related = sorted(ids.intersection(pattern.findall(section)))
         topics[match.group(1)] = (title.group(1) if title else match.group(1), related)
         for id_ in related:
             links[id_].append(match.group(1))
     return topics, links
 
 
+def ordered_load(root, sources):
+    """Bound in-flight extraction results while retaining deterministic manifest order."""
+    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        remaining = iter(sources)
+        pending = collections.deque()
+        for source in remaining:
+            pending.append(pool.submit(load_source, root, source))
+            if len(pending) >= WORKERS * 2:
+                break
+        while pending:
+            result = pending.popleft().result()
+            source = next(remaining, None)
+            if source is not None:
+                pending.append(pool.submit(load_source, root, source))
+            yield result
+
+
 def build(root=ROOT):
     sources = manifest(root)
     topics, links = topics_for(root, sources)
-    files, index, all_rows, by_source = {}, [], [], {}
+    files, index = {}, []
+    passage_count = 0
     counts = collections.Counter()
     by_id = {s["id"]: s for s in sources}
-    # Extraction is I/O and subprocess bound: load sources concurrently, consume in manifest order.
-    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        loaded = list(pool.map(lambda s: load_source(root, s), sources))
-    for source, (blocks, notes, state) in zip(sources, loaded):
+    # Extract concurrently but render and release each source in manifest order.
+    for source, (blocks, notes, state) in zip(sources, ordered_load(root, sources)):
         id_ = source["id"]
         rows = passages(source, blocks) if blocks else []
         counts[state] += 1
-        all_rows.extend(rows)
-        by_source[id_] = rows
+        passage_count += len(rows)
+        if rows:
+            files[f"passages/{id_}.jsonl"] = "".join(
+                jsonline({k: v for k, v in row.items() if k not in PASSAGE_DROPPED}) + "\n" for row in rows)
         files[f"sources/{id_}.md"] = source_md(source, rows, notes, state, links[id_])
         index.append({"id": id_, "title": source["title"], "authority": source["authority"],
                       "status": source["status"], "extraction": state, "passages": len(rows),
                       "sha256": source.get("sha256"), "file": source.get("file"), "topics": links[id_]})
     lines = ["# Generated legal source navigation", "", "[How to use this index](../README.md)", "",
              "Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.", "",
-             f"Sources: {len(sources)}. Passage ranges: {len(all_rows)}.", "", "## Extraction status", ""]
+             f"Sources: {len(sources)}. Passage ranges: {passage_count}.", "", "## Extraction status", ""]
     lines += [f"- {state}: {count}" for state, count in sorted(counts.items())]
     lines += ["", "## Regulatory topics", ""]
     for reg, (title, related) in topics.items():
@@ -632,13 +708,9 @@ def build(root=ROOT):
                 lines.append(f"| [{md(row['title'])}](sources/{row['id']}.md) | {row['status']} | {row['extraction']} | {row['passages']} |")
     files["README.md"] = "\n".join(lines) + "\n"
     files["sources.jsonl"] = "".join(jsonline(row) + "\n" for row in index)
-    for id_, rows in by_source.items():
-        if rows:
-            files[f"passages/{id_}.jsonl"] = "".join(
-                jsonline({k: v for k, v in row.items() if k not in PASSAGE_DROPPED}) + "\n" for row in rows)
-    files["coverage.json"] = json.dumps({"sources": len(sources), "passages": len(all_rows),
+    files["coverage.json"] = json.dumps({"sources": len(sources), "passages": passage_count,
                                          "extraction": dict(sorted(counts.items()))}, indent=2, sort_keys=True) + "\n"
-    print(f"Indexed {len(sources)} sources, {len(all_rows)} ranges: {dict(counts)}", file=sys.stderr)
+    print(f"Indexed {len(sources)} sources, {passage_count} ranges: {dict(counts)}", file=sys.stderr)
     return files
 
 
@@ -689,19 +761,32 @@ def search(root, query, source_id, limit):
         print("No matching extracted ranges; inspect original or broaden query.", file=sys.stderr)
 
 
-def show_passage(root, source_id, passage_id):
+def render_passages(root, source_id, passage_ids):
+    """Extract a source once, preserving the exact single-passage text and provenance."""
+    wanted = set(passage_ids)
+    if not wanted or len(wanted) != len(passage_ids) or len(wanted) > 50 or any(
+            not re.fullmatch(r"p-[a-f0-9]{24}", pid) for pid in wanted):
+        raise ValueError("expected 1 to 50 distinct passage IDs")
     for source in manifest(root):
         if source["id"] != source_id:
             continue
         blocks, _, _ = load_source(root, source)
+        found = {}
         for row in passages(source, blocks):
-            if row["id"] == passage_id:
-                print(jsonline(row))
-                for block in blocks[row["firstBlock"] - 1:row["lastBlock"]]:
-                    print(f"{block.where}: {block.text}")
-                return 0
-        raise ValueError("passage not found for this source version; regenerate the index")
+            if row["id"] in wanted:
+                lines = [jsonline(row)]
+                lines.extend(f"{block.where}: {block.text}"
+                             for block in blocks[row["firstBlock"] - 1:row["lastBlock"]])
+                found[row["id"]] = "\n".join(lines) + "\n"
+        if wanted != found.keys():
+            raise ValueError("passage not found for this source version; regenerate the index")
+        return found
     raise ValueError("unknown source ID")
+
+
+def show_passage(root, source_id, passage_id):
+    sys.stdout.write(render_passages(root, source_id, [passage_id])[passage_id])
+    return 0
 
 
 def main():
@@ -711,9 +796,25 @@ def main():
     modes.add_argument("--check", action="store_true")
     modes.add_argument("--search")
     modes.add_argument("--passage")
+    modes.add_argument("--passages", nargs="+", help="retrieve up to 50 ranges from one source")
+    modes.add_argument("--prune-extractions", action="store_true",
+                       help="delete cached extractions made by other extraction code")
     parser.add_argument("--source")
+    parser.add_argument("--output-dir", type=pathlib.Path, help="existing output directory for --passages")
     parser.add_argument("--limit", type=int, default=30)
     args = parser.parse_args()
+    if args.passages is not None:
+        if not args.source or args.output_dir is None or not args.output_dir.is_dir():
+            parser.error("--passages requires --source and an existing --output-dir")
+        # Validate all requested ranges before emitting any files.
+        for pid, text in render_passages(ROOT, args.source, args.passages).items():
+            (args.output_dir / (pid + ".txt")).write_bytes(text.encode("utf-8"))
+        return 0
+    if args.output_dir is not None:
+        parser.error("--output-dir requires --passages")
+    if args.prune_extractions:
+        print(f"removed {prune_extractions()} cached extraction(s) of other extraction code")
+        return 0
     if args.passage is not None:
         if not args.source:
             parser.error("--passage requires --source")

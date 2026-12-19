@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3ddd2dff-ede9-4733-8c31-a435c88180b5",
   "kind": "obligation",
   "title": "Stores of dangerous gases in portable containers, construction (VLAREM II art. 5.17.3.2.2, 5.17.3.2.5 to 5.17.3.2.8): a safety screen is of masonry at least 18 cm, concrete at least 10 cm or an equivalent fire-resistant material (a tight non-combustible screen suffices for open-air stores up to 10,000 l), at least 2 m high and 0.5 m above the stored containers; open and closed stores have a resistant, impermeable floor that keeps containers stable; for heavier-than-air gases the floor is not below the adjoining ground and has no openings, cavities or gutters; a closed store is not in a basement nor under or above inhabited rooms, is built of non-combustible materials with outward-opening doors and fixed wired-glass windows, and is ventilated near the floor and at the top; any roof over group 1 gases is non-combustible with at most 20% translucent self-extinguishing material; only electric lighting; only heating by liquid, steam, hermetic electric appliances or equivalent",
@@ -256,16 +256,19 @@
     "Further details read but not quoted: art. 5.17.3.2.6 § 4 (rolling panels allowed if non-combustible and with a compliant door; screens around zones up to the ceiling or at least 3 m and 1 m above the cylinders) and art. 5.17.3.2.8 § 2 (heaters may not overheat the cylinder walls).",
     "These are design rules for the depot building; a contractor that builds such a store for a customer would meet them as specifications rather than as operator duties.",
     "For Flie: a company's depot or site storage is the operator's installation; Flie can at most record, per depot, the classification (rubric 17.1.2 class 3, 2 or 1 as the office types it), the permit or notification reference and the expert certificates with their next due date, and show these conditions as advice. Flie must not decide that a store complies.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-15 (Opus): two blind initial reviews (run-lr5-opus-w6-9248-a and -b) found this record compound (five separately amendable articles) and found that it attached the floor-level and no-openings rule only to open stores of heavier-than-air gases, whereas art. 5.17.3.2.6 § 2 applies it to every closed store, and omitted the wall requirement, rolling-panel allowance, screen height and non-combustible grilles of art. 5.17.3.2.6 §§ 4-5. Split into one record per article: lk-27c54307-c659-4b69-bd93-9be625436ca4 (art. 5.17.3.2.2), lk-82e9ab7d-a130-4398-9e26-b8a50cc82d87 (art. 5.17.3.2.5), lk-ac330be8-23f6-4ec2-bce7-40b1caf5dad4 (art. 5.17.3.2.6), lk-6cae08b9-956e-4fab-a251-ef0fc36b81d4 (art. 5.17.3.2.7) and lk-4ff7b7eb-a45c-45e7-8e3d-b59dbb8de3c6 (art. 5.17.3.2.8). Use the successors; this text is kept for history only."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "91f85dcb088609dbf360209f7d6199c0f47aa426646365854cad25eeb42eb9cb",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the gas cylinder store rules are quoted and limited to rubric 17.1.2.1 stores."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining five separately amendable articles of VLAREM II subsection 5.17.3.2 (safety screen, open stores, closed stores, lighting, heating); two blind Opus initial reviews (run-lr5-opus-w6-9248-a and -b, 15 December 2026) asked for a split and found closed-store conditions missing. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-27c54307-c659-4b69-bd93-9be625436ca4",
+      "lk-82e9ab7d-a130-4398-9e26-b8a50cc82d87",
+      "lk-ac330be8-23f6-4ec2-bce7-40b1caf5dad4",
+      "lk-6cae08b9-956e-4fab-a251-ef0fc36b81d4",
+      "lk-4ff7b7eb-a45c-45e7-8e3d-b59dbb8de3c6"
+    ]
   }
 }

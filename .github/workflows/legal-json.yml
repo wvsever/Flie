@@ -71,12 +71,21 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: Ensure PDF extractor
+        id: pdftotext
         run: |
-          if ! command -v pdftotext >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends poppler-utils
-          fi
+          # The runner's package lists usually suffice; otherwise refreshed from the Ubuntu archive with retries.
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
           pdftotext -v
+          # Extraction cache entries depend on pdftotext and on Python's html.parser.
+          echo "version=$(pdftotext -v 2>&1 | head -n 1 | tr -cd '[:alnum:]._-')-py$(python3 -c 'import sys; print(sys.version.split()[0])')" >> "$GITHUB_OUTPUT"
+      # Restore only: CI's legal job saves this cache on main. Entries are keyed by the hash of their inputs
+      # (extraction code, pdftotext version, content), so a restored entry can only replace an identical extraction.
+      - name: Restore the pdftotext extraction cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/legal-index
+          key: legal-index-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('scripts/legal-index.py', 'docs/legal-knowledge/generated/sources.jsonl') }}
+          restore-keys: legal-index-${{ steps.pdftotext.outputs.version }}-
       - name: Export and validate passages
         run: python3 scripts/legal-json.py --output "${RUNNER_TEMP}/legal-json" --shard ${{ matrix.shard }} --shards 6
       - name: Keep source-linked JSON

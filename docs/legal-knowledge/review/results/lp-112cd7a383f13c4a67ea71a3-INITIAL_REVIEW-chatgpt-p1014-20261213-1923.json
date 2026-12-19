@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-112cd7a383f13c4a67ea71a3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1014-20261213-1923"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:40:00Z",
+  "completedAt": "2026-12-14T19:48:43.661Z",
+  "assigned": [
+    "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+    "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+      "inputSha256": "2328f67c07de0da2585093fa4b3429f80c7e62217698c772920e738e9fb4717d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "Article 9.1.17 §3 expressly limits the joint E-level target to the preceding case of major energy renovation with an extension exceeding 800 m³ and exactly one dwelling in total. The separately listed exception omits that predicate.",
+          "proposedCorrection": "Combine this statement with the preceding exception; quote the entire §3 and keep the applicable permit cohort explicit.",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The cited provisions define calculation scope but do not designate the responsible party.",
+          "proposedCorrection": "Resolve the EPB reporter and declarant roles under Energiedecreet arts. 11.1.7–11.1.8; distinguish them from the contractor.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73851119b8901827a81f2cb6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected quotation or relevant statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-55c8933a5bc2911c750ed602",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected quotation or relevant statutory context; not a full-context PASS."
+        }
+      ],
+      "unreadSources": [
+        "Full EPB calculation annexes and all permit-cohort transitions not verified; no universal current-applicability conclusion."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted independent substantive review; no complete context or approval attestation."
+    },
+    {
+      "propositionId": "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+      "inputSha256": "c7d50f5bad74df60de8733397cf2ea0fae8525d24b93cfb8fe4d6290154a781b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Heritage exemptions in art. 9.1.23 first paragraph and 9.1.24 require notice to VEKA before work under art. 9.1.30 §1. Individual roof/floor derogations under art. 9.1.23 second paragraph require application before work and within nine months of permit grant or notification, subject to the authority decision; general ministerial derogations follow §4. The record lacks these operational conditions.",
+          "proposedCorrection": "Add linked evidence from art. 9.1.30 §§1–4 and distinguish notification, individual application and general derogation. Do not treat all heritage exemptions as unconditional.",
+          "evidenceIds": ["e5", "e6", "e7", "e8", "e9"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Generic responsible party does not distinguish the declarant, EPB reporter and contractor; evidence expressly identifies the declarant for the motivated request.",
+          "proposedCorrection": "Identify statutory roles with additional evidence and avoid assigning all EPB filing obligations to the construction company.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-934b696d12b08179bd6f16da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected quotation or relevant statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected quotation or relevant statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-8e9d81d8ca86855053b497fa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected quotation or relevant statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-08a8560d341315166bbe3d52",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected quotation or relevant statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-a608cd1935b58eeecdf85ab5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected quotation or relevant statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected quotation or relevant statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-5c337a17ec2744acc2a870ba",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected quotation or relevant statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-9c0a48dea3c8b4e60ca5f684",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected quotation or relevant statutory context; not a full-context PASS."
+        }
+      ],
+      "unreadSources": [
+        "Full Annex VII and all applicable EPB definitions, permit cohorts and implementing instruments not checked."
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted independent substantive review; no complete context or approval attestation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "notes": "Targeted review of two newly matched P1-014 propositions. Core statutory thresholds verified; operational scope and procedure corrections remain."
+}

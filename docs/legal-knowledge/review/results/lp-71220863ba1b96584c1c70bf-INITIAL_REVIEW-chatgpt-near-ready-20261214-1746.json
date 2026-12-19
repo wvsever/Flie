@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-71220863ba1b96584c1c70bf",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-near-ready-20261214-1746"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:24:00Z",
+  "completedAt": "2026-12-14T19:27:57Z",
+  "assigned": [
+    "lk-8c9a1d3e-c7b1-48d3-9a2e-b7c1d9a30006",
+    "lk-8e2a7c31-e31c-46a9-8db7-d31a6f2c0009",
+    "lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006",
+    "lk-9b3c2f71-e31c-46a9-8db7-d31a6f2c0005",
+    "lk-9f4b2c7a-c7b1-48d3-9a2e-b7c1d9a30009"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8c9a1d3e-c7b1-48d3-9a2e-b7c1d9a30006",
+      "inputSha256": "92b9e327c049960c5ca416f7671e9af99a530ee6127ee04cd9b188153fe6e28a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "92b9e327c049960c5ca416f7671e9af99a530ee6127ee04cd9b188153fe6e28a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU definition relevant to Belgian HVAC operators; conditional on covered equipment and actual operator role.",
+        "blind": true
+      },
+      "notes": "Article 3(5) accurately describes technical control or a Member State-designated owner, not all owners. Article 3(27) covers natural and legal persons. Conditional on the covered equipment and actual role; no claim about particular Belgian owner designations."
+    },
+    {
+      "propositionId": "lk-8e2a7c31-e31c-46a9-8db7-d31a6f2c0009",
+      "inputSha256": "3fe235b2086e8c744463679b453eab1ab3d6bde506b17fa568297a9dc7614c7e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "path": "/action",
+          "explanation": "Annex IV point 8(c) is a prohibition on placing specified stationary self-contained equipment on the market from 2032 under Article 11(1), not an undifferentiated restriction. Chillers are excluded by heading. Safety exception requires site-specific inability to use alternatives; retain exact statutory GWP limit.",
+          "proposedCorrection": "State precise category, prohibition and safety trigger; distinguish category 9 including fixed double-duct systems and commissioning rules. Cite heading, Article 11(1) and Article 3(42).",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c80839fd87006e9be3cee09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3fe235b2086e8c744463679b453eab1ab3d6bde506b17fa568297a9dc7614c7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Core 12 kW threshold and 2032 date supported; not an installation ban."
+    },
+    {
+      "propositionId": "lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006",
+      "inputSha256": "95e15f1f8d08ba55c7be9f0d3a60a9e8ab9db159ed35fdad53edd171cfc54158",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "path": "/exceptions",
+          "explanation": "Article 11(1) separately permits re-export where noncompliance was established before release for free circulation and expressly disapplies Article 22(3). Current exceptions omit this.",
+          "proposedCorrection": "Add narrowly scoped re-export exception, with exact binding quotation and archive passage. Preserve Article 22 threshold and other exceptions.",
+          "evidenceIds": ["e1", "e2"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "95e15f1f8d08ba55c7be9f0d3a60a9e8ab9db159ed35fdad53edd171cfc54158",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 22 core supported; exception independently identified in official regulation https://eur-lex.europa.eu/eli/reg/2024/573/oj. Do not equate lawful export and re-export."
+    },
+    {
+      "propositionId": "lk-9b3c2f71-e31c-46a9-8db7-d31a6f2c0005",
+      "inputSha256": "ec10484f74cdc4837848468e0de6772643b6f3a8f6a74f75c76990a8646c2ce1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "path": "/exceptions",
+          "explanation": "Implementing Regulation (EU) 2025/33 permitted specified self-contained refrigeration equipment categories from 1 January 2025 to 30 June 2026 subject to the Article 12(2) labelling condition. Historical derogation absent.",
+          "proposedCorrection": "Acquire or locate existing exact passage for 2025/33; model seven listed categories, label condition and interval; do not extend expired derogation to new placing on market.",
+          "evidenceIds": [],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c80839fd87006e9be3cee09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full archive binding and per-category evidence of Implementing Regulation 2025/33 not yet verified."
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ec10484f74cdc4837848468e0de6772643b6f3a8f6a74f75c76990a8646c2ce1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Primary derogation: https://eur-lex.europa.eu/eli/reg_impl/2025/33/oj. Retain historical applicability when evaluating previously marketed equipment."
+    },
+    {
+      "propositionId": "lk-9f4b2c7a-c7b1-48d3-9a2e-b7c1d9a30009",
+      "inputSha256": "882acf3bd40a61a4e19a201d9aba6e13f76a82ea25352c71e6960f055727d7a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "path": "/limitations",
+          "explanation": "Annex IV separately treats fixed double-duct heat pumps and air conditioners as split systems for its own purposes. Narrow Article 3(39) definition remains correct.",
+          "proposedCorrection": "Consider a non-material cross-reference to Annex IV footnote 1; do not change the general definition.",
+          "evidenceIds": ["e1"],
+          "severity": "MINOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94a5840cd3e622a298e83846",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "882acf3bd40a61a4e19a201d9aba6e13f76a82ea25352c71e6960f055727d7a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU equipment definition for Belgian HVAC work; applicability depends on equipment characteristics.",
+        "blind": true
+      },
+      "notes": "Pass limited to Article 3(39) definition. Article 3(38) self-contained definition distinguished; no claim that physical definition exhausts special Annex IV categories."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.2
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "notes": "Independent legal review. No edits to propositions. Non-passes identify material defects or missing current context; no readiness promotion asserted."
+}

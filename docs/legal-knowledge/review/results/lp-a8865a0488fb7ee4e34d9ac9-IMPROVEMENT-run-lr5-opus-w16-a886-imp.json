@@ -1,0 +1,493 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a8865a0488fb7ee4e34d9ac9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-a886-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fee5d97308737e71dee2b73f94e46ba6c7f8a801",
+  "startedAt": "2026-12-16T14:13:12Z",
+  "completedAt": "2026-12-16T14:19:22Z",
+  "assigned": [
+    "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a",
+    "lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009",
+    "lk-a19c3b72-e31c-46a9-8db7-d31a6f2c000a",
+    "lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004",
+    "lk-a2b9c7d1-c7b1-48d3-9a2e-b7c1d9a30007"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a",
+      "inputSha256": "01bf117e380cf2a6f5bd7083de097bc6462b9d7c00a54952b12b284c264daecf",
+      "outputSha256": "66a29c2c26c2fb15c5dc298104edb93f660197277e0e6a1a46332676d9187218",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Annex VI also sets a weight tolerance of +/- 1 % on the mass fractions and a default GWP of 0 for non-fluorinated substances not listed in Annex VI; GWP values are AR6-based unless indicated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the +/- 1 % weight tolerance and the default value 0 for unlisted non-fluorinated substances to the quantities.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex VI re-read: the +/- 1 % weight tolerance (formula line), the default value 0 for substances not included in Annex VI and the worked example (60/10/30 -> 13,0) are now quoted (e3-e7) and stated as quantities; Article 3(1) (e8) gives the source of component GWP values, and the default 0 is bounded to the Annex VI non-fluorinated paragraph so it does not override Annex I-III values.",
+          "resolutionEvidence": ["p-e518f234a01eae22fa00e0f9", "p-746bc4119f4312cbc71dfbb0"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Annex VI also sets a +/- 1 % weight tolerance on the mass fractions and a default GWP of 0 for non-fluorinated substances not listed in the Annex VI table; the record omits both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the +/- 1 % tolerance and the default value 0 for unlisted non-fluorinated substances, citing Annex VI.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex VI re-read: the +/- 1 % weight tolerance (formula line), the default value 0 for substances not included in Annex VI and the worked example (60/10/30 -> 13,0) are now quoted (e3-e7) and stated as quantities; Article 3(1) (e8) gives the source of component GWP values, and the default 0 is bounded to the Annex VI non-fluorinated paragraph so it does not override Annex I-III values.",
+          "resolutionEvidence": ["p-e518f234a01eae22fa00e0f9", "p-746bc4119f4312cbc71dfbb0"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[GPT-6.2 near-ready f1] Annex VI calculation omits the statutory mass-fraction tolerance of ±1% and default GWP zero for other non-fluorinated substances not listed in Annex VI. These omissions can alter classification around thresholds.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add exact Annex VI text, relevant constituent GWP sources and tolerance; distinguish unlisted non-fluorinated substances from unknown F-gas values. Test statutory 60/10/30 example yielding 13.0.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex VI re-read: the +/- 1 % weight tolerance (formula line), the default value 0 for substances not included in Annex VI and the worked example (60/10/30 -> 13,0) are now quoted (e3-e7) and stated as quantities; Article 3(1) (e8) gives the source of component GWP values, and the default 0 is bounded to the Annex VI non-fluorinated paragraph so it does not override Annex I-III values.",
+          "resolutionEvidence": ["p-e518f234a01eae22fa00e0f9", "p-746bc4119f4312cbc71dfbb0"]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[GPT-6.2 p1-005 readiness f1] Annex VI calculation omits the stated ±1% weight tolerance and default GWP zero for other non-fluorinated substances not listed in Annex VI. A calculation may be wrong around a threshold if statutory inputs and tolerance are ignored.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the weight tolerance and scope of default zero; use statutory Annex I–III and VI values as applicable, not arbitrary zero for an unlisted fluorinated component.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex VI re-read: the +/- 1 % weight tolerance (formula line), the default value 0 for substances not included in Annex VI and the worked example (60/10/30 -> 13,0) are now quoted (e3-e7) and stated as quantities; Article 3(1) (e8) gives the source of component GWP values, and the default 0 is bounded to the Annex VI non-fluorinated paragraph so it does not override Annex I-III values.",
+          "resolutionEvidence": ["p-e518f234a01eae22fa00e0f9", "p-746bc4119f4312cbc71dfbb0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/573 after the archived Dutch consolidated text of 20 February 2024 (none archived)"
+      ],
+      "notes": "Annex VI calculation completed with tolerance, default 0 and worked example; stale equipment limitation replaced; possible duplicate lk-f2be4a58 noted (unassigned, not edited)."
+    },
+    {
+      "propositionId": "lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009",
+      "inputSha256": "cccbab27e8e93de7954b0ff421f25247542378271f69ce4ff3d01e8bbf0a6be4",
+      "outputSha256": "93b7effa55ee0ca34ef6a3574f585c037db994852cbd61a09aebaf25c3bfbbee",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 near-ready f1] Article 13(20) five-year retention depends on the documentation referred to in paragraph 19: site-specific safety preclusion or proof of pre-ban placing on market for specified equipment/products after relevant ban date. Current record leaves trigger insufficiently explicit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind paragraph 19 exact scope and two alternatives to paragraph 20; retain availability on request. Do not invent a retention start date or conflate switchgear paragraph 16.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Article 13(19) (as corrected by C2) quoted in the same passage (e2-e4); the retention duty is now conditioned on the operator relying on one of the two alternative grounds for the listed Annex IV points; start of the five-year period left unknown; Article 13(16) switchgear retention distinguished.",
+          "resolutionEvidence": ["p-84e47be6a96f0374bd860480"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 p1-005 readiness f1] Article 13(20) refers to documents supporting the two distinct Article 13(19) pathways: site-specific safety constraints or placing on market before the applicable Annex IV prohibition date. Conditions are not explicit; a consumer may mistake this for every commissioning event.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind the paragraph 19 grounds and relevant Annex IV category/date, then retain proof at least five years and provide on request. Do not conflate first placing and commissioning.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Article 13(19) (as corrected by C2) quoted in the same passage (e2-e4); the retention duty is now conditioned on the operator relying on one of the two alternative grounds for the listed Annex IV points; start of the five-year period left unknown; Article 13(16) switchgear retention distinguished.",
+          "resolutionEvidence": ["p-84e47be6a96f0374bd860480"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/573 after the archived Dutch consolidated text of 20 February 2024 (none archived)"
+      ],
+      "notes": "Trigger bound to Article 13(19)(a) or (b); no new record for the 13(19) commissioning prohibition itself (none exists; noted in limitations)."
+    },
+    {
+      "propositionId": "lk-a19c3b72-e31c-46a9-8db7-d31a6f2c000a",
+      "inputSha256": "87859ac9cbf78164a55c7233adcda31facf0a452e43304da8df25b4ee03743c8",
+      "outputSha256": "969470e8811ecfb0c0fbacba7527f7c5718cdc2771ba5e3fc68b30b75f4b9eb1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Article 11 adds derogations not listed in exceptions: military equipment is exempt, parts needed to repair or service existing Annex IV equipment may be placed on the market if capacity, charge and GWP do not increase (art. 11(1) second subparagraph), and art. 11(2) exempts equipment shown under ecodesign requirements to have lower lifecycle CO2-eq emissions; art. 11(1) last subparagraph requires proof of lawful earlier placing for supply more than one year after the date. The limitation flags Article 11 for verification, so this does not block.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Article 11(1) military and repair-part derogations and the Article 11(2) ecodesign exemption as exceptions, citing Article 11.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Article 11(1), 11(2) and 11(5) re-read: action restated as the Article 11(1) placing-on-the-market prohibition from 1 January 2027; military, repair-part (cross-referenced to lk-e731b69a) and ecodesign exceptions quoted; Article 11(5) implementing-act exemptions added with Implementing Regulations 2026/1975, 2026/2486 and 2026/2520 recorded as not archived and unknown in scope (not generalised); point 8 chiller exclusion and Annex IV footnote (1) added as classification condition; Article 13(19) and the one-year later-supply proof rule named as separate rules.",
+          "resolutionEvidence": [
+            "p-72af2cdf20072e9576b288ef",
+            "p-d86417ec4d5d718aa243d0c4",
+            "p-010a59e2abf22e1aefe376c8",
+            "p-a78c1685ac2239c6e6427d12"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Article 11(1) exempts military equipment and permits spare parts for repair and service of existing equipment, Article 11(2) exempts equipment with lower life-cycle emissions under ecodesign requirements, and Article 11(5) lets the Commission grant time-limited exemptions by implementing act. Commission Implementing Regulations (EU) 2026/1975 (compressed-air drying equipment) and 2026/2520 (commercial laundry heat pumps) reportedly derogate from point 8(d) but are not archived. The limitation names Article 11 in general only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the Article 11(1), 11(2) and 11(5) exceptions explicitly and state that specific implementing-act derogations from point 8(d) exist but are not archived and their scope is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Article 11(1), 11(2) and 11(5) re-read: action restated as the Article 11(1) placing-on-the-market prohibition from 1 January 2027; military, repair-part (cross-referenced to lk-e731b69a) and ecodesign exceptions quoted; Article 11(5) implementing-act exemptions added with Implementing Regulations 2026/1975, 2026/2486 and 2026/2520 recorded as not archived and unknown in scope (not generalised); point 8 chiller exclusion and Annex IV footnote (1) added as classification condition; Article 13(19) and the one-year later-supply proof rule named as separate rules.",
+          "resolutionEvidence": [
+            "p-72af2cdf20072e9576b288ef",
+            "p-d86417ec4d5d718aa243d0c4",
+            "p-010a59e2abf22e1aefe376c8",
+            "p-a78c1685ac2239c6e6427d12"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] 'Restricts' does not state the legal effect: under Article 11(1) placing the listed equipment on the market is prohibited from the Annex IV date; the 1 January 2027 date also governs the Article 13(19) commissioning ban for point 8(d).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Rephrase as: placing on the market is prohibited from 1 January 2027 (Article 11(1), Annex IV point 8(d)); cross-reference the separate commissioning rule of Article 13(19).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Article 11(1), 11(2) and 11(5) re-read: action restated as the Article 11(1) placing-on-the-market prohibition from 1 January 2027; military, repair-part (cross-referenced to lk-e731b69a) and ecodesign exceptions quoted; Article 11(5) implementing-act exemptions added with Implementing Regulations 2026/1975, 2026/2486 and 2026/2520 recorded as not archived and unknown in scope (not generalised); point 8 chiller exclusion and Annex IV footnote (1) added as classification condition; Article 13(19) and the one-year later-supply proof rule named as separate rules.",
+          "resolutionEvidence": [
+            "p-72af2cdf20072e9576b288ef",
+            "p-d86417ec4d5d718aa243d0c4",
+            "p-010a59e2abf22e1aefe376c8",
+            "p-a78c1685ac2239c6e6427d12"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] Annex IV footnote (1) treats fixed heat pumps and double-duct air-conditioning equipment as 'split' (category 9) in the Dutch text; the classification boundary between point 8(d) monobloc heat pumps and category 9 should be flagged, including a possible translation divergence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that footnote (1) to point 9 may reclassify certain fixed heat pumps as split systems; verify against other language versions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Article 11(1), 11(2) and 11(5) re-read: action restated as the Article 11(1) placing-on-the-market prohibition from 1 January 2027; military, repair-part (cross-referenced to lk-e731b69a) and ecodesign exceptions quoted; Article 11(5) implementing-act exemptions added with Implementing Regulations 2026/1975, 2026/2486 and 2026/2520 recorded as not archived and unknown in scope (not generalised); point 8 chiller exclusion and Annex IV footnote (1) added as classification condition; Article 13(19) and the one-year later-supply proof rule named as separate rules.",
+          "resolutionEvidence": [
+            "p-72af2cdf20072e9576b288ef",
+            "p-d86417ec4d5d718aa243d0c4",
+            "p-010a59e2abf22e1aefe376c8",
+            "p-a78c1685ac2239c6e6427d12"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 near-ready f1] Implementing Regulation (EU) 2026/1975 provides a specific 2027–2030 derogation for compressed air refrigerated dryers within the specified stationary self-contained air-conditioning category, subject to Article 12(2) labelling. It is not a blanket heat pump derogation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Locate or acquire authoritative implementing passage; include precise equipment scope, GWP, capacity, time bounds and label condition. State Article 11 prohibition and chiller exclusion.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Article 11(1), 11(2) and 11(5) re-read: action restated as the Article 11(1) placing-on-the-market prohibition from 1 January 2027; military, repair-part (cross-referenced to lk-e731b69a) and ecodesign exceptions quoted; Article 11(5) implementing-act exemptions added with Implementing Regulations 2026/1975, 2026/2486 and 2026/2520 recorded as not archived and unknown in scope (not generalised); point 8 chiller exclusion and Annex IV footnote (1) added as classification condition; Article 13(19) and the one-year later-supply proof rule named as separate rules.",
+          "resolutionEvidence": [
+            "p-72af2cdf20072e9576b288ef",
+            "p-d86417ec4d5d718aa243d0c4",
+            "p-010a59e2abf22e1aefe376c8",
+            "p-a78c1685ac2239c6e6427d12"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 p1-005 readiness f1] 2026/1975 Article 1(3) permits specified stationary self-contained compressed-air refrigerated dryers >12–50 kW from 2027 through 2030 subject to Article 12(2) labels. 2026/2486 separately authorises specified indoor monoblock brine-to-water/water-to-water heat pumps >20–50 kW. 2026/2520 also derogates for specified commercial laundry equipment. The record gives only a safety exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Acquire all three acts (416 merged; additional 2520 acquisition PR 458). Read operative scope, conditions and application periods; model each distinct derogation, link to base Art 11(5) and Annex IV 8(d). Do not generalise authorisations to all HVAC.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Article 11(1), 11(2) and 11(5) re-read: action restated as the Article 11(1) placing-on-the-market prohibition from 1 January 2027; military, repair-part (cross-referenced to lk-e731b69a) and ecodesign exceptions quoted; Article 11(5) implementing-act exemptions added with Implementing Regulations 2026/1975, 2026/2486 and 2026/2520 recorded as not archived and unknown in scope (not generalised); point 8 chiller exclusion and Annex IV footnote (1) added as classification condition; Article 13(19) and the one-year later-supply proof rule named as separate rules.",
+          "resolutionEvidence": [
+            "p-72af2cdf20072e9576b288ef",
+            "p-d86417ec4d5d718aa243d0c4",
+            "p-010a59e2abf22e1aefe376c8",
+            "p-a78c1685ac2239c6e6427d12"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Commission Implementing Regulation (EU) 2026/1975",
+        "Commission Implementing Regulation (EU) 2026/2486",
+        "Commission Implementing Regulation (EU) 2026/2520",
+        "Other language versions of Regulation (EU) 2024/573 Annex IV footnote (1)"
+      ],
+      "notes": "Aligned with the twin 8(e) record lk-f8b2e61c; derogating implementing acts kept unknown until archived."
+    },
+    {
+      "propositionId": "lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004",
+      "inputSha256": "4bb577d8e681011a777bcde6b143254427f049052671261a06eb29b015347164",
+      "outputSha256": "cd40f8921abb5072f9adc0d5477407df4c77a9778b92f034bb2d5a7689a986db",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] e3 quotes the definition of placing on the market (art. 3(6)); the condition that only actual import or export (not an intra-EU purchase) triggers art. 20(4)(a) rests on the import and export definitions in art. 3(7) and 3(8) of the same passage, which are not quoted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace or supplement e3 with the art. 3(7) and 3(8) definitions of import and export.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Article 3(7) and 3(8) definitions quoted (e7, e8) and the import/export condition rebuilt on them, keeping e3 (Article 3(6)) only as the contrast with placing on the market; the proposal note replaced by the status recorded in docs/texts-to-download.md (adoption reported, final act not archived, publication and application dates unknown, archived Article 20(4)(a) applied); Implementing Regulation 2024/2473 marked not archived; Article 38 checked: it defers only Article 20(2) and (3).",
+          "resolutionEvidence": [
+            "p-746bc4119f4312cbc71dfbb0",
+            "p-b60938ae851225d69f19cce3",
+            "p-379dcb4c6dcc4cfd904b424d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] e3 quotes the Article 3(6) definition of placing on the market, which does not support the import/export condition; the relevant definitions are Article 3(7) 'invoer' (which includes temporary storage, excluded again by Article 20(4)(a)) and 3(8) 'uitvoer'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace e3 with the Article 3(7) and 3(8) definitions.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Article 3(7) and 3(8) definitions quoted (e7, e8) and the import/export condition rebuilt on them, keeping e3 (Article 3(6)) only as the contrast with placing on the market; the proposal note replaced by the status recorded in docs/texts-to-download.md (adoption reported, final act not archived, publication and application dates unknown, archived Article 20(4)(a) applied); Implementing Regulation 2024/2473 marked not archived; Article 38 checked: it defers only Article 20(2) and (3).",
+          "resolutionEvidence": [
+            "p-746bc4119f4312cbc71dfbb0",
+            "p-b60938ae851225d69f19cce3",
+            "p-379dcb4c6dcc4cfd904b424d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] The limitation describes the 2025/0130(COD) change to Article 20(4)(a) as a proposal; the project's acquisition list records its legislative adoption in December 2026 but no Official Journal publication or application date. The amending act is not archived, so its effect stays unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Update the limitation: amending act adopted but not yet established as published or applicable; keep the current Article 20(4)(a) text until the final act is archived and its dates verified. Note also that Implementing Regulation (EU) 2024/2473 on the registration procedure is not archived.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Article 3(7) and 3(8) definitions quoted (e7, e8) and the import/export condition rebuilt on them, keeping e3 (Article 3(6)) only as the contrast with placing on the market; the proposal note replaced by the status recorded in docs/texts-to-download.md (adoption reported, final act not archived, publication and application dates unknown, archived Article 20(4)(a) applied); Implementing Regulation 2024/2473 marked not archived; Article 38 checked: it defers only Article 20(2) and (3).",
+          "resolutionEvidence": [
+            "p-746bc4119f4312cbc71dfbb0",
+            "p-b60938ae851225d69f19cce3",
+            "p-379dcb4c6dcc4cfd904b424d"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 near-ready f1] Legislative procedure 2025/0130(COD) has advanced beyond proposal: Council adoption 11 December 2026; signature/publication/effective date not confirmed. Current obligation is supported under archived text, not superseded merely by adoption.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Check Official Journal and commencement; update status note and establish applicable licensing/registration scope under current implementing rules.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Article 3(7) and 3(8) definitions quoted (e7, e8) and the import/export condition rebuilt on them, keeping e3 (Article 3(6)) only as the contrast with placing on the market; the proposal note replaced by the status recorded in docs/texts-to-download.md (adoption reported, final act not archived, publication and application dates unknown, archived Article 20(4)(a) applied); Implementing Regulation 2024/2473 marked not archived; Article 38 checked: it defers only Article 20(2) and (3).",
+          "resolutionEvidence": [
+            "p-746bc4119f4312cbc71dfbb0",
+            "p-b60938ae851225d69f19cce3",
+            "p-379dcb4c6dcc4cfd904b424d"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 p1-005 readiness f1] The proposal note is stale as a description of legislative process: European Parliament legislative observatory and Council voting record report Council adoption 11 Dec 2026. Final OJ identifier and commencement not verified; substantive current-law rule not shown incorrect.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Update legislative status without applying unverified amendment; acquire final act and verify effective/application dates, and Implementing Regulation 2024/2473 registration procedure. Maintain distinction of Article 20 registration and Article 22 licence exceptions.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Article 3(7) and 3(8) definitions quoted (e7, e8) and the import/export condition rebuilt on them, keeping e3 (Article 3(6)) only as the contrast with placing on the market; the proposal note replaced by the status recorded in docs/texts-to-download.md (adoption reported, final act not archived, publication and application dates unknown, archived Article 20(4)(a) applied); Implementing Regulation 2024/2473 marked not archived; Article 38 checked: it defers only Article 20(2) and (3).",
+          "resolutionEvidence": [
+            "p-746bc4119f4312cbc71dfbb0",
+            "p-b60938ae851225d69f19cce3",
+            "p-379dcb4c6dcc4cfd904b424d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b60938ae851225d69f19cce3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-379dcb4c6dcc4cfd904b424d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Final amending regulation under procedure 2025/0130(COD)",
+        "Commission Implementing Regulation (EU) 2024/2473"
+      ],
+      "notes": "Import/export condition evidenced by Article 3(7)-(8); currency note updated without applying the unarchived amendment."
+    },
+    {
+      "propositionId": "lk-a2b9c7d1-c7b1-48d3-9a2e-b7c1d9a30007",
+      "inputSha256": "af7e7ec371263dcfd1e5e0f1cc357438d19f1fae66d472673fc1ac86390d9fbc",
+      "outputSha256": "dc5be6e3e687d8e83e672f5b2220d4f90c2579e9310165233ea5506f077fba15",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The paraphrase drops that all parts containing F-gases must be sealed, that sealing is by welding, brazing or a similar permanent connection, and that the protected valves or ports must allow proper repair or disposal.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate the Article 3(9) elements in full.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Article 3(9) restated in full: all F-gas parts, sealed during manufacture at the manufacturer's premises, by welding, brazing or similar permanent connection, capped valves or service ports permitted (Dutch \"met inbegrip van\" read as permissive, English text not archived), and the joint-specific tested leakage below 3 g per year at a pressure of at least one quarter of the maximum allowable pressure; cumulative elements listed as conditions and quantities; no leak-check exemption inferred.",
+          "resolutionEvidence": ["p-b417e7a7994f83a2f9fc73a9"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[GPT-6.2 near-ready f1] English Article 3(9) says equipment may include capped valves or capped service ports enabling proper repair or disposal; record's 'requires ... including' may wrongly mandate ports/valves. All F-gas containing parts must be sealed at manufacturer during manufacture. Strict leak threshold is less than 3 g/year at pressure at least one quarter maximum allowable pressure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use permissive wording for capped valves/ports; retain all-parts, manufacturer, permanent sealing method and leak-test conditions. Separate Article 5 exceptions.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Article 3(9) restated in full: all F-gas parts, sealed during manufacture at the manufacturer's premises, by welding, brazing or similar permanent connection, capped valves or service ports permitted (Dutch \"met inbegrip van\" read as permissive, English text not archived), and the joint-specific tested leakage below 3 g per year at a pressure of at least one quarter of the maximum allowable pressure; cumulative elements listed as conditions and quantities; no leak-check exemption inferred.",
+          "resolutionEvidence": ["p-b417e7a7994f83a2f9fc73a9"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[GPT-6.2 p1-005 readiness f1] Art 3(9) requires all F-gas-containing parts sealed during manufacture on manufacturer premises, by welding/brazing or similar permanent connection, with protected valves/service ports permitting adequate repair or disposal and tested leakage at joints in the closed system. Summary omits all-parts, manufacturing-stage and joint-specific criteria.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Express the complete cumulative definition including repair/disposal functionality for protected ports, tested leakage <3 g/year at joints at pressure at least one quarter maximum allowable pressure. Do not infer leak-check exemption without Article 5 criteria.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Article 3(9) restated in full: all F-gas parts, sealed during manufacture at the manufacturer's premises, by welding, brazing or similar permanent connection, capped valves or service ports permitted (Dutch \"met inbegrip van\" read as permissive, English text not archived), and the joint-specific tested leakage below 3 g per year at a pressure of at least one quarter of the maximum allowable pressure; cumulative elements listed as conditions and quantities; no leak-check exemption inferred.",
+          "resolutionEvidence": ["p-b417e7a7994f83a2f9fc73a9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["English language version of Regulation (EU) 2024/573 Article 3(9)"],
+      "notes": "Definition completed; capped valves or ports stated as permitted, not required."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only, none for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w16/stage-imp/run-lr5-opus-w16-a886-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

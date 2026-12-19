@@ -19,7 +19,7 @@ import json
 import pathlib
 import subprocess
 
-from . import queue
+from . import history_reconciliation, queue, repair_publication
 
 RESULTS = queue.RESULTS
 TRIALS = "docs/legal-knowledge/review/trials"
@@ -50,6 +50,8 @@ class Reader:
             return {p: (self.root / p).read_bytes() if (self.root / p).is_file() else None for p in paths}
         if not paths:
             return {}
+        if any("\n" in p or "\r" in p for p in paths):  # would desynchronise the batch protocol: fail closed
+            raise GuardError("a changed path contains a line break; rename it")
         raw = _git(self.root, "cat-file", "--batch", input="".join(f"{self.rev}:{p}\n" for p in paths).encode())
         out, pos = {}, 0
         for p in paths:
@@ -72,8 +74,8 @@ class Reader:
         return sorted(n for n in names if n.endswith(".json"))
 
 
-def changed_files(root, base_commit, worktree):
-    args = ["diff", "--name-status", "--no-renames", "-z", base_commit] + ([] if worktree else ["HEAD"])
+def changed_files(root, base_commit, worktree, head="HEAD"):
+    args = ["diff", "--name-status", "--no-renames", "-z", base_commit] + ([] if worktree else [head])
     parts = _git(root, *args).decode().split("\0")
     changes = [(parts[i], parts[i + 1]) for i in range(0, len(parts) - 1, 2)]
     if worktree:  # files not yet added to git are new in the working tree too
@@ -131,15 +133,18 @@ def _referenced(entries):
     return ids
 
 
-def run(root, base, worktree=False):
-    """Returns (problems, number of changed files looked at)."""
+def run(root, base, worktree=False, head="HEAD"):
+    """Returns (problems, number of changed files looked at). head: the commit to judge (default HEAD); it is read
+    with git plumbing only, so a remote executor can judge a branch without checking it out."""
     root = pathlib.Path(root)
-    mb = _git(root, "merge-base", base, "HEAD").decode().strip()
+    if worktree and head != "HEAD":
+        raise GuardError("--worktree judges the working tree; it cannot be combined with another head")
+    mb = _git(root, "merge-base", base, head).decode().strip()
     if not mb:
-        raise GuardError(f"no merge base of {base} and HEAD (shallow clone? fetch the base branch with its history)")
-    changes = changed_files(root, mb, worktree)
+        raise GuardError(f"no merge base of {base} and {head} (shallow clone? fetch the base branch with its history)")
+    changes = changed_files(root, mb, worktree, head)
     problems = []
-    old, new = Reader(root, mb), Reader(root, None if worktree else "HEAD")
+    old, new = Reader(root, mb), Reader(root, None if worktree else head)
 
     added_results = []
     for status, path in changes:
@@ -148,6 +153,31 @@ def run(root, base, worktree=False):
         assessment = path.startswith("docs/legal-knowledge/review/assessments/") and path.endswith(".json")
         if assessment and status != "A":
             problems.append(f"(a) assessment file {path} changed; assessments are append-only history")
+        temporal = path.startswith("docs/legal-knowledge/review/temporal-attestations/") and path.endswith(".json")
+        if temporal and status != "A":
+            problems.append(f"(a) temporal attestation file {path} changed; attestations are append-only history")
+        if path.startswith(repair_publication.DIRECTORY + "/"):
+            if status != "A":
+                problems.append(f"(a) repair file {path} changed; repair receipts are append-only")
+            else:
+                try:
+                    record = _json(new.read_many([path])[path])
+                    if path != repair_publication.path_for(record):
+                        raise ValueError("repair filename does not match content digest")
+                except (ValueError, KeyError, TypeError) as error:
+                    problems.append(f"(a) invalid repair receipt {path}: {error}")
+        if path.startswith(history_reconciliation.DIRECTORY + "/"):
+            if status != "A":
+                problems.append(f"(a) reconciliation file {path} changed; reconciliation is append-only")
+            else:
+                try:
+                    record = _json(new.read_many([path])[path])
+                    history_reconciliation.validate_shape(record)
+                    expected = f"{history_reconciliation.DIRECTORY}/{history_reconciliation.record_id(record)}.json"
+                    if path != expected:
+                        raise ValueError("reconciliation filename does not match content digest")
+                except (ValueError, KeyError, TypeError) as error:
+                    problems.append(f"(a) invalid reconciliation {path}: {error}")
         if production or trial:
             if status == "A":
                 if production:

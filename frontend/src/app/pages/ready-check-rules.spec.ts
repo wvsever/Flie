@@ -9,7 +9,15 @@ import {
   worker,
   worksite,
 } from '../testing/ready-check';
-import { readyCheck, readyCounts, type ReadyInputs } from './ready-check-rules';
+import { shiftDays } from '../shared/today';
+import {
+  NEW_ENGAGEMENT_DAYS,
+  readyCheck,
+  readyCounts,
+  type ReadyGroundWorks,
+  type ReadyInputs,
+  type ReadyWelcome,
+} from './ready-check-rules';
 
 const inputs = (over: Partial<ReadyInputs> = {}): ReadyInputs => ({
   date: DAY,
@@ -500,5 +508,168 @@ describe('readyCheck for sites outside Belgium', () => {
       }),
     );
     expect(supervisor.items).toEqual([]);
+  });
+});
+
+describe('the welcome of a new worker (BC44, ADR 0065)', () => {
+  const entry = (over: Partial<ReadyWelcome> = {}): ReadyWelcome => ({
+    workerId: 'w1',
+    engagementId: 'g-w1',
+    startsOn: DAY,
+    agency: false,
+    record: null,
+    ...over,
+  });
+  const codes = (welcome: readonly ReadyWelcome[]) =>
+    readyCheck(inputs({ welcome })).items.map((item) => [item.kind, item.code]);
+
+  it('shows "welcome not recorded" as a gap for an engagement that started in the last 30 days', () => {
+    expect(codes([entry()])).toEqual([['gap', 'welcome-missing']]);
+    expect(codes([entry({ startsOn: shiftDays(DAY, -NEW_ENGAGEMENT_DAYS) })])).toEqual([
+      ['gap', 'welcome-missing'],
+    ]);
+    // An older engagement raises nothing: the worker is not a newcomer.
+    expect(codes([entry({ startsOn: shiftDays(DAY, -NEW_ENGAGEMENT_DAYS - 1) })])).toEqual([]);
+    expect(readyCheck(inputs({ welcome: [] })).readyWorkers).toEqual(['Ana (synthetic)']);
+  });
+
+  it('clears the line once a welcome is recorded', () => {
+    const record = {
+      id: 'r1',
+      welcomedOn: DAY,
+      accompaniedById: 'w2',
+      accompaniedByName: 'Ben (synthetic)',
+      organiserName: 'Sam (synthetic)',
+      recordedAt: `${DAY}T07:00:00Z`,
+      version: 1,
+    };
+    const check = readyCheck(inputs({ welcome: [entry({ record })] }));
+    expect(check.items).toEqual([]);
+    expect(check.readyWorkers).toEqual(['Ana (synthetic)']);
+  });
+
+  it('asks an administrator for an agency worker’s sheet and keeps health surveillance unknown', () => {
+    // No sheet and no answer on health surveillance: a question, not a gap (Codex art. X.2-3,
+    // § 2: a sheet for a post with compulsory health surveillance).
+    expect(codes([entry({ agency: true, sheet: null })])).toEqual([
+      ['gap', 'welcome-missing'],
+      ['unknown', 'sheet-unknown'],
+    ]);
+    const sheet = {
+      sheetNumber: 'SYNTH-WS-1',
+      sheetDate: null,
+      healthSurveillance: 'unknown' as const,
+      version: 1,
+    };
+    expect(codes([entry({ agency: true, sheet })])).toEqual([
+      ['gap', 'welcome-missing'],
+      ['unknown', 'health-surveillance-unknown'],
+    ]);
+    expect(codes([entry({ agency: true, sheet: { ...sheet, healthSurveillance: 'no' } })])).toEqual(
+      [['gap', 'welcome-missing']],
+    );
+    expect(
+      codes([entry({ agency: true, sheet: { ...sheet, healthSurveillance: 'yes' } })]),
+    ).toEqual([['gap', 'welcome-missing']]);
+    // Yes with no number: the sheet is due, a gap; no with no number raises nothing (migration
+    // 0097 made the number optional).
+    const unnumbered = { ...sheet, sheetNumber: null };
+    expect(
+      codes([entry({ agency: true, sheet: { ...unnumbered, healthSurveillance: 'yes' } })]),
+    ).toEqual([
+      ['gap', 'welcome-missing'],
+      ['gap', 'sheet-due'],
+    ]);
+    expect(
+      codes([entry({ agency: true, sheet: { ...unnumbered, healthSurveillance: 'no' } })]),
+    ).toEqual([['gap', 'welcome-missing']]);
+    // With a number, never a gap about the sheet, whatever is recorded.
+    for (const health of ['yes', 'no', 'unknown'] as const)
+      expect(
+        codes([entry({ agency: true, sheet: { ...sheet, healthSurveillance: health } })]).some(
+          ([kind, code]) => kind === 'gap' && code !== 'welcome-missing',
+        ),
+      ).toBe(false);
+    // A supervisor's answer has no sheet: nothing about it is shown.
+    expect(codes([entry({ agency: true })])).toEqual([['gap', 'welcome-missing']]);
+  });
+});
+
+// BC27, ADR 0069: "ground works planned, no plans recorded as received", read from the day's
+// marked work orders the server gives in the caller's scope.
+describe('readyCheck, ground works without plans', () => {
+  const order = (over: Partial<ReadyGroundWorks> = {}): ReadyGroundWorks => ({
+    workOrderId: 'o1',
+    title: 'Trench (synthetic)',
+    worksiteId: 's1',
+    worksiteLabel: 'Harbour Lane',
+    region: 'flanders',
+    country: 'BE',
+    plansReceived: false,
+    ...over,
+  });
+
+  it('gives a gap for a Flemish site with no plans day, linked to the order', () => {
+    const check = readyCheck(inputs({ groundWorks: [order()] }));
+    expect(check.items).toEqual([
+      {
+        subject: 'order',
+        id: 'o1',
+        name: 'Trench (synthetic)',
+        site: 'Harbour Lane',
+        kind: 'gap',
+        code: 'ground-plans-missing',
+      },
+    ]);
+    // The site holding the order is no longer listed as ready.
+    expect(check.readySites).toEqual([]);
+    expect(readyCounts(check)).toEqual({ gaps: 1, unknowns: 0 });
+  });
+
+  it('clears once a plans-received day is recorded', () => {
+    const check = readyCheck(inputs({ groundWorks: [order({ plansReceived: true })] }));
+    expect(check.items).toEqual([]);
+    expect(check.readySites).toEqual(['Harbour Lane']);
+  });
+
+  it('gives nothing for a Walloon or Brussels site, or a site abroad', () => {
+    const check = readyCheck(
+      inputs({
+        groundWorks: [
+          order({ workOrderId: 'o1', region: 'wallonia' }),
+          order({ workOrderId: 'o2', region: 'brussels' }),
+          order({ workOrderId: 'o3', region: null, country: 'FR' }),
+        ],
+      }),
+    );
+    expect(check.items).toEqual([]);
+  });
+
+  it('gives an unknown, not a guess, where the site has no region recorded', () => {
+    const check = readyCheck(inputs({ groundWorks: [order({ region: null })] }));
+    expect(check.items.map((item) => [item.kind, item.code])).toEqual([
+      ['unknown', 'ground-region-unknown'],
+    ]);
+  });
+
+  it('reads an order on a site with no shift that day, and lists gaps before unknowns', () => {
+    const check = readyCheck(
+      inputs({
+        groundWorks: [
+          order({ workOrderId: 'o1', worksiteId: 's9', worksiteLabel: 'Mill Road', region: null }),
+          order({ workOrderId: 'o2', worksiteId: 's9', worksiteLabel: 'Mill Road' }),
+        ],
+      }),
+    );
+    expect(check.items.map((item) => item.id)).toEqual(['o2', 'o1']);
+    expect(check.readySites).toEqual(['Harbour Lane']);
+  });
+
+  it("checks only what a supervisor's answer holds: no orders, no items", () => {
+    // The server gives a supervisor the orders at their own sites only; another site's order is
+    // absent from the answer and so from the check.
+    const check = readyCheck(inputs({ groundWorks: [] }));
+    expect(check.items).toEqual([]);
+    expect(readyCheck(inputs()).items).toEqual([]);
   });
 });

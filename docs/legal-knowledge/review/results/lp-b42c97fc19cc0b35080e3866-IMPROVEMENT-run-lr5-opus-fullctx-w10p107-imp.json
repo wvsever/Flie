@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b42c97fc19cc0b35080e3866",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w10p107-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ed14d9ef19cbfdb3c889327ac28ee228ec2e09e1",
+  "startedAt": "2026-12-15T21:18:05Z",
+  "completedAt": "2026-12-15T21:21:56Z",
+  "assigned": [
+    "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd",
+    "lk-f63431b6-3151-4d97-b396-72b7e7b1a205"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd",
+      "inputSha256": "7715ee6de4e54ba90563d861e32f220bca448b8d854a191061256de1634c0455",
+      "outputSha256": "5a744f9c09de19f90b1a087bfab9a499849c7fda028fa400fd8e35306013ed33",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-fullctx-w10p107-a] The record states only that 'the performance bond may be released at once' (art. 158) and names no actor or duty. Art. 33 of the same decree (passage p-15d3b25029a75c6db3342d78, as replaced by royal decree of 4 September 2023, in force 1 November 2023), which refers to art. 158, makes release mandatory once the authority accepts the acceptance: the bond 'wordt ... volledig vrijgegeven overeenkomstig de artikelen 93, 133, 144 en 158, zelfs indien de opdrachtnemer geen verzoek in die zin heeft ingediend', the authority grants release to the depositary within fifteen days after acceptance, and after that period the contractor is entitled to interest or to the costs of maintaining the guarantee. The 'kan ... ineens' of art. 158 sets that the release is in one go, not that it is discretionary. A service provider would read the record as a discretionary release and miss the fifteen-day deadline and its compensation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite art. 33 (passage p-15d3b25029a75c6db3342d78) and state: unless the contract documents provide otherwise, after acceptance of all the services the contracting authority releases the whole bond in one go, without any request from the provider, and grants release to the Deposit and Consignment Office, credit institution or insurer within fifteen days of the acceptance; after that period the provider is entitled to interest (cash or public-fund deposits, at the art. 69 rate) or to the costs of maintaining the guarantee. Name the contracting authority as actor for the release, and check whether art. 33 can be set aside under art. 9.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against the archived text: art. 33 (passage p-15d3b25029a75c6db3342d78, wording of royal decree of 4 September 2023, in force 1 November 2023) refers to art. 158 and releases the bond even without the provider's request, the authority grants release within fifteen days of the acceptance, and after that term the provider is entitled to interest (art. 69, § 1) or the costs of keeping the guarantee. Added as e4 to e8; actor, action, title and timing now name the contracting authority, the ex officio release in one go, the fifteen-day term and the compensation. Art. 9: art. 33 is not in §§ 1 to 3; derogation limited by § 4, first paragraph (limitation).",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "p-15d3b25029a75c6db3342d78",
+            "p-35bfbb6cc2a21ad20599fa07"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-fullctx-w10p107-b] The record states only that the bond 'may be released at once' after acceptance (art. 158) and that art. 158 names no actor. Art. 33, first and second paragraphs, of the same decree (as replaced by royal decree of 4 September 2023, in force 1 November 2023) provide that when the contracting authority accepts the acceptance, the bond is released in half or in full 'overeenkomstig de artikelen 93, 133, 144 en 158, zelfs indien de opdrachtnemer geen verzoek in die zin heeft ingediend', that the authority grants release (handlichting) within fifteen days after the acceptance, and that after that period the contractor is entitled to interest or to the costs of maintaining the guarantee. Read with art. 33, the release is an ex officio duty of the authority with a fifteen-day term and a financial consequence, not a discretionary possibility. Art. 25, §§ 6 and 7 also limit arts. 26 to 33 to contracts where a bond is set (none may be required below EUR 50,000). A service provider relying on the record would not claim the release, the fifteen-day term or the interest.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add art. 33 (passage of procurement-execution-rules-2013, text in force from 1 November 2023) as evidence: after acceptance the contracting authority releases the bond in full under art. 158 even without the provider's request and grants release within fifteen days; after that the provider is entitled to interest (cash or public funds, art. 69 rate) or the costs of maintaining the guarantee. State art. 158's 'kan ... ineens' as the single (not phased) release, name the contracting authority as actor, and add the art. 25 § 6/§ 7 condition that a bond was required.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: same art. 33 correction as the other review (e4 to e8). The art. 25, §§ 6 and 7 condition (passage p-9ca93f640e61b6bc56d8c66e, in force 1 November 2023) is added as a condition quoting both paragraphs (e9, e10): no bond may be required below an award amount of EUR 50,000, and arts. 26 to 33 apply only where a bond is set.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "p-15d3b25029a75c6db3342d78",
+            "p-9ca93f640e61b6bc56d8c66e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da70ac94711832271e868e02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26f44fcd0365f84ef34456b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15d3b25029a75c6db3342d78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ca93f640e61b6bc56d8c66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f8a6662101a1606299bc905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: art. 33 (ex officio release, fifteen-day term, interest or guarantee costs) and art. 25, §§ 6 and 7 (bond set) added; contracting authority named as actor; art. 9, § 4 derogation limit noted.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f63431b6-3151-4d97-b396-72b7e7b1a205",
+      "inputSha256": "7ebab913e5988298854032604763473741e133794afaaada7cfe032c8323f7e5",
+      "outputSha256": "e467847a47debfd1aad43351d0461bfc325052b6df4d580c931f036a16212140",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus run-lr5-opus-fullctx-w10p107-a] The cross-check states that the archived consolidated art. 30bis § 1, 1° 'contain[s] the 2013 wording', amended only by the Act of 15 May 2024 for the own-account assimilation. The archived in-force Justel text (social-security-act-1969 art. 30bis, passage p-e912ae67d2080c9e4ec2ce1c and footnote 11) shows that § 1, 1°, a) was also amended by the Act of 21 December 2018, art. 45, in force 1 April 2019: 'works' now also cover the delivery of ready-mixed concrete (stortklaar beton, PC 124 royal decree of 4 March 1975, art. 1, a) and exclude a list of 33 agricultural, forestry and landscaping activities. A company reading this record for the current meaning of 'works' would wrongly treat ready-mixed concrete deliveries as outside the declaration of works and the joint-liability and withholding rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bound the 2013 definition (timing: art. 2 in force 1 January 2014; § 1, 1°, a) as worded until 31 March 2019) and add a limitation or timing entry, quoting social-security-act-1969 art. 30bis (passage p-e912ae67d2080c9e4ec2ce1c), that from 1 April 2019 (Act of 21 December 2018, art. 45) § 1, 1°, a) also includes the delivery of ready-mixed concrete and excludes the listed agricultural, forestry and landscaping activities; correct the sentence that the current text contains the 2013 wording.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: archived consolidated art. 30bis, § 1, 1°, a) carries amendment marker 11 (passages p-e912ae67d2080c9e4ec2ce1c and p-a964831a4a1f524fc32f8353) and footnote 11 reads Act of 21 December 2018, art. 45, in force 1 April 2019 (passage p-2cb6eaeb3ed75a7ea7fd01ac): delivery of ready-mixed concrete added and 33 agricultural, forestry and landscaping activities excluded. The wrong 'contain the 2013 wording' sentence was corrected, a timing entry quoting e8 to e11 bounds the 2013 wording of point a) to 31 March 2019, and an LR5 limitation line was added. The record's statement of the 2013 amendment itself is unchanged; review set to null.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-e912ae67d2080c9e4ec2ce1c",
+            "p-a964831a4a1f524fc32f8353",
+            "p-2cb6eaeb3ed75a7ea7fd01ac"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-fullctx-w10p107-b] The cross-check limitation says the consolidated art. 30bis § 1, 1° and § 7 'contain the 2013 wording' apart from the 2024 own-account change. The archived consolidated social-security-act-1969 art. 30bis § 1, 1°, a) shows a later amendment (marker 11: Act of 21 December 2018, art. 45, in force 1 April 2019) that adds delivery of ready-mixed concrete (royal decree of 4 March 1975, art. 1, a, fourth paragraph, 28th indent) and excludes a list of agricultural, forestry and landscaping activities. The record states the 2013 amendment correctly, but its currency note understates the later change to the definition of works.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the cross-check limitation, record that art. 30bis § 1, 1°, a) was amended by the Act of 21 December 2018, art. 45 (in force 1 April 2019) to add delivery of ready-mixed concrete and exclude listed agricultural, forestry and landscaping activities, and bound the 2013 definition accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as the MAJOR finding of the other review: the cross-check limitation now records the 2018 amendment and timing bounds the 2013 wording.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e11", "p-2cb6eaeb3ed75a7ea7fd01ac"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa38bac53d8adf9100f616be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad4c71f48f81b06a2585811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: cross-check limitation corrected; timing bounds the 2013 wording of art. 30bis, § 1, 1°, a) to 31 March 2019 after the Act of 21 December 2018, art. 45; review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

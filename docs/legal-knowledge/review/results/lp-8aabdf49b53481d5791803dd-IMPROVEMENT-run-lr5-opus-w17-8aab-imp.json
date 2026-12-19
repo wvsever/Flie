@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8aabdf49b53481d5791803dd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-8aab-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cdaf6891690dbf770c0ec8f67f8b2e3d97243a24",
+  "startedAt": "2026-12-16T15:30:28Z",
+  "completedAt": "2026-12-16T15:35:43Z",
+  "assigned": ["lk-a6a7c726-645c-43cf-9634-cce1de659fbb"],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-a6a7c726-645c-43cf-9634-cce1de659fbb",
+      "inputSha256": "1ce3448306ecb88aaed5bd5cf90118ca1effa5d0e0f5151d9308815a057d5d4f",
+      "outputSha256": "b4afaeba4faac6987bf8e625292e868e1957d54bbfa25918b1438d6292d87bfe",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-2239b610-2796-49e6-8b7c-f04f09e9e70b",
+        "lk-c31aa239-ad9b-47c5-a35f-594dede5c8dd"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The title and the second half of the action ('OVAM may exempt transfer from investigation obligations in articles 29, 30 and 102(1)') are not entailed by quote e1, which contains only the first paragraph of art. 145 (non-suspension and coordination). The exemption power sits in the second paragraph, which is not quoted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence quoting art. 145, second paragraph: 'Voor de overdracht van de risicogronden die van de site deel uitmaken, kan de OVAM vrijstelling verlenen van de onderzoeksplicht, vermeld in artikel 29, 30 en 102, § 1.'",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified in art. 145 (Codex version 1248672): the exemption power is in the second paragraph, which the original did not quote. Successor lk-c31aa239-ad9b-47c5-a35f-594dede5c8dd quotes it verbatim as e1 and binds the action, actor and condition to it; it also cites art. 2, 13° and 15° (risk land, site).",
+          "resolutionEvidence": ["p-d6126be75542f236d9435a1b", "p-91b257234afbfd0f06fd8b1a"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Two independently amendable rules with different triggers are combined: (1) the site-level chapter does not suspend the rest of the decree for land in a site unless OVAM expressly decides otherwise; (2) OVAM's discretionary power to exempt transfers of risk land within a site from the investigation duty of arts. 29, 30 and 102 §1. The title covers only (2).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into a reference record for the non-suspension rule (first paragraph) and an exception record for the discretionary OVAM exemption (second paragraph, actor OVAM, 'may', limited to risk land forming part of a site and to the investigation duty of arts. 29, 30 and 102 §1).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split, following reviewer a (reviewer b rated it MINOR but proposed the same separation): the two paragraphs of art. 145 have different actors' roles and effects (a general non-suspension rule with OVAM coordination versus a discretionary OVAM exemption for transfers of site risk land). lk-2239b610-2796-49e6-8b7c-f04f09e9e70b states the first paragraph, lk-c31aa239-ad9b-47c5-a35f-594dede5c8dd the second; the original is marked SPLIT.",
+          "resolutionEvidence": ["p-d6126be75542f236d9435a1b"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action's operative claim, that OVAM may exempt the transfer of risk land forming part of a site from the investigation duty in Arts. 29, 30 and 102 §1, is in the second paragraph of Art. 145, which no evidence item quotes. The only quote (e1) is the first paragraph on non-suspension, so the exception the title and kind describe is unsupported by cited evidence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add e2 quoting 'Voor de overdracht van de risicogronden die van de site deel uitmaken, kan de OVAM vrijstelling verlenen van de onderzoeksplicht, vermeld in artikel 29, 30 en 102, § 1.' and bind the action to it.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified in art. 145 (Codex version 1248672): the exemption power is in the second paragraph, which the original did not quote. Successor lk-c31aa239-ad9b-47c5-a35f-594dede5c8dd quotes it verbatim as e1 and binds the action, actor and condition to it; it also cites art. 2, 13° and 15° (risk land, site).",
+          "resolutionEvidence": ["p-d6126be75542f236d9435a1b", "p-91b257234afbfd0f06fd8b1a"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The record joins two independent rules: the site chapter has no suspensive effect unless OVAM decides otherwise (para 1), and OVAM's discretionary exemption power for transfers of site risk land (para 2).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the record to the exemption power (para 2) and move the non-suspension rule to limitations or a separate record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split, following reviewer a (reviewer b rated it MINOR but proposed the same separation): the two paragraphs of art. 145 have different actors' roles and effects (a general non-suspension rule with OVAM coordination versus a discretionary OVAM exemption for transfers of site risk land). lk-2239b610-2796-49e6-8b7c-f04f09e9e70b states the first paragraph, lk-c31aa239-ad9b-47c5-a35f-594dede5c8dd the second; the original is marked SPLIT.",
+          "resolutionEvidence": ["p-d6126be75542f236d9435a1b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6126be75542f236d9435a1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-292473e84b99ea6b00d6bbdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e87edcaca29d0bd705325a2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 145 sits in Title III, Chapter XIV (Sites), Section IV 'Site versus grond' (replaced by decree of 28 March 2014, art. 82, in force 1 January 2015); single version 1248672 from 2015-01-01, no later or placeholder future version archived; art. 2 version 1505113 from 2024-06-22 has no future version. Successor lk-c31aa239-ad9b-47c5-a35f-594dede5c8dd (art. 145 §2) carries EXCEPTION_TO lk-6475a303-f2db-416e-9f2a-b31601655d25 (art. 102 §1 duty, active), evidenced by the quoted cross-reference. No other proposition points at the split original. No earlier GPT-6.2 result mentions this ID."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the changed records"
+    }
+  ],
+  "effort": {
+    "toolCalls": 18
+  }
+}

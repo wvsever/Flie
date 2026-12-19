@@ -2,38 +2,84 @@
   "schemaVersion": "1.1.0",
   "id": "lk-72bdc899-757e-42dc-acfe-8dafe5f8f375",
   "kind": "obligation",
-  "title": "RVA guidance (E29): fully acquired compensatory rest days must be used before bad-weather temporary unemployment",
+  "title": "Suspension for bad weather (and under arts. 49 and 51) is possible only once the worker has been granted all full days of compensatory rest due, and is postponed while hours exceed the average weekly working time under a flexible regime (Employment Contracts Act art. 51bis)",
   "actor": {
-    "text": "Employer of a worker with fully acquired compensatory rest days (RVA guidance E29).",
-    "evidenceIds": ["e1"]
+    "text": "Employer that suspends a worker's contract under art. 49, 50 or 51 of the Employment Contracts Act of 3 July 1978, including bad-weather temporary unemployment.",
+    "evidenceIds": ["e6"]
   },
   "action": {
-    "text": "The worker must first exhaust fully acquired compensatory rest days (after Sunday or public-holiday work or overtime, citing art. 51bis of the Employment Contracts Act) before being put on bad-weather temporary unemployment; such days may not be declared as unemployment.",
-    "evidenceIds": ["e1"]
+    "text": "May suspend the contract under arts. 49, 50 and 51 only once the worker has been granted all full days of compensatory rest due under arts. 16 and 26bis of the Labour Act of 16 March 1971 and art. 11 of the Public Holidays Act of 4 January 1974. RVA guidance (E29) states the same as: the worker must first exhaust fully acquired compensatory rest days (after Sunday or public-holiday work or overtime), which may not be declared as unemployment.",
+    "evidenceIds": ["e6", "e7", "e1"]
   },
   "conditions": [
     {
-      "text": "Also applies to full days of compensatory rest granted because working time was exceeded under flexible working arrangements.",
-      "evidenceIds": ["e2"]
+      "text": "Where art. 20bis of the Labour Act (flexible working-time regime) applies, the suspension must also be postponed as long as the worker's performance exceeds the average weekly working time over the period before the suspension; the employer may grant full rest days to respect that average (art. 51bis, second and third paragraphs). RVA guidance (E29) phrases this as full days of compensatory rest granted for exceeding working time under flexible arrangements.",
+      "evidenceIds": ["e8", "e9", "e2"]
     }
   ],
   "exceptions": [
     {
-      "text": "Need not be exhausted first: compensatory rest of less than a full day, and compensatory rest (collectively fixed or not) granted for working-time reduction.",
-      "evidenceIds": ["e3", "e4", "e5"]
+      "text": "Compensatory rest of less than a full day need not be exhausted first: art. 51bis speaks only of full days ('volledige dagen'), and RVA guidance (E29) says so expressly.",
+      "evidenceIds": ["e6", "e3", "e4"]
+    },
+    {
+      "text": "RVA guidance only (E29, not in art. 51bis): compensatory rest, collectively fixed or not, granted for working-time reduction need not be exhausted first.",
+      "evidenceIds": ["e3", "e5"]
     }
   ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Source is RVA information sheet E29 (archive title: update of 16 June 2026): administrative guidance (INSTRUCTION) stating the RVA's practice, not legislation. The underlying statutory rules (art. 50 of the Employment Contracts Act of 3 July 1978, the unemployment royal decree of 25 November 1991 and its ministerial decree) were not read for this proposition and prevail over the leaflet.",
-    "Art. 51bis of the Employment Contracts Act was not read. Relevant if Flie tracks overtime or compensatory rest balances: any warning must be advisory for the office, not a block.",
-    "Current version of the leaflet after the archived update, its effective period and later changes to the underlying rules were not verified. Not legal advice; no executable rule; empty collections mean not recorded, not that none exist.",
-    "Second-reader check 2026-12-08: no claim changed; the note that art. 51bis was not read is superseded. Art. 51bis of the Employment Contracts Act is archived (employment-contracts-act-1978) and was compared: suspension under arts. 49, 50 and 51 is possible only once the worker has been granted all the full days of compensatory rest due under arts. 16 and 26bis of the Labour Act of 16 March 1971 and art. 11 of the Public Holidays Act of 4 January 1974, and it must be postponed while, under art. 20bis of the Labour Act, the worker's performance exceeds the average weekly working time. The Act speaks of full days ('volledige dagen'), which matches the leaflet's first exemption; the leaflet's second exemption (rest granted for working-time reduction) is not stated in art. 51bis and is RVA guidance."
+    "Text read in the archived Justel consolidation of the Employment Contracts Act of 3 July 1978 (employment-contracts-act-1978, Dutch; text updates to 15 June 2026); force on 16 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section and degree signs and some accented letters with U+FFFD, so quotes stop before them.",
+    "Art. 51bis was inserted by royal decree no. 225 of 7 December 1983 and amended by the Acts of 22 January 1985 and 22 April 2003 (public-sector rest days, in force 13 May 2003); the Labour Act of 16 March 1971 and the Public Holidays Act of 4 January 1974 were not re-read for this record.",
+    "Relevant if Flie tracks overtime or compensatory rest balances: any warning must be advisory for the office, not a block. Record lk-c158fddb-cc9f-4ff8-8615-b082d706c479 states art. 51bis as a prerequisite of art. 50.",
+    "RVA information sheet E29 (rva-infoblad-e29-construction-bad-weather, update of 16 June 2026) is administrative guidance (INSTRUCTION): it is cited only for the RVA's practice and examples, never as law; the binding texts cited lead and prevail.",
+    "LR5 improvement 2026-12-16: two blind Opus initial reviews (run-lr5-opus-w14-883a-a and -b, package lp-883a22178c7de68e96c5cc05) found that art. 51bis is archived but the record rested on leaflet E29 and framed the rule as a worker duty. Rebuilt with art. 51bis (all paragraphs) leading, as a condition on the employer's suspension, with the postponement rule in the Act's terms; the working-time-reduction exemption stays labelled as guidance; stale notes that art. 51bis or the statute was not read are removed.",
+    "Research proposition, not validated; not legal advice and not an executable rule; empty collections mean not recorded, not that none exist."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
   "evidence": [
+    {
+      "id": "e6",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-1480a7883b2375ca735b67a7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De uitvoering van de arbeidsovereenkomst kan bij toepassing van de artikelen 49, 50 en 51 maar worden geschorst, wanneer de werknemer al zijn volledige dagen inhaalrust waarop hij recht heeft ingevolge de artikelen 16 en 26bis van de Arbeidswet van 16 maart 1971"
+    },
+    {
+      "id": "e7",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-1480a7883b2375ca735b67a7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "en artikel 11 van de wet van 4 januari 1974 betreffende de feestdagen reeds heeft toegekend gekregen."
+    },
+    {
+      "id": "e8",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-1480a7883b2375ca735b67a7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in het eerste lid bedoelde schorsing moet eveneens worden verdaagd zolang, in geval van toepassing van artikel 20bis van de arbeidswet van 16 maart 1971, de prestaties van de werknemer de gemiddelde wekelijkse arbeidsduur over de periode die de schorsing van de uitvoering van de arbeidsovereenkomst voorafgaat, overschrijden."
+    },
+    {
+      "id": "e9",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-1480a7883b2375ca735b67a7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever mag volledige rustdagen toekennen om deze gemiddelde wekelijkse arbeidsduur na te leven."
+    },
     {
       "id": "e1",
       "sourceId": "rva-infoblad-e29-construction-bad-weather",
@@ -93,14 +139,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-bad-weather-and-the-1991-unemployment-decree"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "ac46f847fe007966c03d57574cf209d9d9e435633142c3e7f85f68c546a91324",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: leaflet E29 matches art. 51bis of the Act of 3 July 1978, which allows suspension only after all full catch-up rest days are granted; the working-time-reduction exemption is marked as guidance and art. 51bis does not cover those days. It concerns a construction employer with workers holding rest days."
-  }
+  "review": null
 }

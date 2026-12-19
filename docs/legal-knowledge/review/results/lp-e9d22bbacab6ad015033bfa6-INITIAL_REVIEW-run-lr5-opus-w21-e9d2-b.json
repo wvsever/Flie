@@ -1,0 +1,573 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e9d22bbacab6ad015033bfa6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-e9d2-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T20:42:45Z",
+  "completedAt": "2026-12-16T20:45:29Z",
+  "assigned": [
+    "lk-797f65bf-0ee7-4105-be1b-d325590496e8",
+    "lk-7d9338ea-4dd7-4d8d-b876-45fa4877e935",
+    "lk-89998fb4-a27a-44c1-bb5c-59c614b95cff",
+    "lk-91dc686e-466d-4842-9c87-c2922329fdaf",
+    "lk-927153b1-e363-4cd7-89b6-787dea1c567a",
+    "lk-9d18b865-dd40-4f00-9250-88f7a78b68e0",
+    "lk-a23630da-101f-4daf-8ab2-aa9392d10baf",
+    "lk-a396b3e7-504f-48da-a9b7-1bc57b0c16b8",
+    "lk-a3b942c5-9297-4805-a168-a4f004cdb9f4",
+    "lk-b0124cbe-1a39-4fda-b0ef-06b14d42c9cf"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-797f65bf-0ee7-4105-be1b-d325590496e8",
+      "inputSha256": "66da52c2de072a4be519dffe7b08c6c0663649cd58a6c866a4e9f697046e5e75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 194/2 combines three duties (posting by the applicant, keeping the permit on site, registered start notice by the holder). Not split because they sit in one article, the applicant and holder are normally the same person and the duties form one start-of-works package; decree arts. 4 and 6 refine them separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Optionally split the registered start notification (with decree art. 6 contents) from the posting duty at the next edit.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec2415b4a7d8b6a93bd51b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d336fe2f7faad4a977cfb256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-727d3b9a0ebc49ddabae7849",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bcf474ee53daf30302e1a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a571f7a095f377980efdff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b200dcb18c0eac9bc6e38f6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "66da52c2de072a4be519dffe7b08c6c0663649cd58a6c866a4e9f697046e5e75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 194/2 CoBAT applies to every permitted building site in the Brussels-Capital Region, which a construction company runs or supports for the permit holder.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 194/2 (last amended 2017, in force 1 Sept 2019) and decree of 8 Sept 2011 art. 4 (in force 1 Oct 2011, not amended in the archived Justel text). Actor, eight-day timing and art. 157 limitation are correct."
+    },
+    {
+      "propositionId": "lk-7d9338ea-4dd7-4d8d-b876-45fa4877e935",
+      "inputSha256": "9aaac6c1a5245fdf8180ee7d0dc99732a5963fa2e1737b9792b1288f6547207d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 193 contains two independent rules with different actors and triggers: (1) the permitting authorities must impose the fire service (DBDMH/SIAMU) conditions in the permit unless they harm heritage value; (2) after completion and before any use, the fire service carries out a control visit unless the Government exempted the works. The record merges them and lists permitting authorities, fire service, permit holder and contractor as one actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) authority duty to impose fire service conditions with the heritage exception (e1) and (b) fire service control visit after completion and before use, with the Government exemption (e2); drop the permit holder/contractor from the actor of (a), which the text does not address.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59cd865bcd108f44ec8632ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30de0b0bf12fef96722a3583",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government decree exempting acts and works from the art. 193 fire service control visit (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9aaac6c1a5245fdf8180ee7d0dc99732a5963fa2e1737b9792b1288f6547207d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire service conditions and the post-completion control visit concern permitted construction works in Brussels.",
+        "blind": true
+      },
+      "notes": "Wording matches art. 193 (amended 2009). Content otherwise correct; implementing exemption decree not archived."
+    },
+    {
+      "propositionId": "lk-89998fb4-a27a-44c1-bb5c-59c614b95cff",
+      "inputSha256": "6fe4454c55f6ad5c51ae2ebeddc12c1b264a62606a940e63cba8b1df5622f058",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "The record, typed 'definition', bundles a definition (art. 198: certificate does not exempt from the permit), two separate exemptions with different triggers (art. 205 § 1 special publicity if no new grounds; art. 205 § 2 impact assessment if filed within the art. 204 period and matching), and the art. 204 § 1 lapse rule. These are independently amendable rules with distinct triggers and consequences; the kind does not fit the exemptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into: a definition record for art. 198; an exception record for art. 205 § 1 (special publicity, consultation committee still required where a plan or regulation prescribes it); an exception record for art. 205 § 2 (impact assessment, with the second paragraph on annex A/B changes as a counter-exception); and, if wanted, a record for the art. 204 lapse (two years, final refusal, § 2 suspension for mixed projects).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06397fea360307b5c3bd6279",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e03ba67e31b69b41b1189bc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ac4efe40d47e88d026e4c19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b431338dee4f067749534853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b0a1409dc6339dd6fad51e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb946b9f231c98e6a3bf011",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6fe4454c55f6ad5c51ae2ebeddc12c1b264a62606a940e63cba8b1df5622f058",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Urban planning certificates and their effect on the later permit procedure concern Brussels construction projects.",
+        "blind": true
+      },
+      "notes": "All quotes match arts. 198, 204 and 205 (art. 205 last amended 2017, in force 1 Sept 2019); no 2026 amendment found. Content is correct; only granularity blocks."
+    },
+    {
+      "propositionId": "lk-91dc686e-466d-4842-9c87-c2922329fdaf",
+      "inputSha256": "1f9c8f2305061d903c170348a1799a014d033b2742234a5a263f5eb36a826983",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 305 § 1 applies 'bij het verstrijken van de geldigheidsduur van de stedenbouwkundige vergunningen bedoeld in artikel 102'. Art. 102 concerns permits of limited validity (geldigheidsduur beperkt for acts and works whose nature requires it, listed by the Government; restoration after expiry). The title ('the permit's validity has expired') and the condition text read this as any expired or lapsed permit, which would wrongly extend the restoration duty to ordinary permits that lapse under art. 101.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State in title and condition: 'on expiry of a limited-duration planning permit under art. 102 (temporary acts and works listed by the Government)'; add that art. 102 itself already obliges the holder to restore the site after expiry.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 305 § 2 also allows ex officio execution when the period set under art. 313/5 § 1, first paragraph, 2° (settlement) is missed; the record mentions only the § 1 period. Recovery is by registered letter and a Government-designated official may issue a writ of execution (dwangbevel).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Mention the art. 313/5 period and the recovery/dwangbevel route in timing or limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06b38a4961eb1cb911c05dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7dea855dfa7d0dd96464403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fed7978f31fe427d9f5456b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1f9c8f2305061d903c170348a1799a014d033b2742234a5a263f5eb36a826983",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Restoration orders for unpermitted or non-conforming works can be addressed to the builder or permit holder on Brussels sites.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 305 (ORD 3 April 2014, amended 2017). Two triggers (restore vs bring into conformity) kept together as one mechanism; acceptable once the art. 102 scope is fixed."
+    },
+    {
+      "propositionId": "lk-927153b1-e363-4cd7-89b6-787dea1c567a",
+      "inputSha256": "db7e3e40765f78694eeab9ab61d5316c2c3ef078efa3b8d9e5f3fcea382c3ae8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 192 addresses the permit and its holder; the contractor is not named in the text, so '(and the contractor executing it)' is an inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say the contractor is concerned only in practice, as executor for the holder.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59cd865bcd108f44ec8632ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "db7e3e40765f78694eeab9ab61d5316c2c3ef078efa3b8d9e5f3fcea382c3ae8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A schedule attached to a permit binds the execution of works by the holder and the contractor carrying them out in Brussels.",
+        "blind": true
+      },
+      "notes": "All quotes match art. 192 (fourth paragraph added 2014). Discretionary 'kan' correctly reflected; schedule and guarantee come from the individual permit."
+    },
+    {
+      "propositionId": "lk-9d18b865-dd40-4f00-9250-88f7a78b68e0",
+      "inputSha256": "80fd5beaec2de8beb4c90a8ca08cc739efb53caf843f8e38546dc042cffa3c06",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 234 (context passage) lets the mayor order partial or full demolition of a protected property, notified to the Government and the delegated heritage official, subject to Government approval or deemed approval after forty days; and by art. 236 the prohibition already applies during a protection procedure. The record mentions the pending procedure only through art. 300 in the limitations and omits art. 234.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 236 (effects during the protection procedure) as a condition and art. 234 (mayor's safety demolition order with Government approval) as a related exception or limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8db9b7e39a8df7f54213b013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e92b45d5211460577d7ace8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8724f9e278cf9af9395e316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8750464401ff9ab1eec40038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "80fd5beaec2de8beb4c90a8ca08cc739efb53caf843f8e38546dc042cffa3c06",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies may carry out demolition or works on protected heritage in Brussels.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 232 (archaeological sentence added 2009) and art. 233. One actor, one list of prohibitions: atomic enough."
+    },
+    {
+      "propositionId": "lk-a23630da-101f-4daf-8ab2-aa9392d10baf",
+      "inputSha256": "471a3d2fbc2ef89b3ea525b9d1396470d0d8c513659fa139bddf8c0d7230c1cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c138eddc46ed2175880c878f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e38310a20cdbab045d85b897",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-391cf8f2881063a500fe91ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "471a3d2fbc2ef89b3ea525b9d1396470d0d8c513659fa139bddf8c0d7230c1cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines whether a Brussels permit application for construction works needs special publicity measures.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 188/11 §§ 1-2 (inserted 2017, in force 1 Sept 2019); the traffic-road exclusion in § 2 second paragraph has the same wording as § 1. PPAS and subdivision triggers share one consequence and exclusion; kept as one exception record."
+    },
+    {
+      "propositionId": "lk-a396b3e7-504f-48da-a9b7-1bc57b0c16b8",
+      "inputSha256": "e0449eda24621a23882566b9c36b089ef40f6c04dd46e1bd3eee548540750143",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record merges two rules with different triggers and consequences: art. 218 (with art. 231 for protected goods) requires the Royal Commission's advice before permits for a listed or protected property, with deemed-favourable advice after a deadline; art. 237 requires, in the safeguard zone of art. 228, the advice of both the Royal Commission and the consultation committee for acts and works changing the view, with the Government exemption list of § 2. The exemption list applies only to art. 237, which the combined record obscures.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into an art. 218/231 record (listed and protected property) and an art. 237 record (safeguard zone, with the § 2 exemption also covering special publicity and the consultation committee). State that the authority, not the applicant, requests the advice, and move the deemed-favourable rule (e2) from exceptions to conditions or timing.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-296deae14235a41a2835173e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adbb267dd7b62d90f8718212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22e2b95e5932f462fb6a4163",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6e5beb24a98195d5620428",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd3b4ba3401e3bace3a18c4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bc1267c2a9fedd604186179",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df10246e83da3055dafc389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db9b7e39a8df7f54213b013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e92b45d5211460577d7ace8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government decree listing acts and works exempt from Royal Commission advice under CoBAT art. 237 § 2 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e0449eda24621a23882566b9c36b089ef40f6c04dd46e1bd3eee548540750143",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heritage advice requirements determine when permits, and therefore construction works, on or near Brussels heritage can start.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 218, 231 and 237 (237 § 2 amended 2017). Content otherwise accurate."
+    },
+    {
+      "propositionId": "lk-a3b942c5-9297-4805-a168-a4f004cdb9f4",
+      "inputSha256": "ad03ca979c606039d94b9e846ccfd01811352a689d328b7564b64b0c63583a6e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 190/1 §§ 2 and 3 are two obligations with different triggers and actors: § 2 an applicant building or substantially renovating a clubbing venue must include measures protecting neighbouring lawful activities (amplified-sound and neighbourhood-noise norms); § 3 an applicant for a residential/hotel construction, demolition-reconstruction or substantial renovation within twenty metres of such a venue must include measures protecting future occupants (neighbourhood-noise norms only). The record merges them into one actor and one action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into a § 2 record (venue projects) and a § 3 record (residential/hotel projects near venues), each carrying the § 1 definitions, the twenty-metre radius and its case-by-case extension, and the § 4 Government power to specify or exclude acts and works.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa9554fb7a276f246eef9127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a756be5d69807e06d93d6ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ordinance of 18 June 2026 inserting CoBAT art. 190/1: transitional provisions for pending applications (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ad03ca979c606039d94b9e846ccfd01811352a689d328b7564b64b0c63583a6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or renovation company may build clubbing venues or housing/hotel projects near them in Brussels.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 190/1 as inserted by ORD 2026-06-18/03, in force 6 July 2026 per Justel note; § 4 and transitional rules unverified and stated as limited."
+    },
+    {
+      "propositionId": "lk-b0124cbe-1a39-4fda-b0ef-06b14d42c9cf",
+      "inputSha256": "78e36fc49c87c81741005c71d89b2175756527ad6b2c8a4d06ab8ce3ffaafbe0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record combines three articles with different actors and consequences: art. 175/5 (the steering committee must decide within fifteen days on scope, alternatives, duration and consultant; § 2 new proposals; § 3 Government approval of consultants), art. 175/7 (the applicant bears the cost and the contract must respect the committee's decisions) and art. 175/8 (minimum content of the study, including the construction site and execution schedule). The actor mixes applicant and steering committee.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into a steering-committee decision record (art. 175/5, with the art. 175/6 referral to the Government when it fails to decide), an applicant cost record (art. 175/7) and a study-content record (art. 175/8, all eight items).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1914e8039d61aef29d36e152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bef8368a7cabb5bb4621a3fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54014ee3b2af5b0ced2fcb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-754fb07bdfe30a1d30ba2061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b88fbd0bae7fac86b6d2c4e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4fe9cb9b77c8c99ab889a30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "78e36fc49c87c81741005c71d89b2175756527ad6b2c8a4d06ab8ce3ffaafbe0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Impact studies for annex A projects shape the construction schedule and site measures of large Brussels projects.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 175/5, 175/7 and 175/8 (inserted 2017, in force 1 Sept 2019). Six-month limit and its exception are correctly stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}

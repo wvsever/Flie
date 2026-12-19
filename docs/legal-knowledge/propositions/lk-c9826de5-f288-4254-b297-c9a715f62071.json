@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c9826de5-f288-4254-b297-c9a715f62071",
   "kind": "definition",
   "title": "VLAREM II art. 1.3.1.1, §§ 1 and 3 (wording from 1 April 2019), read with VLAREL art. 103, §§ 5-7: for sampling, measurements, tests and analyses required by VLAREM II environmental or permit conditions, a water laboratory and an air laboratory mean laboratories recognised under VLAREL (for water, for the subdomain wastewater, surface water, groundwater or drinking water), and no one may do that work without the recognition; an 'environmental expert in the discipline waste or soil' means a VLAREL-recognised waste-material laboratory for waste, a soil-remediation laboratory for soil and soil materials, or a recognised soil remediation expert for results of soil sampling under the Soil Decree and VLAREBO; environmental experts recognised before VLAREL for surface and groundwater, air or soil protection became the corresponding VLAREL laboratories",
@@ -158,6 +158,7 @@
     "VLAREL art. 60, which in 2011 replaced VLAREM II art. 1.3.1.1 with different wording (environmental experts in the discipline groundwater and air defined as laboratories; waste or soil experts as laboratories under the old VLAREA of 2003), was read and not cited because the VLAREM II wording from 1 April 2019 supersedes it. Older permits or documents that still say 'milieudeskundige in de discipline lucht' or 'grondwater' can be read with this mapping, but a human should confirm the reading for a specific permit.",
     "VLAREM II art. 1.3.1.1, § 1, 3°-4° and § 4 (soil corrosion experts, gas and dangerous-substance container experts, electrical installations, pressure equipment) concern tank and installation checks; tank and fuel technicians are covered by the part A research on VLAREL. The noise expert of § 2 is in lk-5f0224b1-74cd-40f7-9e91-be89ad6376f2.",
     "Part B reading (recognitions a construction company hires or meets rather than holds): the duty rests on the recognised laboratory or expert, not on the company that hires it. Flie may record the name, recognition number and report the company enters and show the company's own unvalidated entry, but must not mark a laboratory or expert as recognised, compliant or suitable on that basis.",
+    "LR5 improvement 2026-12-16: split into lk-7c5862e8-47f9-4268-a6c0-a362cb701ff2 (§ 1 definitions), lk-444610b9-7f12-4d0d-8eac-0fc10d5b32a8 (§ 1 prohibition), lk-87343708-74d4-4070-8fd9-706591956b0e (§ 3 definition) and lk-e3c8e4c3-1536-46e1-974e-659fd9499265 (VLAREL art. 103, §§ 5-7, soil subdomain soil protection); VLAREM II art. 1.3.1.1 (from 1 April 2019) is unchanged in the Codex copies of 10 and 13 December 2026. This record is kept as history and is no longer active.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, that a laboratory or expert is recognised, nor that anyone complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "secondOpinions": [
@@ -168,14 +169,15 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "b36795870a3f9abeb0f056abb14c53ea6bf698003ce98d0d57a76aabb7e99237",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 1.3.1.1 §§ 1 and 3 of VLAREM II (version from 1 April 2019) and VLAREL arts. 103 and 105 were read; the definitions, the ban on sampling and analysis without recognition and the transitional mapping are as quoted. It matters to a company that must have samples taken under its permit conditions and may not take them itself."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "The blind Opus initial reviews of package lp-532444defb52af1c39d4d0dc (sessions run-lr5-opus-w19-5324-a and run-lr5-opus-w19-5324-b, 16 December 2026) found a compound record joining the VLAREM II art. 1.3.1.1, § 1 definitions, the § 1 prohibition, the § 3 definition (wrongly given the prohibition's wording) and the VLAREL art. 103, §§ 5-7 transitional mapping of another instrument. Original text kept.",
+    "successorIds": [
+      "lk-7c5862e8-47f9-4268-a6c0-a362cb701ff2",
+      "lk-444610b9-7f12-4d0d-8eac-0fc10d5b32a8",
+      "lk-87343708-74d4-4070-8fd9-706591956b0e",
+      "lk-e3c8e4c3-1536-46e1-974e-659fd9499265"
+    ]
   }
 }

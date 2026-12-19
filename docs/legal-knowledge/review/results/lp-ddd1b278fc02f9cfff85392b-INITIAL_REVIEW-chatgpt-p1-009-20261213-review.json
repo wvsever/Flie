@@ -1,0 +1,692 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ddd1b278fc02f9cfff85392b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-009-20261213-review"
+  },
+  "baseCommit": "f19423d19468d1b5d9597fa7b3e38cb725795f25",
+  "startedAt": "2026-12-14T17:41:00Z",
+  "completedAt": "2026-12-14T19:35:37Z",
+  "assigned": [
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80007",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80008",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80009",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000a",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000b",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000c",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000d",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005",
+      "inputSha256": "84a3a128dadb58b1c7d990714b01d62cf80da516ca0f7601e43280b88e433f54",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 5/1 point 1 limits applicability to Annexes 2/1, 3/1 and 4/1 buildings, subject to Article 1 new-building/extension and Article 2 equivalence rules; permit regime and category exclusions require evidence. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "evidenceIds": ["e1"],
+          "explanation": "Footnote (6) is strictly less than 5% of the relevant facade's visible area, aggregating the listed items; exactly 5% does not qualify. The existing text is numerically correct but omits structured quantities and does not explicitly identify Table V as the limited exemption.",
+          "proposedCorrection": "Encode the strict threshold, denominator and aggregate numerator. Limit exemption to Table V and distinguish footnote (5) and the separate point 6.4 inclusive 5% derogation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and complete authentic annex exclusions/technical figures not established."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable; open material scope or context finding remains. No PASS or blind attestation."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006",
+      "inputSha256": "ec13b7b0ce13e19f4ed1c2573f757b50405e888b81ca92ffd1991fe9fa91f2a5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 5/1 point 1 limits applicability to Annexes 2/1, 3/1 and 4/1 buildings, subject to Article 1 new-building/extension and Article 2 equivalence rules; permit regime and category exclusions require evidence. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The EPS/XPS restriction is specific to the medium-rise continuous cavity type solution permitting class E essential facade components; not a universal prohibition. Actor text names the solution but no operative condition or evidence for its class E context is encoded.",
+          "proposedCorrection": "Cite point 6.1.2 and structure the conditional type-solution trigger, reserve all other fire barrier requirements and the alternatives in points 6.2–6.4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-8b7525834def6a781f70a824",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and complete authentic annex exclusions/technical figures not established."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable; open material scope or context finding remains. No PASS or blind attestation."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80007",
+      "inputSha256": "92b35a67b5275a4ff095245c04301bcec65bffa1536d2a2b2375d8e3c76b1e23",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 5/1 point 1 limits applicability to Annexes 2/1, 3/1 and 4/1 buildings, subject to Article 1 new-building/extension and Article 2 equivalence rules; permit regime and category exclusions require evidence. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The two location-dependent classifications are correctly quoted; escape routes B-s1,d2 and other rooms C-s1,d2 are alternative branches, not cumulative. Electrical and data cables are excluded from both.",
+          "proposedCorrection": "Encode explicit mutually exclusive location branches and the common cable exception; split only if needed by schema/independent amendment policy, preserving original history.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and complete authentic annex exclusions/technical figures not established."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable; open material scope or context finding remains. No PASS or blind attestation."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80008",
+      "inputSha256": "1268069b713a391039d2ae6606f68f7385088307dbd6f64c5ce7eeb9ec7ed7b0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 5/1 point 1 limits applicability to Annexes 2/1, 3/1 and 4/1 buildings, subject to Article 1 new-building/extension and Article 2 equivalence rules; permit regime and category exclusions require evidence. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The reference to point 8.1 does not state the actual BROOF(t1) requirement or the alternatives and omits the detailed cumulative wooden rooftop terrace deemed-compliance route in 8.3. Point 8.1 refers to Annex 1 point 3bis3 and includes a green-roof exception; do not extend roof-only exceptions to arbitrary balconies without verifying applicability.",
+          "proposedCorrection": "Cite point 8.1, verify applicability of each incorporated alternative, and link or encode the conditional wood terrace route (density, dimensions, joints, fixing, support and roof slope/class). Search existing corpus before splitting; retain limitations on green roofs.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and complete authentic annex exclusions/technical figures not established.",
+        "Annex 1 point 3bis3 and Annex 7 point 5 not exhaustively assessed."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable; open material scope or context finding remains. No PASS or blind attestation."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80009",
+      "inputSha256": "c94b81f09188cc6afde718bb8f954b14de3cbb872a6eb3063a6a85e44477b591",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 limit applicability to qualifying new industrial buildings/extensions with applications from 15 August 2009, conditionally included non-industrial spaces, and explicit exclusions (including small single-storey industrial buildings, outdoor installations and specified non-industrial parts). Article 1 and 2 also apply. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The use restriction is substantively correct but point 2 allows fire-load/class determination separately for each compartment, with corresponding requirements confined to that compartment. The same-or-lower class route is an alternative to same-or-lower design fire load.",
+          "proposedCorrection": "Add the separately determined compartment condition and preserve the two alternative criteria without inferring an exact-load cap from class alone.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and complete authentic annex exclusions/technical figures not established."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable; open material scope or context finding remains. No PASS or blind attestation."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000a",
+      "inputSha256": "11f8f93f7da04432039b17947e43f5165e0bf5469f7e65d5d2811157a3a4f600",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 limit applicability to qualifying new industrial buildings/extensions with applications from 15 August 2009, conditionally included non-industrial spaces, and explicit exclusions (including small single-storey industrial buildings, outdoor installations and specified non-industrial parts). Article 1 and 2 also apply. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Bouwheer denotes the commissioning client/project owner, not necessarily the legal owner of the finished building. The fallback class C and non-exclusive-storage presumption apply in the absence of determination, not an unrestricted design choice; compartment-specific determination is allowed.",
+          "proposedCorrection": "Correct actor to commissioning building client (bouwheer); structure the default and compartment option as separate conditional branches.",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and complete authentic annex exclusions/technical figures not established."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable; open material scope or context finding remains. No PASS or blind attestation."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000b",
+      "inputSha256": "16ef343d47ec467640b9b006d9667529aacd969417493bfb6c4f73ad6b0a8352",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 limit applicability to qualifying new industrial buildings/extensions with applications from 15 August 2009, conditionally included non-industrial spaces, and explicit exclusions (including small single-storey industrial buildings, outdoor installations and specified non-industrial parts). Article 1 and 2 also apply. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The quoted inspection intervals are correct (commissioning, annual generally, six-monthly for sprinklers) but the 1990 accreditation-law reference is stale as a current legal basis. Law of 28 February 2013 introducing the Code of Economic Law, arts 5 and 7, repealed the relevant 1990 provisions and deems references to be to equivalent Code provisions, effective 12 December 2013. See https://refli.be/fr/lex/2013011134 and official BELAC legal framework https://economie.fgov.be/fr/publications/serie-belac-0-xx-documents.",
+          "proposedCorrection": "Acquire authentic amending law and relevant current Book VIII Title 2 evidence; preserve the literal decree reference with current legal basis explicitly linked. Structure commissioning, annual or six-month intervals and the general automatic installation trigger; do not treat general maintenance as substitute inspection.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN",
+          "missingSource": "Authentic Law of 28 February 2013 introducing the Code of Economic Law arts 5,7 and current equivalent Book VIII accreditation provisions"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-35038b3a021f7d4a09a86547",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and complete authentic annex exclusions/technical figures not established.",
+        "Current accreditation provisions and authentic amending law must be linked to corpus evidence; external legislation cross-check is not archived evidence."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable; open material scope or context finding remains. No PASS or blind attestation."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000c",
+      "inputSha256": "8152021d6145a28f89c01aebd4ebcf8fb11a48bfbb369b2091dd37cdaa16d5fb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 limit applicability to qualifying new industrial buildings/extensions with applications from 15 August 2009, conditionally included non-industrial spaces, and explicit exclusions (including small single-storey industrial buildings, outdoor installations and specified non-industrial parts). Article 1 and 2 also apply. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The reporting and monitoring requirements are supported; the current paraphrase drops the explicitly allowed combination of on-site and remote supervision, and does not mention that fire brigade must be able to contact a responsible person on arrival (separate obligation in 5.5). Point 5.2 also provides a manual detector alternative for class A buildings up to 2000 m².",
+          "proposedCorrection": "Explicitly permit local, remote or combined competent-person supervision of the signals that exist under applicable system requirements. Link or separately cover contact-on-arrival obligation after deduplication; do not infer mandatory automatic suppression from supervision rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-35038b3a021f7d4a09a86547",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and complete authentic annex exclusions/technical figures not established."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable; open material scope or context finding remains. No PASS or blind attestation."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000d",
+      "inputSha256": "6510b180221fec6917926f36f392bc32ef672816a18167fe50a1012279fb56d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 limit applicability to qualifying new industrial buildings/extensions with applications from 15 August 2009, conditionally included non-industrial spaces, and explicit exclusions (including small single-storey industrial buildings, outdoor installations and specified non-industrial parts). Article 1 and 2 also apply. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The half-distance inclusive boundary is accurate but point 6.2 must be read with the radiation performance criterion and Table 4 deemed-compliance method in 6.1, the sprinkler provision in 6.4 and separate common-wall rule in 6.5. The authentic Table 4 image is absent from the archive extraction.",
+          "proposedCorrection": "Encode the neighbouring-plot trigger and at-least-half relationship, verify Table 4 and its relationship to the performance criterion and sprinkler relief; do not invent absolute metres.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and complete authentic annex exclusions/technical figures not established.",
+        "Authentic Table 4 visual layout missing from saved text extraction."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable; open material scope or context finding remains. No PASS or blind attestation."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000e",
+      "inputSha256": "90267f7fdf69a126086a4da0e23d2e8e007eaf041a27ec52f4b35420c818a9a5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 points 1.2.1–1.2.2 limit applicability to qualifying new industrial buildings/extensions with applications from 15 August 2009, conditionally included non-industrial spaces, and explicit exclusions (including small single-storey industrial buildings, outdoor installations and specified non-industrial parts). Article 1 and 2 also apply. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "Point 6.4 has two distinct relief clauses: halving Table 4 distance for sprinkler-equipped facades and the additional same-plot/both automatic extinguishing condition for no minimum distance. The latter must not be extrapolated to adjacent plots or interpreted as removing independent common-wall or other fire requirements. Authentic Table 4 is not reproduced in archive.",
+          "proposedCorrection": "Represent separate conditional clauses and retain the statutory 'in addition' relationship; verify interpretation against complete source and link the Table 4 and 6.1–6.5 context. No broad exemption from fire separation requirements.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected existing claim or surrounding legal context; no new proposition created."
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "unreadSources": [
+        "Project-specific permit regime and complete authentic annex exclusions/technical figures not established.",
+        "Authentic Table 4 visual layout missing from saved text extraction."
+      ],
+      "notes": "Construction-relevant building design or operations reference, conditionally applicable; open material scope or context finding remains. No PASS or blind attestation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at f19423d19468d1b5d9597fa7b3e38cb725795f25",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at f19423d19468d1b5d9597fa7b3e38cb725795f25",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.8
+    }
+  ],
+  "notes": "Ten-record initial substantive review with archived source and context cross-check. Source currency cross-check: official FPS Interior https://civieleveiligheid.be/nl/regelgeving/koninklijk-besluit-van-7-juli-1994-tot-vaststelling-van-de-basisnormen-voor-de and 2013 law arts 5 and 7. Earlier two candidate corrections only validated, not published. No PASS, no fabricated independence."
+}

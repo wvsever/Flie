@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6e0b3f04481045bfb760451a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-5aed2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a398f3a9cafbd58ca0d1f10c78db7e7b6bc39c4d",
+  "startedAt": "2026-12-15T23:25:26Z",
+  "completedAt": "2026-12-15T23:29:55Z",
+  "assigned": ["lk-effb53c3-be6d-4cf9-8b60-f2adf872e029"],
+  "items": [
+    {
+      "propositionId": "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+      "inputSha256": "a7a684844e5e99fd236417f77b41930108453d5fed94b5e273a4b27d86e0449b",
+      "outputSha256": "6f31527b4b4569a4ebca45072073ee352fbf066ce248ed78a6cf2078eb1a612a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus run-lr5-opus-w6-5aed2-fin-a f1] Point 4° (sorting residue counts as combustible waste and may not be landfilled under art. 4.5.1) has a different trigger and consequence from the composition limits; the record itself says it is a separate rule, yet keeps it in conditions. It is clearly labelled and left out of the title, so it does not mislead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move point 4° to a limitation note pointing to a separate record (or create one) rather than listing it under conditions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Point 4° (sorting residue as combustible waste, no landfill under art. 4.5.1) removed from conditions and stated in a limitation as a separate rule outside this record's claim that needs its own record; its quotation e4 was removed because it no longer supports a claim.",
+          "resolutionEvidence": ["p-924f69bc071cf068795c0e01"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-5aed2-fin-b f1] The record states the art. 5.5.4.4 limits as applying to 'every 10 m3 batch of business residual waste sent to incineration or incinerated', but the article sits in VLAREMA subsection 5.5.4, which governs collectors, dealers and brokers when collection is individual per waste producer (and, by art. 5.5.5.1, licensed processors accepting waste directly from the producer). For round collection (subsection 5.5.3) art. 5.5.3.7 makes the 5.5.4.4 result requirements apply only when the collector chooses option 3° (tip the whole load and post-sort); under options 1° (refuse every non-conforming container) and 2° (take it and register every non-conformity in the OVAM central register) the residual waste may go to incineration and 'er zijn daarvoor geen verdere resultaatsvoorschriften van toepassing', with zero tolerance only for hazardous waste. Art. 5.5.6.1 applies subsection 5.5.4 by default where the choice is unclear or waste from different collection methods is mixed. None of this is stated, so the record overstates when the limits bind.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a scope condition citing p-2a304bfa8860d8b819899652 (art. 5.5.3.7), p-2bb47cb7147d59dea3836b96 (art. 5.5.5.1) and p-c6da8c91f95933fd5e8979b9 (art. 5.5.6.1): the limits are the result requirements of subsection 5.5.4 (individual collection per producer; direct acceptance by a licensed processor; round collection only under art. 5.5.3.7, 3°; and by default under art. 5.5.6.1); add as an exception that round-collected waste accepted under art. 5.5.3.7, 1° or 2° is subject to no further result requirements (zero tolerance for hazardous waste remains). Narrow the title's 'every 10 m3 batch' accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREMA: art. 5.5.3.7 3° makes the whole round-collection load meet art. 5.5.4.4, while under 1° and 2° 'Er zijn daarvoor geen verdere resultaatsvoorschriften van toepassing'; art. 5.5.5.1 applies subsection 5.5.4 to a licensed processor accepting waste directly; art. 5.5.6.1 applies subsection 5.5.4 when unclear or mixed. Added scope conditions (e13, e17, e18, e19, e22) and the 1°/2° exception (e20, e21); title and action narrowed to where subsection 5.5.4 applies.",
+          "resolutionEvidence": [
+            "p-2a304bfa8860d8b819899652",
+            "p-2bb47cb7147d59dea3836b96",
+            "p-c6da8c91f95933fd5e8979b9",
+            "p-926a3ee84e32955fd3f9e56c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-5aed2-fin-b f2] The scope article of VLAREMA section 5.5 (art. 5.5.1.1, version from 1 July 2024) excludes from the whole section, and so from art. 5.5.4.4: business residual waste comparable to household waste that is collected through the municipal household channels with costs charged under art. 10 of the Materials Decree (all three conditions), medical waste, waste that must be destroyed immediately under other law or on police order, waste from ships, waste that only later in the chain becomes business residual waste, and separately collected litter from listed public domains. The first exclusion is directly relevant to small construction companies. The record states none of these exclusions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 5.5.1.1 exclusions as exceptions with a quotation from p-882e66e082e820c47e4f227a, at least the household-comparable waste collected through municipal channels (three cumulative conditions), medical waste and ship waste, and list the others.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 5.5.1.1 (version from 1 July 2024): added all its exclusions as three exceptions quoted verbatim (e14 household-comparable waste via municipal channels with art. 10 Materials Decree costs, three cumulative conditions; e15 medical waste, immediate destruction, ships; e16 waste becoming business residual waste later in the chain, separately collected litter on listed public domains).",
+          "resolutionEvidence": ["p-882e66e082e820c47e4f227a"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus run-lr5-opus-w6-5aed2-fin-b f3] Point 4° (sorting residue counts as combustible waste, may not be landfilled and gets no art. 4.5.1 derogation) is a separate rule with a different consequence; the record already labels it as separate, but keeping it in conditions invites reading it as a condition of the limits.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move point 4° to a limitation note pointing to a separate record, or drop it.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Point 4° (sorting residue as combustible waste, no landfill under art. 4.5.1) removed from conditions and stated in a limitation as a separate rule outside this record's claim that needs its own record; its quotation e4 was removed because it no longer supports a claim.",
+          "resolutionEvidence": ["p-924f69bc071cf068795c0e01"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02e9ea97f5d2d17760d511ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924f69bc071cf068795c0e01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b89f15a35ffbb4a6597f2f42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Materials Decree (flemish-materials-decree-2011) art. 10, cited by the art. 5.5.1.1 exclusion, not re-read",
+        "VLAREMA art. 5.5.4.4 version from 1 January 2027 (Codex 1499469) Official Gazette publication"
+      ],
+      "dependencyDigests": {},
+      "notes": "Corrected in place: section 5.5 scope and exclusions (art. 5.5.1.1), subsection 5.5.4 scope (arts. 5.5.4.1, 5.5.5.1), round-collection route (art. 5.5.3.7) and default rule (art. 5.5.6.1) added; point 4° moved to a limitation. No split."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0, no errors; version-status warnings only (lk-effb53c3 ENDS_SOON, quoted art. 5.5.4.4 version ends 2026-12-31)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

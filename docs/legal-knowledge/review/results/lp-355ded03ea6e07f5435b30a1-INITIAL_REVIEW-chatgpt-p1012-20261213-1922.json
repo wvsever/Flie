@@ -1,0 +1,581 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-355ded03ea6e07f5435b30a1",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1012-20261213-1922"
+  },
+  "baseCommit": "f19423d19468d1b5d9597fa7b3e38cb725795f25",
+  "startedAt": "2026-12-14T17:42:00Z",
+  "completedAt": "2026-12-14T19:46:13Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-170fe315-6cdd-4cfb-acc5-177bc3d4e5f6",
+    "lk-19bc6de3-d1f6-4f82-a4b3-e7c2d5a91b60",
+    "lk-1a917db3-e2b4-407e-a3e6-fafdd4e5f6a7",
+    "lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6",
+    "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+    "lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6",
+    "lk-3342228a-84ff-4cff-afd8-5784d4e5f6a7",
+    "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+    "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6",
+    "lk-d3b6a51c-72e1-4ad0-9d83-a126c5f8e974"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-170fe315-6cdd-4cfb-acc5-177bc3d4e5f6",
+      "inputSha256": "77b0d8136288097e6f23bad2571fa066f54ba7bc80151b509251bd8f8246628e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The deadline and data categories agree with art. 10.1.3. The minister determines technical characteristics; arts. 10.1.7–9 govern classification, units, format, method and quality of reporting. The record does not identify those dependencies.",
+          "proposedCorrection": "Keep the deadline atomic; explicitly distinguish prior-year activity from the 31 December snapshot and link arts. 10.1.7–9 and the applicable implementing provisions. Do not equate operator and contractor.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-170fe3156cddfcfb9cc5177b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999927bcc6a1f7ec77eedff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3305feeb50e6518f6056a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038f2d555721668d4f415991",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Binding implementing reporting specifications and complete amendment history not exhaustively examined."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "attestation": {
+        "propositionSha256": "77b0d8136288097e6f23bad2571fa066f54ba7bc80151b509251bd8f8246628e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Current Codex arts. 10.1.3 and 10.1.7–9 match relevant archived wording. Before 1 April excludes 1 April. Conditional operator relevance, not a general construction employer duty. Targeted non-PASS assessment; full applicability and all linked sources not attested."
+    },
+    {
+      "propositionId": "lk-19bc6de3-d1f6-4f82-a4b3-e7c2d5a91b60",
+      "inputSha256": "0acd9de9d75fb302e9a312a8da9c13d119963f173d37c1740cc701596d2ac96e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception requires ALL necessary measurements by a grid or transmission operator independent of both the owner and the produced energy. §1 still requires a valid report and §6 imposes a five-year unchanged-installation confirmation for installations without periodic reinspection. The generic independence wording can imply a broader exemption.",
+          "proposedCorrection": "Preserve the strict >1 MW threshold and both independence objects, limit the exemption to the new biennial report, link §1–2 and §6. Do not infer exemption from initial inspection or all ongoing checks.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Installation is not the legal actor; §1 places report presentation to the production registrar, and §6 identifies the applicant for confirmation.",
+          "proposedCorrection": "Express the condition for awarding guarantees of origin, identify applicant/production registrar roles without inventing a separate duty on the installation.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28ef6e411f6d3d5f86a1011c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d56a9e74dfedfb440b981c21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89cc54a119fd4c59eeeedd30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5b52e299645c46b47c9e6e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f17a0aaa924e6e52834c1a1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Production registrar implementing inspection rules and complete authentic amendment history not examined."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "attestation": {
+        "propositionSha256": "0acd9de9d75fb302e9a312a8da9c13d119963f173d37c1740cc701596d2ac96e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Codex art. 6.2/3.3 §§1–7 checked against archive; exactly 1 MW does not trigger §3 solely by power. Five-year rule is an award condition, not an unconditional inspection exemption. Conditional relevance. Targeted non-PASS assessment; full applicability and all linked sources not attested."
+    },
+    {
+      "propositionId": "lk-1a917db3-e2b4-407e-a3e6-fafdd4e5f6a7",
+      "inputSha256": "8a5182cee80f1b7002c6c9bb02b85c28d2e379bd4eccef6ac7fa271f79bbd515",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 7.8.1 §5 first paragraph states the premium must be repaid but does not assign that repayment jointly to owner, lessee and leasing company. Second paragraph specifies their notification responsibility. Combining the clauses under the same actor can imply unsupported joint repayment liability.",
+          "proposedCorrection": "Separate repayment trigger from notification duty and bind the actual repayment actor only if supported by applicable award terms or law; otherwise record the uncertainty. Distinguish disposal after first registration and termination after lease start; two-year car-sharing exception.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a917db3e2b4207e53e6fafd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da4ce7163bef03e76fe7f2ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cfe83fcb3d24f4aba5100b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Actual award conditions, historical recovery provisions and any further transitional measures not fully verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "attestation": {
+        "propositionSha256": "8a5182cee80f1b7002c6c9bb02b85c28d2e379bd4eccef6ac7fa271f79bbd515",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Historical 2016–2019 scheme, not 2024 scheme. Current consolidated art. 7.8.1 §5 matches archive. No current fleet-wide obligation inferred. Targeted non-PASS assessment; full applicability and all linked sources not attested."
+    },
+    {
+      "propositionId": "lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6",
+      "inputSha256": "3fd80fdd40f6806a965d45a755e245894600fc5f7591c62b2899f4fb8411697a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 6.1.9 §3 is an exception to §2's certificate-holder measurement requirement in the green certificate calculation regime. Art. 6.2/3.11 also incorporates art. 6.1.9 for renewable electricity reporting. The record can be read as a general exemption from electricity metering.",
+          "proposedCorrection": "State the exact §2 derogation and certificate calculation/reporting context, identify the certificate holder and link art. 6.1.8 and the cross-reference in art. 6.2/3.11. Exactly 10,000 kWh is not within the strict less-than exception; do not infer general grid-meter exemption.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2daf60f06ffb32349bdc767a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62ba0e626f5e7bac1944ca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bda6599e6e61399f0d633584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f07b3d61f555710b881307f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing measurement rules and complete applicability of the art. 6.2/3.11 cross-reference not exhaustively resolved."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "attestation": {
+        "propositionSha256": "3fd80fdd40f6806a965d45a755e245894600fc5f7591c62b2899f4fb8411697a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Current Codex arts. 6.1.8–9 and reference at 6.2/3.11 checked. VEKA decision is discretionary. Conditional certificate-regime relevance. Targeted non-PASS assessment; full applicability and all linked sources not attested."
+    },
+    {
+      "propositionId": "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+      "inputSha256": "0b56a3a95ec918cf8c781829f1604716040c8a7db633057cb2831dc6ab93c3f0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The 500 m² upper threshold is a derogation from art. 9.2.10/2 public-display duty, whose underlying trigger is at least 250 m² in the retrieved version. It is not a general EPC acquisition or display exemption for all public buildings ≤500 m².",
+          "proposedCorrection": "Link the existing display-obligation proposition lk-dedd4148-b177-461e-9a75-4565f64faa8e after verifying its dated applicability. Specify valid certificate, display context, expiry and separate energy-expert submission actor; preserve historical-only retrieval.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2df7698c0dd533daccfc6c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic dated version of art. 9.2.10/2 across the full 2023–2025 transition and related definition provisions not exhaustively checked."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "attestation": {
+        "propositionSha256": "0b56a3a95ec918cf8c781829f1604716040c8a7db633057cb2831dc6ab93c3f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Current Codex art. 12.3.23 retains expired transition. At most 500 m² includes 500; no current exemption. Historical contextual relevance. Targeted non-PASS assessment; full applicability and all linked sources not attested."
+    },
+    {
+      "propositionId": "lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6",
+      "inputSha256": "a85a277df04d756e94ee301de2f5f1f6f729add045ebd63290ec12881aee2b7d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 10.1.4 delegates technical characteristics and arts. 10.1.7–9 prescribe implementation dependencies for classification, units, reporting method and quality. Deadline and source/production categories are otherwise supported.",
+          "proposedCorrection": "Link applicable reporting rules, preserve the two reporting time bases and distinguish this renewable installation rule from CHP/self-generation rules without assuming exclusivity.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e6d23f4e92e95f6eab8467f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999927bcc6a1f7ec77eedff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3305feeb50e6518f6056a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038f2d555721668d4f415991",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicable ministerial reporting specifications and authentic amendment history not exhaustively examined."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "attestation": {
+        "propositionSha256": "a85a277df04d756e94ee301de2f5f1f6f729add045ebd63290ec12881aee2b7d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Current Codex arts. 10.1.4 and 10.1.7–9 checked. Before 1 April excludes 1 April; not a duty of every installer. Targeted non-PASS assessment; full applicability and all linked sources not attested."
+    },
+    {
+      "propositionId": "lk-3342228a-84ff-4cff-afd8-5784d4e5f6a7",
+      "inputSha256": "9431fb6d03b4fe008f9fbfc4a8280a53590881bcca323f6e0c64ad09b90c15c7",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Art. 7.8.1 §4 permits the minister to extend the absolute 1 March 2021 filing date three times by one month. The quoted base deadline is correct but the absolute wording omits this discretionary power.",
+          "proposedCorrection": "Include the extension power, keep the three-month registration-relative deadline distinct, and verify any actual ministerial extension instrument before determining a historic final deadline. Distinguish from the 2024 premium scheme.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "§2 limits the 2019 premium cohort to vehicles ordered by 31 December 2019; §1 sets eligible persons/vehicles. Registration deadline is not sufficient eligibility.",
+          "proposedCorrection": "Link historic cohort and eligibility clauses; do not infer a new application route or current award.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3342228a84fffcffffd85784",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4262eecbafdc42486b36f221",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4ce7163bef03e76fe7f2ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic ministerial extension decision(s), if any, not located; actual final historic deadline unresolved."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "attestation": {
+        "propositionSha256": "9431fb6d03b4fe008f9fbfc4a8280a53590881bcca323f6e0c64ad09b90c15c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Current Codex art. 7.8.1 §4 and archived §1–5 reviewed. Expired scheme; no current obligation or right. Targeted non-PASS assessment; full applicability and all linked sources not attested."
+    },
+    {
+      "propositionId": "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+      "inputSha256": "3025f5bd17aaf14e61cf6d9ce949b95b861f7f47026ad108f47481899b2c424f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 6.5.13 §2 6°g and 7° specify IRR after taxes; §4 implements that list. Unqualified 13% risks using a pre-tax return.",
+          "proposedCorrection": "Bind after-tax IRR ≥13% to §2 and §4; keep exactly 13% included. Distinguish from energy-plan regime.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 6.5.9 defines establishments within this audit regime; art. 6.5.10 version from 8 Jan 2026 excludes qualifying EPC-NR units and provides conditional whole-establishment exemption. Empty conditions overgeneralise the duty.",
+          "proposedCorrection": "Link dated scope and exemptions including applicable large-enterprise criteria and EPC upload conditions. Preserve uncertainty at boundaries and earlier cohorts; do not apply to all construction companies.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "A lower return alone is imprecise: the motivated request must demonstrate the deadline cannot be met or IRR fell below the specified threshold on sound economic or financial grounds. VEKA may grant, not automatically.",
+          "proposedCorrection": "Specify the statutory proof and discretionary grant; distinguish request from approved extension/exemption.",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-670e3e732736b3fe627c7028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-519122bbe2a53caaeb48415c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81ab097bf553d5be44f1bf44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-420367dbc8bcbb7c3f64894a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55662e5c07b8ced7c9276bc6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Large-enterprise definition, precise energy-consumption boundaries, earlier dated applicability, authentic amendments and implementing calculation guidance not exhaustively checked."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "attestation": {
+        "propositionSha256": "3025f5bd17aaf14e61cf6d9ce949b95b861f7f47026ad108f47481899b2c424f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Official Codex arts. 6.5.9–15 checked; three years starts on submission, not energy-plan conformity declaration. Conditional relevance. Targeted non-PASS assessment; full applicability and all linked sources not attested."
+    },
+    {
+      "propositionId": "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6",
+      "inputSha256": "145f1aa17c3a4a24d2306b505d462a539d1bc575602470ebbbf9f5c72bd69379",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 10.1.1/1 specifies six reporting categories and units (MW, TJ, km and customer counts) with breakdowns. It also permits ministerial supplementation. Record admits missing fields; deadline itself is correct.",
+          "proposedCorrection": "Keep deadline atomic, link or separately represent the statutory reporting payload including efficient/non-efficient network breakdowns and ministerial supplementation. Distinguish initial 2019 trigger from recurring before 31 March.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c831183ca5d7ef40b54a881",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999927bcc6a1f7ec77eedff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3305feeb50e6518f6056a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038f2d555721668d4f415991",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicable ministerial supplementary data requirements, network definition and historical 2019 commencement not exhaustively checked."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "attestation": {
+        "propositionSha256": "145f1aa17c3a4a24d2306b505d462a539d1bc575602470ebbbf9f5c72bd69379",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Current Codex art. 10.1.1/1 compared; per distinct heat/cooling network, prior calendar year; strictly before 31 March. Conditional operator relevance. Targeted non-PASS assessment; full applicability and all linked sources not attested."
+    },
+    {
+      "propositionId": "lk-d3b6a51c-72e1-4ad0-9d83-a126c5f8e974",
+      "inputSha256": "67c99b3f6a6ee3d6c192087cb8e86d30d00c9eed20011e3f89b0dce690384d12",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 9.1.32/1 also empowers the minister to specify control procedures and requirements for persons or organisations performing the controls. The enabling reference omits the second sentence's scope.",
+          "proposedCorrection": "Either include the related delegated powers with evidence or explicitly narrow this record to the first sentence and link a separate reference. Distinguish contractor from reporter art. 9.1.32/2; do not infer actual mandatory certification.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6510ac1d79bfd4a053b6b23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-306f98a9b89c289a9f38de43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing quality-control instruments and full annex scope not exhaustively checked."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "attestation": {
+        "propositionSha256": "67c99b3f6a6ee3d6c192087cb8e86d30d00c9eed20011e3f89b0dce690384d12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Current Codex art. 9.1.32/1 matches archive. Enabling provision of direct/conditional construction relevance, not self-executing contractor certification. Targeted non-PASS assessment; full applicability and all linked sources not attested."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at f19423d19468d1b5d9597fa7b3e38cb725795f25",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at f19423d19468d1b5d9597fa7b3e38cb725795f25",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "notes": "Targeted review of ten unchanged records. Archived articles and relevant context excerpts read, official current Codex 1019755 compared for identified issues. Current main file blob equality independently checked for all ten. Blind bundle used without reading other sessions' conclusions. No PASS or exhaustive applicability attestation; unresolved sources explicitly recorded. No proposition modifications."
+}

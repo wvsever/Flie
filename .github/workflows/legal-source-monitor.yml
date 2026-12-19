@@ -12,6 +12,7 @@ on:
       - docs/legal-discovery-indexes.json
       - .github/scripts/acquire-legal-sources.py
       - .github/scripts/legal-monitor-report.py
+      - .github/scripts/legal-monitor-acquisition.py
       - .github/scripts/test-legal-monitor.py
       - .github/workflows/legal-source-monitor.yml
 
@@ -59,8 +60,27 @@ jobs:
       - name: Compare registered source versions
         run: node scripts/legal-sources.ts monitor "$RUNNER_TEMP/legal-monitor/registered"
 
-      - name: Acquire new candidates
-        run: python3 .github/scripts/acquire-legal-sources.py "$RUNNER_TEMP/legal-monitor/candidates"
+      - name: Reuse the latest dedicated acquisition batch
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/legal-acquisition-reuse"
+          runs=$(gh run list --workflow legal-source-acquisition.yml --branch main --status success --limit 10 --json databaseId,event --jq '.[] | select(.event == "schedule" or .event == "workflow_dispatch" or .event == "push") | .databaseId')
+          for run in $runs; do
+            [[ "$run" =~ ^[0-9]+$ ]] || continue
+            if gh run download "$run" --name legal-source-candidates --dir "$RUNNER_TEMP/legal-acquisition-reuse/$run" && [[ -f "$RUNNER_TEMP/legal-acquisition-reuse/$run/acquisition-report.json" ]]; then
+              printf '%s\n' "$run" > "$RUNNER_TEMP/legal-acquisition-reuse/run-id"
+              break
+            fi
+          done
+
+      - name: Monitor non-legislation candidates only
+        run: |
+          python3 .github/scripts/legal-monitor-acquisition.py manifest docs/legal-acquisition-2026-12-07.json "$RUNNER_TEMP/monitor-non-legislation.json"
+          python3 .github/scripts/acquire-legal-sources.py "$RUNNER_TEMP/legal-monitor/candidates" "$RUNNER_TEMP/monitor-non-legislation.json"
+          python3 .github/scripts/legal-monitor-acquisition.py combine "$RUNNER_TEMP/legal-monitor/candidates/acquisition-report.json" "$RUNNER_TEMP/legal-acquisition-reuse"
 
       - name: Check official discovery indexes
         run: python3 .github/scripts/acquire-legal-sources.py "$RUNNER_TEMP/legal-monitor/discovery" docs/legal-discovery-indexes.json
@@ -135,4 +155,4 @@ jobs:
             jq -n --arg message "docs: queue legal source changes for review" --arg branch "$branch" --arg content "$encoded" '{message: $message, branch: $branch, content: $content}' |
               gh api "repos/$GITHUB_REPOSITORY/contents/$target" --method PUT --input - --silent
           fi
-          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "Review detected legal source changes" --body "Unreviewed metadata only. Inspect source identity, completeness, dates, reuse and regulatory impact before accepting any text. Candidate files are in the artifacts of $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. This PR changes no accepted source or compliance rule."
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "Review detected legal source changes" --body "Unreviewed metadata only. Inspect source identity, completeness, dates, reuse and regulatory impact before accepting any text. Monitoring candidate files are in the artifacts of $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Dedicated acquisition candidates remain in their original run (see acquisitionRunId in the report); their retention is not extended by monitoring. This PR changes no accepted source or compliance rule."

@@ -1,0 +1,426 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-67653d99ce5c1401150d4292",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-6765-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6b963f0648b0bee510f7d5fe94d3ba97b39fbf66",
+  "startedAt": "2026-12-16T08:23:08Z",
+  "completedAt": "2026-12-16T08:30:49Z",
+  "assigned": [
+    "lk-ccae8034-e05a-44a7-a8c2-deedc0826118",
+    "lk-db3c5d8c-bf1c-4cc7-b857-c27ee46c9575",
+    "lk-dceb3eb0-80a5-4bb0-9565-7ed6393351a4",
+    "lk-faf5d50e-6e8f-4bf5-baf4-e0a83c190e8b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ccae8034-e05a-44a7-a8c2-deedc0826118",
+      "inputSha256": "6b0dcb71968a7ff98d069e180ff33475338a5ac8372a3e1ef84d8ed67a03c22d",
+      "outputSha256": "d5366f4e1cd25908c39f69c42d5784ee5d26337f30af760f155fdb34366f7680",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. X.4-11 is in chapter IV of title X.4 (arts. X.4-10 to X.4-12), and art. X.4-12 provides that the provisions of that chapter enter into force on a date set by the King. The archived consolidation records no such date, yet the record states the school's duty to have the prior assessment or vaccinations done and to send the employer a copy as a current rule.",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move the X.4-11 claim to its own record whose entry into force is UNKNOWN (art. X.4-12: date to be set by the King, none found in the archive); cite p-28a852f03fde3fb452b13e4d. Do not present it as current law.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: X.4-11 is in chapter IV (X.4-10 to X.4-12) and X.4-12 leaves its entry into force to a date set by the King; none archived. Moved to successor lk-a1f126e9 with entry into force UNKNOWN in timing; not stated as current law.",
+          "resolutionEvidence": ["p-28a852f03fde3fb452b13e4d", "p-8d78495c948fabac909e9874"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The record combines two rules from different chapters with different actors and force status: the employer's yearly contribution (art. X.4-9, chapter III, in force) and the educational institution's assessment/vaccination and copy duty (art. X.4-11, chapter IV, entry into force left to the King).",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Split into (a) employer contribution under X.4-9 (EUR 61.13 x trainees on the I.4-5 §1, 2° lists, indexed under II.3-20) and (b) X.4-11 school duty with UNKNOWN entry into force.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-3e2b0f32 (X.4-9 employer contribution) and lk-a1f126e9 (X.4-11 school duty, force unknown); original marked SPLIT.",
+          "resolutionEvidence": [
+            "p-19c4a649fecb531e4f72e8ba",
+            "p-8d78495c948fabac909e9874",
+            "p-28a852f03fde3fb452b13e4d"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] Art. II.3-20 is archived and was not read: the amounts are linked to the pivot index with base pivot index 101.02 and adjusted each 1 January. The in-force route for using the school's physician is art. X.4-6 §2 (copy of the assessment form to the school, which hands a copy to the employer and the trainee).",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the II.3-20 indexation basis (base pivot index 101.02, yearly adjustment on 1 January) and refer to X.4-6 §2 as the in-force mechanism for the copy of the form.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Successor lk-3e2b0f32 states the II.3-20 basis (base pivot index 101.02, yearly adjustment on 1 January) and the X.4-6 § 2 route for the copy of the form.",
+          "resolutionEvidence": ["p-ed3a2f92096baed1c8e8220e", "p-358d534f264d2e6bf245f868"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. X.4-11 sits in chapter IV of title X.4, and art. X.4-12 provides that the provisions of that chapter enter into force on a date set by the King. The archived consolidated Codex shows no such date. The record states the school's duty to have the prior assessment or vaccinations carried out and to send the employer a copy of the form as operative law.",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "State that arts. X.4-10 and X.4-11 have not entered into force according to the archived text (X.4-12, date to be set by the King; no implementing date found) and treat their applicability as unknown, or remove them from this record.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as a/f1: successor lk-a1f126e9 records that chapter IV enters into force on a date set by the King, none found; applicability unknown.",
+          "resolutionEvidence": ["p-28a852f03fde3fb452b13e4d"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The record combines two rules with different actors and chapters: the employer's yearly contribution (art. X.4-9, chapter III, employer using the school's external service under X.4-6 para. 2) and the educational institution's duty to arrange the prior assessment/vaccinations and send a copy of the form (art. X.4-11, chapter IV). They are independently amendable and have different in-force status.",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Split into (1) employer contribution EUR 61.13 per trainee on the health-surveillance lists of art. I.4-5 para. 1, 2, indexed under art. II.3-20 (art. X.4-9); (2) educational institution duty under art. X.4-11, marked as not yet in force under art. X.4-12.",
+          "rootCause": "COMPOUND",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as a/f2: split into the two successors; X.4-9 successor counts trainees on the I.4-5 § 1, 2° list and cites II.3-20.",
+          "resolutionEvidence": ["p-19c4a649fecb531e4f72e8ba", "p-8d78495c948fabac909e9874"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19c4a649fecb531e4f72e8ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d78495c948fabac909e9874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28a852f03fde3fb452b13e4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-358d534f264d2e6bf245f868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed3a2f92096baed1c8e8220e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f40e9dfdd82da0f12255ee2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-697c2f04c62733f0f55cd0c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56cafdfa486867570ea6d84a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree setting the entry into force of title X.4 chapter IV under art. X.4-12 (not found in the archive)"
+      ],
+      "notes": "Split; X.4-11 entry into force unknown under X.4-12.",
+      "successorIds": [
+        "lk-3e2b0f32-dd03-400d-9cc5-bb71e986e2ff",
+        "lk-a1f126e9-79ea-44f1-a16f-e4ea36ab2ff6"
+      ]
+    },
+    {
+      "propositionId": "lk-db3c5d8c-bf1c-4cc7-b857-c27ee46c9575",
+      "inputSha256": "88d6e94dc56e09946937643d5e297054922de7ecc0144fc31340f3558fb4f665",
+      "outputSha256": "5c2df6408005a3087b417f7d0ea33c929ad6fe812019437ff000343d06f86e08",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The record bundles the employer's surveillance duty (V.4-14, V.4-15), the content of the periodic assessment and five-yearly limb X-ray (V.4-16) and the occupational physician's proposal of measures, possibly a ban (V.4-17). The physician's proposal is a separate actor and trigger and is wrongly modelled as a condition of the employer's duty.",
+          "evidenceIds": ["e1", "e4", "e7", "e13"],
+          "proposedCorrection": "Split into (a) employer: health surveillance and no effective hyperbaric work before the V.4-15 assessment (I.4-27 §1 examination plus V.4-16 targeted examinations); (b) occupational physician: after each periodic assessment, propose individual and collective measures, which may include a ban, taken under book I title 4 chapter V.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-1ad38ebb (employer: V.4-14, V.4-15 with targeted pre-work examinations), lk-20793e53 (periodic assessment and five-yearly limb X-ray, V.4-16) and lk-7766aee0 (occupational physician as actor, V.4-17, ban only a possibility, taken under book I title 4 chapter V).",
+          "resolutionEvidence": [
+            "p-84efd6e50f420803939cfa06",
+            "p-0eed484c1a635131ebecc732",
+            "p-ae1e8c3ca12d197ca7c4ad45"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. V.4-1 limits title V.4 to diving and compressed-air caisson work exposing workers to a hyperbaric environment (at least 100 hPa above local atmospheric pressure, art. V.4-2, 2°), excluding diving without breathing apparatus and pressure-resistant equipment below that threshold. The actor does not reflect this.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: employer of workers doing diving or compressed-air caisson work within art. V.4-1 (hyperbaric environment as defined in art. V.4-2, 2°), with the V.4-1 exclusions.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each successor states the V.4-1 scope with its two exclusions and the V.4-2, 2° 100 hPa definition.",
+          "resolutionEvidence": ["p-f4bf29715aa989ba4ddc3dac", "p-0c04b582ad29de4d07eb17bc"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The record bundles the employer's health-surveillance duty (V.4-14) and the pre-work assessment (V.4-15) with the content of the periodic assessment including the five-yearly limb X-ray (V.4-16) and the occupational physician's proposal of measures after each periodic assessment (V.4-17). The physician's proposal is a different actor and is placed as a 'condition' of the employer's duty, which it is not (Boolean logic).",
+          "evidenceIds": ["e7", "e13"],
+          "proposedCorrection": "Keep the employer duty and the pre-work assessment (V.4-14, V.4-15) here; move the physician's proposal of measures, including a possible ban (V.4-17), to its own record with the physician as actor; optionally keep the periodic targeted examinations and five-yearly X-ray (V.4-16) as a separate content record.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as a/f1; the optional separate V.4-16 content record was also created (lk-20793e53).",
+          "resolutionEvidence": ["p-ae1e8c3ca12d197ca7c4ad45"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Title V.4 applies only to diving work and compressed-air caisson work in a hyperbaric environment (overpressure of at least 100 hPa) and excludes diving without breathing apparatus and pressure-resistant bells/suits not exposed to that overpressure (art. V.4-1, V.4-2 2).",
+          "proposedCorrection": "Add the V.4-1 scope and exclusions as a condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as a/f2: V.4-1 scope as a condition and its exclusions as exceptions in each successor.",
+          "resolutionEvidence": ["p-f4bf29715aa989ba4ddc3dac"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84efd6e50f420803939cfa06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0eed484c1a635131ebecc732",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae1e8c3ca12d197ca7c4ad45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4bf29715aa989ba4ddc3dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c04b582ad29de4d07eb17bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex book I, title 4, chapter V (arts. I.4-45 to I.4-71) not read for the ban procedure"
+      ],
+      "notes": "Split into three atomic successors with title V.4 scope.",
+      "successorIds": [
+        "lk-1ad38ebb-7120-4138-98c0-64ebd0766974",
+        "lk-20793e53-65af-453b-845d-dddfaaa87cdf",
+        "lk-7766aee0-29b2-44b9-a49a-fcfc1db80bda"
+      ]
+    },
+    {
+      "propositionId": "lk-dceb3eb0-80a5-4bb0-9565-7ed6393351a4",
+      "inputSha256": "b88aec518d528938e43bda0f8966a07257adc10ba772d5ba3aa875077555ebbb",
+      "outputSha256": "fa5ebab2a737c8dc0befdc909f5c71b2bbb086c2136e589d0f47377ddde388ed",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] V.5-4 applies to 'elke betrokken werknemer', meaning the workers of art. V.5-3 who are professionally exposed or may be exposed AND are defined and classified in categories in the general regulation on ionising radiation (ARBIS). The actor ('employer of workers exposed to ionising radiation') and title drop that categorisation condition and read broader than the text; ARBIS was not read, so which categories are covered is unknown.",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Actor/condition: employer of workers who are or may be professionally exposed to ionising radiation and are defined and categorised under ARBIS (art. V.5-3); state that the categories covered depend on ARBIS, not read, and cite p-de614ac3e3da6453c6962abc.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified V.5-3: surveillance concerns workers professionally exposed or liable to exposure and defined and categorised under ARBIS. Actor, title and a condition now state this; ARBIS remains unread so the categories stay unknown; V.5-1 scope added.",
+          "resolutionEvidence": ["p-de614ac3e3da6453c6962abc", "p-6831bb8afe0e423d842ef7d4"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] 'Elke betrokken werknemer' refers to the workers of art. V.5-3 who are defined and categorised in the general regulation on ionising radiation (ARBIS, not archived); for outside workers arts. V.5-11 to V.5-14 allocate responsibility between the external undertaking and the operator.",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Say the actor is the employer of workers subject to surveillance under V.5-3 (categorised under ARBIS) and note the V.5-11/V.5-12 allocation for outside workers.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor scoped to V.5-3/ARBIS workers; V.5-11 and V.5-12 allocation for outside workers added as a condition.",
+          "resolutionEvidence": [
+            "p-de614ac3e3da6453c6962abc",
+            "p-c4cd61d91d4d2b74bb2fc34b",
+            "p-b89958b19bb5d7b2057a1a5f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9404ae8f14ec471f1f1ff68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de614ac3e3da6453c6962abc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6831bb8afe0e423d842ef7d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cd61d91d4d2b74bb2fc34b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89958b19bb5d7b2057a1a5f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "General regulation on ionising radiation (ARBIS, royal decree of 20 July 2001), worker categories, not archived"
+      ],
+      "notes": "Actor and scope corrected to V.5-3/ARBIS workers; outside-worker allocation added."
+    },
+    {
+      "propositionId": "lk-faf5d50e-6e8f-4bf5-baf4-e0a83c190e8b",
+      "inputSha256": "53e5147a14076b137c4d1d74e0b54fe9851920d492aa7ce96b2087f4dbc44bf4",
+      "outputSha256": "cb1cb060dec8ae012afcbd50d7733d1f5292433c52a8b370bef7dc590ee56a8d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines independently triggered rules with different actors: the employer's general surveillance duty where the risk analysis shows a health risk (VII.1-42), the prior assessment before exposure to group 2, 3 or 4 agents (VII.1-43), periodic surveillance with alternative targeted tests (VII.1-44 first to third paragraphs), the mandatory yearly chest X-ray for five years after tuberculin conversion or a positive test (a separate trigger and deadline), and the occupational physician's decision on individual measures, possibly removal from exposure (a different actor, modelled as a condition).",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e11"],
+          "proposedCorrection": "Split into at least: (a) employer surveillance duty VII.1-42/43; (b) periodic surveillance per annex I.4-5 with targeted tests (VII.1-44); (c) yearly chest X-ray for five years after tuberculin conversion/positive test; (d) physician's measures after periodic assessment, possibly removal under book I title 4 chapter V.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-6e4291a3 (VII.1-42/43 employer duty and prior assessment), lk-efa9ee88 (periodic surveillance with alternative targeted tests), lk-8af6b03f (yearly chest X-ray for five years after tuberculin conversion or positive test) and lk-3ddd556f (occupational physician's measures, removal only a possibility).",
+          "resolutionEvidence": [
+            "p-b740a80c2f1726a78a3e9612",
+            "p-f28dd0e0e048183ff003cb7e",
+            "p-8710d00027eb07645c71d973"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The record combines the employer's surveillance duty (VII.1-42), the prior assessment before group 2-4 exposure (VII.1-43), the periodic targeted tests (VII.1-44), a separately triggered yearly chest X-ray for five years after a positive or converted tuberculin test, and the occupational physician's pronouncement of individual measures, including withdrawal from exposure. The tuberculin X-ray rule has its own trigger and timing, and the physician's pronouncement is a different actor, put as a 'condition' of the employer's duty.",
+          "evidenceIds": ["e4", "e5", "e11"],
+          "proposedCorrection": "Split into (1) employer duty to provide prior, periodic and return-to-work assessments, with the prior assessment before group 2-4 exposure (VII.1-42, VII.1-43); (2) yearly chest X-ray for five years after tuberculin conversion or positive test (VII.1-44 fourth paragraph); (3) physician's pronouncement of measures, possibly withdrawal from exposure (VII.1-44 last paragraphs).",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as a/f1.",
+          "resolutionEvidence": ["p-8710d00027eb07645c71d973"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] For activities without deliberate intention to work with biological agents but with possible unintentional exposure (typical of construction, e.g. sewer or demolition work), art. VII.1-18 makes arts. VII.1-33 to VII.1-81 (including VII.1-42 to VII.1-44) applicable unless the risk assessment shows this is not necessary; group 1 agents without identifiable health risk only require good hygiene principles (VII.1-17).",
+          "proposedCorrection": "Add VII.1-17 and VII.1-18 as exceptions/conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each successor states VII.1-1 scope, the VII.1-18 unintended-exposure rule (as replaced by RD 6 October 2024, in force 31 October 2024) as an exception, and VII.1-17 (group 1 without identifiable risk) as context, without claiming VII.1-17 expressly excludes chapter XI.",
+          "resolutionEvidence": [
+            "p-5a8148887b3828d1b19372f6",
+            "p-edf28d32bf0df7f72e2dab72",
+            "p-ee077b1b70ee34f7e9520e45"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b740a80c2f1726a78a3e9612",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28dd0e0e048183ff003cb7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8710d00027eb07645c71d973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex book I, title 4, chapter V (arts. I.4-45 to I.4-71) not read for the removal procedure"
+      ],
+      "notes": "Split into four atomic successors with title VII.1 scope and VII.1-18.",
+      "successorIds": [
+        "lk-6e4291a3-e154-4dd6-a2f9-e75051e51b28",
+        "lk-efa9ee88-ac89-4771-b17d-4f1bdea04081",
+        "lk-8af6b03f-9360-4bf8-bf3e-7304d21d1836",
+        "lk-3ddd556f-e290-4e35-9230-d2db457416bf"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8000 propositions; no warning for the assigned or successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors, 0 cycles; no warning for the assigned or successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w13/stage-imp/run-lr5-opus-w13-6765-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

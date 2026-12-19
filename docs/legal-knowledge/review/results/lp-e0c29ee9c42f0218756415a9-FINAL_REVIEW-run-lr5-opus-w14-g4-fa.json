@@ -1,0 +1,533 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e0c29ee9c42f0218756415a9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-g4-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "849c84d9cb3edb115c061b17f6879f45ceac9b48",
+  "startedAt": "2026-12-16T11:36:46Z",
+  "completedAt": "2026-12-16T11:38:54Z",
+  "assigned": [
+    "lk-7185aca2-ee13-4646-99b3-a0a22dd653ab",
+    "lk-93840ebb-18f3-471a-9239-648fb316e55e",
+    "lk-b00f1931-0547-4f75-9e3d-87eb37df6710",
+    "lk-d1f728f0-da12-4725-82bb-07e0645daa61",
+    "lk-e601ee75-24df-42a2-840a-de58cd3b8162",
+    "lk-fc475247-8bca-4fc1-9851-6c55a7740ae9",
+    "lk-1e599b10-e94e-45be-a7d2-15d35a854478",
+    "lk-2cfff338-7a51-4521-bad5-fc154b2d8825",
+    "lk-77a585db-2929-49bd-b54a-4e1c55d2857a",
+    "lk-ab0b53ae-b003-43e4-92b3-6a6495a75517",
+    "lk-b9698699-68c1-4f00-9d7c-fccdad640d62"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7185aca2-ee13-4646-99b3-a0a22dd653ab",
+      "inputSha256": "6336c0804c6eac98fe25756ef06a2f27e2c8c7e5e2941f254b5446277f47fead",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef02f57890546e6dcefb4705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6336c0804c6eac98fe25756ef06a2f27e2c8c7e5e2941f254b5446277f47fead",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 137, para. 1, 2 deg c), and art. 138bis of the unemployment royal decree bind any employer suspending manual workers under arts. 49-51 of the 1978 Act, including PC 124 construction employers."
+      },
+      "notes": "Verified against archived arts. 133, 137, 138bis (wording of RD 9 July 2024, in force 1 January 2025; transition art. 7 read). E29 correctly labelled as guidance."
+    },
+    {
+      "propositionId": "lk-93840ebb-18f3-471a-9239-648fb316e55e",
+      "inputSha256": "bf52997b158c0f4975a8b0a9a1687f17dd71ddaa13d5696ad7918c0d53b017fd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "In leaflet E21 (update 18 March 2025) the dummy-number remark sits in the section headed 'Maandelijks afleveren van een controlekaart C3.2A-bouw aan de arbeiders (alleen onder de twee bovengenoemde uitzonderingen)', i.e. only for employers using the paper-card transition of RD 9 July 2024 art. 7 (ended 30 June 2025, at the latest 31 December 2025) or PC 327. The title and actor present it as current guidance for any PC 124 employer hiring an eC3.2 user, and the limitation cites the post-2025 update as support for currency, although the leaflet predates the end of the transition and the later E29 (16 June 2026) and annual-holiday page (15 January 2026) no longer mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "State in title, actor and a condition that E21 gives the remark only within its paper-card section limited to the transition (to 30 June 2025, at the latest 31 December 2025) and PC 327; mark the practice for PC 124 employers after the transition as unknown (or historical), and drop the reading that the 2025 update shows currency.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The DIMONA royal decree of 5 November 2002, art. 5, 1 deg (archived, dimona-royal-decree-2002) still refers to the card numbers of the repealed art. 137, para. 4, second paragraph; it could be cited directly rather than only through another record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite dimona-royal-decree-2002 art. 5, 1 deg, as context for the open question.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dbe8f50729c751c6e899bbb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bf52997b158c0f4975a8b0a9a1687f17dd71ddaa13d5696ad7918c0d53b017fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Guidance-only record; the leaflet places the remark in a paper-card section limited to the two exceptions (transition to 30 June 2025, PC 327)."
+    },
+    {
+      "propositionId": "lk-b00f1931-0547-4f75-9e3d-87eb37df6710",
+      "inputSha256": "26a15686f5ad8982759fe6ad01ac5bec7af5f2074d7e59e6309401ed153f4515",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a720149dbb3562e262ba60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e076038a353ee8d1ba96128b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "26a15686f5ad8982759fe6ad01ac5bec7af5f2074d7e59e6309401ed153f4515",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 50 of the 1978 Act applies to manual workers suspended for bad weather in any sector, including PC 124 construction."
+      },
+      "notes": "Verified art. 50 last paragraph and RD 3 May 1999 art. 1-2 (distinct from the repealed RD 3 May 1999 implementing the third paragraph, art. 5 RD 14 Nov 2011); E29 wording correctly subordinated. RVA leaflets and pages (E21, E29, E53, annual-holiday page) are read as guidance only."
+    },
+    {
+      "propositionId": "lk-d1f728f0-da12-4725-82bb-07e0645daa61",
+      "inputSha256": "2f50c20739e9b433dcd103de518aa15f5e37d5b5ac59270795484c9a3445c7b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7b8aa990b25ee391b40ffc84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96d91d7f23590f907fd8068e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2f50c20739e9b433dcd103de518aa15f5e37d5b5ac59270795484c9a3445c7b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies using agency workers on bad-weather temporary unemployment are the user undertakings the guidance addresses."
+      },
+      "notes": "Guidance-only record, labelled INSTRUCTION; binding basis left unknown as stated."
+    },
+    {
+      "propositionId": "lk-e601ee75-24df-42a2-840a-de58cd3b8162",
+      "inputSha256": "da8c851322ef09528614e16c8e9550a549f4d672950afe5638f1c00e20e24fc7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7b42100cef2453c86a912c3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0da92a8ff4344910937764e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e394a853d1b4101fa69f29bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f684ecab8236f9d7563090",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "da8c851322ef09528614e16c8e9550a549f4d672950afe5638f1c00e20e24fc7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 51, para. 3quater, and RD 14 November 2011 art. 1ter apply to PC 124 employers of manual workers on economic temporary unemployment."
+      },
+      "notes": "Art. 1ter content verified; repeal of RD 13 March 2011 from 1 October 2012 verified (RD 20 September 2012, arts. 6-7). RVA leaflets and pages (E21, E29, E53, annual-holiday page) are read as guidance only."
+    },
+    {
+      "propositionId": "lk-fc475247-8bca-4fc1-9851-6c55a7740ae9",
+      "inputSha256": "3f05e61b78f1a436ababe2848f17cada43af3cb4018c70be41b965c80dd70293",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef02f57890546e6dcefb4705",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3f05e61b78f1a436ababe2848f17cada43af3cb4018c70be41b965c80dd70293",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 137, para. 1, 2 deg b), binds employers of temporarily unemployed workers, including PC 124 construction employers."
+      },
+      "notes": "Verified against archived arts. 137 and 138bis and RD 9 July 2024. RVA leaflets and pages (E21, E29, E53, annual-holiday page) are read as guidance only."
+    },
+    {
+      "propositionId": "lk-1e599b10-e94e-45be-a7d2-15d35a854478",
+      "inputSha256": "c5b39b42ca430cc726a5a7c3f1cbd5fb8dfd03ebcafdafffd4097b96a8403da4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-afcd76718bb8a85014002b65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c5b39b42ca430cc726a5a7c3f1cbd5fb8dfd03ebcafdafffd4097b96a8403da4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The E21 leaflet addresses construction employers using economic temporary unemployment."
+      },
+      "notes": "Guidance-only content labelled as such; binding art. 1ter context correct."
+    },
+    {
+      "propositionId": "lk-2cfff338-7a51-4521-bad5-fc154b2d8825",
+      "inputSha256": "fddf6a81da3c915e7e8f7df24408e0e6e5e40193db61b8ac8863cc23a6035e38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 3, para. 1, 1 deg, of RD 14 November 2011 also disregards communications made by registered letter during an exemption period under 2 deg ('noch met de mededeling bedoeld in 2 deg'); the record mentions only the 24-month look-back.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add that communications made under 2 deg are also not counted for case 1.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8aa990b25ee391b40ffc84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-497d9c520481d2ddae055b14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a4cc34a52d574f644e79f51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96d91d7f23590f907fd8068e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a1e5dc2b3996a89d0b84e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b28b09a7b7649dae4b80ae2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fddf6a81da3c915e7e8f7df24408e0e6e5e40193db61b8ac8863cc23a6035e38",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 50 bad-weather communications are made by construction employers of manual workers."
+      },
+      "notes": "Arts. 2 and 3 of RD 14 November 2011 verified. RVA leaflets and pages (E21, E29, E53, annual-holiday page) are read as guidance only."
+    },
+    {
+      "propositionId": "lk-77a585db-2929-49bd-b54a-4e1c55d2857a",
+      "inputSha256": "7c5f16bd2f120e061f09bf256964a093efa5e2cfb4de3a6f82a5e5132ef4e4d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 3, para. 1, of RD 14 November 2011 also disregards communications made during an exemption period (2 deg) for case 1, and requires the registered letter to state the employer's name, address and enterprise number; both are omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add both points from art. 3, para. 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf681c608af3d252897385fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afcd76718bb8a85014002b65",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7c5f16bd2f120e061f09bf256964a093efa5e2cfb4de3a6f82a5e5132ef4e4d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 51, para. 3quater, communications are made by PC 124 employers on economic temporary unemployment."
+      },
+      "notes": "Arts. 2 and 3 of RD 14 November 2011 and art. 51 para. 3quater verified. RVA leaflets and pages (E21, E29, E53, annual-holiday page) are read as guidance only."
+    },
+    {
+      "propositionId": "lk-ab0b53ae-b003-43e4-92b3-6a6495a75517",
+      "inputSha256": "b34998a68d67f86a7b9463d381e10036e557acfe9cdf0512b1d0ee15b1bc0fd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7651352ca4f49745a1861ccb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6b2de4d256618583b2681ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac6a5c83c6e711fb917beb0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbe8f50729c751c6e899bbb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd831696a1c73c66baea3c4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b34998a68d67f86a7b9463d381e10036e557acfe9cdf0512b1d0ee15b1bc0fd0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Historical paper-card duty of PC 124 employers; RD 9 July 2024 art. 6 excludes only sheltered/custom-work companies."
+      },
+      "notes": "RD and MD of 9 July 2024 read in full, including transitions (MD art. 2 second paragraph). RVA leaflets and pages (E21, E29, E53, annual-holiday page) are read as guidance only."
+    },
+    {
+      "propositionId": "lk-b9698699-68c1-4f00-9d7c-fccdad640d62",
+      "inputSha256": "0632d4f1d81992914cfc6cbce64b7f44fa7819e8d30c8f831fa775e82666745d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41f0efbc4df12e0456c37f51",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0632d4f1d81992914cfc6cbce64b7f44fa7819e8d30c8f831fa775e82666745d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 50 and RD 14 November 2011 art. 1bis apply to construction employers suspending manual workers for bad weather."
+      },
+      "notes": "Deadline and exemption verified against art. 50 and art. 1bis. RVA leaflets and pages (E21, E29, E53, annual-holiday page) are read as guidance only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.6,
+      "detail": "run once by the orchestrator at 849c84d9cb3edb115c061b17f6879f45ceac9b48 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.8,
+      "detail": "run once by the orchestrator at 849c84d9cb3edb115c061b17f6879f45ceac9b48 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

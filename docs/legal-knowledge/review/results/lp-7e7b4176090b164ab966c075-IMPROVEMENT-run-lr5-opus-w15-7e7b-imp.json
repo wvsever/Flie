@@ -1,0 +1,645 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7e7b4176090b164ab966c075",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-7e7b-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d6664b6438934b362009fedb64820a128727c32",
+  "startedAt": "2026-12-16T12:51:13Z",
+  "completedAt": "2026-12-16T13:05:56Z",
+  "assigned": [
+    "lk-82b067c1-a315-410e-8251-29fd9f09288d",
+    "lk-c164663d-c2a2-4d51-8e31-41daa4c64d78",
+    "lk-dbbc5a2e-2c53-44a9-894d-827a16e2d914",
+    "lk-df01222d-dd0b-40c9-8163-5b6ec12276a2",
+    "lk-ed72e3c0-17ba-4287-8ffe-4640003633c3",
+    "lk-f47d23e3-6f21-4ad6-b562-13a704e65e4d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-82b067c1-a315-410e-8251-29fd9f09288d",
+      "inputSha256": "9dbd73d50a5eac6860ac30f42bbaec02d0fed622e782f3b88a5066b5bdf3eb12",
+      "outputSha256": "27689002178ce8b7875ff905aa613a90072b21e6592e1bc3981f62f5da3e3ebc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines at least three independently amendable rules with different actors and triggers: the art. 51 para 8 supplement for manual workers (min EUR 2, arts. 49-51, fund may pay under a binding CAO), the art. 29 additional allowance for all workers except force majeure (EUR 5 indexed, wage threshold, 27th day, CAO-percentage exception), and the art. 77/4 para 7 white-collar supplement (EUR 5, derogation down to EUR 2) in the quantities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e12", "e13", "e14", "e19"],
+          "proposedCorrection": "Split into one record for art. 51 para 8, one for art. 29 and (if kept) one for art. 77/4 para 7, each led by the Act.",
+          "resolutionNote": "Verified in the archived Act: art. 51, section 8 (minimum EUR 2 per day not worked, also for arts. 49 and 50, employer pays unless a generally binding agreement charges the fund) and art. 29 (EUR 5 per covered day, pivot index of 1 January 2024, EUR 4,000 threshold, 27th day, force majeure excluded, fund and wage-percentage exceptions) are distinct rules. Each already has its own active Act-led record (lk-2999ef4b and lk-829a947b for art. 51, section 8; lk-ac81ed72 and lk-1382e93c for art. 29; lk-5d00c73c for art. 77/4, section 7), so new split successors would only duplicate them, and superseding would require SUPERSEDES edges on those unassigned, finally reviewed records. The record is instead rebuilt as a reference that maps leaflet T66 to the Act and states no rule of its own; each binding rule is pointed to its record.",
+          "resolutionEvidence": [
+            "p-eca1716041c4fb19970a9bd4",
+            "p-1b253d1764db47c90e70bbce",
+            "e14",
+            "e19",
+            "e20"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The binding text (arts. 29 and 51 para 8 of the Act of 3 July 1978) is archived and cited, but the title and action are framed and evidenced as 'RVA T66 guidance' and 'according to the RVA guidance'; where the binding text exists it must lead and guidance may only be context.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e14", "e17", "e19"],
+          "proposedCorrection": "Rewrite title and action on arts. 29 and 51 para 8 (e14-e20) and move T66 to a guidance condition or limitation.",
+          "resolutionNote": "Title, actor and action are now led by arts. 29 and 51, section 8, of the Act (archived, read); T66 is cited only as guidance that matches the Act, and the binding conditions are stated from the Act's evidence (e14-e21, e27).",
+          "resolutionEvidence": ["p-eca1716041c4fb19970a9bd4", "p-1b253d1764db47c90e70bbce", "e27"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f3] For PC 124 the record says the payment institutions pay the art. 51 para 8 indemnity, but the binding CAO of 5 February 2026 (RD 22 October 2026, in force 1 Oct 2025 - 30 Sep 2027) also makes the employer pay it (min EUR 2) for days for which Constructiv pays neither an allowance nor the legal indemnity (art. 14 c, beyond 60 days per service year for workers without a 'rechthebbende' card), and lets Constructiv recover the legal indemnities from the employer above 24 bad-weather or economic days with surcharges of EUR 15/30 per day (art. 15). The RD has no own entry-into-force article, so the date from which the CAO is generally binding is not stated in the record. The exception 'neither payment is due by the employer' is therefore overstated for construction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e26", "e3", "e10"],
+          "proposedCorrection": "State art. 14 c and art. 15 of the PC 124 CAO and its validity period, and record the date from which the royal decree makes it binding (or unknown).",
+          "resolutionNote": "Verified in the Gazette annex of the royal decree of 22 October 2026: art. 14, c, makes the employer pay the statutory indemnity (at least EUR 2 a day) for days Constructiv does not cover, and art. 15 lets Constructiv recover the indemnities above 24 bad-weather or economic days with EUR 15/30 surcharges from the 36th/45th economic day. Both are now conditions; the over-broad 'neither payment is due by the employer' exception is replaced per article. The agreement runs 1 October 2025 to 30 September 2027 and art. 32 of the Act of 5 December 1968 governs the decree's effect; the resulting binding date is recorded in lk-829a947b (12 November 2025 at the earliest) and referenced.",
+          "resolutionEvidence": [
+            "p-2278a1d7feb7f14b6f3e023d",
+            "p-5d3e6c0d481ab798eb129a96",
+            "p-8fafc9570489895d4a059535",
+            "p-e63ae39aa7295325930e6aa1",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record combines two independently amendable statutory payments with different actors, scope and amounts: the art. 51 § 8 supplement (manual workers, arts. 49, 50, 51, minimum EUR 2, no wage threshold) and the art. 29 allowance (all workers on temporary unemployment except force majeure, EUR 5 indexed to the pivot index, EUR 4,000 threshold indexed under art. 131, 27th-day rule, CAO percentage exception), and adds the white-collar art. 77/4 § 7 amounts in quantities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14", "e15", "e17", "e18", "e19", "e20"],
+          "proposedCorrection": "Split into one record for art. 51 § 8 (and arts. 49/50 by its fifth paragraph) and one for art. 29; drop or move the art. 77/4 § 7 employee amounts to their own record.",
+          "resolutionNote": "Verified in the archived Act: art. 51, section 8 (minimum EUR 2 per day not worked, also for arts. 49 and 50, employer pays unless a generally binding agreement charges the fund) and art. 29 (EUR 5 per covered day, pivot index of 1 January 2024, EUR 4,000 threshold, 27th day, force majeure excluded, fund and wage-percentage exceptions) are distinct rules. Each already has its own active Act-led record (lk-2999ef4b and lk-829a947b for art. 51, section 8; lk-ac81ed72 and lk-1382e93c for art. 29; lk-5d00c73c for art. 77/4, section 7), so new split successors would only duplicate them, and superseding would require SUPERSEDES edges on those unassigned, finally reviewed records. The record is instead rebuilt as a reference that maps leaflet T66 to the Act and states no rule of its own; each binding rule is pointed to its record.",
+          "resolutionEvidence": [
+            "p-eca1716041c4fb19970a9bd4",
+            "p-1b253d1764db47c90e70bbce",
+            "e14",
+            "e19",
+            "e20"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] Title, actor and action are led by the RVA T66 guidance sheet although the binding text (arts. 29, 51 § 8 and 131 of the Act of 3 July 1978) is archived and read; the Act must lead and the guidance may only corroborate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e14", "e19"],
+          "proposedCorrection": "Rewrite each successor record with the Act as leading evidence for actor, action and conditions; cite T66 only as consistent guidance.",
+          "resolutionNote": "Title, actor and action are now led by arts. 29 and 51, section 8, of the Act (archived, read); T66 is cited only as guidance that matches the Act, and the binding conditions are stated from the Act's evidence (e14-e21, e27).",
+          "resolutionEvidence": ["p-eca1716041c4fb19970a9bd4", "p-1b253d1764db47c90e70bbce", "e27"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f3] The conclusion that the employer pays the art. 29 allowance in PC 124 rests on an empty search of one sector agreement; state it as 'no saved generally binding agreement charges it to the fund' rather than as a conclusion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e26", "e17"],
+          "proposedCorrection": "Reword as unknown beyond the saved agreement.",
+          "resolutionNote": "Reworded: no archived generally binding agreement charging art. 29 to the sector fund was found; the search covered the saved agreement only, so whether another agreement does so stays unknown.",
+          "resolutionEvidence": ["e26", "e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a11205bdfa64dbc42859f72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2278a1d7feb7f14b6f3e023d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d3e6c0d481ab798eb129a96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fafc9570489895d4a059535",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab474cfd3cc8fbfc187a0722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e63ae39aa7295325930e6aa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Rebuilt as a reference record mapping leaflet T66 to arts. 29 and 51, section 8; the binding rules stay in their existing Act-led records (no duplicate split). PC 124 arts. 14 c and 15 added."
+    },
+    {
+      "propositionId": "lk-c164663d-c2a2-4d51-8e31-41daa4c64d78",
+      "inputSha256": "66f3c99b5e1ead461c4d5b8bae3233d6272e70aa7b1844d0ba990a53c2fb114c",
+      "outputSha256": "66f3c99b5e1ead461c4d5b8bae3233d6272e70aa7b1844d0ba990a53c2fb114c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-0c2f9c18-30b8-4e37-929f-721b520527cf",
+        "lk-f207f060-2b46-465a-9788-31e15d8cdb49"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Title and action lead with the social-security portal's wording ('condition of a valid suspension; otherwise the employer owes wages'), while arts. 49, 50 and 51 of the Act of 3 July 1978 and the RD of 14 November 2011 are archived. The Act does not say the communication is a validity condition; it imposes a wage duty limited per regime (six days for technical breakdown, the suspended days or the days before a late communication for bad weather, seven days plus a capped normal wage for economic reasons). The guidance must not lead nor its general 'owes wages' be stated as the rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e8", "e9", "e10"],
+          "proposedCorrection": "Lead with the statutory communication duties and wage consequences of arts. 49, 50 and 51; keep the portal and RVA pages as guidance context.",
+          "resolutionNote": "In lk-0c2f9c18 the portal's 'condition of a valid suspension' and 'owes wages' wording is labelled as guidance in title and action; the record states that the Act expresses the consequence as wage duties for defined periods (art. 49: six days; art. 50: suspended days or before the late communication; art. 51, section 7: per paragraph) and points to the Act-led records. The original's art. 51 summary, which attached the fourth-paragraph cumulative sanction to a missing first-day communication alone, is corrected in the successor.",
+          "resolutionEvidence": [
+            "p-3b1e199092d29a1b4b1fdea4",
+            "p-8be670a9a4bfd16086a6af7f",
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-1b253d1764db47c90e70bbce"
+          ],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] Three regimes with different communications, deadlines and consequences (art. 49 technical breakdown, art. 50 bad weather, art. 51 economic reasons), plus a construction-specific E21 guidance block, are merged in one obligation record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10", "e15", "e16"],
+          "proposedCorrection": "Split per regime (arts. 49, 50, 51), each with its own communication duty and wage consequence; link the E21 guidance to the art. 51 record.",
+          "resolutionNote": "Verified arts. 49, 50 and 51 in the archived Act: the communication duties and wage consequences differ per regime. Split into lk-0c2f9c18-30b8-4e37-929f-721b520527cf (the portal's general statement, guidance, pointing to the Act-led records per regime) and lk-f207f060-2b46-465a-9788-31e15d8cdb49 (RVA guidance on repayment after a non-valid suspension, the only content no other record held). The per-article statutory consequences and the E21 economic-unemployment sanctions are already held in Act-led records (lk-9f951b8b, lk-fc92807d for art. 49; lk-b00f1931, lk-676e6a33 for art. 50; lk-e252f0ce, lk-10bfa891, lk-828acfbf for art. 51), so no duplicate per-article successor was created.",
+          "resolutionEvidence": [
+            "p-8be670a9a4bfd16086a6af7f",
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-1b253d1764db47c90e70bbce"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record bundles three different statutory consequences (art. 49: six days' normal wage; art. 50: normal wage for all suspended days, or until the late communication; art. 51: seven days' normal wage then a capped wage), a strike/lock-out guidance page and the E21 construction guidance with its own cap and premature-communication rule; each has a different trigger and consequence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10", "e12", "e15", "e16", "e18"],
+          "proposedCorrection": "Split per article (49, 50, 51) with the Act and the royal decree of 14 November 2011 as leading evidence; keep guidance only as corroboration in the matching record.",
+          "resolutionNote": "Verified arts. 49, 50 and 51 in the archived Act: the communication duties and wage consequences differ per regime. Split into lk-0c2f9c18-30b8-4e37-929f-721b520527cf (the portal's general statement, guidance, pointing to the Act-led records per regime) and lk-f207f060-2b46-465a-9788-31e15d8cdb49 (RVA guidance on repayment after a non-valid suspension, the only content no other record held). The per-article statutory consequences and the E21 economic-unemployment sanctions are already held in Act-led records (lk-9f951b8b, lk-fc92807d for art. 49; lk-b00f1931, lk-676e6a33 for art. 50; lk-e252f0ce, lk-10bfa891, lk-828acfbf for art. 51), so no duplicate per-article successor was created.",
+          "resolutionEvidence": [
+            "p-8be670a9a4bfd16086a6af7f",
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-1b253d1764db47c90e70bbce"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] Title and action state the portal guidance's framing ('communication is a condition of a valid suspension; otherwise wages are owed') while the binding text is archived: arts. 49 § 1 fourth-seventh paragraphs and § 2, 50 third and last paragraphs and 51 § 3quater/§ 7 of the Act and arts. 1-1ter of the royal decree of 14 November 2011 set the communication duties and express the consequence as a wage duty for defined periods, which the record itself notes. The binding text must lead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e8", "e9", "e10"],
+          "proposedCorrection": "Lead each successor with the statutory communication duty and its wage consequence; record the portal's 'valid suspension' wording only as guidance.",
+          "resolutionNote": "In lk-0c2f9c18 the portal's 'condition of a valid suspension' and 'owes wages' wording is labelled as guidance in title and action; the record states that the Act expresses the consequence as wage duties for defined periods (art. 49: six days; art. 50: suspended days or before the late communication; art. 51, section 7: per paragraph) and points to the Act-led records. The original's art. 51 summary, which attached the fourth-paragraph cumulative sanction to a missing first-day communication alone, is corrected in the successor.",
+          "resolutionEvidence": [
+            "p-3b1e199092d29a1b4b1fdea4",
+            "p-8be670a9a4bfd16086a6af7f",
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-1b253d1764db47c90e70bbce"
+          ],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f3] The force-majeure 'no communication obligation' exception rests on one guidance page that the record itself says conflicts with E53; it is stated without attribution in the exception text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Attribute the exception to the portal guidance and mark the statutory position as unknown.",
+          "resolutionNote": "In lk-0c2f9c18 the force-majeure exception is attributed to the portal guidance, the differing E53 page is noted, and the statutory position is stated as unknown (no binding text found in the archived Act or the royal decree of 14 November 2011).",
+          "resolutionEvidence": ["p-ba19dab183b29b6ad449355b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b1e199092d29a1b4b1fdea4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba19dab183b29b6ad449355b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-104bd539ef6d24f38d7d4ef6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15646291b41d4a0fc3a6de8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d0b03a3991d1bc442f3c23f",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-c2ee66f311fac8a7411bf3dd",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-e38df261b1a3e9acf84d46ea",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "notes": "Split; original kept with lifecycle SPLIT and schemaVersion 1.2.0, claims and digest unchanged. Successor digests: lk-0c2f9c18-30b8-4e37-929f-721b520527cf d71ee5ca8d528fdaf4075c6626b60682a63a978c41de2fb89841725ba3f7fe52; lk-f207f060-2b46-465a-9788-31e15d8cdb49 9017a4dfa41f4d2b7e437eff91e1fab68706017a18b410023a737660dc3ac44e. No other record has a typed edge to the original."
+    },
+    {
+      "propositionId": "lk-dbbc5a2e-2c53-44a9-894d-827a16e2d914",
+      "inputSha256": "74be7190751ed92f4754c4115b2fc5fca182b118d97a6c92a57c6e9f9b5df7c1",
+      "outputSha256": "e1c8638679cd46b57f4796e080e88962a5e26fe6797215ea00cf7106a70294d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The record presents the declaration on honour 'to use only the electronic card' as the access condition without the binding text: since 1 January 2025 art. 71ter para 4 of the RD of 25 November 1991 (RD 9 July 2024) obliges the temporarily unemployed to fulfil art. 71 through the electronic application, so the eC3.2 is no longer an opt-in choice (the opt-in and revocation regime of art. 71ter para 1 concerns the fully unemployed). The archived binding text is not cited, and the leaflet's opt-in wording is reproduced without noting that tension.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Cite art. 71ter para 4 (and art. 71) as the legal basis, state that electronic use is mandatory for the temporarily unemployed from 1 January 2025 (PC 327 excluded by art. 6 RD 9 July 2024), and present the declaration on honour only as the RVA's described application step.",
+          "resolutionNote": "Verified art. 71ter in the archived consolidation: section 4 (royal decree of 9 July 2024, in force 1 January 2025) makes the electronic application compulsory for the temporarily unemployed claiming under arts. 106-108; the opt-in and its confirmation in section 1 concern the fully unemployed. Art. 71ter, sections 1 and 4, are now cited; the declaration on honour is presented as the RVA's application step, with the compulsory electronic use and the art. 6 sheltered-workshop exclusion stated from the decrees.",
+          "resolutionEvidence": [
+            "p-23a1eafc9d2c02dcd0e8482a",
+            "p-1fafe2f78a23b33d5b92142d",
+            "p-ce4dbde25e4ffa6388fe6d64"
+          ],
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Since 1 January 2025 art. 71ter § 4 of the unemployment royal decree makes the electronic application compulsory for the temporarily unemployed and does not apply the § 1 opt-in; the E74 'declaration on honour' is therefore an application step, not a legal choice. A note would avoid reading it as an opt-in.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a note that the decree makes the eC3.2 compulsory (art. 71ter § 4) and that the declaration is the RVA's procedural step.",
+          "resolutionNote": "Verified art. 71ter in the archived consolidation: section 4 (royal decree of 9 July 2024, in force 1 January 2025) makes the electronic application compulsory for the temporarily unemployed claiming under arts. 106-108; the opt-in and its confirmation in section 1 concern the fully unemployed. Art. 71ter, sections 1 and 4, are now cited; the declaration on honour is presented as the RVA's application step, with the compulsory electronic use and the art. 6 sheltered-workshop exclusion stated from the decrees.",
+          "resolutionEvidence": ["p-23a1eafc9d2c02dcd0e8482a", "p-1fafe2f78a23b33d5b92142d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4bbc12c9ece54411245580b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Art. 71ter, sections 1 and 4, and art. 6 of the royal decree of 9 July 2024 now cited; guidance points labelled."
+    },
+    {
+      "propositionId": "lk-df01222d-dd0b-40c9-8163-5b6ec12276a2",
+      "inputSha256": "d822a33c670920007f9b2322dc3a00818d3ccc74feb881fbb397f9747dd052fe",
+      "outputSha256": "75a72579456b71968a6b15c6bbb2aee5edcc1ced5fad1622affd87f96be9c48f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The binding rule is archived and cited (art. 71, fifth paragraph and art. 71ter para 4 of the RD of 25 November 1991, RD 9 July 2024 art. 6/7), yet the title and action lead with 'RVA T71 and E74 guidance' and 'according to the RVA guidance'. Where the binding text exists it must lead; the 'first day of the month' and 'send only if unemployed' points are the guidance's and must be marked as such.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e6", "e13", "e14", "e15"],
+          "proposedCorrection": "Reword title and action: under art. 71 fifth paragraph a worker of a PC 124 employer must always comply with the control-card duties, through the electronic application (art. 71ter para 4); then record the T71/E74 'from the first day of the month' and sending rule as guidance.",
+          "resolutionNote": "Verified art. 71, fifth paragraph ('altijd ... ongeacht of er al of niet een werkelijke schorsing') and art. 71ter, section 4, in the archived consolidation. Title, actor and action now lead with the decree; 'from the first day of the month' and the sending only in a month with temporary unemployment are labelled as T71/E74 guidance, and the decree rule is pointed to lk-8e536d0f.",
+          "resolutionEvidence": ["p-87c7db0c17cf41ba5492a5b3", "p-23a1eafc9d2c02dcd0e8482a"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The binding basis (art. 71, fifth paragraph, and art. 71ter § 4 of the royal decree of 25 November 1991) is archived and cited but appears only in a condition; the title and action lead with T71/E74 wording ('from the first day of the month').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e15"],
+          "proposedCorrection": "Lead the title and action with the decree's 'always, whether or not an actual suspension took place' and keep the guidance wording as corroboration.",
+          "resolutionNote": "Verified art. 71, fifth paragraph ('altijd ... ongeacht of er al of niet een werkelijke schorsing') and art. 71ter, section 4, in the archived consolidation. Title, actor and action now lead with the decree; 'from the first day of the month' and the sending only in a month with temporary unemployment are labelled as T71/E74 guidance, and the decree rule is pointed to lk-8e536d0f.",
+          "resolutionEvidence": ["p-87c7db0c17cf41ba5492a5b3", "p-23a1eafc9d2c02dcd0e8482a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cd5947e6f01650e5ff5693a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e3a6e073025ba1f164f7af0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bbc12c9ece54411245580b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Rebuilt on art. 71, fifth paragraph, and art. 71ter, section 4; T71/E74 points labelled as guidance; stale reference to split lk-58ca35b1 replaced."
+    },
+    {
+      "propositionId": "lk-ed72e3c0-17ba-4287-8ffe-4640003633c3",
+      "inputSha256": "8247a7110d148fd13778dcc8d4260c43c02c489ce2dfc60f18132037c59882d8",
+      "outputSha256": "49335d75e4e810f7169f6557e2fdfef4fab9f1da5c9ee4e7583d9654958ea521",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The deadline rests only on leaflets E29/T79 although the binding rule is archived: art. 92 para 2 of the ministerial decree of 26 November 1991 requires the dossier to reach the unemployment office within two months from the first day of the month following the month for which benefits are claimed (six months for strike or lock-out; three years for applications under art. 133 para 1, 4 deg b or d RD). The limitation says the statutory rules were not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Lead with art. 92 para 2 of the ministerial decree and keep E29/T79 as guidance examples.",
+          "resolutionNote": "Verified art. 92, section 2, of the ministerial decree of 26 November 1991: two months from the first day of the month following the month claimed; three years for art. 133, section 1, 4°, b) or d); six months for strike or lock-out. The record now leads with it; E29/T79 remain as guidance examples and the stale 'not read' limitation is withdrawn.",
+          "resolutionEvidence": ["p-4433ffbb6664d45953b28a42", "e9", "e10", "e11", "e12"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Under art. 92 para 1 the payment institution submits the dossier to the unemployment office; the worker's step is to apply through it. The record also omits art. 92 para 5: if the payment institution notifies the office within the term that it cannot file a complete dossier, the term is extended by one month. The action (keep the ASR copy, contact the payment institution) does not match the deadline title.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Name the payment institution as the actor that must file within the term, add the one-month extension of art. 92 para 5, and keep the worker's contact step as context.",
+          "resolutionNote": "Verified art. 92, section 1 (the payment institution files the dossier) and art. 87 (the worker applies to the payment institution; forms not required where data are sent electronically under art. 138bis). The payment institution is now the actor of the filing deadline; the worker's application is a condition and the E29/T79 steps are labelled guidance. The one-month extension of section 5 is added as an exception.",
+          "resolutionEvidence": [
+            "p-4433ffbb6664d45953b28a42",
+            "p-deff2d08edc2fe25eacb98e1",
+            "e8",
+            "e13",
+            "e14",
+            "e16"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The deadline rests only on E29/T79 guidance and the record says the underlying rules were not read, but the binding text is archived: art. 92 § 2 of the ministerial decree of 26 November 1991 (unemployment-ministerial-decree-1991) requires the dossier to reach the unemployment office within two months from the first day of the month following the month for which benefits are claimed, six months for strike or lock-out, three years for applications under art. 133 § 1, 4°, b) or d) of the royal decree.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Cite art. 92 § 2 of the ministerial decree as leading evidence for the deadline and its two derogations; keep E29/T79 as corroborating guidance and examples.",
+          "resolutionNote": "Verified art. 92, section 2, of the ministerial decree of 26 November 1991: two months from the first day of the month following the month claimed; three years for art. 133, section 1, 4°, b) or d); six months for strike or lock-out. The record now leads with it; E29/T79 remain as guidance examples and the stale 'not read' limitation is withdrawn.",
+          "resolutionEvidence": ["p-4433ffbb6664d45953b28a42", "e9", "e10", "e11", "e12"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Under art. 87 the worker submits the application to the payment institution, and under art. 92 § 1 it is the payment institution that files the dossier with the unemployment office within the deadline; the record makes the worker the actor of a deadline that binds the filing by the payment institution.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Name the payment institution as the actor of the filing deadline and the worker as the actor of the application to the payment institution (separate records if needed).",
+          "resolutionNote": "Verified art. 92, section 1 (the payment institution files the dossier) and art. 87 (the worker applies to the payment institution; forms not required where data are sent electronically under art. 138bis). The payment institution is now the actor of the filing deadline; the worker's application is a condition and the E29/T79 steps are labelled guidance.",
+          "resolutionEvidence": [
+            "p-4433ffbb6664d45953b28a42",
+            "p-deff2d08edc2fe25eacb98e1",
+            "e8",
+            "e16"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f3] Art. 92 § 5 of the ministerial decree extends the filing deadline by one month where the payment institution, within the deadline, notifies the office of the worker's identity and the start date of the claim; the record omits this extension.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the § 5 one-month extension as an exception.",
+          "resolutionNote": "Art. 92, section 5, added: where the payment institution, within the term, notifies the office of the worker's identity and the start date of the claim, the term is extended by one month (the archive renders 'one' as unreadable characters, so the quote stops before it).",
+          "resolutionEvidence": ["p-4433ffbb6664d45953b28a42", "e13", "e14"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f4] The action mixes worker formalities (keep the ASR copy, contact the payment institution, form C3.2-WERKNEMER) with the filing deadline.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Keep the record to the deadline; move the worker formalities to their own record or a note.",
+          "resolutionNote": "The action is now only the filing deadline; the worker's application (art. 87) and the E29/T79 practical steps are kept as context conditions.",
+          "resolutionEvidence": ["p-deff2d08edc2fe25eacb98e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deff2d08edc2fe25eacb98e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a3d3f651e9cf1d40bd62d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d35827c6b2e802af8e9836b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Rebuilt on art. 92, sections 1, 2 and 5, and art. 87 of the ministerial decree; payment institution as actor; one-month extension added."
+    },
+    {
+      "propositionId": "lk-f47d23e3-6f21-4ad6-b562-13a704e65e4d",
+      "inputSha256": "48cda1fbb2266d80bbaf30eb68891056f60deb7cd77de4a1ba7cb3715ef39d72",
+      "outputSha256": "f19197bcbc95c5ec996369ce95ce902aba9f6de4d11ffa265da29139f2a04d04",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus a f1] The title states the guidance's 'confirmed and sent from the last working day', and the timing row records the decree and E74 as two readings with 'neither chosen'. Under D-047877e9 and the guidance-versus-law rule, the legal instrument in force leads: art. 71ter para 2 third paragraph (applied by para 4) allows confirmation at the earliest on the penultimate working day, with the two listed earlier cases. Guidance cannot set or share the default.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e13", "e14", "e15", "e16"],
+          "proposedCorrection": "Make art. 71ter para 2 the stated rule in title and timing; keep E74's 'last working day' as guidance practice, not an equal reading.",
+          "resolutionNote": "Verified art. 71ter, section 2, third paragraph, applied by section 4: confirmation at the earliest on the penultimate working day, with two earlier cases. Title and timing now state it as the default under D-047877e9, with E74's 'from the last working day' only as differing guidance (conflict 43 of Q-e694eb3e). The rule itself is pointed to lk-b7d28f99 rather than restated.",
+          "resolutionEvidence": ["p-23a1eafc9d2c02dcd0e8482a", "e13", "e16"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Calendar coding (blank, Z, V, A) and the confirmation/sending moment are independently amendable points in one definition record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Consider a separate timing record for the confirmation moment.",
+          "resolutionNote": "The confirmation moment already has its own record (lk-b7d28f99, art. 71ter, sections 2 and 4); this record now only points to it, keeping the calendar codes as its subject, so no new record was created.",
+          "resolutionEvidence": ["p-23a1eafc9d2c02dcd0e8482a"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title and first timing entry state the E74 guidance's 'confirmed and sent from the last working day' and the record says 'neither reading is chosen', whereas art. 71ter § 2, third paragraph (applied by § 4) of the royal decree in force sets the earliest confirmation on the penultimate working day, with two earlier cases. Under D-047877e9 the instrument in force is the default and guidance cannot change it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e13", "e14", "e15", "e16"],
+          "proposedCorrection": "State the decree's penultimate-working-day rule as the default in title and timing, and record E74's 'last working day' only as differing guidance.",
+          "resolutionNote": "Verified art. 71ter, section 2, third paragraph, applied by section 4: confirmation at the earliest on the penultimate working day, with two earlier cases. Title and timing now state it as the default under D-047877e9, with E74's 'from the last working day' only as differing guidance (conflict 43 of Q-e694eb3e). The rule itself is pointed to lk-b7d28f99 rather than restated.",
+          "resolutionEvidence": ["p-23a1eafc9d2c02dcd0e8482a", "e13", "e16"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] Calendar codes (guidance on how to fill the card) and the confirmation moment (a decree rule) are distinct rules; consider moving the timing to its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e13"],
+          "proposedCorrection": "Split the confirmation timing into a separate record led by art. 71ter § 2.",
+          "resolutionNote": "The confirmation moment already has its own record (lk-b7d28f99, art. 71ter, sections 2 and 4); this record now only points to it, keeping the calendar codes as its subject, so no new record was created.",
+          "resolutionEvidence": ["p-23a1eafc9d2c02dcd0e8482a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-001420276765516297a54309",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Decree default for the confirmation moment; E74 timing as differing guidance (conflict 43); pointer to lk-b7d28f99."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w15/stage-imp/run-lr5-opus-w15-7e7b-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  }
+}

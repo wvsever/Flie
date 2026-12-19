@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-51913d5fabde4f7fc941d51a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-017-20261213"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T14:52:36Z",
+  "completedAt": "2026-12-14T19:35:00Z",
+  "assigned": [
+    "lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad",
+    "lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad",
+      "inputSha256": "374959406f4d4177d0c7b5c28967c62eb26043700de7a48a83ce9db32cc91559",
+      "outputSha256": "11a8005283a677e74032dc91f36cba07d231d414de1cfa049a19251851aa2b0d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The existing record mentions only some overrides and omits the PFAS-related override and the two spatial exceptions in its operative claim.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "All four override circumstances and both spatial exceptions are stated explicitly; the strict less-than-one-year boundary and standard procedure are preserved.",
+          "resolutionEvidence": ["p-7070783f5b21753df632941f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted correction, not an independent review or applicability attestation. Broader Soil Decree and current site applicability remain bounded."
+    },
+    {
+      "propositionId": "lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a",
+      "inputSha256": "c86ec04a527c0ed481934b4b876d01614b4fcd346dec425df2df90f7a6c76c75",
+      "outputSha256": "d7983739cd3f2f6c480fd3ae8543ebc0a3c4b2633225fd28e43cc65568f3d79e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The existing timing omits the four initial deadline branches and does not resolve the applicable B/B* classification lists.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Four initial deadline branches and subsequent ten-year interval are now explicit, with the column-8 B* storage restriction.",
+          "resolutionEvidence": ["p-30d19601cf2c99135f1bf068"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Targeted correction, not an independent review or applicability attestation. Broader Soil Decree and current site applicability remain bounded."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Remote validate.proposition fr-b1d25f7e-608e-4d16-9013-a7dc1b0ee082",
+      "kind": "SCHEMA",
+      "result": "PASS",
+      "detail": "Schema/evidence/graph: 2 valid, zero errors."
+    },
+    {
+      "command": "Remote validate.history fr-b1d25f7e-608e-4d16-9013-a7dc1b0ee083",
+      "kind": "OTHER",
+      "result": "PASS",
+      "detail": "Two valid candidates, no history errors."
+    }
+  ],
+  "notes": "Claim fence 151; independent review required. No activation or self-approval."
+}

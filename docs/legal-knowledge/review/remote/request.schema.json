@@ -41,21 +41,45 @@
         "claims.release",
         "claims.renew",
         "claims.status",
+        "executor.report",
         "improvement.plan",
         "metrics.report",
         "packages.define",
         "packages.find",
         "publish.prepare",
         "publish.sync",
+        "quality.report",
         "queue.build",
+        "remediation.plan",
+        "remediation.discover",
+        "retrieval.query",
         "source.context",
+        "source.dependencies",
+        "source.coverage",
         "source.passages",
         "source.search",
         "submit.result",
+        "submit.temporal",
+        "temporal.define",
+        "validate.branch",
         "validate.digests",
+        "validate.evidence",
         "validate.graph",
+        "validate.history",
+        "validate.proposition",
         "validate.propositions",
-        "validate.results"
+        "validate.results",
+        "validate.schema",
+        "source.acquire",
+        "source.acquire.status",
+        "source.candidate.read",
+        "repair.prepare",
+        "repair.verify",
+        "reconciliation.define",
+        "reconciliation.evidence",
+        "submit.reconciliation",
+        "submit.repair",
+        "repair.report"
       ]
     },
     "parameters": {
@@ -92,6 +116,124 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "remediation.discover"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,159}$"
+                },
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true
+              }
+            },
+            "required": ["asOf"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "source.dependencies"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,159}$"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              },
+              "propositionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "minItems": 1,
+                "maxItems": 25,
+                "uniqueItems": true
+              }
+            },
+            "required": ["sourceIds"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "remediation.plan"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "packageId": {
+                "type": "string",
+                "pattern": "^lp-[a-f0-9]{24}$"
+              },
+              "queueRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "selectedIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "minItems": 1,
+                "maxItems": 25,
+                "uniqueItems": true
+              },
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            },
+            "required": ["packageId", "selectedIds", "asOf"]
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {
@@ -182,6 +324,10 @@
               },
               "includeChecks": {
                 "type": "boolean"
+              },
+              "fence": {
+                "type": "integer",
+                "minimum": 1
               }
             },
             "required": []
@@ -656,6 +802,15 @@
               "withOpenFindings": {
                 "type": "boolean"
               },
+              "pendingFinalReview": {
+                "type": "boolean"
+              },
+              "adversarialCandidates": {
+                "type": "boolean"
+              },
+              "adversarialPackages": {
+                "type": "boolean"
+              },
               "limit": {
                 "type": "integer",
                 "minimum": 1,
@@ -726,7 +881,19 @@
               "publicationRequestId": {
                 "type": "string",
                 "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "expectedHead": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "expectedBase": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
               }
+            },
+            "dependentRequired": {
+              "expectedHead": ["expectedBase"],
+              "expectedBase": ["expectedHead"]
             },
             "required": ["publicationRequestId"]
           }
@@ -901,9 +1068,90 @@
                 "additionalProperties": {
                   "$ref": "../../proposition.schema.json"
                 }
+              },
+              "assessments": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "items": {
+                  "type": "object"
+                },
+                "description": "LR7 quality assessments (quality-assessment.schema.json) of this review; reviews only"
               }
             },
             "required": ["fence", "result"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "temporal.define"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "assessmentIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^qa-[a-f0-9]{64}$"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              },
+              "sourceLeadLimit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              }
+            },
+            "required": ["assessmentIds"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "submit.temporal"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "packageId": {
+                "type": "string",
+                "pattern": "^lp-[a-f0-9]{24}$"
+              },
+              "fence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "attestations": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "items": {
+                  "type": "object"
+                },
+                "description": "Reviewer-authored temporal attestations (temporal-attestation.schema.json)"
+              }
+            },
+            "required": ["packageId", "fence", "attestations"]
           }
         }
       }
@@ -1022,6 +1270,799 @@
               }
             },
             "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "validate.schema"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "propositionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "minItems": 1,
+                "maxItems": 200,
+                "uniqueItems": true
+              },
+              "propositions": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 25,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "object"
+                },
+                "description": "inline records keyed by their id; read as data, never stored"
+              },
+              "expectedDigests": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 200,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "description": "main's digests the session read (for a correction, the digest it started from); a changed main record answers STALE, and every key must name a validated record"
+              }
+            },
+            "required": [],
+            "description": "exactly one of propositionIds and propositions"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "validate.evidence"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "propositionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "minItems": 1,
+                "maxItems": 200,
+                "uniqueItems": true
+              },
+              "propositions": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 25,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "object"
+                },
+                "description": "inline records keyed by their id; read as data, never stored"
+              },
+              "expectedDigests": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 200,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "description": "main's digests the session read (for a correction, the digest it started from); a changed main record answers STALE, and every key must name a validated record"
+              }
+            },
+            "required": [],
+            "description": "exactly one of propositionIds and propositions"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "validate.proposition"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "propositionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "minItems": 1,
+                "maxItems": 200,
+                "uniqueItems": true
+              },
+              "propositions": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 25,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "object"
+                },
+                "description": "inline records keyed by their id; read as data, never stored"
+              },
+              "expectedDigests": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 200,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "description": "main's digests the session read (for a correction, the digest it started from); a changed main record answers STALE, and every key must name a validated record"
+              },
+              "checks": {
+                "type": "array",
+                "items": {
+                  "enum": ["schema", "evidence", "graph"]
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [],
+            "description": "exactly one of propositionIds and propositions"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "validate.branch"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "branch": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$",
+                "description": "a branch of this repository (not .., not the response or claims branch)"
+              },
+              "pullRequest": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000000,
+                "description": "a pull request; its head is validated"
+              },
+              "commit": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$",
+                "description": "the commit the session expects; another tip answers STALE (BRANCH_MOVED)"
+              },
+              "checks": {
+                "type": "array",
+                "items": {
+                  "enum": ["schema", "evidence", "graph", "results", "history"]
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              },
+              "expectedDigests": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 200,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "description": "main's digests the session read (for a correction, the digest it started from); a changed main record answers STALE, and every key must name a validated record"
+              }
+            },
+            "required": [],
+            "description": "exactly one of branch and pullRequest"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "validate.history"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "branch": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$",
+                "description": "a branch of this repository (not .., not the response or claims branch)"
+              },
+              "pullRequest": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000000,
+                "description": "a pull request; its head is validated"
+              },
+              "commit": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$",
+                "description": "the commit the session expects; another tip answers STALE (BRANCH_MOVED)"
+              },
+              "propositions": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 25,
+                "propertyNames": {
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "additionalProperties": {
+                  "type": "object"
+                },
+                "description": "inline records keyed by their id; read as data, never stored"
+              }
+            },
+            "required": [],
+            "description": "either propositions alone, or exactly one of branch and pullRequest"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "quality.report"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asOf": {
+                "type": "string",
+                "format": "date"
+              },
+              "validateEvidence": {
+                "type": "boolean"
+              },
+              "temporalCandidatesOnly": {
+                "type": "boolean"
+              }
+            },
+            "required": ["asOf"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "source.coverage"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asOf": {
+                "type": "string",
+                "format": "date"
+              },
+              "validateEvidence": {
+                "type": "boolean"
+              }
+            },
+            "required": ["asOf"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "retrieval.query"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asOf": {
+                "type": "string",
+                "format": "date"
+              },
+              "domain": {
+                "type": "string",
+                "pattern": "^[a-z][a-z-]{1,40}$"
+              },
+              "modes": {
+                "type": "array",
+                "items": {
+                  "enum": ["ACTIONABLE", "CONTEXTUAL", "HISTORICAL", "RESTRICTED", "EXCLUDED"]
+                },
+                "minItems": 1,
+                "maxItems": 5,
+                "uniqueItems": true
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "actor": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "authority": {
+                "type": "string",
+                "pattern": "^[A-Z_]{2,40}$"
+              },
+              "jurisdiction": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "priorities": {
+                "type": "array",
+                "items": {
+                  "pattern": "^(P[0-3]|UNKNOWN)$"
+                },
+                "minItems": 1,
+                "maxItems": 5,
+                "uniqueItems": true
+              },
+              "registerIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "maxItems": 25,
+                "uniqueItems": true
+              },
+              "sourceId": {
+                "type": "string"
+              },
+              "where": {
+                "type": "object",
+                "maxProperties": 10,
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[A-Z_]{2,40}$"
+                }
+              },
+              "propositionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^lk-"
+                },
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              },
+              "navigate": {
+                "type": "string",
+                "pattern": "^lk-"
+              },
+              "counts": {
+                "type": "boolean"
+              },
+              "full": {
+                "type": "boolean"
+              }
+            },
+            "required": ["asOf"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "executor.report"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "hours": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 168
+              },
+              "sampleLimit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              }
+            },
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "source.acquire"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]{1,160}$"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              }
+            },
+            "required": ["sourceIds"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "source.acquire.status"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "acquisitionRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              }
+            },
+            "required": ["acquisitionRequestId"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "source.candidate.read"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "acquisitionRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "sourceId": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{1,160}$"
+              }
+            },
+            "required": ["acquisitionRequestId", "sourceId"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "repair.prepare"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "assessmentIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^qa-[a-f0-9]{64}$"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              }
+            },
+            "required": ["assessmentIds"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "repair.verify"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "proposalRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "assessmentId": {
+                "type": "string",
+                "pattern": "^qa-[a-f0-9]{64}$"
+              },
+              "verificationSubmissionId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              }
+            },
+            "required": ["proposalRequestId", "assessmentId", "verificationSubmissionId"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "reconciliation.define"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "targets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "propositionId": {
+                      "type": "string",
+                      "pattern": "^lk-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                    },
+                    "phase": {
+                      "enum": ["INITIAL_REVIEW", "FINAL_REVIEW"]
+                    }
+                  },
+                  "required": ["propositionId", "phase"]
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              }
+            },
+            "required": ["targets"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "reconciliation.evidence"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "passages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "passageId": {
+                      "type": "string",
+                      "pattern": "^p-[a-f0-9]{24}$"
+                    },
+                    "provision": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": ["passageId", "provision"]
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              }
+            },
+            "required": ["passages"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "submit.reconciliation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "packageId": {
+                "type": "string",
+                "pattern": "^lp-[a-f0-9]{24}$"
+              },
+              "fence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "records": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true,
+                "description": "Reviewer-authored records following history-reconciliation-protocol.md; validated by the Factory"
+              }
+            },
+            "required": ["packageId", "fence", "records"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "submit.repair"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "verificationRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              }
+            },
+            "required": ["verificationRequestId"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "repair.report"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "freshnessLimit": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
           }
         }
       }

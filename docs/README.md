@@ -1,4 +1,6 @@
 # Documentation index
+
+For agent startup, use the compact [tier-one task context router](agent-context.md) and [global instructions](../AGENTS.md). This directory is tier-two reference material; select the relevant detail pages rather than reading every linked document. [Detailed agent policy](agent-guidance.md).
 > [Authenticated shared demo — accepted target and delivery plan](implementation-plan.md#ticket-demo-auth) · [Architecture decision](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).
 
 
@@ -16,7 +18,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Belgian contract sources (BE1 manifest) | [docs/belgium-sources.md](belgium-sources.md) |
 | Legal sources for the top complaints, with a download script | [docs/legal-sources.md](legal-sources.md) |
 | Legal knowledge navigation by source, topic, article and paragraph | [docs/legal-knowledge/README.md](legal-knowledge/README.md) |
-| Belgian legal knowledge scope, quality dimensions and rejection remediation (LR7-A/B validated; further phases planned) | [ADR 0061](adr/0061-belgian-legal-knowledge-quality.md) · [LR7 implementation contract](legal-knowledge/review/quality-dimensions.md) · [Assessment tooling and execution](legal-knowledge/review/lr7-b-quality-assessments.md) |
+| Belgian legal knowledge scope, quality dimensions and rejection remediation (LR7-A/B validated; LR7-E retrieval implemented; further phases planned) | [ADR 0061](adr/0061-belgian-legal-knowledge-quality.md) · [LR7 implementation contract](legal-knowledge/review/quality-dimensions.md) · [Assessment tooling and execution](legal-knowledge/review/lr7-b-quality-assessments.md) · [Retrieval modes](legal-knowledge/review/lr7-e-retrieval.md) |
+| Custom merge queue (personal GitHub account) | [Merge queue](merge-queue.md) |
+| CI routing of dispatched runs and recovery from infrastructure failures | [ADR 0062](adr/0062-ci-routing-and-infrastructure-recovery.md) · [CI/CD](deployment.md#cicd) · [Merge queue](merge-queue.md#ci-failures-and-recovery) |
 | Running the legal review factory through GitHub Actions (for sessions with only GitHub access) | [docs/legal-knowledge/review/remote-execution.md](legal-knowledge/review/remote-execution.md) |
 | Independent QA stabilization audit (29 corrected propositions) | [QA audit, 11 December 2026](qa-stabilization-audit-2026-12-11.md) |
 | Construction dispute prevention and management (proposed) | [docs/construction-disputes.md](construction-disputes.md) |
@@ -79,16 +83,23 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Expense receipts decision | [docs/adr/0037-expense-receipts.md](adr/0037-expense-receipts.md) |
 | Counterparty withholding checks decision | [docs/adr/0041-counterparty-withholding-checks.md](adr/0041-counterparty-withholding-checks.md) |
 | Advice before a payment decision | [docs/adr/0053-advice-before-a-payment.md](adr/0053-advice-before-a-payment.md) |
+| Working hours from the work rules decision | [docs/adr/0063-work-rules-hours-in-planning.md](adr/0063-work-rules-hours-in-planning.md) |
+| Itemised quotations decision | [docs/adr/0067-itemised-quotations.md](adr/0067-itemised-quotations.md) |
+| Invoices decision | [docs/adr/0068-invoices.md](adr/0068-invoices.md) |
 | Declaration of works rule decision | [docs/adr/0042-declaration-of-works-rule.md](adr/0042-declaration-of-works-rule.md) |
 | Catena adapter decision | [docs/adr/0043-catena-adapter.md](adr/0043-catena-adapter.md) |
 | Working-time advice decision | [docs/adr/0044-working-time-advice.md](adr/0044-working-time-advice.md) |
 | Company choices decision | [docs/adr/0045-company-choices.md](adr/0045-company-choices.md) |
 | Joint committee per staff group decision | [docs/adr/0050-joint-committee-per-staff-group.md](adr/0050-joint-committee-per-staff-group.md) |
+| Economic unemployment in PC 124 decision (proposed) | [docs/adr/0064-economic-unemployment-pc124.md](adr/0064-economic-unemployment-pc124.md) |
+| Ground works and utility plans decision | [docs/adr/0066-ground-works-and-utility-plans.md](adr/0066-ground-works-and-utility-plans.md) |
+| Ground works plans note and Walloon notice decision (accepted, built) | [docs/adr/0069-ground-works-gap-and-walloon-notice.md](adr/0069-ground-works-gap-and-walloon-notice.md) |
 | Site diary decision | [docs/adr/0051-site-diary.md](adr/0051-site-diary.md) |
 | Permit reminders by e-mail decision | [docs/adr/0052-permit-reminders-by-email.md](adr/0052-permit-reminders-by-email.md) |
 | Another company's crew decision | [docs/adr/0047-another-companys-crew.md](adr/0047-another-companys-crew.md) |
 | Crews abroad decision | [docs/adr/0048-crews-abroad.md](adr/0048-crews-abroad.md) |
 | Vehicle papers decision | [docs/adr/0049-vehicle-papers.md](adr/0049-vehicle-papers.md) |
+| Welcome record and workstation sheet decision | [docs/adr/0065-welcome-record.md](adr/0065-welcome-record.md) |
 | Prior notice and safety coordination decision | [docs/adr/0046-site-coordination.md](adr/0046-site-coordination.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |

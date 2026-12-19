@@ -1,0 +1,294 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-98e866ffd614cb75f70b5ca4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-016-20261213-1923"
+  },
+  "baseCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+  "startedAt": "2026-12-14T08:21:00Z",
+  "completedAt": "2026-12-14T08:23:12Z",
+  "assigned": [
+    "lk-5cb88882-2df7-42b3-8e1d-ce7047ed7bcc",
+    "lk-69294932-5eaf-4ad2-b546-d8161edcc3d7",
+    "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+    "lk-a8083196-fa39-4ddb-96a2-7539c692c2e4",
+    "lk-b374a34a-3ba2-4bf5-a129-8ead02d482bb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5cb88882-2df7-42b3-8e1d-ce7047ed7bcc",
+      "inputSha256": "eaf7884f69414750cd9d2c5a39ce3489465b079c6fcdef39d9baa194acb9a214",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Actor is owner/user but action describes OVAM's discretionary power. The obligation of the owner/user is conditional on an OVAM order; §3 also restricts access to parts or dependencies of dwellings to prior written judicial authorization.",
+          "proposedCorrection": "Express the owner/user's obligation to admit designated persons when ordered under §1; limit scope, explicitly address §3 or link a separate restriction; cross-reference arts. 156–157 and 172 consequences separately.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-838e7792a7b6dce379f67010",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef0051f0d7b850823cc265a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46c98ec1337abdfae22706c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9c803f27d5726fe378b9f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3e0cb660bbb4244bdd9bebc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914542e12ac3518b63b9c837",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and complete amending-instrument history not independently checked; current Codex and archived target provisions consulted.",
+        "Not every linked contextual provision or applicable administrative implementation was exhaustively read; no final PASS attestation."
+      ],
+      "notes": "Relevant for construction companies that own or use land subject to ordered investigations/remediation; not every contractor has this status."
+    },
+    {
+      "propositionId": "lk-69294932-5eaf-4ad2-b546-d8161edcc3d7",
+      "inputSha256": "8983c38f25d31e125baf09394981f28485d2764107ad51f5469d55352bd904c9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Action refers to §1 without stating its 90-day period after closure; the record has empty timing despite a concrete deadline, and does not address Art. 4 deadline calculation.",
+          "proposedCorrection": "Add §1 as evidence, encode the 90-day closure trigger and Art. 4 end-day extension; retain report deadline at latest the notification date.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 122 §3 authorizes implementing rules; VLAREBO art. 151 specifies letter notification and minimum form details, including proof of mandate if someone other than operator notifies. The record omits that procedure.",
+          "proposedCorrection": "Add or link the current VLAREBO art. 151 notification procedure and distinguish reuse of existing investigation from an unconditional new-investigation requirement; preserve §3 admissibility conditions.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d02055c93e3680c213b808b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e033ae280449003aa490cc21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f837685556155237967b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aeb9447882a808f53b660a05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-987cf6eaa684f45738283d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd1102e1ecc5e06279335e0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and complete amending-instrument history not independently checked; current Codex and archived target provisions consulted.",
+        "Not every linked contextual provision or applicable administrative implementation was exhaustively read; no final PASS attestation."
+      ],
+      "notes": "Read archived art. 122 and VLAREBO 151/152 with current consolidated Codex corroboration. Relevant when construction operator actually closes a listed risk installation."
+    },
+    {
+      "propositionId": "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+      "inputSha256": "a90b5ef5b92e3d8b8ba5468346325b93a4a35b53e743bc21eb64aed89e72f869",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 30 identifies the triggering risk installations but VLAREBO art. 64 §1 permits use of qualifying existing exploratory investigations for transfers under arts. 29,30,102, subject to mandatory new-study overrides. Current claim can be read as requiring a new study each time.",
+          "proposedCorrection": "Clarify the covered co-ownership categories and distinguish the investigation requirement from requirement for a new investigation; add art. 64 §1 evidence and its conditions/overrides or link a verified separate record.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c94da8cc001eb7a90ac2eec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cc6f670adecf049a59f2ce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92dd74a43c0e9dfe587778da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a4a912de91de26c4547b4e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b82063272e8429464dca946",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and complete amending-instrument history not independently checked; current Codex and archived target provisions consulted.",
+        "Not every linked contextual provision or applicable administrative implementation was exhaustively read; no final PASS attestation."
+      ],
+      "notes": "Art. 30 own trigger and cost allocation match archived wording; verified VLAREBO 64 version 1520649 and consolidated Codex 1016744. Relevant to developers/transferors of private units, not all construction contractors."
+    },
+    {
+      "propositionId": "lk-a8083196-fa39-4ddb-96a2-7539c692c2e4",
+      "inputSha256": "21c75e1c959cab85fb4cd59645efd5e0bf541c582d4402590b5ad06ff1547747",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The action includes the threshold exception but omits the approved management-plan exemption and applies separate heritage authorization without accounting for the integrated permit route. Art. 6.4.4 §§1–3 and implementing arts. 6.2.2 and 6.3.1 govern this distinction.",
+          "proposedCorrection": "Add evidence from the decree art. 6.4.4 and implementing arts. 6.2.2 and 6.3.1; distinguish independent authorization from integrated advice/permit and explicit plan exemptions. Keep both thresholds conjunctive.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c82bf749c3857115034677b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17d70a887ea9bba5ba202708",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100455ed9a8bc7a3a0d9da3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-491309badacaa5cd956c6351",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49750c41df18e486690dea3e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and complete amending-instrument history not independently checked; current Codex and archived target provisions consulted.",
+        "Not every linked contextual provision or applicable administrative implementation was exhaustively read; no final PASS attestation."
+      ],
+      "notes": "Both 6 m² and 4 m conditions correctly read. Verified consolidated Codex 1024695 and 1023317; directly relevant to protected-landscape construction. Below thresholds is not universal permission."
+    },
+    {
+      "propositionId": "lk-b374a34a-3ba2-4bf5-a129-8ead02d482bb",
+      "inputSha256": "9295fd533e4fe299ce5b7c0f42a7f9bd05820cf1f2071cc14f9668dfa2a95902",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The first two sentences of art. 52 are correctly represented. The record's evidence continues into an uncompleted sentence about individual derogations; the distinct derogation power and both cumulative safeguards are not represented or linked.",
+          "proposedCorrection": "Narrow e1 to the two sentences supporting the current claim. Check existing corpus for a separate atomic derogation proposition (motivated request, good local planning, equivalent protection) and link or propose only if missing. Note art. 59 applies arts. 52–53 correspondingly.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e1411dcfa159f0f3fa3787e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8e0db3894f0024564431aae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and complete amending-instrument history not independently checked; current Codex and archived target provisions consulted.",
+        "Not every linked contextual provision or applicable administrative implementation was exhaustively read; no final PASS attestation."
+      ],
+      "notes": "Narrow claim legally supported; MINOR documentation/coverage issue, not a conclusion that OVAM cannot grant derogations. No PASS attestation pending full review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0c5592085995272b0d6a09617e57d096a9cf1884",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 19.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0c5592085995272b0d6a09617e57d096a9cf1884",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.2
+    }
+  ]
+}

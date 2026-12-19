@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-cd685ab2-5f42-4fa2-998b-8e717b402d80",
+  "kind": "deadline",
+  "title": "Walloon gas connection regulation for 250 m³(n)/h or more (CWaPE-approved 26 March 2015), IX.c, third paragraph (operator conditions binding as contract terms, not law): any invoice of the distribution system operator (GRD) other than the connection invoice must be paid within 15 days of its receipt, the GRD's bank account having to be credited in euro within that period",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b",
+      "passageId": "p-3b2d2205c4e52071a09cedae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Toute facture du GRD autre que celle concernant le raccordement doit être payée dans les 15 jours à dater de la\n27 date de sa réception."
+    },
+    {
+      "id": "e2",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b",
+      "passageId": "p-3b2d2205c4e52071a09cedae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dans ce délai, le compte bancaire du gestionnaire du réseau doit être crédité en Euro."
+    },
+    {
+      "id": "e3",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b",
+      "passageId": "p-41c35e49509a1e5c2b471484",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Capacité de raccordement\négale ou supérieure à 250 m³(n)/h"
+    },
+    {
+      "id": "e4",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b",
+      "passageId": "p-41c35e49509a1e5c2b471484",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Document tel qu’approuvé par le comité de direction de la CWaPE le 26 mars 2015"
+    },
+    {
+      "id": "e5",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-ab2d32e84f6bf84734e08278",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les conditions générales de raccordement sont applicables à tout raccordement, sauf mention contraire expressément convenue et justifiée dans le contrat de raccordement."
+    },
+    {
+      "id": "e6",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-9b68db606f337ddac5db0f80",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le contrat de raccordement est toujours d'application lorsque la capacité souscrite est supérieure ou égale à 250 m³(n) par heure."
+    }
+  ],
+  "actor": {
+    "text": "The network user (URD), as addressee of the GRD's invoices.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Pays any GRD invoice other than the connection invoice so that the GRD's bank account is credited in euro within 15 days of receipt of the invoice.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Connections with a capacity of 250 m³(n)/h or more under the regulation approved on 26 March 2015; it binds as general connection conditions, which apply to every connection unless the connection contract expressly and justifiably provides otherwise (R.T. Gaz art. 87); a connection contract always applies from 250 m³(n)/h (art. 90, § 1).",
+      "evidenceIds": ["e3", "e4", "e5", "e6"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The connection contract may expressly and justifiably provide otherwise (R.T. Gaz art. 87), for example an ORES or RESA connection contract.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "15 days from the date the invoice is received; the payment must be credited to the GRD's account within that period.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Successor of lk-38fe9518 (passages p-258e6d52…, p-3b2d2205…). Source: the model connection regulation for gas distribution connections with a capacity of 250 m³(n)/h or more ('Règlement de raccordement Gaz Ind'), as approved by the CWaPE management committee on 26 March 2015 (archived PDF, SHA-256 4a7b8d7d…). These are operator conditions that bind the network user (URD) as contract terms, not legislation: the general connection conditions apply to every connection unless the connection contract expressly and justifiably provides otherwise (R.T. Gaz art. 87), a connection contract always applies from 250 m³(n)/h (art. 90, § 1), and the regulation itself says the R.T. Gaz prevails in case of conflict. The CWaPE register page (guidance, see lk-d61a6a00) lists this 2015 regulation as the latest approved version for all distribution operators; the ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m³(n)/h or more were not archived and may set other terms.",
+    "The R.T. Gaz (Walloon government decree of 12 July 2007) is archived as walloon-gas-distribution-technical-regulation-2007 (Wallex web text, French); whether it includes all later amendments was not verified, and the Walloon gas market decree of 19 December 2002 on which it rests was not archived. Transitional rules for existing situations: art. 99, § 1 lets a URD installation dating from before 1 December 2004 that does not meet the R.T. Gaz be used as it is if it poses no safety problem and does not actually harm the GRD's or another URD's installations or supply, and art. 101 keeps conventions concluded before the R.T. Gaz in force pending new connection contracts insofar as their incompatibility does not endanger network safety or continuity (passages p-f4a1d964…, p-263c0b51…, not quoted here).",
+    "Late payment makes interest under the Act of 2 August 2002 on late payment in commercial transactions due without formal notice, with recovery costs (IX.d, passage p-876aba77…, not quoted); that Act was not re-read for this record.",
+    "A contractor acting as the customer's agent ('mandataire') for the connection request should plan the connection date with these payment terms in mind; Flie could show a payment as a precondition the office confirms, not as a fact it checks.",
+    "LR5 improvement 2026-12-16: new successor of lk-38fe9518, split after the blind reviews run-lr5-opus-w22-b78f-a and -b; the 15-day payment term for other GRD invoices (IX.c, third paragraph) is separated, with the requirement that the account be credited within the period.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+  ],
+  "authorityType": "TECHNICAL_SPEC",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-38fe9518-10ba-466c-872f-969110afb1d0",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: 15-day payment term for other GRD invoices (IX.c, third paragraph)."
+    }
+  ],
+  "review": null
+}

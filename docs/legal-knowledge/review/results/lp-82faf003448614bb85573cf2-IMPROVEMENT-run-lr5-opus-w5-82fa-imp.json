@@ -1,0 +1,787 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-82faf003448614bb85573cf2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-82fa-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "adb144f248da13cf8b5970de0aa17e5bb67ddb57",
+  "startedAt": "2026-12-15T21:22:35Z",
+  "completedAt": "2026-12-15T21:30:41Z",
+  "assigned": [
+    "lk-1dc8a4c9-dc89-48ce-8f39-e095733cd52e",
+    "lk-e71d8c46-fb83-4d27-a029-e9bc6920b6d7",
+    "lk-63a50c8e-cc4d-4c27-b668-1915feb58224",
+    "lk-683792ff-44cf-446d-baca-24f1f24535e7",
+    "lk-87a74bb6-197e-4bcd-8fe9-293c62f06fd1",
+    "lk-62a7f441-f130-46d8-b255-b67d4586673e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1dc8a4c9-dc89-48ce-8f39-e095733cd52e",
+      "inputSha256": "9178c371a5b934d8ad8fef199c5f8cbbb013d035c39d872520be7608092128af",
+      "outputSha256": "844dbc2d9b5edd610d119ad9f12e3014a9d62f047cb8ae630bafd3fa3bcc912b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] Art. 9, § 1 of the ordinance is only available subject to the cumulative conditions of art. 9, § 4 (the owner and/or manager of the area makes sure the applicator uses pesticides only when non-chemical methods prove ineffective, holds at least a P2 phytolicence, follows integrated pest management and prefers non-chemical methods, uses suitable, well-adjusted drift-limiting equipment, follows the label, respects the art. 8, § 2 buffer zones and takes all other suitable measures), supplemented by art. 5 of the Brussels Government decree of 6 June 2024 (brussels-plant-protection-low-risk-decree-2024-06-06, in force 27 July 2024): prior notice by e-mail to Leefmilieu Brussel at least 2 working days before the planned use, stating the date, the enterprise number of the applying company, the art. 9, § 1 reason and the product name. Art. 10 (closure, demarcation and posting at least 24 hours before treatment of places visited by the public) also applies to every art. 9, § 1 use. The exception as written lists only the art. 9, § 1 conditions, so it reads broader than the binding text; lk-7628c901-a4fc-45d2-9b44-5be09e802fd4 already points to these conditions for the same derogation.",
+          "evidenceIds": ["e33", "e11", "e12", "e35", "e36", "e13"],
+          "proposedCorrection": "Add to the art. 9 exception: 'subject to the cumulative conditions of art. 9, § 4 and, since 27 July 2024, prior e-mail notice to Leefmilieu Brussel at least 2 working days before use (decree of 6 June 2024, art. 5); art. 10 closure and posting rules apply'. Cite p-530588b0b53446604caf5345 (§ 4), p-e02b8e1a163ac751fedb2a9c (art. 10) and the 2024 decree art. 5 passage, and link lk-85eaf370-389b-474a-8ec2-2b7c8c49e016 if it states the notice duty. Note that since 1 August 2025 the decree's art. 2 allows only low-risk products in the Region, with others only under art. 9, §§ 1 and 4.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against archived art. 9, § 4 (p-530588b0b53446604caf5345), art. 10 (p-e02b8e1a163ac751fedb2a9c), art. 11 (p-00b2259bb0e695f92572d6c4) and the decree of 6 June 2024, arts. 2 and 5 and its entry into force (p-a5c55e3ec9739a6bf12c034b, p-f8472ad5ad8e3b9464339b53, p-a92553b65c94b748fa7e75e3). The art. 9 exception now states the cumulative § 4 conditions, the 2024 prior e-mail notice (at least 2 working days, since 27 July 2024), the decree art. 2, § 2 low-risk rule, and the art. 10 access ban/24-hour posting and art. 11 three-year register attached to every art. 9, § 1 use; DEPENDS_ON lk-85eaf370 added and its digest bound.",
+          "resolutionEvidence": [
+            "e14",
+            "e38",
+            "e15",
+            "e39",
+            "e40",
+            "e41",
+            "e42",
+            "e43",
+            "e60",
+            "e61",
+            "e62",
+            "e63",
+            "e64",
+            "e65",
+            "e70",
+            "e71",
+            "e72",
+            "e73",
+            "p-530588b0b53446604caf5345",
+            "p-f8472ad5ad8e3b9464339b53"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] Art. 26 of the ordinance excludes art. 7 from the general entry into force on publication (21 June 2013): art. 7 enters into force on a date set by the Government and at the latest on 1 March 2014. The timing array is empty.",
+          "evidenceIds": ["e8", "e23", "e24"],
+          "proposedCorrection": "Add a timing entry: art. 7 in force on the date set by the Government, at the latest 1 March 2014 (art. 26, p-4299080add5173e6187c5818); the exact Government date was not verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added timing: art. 26 excludes art. 7 from entry into force on publication; art. 7 entered into force on the date set by the Government, at the latest 1 March 2014 (p-4299080add5173e6187c5818, p-3ced0e3f30a1d7375d8e15a5); exact Government date marked unverified.",
+          "resolutionEvidence": ["e74", "e75"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f3] Annex IV is archived in the same source (Art. N4) but its contents are not stated: part A school playgrounds and areas where pupils gather, childcare areas; part B children's playgrounds and areas laid out for eating and drinking; part C hospitals, private care institutions, health centres, rehabilitation centres, institutions for the elderly and for adults with a disability or serious illness. The limitation says Annex IV was not fully reviewed.",
+          "evidenceIds": ["e8", "e23", "e24"],
+          "proposedCorrection": "State the Annex IV part A, B and C places with a quote from the archived Art. N4 passage and drop 'Annex IV not fully reviewed'.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added a condition listing annex IV parts A to C quoted from the archived annex 4 (p-d029bb7f3bc369966b4fff5e, p-fc1c12800cab1386207daa4e); the 'Annex IV not fully reviewed' limitation was replaced.",
+          "resolutionEvidence": [
+            "e76",
+            "e77",
+            "e78",
+            "e79",
+            "e80",
+            "e81",
+            "e82",
+            "e83",
+            "e84",
+            "e85"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The art. 9, § 1 derogation is stated without its cumulative conditions in the same article and in a linked instrument: art. 9, § 4 makes the owner and/or manager of the treated area ensure that the applicator uses pesticides only when non-chemical methods prove ineffective, holds at least a P2 phytolicence, follows integrated pest management and prefers non-chemical methods, uses suitable, well-adjusted drift-limiting equipment, follows the label, respects the art. 8, § 2 buffer zones and takes all other appropriate measures; the Brussels Government decree of 6 June 2024 (in force 27 July 2024), art. 2, allows only low-risk plant protection products in the Region except under the conditions of art. 9, §§ 1 and 4 of the ordinance, and art. 5 adds prior e-mail notice of the exceptional application to Leefmilieu Brussel. Arts. 10 and 11 of the ordinance (public access ban and posting at least 24 hours before, register kept three years) also attach to every art. 9, § 1 use. Read as stated, the exception permits use that the binding texts do not permit.",
+          "evidenceIds": ["e33", "e11", "e12", "e13"],
+          "proposedCorrection": "Add the art. 9, § 4 conditions (cite p-530588b0b53446604caf5345) and the 2024 decree arts. 2 and 5 (brussels-plant-protection-low-risk-decree-2024-06-06) to the derogation, or state them briefly and link the existing exception record lk-85eaf370-389b-474a-8ec2-2b7c8c49e016 with its digest, as lk-7628c901 already does; mention that arts. 10 and 11 apply to derogated use.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against archived art. 9, § 4 (p-530588b0b53446604caf5345), art. 10 (p-e02b8e1a163ac751fedb2a9c), art. 11 (p-00b2259bb0e695f92572d6c4) and the decree of 6 June 2024, arts. 2 and 5 and its entry into force (p-a5c55e3ec9739a6bf12c034b, p-f8472ad5ad8e3b9464339b53, p-a92553b65c94b748fa7e75e3). The art. 9 exception now states the cumulative § 4 conditions, the 2024 prior e-mail notice (at least 2 working days, since 27 July 2024), the decree art. 2, § 2 low-risk rule, and the art. 10 access ban/24-hour posting and art. 11 three-year register attached to every art. 9, § 1 use; DEPENDS_ON lk-85eaf370 added and its digest bound.",
+          "resolutionEvidence": [
+            "e14",
+            "e38",
+            "e15",
+            "e39",
+            "e40",
+            "e41",
+            "e42",
+            "e43",
+            "e60",
+            "e61",
+            "e62",
+            "e63",
+            "e64",
+            "e65",
+            "e70",
+            "e71",
+            "e72",
+            "e73",
+            "p-530588b0b53446604caf5345",
+            "p-f8472ad5ad8e3b9464339b53"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] Art. 26 of the ordinance excludes art. 7 from entry into force on publication: art. 7 entered into force on a date set by the Government and at the latest on 1 March 2014. Timing is empty.",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 26 entry-into-force rule for art. 7 (cite passage p-4299080add5173e6187c5818).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as the other review's timing finding: art. 26 timing added with evidence.",
+          "resolutionEvidence": ["e74", "e75"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f3] Annex IV is in the archived ordinance (part A: school playgrounds and pupils' gathering areas, childcare areas; part B: children's playgrounds and areas for consuming food and drink open to the public; part C: hospitals, private care institutions, health and rehabilitation centres, care homes and institutions for disabled or seriously ill adults). The limitation says it was not reviewed, yet the prohibition cannot be applied without it.",
+          "evidenceIds": [],
+          "proposedCorrection": "Quote annex IV parts A to C as evidence and summarise them in the condition; drop 'Annex IV not fully reviewed' for this record.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Annex IV parts A to C added as a condition with quotes; stale limitation replaced.",
+          "resolutionEvidence": [
+            "e76",
+            "e77",
+            "e78",
+            "e79",
+            "e80",
+            "e81",
+            "e82",
+            "e83",
+            "e84",
+            "e85"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-85eaf370-389b-474a-8ec2-2b7c8c49e016": "66ae42dc3d55ede7013083b9c18195d8566aca8019491915aff5c6e051a828c6"
+      },
+      "unreadSources": [],
+      "notes": "Art. 9 derogation completed with § 4, 2024 decree arts. 2 and 5, arts. 10 and 11; annex IV places and art. 26 timing of art. 7 added."
+    },
+    {
+      "propositionId": "lk-e71d8c46-fb83-4d27-a029-e9bc6920b6d7",
+      "inputSha256": "725765ba9b61e205c7708d59e580c28b9ff39aa355ace9bcd5755ffbbce60c3c",
+      "outputSha256": "d6abe0e1b57547c140242a43100e882ae01c472205a2a03377dcf61d63999aae",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] Art. 9, § 1 of the ordinance is only available subject to the cumulative conditions of art. 9, § 4 (the owner and/or manager of the area makes sure the applicator uses pesticides only when non-chemical methods prove ineffective, holds at least a P2 phytolicence, follows integrated pest management and prefers non-chemical methods, uses suitable, well-adjusted drift-limiting equipment, follows the label, respects the art. 8, § 2 buffer zones and takes all other suitable measures), supplemented by art. 5 of the Brussels Government decree of 6 June 2024 (brussels-plant-protection-low-risk-decree-2024-06-06, in force 27 July 2024): prior notice by e-mail to Leefmilieu Brussel at least 2 working days before the planned use, stating the date, the enterprise number of the applying company, the art. 9, § 1 reason and the product name. Art. 10 (closure, demarcation and posting at least 24 hours before treatment of places visited by the public) also applies to every art. 9, § 1 use. The exception as written lists only the art. 9, § 1 conditions, so it reads broader than the binding text; lk-7628c901-a4fc-45d2-9b44-5be09e802fd4 already points to these conditions for the same derogation.",
+          "evidenceIds": ["e33", "e11", "e12", "e35", "e36", "e13"],
+          "proposedCorrection": "Add to the art. 9 exception: 'subject to the cumulative conditions of art. 9, § 4 and, since 27 July 2024, prior e-mail notice to Leefmilieu Brussel at least 2 working days before use (decree of 6 June 2024, art. 5); art. 10 closure and posting rules apply'. Cite p-530588b0b53446604caf5345 (§ 4), p-e02b8e1a163ac751fedb2a9c (art. 10) and the 2024 decree art. 5 passage, and link lk-85eaf370-389b-474a-8ec2-2b7c8c49e016 if it states the notice duty. Note that since 1 August 2025 the decree's art. 2 allows only low-risk products in the Region, with others only under art. 9, §§ 1 and 4.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against archived art. 9, § 4 (p-530588b0b53446604caf5345), art. 10 (p-e02b8e1a163ac751fedb2a9c), art. 11 (p-00b2259bb0e695f92572d6c4) and the decree of 6 June 2024, arts. 2 and 5 and its entry into force (p-a5c55e3ec9739a6bf12c034b, p-f8472ad5ad8e3b9464339b53, p-a92553b65c94b748fa7e75e3). The art. 9 exception now states the cumulative § 4 conditions, the 2024 prior e-mail notice (at least 2 working days, since 27 July 2024), the decree art. 2, § 2 low-risk rule, and the art. 10 access ban/24-hour posting and art. 11 three-year register attached to every art. 9, § 1 use; DEPENDS_ON lk-85eaf370 added and its digest bound.",
+          "resolutionEvidence": [
+            "e14",
+            "e38",
+            "e15",
+            "e39",
+            "e40",
+            "e41",
+            "e42",
+            "e43",
+            "e60",
+            "e61",
+            "e62",
+            "e63",
+            "e64",
+            "e65",
+            "e70",
+            "e71",
+            "e72",
+            "e73",
+            "p-530588b0b53446604caf5345",
+            "p-f8472ad5ad8e3b9464339b53"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The art. 9, § 1 derogation is stated without its cumulative conditions in the same article and in a linked instrument: art. 9, § 4 makes the owner and/or manager of the treated area ensure that the applicator uses pesticides only when non-chemical methods prove ineffective, holds at least a P2 phytolicence, follows integrated pest management and prefers non-chemical methods, uses suitable, well-adjusted drift-limiting equipment, follows the label, respects the art. 8, § 2 buffer zones and takes all other appropriate measures; the Brussels Government decree of 6 June 2024 (in force 27 July 2024), art. 2, allows only low-risk plant protection products in the Region except under the conditions of art. 9, §§ 1 and 4 of the ordinance, and art. 5 adds prior e-mail notice of the exceptional application to Leefmilieu Brussel. Arts. 10 and 11 of the ordinance (public access ban and posting at least 24 hours before, register kept three years) also attach to every art. 9, § 1 use. Read as stated, the exception permits use that the binding texts do not permit.",
+          "evidenceIds": ["e33", "e11", "e12", "e13"],
+          "proposedCorrection": "Add the art. 9, § 4 conditions (cite p-530588b0b53446604caf5345) and the 2024 decree arts. 2 and 5 (brussels-plant-protection-low-risk-decree-2024-06-06) to the derogation, or state them briefly and link the existing exception record lk-85eaf370-389b-474a-8ec2-2b7c8c49e016 with its digest, as lk-7628c901 already does; mention that arts. 10 and 11 apply to derogated use.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against archived art. 9, § 4 (p-530588b0b53446604caf5345), art. 10 (p-e02b8e1a163ac751fedb2a9c), art. 11 (p-00b2259bb0e695f92572d6c4) and the decree of 6 June 2024, arts. 2 and 5 and its entry into force (p-a5c55e3ec9739a6bf12c034b, p-f8472ad5ad8e3b9464339b53, p-a92553b65c94b748fa7e75e3). The art. 9 exception now states the cumulative § 4 conditions, the 2024 prior e-mail notice (at least 2 working days, since 27 July 2024), the decree art. 2, § 2 low-risk rule, and the art. 10 access ban/24-hour posting and art. 11 three-year register attached to every art. 9, § 1 use; DEPENDS_ON lk-85eaf370 added and its digest bound.",
+          "resolutionEvidence": [
+            "e14",
+            "e38",
+            "e15",
+            "e39",
+            "e40",
+            "e41",
+            "e42",
+            "e43",
+            "e60",
+            "e61",
+            "e62",
+            "e63",
+            "e64",
+            "e65",
+            "e70",
+            "e71",
+            "e72",
+            "e73",
+            "p-530588b0b53446604caf5345",
+            "p-f8472ad5ad8e3b9464339b53"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-85eaf370-389b-474a-8ec2-2b7c8c49e016": "66ae42dc3d55ede7013083b9c18195d8566aca8019491915aff5c6e051a828c6"
+      },
+      "unreadSources": [
+        "Brussels Government decree of 19 September 2002 delimiting the groundwater protection zones",
+        "Brussels Government decree of 23 November 2017 (NUMAC 2017031729) adding areas under art. 8",
+        "Brussels Government decree of 23 November 2017 on pesticide bans in zones with risks for the aquatic environment (NUMAC 2017031729)",
+        "Ordinance of 1 March 2012 on nature conservation, arts. 25, 26, 27, 32, 36, 38 and 47"
+      ],
+      "notes": "Art. 9 derogation for zones a) to c) completed with § 4, 2024 decree arts. 2 and 5, arts. 10 and 11."
+    },
+    {
+      "propositionId": "lk-63a50c8e-cc4d-4c27-b668-1915feb58224",
+      "inputSha256": "d97638cd326f0aaee8caf9e14ef133a18f9b5e29fdb5a3c7ddb1ac724943a690",
+      "outputSha256": "23a98d91d62356f4e42d758a3162c882902bf5d000105d020a6a30b669114881",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The scope condition uses the GPSR art. 3(1) consumer-product definition, but the operative scope of this Book IX duty is the Book IX definition in art. I.10 (cited passage p-dd329d209ce47abc3168075b): 1° 'product' is any tangible good supplied or made available to a user in a commercial activity or a service, and also any tangible good an employer puts into use or makes to be made available to a worker for his work, including installations, excluding antiques and goods needing repair if the supplier clearly says so; 12° 'user' is the consumer, the employer or the worker. The record leaves out this definition and its limitation even says not to infer Book IX coverage of worker-only products, which contradicts art. I.10, 1°. For a construction company (work equipment, installations) this changes whether the duty applies.",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Replace the GPSR condition by the Book IX scope: art. I.10, 1° (products incl. goods put into use by an employer for workers, and installations; antiques/repair-needed goods excluded if clearly stated) and 12° (user = consumer, employer or worker), with new evidence quotes from p-dd329d209ce47abc3168075b and p-ba3fe9634502f75f91ab8344. Move GPSR art. 3(1) to the limitations as the separate EU regime whose relation to Book IX (still transposing Directive 2001/95/EC) is unverified, and delete the sentence 'Do not infer ... automatic Book IX coverage of worker-only products'.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against archived art. I.10, 1° and 12° (p-dd329d209ce47abc3168075b, p-ba3fe9634502f75f91ab8344): Book IX's 'product' includes goods an employer puts into use or makes for its workers and installations, with the antiques/repair exclusion, and 'user' is the consumer, employer or worker. The GPSR art. 3(1) condition and its evidence were removed and replaced by these definitions; the 'worker-only products' caution was corrected and GPSR kept only as an unverified coexistence note in the limitations.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-dd329d209ce47abc3168075b"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The second condition uses the GPSR art. 3(1) consumer-product definition as the scope qualification of a Belgian Book IX duty, but Book IX has its own definition in the cited passage p-dd329d209ce47abc3168075b: art. I.10, 1° covers every tangible good supplied or made available to a user in a commercial activity or a service, and every tangible good an employer puts into use or makes for its workers, including installations (excluding antiques and goods needing repair if the user is told); 'user' means the consumer, the employer or the worker (I.10, 12°). The limitation 'Do not infer ... automatic Book IX coverage of worker-only products' contradicts I.10, 1°, which expressly covers worker-only work equipment. For a construction company (work equipment, installations) this changes applicability.",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Replace the GPSR condition by the Book IX scope: art. I.10, 1° product definition (with its exclusions) and I.10, 12° user, cited from p-dd329d209ce47abc3168075b; keep GPSR art. 2 and 3(1) only as an unresolved coexistence note for consumer products since 13 December 2024; delete or correct the 'worker-only products' caution.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against archived art. I.10, 1° and 12° (p-dd329d209ce47abc3168075b, p-ba3fe9634502f75f91ab8344): Book IX's 'product' includes goods an employer puts into use or makes for its workers and installations, with the antiques/repair exclusion, and 'user' is the consumer, employer or worker. The GPSR art. 3(1) condition and its evidence were removed and replaced by these definitions; the 'worker-only products' caution was corrected and GPSR kept only as an unverified coexistence note in the limitations.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-dd329d209ce47abc3168075b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b20ddfa76729baac29d8b7df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-079af55e27f611c7eedc1011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a477824d9305f5fd7385fb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19a2c80065603be6ebfb10e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-badc45cbcb7b8c73777959cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and French text of Book IX after 4 August 2026; any Belgian act aligning Book IX with Regulation (EU) 2023/988"
+      ],
+      "notes": "GPSR scope condition replaced by Book IX art. I.10, 1° and 12°."
+    },
+    {
+      "propositionId": "lk-683792ff-44cf-446d-baca-24f1f24535e7",
+      "inputSha256": "6e5b5ecdb3ca84289b07d05608acfa1bec28f7f183f46cddb785b5e6e8edbb5a",
+      "outputSha256": "9c2210762516d731716b3edb49940428f4f9631a2035ada4d1df1797e732514d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f1] The scope condition uses the GPSR art. 3(1) consumer-product definition, but the operative scope of this Book IX duty is the Book IX definition in art. I.10 (cited passage p-dd329d209ce47abc3168075b): 1° 'product' is any tangible good supplied or made available to a user in a commercial activity or a service, and also any tangible good an employer puts into use or makes to be made available to a worker for his work, including installations, excluding antiques and goods needing repair if the supplier clearly says so; 12° 'user' is the consumer, the employer or the worker. The record leaves out this definition and its limitation even says not to infer Book IX coverage of worker-only products, which contradicts art. I.10, 1°. For a construction company (work equipment, installations) this changes whether the duty applies.",
+          "evidenceIds": ["e1", "e2", "e9"],
+          "proposedCorrection": "Replace the GPSR condition by the Book IX scope: art. I.10, 1° (products incl. goods put into use by an employer for workers, and installations; antiques/repair-needed goods excluded if clearly stated) and 12° (user = consumer, employer or worker), with new evidence quotes from p-dd329d209ce47abc3168075b and p-ba3fe9634502f75f91ab8344. Move GPSR art. 3(1) to the limitations as the separate EU regime whose relation to Book IX (still transposing Directive 2001/95/EC) is unverified, and delete the sentence 'Do not infer ... automatic Book IX coverage of worker-only products'.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against archived art. I.10, 1° and 12° (p-dd329d209ce47abc3168075b, p-ba3fe9634502f75f91ab8344): Book IX's 'product' includes goods an employer puts into use or makes for its workers and installations, with the antiques/repair exclusion, and 'user' is the consumer, employer or worker. The GPSR art. 3(1) condition and its evidence were removed and replaced by these definitions; the 'worker-only products' caution was corrected and GPSR kept only as an unverified coexistence note in the limitations.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-dd329d209ce47abc3168075b"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The second condition uses the GPSR art. 3(1) consumer-product definition as the scope qualification of a Belgian Book IX duty, but Book IX has its own definition in the cited passage p-dd329d209ce47abc3168075b: art. I.10, 1° covers every tangible good supplied or made available to a user in a commercial activity or a service, and every tangible good an employer puts into use or makes for its workers, including installations (excluding antiques and goods needing repair if the user is told); 'user' means the consumer, the employer or the worker (I.10, 12°). The limitation 'Do not infer ... automatic Book IX coverage of worker-only products' contradicts I.10, 1°, which expressly covers worker-only work equipment. For a construction company (work equipment, installations) this changes applicability.",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Replace the GPSR condition by the Book IX scope: art. I.10, 1° product definition (with its exclusions) and I.10, 12° user, cited from p-dd329d209ce47abc3168075b; keep GPSR art. 2 and 3(1) only as an unresolved coexistence note for consumer products since 13 December 2024; delete or correct the 'worker-only products' caution.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against archived art. I.10, 1° and 12° (p-dd329d209ce47abc3168075b, p-ba3fe9634502f75f91ab8344): Book IX's 'product' includes goods an employer puts into use or makes for its workers and installations, with the antiques/repair exclusion, and 'user' is the consumer, employer or worker. The GPSR art. 3(1) condition and its evidence were removed and replaced by these definitions; the 'worker-only products' caution was corrected and GPSR kept only as an unverified coexistence note in the limitations.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-dd329d209ce47abc3168075b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b20ddfa76729baac29d8b7df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-079af55e27f611c7eedc1011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a477824d9305f5fd7385fb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19a2c80065603be6ebfb10e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-badc45cbcb7b8c73777959cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and French text of Book IX after 4 August 2026; any Belgian act aligning Book IX with Regulation (EU) 2023/988"
+      ],
+      "notes": "GPSR scope condition replaced by Book IX art. I.10, 1° and 12°."
+    },
+    {
+      "propositionId": "lk-87a74bb6-197e-4bcd-8fe9-293c62f06fd1",
+      "inputSha256": "4140b41be6cf7b064551e9e69c16021a55466c03578b0781e64c200092cc5775",
+      "outputSha256": "90287f7ce91addd94ced4c4ced1390bc1a14d1f52ccaf1ab65967e8cac61c246",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The scope condition uses the GPSR art. 3(1) consumer-product definition, but the operative scope of this Book IX duty is the Book IX definition in art. I.10 (cited passage p-dd329d209ce47abc3168075b): 1° 'product' is any tangible good supplied or made available to a user in a commercial activity or a service, and also any tangible good an employer puts into use or makes to be made available to a worker for his work, including installations, excluding antiques and goods needing repair if the supplier clearly says so; 12° 'user' is the consumer, the employer or the worker. The record leaves out this definition and its limitation even says not to infer Book IX coverage of worker-only products, which contradicts art. I.10, 1°. For a construction company (work equipment, installations) this changes whether the duty applies.",
+          "evidenceIds": ["e1", "e2", "e10"],
+          "proposedCorrection": "Replace the GPSR condition by the Book IX scope: art. I.10, 1° (products incl. goods put into use by an employer for workers, and installations; antiques/repair-needed goods excluded if clearly stated) and 12° (user = consumer, employer or worker), with new evidence quotes from p-dd329d209ce47abc3168075b and p-ba3fe9634502f75f91ab8344. Move GPSR art. 3(1) to the limitations as the separate EU regime whose relation to Book IX (still transposing Directive 2001/95/EC) is unverified, and delete the sentence 'Do not infer ... automatic Book IX coverage of worker-only products'.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against archived art. I.10, 1° and 12° (p-dd329d209ce47abc3168075b, p-ba3fe9634502f75f91ab8344): Book IX's 'product' includes goods an employer puts into use or makes for its workers and installations, with the antiques/repair exclusion, and 'user' is the consumer, employer or worker. The GPSR art. 3(1) condition and its evidence were removed and replaced by these definitions; the 'worker-only products' caution was corrected and GPSR kept only as an unverified coexistence note in the limitations.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-dd329d209ce47abc3168075b"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The second condition uses the GPSR art. 3(1) consumer-product definition as the scope qualification of a Belgian Book IX duty, but Book IX has its own definition in the cited passage p-dd329d209ce47abc3168075b: art. I.10, 1° covers every tangible good supplied or made available to a user in a commercial activity or a service, and every tangible good an employer puts into use or makes for its workers, including installations (excluding antiques and goods needing repair if the user is told); 'user' means the consumer, the employer or the worker (I.10, 12°). The limitation 'Do not infer ... automatic Book IX coverage of worker-only products' contradicts I.10, 1°, which expressly covers worker-only work equipment. For a construction company (work equipment, installations) this changes applicability.",
+          "evidenceIds": ["e1", "e10"],
+          "proposedCorrection": "Replace the GPSR condition by the Book IX scope: art. I.10, 1° product definition (with its exclusions) and I.10, 12° user, cited from p-dd329d209ce47abc3168075b; keep GPSR art. 2 and 3(1) only as an unresolved coexistence note for consumer products since 13 December 2024; delete or correct the 'worker-only products' caution.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against archived art. I.10, 1° and 12° (p-dd329d209ce47abc3168075b, p-ba3fe9634502f75f91ab8344): Book IX's 'product' includes goods an employer puts into use or makes for its workers and installations, with the antiques/repair exclusion, and 'user' is the consumer, employer or worker. The GPSR art. 3(1) condition and its evidence were removed and replaced by these definitions; the 'worker-only products' caution was corrected and GPSR kept only as an unverified coexistence note in the limitations.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-dd329d209ce47abc3168075b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b20ddfa76729baac29d8b7df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-079af55e27f611c7eedc1011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a477824d9305f5fd7385fb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19a2c80065603be6ebfb10e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-badc45cbcb7b8c73777959cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette and French text of Book IX after 4 August 2026; any Belgian act aligning Book IX with Regulation (EU) 2023/988"
+      ],
+      "notes": "GPSR scope condition replaced by Book IX art. I.10, 1° and 12°."
+    },
+    {
+      "propositionId": "lk-62a7f441-f130-46d8-b255-b67d4586673e",
+      "inputSha256": "3a3ebb9595ddd3b1f802c59016e0174dc6183378aeb0e585200b12658f63b183",
+      "outputSha256": "2418d094dc22554eaae267111fc5f9f50234b3f864d07ef7d39ddb594f8b231d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-50e87ee2-b7b0-4bbf-8de3-dc7314b57155",
+        "lk-23d3bf4f-f999-44a7-908f-6eab577b1162"
+      ],
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title and condition repeat the FAQ that the duty applies on every site whatever its location, nature or client, but the binding scope article of the royal decree (art. 2, § 2, archived in royal-decree-2001-01-25) excludes 1° drilling and extraction in the extractive industries and 2° the assembly of installations (production, transformation, transport and treatment installations), except utility works of § 1, 6° and works on foundations, concrete, masonry and load-bearing structures. (§ 2, 3°, a single contractor in the client's establishment, remains subject to section VI, which contains art. 50bis.) Art. 50bis, § 1 also applies only to works relating to the realisation of the construction. The limitation says arts. 2 and 3 were not read although they are archived; the FAQ's blanket statement is presented without the binding exclusions.",
+          "evidenceIds": ["e6", "e7", "e13", "e11"],
+          "proposedCorrection": "Qualify the title and condition: 'on every temporary or mobile site within art. 2, § 1, except the works excluded by art. 2, § 2, 1° and 2°, and for works relating to the realisation of the construction (art. 50bis, § 1)'; quote art. 2, § 2 (p-9cb2071bf41fe9e9ee327f83 or its neighbours) and mark the FAQ's 'location and nature do not matter' as guidance overridden by those exclusions; replace the limitation that arts. 2 and 3 were not read.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 2, § 2 (p-34cdaf24face9d2c58c859b6): 1° and 2° exclude the decree; for § 2, 3° section VI (arts. 44 to 51, incl. 50bis to 50septies) still applies. Both successors (lk-50e87ee2-b7b0-4bbf-8de3-dc7314b57155, lk-23d3bf4f-f999-44a7-908f-6eab577b1162) state the art. 2 scope with these exclusions; lk-23d3bf4f-f999-44a7-908f-6eab577b1162 marks the FAQ's 'location and kind of work do not matter' as guidance limited by them and by the art. 50bis, § 1 trigger; the 'arts. 2 and 3 not read' limitation is not carried over.",
+          "resolutionEvidence": [
+            "p-34cdaf24face9d2c58c859b6",
+            "p-9cb2071bf41fe9e9ee327f83",
+            "p-7c382cb9ff13a4bfe59dbd07",
+            "p-e5fae1dd03b7a050504d5ff7"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] Timing is empty although the decree sets it: art. 50bis, § 3 (training before the work starts where possible and in any case within one month of starting; periodic repetition unless knowledge is kept current), § 4 (risk information before employment on site), and art. 3 of the royal decree of 7 April 2023 (persons already working on sites on 15 April 2023 had to complete the training by 15 April 2024).",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Add the § 3 one-month rule and the 15 April 2024 transition with quotes, or link the existing propositions on art. 50bis (e.g. lk-79448326-cb1b-4a88-9693-aeafd60330cd) as dependencies.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-50e87ee2-b7b0-4bbf-8de3-dc7314b57155 timing states entry into force 15 April 2023 and the royal decree of 7 April 2023, art. 3 transition (15 April 2024); art. 50bis, § 3 (one month, repetition) is worded for workers and is owned by lk-79448326 and lk-46b2da9b, so it is noted, not imposed on art. 50sexies persons.",
+          "resolutionEvidence": ["p-6fe996fac710615354b96193", "p-c991d05c6ff8dd53b9f60246"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The record bundles two binding duties with different actors and articles, the contractor's duty to give its workers basic safety training (art. 50bis, § 1) and the duty of self-employed persons and working employers to follow it themselves (art. 50sexies), with the Constructiv FAQ's scope reading (delivery drivers, pensioners, workshop staff). Each is independently amendable and has its own trigger and proof duty.",
+          "evidenceIds": ["e10", "e11", "e19", "e1", "e4"],
+          "proposedCorrection": "Split into (a) contractor's duty to its workers under art. 50bis (with §§ 2 to 4), (b) self-employed persons' and working employers' duty under art. 50sexies, each with the art. 50septies exception, and (c) a guidance record for the FAQ scope reading linked to both.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split: lk-50e87ee2-b7b0-4bbf-8de3-dc7314b57155 holds the binding art. 50sexies duty of self-employed persons and working employers (with art. 50septies and presumptions); lk-23d3bf4f-f999-44a7-908f-6eab577b1162 holds the Constructiv FAQ's scope reading as guidance with DEPENDS_ON both binding records. The contractor's art. 50bis duty already exists as lk-79448326-cb1b-4a88-9693-aeafd60330cd, so no duplicate successor was created.",
+          "resolutionEvidence": [
+            "p-b9ec8569322046c04afae798",
+            "p-e5fae1dd03b7a050504d5ff7",
+            "p-e8b4a8341c0e538ea8017548"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] The binding presumptions of art. 50bis, § 2 (in the bundled context passage p-919cede66e6cf5a677f21423) are reduced to 'unless a presumption or exemption applies': a worker is presumed to have the training if he holds a certificate that he acquired the knowledge through other training, or can show at least five years' experience on temporary or mobile sites in the last ten years; art. 50sexies, second paragraph, extends these presumptions to the self-employed. The title states that the duty applies to everyone, which these presumptions limit.",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "State both art. 50bis, § 2 presumptions and their extension to the self-employed as exceptions, with evidence, and qualify the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 50bis, § 2 (p-919cede66e6cf5a677f21423) and art. 50sexies, second paragraph (p-b9ec8569322046c04afae798). Both presumptions are stated as exceptions in lk-50e87ee2-b7b0-4bbf-8de3-dc7314b57155 (noting the text extends them to self-employed persons only, not working employers) and in lk-23d3bf4f-f999-44a7-908f-6eab577b1162; the contractor-side presumptions are already in lk-79448326.",
+          "resolutionEvidence": ["p-919cede66e6cf5a677f21423", "p-b9ec8569322046c04afae798"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f3] Timing is empty although art. 50bis, § 3 requires the training before work starts where possible and at the latest within one month of starting, with periodic repetition unless knowledge stays current, and the royal decree of 7 April 2023, art. 3, sets entry into force on 15 April 2023 with a deadline of 15 April 2024 for persons already working on sites then.",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 50bis, § 3 deadline and repetition rule and the 2023 transition (royal-decree-2023-04-07 art. 3).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as the other review's timing finding: 2023 transition in lk-50e87ee2-b7b0-4bbf-8de3-dc7314b57155; art. 50bis, § 3 stays with lk-79448326 and lk-46b2da9b.",
+          "resolutionEvidence": ["p-6fe996fac710615354b96193", "p-c991d05c6ff8dd53b9f60246"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-002ba483f57e70266a91118a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b4a8341c0e538ea8017548",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c11a246032ae44f2024424d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9639a5ea357a8d096b707564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2a40388aa5d26d62593c74e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ec8569322046c04afae798",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aa60028a47ea8f1f503c0e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-690f0c25662182ebc683aafa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 January 2001 arts. 2 and 3 (scope) not checked for the delivery-driver reading"
+      ],
+      "notes": "Split into the binding art. 50sexies duty (lk-50e87ee2) and the FAQ scope reading (lk-23d3bf4f); contractor art. 50bis duty stays with lk-79448326."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

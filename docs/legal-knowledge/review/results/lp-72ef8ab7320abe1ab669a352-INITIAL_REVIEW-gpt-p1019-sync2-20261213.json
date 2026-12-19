@@ -1,0 +1,285 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-72ef8ab7320abe1ab669a352",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt-p1019-sync2-20261213"
+  },
+  "baseCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "startedAt": "2026-12-14T10:58:00Z",
+  "completedAt": "2026-12-14T12:25:34Z",
+  "assigned": [
+    "lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b",
+    "lk-23094e71-cba3-420e-b667-b22bb8d51c27",
+    "lk-3891b22d-79b7-46bd-be93-370db8d51c25",
+    "lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15",
+    "lk-c2ca2bb2-b687-4122-ac3b-0499a7c49b0e",
+    "lk-f53da3fd-2497-4226-a29f-aaa6a7c49b14"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06e50ffb-1238-4ad9-a3b2-11baa7c49b2b",
+      "inputSha256": "8fc9ad29876356bf6b7368dc287484d2205803b6e3f041693910d819aa7ef082",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 6.9.1.2 contains three separately testable requirements: sealing the top, prohibiting interconnection and requiring isolation by one of two methods. A single prohibition kind hides positive obligations.",
+          "proposedCorrection": "Retain original history; distinguish the prohibition and positive obligations in linked successor records; preserve the alternative methods as OR, not AND.",
+          "evidenceIds": ["e1"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition points to art. 6.9.0.1 but cites only art. 6.9.1.2; current art. 6.9.1.1 also supplies recognition and good-practice context.",
+          "proposedCorrection": "Cite art. 6.9.0.1, explicitly restrict the actor to non-classified drilling, and link independently verified recognition and annex 5.53.1 provisions. A classified boring is not assessed by this proposition.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Official consolidated art. 6.9.1.1, 6.9.1.2 and 6.9.0.1 read. Full VLAREL exclusions and technical annex not fully reviewed.",
+      "unreadSources": [
+        "See record-specific limits in notes; complete original Gazette amendment chain not verified."
+      ]
+    },
+    {
+      "propositionId": "lk-23094e71-cba3-420e-b667-b22bb8d51c27",
+      "inputSha256": "3f637b1043483b7c0e143a4693c80389c1d8d50e7f337fe6ef7c5feaaf7ba164",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The first two paragraphs define environmental guideline values and their distinction from remediation criteria. The third assigns a separate evaluation duty to the Flemish Government. Combining them misattributes timing to the party assessing sediment.",
+          "proposedCorrection": "Keep the guideline interpretation as contextual research; separate the government evaluation obligation, preserve the original historical links and cite the DABM provisions.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The plan-revision cadence applies to the Flemish Government, not a contractor or generic sediment assessor.",
+          "proposedCorrection": "Move the cadence to the government proposition. No direct construction remediation duty follows from the guideline.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23094e71cba3420ea667b22b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e6e12020393b41a1fea3e7a",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-81dafd99be0255975f368b79",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Annex 2.3.1bis quantitative values and complete Soil Decree regime not independently assessed; no remediation decision inferred.",
+      "unreadSources": [
+        "See record-specific limits in notes; complete original Gazette amendment chain not verified."
+      ]
+    },
+    {
+      "propositionId": "lk-3891b22d-79b7-46bd-be93-370db8d51c25",
+      "inputSha256": "df01b4adf298b999b25d05c584ad50003ac9990594d9226644494152a1433bb2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-580b5ad60dd0c12698c19989",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Article 6.9.0.1 is an atomic scope definition, not an obligation on the described interpretive actor. Archived versions and official consolidation agree; a classified boring is not governed by this chapter as such, without implying it is unrestricted. Site-specific classification is outside this definition.",
+      "attestation": {
+        "propositionSha256": "df01b4adf298b999b25d05c584ad50003ac9990594d9226644494152a1433bb2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope of article 6.9.0.1 confirmed for non-classified groundwater discharges, extraction and borings only; no determination of a particular project's classification.",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15",
+      "inputSha256": "f2220499c4fc289b80d5020f881f2df5f40959b106e42525fb7a1e34603fb3c8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Part 4 covers classified establishments; the cited paragraph alone does not establish a general environmental prohibition for every context. Art. 6.4.0.1 §5 independently covers other establishments.",
+          "proposedCorrection": "Qualify the actor and title, cite Part 4 scope and distinguish or link a separately supported counterpart for non-classified establishments. Check for existing records before creating one.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-783ef937ceb5564dc2b2c54b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7cb7e8966a0b862be6a544d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f53da3fd24974226d29faaa6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Official consolidated articles 4.7.0.1 and 6.4.0.1 compared; OVAM guidance corroborates distinction. Federal occupational rules are separate; no permission to work with asbestos follows.",
+      "unreadSources": [
+        "See record-specific limits in notes; complete original Gazette amendment chain not verified."
+      ]
+    },
+    {
+      "propositionId": "lk-c2ca2bb2-b687-4122-ac3b-0499a7c49b0e",
+      "inputSha256": "896e6ea78adb9f7f95c099a6d94ea3fbc671c14f25c30c752c3d0ec2e020b300",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 2.3.6.4 paragraph 2 imposes an infrastructure condition in the policy tasks section. It does not by itself allocate personal liability to any contractor performing installation.",
+          "proposedCorrection": "Express as public sewer project requirement, identify legal responsibility from applicable water-policy instruments where supported, and distinguish private connection and contractor contract-performance scope; retain the implementation-plan exception.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2ca2bb2b687b1228c3b0499",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8d22fe3f21b60846264f839",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "notes": "Current consolidated arts. 2.3.6.3 and 2.3.6.4 checked. Site-specific implementation plan and allocation of network responsibility not fully verified.",
+      "unreadSources": [
+        "See record-specific limits in notes; complete original Gazette amendment chain not verified."
+      ]
+    },
+    {
+      "propositionId": "lk-f53da3fd-2497-4226-a29f-aaa6a7c49b14",
+      "inputSha256": "d36410790fbe005ffd611319a0b98f028175f82285193189710ff88933357026",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The §2 material and simple-handling criteria are operative conditions, not merely a reference. Other applications require specialised companies under the environmental text.",
+          "proposedCorrection": "Add exact §2 evidence, distinguish its alternatives and cumulative conditions, qualify classified-establishment scope, and keep the distinct federal occupational requirements as dependencies; no authorization inferred.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The five material-handling requirements, restriction on minors and respiratory protection are independently testable. The combined action does not enumerate the five requirements explicitly.",
+          "proposedCorrection": "Split or model separately with shared scope, original ID and history preserved; do not imply sufficiency for workplace safety.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f53da3fd24974226d29faaa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7cb7e8966a0b862be6a544d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4674998e6944cee176d40a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Current official VLAREM arts. 4.7.0.1 and 6.4.0.1 checked. Federal department guidance on list/recognition consulted; full current federal codex and all applicable derogations not verified.",
+      "unreadSources": [
+        "See record-specific limits in notes; complete original Gazette amendment chain not verified."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.7
+    }
+  ],
+  "notes": "Non-blind review of unchanged proposition files, pinned to claim digests. Source: official Flemish Codex https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1003794&print=false ; OVAM https://ovam.vlaanderen.be/wetgeving-en-handhaving ; federal guidance https://werk.belgie.be/nl/themas/welzijn-op-het-werk/chemische-kankerverwekkende-mutagene-en-reprotoxische-agentia-en-9 . No legal compliance determination."
+}

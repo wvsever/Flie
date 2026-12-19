@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d9283f61-0c9d-4ad2-91b5-ade8b4e1000b",
   "kind": "prohibition",
-  "title": "F-gas foam panel labelling",
+  "title": "F-gas labelling of foams and pre-blended polyols",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
   "evidence": [
@@ -25,32 +25,81 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Bij schuimpanelen en gelamineerde platen wordt die informatie duidelijk en onuitwisbaar op de panelen of platen vermeld."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-746bc4119f4312cbc71dfbb0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de vrijgave door de douane voor vrij verkeer in de Unie of het voor het eerst in de Unie, al dan niet tegen betaling, leveren of beschikbaar stellen aan een andere persoon, of het gebruik van geproduceerde stoffen of van vervaardigde producten of apparatuur, voor eigen gebruik;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-c435cb474bc7423307c85687",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Op het etiket is duidelijk aangegeven dat het schuim of vooraf gemengde polyol gefluoreerde broeikasgassen bevat."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-a4b0924c5eed93d4a4666145",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 12 en artikel 17, lid 5, zijn van toepassing met ingang van 1 januari 2025."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-aede859d3e3f2c056252a737",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 12 van Verordening (EU) nr. 517/2014 zoals van toepassing op 10 maart 2024 blijft van toepassing tot en met 31 december 2024."
     }
   ],
   "actor": {
-    "text": "Supplier of foam or pre-blended polyols containing Annex I or II F-gas",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Undertaking placing on the market, offering or supplying foam or pre-blended polyols containing Annex I or II F-gases.",
+    "evidenceIds": ["e1", "e4", "e2"]
   },
   "action": {
-    "text": "Do not place on market, offer or supply unless gas indicated on label; foam panels and laminated boards must show information clearly and indelibly.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Do not place on the market, offer or supply foams or pre-blended polyols containing Annex I or II F-gases unless a label names the F-gases by their industry-accepted name or, failing that, their chemical name, and clearly states that the foam or pre-blended polyol contains fluorinated greenhouse gases; for foam panels and laminated boards that information must appear clearly and indelibly on the panels or boards.",
+    "evidenceIds": ["e1", "e4", "e2"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Actual placing, offering or supplying the specified foam or pre-blended polyol; not mere removal or handling of existing foam during renovation.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Article 12 of Regulation (EU) 2024/573 applies from 1 January 2025 (Article 38).",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Transitional rule: Article 12 of the repealed Regulation (EU) No 517/2014, as applicable on 10 March 2024, continued to apply until 31 December 2024 (Article 37(2)); facts before 1 January 2025 are governed by that earlier article, whose content is not stated in this record (517/2014 not archived).",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Check equipment classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Conditional relevance: contractors that also offer or supply covered insulation materials can be in scope. Mere removal/handling of existing foam is governed separately, including Article 8. Do not equate every installation service with supply; verify the contractual transaction.",
+    "Source basis: Regulation (EU) 2024/573, archived Dutch text; official EUR-Lex https://eur-lex.europa.eu/eli/reg/2024/573/oj and Commission stakeholder guidance https://climate.ec.europa.eu/areas-action/fluorinated-greenhouse-gases/stakeholder-obligations/f-gases-equipment-and-products_en. Research only; independent review and any subsequent amendments remain to be checked.",
+    "LR5 improvement 2026-12-16: added the Article 12(5) second-sentence requirement (label clearly states that the foam or polyol contains F-gases), which is in archived passage p-c435cb474bc7423307c85687; the earlier limitation saying it could not be quoted was stale and is removed.",
+    "LR5 improvement 2026-12-16: added the Article 38 application date of Article 12 (1 January 2025) and the Article 37(2) transitional rule for Regulation (EU) No 517/2014.",
+    "Related obligations stated separately: Article 12(16) requires the Article 12(5) information also in product manuals and, for GWP 150 or more, in advertising descriptions (lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009). The label form is set by Commission Implementing Regulation (EU) 2024/2174 (archived as eu-fgas-implementing-regulation-2024-2174, e.g. its Article 1(6) for pre-blended polyols also labelled under Regulation (EC) No 1272/2008); not assessed in this record."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "fc699322d32c3671ec9cacdbf5b3873abb496d3156633b52dda89f9d731dacd4",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 12(5) of Regulation 2024/573 was read and the quotes match, but the labelling of foams and polyols binds those who place them on the market or supply them, not a company that removes or fits foam panels on site (Art. 8(8) and (9) cover that). Rejected as of no use to a construction or field-service company running Flie."
-  }
+  "review": null,
+  "relationships": []
 }

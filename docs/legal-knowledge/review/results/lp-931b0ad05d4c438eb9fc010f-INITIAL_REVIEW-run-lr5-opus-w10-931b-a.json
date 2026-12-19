@@ -1,0 +1,803 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-931b0ad05d4c438eb9fc010f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-931b-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "670cca295e92276c4ad784e79f9d66b19d287b8e",
+  "startedAt": "2026-12-16T03:08:25Z",
+  "completedAt": "2026-12-16T03:11:29Z",
+  "assigned": [
+    "lk-78264fa1-cccc-4809-8702-18c766507328",
+    "lk-8694ca27-760f-4dab-af84-84a330b93bf9",
+    "lk-877ae1d6-dfbe-4383-b8d7-4b723de7b4ce",
+    "lk-88a36eb3-8812-423e-8ad3-d6a9476b5c72",
+    "lk-8caeeb73-5f58-47b5-babf-2ba5eab45ae0",
+    "lk-8d699a05-4cbb-4b5b-b043-57811aca4c8e",
+    "lk-93a0c282-ef62-45c2-8205-ab7f57e73365",
+    "lk-9f8a076b-3603-4a90-a431-c50606d984b6",
+    "lk-a9d84fae-47ea-4832-a99c-6c176e589bcd",
+    "lk-ae93570c-ac8a-493a-81d2-38d25835c325"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-78264fa1-cccc-4809-8702-18c766507328",
+      "inputSha256": "6e04dd2d4348c94b4622ad090442015b5edd566921a9a1cea793631d50ca19cd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines the outcome of the art. 36 § 3 assessment (reject for substantial irregularity or motivate normality in the award decision, mandatory rejection for breaches of environmental, social or labour law) with three separate notification duties of § 5 (Competition Authority auditor-general for any abnormal high or low price rejection, Social Intelligence and Investigation Service for federal social or labour law breaches, Commission for the recognition of contractors for works rejected for abnormally low price). Each has its own trigger and recipient and is independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) art. 36 § 3 assessment outcome and mandatory rejection, and (b) the § 5 notifications (one record, or one per recipient), linked by DEPENDS_ON; mention the § 5 third paragraph notification to the European Commission for incompatible State aid or state that it is not covered.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions are empty although art. 36 § 6 of the decree (operative text, p-552e2b0f3068709d0ce9e77e) disapplies the whole article, unless the contract documents provide otherwise, in the competitive procedure with negotiation, the simplified negotiated procedure with prior publication and the negotiated procedure without prior publication for works contracts with an estimated value below 500,000 euro (supplies and services below the EU thresholds). This directly excludes many small construction tenders. Art. 4 § 3 of the decree (with art. 92 of the Act of 17 June 2016) applies only arts. 6, 7 and 124 to low-value contracts; the generic limitation on estimated value covers this only implicitly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the § 6 exclusion (procedures, 500,000 euro works boundary, contract-document override) and the art. 4 § 3 low-value exclusion as exceptions, with a negative scenario.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The word 'only' in 'rejected ... only where' comes from the Report to the King; the operative § 3 lists three outcomes and, in its last paragraph, also allows rejection for incompatible State aid (above EU thresholds). State the State-aid ground or drop 'only'.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50e829ef0c59987cc964af58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-065273c38984cff16b50b61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25d8b57b78fe783c12fca593",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e118850de06db6f3f36bf95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cce81017a3fec9a2fabdd3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-195f67827401392c3462faf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f574f1e9cee4ec3c57628bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c95a240340a5f2d86dc9650c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e17d26807945dac8696752f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcf5b45a82d29e2e529e5cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-192d808ca745b0c4706b5b08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-552e2b0f3068709d0ce9e77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d960735d9bbfe41437723566",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6e04dd2d4348c94b4622ad090442015b5edd566921a9a1cea793631d50ca19cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies tendering for classic-sector Belgian public works are the tenderers whose abnormal prices are assessed and reported.",
+        "blind": true
+      },
+      "notes": "Operative art. 36 §§ 3, 5, 6 read in the consolidated decree; content correct but compound and § 6 exclusion missing."
+    },
+    {
+      "propositionId": "lk-8694ca27-760f-4dab-af84-84a330b93bf9",
+      "inputSha256": "ffa8f4eb9fa9ae561ed8f778508641cfd2a8b4c19062ab208e86c76c42b39f1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Non-liability for undiscovered errors is not an exception to the correction duty, and 'so the tenderer remains responsible for checking its own figures' is an inference not in art. 34 § 2. Move it to a limitation or condition and mark the inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 34 § 1 (corrections for errors in the contract documents) and § 3 (authority keeps the original version and makes corrections identifiable) are not mentioned; the cascade 'no or unacceptable clarification -> authority corrects on its own findings -> only if impossible, unit prices or rejection' is compressed in the title.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-acc18818190f37cfa9340c37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0108e4228120924980024534",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0979aa43432a87e8f3a9198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf3599144233991c7eabc9f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f9485a3b41c75bc72a8d808",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10e6f3a6743a724b29df8838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf5b45a82d29e2e529e5cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0295a58d3390637bedf6b3cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07149737733bc3f713ba69f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69a339b275f692db2a56ffb7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ffa8f4eb9fa9ae561ed8f778508641cfd2a8b4c19062ab208e86c76c42b39f1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction tenderers' priced bills of quantities in classic-sector public contracts are corrected under art. 34.",
+        "blind": true
+      },
+      "notes": "Art. 34 consolidated text has no amendment marker; claims entailed; minor structure points only."
+    },
+    {
+      "propositionId": "lk-877ae1d6-dfbe-4383-b8d7-4b723de7b4ce",
+      "inputSha256": "59234dabde420f9b045b5f4307e773832feba4d575c43577f4c8a298081ee1a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a695d057b420902c7e80a9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4874bcb540e19f4b78bae7d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-361e5203fd34abd9e4bdcdbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-837788606339fe166a2ce1e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc68af44690d9fa1a1e3f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec53d154dd9fdec4a45eb757",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "59234dabde420f9b045b5f4307e773832feba4d575c43577f4c8a298081ee1a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction tenderers in open or restricted public works procedures rely on this order of precedence when plans, specifications and bills disagree.",
+        "blind": true
+      },
+      "notes": "Art. 80 identical in 2017 publication and consolidated text; Title 2 scope and override stated."
+    },
+    {
+      "propositionId": "lk-88a36eb3-8812-423e-8ad3-d6a9476b5c72",
+      "inputSha256": "1dadb16ca2129f4885124858e6cae28d0436a840883d09643ab94119db55fe0c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 45 imposes no duty on tenderers to submit files free of macros; it gives the authority a power (insofar as technically necessary) to treat the tender as not received, after which rejection follows ('wordt ... geweerd') with information under the general rules. Reword the action as the authority's power and the consequence for the tenderer; the 'no immediate warning' point should remain attributed to the Report.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e2"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44601816a2b13088cdf8cff3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f44a9bebe44ebd4eb2fd2aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f6514c59f43b1de1dc8099f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c554327136eccaaa57382acc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83a5ffc4f008b41a1c90a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1c6268f7de6dbcc907edb18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2603e6131132958df45fd1a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1dadb16ca2129f4885124858e6cae28d0436a840883d09643ab94119db55fe0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies submitting electronic tenders in classic-sector public procurement are affected.",
+        "blind": true
+      },
+      "notes": "Art. 45 read; Report point clearly attributed; modality minor only."
+    },
+    {
+      "propositionId": "lk-8caeeb73-5f58-47b5-babf-2ba5eab45ae0",
+      "inputSha256": "3077b9abd554112860066dc927404c889d3d866dcb2e3fc865932e36356a3495",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three independently amendable rules are combined: art. 40 (group participants must designate a representative, entered in ESPD part II.B), art. 44 § 1 first and second paragraph first sentence (signature of the submission report under art. 43 by persons competent or mandated, for each participant), and art. 44 § 1 second paragraph second sentence and third paragraph (joint and several liability of the participants, except an architect in a group including a contractor). The liability rule has a different legal nature and consequence from the two formal duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e8", "e9"],
+          "proposedCorrection": "Split into a designation-of-representative record (art. 40), a signature record (art. 44 § 1, with the art. 43 qualified electronic signature context) and a joint-and-several-liability record with the architect exception.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 44 § 1 concerns the signatures referred to in art. 43, i.e. of the submission report (indieningsrapport), not 'the signatures of the tender' generally.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88f2fc01995b0e113c286e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4805d187b001b0e2ec68406f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbf922c2045ded7e6d6817dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6d7a51edcc3fa4369de8802",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0301210d17a517658b3ae347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12c7fb09e2b81de2b392dd10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3077b9abd554112860066dc927404c889d3d866dcb2e3fc865932e36356a3495",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies often tender in temporary groups (combinaties) for public works.",
+        "blind": true
+      },
+      "notes": "Arts. 40, 43, 44 read in consolidated text; wording correct but three rules."
+    },
+    {
+      "propositionId": "lk-8d699a05-4cbb-4b5b-b043-57811aca4c8e",
+      "inputSha256": "5d18e372a423f2af5fa35034ce551159f77eda3d6639e8c62b7b25a62cd2f97f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The condition says the inquiry is mandatory 'except in the cases of § 6' but the exceptions array is empty and § 6 is never stated. Art. 36 § 6 (operative text, p-552e2b0f3068709d0ce9e77e) disapplies the article, unless the contract documents provide otherwise, in the competitive procedure with negotiation, the simplified negotiated procedure with prior publication and the negotiated procedure without prior publication for works below 500,000 euro (supplies and services below EU thresholds). The title 'Public works tenders ... must question' therefore overstates scope for typical small construction tenders. Art. 4 § 3 of the decree (with art. 92 of the Act of 17 June 2016) applies only arts. 6, 7 and 124 to low-value contracts; the generic limitation on estimated value covers this only implicitly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the § 6 exclusion with its procedures, the 500,000 euro works boundary and the contract-document override, plus the art. 4 § 3 low-value exclusion, and add a negative scenario.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Examples in the title (decent lodging not on the site, working time, insufficiency of a subcontractor price plus margin, bare confirmation or vague justification) come from the Report to the King, whereas the decree only requires justification on compliance with art. 7 obligations including welfare, wages and social security. Mark these as explanatory examples from the Report.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa84dbb76f5018cdb458cdb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27051a7527239ce6572d4fc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-768208048036857c46665923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50e829ef0c59987cc964af58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-065273c38984cff16b50b61c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25d8b57b78fe783c12fca593",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e118850de06db6f3f36bf95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcf5b45a82d29e2e529e5cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-192d808ca745b0c4706b5b08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-552e2b0f3068709d0ce9e77e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5d18e372a423f2af5fa35034ce551159f77eda3d6639e8c62b7b25a62cd2f97f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction tenderers in public works are frequently questioned on abnormal prices including social-law compliance.",
+        "blind": true
+      },
+      "notes": "Art. 36 §§ 1-2 entailed; § 6 exclusion only referenced, not stated."
+    },
+    {
+      "propositionId": "lk-93a0c282-ef62-45c2-8205-ab7f57e73365",
+      "inputSha256": "f2f8f70fd7fba8605a4a4148145fda3225b6c7ad9e14edc50089af2148005568",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The trigger of mandatory exclusion is omitted: art. 67 § 1 of the Act of 17 June 2016 (archived as public-procurement-act-2016) requires a conviction by final judgment (kracht van gewijsde) for one of the offences, which art. 61 of the decree only specifies; for employing illegally staying third-country nationals an administrative or judicial finding (including a notice under art. 49/2 of the Social Criminal Code) suffices. 'Expect exclusion where a mandatory exclusion ground applies' does not say when a ground applies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "State that exclusion follows from a final conviction for an art. 61 offence, and for illegal third-country employment also from an administrative or judicial finding, citing art. 67 § 1 of the Act.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions are empty although art. 67 of the Act provides that the exclusion does not apply where the operator proves sufficient corrective measures under art. 70 (self-cleaning), that the authority may exceptionally derogate for overriding reasons of general interest, and (§ 2) that exclusion lasts only five years from the conviction (grounds 1 to 6) or from the end of the infringement (ground 7). The limitation says art. 67 § 1 was 'not quoted' although the Act is archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 70 self-cleaning exception, the general-interest derogation and the five-year limits from the archived Act, with evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition 'below [the EU threshold], this is an option for the authority' misreads the binding text. Art. 67 § 1 fifth paragraph of the Act extends the duty to exclude to persons who are members of the administrative, management or supervisory body or have powers of representation, decision or control, without threshold; the sixth paragraph only relieves authorities below EU thresholds from the obligation to verify the absence of grounds for those persons. The Report's 'faculté' concerns verification (criminal record extracts), not exclusion. The record also omits the representation/decision/control limb.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Rephrase: the exclusion duty extends to board members and persons with representation, decision or control powers; below EU thresholds the authority is not obliged to verify those persons (verification, e.g. criminal record extracts, is optional), citing art. 67 § 1 fifth and sixth paragraphs of the Act.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The list of qualifying offences (art. 61) and the board-member extension with its verification regime (art. 67 § 1 fifth and sixth paragraphs of the Act) are distinct rules; consider splitting when correcting.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58b1e12f73b74a5632f517de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1147adc2cd1945f4e71b83f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79230fbe9d6bd56db6e3ad0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1544bf157c6631979802f4b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d1f6863374733b672906076",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e007068f5693bd9acf58c3ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "New Criminal Code concordance for arts. 137, 246, 250, 324bis and 433quinquies of the former Criminal Code (not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "f2f8f70fd7fba8605a4a4148145fda3225b6c7ad9e14edc50089af2148005568",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies tendering for public contracts are subject to mandatory exclusion grounds.",
+        "blind": true
+      },
+      "notes": "Art. 61 decree and arts. 67, 70 of the archived Act read; conviction trigger, self-cleaning, five-year limit missing; threshold rule misread from the Report."
+    },
+    {
+      "propositionId": "lk-9f8a076b-3603-4a90-a431-c50606d984b6",
+      "inputSha256": "a6183448d08bee32dde7f28e425ef5b90cc9f262a6139f809472db47cbd8b720",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-006083f8a78e4714875260cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-663fa25a79c3be07eb186914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-490291cab6225a7ecf599501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c34ee71d0d5887b5057dabb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a6183448d08bee32dde7f28e425ef5b90cc9f262a6139f809472db47cbd8b720",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies tendering alone and in groups for public works must respect the one-tender rule.",
+        "blind": true
+      },
+      "notes": "Art. 54 §§ 2-3 identical in consolidated text; exceptions complete."
+    },
+    {
+      "propositionId": "lk-a9d84fae-47ea-4832-a99c-6c176e589bcd",
+      "inputSha256": "ae4f35b7deb90a57fdafac7ac8dd3c1dab4be89242d20fdd8a358aebcb45c10f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The authority's extension of the submission period is made 'with due regard to art. 9, second and third paragraphs' of the decree (postponement rules after a corrective notice); mention this cross-reference.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4874bcb540e19f4b78bae7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-361e5203fd34abd9e4bdcdbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5e534c964f5f217c3ee73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-837788606339fe166a2ce1e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc68af44690d9fa1a1e3f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec53d154dd9fdec4a45eb757",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae4f35b7deb90a57fdafac7ac8dd3c1dab4be89242d20fdd8a358aebcb45c10f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction tenderers pricing public works from contract documents must report blocking errors in time.",
+        "blind": true
+      },
+      "notes": "Art. 81 identical in consolidated text; art. 82 context noted."
+    },
+    {
+      "propositionId": "lk-ae93570c-ac8a-493a-81d2-38d25835c325",
+      "inputSha256": "30c3406bf49d6bb4f5c019ee37f20a799b4f16d0c6237052250eea5ec4c11993",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Three distinct rules of art. 86 with different triggers are combined: § 1 second paragraph (an accepted reduction of a presumed quantity makes the total price for the reduced quantity a lump sum), § 4 (asymmetric treatment of accepted increases and reductions for ranking, with its three-case rule) and § 2 (an unpriced item: rejection as irregular or completion by formula P = L x Y / X). The § 2 rule is mislabelled as an 'exception' to the lump-sum rule, which it is not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) lump-sum effect of an accepted reduction, (b) ranking treatment of quantity corrections under § 4, (c) unpriced item under § 2 with its formula; add § 1 third paragraph (unverifiable changes revert to the original quantity) where relevant.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "A reduction of a presumed quantity can be proposed only under art. 79 § 2 2°: where the contract documents allow it and the correction is at least ten percent more or less of the item's quantity. Art. 86 stands in Title 2 (open or restricted procedure); state that scope.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "That the tenderer 'must perform the real quantity for that price' is the Report's explanation of the lump-sum character; the decree states only that the price becomes a lump sum. Attribute it to the Report.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b2bd6798811c1eb1e45e773",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40c1ff13a12ce02ad833b7b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4e7d44ded83f8c6020da1c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d84a96420e4d1ef2cb90ed0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5c4b8d30a2df40d58b77908",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aef13f29d4e06ee3940a841a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cfa39dc41e3f81151c43f23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06200130a8e28d20f6093f25",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "30c3406bf49d6bb4f5c019ee37f20a799b4f16d0c6237052250eea5ec4c11993",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction tenderers correcting quantities in bills of quantities for public works bear the lump-sum consequence.",
+        "blind": true
+      },
+      "notes": "Art. 86 and 79 § 2 read; correct content but three rules combined."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

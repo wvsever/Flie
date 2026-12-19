@@ -1,0 +1,702 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-78f892761b554c268f276aec",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-78f8-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "74f2c97199df39a378eddf0b3d4971076a8b95ce",
+  "startedAt": "2026-12-16T07:01:53Z",
+  "completedAt": "2026-12-16T07:05:15Z",
+  "assigned": [
+    "lk-293d35e4-72e3-423f-ad1d-48a9e376bc96",
+    "lk-334d47ca-8d4b-4470-9c86-048071a41a6a",
+    "lk-36428353-3c0d-4ff2-bf67-f3ee0bdf5174",
+    "lk-5549988b-fb42-4db1-8934-4b460a0652b0",
+    "lk-64f26606-534d-467d-889d-16e7930340c6",
+    "lk-8829ebd6-9366-4e65-a2e2-ddbc86b49a03",
+    "lk-ac6788d8-052b-4e64-b381-feec20085732",
+    "lk-ba06dbda-c8d3-4dd0-8ceb-2d480d231a02",
+    "lk-c7486630-dbc0-4832-9b73-f623106b4560",
+    "lk-fe943985-511c-4fdb-a958-933ecbef7313"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-293d35e4-72e3-423f-ad1d-48a9e376bc96",
+      "inputSha256": "690cb1e082bfe930192bad9130749a5aabfca139f89f9bee2321040b95e7e742",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Point 4 (closed meetings) is limited, like point 3, to self-employed without a main residence in Belgium; the action attaches 'non-resident' only to conferences. The construction carve-out refers to the art. 10 definition, which is not cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Say 'non-resident self-employed attending closed meetings' and reference art. 10 for 'activities in the construction sector'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4495f87122afadeb081cf88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e2747bcaa214842902fd28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71f79254c3060f412fc1f81b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53995a46f10b0dfbb4fe4711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c60202ad7171839bf09fbbc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbc48d3001ecc7954ba16522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b81eae658b6ff1bfb15d6c9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8d59d5776f7ae5a0ed74da0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "690cb1e082bfe930192bad9130749a5aabfca139f89f9bee2321040b95e7e742",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 2 of the Limosa royal decree read in the consolidated version (update 10 November 2022); since 2019 the self-employed declaration applies in risk sectors incl. construction (art. 3), where the assembly exclusion does not apply.",
+        "blind": true
+      },
+      "notes": "Article text matches art. 2 1-4 and 8-9; 5-7 repealed from 1 January 2019 (RD 21 December 2018). Single exclusion list for one actor class; non-split justified."
+    },
+    {
+      "propositionId": "lk-334d47ca-8d4b-4470-9c86-048071a41a6a",
+      "inputSha256": "b8d0135192347d2276180a6f4353dbed4ca8082f4c23e832b29e36edb22a69d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The purpose list paraphrases the 2007 report to the King. The consolidated decree no longer sets a cancellation period: art. 6 (from 1 July 2013) only obliges the declarant to cancel if the posting does not take place. It also omits art. 3 (risk sectors for posted self-employed, from 1 January 2019) and art. 5 (12-month declaration).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Describe the contents from the consolidated articles 1-11 (exclusions; risk sectors; declaration data; 12-month multi-country declaration; cancellation duty; client-report data; private-purpose exemption; inspectors; construction definition), and drop 'cancellation period' from the title.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f67faf5d2ec97be97c762f2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b70c63f626fb5743a6c2a04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c78c15240845e3e908efda69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed409310a2a4552670da4a19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01b786b1c69432d4d73ed5ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-996dc1f1c82782c86f683ee9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b8d0135192347d2276180a6f4353dbed4ca8082f4c23e832b29e36edb22a69d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Identity record of a federal royal decree executing the Limosa chapter of the Programme Act; applies to declarations for workers posted to Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Identity, title and 1 April 2007 entry into force verified (art. 12, Justel header). The purpose list follows the 2007 report to the King, not the consolidated articles."
+    },
+    {
+      "propositionId": "lk-36428353-3c0d-4ff2-bf67-f3ee0bdf5174",
+      "inputSha256": "92525cd64e64f746262ec808011fa2655e3f555fd66eac43d2ab783f2447c0bc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title states as law that art. 1bis applies to posted workers only from 30 July 2020 and after 12 (18) months. That is the FPS posting sheet's reading, and the binding texts are archived but not cited: RD 16 December 1981 art. 1bis (bad-weather-wages-royal-decree-1981) and Posting Act art. 5. Under art. 5 §1, penally sanctioned legal provisions apply from the first day of posting; §2 extends the other statutory and generally binding conditions after 12 months (+6 with a reasoned notification) from 30 July 2020. Whether art. 1bis is a non-sanctioned provision falling only under §2 is a legal classification the sheet asserts without stating its basis; the sheet's 'these two provisions' is also ambiguous (the record admits this).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "proposedCorrection": "Lead with RD 16 December 1981 art. 1bis (scope art. 1: PC 124 employers and manual workers; entitlement in derogation from art. 27, first paragraph, 2° of the Employment Contracts Act) and Posting Act art. 5 §§1-2. Attribute the 12/18-month application to posted workers to the FPS sheet as guidance, and record the §1 versus §2 classification as unverified.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor omits that RD art. 1 limits the scope to companies under PC 124 (joint committee for construction) with the listed normal activity. Kind 'obligation' describes a worker entitlement; the paying party is the employer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add 'under joint committee 124' and name the employer as the party who must pay."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64807aaa6661ed3ad0e1451c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c628d2f28c09adff6fb20e59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13785ee87444126e867574d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af2ada328570ae84734e66bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef5d5705207b3c51cbb08ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-820d5d803032517749df1787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4af0e179f7cfc5ed5c35569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-543f92f3e3fec5365f7c4107",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "92525cd64e64f746262ec808011fa2655e3f555fd66eac43d2ab783f2447c0bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "RD 16 December 1981 applies to employers and manual workers of PC 124 companies with the listed activities; the posting condition depends on Posting Act art. 5.",
+        "blind": true
+      },
+      "notes": "Binding text archived and checked: RD 16 Dec 1981 art. 1bis (inserted by RD 3 May 1999, in force 1 October 1999) and Posting Act 5 March 2002 art. 5 §§1-2. The record relies only on FPS guidance."
+    },
+    {
+      "propositionId": "lk-5549988b-fb42-4db1-8934-4b460a0652b0",
+      "inputSha256": "53442317c02fb9b93c9f94d0e0ba0d1b7d4d1e732544e728dcf70d406780627d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The action states a duty ('must have') from the social-security portal page only (INSTRUCTION). The binding list is archived in art. 4 §1 of the RD of 20 March 2007 (in force as amended up to 10 November 2022): employer identification (2°), nature of services (5°), the agency recognition number only 'when this recognition is prescribed' (6°), for PC 124 whether the worker enjoys benefits comparable to those of the CAO of 12 September 2013 (7°), and the liaison person (10°). The limitation acknowledges this but the evidence does not cite it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Cite RD art. 4 §1 as the lead evidence for each data item, with the portal as guidance. Note that 7° concerns benefits comparable to the CAO on fidelity and bad-weather stamps, while the portal asks only about the fidelity-stamp premium.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Two conditions are independent rules with other actors and sources. (1) A foreign temporary-work agency needs recognition from the region where the work is done: this rule is taken from the portal only, and the regional agency-work rules are not archived or read. (2) The foreign employer's duty to register with the stamps collection body is met by the Limosa declaration: this rule comes from the PC 124 CAO (art. 1 §3 as amended in 2019). Neither is a condition of the declaration-data duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e9", "e12", "e13", "e15"],
+          "proposedCorrection": "Move the agency-recognition statement to a limitation (unknown; regional rules not archived) or a separate record. Move the stamps-registration rule to its own record based on the CAO, or link to an existing one.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-647e04b421a1dc825535fc20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eb8be606bb02e9eebcf1fe3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429902f1101aef36b0951e76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-347ccf638706552584916014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ed7be3a3860dcebda7d59bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8805efb7e7169e85287137f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa7fe89b8fc30ba3f2df7fd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b480baeb94ecf68134fd9d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc57121916cdee3dbf00e5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dac9151ab803ba706c288eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f23c1c7abb4dff4abed0059",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3a100377404c188a452de58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regional rules on recognition of foreign temporary-work agencies (Brussels, Flanders, Wallonia)"
+      ],
+      "attestation": {
+        "propositionSha256": "53442317c02fb9b93c9f94d0e0ba0d1b7d4d1e732544e728dcf70d406780627d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Limosa declaration data for employees posted to Belgium; PC 124 question directly concerns construction postings.",
+        "blind": true
+      },
+      "notes": "Content agrees with RD 20 March 2007 art. 4 §1 (2°, 5°, 6°, 7°, 10°), but the record is led by portal guidance and bundles separate rules."
+    },
+    {
+      "propositionId": "lk-64f26606-534d-467d-889d-16e7930340c6",
+      "inputSha256": "4479acac893dc66a8e9577e9af94e8839d8be198e1ec7a4f97ee62fce660cd40",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The assembly exclusion also requires that the assembly or installation is an essential part of a supply contract and necessary to put the goods into operation. The repair exclusion requires a foreign-established employer and machines supplied to an undertaking established in Belgium. These are summarised only partly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add the essential-element and commissioning conditions, and the foreign-employer and Belgian-undertaking conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7fb2897352be7e2694df91f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4495f87122afadeb081cf88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ce913fdb589965d704d949f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eba38c3e8d5524148ea23f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db3443ed1bdfcc1fd2c2304",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01b786b1c69432d4d73ed5ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-996dc1f1c82782c86f683ee9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa5b45c810cb34419c25e370",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25f03460ee95b20ffd096c49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7d16981eebc241ba015071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a5c0c2bc4b28d30523abd03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ffd55601f7032a03044719",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4479acac893dc66a8e9577e9af94e8839d8be198e1ec7a4f97ee62fce660cd40",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1, 1-5 of the Limosa royal decree read in the consolidated version; the assembly exclusion expressly does not apply to construction as defined in art. 10.",
+        "blind": true
+      },
+      "notes": "Verified against consolidated art. 1 and art. 10, including the 2022 road-transport cabotage words (RD 30 July 2022, effective 2 February 2022). The report to the King is correctly marked as explanatory."
+    },
+    {
+      "propositionId": "lk-8829ebd6-9366-4e65-a2e2-ddbc86b49a03",
+      "inputSha256": "a5de2bf2e685efaaa0348371dca31364a43cdfd64f7f27378cccdd56d193238c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The declaration is made by the declarant (employer or its mandatary, or the self-employed person), not by the posted employee.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the declarant as actor, for posted employees or self-employed who work regularly in several countries."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-21961193017d453e27abae81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b43b63788e420f6c6a4a32e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37df9272ebb51d2fc1e540d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a5de2bf2e685efaaa0348371dca31364a43cdfd64f7f27378cccdd56d193238c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5 of the Limosa royal decree expressly does not apply to construction activities, which is the decisive point for a construction company.",
+        "blind": true
+      },
+      "notes": "Text, definition, construction/agency exclusion and 1 July 2013 entry into force (RD 19 March 2013) verified."
+    },
+    {
+      "propositionId": "lk-ac6788d8-052b-4e64-b381-feec20085732",
+      "inputSha256": "7c3ab786ed635ab3eb80fc243c361d2757f12706066db1fdf417d0f5cd84fc0c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title, actor and jurisdiction 'BE' present art. 4/1 as a Belgian rule. The Justel title note shows the Act was repealed for the Brussels-Capital Region by the ordinance of 1 February 2024 from 1 October 2024. This appears only in a limitation, so a Brussels employer would be misled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition limiting art. 4/1 to employment outside the Brussels-Capital Region from 1 October 2024 (any Brussels equivalent unknown, not archived).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The record combines the employer's art. 4/1 duties (federal text applying in several regions) with the Flemish-only criminal sanction of art. 12/2 and its forged-document exception. Walloon and German-speaking sanctions differ. The sanction is also stated in pre-2026 terms: from 1 September 2026 Criminal Code Book I art. 78 (applicable to these Flemish offences through Flemish art. 16) makes a maximum of 3 years imprisonment a level 2 penalty and multiplies the fine by 8 instead of applying criminal surcharges. The limitation's 'before opdeciemen' note is therefore stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Split: keep art. 4/1 duties here, and move the Flemish art. 12/2 sanction (with the forged-document rule, the multiplication and the 100x cap) to a separate BE-VLG record that applies the Criminal Code Book I art. 78 reading from 1 September 2026.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'(Dimona)' is an inference; art. 4/1, 3° only refers to declarations under the legal and regulatory provisions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Remove the gloss or mark it as inference."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e8f63fbb40544b7ad08919d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b8d1870136e01df6490dcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b7c70409434620195bdbad3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1fd2f9dda44f223e287c4cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e275a8584fc15f557e39f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-086ec861b24246a8bd8064a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels-Capital Region ordinance of 1 February 2024 on economic migration (successor rules)"
+      ],
+      "attestation": {
+        "propositionSha256": "7c3ab786ed635ab3eb80fc243c361d2757f12706066db1fdf417d0f5cd84fc0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers hiring third-country nationals in Flanders or Wallonia are covered by art. 4/1; the Act is repealed for the Brussels-Capital Region from 1 October 2024.",
+        "blind": true
+      },
+      "notes": "Art. 4/1 (in force 4 March 2013, single text without regional variants) and Flemish art. 12/2 verified. Flemish art. 16 makes Criminal Code Book I applicable to these offences."
+    },
+    {
+      "propositionId": "lk-ba06dbda-c8d3-4dd0-8ceb-2d480d231a02",
+      "inputSha256": "262002e66a13b1be8cb121baef9fb5a0f1b3192cc8ebf9e0061d726af4bf2094",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action says the principal is liable 'unless it holds the written statement', with due diligence only for risk sectors. §1, seventh paragraph ([4] from 1 January 2026) provides that the principal, contractor and intermediate contractor who meet the statement and due-diligence conditions are still punished if they knew of the illegal employment before the offence. Without this, the statement reads as an absolute safe harbour.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State that exemption requires the written statement AND, for risk-sector contractors, due diligence, and that it is lost where the party knew beforehand (proof by any means).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The risk sectors and activities are set in art. 79/3 of the Flemish government decree of 7 December 2018, inserted by BVR 24 October 2025 (construction works of art. 30bis included). BVR 4 September 2026 (from 16 October 2026) adds thresholds below which works in immovable state are not a risk activity. Both are archived but not cited or linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Link the propositions on art. 79/3 and its 2026 thresholds, or add them as dependencies."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "262002e66a13b1be8cb121baef9fb5a0f1b3192cc8ebf9e0061d726af4bf2094",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish chain liability for illegal third-country employment applies to principals and contractors of construction works, a risk sector under government decree art. 79/3.",
+        "blind": true
+      },
+      "notes": "Flemish art. 12/4 'toekomstig recht' version, footnotes (4) from 1 January 2026 and (5) from 19 July 2026 verified. Risk sectors are set by government decree art. 79/3 (BVR 24 October 2025), with thresholds for works in immovable state from 16 October 2026 (BVR 4 September 2026); the record does not link these."
+    },
+    {
+      "propositionId": "lk-c7486630-dbc0-4832-9b73-f623106b4560",
+      "inputSha256": "2cb07bc0bc717379a18b3c4807a146fb3294527aa2fb860645cb8628f3c9083f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599c6db4cbefc28d16480e9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2cb07bc0bc717379a18b3c4807a146fb3294527aa2fb860645cb8628f3c9083f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A repealed federal article creates no current duty; the Flemish art. 16 variant (Criminal Code Book I applies) is a different provision.",
+        "blind": true
+      },
+      "notes": "Repeal by W 2010-06-06/06 art. 109 from 1 July 2011 verified in the footnote. The identification as the Social Penal Code introduction act is correctly marked as inference."
+    },
+    {
+      "propositionId": "lk-fe943985-511c-4fdb-a958-933ecbef7313",
+      "inputSha256": "adf294748e913c9bc8d7303e28b28f7ec31417d952c71142fb6979f58301f7ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record gives no version dates. The controller and retention paragraphs date from 1 January 2025 (DVR 27 October 2023) for contractor, intermediate contractor and direct subcontractor. The principal and 'each' were added from 1 January 2026 (DVR 27 June 2025). The data exists only where due diligence applies (risk sectors).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add the 2025 and 2026 dates and the risk-sector limitation of the data collection."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086ec861b24246a8bd8064a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "adf294748e913c9bc8d7303e28b28f7ec31417d952c71142fb6979f58301f7ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish art. 12/4 §1 data-protection paragraphs apply to principals and contractors collecting due-diligence data in construction chains in Flanders.",
+        "blind": true
+      },
+      "notes": "Controller and retention paragraphs verified in both the 2025 and the 'toekomstig recht' version; the ten-year figure is a maximum."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

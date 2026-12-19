@@ -1,0 +1,384 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4d5eb633f63066815b9e551b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-v2-20261213"
+  },
+  "baseCommit": "c8bb94832c5bd6818a36a9e4d6f687c5252f84c7",
+  "startedAt": "2026-12-14T17:08:06Z",
+  "completedAt": "2026-12-14T17:11:02Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "cao-deposit-notice-2023-12-15",
+      "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484"
+    },
+    {
+      "sourceId": "cao-deposit-notice-2022-08-05",
+      "sourceSha256": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba"
+    },
+    {
+      "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+      "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+    },
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    }
+  ],
+  "assigned": [
+    "lk-4eb3cba7-761a-4a2d-a955-ec9241decc84",
+    "lk-a30cfe96-08d6-4b57-97de-5f3bfb5c0c02",
+    "lk-d58cbd8b-f61f-4f49-8240-fd66ff6b9d29",
+    "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4eb3cba7-761a-4a2d-a955-ec9241decc84",
+      "inputSha256": "97f46d71400295ca941cf4ae2cc076240fe7d1af5be25109326dd7793a2a0d5e",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The format observation is supported by both quarry entries, but CS group identifiers and individual CO registration numbers must remain distinct. The apparent absence of a suffix in the Gazette is not proof that the original agreement lacks a committee assignment. No authoritative registration schema or full individual agreements were reviewed.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Treat the observed layout as source-parsing context; preserve parent notice, committee context and each individual identifier without inferring an authoritative number format."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived 1968 Act arts 25,26,28,32 distinguish notice, limited normative binding effect and general binding declaration. Article 26 does not automatically make every clause binding on every employer after 15 days: it concerns individual employment relations of other employers/workers than Art 19 within committee and CAO scope, subject to a conflicting written individual contract. Article 32 limits retrospective effect of general binding declaration to one year before publication. Full Art 19, hierarchy and residual individual-contract effects remain to be verified.",
+          "evidenceIds": ["e1", "e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Qualify the general binding-effect statement and separate the Article 26 route from a general binding declaration."
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "These are PSC102.02 and 102.04 quarry entries. Source ingestion context can help later Belgian sectors and construction-adjacent research but is not a direct PC124 employer obligation.",
+          "evidenceIds": ["e1", "e3"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Retain as restricted source-navigation context, not executable law.",
+          "resolutionEvidence": [
+            "p-c6ac3e865a8e15f790beaacb",
+            "p-f9f8901cc7b1b4620a98716d",
+            "p-7e368a41bca44b22b1a24544",
+            "p-a697d61c3b1144682431b98f",
+            "p-b10d7b922e4e22a2a1200b1c",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c6ac3e865a8e15f790beaacb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9f8901cc7b1b4620a98716d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b10d7b922e4e22a2a1200b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authoritative CS/CO registration schema and full individual quarry CAOs; current full 1968 Act Art 19 and hierarchy, binding and version history."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 review; legacy decisions visible. Archive passages and external deposited PDFs compared. External sources and Gazette reproductions not represented as archived evidence. No proposition edits or readiness promotion."
+    },
+    {
+      "propositionId": "lk-a30cfe96-08d6-4b57-97de-5f3bfb5c0c02",
+      "inputSha256": "df436fabee5f28087948a1b19d7edbe5c15716557eba7b867a1d2c32b8a2308e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The notice expressly qualifies its summarized term by contrary provisions. Official deposited CAO 183476/CO/106.02, visually checked pages 2–3, Article 8, states the general term is 1 July 2023–30 June 2025, except Articles 1 and 4 continuing until 31 December 2025. Article 4 requires a written worker application to the Social Fund, using the prescribed form and documents, before 31 December 2025 (stated deadline). Article 3 grants the historical benefit for eligible complete months July 2023–June 2025. Do not equate benefit period and application period. Official PDF https://public-search.werk.belgie.be/website-download-service/joint-work-convention/10602/10602-2023-014144.pdf; general binding RD 18 February 2024 NUMAC 2024001147, reproduction https://refli.be/nl/lex/2024001147.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Distinguish general benefit term, extended scope and application provisions, and separately verify individual effects and termination history. Acquire full deposited CAO and binding decree."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived 1968 Act arts 25,26,28,32 distinguish notice, limited normative binding effect and general binding declaration. Article 26 does not automatically make every clause binding on every employer after 15 days: it concerns individual employment relations of other employers/workers than Art 19 within committee and CAO scope, subject to a conflicting written individual contract. Article 32 limits retrospective effect of general binding declaration to one year before publication. Full Art 19, hierarchy and residual individual-contract effects remain to be verified. A subsequent agreement dated 27 April 2026 registered 199626/CO/106.02 is identified by public vLex excerpt https://vlex.be/vid/indemnite-complementaire-cas-credit-1120594782. Sector fund guidance https://fondsbeton.be/nl/sociale-voordelen/vergoeding-tijdskrediet-landingsbaan/ confirms 2026 benefit months and application deadline in June 2027, referring to CAO179 for age 55 and CAO103 for age 60. This is a strong acquisition lead, not yet authenticated or archived primary law; do not extend the 2023 CAO or use its historic rates as current.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "missingSource": "Full authentic CAOs 183476 and 199626, binding decrees and CAO103/170/179 applicable versions; any extension, termination and transitional provisions."
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The substantive agreement concerns PSC106.02 employers and manual workers, with the supplement paid by the concrete industry's social fund. Not a PC124 employer task; indirect benefit context for concrete manufacturers and potential future sector scope.",
+          "evidenceIds": ["e1"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Retain deposit notice as context; separate any future benefit rule and its sector applicability.",
+          "resolutionEvidence": [
+            "p-2b9f5b42008d2435eb0ce256",
+            "p-7e368a41bca44b22b1a24544",
+            "p-a697d61c3b1144682431b98f",
+            "p-b10d7b922e4e22a2a1200b1c",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b9f5b42008d2435eb0ce256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b10d7b922e4e22a2a1200b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic archived deposited CAO 183476 and binding RD 2024001147; full 199626 and binding status, CAO103/170/179, later amendments and residual effects; full current CAO Act Art 19 and hierarchy."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 review; legacy decisions visible. Archive passages and external deposited PDFs compared. External sources and Gazette reproductions not represented as archived evidence. No proposition edits or readiness promotion."
+    },
+    {
+      "propositionId": "lk-d58cbd8b-f61f-4f49-8240-fd66ff6b9d29",
+      "inputSha256": "1b6faa2fb3309a28167e5cfba9825c597a0c0d70f65f236e1d52df749a549e81",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The official deposited CAO 174156/CO/106.02 (https://public-search.werk.belgie.be/website-download-service/joint-work-convention/10602/10602-2022-004963.pdf) confirms the 1 February 2022–31 January 2023 fixed term and three-month registered termination notice in Art 8; visually checked page 2. Scope in Art 1 explicitly names PSC106.02 employers and workers, rather than only inference from the notice suffix. It concerns home-to-usual-workplace transport and separate mode-dependent rules, not a construction-site travel allowance. The notice cannot establish the amount or entitlement.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Preserve source identity and precise historical scope; obtain authentic full CAO and any general binding decree, do not infer rates from notice."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Successive same-subject instruments located: 178078 (RD 15 June 2023 NUMAC 2023042638), 183431 (RD 4 Feb 2024 NUMAC 2024000417), 186325 of 9 Feb 2024 (RD 1 Oct 2024 NUMAC 2024009109, https://etaamb.openjustice.be/nl/2024009109.html, Art 8 term Feb 2024–Jan 2025), 192558 of 14 Feb 2025 (RD 27 May 2025 NUMAC 2025003104, https://refli.be/nl/lex/2025003104, Art 8 term Feb 2025–Jan 2026). ACV's 2026 notice https://www.hetacv.be/acvbie/actualiteit/2026/02/26/tussenkomst-werkgever-vervoerskosten-1-februari-2026 indicates updated transport amounts from Feb 2026; no authentic 2026 CAO confirmed. These are source leads and successive subject terms, not verified legal replacement relations. The 2022 rate must not be used currently.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN",
+          "missingSource": "Authentic archived 174156 and later CAOs/decrees; verified successor/version chain and 2026 applicable transport text; Article 23 individual-contract residual effects where relevant."
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Transport reimbursement is directly relevant to employers within PSC106.02 manufacturing, but this historical notice is only contextual; ordinary PC124 construction employment requires different verified provisions.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Preserve historical reference for manufacturing/adjacent sectors without promoting it into current employer logic.",
+          "resolutionEvidence": [
+            "p-d10f75546f2641921ece1ff6",
+            "p-37d9ace0c1876636354b51a3",
+            "p-7e368a41bca44b22b1a24544",
+            "p-a697d61c3b1144682431b98f",
+            "p-b10d7b922e4e22a2a1200b1c",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d10f75546f2641921ece1ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37d9ace0c1876636354b51a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b10d7b922e4e22a2a1200b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic archived deposited CAO 174156 and binding status, 178078/183431/186325/192558 with verified successor relationship, 2026 primary CAO and applicable individual-contract residual effects."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 review; legacy decisions visible. Archive passages and external deposited PDFs compared. External sources and Gazette reproductions not represented as archived evidence. No proposition edits or readiness promotion."
+    },
+    {
+      "propositionId": "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+      "inputSha256": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article 3 covers only the four subcommittees created in Article 1: electricians installation/distribution, bodywork, precious metals and metal trade, for mainly manual workers and their employers. Article 1 expressly excludes certain other committees including construction PC124 from electricians' scope, and includes activity-specific and logistics exclusions. Do not identify a company's committee merely by its worksite or a generic metal-related activity.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Explicitly link Article 1 scope and maintain the distinction between construction and qualifying specialist employers; no committee classification by Flie."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived 1968 Act arts 25,26,28,32 distinguish notice, limited normative binding effect and general binding declaration. Article 26 does not automatically make every clause binding on every employer after 15 days: it concerns individual employment relations of other employers/workers than Art 19 within committee and CAO scope, subject to a conflicting written individual contract. Article 32 limits retrospective effect of general binding declaration to one year before publication. Full Art 19, hierarchy and residual individual-contract effects remain to be verified. Parent committee approval under the founding decree is a separate issue from substantive CAO validity, representation, binding status and application to a given employer. Article 37 of the 1968 Act concerns creation and scope of subcommittees. Article 8 of the Act and full Article 19 binding rules require direct review before a complete legal rule can be formed.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "missingSource": "Current authentic CAO Act Arts 8,19 and complete scope and binding provisions."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The archive ends with 2012 amendment history. A later royal decree of 18 April 2023 NUMAC 2023202257 (https://refli.be/nl/lex/2023202257) changes Article 2 point 4 membership numbers; it does not on its face amend Article 3. Complete current consolidated history remains unverified. Acquire authentic amendment, do not infer Article 3 repeal from Article 2 change.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "missingSource": "Authentic 2023 amending decree and current consolidated 1985 decree, including subsequent amendments."
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The no-parent-approval rule is institutional and indirectly informs validity and retrieval for specialist electricians/metal firms; not a direct ordinary employer task. Original rejection is justified for PC124 operational retrieval but does not imply absence of relevance for other Belgian sectors.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Keep as legal-source context; no employer compliance task.",
+          "resolutionEvidence": [
+            "p-246b381e39651e662f3c8490",
+            "p-6ed01121a9eb340ab3b83468",
+            "p-5e291e932b6dd5fbb5179260",
+            "p-9972530511d59e4ff1b0966e",
+            "p-8965a4b8e62645e9a98440ca",
+            "p-f6a9cdac2809fbc9e2875a18",
+            "p-7e368a41bca44b22b1a24544",
+            "p-a697d61c3b1144682431b98f",
+            "p-b10d7b922e4e22a2a1200b1c",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-246b381e39651e662f3c8490",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed01121a9eb340ab3b83468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e291e932b6dd5fbb5179260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6a9cdac2809fbc9e2875a18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b10d7b922e4e22a2a1200b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2023 RD 2023202257 and current consolidated 1985 decree; complete CAO Act Arts 8 and 19 and binding hierarchy, subsequent amendments and employer-specific committee scope."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 review; legacy decisions visible. Archive passages and external deposited PDFs compared. External sources and Gazette reproductions not represented as archived evidence. No proposition edits or readiness promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "OTHER",
+      "command": "Factory source.passages 050 and 054; bundle.context 051; renewed claim 055 and current validation 056; public deposited CAO PDF visual checks and comparative statutory/source research",
+      "result": "PASS",
+      "detail": "4/4 expected digests match, no structural diagnostics. Specific temporal and source context findings are bounded by unread sources."
+    }
+  ],
+  "notes": "Four independent semantic reviews; no edits or promotions."
+}

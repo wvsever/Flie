@@ -1,0 +1,834 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cab8c9a92713f7d36119fb2c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-cab8-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9a892b031b7ebd7a4a51311b949bdfd1e7fc328d",
+  "startedAt": "2026-12-15T22:53:04Z",
+  "completedAt": "2026-12-15T23:06:45Z",
+  "assigned": [
+    "lk-120df18c-37da-4568-8a69-ca33f7962ca9",
+    "lk-143e0c48-1a25-49c4-92e3-b5d1f48dad00",
+    "lk-1464aa10-68ab-4407-8952-221fb8885297",
+    "lk-1bfe0267-d76a-4f32-a836-84054f5bf2e1",
+    "lk-1c56c10c-1a84-4bcf-b455-712f2840d74d",
+    "lk-2198d7e2-fefb-47b6-977f-76acdd5f55b9",
+    "lk-252b781d-e992-47f0-a5d8-201f9ad1a263",
+    "lk-272079a2-7018-435d-83d3-c07b83c3affe",
+    "lk-3a3c004a-b05d-4661-81bb-0c73395f029a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-120df18c-37da-4568-8a69-ca33f7962ca9",
+      "inputSha256": "76387a6e0ec1d042d15034f6b9c735a10340fe844126652e253576fa57a572d7",
+      "outputSha256": "c7ad225351de8f0cc109fce95c10f8b1c8c4b846103cfc9817de5c2dd477541f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-6dacfecb-7b9b-45d6-9995-9f88e62f2967",
+        "lk-1092ff93-de3f-4628-9dae-57cba45d6352",
+        "lk-061d26a7-f566-4256-8da1-4f08c1e81c6a",
+        "lk-a1c6e7c6-7ac2-4f76-92a3-3de4b7af1b8a",
+        "lk-6920ef08-db52-4e52-8b30-ff63560f004e"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins four independently amendable rules of art. 5.2.1.8 with different triggers and consequences: § 1 registered-letter notification ten days before start; § 1 ban on using a new installation before the authority's inspection (with the inspector's power to postpone); § 2 civil-liability insurance; § 3 keeping permits, work plan, register and measurement results and handing the registers to OVAM at the end of operation.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into at least four successors (start notification; no use before inspection, with the inspector's power to postpone; liability insurance; document keeping and register hand-over to OVAM), each with the rubric 2 scope and art. 5.2.1.1 § 6 exclusion, and keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-6dacfecb-7b9b-45d6-9995-9f88e62f2967, lk-1092ff93-de3f-4628-9dae-57cba45d6352, lk-061d26a7-f566-4256-8da1-4f08c1e81c6a, lk-a1c6e7c6-7ac2-4f76-92a3-3de4b7af1b8a, lk-6920ef08-db52-4e52-8b30-ff63560f004e, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-eb67bfe8b0386b47b4a2c57d",
+            "p-ac30620cb234643a5700ce14",
+            "p-7b395f0fd83c866e1c5777d0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Art. 5.2.1.1 § 6 (same scope article, version from 4 October 2014, read in the context bundle) states that section 5.2.1, which contains art. 5.2.1.8, does not apply to installations of rubrics 2.2.2 h), 2.3.2 f) and 2.3.3 b). Rubric 2.2.2 h) (annex 1, version from 3 November 2026) is the class 3 treatment of waste from one specific building, demolition or road works site, reused at least 50% on site, operating no longer than one year and on or next to the site - the typical mobile crusher on a construction site. The record omits this exclusion and instead says it was not established whether a site crusher is classified, which overstates the reach of the obligations for the construction scenario Flie cares about.",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add the art. 5.2.1.1 § 6 exclusion (passage p-5df3a91da09e0d979d427f31) and the rubric 2.2.2 h) wording as an exception, and replace the 'not established' limitation with the reading that an on-site crusher meeting 2.2.2 h) is class 3 and outside section 5.2.1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the binding text: art. 5.2.1.1 § 6 (version from 4 October 2014) disapplies section 5.2.1 to rubrics 2.2.2 h), 2.3.2 f) and 2.3.3 b); rubric 2.2.2 h) (annex 1, version from 3 November 2026) is class 3 treatment of waste from one specific construction and demolition site or road works, at least 50% reused at the place of origin, operating at most one year, within 1,000 m of the road works or on or next to the plot of the site. The exclusion and the rubric wording are an exception in every successor, and the 'not established' statement is replaced in the successors by this reading.",
+          "resolutionEvidence": ["p-5df3a91da09e0d979d427f31", "p-c9e0fb7c6da089eb59498de1"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f3] The inspector's power to postpone the start is an authority power, not a condition of the operator's duty.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move it to limitations or to the successor on use before inspection as an authority power.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The inspector's power to postpone the start is now stated in the inspection-before-use successor (lk-1092ff93) as timing marked as an authority power, not an operator condition.",
+          "resolutionEvidence": ["p-eb67bfe8b0386b47b4a2c57d"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins at least four independently amendable operator duties of art. 5.2.1.8 with different triggers and timing: § 1 notification by registered letter at least ten days before the planned start and no use of a new installation before the authority's inspection; § 2 sufficient civil-liability insurance (a standing duty with no trigger); § 3 keeping permits and the approved work plan available (with its own permit derogation); § 3 keeping the register and measurement results for the whole operating period and handing the registers to OVAM when operation ends.",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into successors: (a) § 1 start notification and inspection before use; (b) § 2 civil-liability insurance; (c) § 3 permits and work plan kept at the installation unless the permit provides otherwise; (d) § 3 register and measurement results kept for the operating period and registers handed to OVAM at the end. Retain this record as the SPLIT origin with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-6dacfecb-7b9b-45d6-9995-9f88e62f2967, lk-1092ff93-de3f-4628-9dae-57cba45d6352, lk-061d26a7-f566-4256-8da1-4f08c1e81c6a, lk-a1c6e7c6-7ac2-4f76-92a3-3de4b7af1b8a, lk-6920ef08-db52-4e52-8b30-ff63560f004e, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-eb67bfe8b0386b47b4a2c57d",
+            "p-ac30620cb234643a5700ce14",
+            "p-7b395f0fd83c866e1c5777d0"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus b f2] The rubric 2 title exceptions also contain item 1 (dismantling, cutting, pressing or sawing at the place of production before collection) and item 3 (storage and sorting at one operating seat of business waste from several operating seats of the same person, not for waste processors, collectors or dealers); item 3 is directly relevant to a contractor with several yards but is not mentioned.",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Mention title exceptions 1 and 3 of rubric 2 alongside item 2 in the scope successors.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Rubric 2 title exceptions 1 and 3 are quoted alongside exception 2 in every successor.",
+          "resolutionEvidence": ["p-450bcef7eaa7ec2123293f4e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb67bfe8b0386b47b4a2c57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac30620cb234643a5700ce14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b395f0fd83c866e1c5777d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Original kept as SPLIT with its meaning unchanged; only a dated limitation line (and lifecycle, review set to null) changed. 5 successors, each verified against the archived binding text and validated."
+    },
+    {
+      "propositionId": "lk-143e0c48-1a25-49c4-92e3-b5d1f48dad00",
+      "inputSha256": "780d8dc6adf644af0f04931bff18b51cedb52b3e1bf1009158c0756c11217c42",
+      "outputSha256": "8125e38ad0a11f3b10214c48ff7b8c4cd06b2b93ea2ea0e7115d468d6b7bb865",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-20d02243-ba79-4147-8ec6-4bad5a984ec8",
+        "lk-da620e4c-ed14-48f7-97df-49ff3da1c0c4",
+        "lk-d1fd0af1-34e2-4593-89a8-a3a178b523a5",
+        "lk-30307aa3-155e-42b8-aecf-b52f212697e0"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Four separately amendable prohibitions of art. 5.38.0.3 §§ 1-4 are joined, with different scopes and addressees: §§ 1, 3 and 4 concern rooms where explosives are stored and bind the operator's room design and storage, while § 2 (smoking and open-flame or spark work) also covers rooms where explosives are prepared, handled or processed and binds anyone working there, as the record's own limitation notes. The actor field mixes both.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into successors: heating appliances (§ 1); smoking and hot-work ban in storage, preparation, handling and processing rooms (§ 2, addressed to anyone working there and the operator); flammable pipes (§ 3); storage of other GHS01/GHS02 products (§ 4). Keep this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-20d02243-ba79-4147-8ec6-4bad5a984ec8, lk-da620e4c-ed14-48f7-97df-49ff3da1c0c4, lk-d1fd0af1-34e2-4593-89a8-a3a178b523a5, lk-30307aa3-155e-42b8-aecf-b52f212697e0, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-3f2c53b2bd5e63a355cdf2ec",
+            "p-f7e81a1f32572d4a67eeb4ca",
+            "p-c1e867213a6a4b2897152894",
+            "p-f4479e4d1bd332b9c636c2ea"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] 'Flammable pipes' misdescribes § 3, which bans pipes carrying flammable gases of category 1 or flammable liquids of categories 1 to 3 in the room and its walls, ceiling and floor; 'other flammable products' should be other easily combustible materials or products with GHS01 or GHS02.",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Use the precise CLP categories and pictograms in the title.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Successor titles state § 3 as pipes with flammable gases of category 1 or flammable liquids of categories 1 to 3, and § 4 as other easily combustible materials or GHS01/GHS02 products.",
+          "resolutionEvidence": ["p-c1e867213a6a4b2897152894", "p-f4479e4d1bd332b9c636c2ea"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 5.38.0.3 §§ 1-4 are four separate prohibitions with different scopes and addressees in practice: § 1 heating appliances (storage rooms only); § 2 smoking and open-flame or spark-producing work (rooms where explosives are stored, prepared, handled or processed, and binding anyone working there); § 3 pipes with flammable gases or liquids, also in walls, ceiling and floor (a construction/fit-out rule); § 4 storage of other easily flammable materials or GHS01/GHS02 products. One record with one actor and action cannot carry these distinct triggers.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split per paragraph (at least § 2 separately, since its room scope and addressee differ), each with the chapter scope (art. 5.38.0.1, rubric 38, without prejudice to the federal explosives rules) as condition.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-20d02243-ba79-4147-8ec6-4bad5a984ec8, lk-da620e4c-ed14-48f7-97df-49ff3da1c0c4, lk-d1fd0af1-34e2-4593-89a8-a3a178b523a5, lk-30307aa3-155e-42b8-aecf-b52f212697e0, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-3f2c53b2bd5e63a355cdf2ec",
+            "p-f7e81a1f32572d4a67eeb4ca",
+            "p-c1e867213a6a4b2897152894",
+            "p-f4479e4d1bd332b9c636c2ea"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] § 4 bans storage of 'andere gemakkelijk brandbare materialen of producten gekenmerkt door GHS01 of GHS02'; the action renders it as 'other GHS01 or GHS02 products' and drops the easily flammable materials.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Render § 4 as: no storage of other easily flammable materials, or of products labelled GHS01 or GHS02, in explosives storage rooms.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The § 4 successor renders the ban as other easily combustible materials, or products labelled GHS01 or GHS02, and notes the alternative grammatical reading.",
+          "resolutionEvidence": ["p-f4479e4d1bd332b9c636c2ea"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f2c53b2bd5e63a355cdf2ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e81a1f32572d4a67eeb4ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1e867213a6a4b2897152894",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4479e4d1bd332b9c636c2ea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Original kept as SPLIT with its meaning unchanged; only a dated limitation line (and lifecycle, review set to null) changed. 4 successors, each verified against the archived binding text and validated."
+    },
+    {
+      "propositionId": "lk-1464aa10-68ab-4407-8952-221fb8885297",
+      "inputSha256": "4236970fad3d9778afd5ad4d2551601c2ca675ebe873af09eb66ae76d8523f3b",
+      "outputSha256": "75d10d4f41cc3b702afd90bfcc2a0ab0d75934825faf377baaea48b2e8546409",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-fb32d46d-8fb5-45bc-afa3-1c717a2f3a86",
+        "lk-d846880d-4e4f-487e-adf1-13cabb2cd435",
+        "lk-7e57dee8-5980-4eb0-ad9e-92f65db96f46"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Three independently amendable rules are joined: § 7 ban on unrelated manufacturing or handling in stores and separation-distance zones; § 8 first sentence, storage only in the designated store; § 8 second sentence, empty contaminated portable containers kept in a reserved, marked place (a positive obligation filed under kind 'prohibition'). They differ in object, condition and modality.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into three successors (handling ban in stores and zones; storage only in the designated store; empty contaminated containers in a reserved marked place, kind obligation), keeping this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-fb32d46d-8fb5-45bc-afa3-1c717a2f3a86, lk-d846880d-4e4f-487e-adf1-13cabb2cd435, lk-7e57dee8-5980-4eb0-ad9e-92f65db96f46, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": ["p-510ca9060287ff28d3f6c841", "p-7c562769709e03d36e1ee5c1"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Art. 5.6.1.1.4 § 6 (context passage p-f1328fb63b2f550b740cbe3b) disapplies the separation distances, unless the permit says otherwise, for laboratories, stores below the rubric 6.4.1 lower limit and stores of at most 5000 l in packaging of at most 30 l; for such stores the § 7 zones bounded by separation distances do not arise, though the ban in the store itself remains. Relevant to small contractor depots.",
+          "evidenceIds": [],
+          "proposedCorrection": "Note the § 6 effect on the zone part of the § 7 ban in the successor record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The § 7 successor states as a condition that § 6 disapplies the separation distances for laboratories, stores below the rubric 6.4.1 lower limit and stores of at most 5,000 l in packaging of at most 30 l, so no zone arises there.",
+          "resolutionEvidence": ["p-f1328fb63b2f550b740cbe3b"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins three independently amendable rules of art. 5.6.1.1.4: § 7 ban on manufacturing or other unrelated handling in the stores and in the zones bounded by the separation distances or safety screens; § 8 first sentence, products only in the designated storage room; § 8 second sentence, empty contaminated portable containers in a reserved, clearly marked place. They have different places and objects.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into one record for § 7 and one or two records for § 8 (storage location; empty contaminated containers), each with the rubric 6.4 scope of art. 5.6.1.1.1.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-fb32d46d-8fb5-45bc-afa3-1c717a2f3a86, lk-d846880d-4e4f-487e-adf1-13cabb2cd435, lk-7e57dee8-5980-4eb0-ad9e-92f65db96f46, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": ["p-510ca9060287ff28d3f6c841", "p-7c562769709e03d36e1ee5c1"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] Art. 5.6.1.1.4 § 6 (context passage p-f1328fb63b2f550b740cbe3b) disapplies the separation distances, unless the permit provides otherwise, for laboratory storage, storage below the rubric 6.4.1 lower limit and stores of at most 5,000 l in packaging of at most 30 l; for those stores no zone bounded by separation distances exists, which limits the reach of § 7. Not mentioned.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note in the § 7 successor that the zone part of the ban presupposes separation distances, which § 6 disapplies in the listed cases.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "As for the other review: the § 6 effect on the zone part of § 7 is a condition of the § 7 successor.",
+          "resolutionEvidence": ["p-f1328fb63b2f550b740cbe3b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-510ca9060287ff28d3f6c841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Original kept as SPLIT with its meaning unchanged; only a dated limitation line (and lifecycle, review set to null) changed. 3 successors, each verified against the archived binding text and validated."
+    },
+    {
+      "propositionId": "lk-1bfe0267-d76a-4f32-a836-84054f5bf2e1",
+      "inputSha256": "bec74245f271fdbe0ae293c98cc6be551c35d8fe2e4a9f59889c17f6e593aabb",
+      "outputSha256": "edaf912381961f9de70f6b286cc3eb022e9447983bfa758127ded605e3a9856c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-fd64338c-878e-4a9a-a2e6-a2670088ae2d",
+        "lk-26d53fa4-5069-4973-bd6f-4b86a26ec8be",
+        "lk-0336978c-ec5a-4f14-8f14-d83dcb530332",
+        "lk-9cedb7f5-3bb1-4b1a-8a37-2786d3613127"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record merges two articles of different sections with different scopes (art. 5.6.1.3.4, rubric 6.4 flammable liquids; art. 5.17.4.3.4, rubric 17 dangerous liquids) whose wording differs materially: the leak-detection check is unconditional in 5.6.1.3.4 but 'in voorkomend geval' in 5.17.4.3.4, and the recognised fuel-oil technician route covers flammable liquids for heating in one and group 2 dangerous liquids for heating in the other. It also joins the pre-placement check, the pre-use check and the separate duty to show the permit or notification (stored as a 'condition'). Either article can be amended independently.",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split per article (5.6.1.3.4 and 5.17.4.3.4), each carrying its own scope article (5.6.1.1.1; 5.17.4.1.1), its own item list and expert route; record the operator's duty to give access to the permit or notification as a separate obligation or clearly as a distinct action. Keep this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-fd64338c-878e-4a9a-a2e6-a2670088ae2d, lk-26d53fa4-5069-4973-bd6f-4b86a26ec8be, lk-0336978c-ec5a-4f14-8f14-d83dcb530332, lk-9cedb7f5-3bb1-4b1a-8a37-2786d3613127, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-ab2bf27b160356dc1da3af6d",
+            "p-86de77c570fa47688dc2326d",
+            "p-3635f90ffdd36990cb507b64",
+            "p-bed215324516fc36b4f4ceb3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record merges two articles of two different regimes (art. 5.6.1.3.4 for rubric 6.4 flammable liquids and art. 5.17.4.3.4 for rubric 17 dangerous liquids), which differ in content (leak detection always checked vs only where present; fuel-oil technician for heating storage of flammable liquids vs of group 2 dangerous liquids) and are amended separately, and it also joins two checks with different triggers (before placement; after installation but before use).",
+          "evidenceIds": ["e2", "e3", "e4", "e7", "e8", "e9"],
+          "proposedCorrection": "Create one successor per article (optionally separating the pre-placement check from the pre-use check), each with its own section scope (art. 5.6.1.1.1 / 5.17.4.1.1) and its own supervisor rule.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-fd64338c-878e-4a9a-a2e6-a2670088ae2d, lk-26d53fa4-5069-4973-bd6f-4b86a26ec8be, lk-0336978c-ec5a-4f14-8f14-d83dcb530332, lk-9cedb7f5-3bb1-4b1a-8a37-2786d3613127, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-ab2bf27b160356dc1da3af6d",
+            "p-86de77c570fa47688dc2326d",
+            "p-3635f90ffdd36990cb507b64",
+            "p-bed215324516fc36b4f4ceb3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab2bf27b160356dc1da3af6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86de77c570fa47688dc2326d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Original kept as SPLIT with its meaning unchanged; only a dated limitation line (and lifecycle, review set to null) changed. 4 successors, each verified against the archived binding text and validated."
+    },
+    {
+      "propositionId": "lk-1c56c10c-1a84-4bcf-b455-712f2840d74d",
+      "inputSha256": "d8f633280e6ed68be7eb7005c1885bb41116f342042e28498c77614f558ab750",
+      "outputSha256": "889900487e8101f15b24b2f8ee3323e2e8e07c7a6993d6ed20fea134573a3383",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-558a7d6a-f87d-4295-a95d-6ff805e4655e",
+        "lk-01031a80-0899-48e5-b5a6-2344465e2231",
+        "lk-058d4d43-7e59-4445-99c1-2c4932d54d24",
+        "lk-84e7fdf5-106a-4748-bd99-bf0ac6cd268d",
+        "lk-5397a8f6-f72c-4bb4-af76-12d57ccd4ba4"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins at least four independently amendable rules of art. 5.6.1.1.5 with different places, actors and exceptions: § 2, 1° hot-work ban in storage rooms with its maintenance/repair exception and written instruction; § 2, 2° smoking ban with its signage duty and company-entrance exception; § 3, 1° ban on smoking, fire and combustible storage within the AREI-zoned places around tanks, pumps, pipes, dispensers and unloading place; § 3, 2° ban on spark-producing shoes or clothing in non-public places; plus the § 4 pictogram duty. The hot-work rule (the one the record's Flie note relies on) has its own trigger and exception.",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into successors: hot-work ban with written-instruction exception (§ 2, 1°); smoking ban and signage with entrance exception (§ 2, 2°); zoned-area ban (§ 3, 1°) with § 4 pictograms; clothing ban (§ 3, 2°). Keep this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-558a7d6a-f87d-4295-a95d-6ff805e4655e, lk-01031a80-0899-48e5-b5a6-2344465e2231, lk-058d4d43-7e59-4445-99c1-2c4932d54d24, lk-84e7fdf5-106a-4748-bd99-bf0ac6cd268d, lk-5397a8f6-f72c-4bb4-af76-12d57ccd4ba4, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-12d5ea81176ccf5cd56f1719",
+            "p-baa7246814e9a438595fa3b9",
+            "p-33c317f45e02e0d6680a9861"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 5.6.1.1.5 §§ 2-4 contain distinct rules with different places, actors and triggers: § 2 1° ban on open-flame or spark-producing work in storage rooms with the maintenance/repair exception and written instructions; § 2 2° smoking ban plus the operator's duty to post it (with the site-wide-sign exception); § 3 1° bans on smoking, fire and storing combustibles within the AREI zoned places around tanks, pumps, dispensers and the unloading place; § 3 2° ban on spark-producing shoes or clothing in non-public places; § 4 duty to show the § 3 bans with pictograms. Workers' prohibitions and the operator's signage duties are mixed in one action.",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split at least into: hot-work ban with its exception (§ 2 1°); smoking ban and signage in storage rooms (§ 2 2°); zoned-place bans with pictograms (§ 3 1° and § 4); clothing ban (§ 3 2°). Keep the rubric 6.4 classification material as shared condition or a linked scope record.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-558a7d6a-f87d-4295-a95d-6ff805e4655e, lk-01031a80-0899-48e5-b5a6-2344465e2231, lk-058d4d43-7e59-4445-99c1-2c4932d54d24, lk-84e7fdf5-106a-4748-bd99-bf0ac6cd268d, lk-5397a8f6-f72c-4bb4-af76-12d57ccd4ba4, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-12d5ea81176ccf5cd56f1719",
+            "p-baa7246814e9a438595fa3b9",
+            "p-33c317f45e02e0d6680a9861"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12d5ea81176ccf5cd56f1719",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baa7246814e9a438595fa3b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33c317f45e02e0d6680a9861",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Original kept as SPLIT with its meaning unchanged; only a dated limitation line (and lifecycle, review set to null) changed. 5 successors, each verified against the archived binding text and validated."
+    },
+    {
+      "propositionId": "lk-2198d7e2-fefb-47b6-977f-76acdd5f55b9",
+      "inputSha256": "bb65ddee6b317efc24fc35ecd21421676c4e54986c39481064c93a63bcbd7bec",
+      "outputSha256": "6de313a4088ec84a5d7e1a78319f284902d9c5f8bd3d629f963971a199cf172b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-3528d15b-a00e-4345-9908-3b3cf410626b",
+        "lk-dcadd623-d53f-43a0-beb9-f4f6f0121855",
+        "lk-f66d8f76-1ab0-48b8-8957-eb2db43206c9",
+        "lk-248e436c-62af-413f-951b-9d93ac05ef40",
+        "lk-42d3aba6-091f-4175-8ee9-ee80c8b5824e"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "[Opus a f1] The record is typed 'definition' but joins the scope article 6.13.1.1 with four separate obligations (6.13.1.2 wellbeing code and AREI; 6.13.1.3 code of good practice; 6.13.1.4 section 4.5.5; 6.13.1.5 heat-producing installations in GHS02 storage rooms, which has its own trigger and a 100 °C limit). Each article is independently amendable and the obligations are not definitions.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Keep a scope/definition record for art. 6.13.1.1 only and create obligation successors for arts. 6.13.1.2-6.13.1.5 linked to it; keep this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-3528d15b-a00e-4345-9908-3b3cf410626b, lk-dcadd623-d53f-43a0-beb9-f4f6f0121855, lk-f66d8f76-1ab0-48b8-8957-eb2db43206c9, lk-248e436c-62af-413f-951b-9d93ac05ef40, lk-42d3aba6-091f-4175-8ee9-ee80c8b5824e, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-36e238dc91ad289c98f8ff58",
+            "p-eaa2ce0c302c741a4ec390a1",
+            "p-be11cca0d7a6db65f2079379",
+            "p-fbe9584ff3924bf4dd5e585c",
+            "p-915dd7f3d986d40fde72edae"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f2] Part 6 of VLAREM II is headed 'Milieuvoorwaarden voor niet-ingedeelde inrichtingen'; the title should say the chapter concerns non-classified installations so that a reader does not apply it to a rubric 12 installation.",
+          "evidenceIds": [],
+          "proposedCorrection": "Name Part 6 (non-classified installations) in the title or scope condition.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Every successor title names Part 6 (non-classified installations); the scope successor quotes the Part 6 and chapter 6.13 headings.",
+          "resolutionEvidence": ["p-b91530af477835aa355d543a", "p-12b7ee8841ef85945cd4f3bf"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "[Opus b f1] Typed as a definition, the record combines the scope of chapter 6.13 (art. 6.13.1.1) with four separate obligations (art. 6.13.1.2 wellbeing code and AREI; 6.13.1.3 code of good practice; 6.13.1.4 section 4.5.5; 6.13.1.5 heat-producing installations in GHS02 storage rooms at most 100 °C and no direct contact). Each article is separately amendable, and art. 6.13.1.5 has its own trigger (a room storing GHS02 products).",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Keep this record as the scope definition of art. 6.13.1.1 only (non-classified electrical installations, chapter heading 'niet-ingedeelde'), and move arts. 6.13.1.2-6.13.1.5 into obligation successors linked to it.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-3528d15b-a00e-4345-9908-3b3cf410626b, lk-dcadd623-d53f-43a0-beb9-f4f6f0121855, lk-f66d8f76-1ab0-48b8-8957-eb2db43206c9, lk-248e436c-62af-413f-951b-9d93ac05ef40, lk-42d3aba6-091f-4175-8ee9-ee80c8b5824e, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-36e238dc91ad289c98f8ff58",
+            "p-eaa2ce0c302c741a4ec390a1",
+            "p-be11cca0d7a6db65f2079379",
+            "p-fbe9584ff3924bf4dd5e585c",
+            "p-915dd7f3d986d40fde72edae"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f2] Section 4.5.5 is archived in the same source (art. 4.5.5.1, version from 31 March 2012, heading 'Voorwaarden voor inrichtingen van klasse 3': noise limits for new, changed and existing installations); the limitation calls it unread and only guesses it concerns noise.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Read art. 4.5.5.1 and state what the cross-reference imports for the art. 6.13.1.4 successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 4.5.5.1 (version from 31 March 2012) was read; the art. 6.13.1.4 successor states its noise limits for new and changed installations and the best-possible approach for existing ones; the annexes with guide values stay unread and are stated as unknown.",
+          "resolutionEvidence": [
+            "p-b4a152f70eb71fc613b22634",
+            "p-3dbeac4de19d4fc5100f938e",
+            "p-61267683ac68e45bf6c59b04",
+            "p-9d3751ae1c4e7764225ac315"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa2ce0c302c741a4ec390a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be11cca0d7a6db65f2079379",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbe9584ff3924bf4dd5e585c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-915dd7f3d986d40fde72edae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Original kept as SPLIT with its meaning unchanged; only a dated limitation line (and lifecycle, review set to null) changed. 5 successors, each verified against the archived binding text and validated."
+    },
+    {
+      "propositionId": "lk-252b781d-e992-47f0-a5d8-201f9ad1a263",
+      "inputSha256": "de5e7531bc60df39983e993d020a738a246c0c8217d721e1c7bcff5cb2ad6d05",
+      "outputSha256": "59da75fcccce5deddcaefaf05366d4522b1145daf4b8411e1e2409223d1ecac0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-2f6c7146-471c-40f7-97d3-829e1a202221",
+        "lk-c8161a3e-6097-48f2-97fb-5debf126d4bc",
+        "lk-391ede92-3c5f-43a2-977c-06a3fb93cc54",
+        "lk-324c8a68-5284-43c8-874b-beb0507442c4",
+        "lk-4714f157-0c9f-4baa-be42-487b0cdc76ef",
+        "lk-60951888-07be-4075-89e3-4a1e87cb93d1",
+        "lk-764dfc08-6a3c-4e4c-b07a-6c8ba5bd5012",
+        "lk-325461f9-48ef-45d9-ab54-1dc5c92bb8e6"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins the grouping rule (5.17.2.1 § 2), five separate storage requirements of 5.17.2.2 §§ 1-5 (sun and 50 °C, location, floor, segregation of reacting aerosols with an alternative, access), the separation-distance rule of 5.17.2.4 with annex 5.17.1 table A, the transitional rule of 5.17.2.5 and the rubric 17.1.1 classification thresholds. These have different triggers, exceptions and amendment histories (5.17.2.4 from 23 February 2017; others from 1 June 2015).",
+          "evidenceIds": ["e3", "e6", "e7", "e8", "e10", "e12", "e13", "e15", "e17", "e20"],
+          "proposedCorrection": "Split into successors at least for: aerosol groups (definition); temperature and sun; location ban; floor requirements (including that they also apply within the 5.17.2.4 safety-distance zone); segregation with alternative; access; separation distances with table A and the 5.17.2.5 transition. Keep the rubric 17.1.1 thresholds as a separate threshold record or a linked dependency. Keep this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-2f6c7146-471c-40f7-97d3-829e1a202221, lk-c8161a3e-6097-48f2-97fb-5debf126d4bc, lk-391ede92-3c5f-43a2-977c-06a3fb93cc54, lk-324c8a68-5284-43c8-874b-beb0507442c4, lk-4714f157-0c9f-4baa-be42-487b0cdc76ef, lk-60951888-07be-4075-89e3-4a1e87cb93d1, lk-764dfc08-6a3c-4e4c-b07a-6c8ba5bd5012, lk-325461f9-48ef-45d9-ab54-1dc5c92bb8e6, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-a977df353f32fb392cca35ec",
+            "p-858ab27ae51e32ebd65304e8",
+            "p-9d19fa59be023eef7ca92174",
+            "p-bb7fd8af0417ac58b3a1bc5a",
+            "p-3f644a2b520c8a7bb52c4c12",
+            "p-a98b71a80a05bbbdf036b7f4",
+            "p-f336528adab68e8ff9f9ef8a",
+            "p-e2042a097737732c06c73415"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] Art. 5.17.2.2 § 3 last sentence ('Deze voorschriften gelden eveneens binnen de zone afgebakend door de veiligheidsafstanden, vermeld in artikel 5.17.2.4') is omitted from the floor condition.",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add the extension of the floor requirements to the safety-distance zone.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The floor successor states that the requirements also apply within the safety-distance zone of art. 5.17.2.4.",
+          "resolutionEvidence": ["p-bb7fd8af0417ac58b3a1bc5a"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins the group definition (art. 5.17.2.1 § 2), five separate storage rules (art. 5.17.2.2 §§ 1-5: sun and 50 °C, location, floor, separation of reacting aerosols, no access for unauthorised persons), the separation distances (art. 5.17.2.4 with annex 5.17.1), a transitional rule (art. 5.17.2.5) and classification thresholds (rubric 17.1.1). These are independently amendable provisions with different triggers.",
+          "evidenceIds": ["e3", "e6", "e7", "e8", "e10", "e12", "e13", "e15", "e17", "e20"],
+          "proposedCorrection": "Split into a scope/grouping record, one record per rule of art. 5.17.2.2 (or tightly grouped ones), a separation-distance record (art. 5.17.2.4 with annex 5.17.1 and the 5.17.2.5 transition) and link the classification thresholds.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-2f6c7146-471c-40f7-97d3-829e1a202221, lk-c8161a3e-6097-48f2-97fb-5debf126d4bc, lk-391ede92-3c5f-43a2-977c-06a3fb93cc54, lk-324c8a68-5284-43c8-874b-beb0507442c4, lk-4714f157-0c9f-4baa-be42-487b0cdc76ef, lk-60951888-07be-4075-89e3-4a1e87cb93d1, lk-764dfc08-6a3c-4e4c-b07a-6c8ba5bd5012, lk-325461f9-48ef-45d9-ab54-1dc5c92bb8e6, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-a977df353f32fb392cca35ec",
+            "p-858ab27ae51e32ebd65304e8",
+            "p-9d19fa59be023eef7ca92174",
+            "p-bb7fd8af0417ac58b3a1bc5a",
+            "p-3f644a2b520c8a7bb52c4c12",
+            "p-a98b71a80a05bbbdf036b7f4",
+            "p-f336528adab68e8ff9f9ef8a",
+            "p-e2042a097737732c06c73415"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] Art. 5.17.2.2 § 3 ends 'Deze voorschriften gelden eveneens binnen de zone afgebakend door de veiligheidsafstanden, vermeld in artikel 5.17.2.4' (floor rules also apply within the safety-distance zone), and art. 5.17.2.4 § 3 lets a safety screen reduce the distances; neither is stated as a condition or exception.",
+          "evidenceIds": ["e9", "e15"],
+          "proposedCorrection": "Add the zone extension to the floor rule and the safety-screen reduction to the distance successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The zone extension is in the floor successor; the safety-screen reduction (art. 5.17.2.4 § 3) and the permit derogation (§ 5) are exceptions in the separation-distance successor.",
+          "resolutionEvidence": [
+            "p-bb7fd8af0417ac58b3a1bc5a",
+            "p-613f2109681f85d9a4a0f22a",
+            "p-1ba9f9e5ad6c1e3d257ebee9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a977df353f32fb392cca35ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-858ab27ae51e32ebd65304e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d19fa59be023eef7ca92174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb7fd8af0417ac58b3a1bc5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f644a2b520c8a7bb52c4c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a98b71a80a05bbbdf036b7f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f336528adab68e8ff9f9ef8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2042a097737732c06c73415",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Original kept as SPLIT with its meaning unchanged; only a dated limitation line (and lifecycle, review set to null) changed. 8 successors, each verified against the archived binding text and validated."
+    },
+    {
+      "propositionId": "lk-272079a2-7018-435d-83d3-c07b83c3affe",
+      "inputSha256": "20e6dc288445735e86c3f0a4aad0d3747d6f6fb16313a30c25b2e6ff9c395ad1",
+      "outputSha256": "6fbf014c6a3acbd49891e3d02b9c88b6184cc94d9f9c195c977ced4cded776ff",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-2ca6c4b3-80c1-4fe9-a5a5-90da646a5e81",
+        "lk-771179e8-347f-4706-88ff-8105fa664222",
+        "lk-4fbfc2d3-f857-4fa8-b035-6c3f8b58619d"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record joins three independently amendable rules of art. 6.4.0.1: § 2 which asbestos applications may be removed by oneself and that others may be removed only by specialised companies (stored as an 'exception' although it is a reservation to specialised companies); § 3 precautions, no minors present and P3 mask during self-removal; § 4 separate storage from other demolition waste, which applies to the asbestos applications generally and not only to self-removal.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into successors: self-removal permission and reservation of other applications to specialised companies (§ 2); precautions during self-removal (§ 3); separate storage of asbestos applications (§ 4). Keep this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-2ca6c4b3-80c1-4fe9-a5a5-90da646a5e81, lk-771179e8-347f-4706-88ff-8105fa664222, lk-4fbfc2d3-f857-4fa8-b035-6c3f8b58619d, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-753e7c0528b92092bdd12c7a",
+            "p-85cdfed268a1e836b8e40f53",
+            "p-f84dab34b15f00cb59817e5f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Art. 6.4.0.1 sits in Part 6 'Milieuvoorwaarden voor niet-ingedeelde inrichtingen'; the title and actor do not say so, while the limitation points to art. 4.7.0.1 for classified installations. The neighbouring § 5 ban on high-speed tools, high-pressure cleaners and compressors is also not referenced.",
+          "evidenceIds": [],
+          "proposedCorrection": "State the Part 6 scope in the title or a condition and reference § 5 (or its record) as related.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Every successor states the Part 6 and chapter 6.4 scope with art. 6.1.0.1 and refers to art. 4.7.0.1 for classified installations and to the § 5 record lk-b41805ad.",
+          "resolutionEvidence": [
+            "p-b91530af477835aa355d543a",
+            "p-64355c1237098c156a1d4786",
+            "p-cd4d0620b084098af773fd9c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 6.4.0.1 §§ 2-4 contain separately amendable rules: § 2 which applications may be removed oneself and that others go to specialised companies; § 3 the protective measures, the ban on minors and the P3 mask during removal; § 4 separate storage of asbestos waste from other demolition waste (which applies to the waste stream, not only to self-removal).",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) § 2 self-removal permission and specialised-company reservation; (b) § 3 measures during removal; (c) § 4 separate storage. Link § 5 (ban on high-speed tools, p-cd4d0620b084098af773fd9c) as related record.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-2ca6c4b3-80c1-4fe9-a5a5-90da646a5e81, lk-771179e8-347f-4706-88ff-8105fa664222, lk-4fbfc2d3-f857-4fa8-b035-6c3f8b58619d, one rule each with SPLIT_FROM edges, the chapter or section scope article and the exceptions and transitional rules of the same instrument; the original is kept unchanged as SPLIT with a dated limitation line.",
+          "resolutionEvidence": [
+            "p-753e7c0528b92092bdd12c7a",
+            "p-85cdfed268a1e836b8e40f53",
+            "p-f84dab34b15f00cb59817e5f"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The title 'may be removed oneself' can read as a permission for a construction employer to have workers remove these applications; for employers the federal Codex on well-being at work (title VI chapter 3, asbestos) sets its own conditions. The limitation flags this but the title and actor ('whoever removes') do not.",
+          "evidenceIds": [],
+          "proposedCorrection": "State in the title or actor that this is the environmental rule for self-removal and does not replace the Codex asbestos rules for employers.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The § 2 successor title and every successor's limitations state that this regional environmental rule does not replace or grant anything under the federal well-being codex asbestos rules (linked records lk-2dc94770, lk-68e530d1).",
+          "resolutionEvidence": ["p-753e7c0528b92092bdd12c7a"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[GPT-6.2 p1020 f1] Article 6.4.0.1 §§2–4 combines distinct permission and specialized-company scope, exposure controls, prohibition of minors, respiratory protection and waste-separation duties. Paragraph 3 is triggered by demolition/removal of the §2 applications, not solely by the actor removing them themselves. Federal worker-protection simple-handling and enterprise authorization requirements are separate.",
+          "evidenceIds": [],
+          "proposedCorrection": "Split permission/specialized-company limitation and distinct duties into atomic propositions with their own actors and triggers; preserve the precise §2 alternatives and §3 reference to the applications. Link and independently review federal worker-protection/authorization conditions before using a regional permission operationally.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into the § 2 permission and specialised-company reservation (both alternatives of 1° kept separate), the § 3 measures triggered by demolition or removal of § 2 material (not only self-removal, with the minors ban and P3 mask) and the § 4 separate storage. Federal well-being codex rules are linked as separate records and stated as not compared; no self-removal authorisation under federal law is inferred.",
+          "resolutionEvidence": [
+            "p-753e7c0528b92092bdd12c7a",
+            "p-85cdfed268a1e836b8e40f53",
+            "p-f84dab34b15f00cb59817e5f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-753e7c0528b92092bdd12c7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85cdfed268a1e836b8e40f53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f84dab34b15f00cb59817e5f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Original kept as SPLIT with its meaning unchanged; only a dated limitation line (and lifecycle, review set to null) changed. 3 successors, each verified against the archived binding text and validated."
+    },
+    {
+      "propositionId": "lk-3a3c004a-b05d-4661-81bb-0c73395f029a",
+      "inputSha256": "8269a9a126e1224372975a7a5dcc31af87bb7cc34b8186a93674b039e6592da3",
+      "outputSha256": "339d1860503e26e0e42e44b7d027a98ef5eb3cd6ffd035e0c31771c234b604f0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 pesticide-federal10 f1] The archived Article 34(2),(7) supports the data and twenty calendar days; the start event is not explicitly specified. No material textual error identified, but legal force after the 1 July 2025 consolidation remains unverified.",
+          "proposedCorrection": "Confirm current authentic version and keep the inferred trigger explicit.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The timing now states that art. 34 § 7 names no starting event and that counting from the change is inferred; a dated limitation records that amendments after the 1 July 2025 Justel consolidation and the authentic current version remain unverified. Currency cannot be confirmed from the archive.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Both blind Opus reviews passed; the open GPT-6.2 minor currency finding is bounded by stating the inferred start of the period and the unverified currency."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7377 records, 0 errors, 13 warnings (pre-existing UNRESOLVED_REFERENCES, none on this package)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  },
+  "notes": "Split originals have no typed relationships pointing at them; unassigned records that mention them in text only are listed in the improver's report."
+}

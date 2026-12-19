@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f3387721-ca1e-49bd-8b0f-1f50b19c408a",
   "kind": "obligation",
   "title": "RVA E21 guidance: addressee, channel and entity matching of the first-effective-day communication",
@@ -71,7 +71,8 @@
   "limitations": [
     "INSTRUCTION source: RVA/ONEM employer information leaflet E21 on temporary unemployment for economic reasons in construction (archived page, update of 18 March 2025). It is administrative guidance describing RVA practice, not legislation; it does not override the underlying law (Art. 51 of the Employment Contracts Act of 3 July 1978, the royal decree of 25 November 1991 and the PC 124 royal decree of 30 July 2010), which was not re-read for this proposition.",
     "The current version of the leaflet, later RVA updates, effective dates and the current consolidated legal provisions were not verified.",
-    "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16: split into lk-77a585db-2929-49bd-b54a-4e1c55d2857a (electronic channel with the three registered-letter cases and the exemption, Act art. 51, § 3quater, and royal decree of 14 November 2011, arts. 2 and 3; operating-seat addressee labelled RVA practice) and lk-1e599b10-e94e-45be-a7d2-15d35a854478 (RVA entity matching and seat move, guidance) after two blind Opus initial reviews (run-lr5-opus-w14-db35-a and -b, package lp-db35dd2f880d411c849b77b4). The first limitation's statement that the underlying law was not re-read is superseded. This record is kept as history and is no longer maintained."
   ],
   "secondOpinions": [
     {
@@ -81,14 +82,13 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-economic-temporary-unemployment-rva-e21-2010-and-2011-decrees"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "effaa46e59643feacfbe463887e84758f8e8a7d3df9719304e66d61fc3a3882d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: leaflet E21 (guidance, not law) is quoted exactly on the operating seat, the electronic channel and linking both notices; nothing in art. 51 of the Act or the royal decree of 14 November 2011 contradicts it. It concerns a construction employer sending the monthly notice."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the channel and addressee of the monthly economic first-day communication (Act of 3 July 1978, art. 51, § 3quater; royal decree of 14 November 2011, arts. 2 and 3), stated from leaflet E21 without the statutory registered-letter cases, with the RVA's entity-matching requirement as a benefit condition and its seat-move procedure; two blind Opus initial reviews (run-lr5-opus-w14-db35-a and -b, 16 December 2026). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-77a585db-2929-49bd-b54a-4e1c55d2857a",
+      "lk-1e599b10-e94e-45be-a7d2-15d35a854478"
+    ]
   }
 }

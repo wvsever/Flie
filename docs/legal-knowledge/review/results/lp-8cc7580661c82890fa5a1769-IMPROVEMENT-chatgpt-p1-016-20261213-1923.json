@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8cc7580661c82890fa5a1769",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-016-20261213-1923"
+  },
+  "baseCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+  "startedAt": "2026-12-14T08:21:00Z",
+  "completedAt": "2026-12-14T08:23:12Z",
+  "assigned": [
+    "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+    "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+    "lk-8bb33908-f61d-4dad-b179-d3ffab6be519"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+      "inputSha256": "677ad5d54358dd42dc608876a9c5e208cd61d40ef464006cf03ee0549e3939d0",
+      "outputSha256": "08158634fc62f922724a2ce5d8f9b7cb1fcbb02bee94c4e2356a59c5356dd872",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Prior final review b: the title conflates OVAM summons with the separate power to set a term.",
+          "evidenceIds": ["e2"],
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The title now names the two powers separately (summons and term), matching both paragraphs; action and conditions unchanged.",
+          "resolutionEvidence": ["p-b456f89019a75ff3a172411b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts and commencement instrument for future Codex versions not independently verified; no change to legal-force determination."
+      ],
+      "notes": "Targeted correction only; prior review history preserved. Fresh remote schema, exact evidence and graph validation passed on 209a072319a487b16472bfba49b78b6533bac7e7. Independent final review still required."
+    },
+    {
+      "propositionId": "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+      "inputSha256": "75da6a08be280153b4f99cc567bd8fc6f77d52cf5228e50487a98060ec844732",
+      "outputSha256": "00f840a683aa86b9632dd9e147e38b4afe96146f71365f0ab96bbeee6d70e821",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Prior final review a: e3 quotes the lead-in but not the three cumulative owner conditions.",
+          "evidenceIds": ["e3"],
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Extended e3 through all three conditions in art. 23 §2 version 1248590; exact-passage validation passed.",
+          "resolutionEvidence": ["e3", "p-7dbe95c7eaeb0dff7894f8cc"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "Prior final review a: future art. 23 version comparison was left incomplete.",
+          "evidenceIds": ["e3"],
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Compared archived versions 1248590 and 1429112; §§1–3 and 5 retain their wording; §4 alone is replaced with an ellipsis. Commencement remains unknown.",
+          "resolutionEvidence": ["p-7dbe95c7eaeb0dff7894f8cc", "p-f01188d756941c2c63220eb9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f01188d756941c2c63220eb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts and commencement instrument for future Codex versions not independently verified; no change to legal-force determination."
+      ],
+      "notes": "Targeted correction only; prior review history preserved. Fresh remote schema, exact evidence and graph validation passed on 209a072319a487b16472bfba49b78b6533bac7e7. Independent final review still required."
+    },
+    {
+      "propositionId": "lk-8bb33908-f61d-4dad-b179-d3ffab6be519",
+      "inputSha256": "275546fd1dd18cfd025ae89315f1bd5c78ae823c7a4fa208618a4208a0088178",
+      "outputSha256": "0d01184f3d00935e4453882a139eccd7cb1a30b256192d048abdef4bad54d805",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Both prior final reviews a and b identify the same missing quotation of art. 23 §3 for the user's exemption.",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added exact §3 quotation as e5 and cited it in the exception alongside e4; no change to exemption logic.",
+          "resolutionEvidence": ["e5", "p-f3ecca7de2875d3d2b33a305"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts and commencement instrument for future Codex versions not independently verified; no change to legal-force determination."
+      ],
+      "notes": "Targeted correction only; prior review history preserved. Fresh remote schema, exact evidence and graph validation passed on 209a072319a487b16472bfba49b78b6533bac7e7. Independent final review still required."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0c5592085995272b0d6a09617e57d096a9cf1884",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0c5592085995272b0d6a09617e57d096a9cf1884",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.1
+    }
+  ]
+}

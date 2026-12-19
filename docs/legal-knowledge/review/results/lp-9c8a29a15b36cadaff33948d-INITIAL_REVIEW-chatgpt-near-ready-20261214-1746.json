@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9c8a29a15b36cadaff33948d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-near-ready-20261214-1746"
+  },
+  "baseCommit": "79f0a5b6d0b54aa9662aa4672eb24f03dfd4100f",
+  "startedAt": "2026-12-14T20:19:00Z",
+  "completedAt": "2026-12-15T09:21:28Z",
+  "assigned": [
+    "lk-d4c2b9f1-a72c-4bd9-8e61-dc39a7b20007",
+    "lk-d73c1a8e-c7b1-48d3-9a2e-b7c1d9a30008",
+    "lk-d84a91e0-a39d-4c72-9b56-8e21d4f9a010",
+    "lk-d9283f61-0c9d-4ad2-91b5-ade8b4e1000b",
+    "lk-e0982a4d-0c9d-4ad2-91b5-ade8b4e10009"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d4c2b9f1-a72c-4bd9-8e61-dc39a7b20007",
+      "inputSha256": "61c89687c438b218d277bfb95a8bb41ffe9fd7b9431532c18e27450a16d2c410",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "path": "/conditions/0/text",
+          "explanation": "Dutch Article 26(4) lacks 'other' before the second gas category, while French and English distinguish other F-gases. French and Dutch specify annual repetition, while original English omits it. Commission FAQ confirms annual reporting by 31 March, thresholds 10 tCO2e HFCs and 100 tCO2e other F-gases. Record notes discrepancy but leaves conflicting wording in the operative condition.",
+          "proposedCorrection": "Use multilingual primary evidence (French Article 26(4) confirms both annual recurrence and other gases), retain discrepancy provenance and nonbinding Commission guidance separately. Clarify >= for both thresholds; bind Annex IX section 6 and reporting format 2024/2195, section 11.",
+          "evidenceIds": ["e1", "e2"],
+          "severity": "MAJOR",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-007e898595e952ff18898ec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b30ff9f2b5c225d8d4686577",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "61c89687c438b218d277bfb95a8bb41ffe9fd7b9431532c18e27450a16d2c410",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Sources https://eur-lex.europa.eu/eli/reg/2024/573/oj/fra ; https://eur-lex.europa.eu/eli/reg/2024/573/oj/eng ; https://climate.ec.europa.eu/areas-action/fluorinated-greenhouse-gases/faq_en ; https://eur-lex.europa.eu/eli/reg_impl/2024/2195/oj. No invented aggregate mixed-gas threshold."
+    },
+    {
+      "propositionId": "lk-d73c1a8e-c7b1-48d3-9a2e-b7c1d9a30008",
+      "inputSha256": "b2b9a28b03270af9c5c77700c1b13219bb60ba24c1a73f2521f79172cfd028bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b2b9a28b03270af9c5c77700c1b13219bb60ba24c1a73f2521f79172cfd028bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU classification relevant to Belgian HVAC equipment; conditional on covered equipment and actual operation characteristics.",
+        "blind": true
+      },
+      "notes": "Article 3(20) faithfully reproduced. Article 3(21) distinguishes mobile; movable room-to-room air-conditioning remains stationary when normally not moving in operation. This is classification, not a standalone duty. Full Article 3 and scope read; unrelated mechanical links to PC200/e-invoicing do not affect definition."
+    },
+    {
+      "propositionId": "lk-d84a91e0-a39d-4c72-9b56-8e21d4f9a010",
+      "inputSha256": "e048dfbb7e762162d03749d1a886fe1cf9da23c2e1b79aa06ef87e66c4b599bf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "path": "/exceptions",
+          "explanation": "Article 13(6) expressly includes paragraph 5 in the verified-shortage implementing-act exemption mechanism. It is missing. Paragraph 5 reclaimed/recycled exceptions have no express end date; do not import 2032 cutoff from paragraph 4.",
+          "proposedCorrection": "Add paragraph 6 exact evidence and conditions: substantiated competent authority request, Commission verified shortage, adopted act for up to four years, necessity limit. Distinguish from paragraph 5 unconditional categories and conditional recovery requirements.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e048dfbb7e762162d03749d1a886fe1cf9da23c2e1b79aa06ef87e66c4b599bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "GWP >=750, strictly below -50 °C for relevant exclusion, chillers excluded, 2032 commencement supported. No particular exemption assumed."
+    },
+    {
+      "propositionId": "lk-d9283f61-0c9d-4ad2-91b5-ade8b4e1000b",
+      "inputSha256": "4420c030092a7197dd38cb943a79d1a5dedc3e24fb400dbd66e9b81056aa6e4b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "path": "/action",
+          "explanation": "Blind bundle actually displays the Article 12(5) sentence requiring explicit indication that foam/pre-blended polyol contains F-gases. Existing limitations acknowledge missing content and prior quotation rejection. Cannot mark complete merely because narrower quote passes.",
+          "proposedCorrection": "Reconcile archived extraction/quotation matching against displayed p-c435cb474bc7423307c85687. Add verified exact sentence and amend action; label naming alone is not complete compliance. Verify implementing act 2024/2174 as amended.",
+          "evidenceIds": ["e1", "e2"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "path": "/timing",
+          "explanation": "Article 38 application date 1 January 2025 absent.",
+          "proposedCorrection": "Add exact Article 38 evidence and commencement; distinguish earlier 517/2014 rules.",
+          "evidenceIds": ["e1"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full current consolidated implementing act 2024/2174, amended by 2025/1870, and archive quote discrepancy remain to be verified."
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4420c030092a7197dd38cb943a79d1a5dedc3e24fb400dbd66e9b81056aa6e4b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Supply/offer vs demolition distinction correct. Do not repair quotation guard manually or alter archive without provenance."
+    },
+    {
+      "propositionId": "lk-e0982a4d-0c9d-4ad2-91b5-ade8b4e10009",
+      "inputSha256": "8e945603edb764bd3149751bdc70352d13546ebdbcce60d34a0e4c6353c49fcf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "path": "/actor/text",
+          "explanation": "Product/equipment is object of passive relabelling requirement, not duty-bearing actor. Paragraph 3 is linked to Article 12(1) categories; no universal allocation to any installer can be inferred.",
+          "proposedCorrection": "State product requirement and actual actor responsible for retrofit/updated label according to transaction and applicable law; do not invent general installer duty. Add precise trigger and paragraph 3 updated contents with evidence.",
+          "evidenceIds": ["e1"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "path": "/timing",
+          "explanation": "Article 38 application date missing; distinguish historical label-content date 1 January 2017 from Article 12 application.",
+          "proposedCorrection": "Add 1 January 2025 commencement, cite Article 38; verify relevant implementing labelling format.",
+          "evidenceIds": ["e1"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full current implementing labelling regulation and actor allocation under Belgian law not verified."
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8e945603edb764bd3149751bdc70352d13546ebdbcce60d34a0e4c6353c49fcf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Both retrofit and changed F-gases required. No claim that all repair triggers relabelling."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 79f0a5b6d0b54aa9662aa4672eb24f03dfd4100f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 79f0a5b6d0b54aa9662aa4672eb24f03dfd4100f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.6
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "notes": "Independent review resumed after overnight expiry; fresh fenced claims pin identical digests. Source and legal context assessed, no other reviewer conclusions read. Non-passes identify material defects; no proposition edits or readiness promotion asserted."
+}

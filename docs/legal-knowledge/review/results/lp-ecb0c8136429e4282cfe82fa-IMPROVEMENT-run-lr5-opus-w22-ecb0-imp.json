@@ -1,0 +1,885 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ecb0c8136429e4282cfe82fa",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-ecb0-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "96255bc246421c99e810c6425fcb8932f67a227e",
+  "startedAt": "2026-12-16T23:22:16Z",
+  "completedAt": "2026-12-16T23:40:32Z",
+  "assigned": [
+    "lk-105bb45a-d794-40d5-a5e7-11ee37edaa3d",
+    "lk-52700450-92a7-4988-a02d-52a21845f344",
+    "lk-6fc575bc-4dd4-40a6-a0f5-3886b473d1be",
+    "lk-74e7d3a0-6aef-4e8f-baf3-ff2ad00f11f6",
+    "lk-7a0621fc-f21b-4e7d-9d3a-2c5f1bb106db",
+    "lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-105bb45a-d794-40d5-a5e7-11ee37edaa3d",
+      "inputSha256": "5f699f4dead04477a9a3be66ed8f1b313c15e652de590271f46ca3974c3f295b",
+      "outputSha256": "45c22f50b11b50c2588558f296bb8ecb373b092d6b6d4ff658a0596241f1ba70",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] Art. 3.7.1 § 3 is a separate duty with its own trigger (failure of treatment equipment, or exceedance of emission/immission standards for any other reason) that applies without any accidental emission. Modelled as a 'condition' of the § 1 action it reads as a prerequisite of the accidental-emission duty, which inverts the Boolean logic; it is an independently amendable notification duty and needs its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Split § 3 into its own obligation record (operator notifies the competent supervisor without delay when treatment equipment fails or emission/immission standards are exceeded), with a successor edge; keep § 1 with § 2 (the 'bovendien' warning to the treatment-plant manager is an add-on to the same trigger) and drop § 3 from the title and conditions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 3.7.1 (p-a217f717cd38d49ff5e5343e): § 3 has its own trigger (failure of treatment equipment or exceedance of standards 'om enige andere reden') and does not require an accidental emission. Split: § 3 is now its own obligation lk-badedae7-b018-4624-a48a-2e3dcc9012b4; § 1 is lk-6828aefe-d352-49ae-9153-dbdede64f6d3.",
+          "resolutionEvidence": ["p-a217f717cd38d49ff5e5343e", "p-41354d12aecdcba457e65092"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] § 2 is an additional duty (warn the treatment-plant manager immediately), not a condition of the § 1 action; it should be stated as part of the action under the trigger 'emission can damage a wastewater treatment plant'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move § 2 into the action text or a clearly labelled additional duty.",
+          "resolutionNote": "§ 2 ('waarschuwt de exploitant bovendien onmiddellijk') is now the action of its own successor lk-d0a2da09-8d3a-4204-b3b3-bda00bd463a2, conditioned on the § 1 accidental emission that may damage a wastewater treatment plant, with a DEPENDS_ON edge to lk-6828aefe-d352-49ae-9153-dbdede64f6d3. Reviewer b proposed a separate record for § 2, reviewer a keeping it with § 1; a separate record was chosen because § 2 has its own addressee (the plant manager) and modality (onmiddellijk), while the DEPENDS_ON edge keeps the link reviewer a wanted.",
+          "resolutionEvidence": ["p-dd15651d40ec1c8d66fc3812"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] Art. 3.7.1 para. 3 is an independent duty with its own trigger (failure of treatment equipment for any cause, or exceedance of emission or immission standards for any other reason), not a condition of the para. 1 accidental-emission duty; it applies even without an accidental emission. Bundling it (and the para. 2 warning of the wastewater-plant manager) with para. 1 joins distinct triggers and independently amendable consequences in one record and misstates the Boolean structure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6", "e7"],
+          "proposedCorrection": "Split into (a) para. 1 accidental-emission measures (notify supervisor, warn third parties with the civil-protection carve-out, limit consequences), (b) para. 2 immediate warning of the wastewater-treatment-plant manager when the emission may damage the plant, and (c) para. 3 notification of the supervisor on treatment-equipment failure or standard exceedance; keep successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a-f1: split into lk-6828aefe-d352-49ae-9153-dbdede64f6d3, lk-d0a2da09-8d3a-4204-b3b3-bda00bd463a2, lk-badedae7-b018-4624-a48a-2e3dcc9012b4, one per paragraph.",
+          "resolutionEvidence": [
+            "p-41354d12aecdcba457e65092",
+            "p-dd15651d40ec1c8d66fc3812",
+            "p-a217f717cd38d49ff5e5343e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] From 3 November 2026 the 'exploitant' and 'inrichting/activiteit' of title III are those of art. 5.1.1 (classified installations), as the limitations say; the actor text should carry that restriction itself so the record is self-contained.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Actor: 'The operator of a classified installation or activity (art. 3.1.2 with art. 5.1.1, 4 deg, from 3 November 2026).'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor's actor now states the operator of a classified installation or activity under art. 3.1.2, 1°, 2° and 5° with art. 5.1.1, 4° (from 3 November 2026), quoted from p-6a702f06902d2b58e7f37fa6 and p-a3b8677900575155d26288ba.",
+          "resolutionEvidence": ["p-6a702f06902d2b58e7f37fa6", "p-a3b8677900575155d26288ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bef67f765328ea72deb69094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75bea68e0a08b728192adfdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41354d12aecdcba457e65092",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd15651d40ec1c8d66fc3812",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a217f717cd38d49ff5e5343e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3bec8c63a8aa104b49e42ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a702f06902d2b58e7f37fa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-6828aefe-d352-49ae-9153-dbdede64f6d3",
+        "lk-d0a2da09-8d3a-4204-b3b3-bda00bd463a2",
+        "lk-badedae7-b018-4624-a48a-2e3dcc9012b4"
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: all findings of reviews run-lr5-opus-w22-ecb0-a and -b verified against the archived Codex DABM text (and, where cited, the archived decree of 10 July 2026 and Environmental Permit Decree art. 6). Split into 3 successors with SPLIT_FROM edges; original kept with lifecycle SPLIT, an LR5 limitation line and review set to null. Successor digests: lk-6828aefe-d352-49ae-9153-dbdede64f6d3 a7351cd1669aa51212e743a5ca65c6c6bf37e50c7ce6b35e435241226ba1d5c6; lk-d0a2da09-8d3a-4204-b3b3-bda00bd463a2 34f970939b08ba99c1ec3aaa4292770556ad785411d7b7244fb7e834476eb5ec; lk-badedae7-b018-4624-a48a-2e3dcc9012b4 5abe91e54ca21eeb8da662d666e68ec51deb54d22ffd00fb8fc20ba712ae5175."
+    },
+    {
+      "propositionId": "lk-52700450-92a7-4988-a02d-52a21845f344",
+      "inputSha256": "ce1d08b7ab2aeac30b2effb76dbd57d3d901143926ae63b812fc252b62651cac",
+      "outputSha256": "a263598f641fbc179c8f212d6b8d18c68a6d3a690935c31fc7209fb85ea3d913",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record, typed as a definition, combines the definition of temporary installations (art. 5.1.1, 11°), the definition of mobile or movable installations (10°), the Government's designation power (art. 5.1.2 § 2) and the permit/notification requirement for first-, second- and third-class classified installations (art. 5.2.1 § 6). The latter is an independently amendable obligation with its own actor and trigger, and mixing it into a definition record lets the definition be read as part of the permit rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) a definition record for art. 5.1.1, 11° (temporary installations, one year when linked to a construction site, otherwise three months), (b) a definition record for 10° if needed, and (c) an obligation record for art. 5.2.1 § 6 (permit for class 1 and 2, notification for class 3), with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 5.1.1, 10° and 11° (p-a3b8677900575155d26288ba) are definitions; art. 5.2.1 § 6 (p-3ba4554a7fab5e107f0d3313) is a permit/notification requirement. Split into lk-af5c7917-954b-4905-9632-a034005128a9 (11°), lk-f1ffdb17-24da-49e0-959a-ad0ee7b98344 (10°) and the obligation lk-daa0e76b-514b-46f0-b462-984821d3cbda (§ 6 with §§ 3-5 and Environmental Permit Decree art. 6, p-a988ff2ba70d9badaf727b30).",
+          "resolutionEvidence": [
+            "p-a3b8677900575155d26288ba",
+            "p-3ba4554a7fab5e107f0d3313",
+            "p-a988ff2ba70d9badaf727b30"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/3",
+          "explanation": "[Opus a f2] Evidence e4 (designation of temporary, mobile or movable installations in the classification list) is from art. 5.1.2 § 2 (passage p-84e5359dabbc4990780a137a), but the title cites arts. 5.1.1 and 5.2.1 only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Cite art. 5.1.2 § 2 for that statement.",
+          "resolutionNote": "The designation sentence (p-84e5359dabbc4990780a137a) is art. 5.2.1 § 2, second paragraph (the reviewer's 'art. 5.1.2 § 2' is a slip; art. 5.1.2 in the archive defines GMO terms). The definition successors now cite art. 5.2.1 § 2 in their titles.",
+          "resolutionEvidence": ["p-84e5359dabbc4990780a137a"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record (kind 'definition') combines definitions of temporary and of mobile/movable installations (art. 5.1.1, 10 deg and 11 deg), the Government's designation power in the classification list (art. 5.2.1 para. 2) and the operative permit/notification requirement for first/second- and third-class classified installations (art. 5.2.1 para. 6). The permit/notification requirement is a separate obligation with its own actor and consequence and is independently amendable; it must not live in a definition record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) definition of temporary installations and activities (art. 5.1.1, 11 deg), (b) definition of mobile or movable installations (art. 5.1.1, 10 deg) if needed, and (c) obligation: operating or changing a first- or second-class classified installation requires an environmental permit and a third-class one a notification (art. 5.2.1 para. 6, with para. 3-5 for class assignment); keep successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a-f1: split into lk-af5c7917-954b-4905-9632-a034005128a9, lk-f1ffdb17-24da-49e0-959a-ad0ee7b98344, lk-daa0e76b-514b-46f0-b462-984821d3cbda.",
+          "resolutionEvidence": ["p-a3b8677900575155d26288ba", "p-3ba4554a7fab5e107f0d3313"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f2] The amending decree of 10 July 2026 (archived as flemish-dabm-amendment-decree-2026-07-10, art. 20) replaced only art. 5.1.1, 13 deg; 11 deg was not changed by it, so the 'earlier version not checked' limitation can be narrowed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: the decree of 10 July 2026, art. 20 (p-bd9fe53fc1227ff4669d68fd), replaces only art. 5.1.1, 13°; the definition successors cite it and narrow the limitation (earlier wording of 10° and 11° still not compared with an earlier consolidation).",
+          "resolutionEvidence": ["p-bd9fe53fc1227ff4669d68fd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d60612676836646d7070e158",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84e5359dabbc4990780a137a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a099354249c1d25f63e3842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-726c8a726f96d8ab662d07fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba4554a7fab5e107f0d3313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-291f56bf02cf85c506305669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abbc33b81a3039a84007e011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d7d2265382e386e5e1f5221",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9fe53fc1227ff4669d68fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc061322dd01a0afa67f13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a988ff2ba70d9badaf727b30",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-af5c7917-954b-4905-9632-a034005128a9",
+        "lk-f1ffdb17-24da-49e0-959a-ad0ee7b98344",
+        "lk-daa0e76b-514b-46f0-b462-984821d3cbda"
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)",
+        "Decree of 25 April 2014 on the environmental permit",
+        "VLAREM II annex 1 classification list",
+        "VLAREM II classification list designations of temporary/mobile rubrics (annex 1) - not read for this record"
+      ],
+      "notes": "LR5 improvement 2026-12-16: all findings of reviews run-lr5-opus-w22-ecb0-a and -b verified against the archived Codex DABM text (and, where cited, the archived decree of 10 July 2026 and Environmental Permit Decree art. 6). Split into 3 successors with SPLIT_FROM edges; original kept with lifecycle SPLIT, an LR5 limitation line and review set to null. Successor digests: lk-af5c7917-954b-4905-9632-a034005128a9 5f66c7c03ffe6eb42496e9edaedffc8dfb69a81b5bc4912a199c7470fa0ac515; lk-f1ffdb17-24da-49e0-959a-ad0ee7b98344 50ab318353780634a346d4c8b95937af03d1f3ac36f84b1a87d9f684aa671b19; lk-daa0e76b-514b-46f0-b462-984821d3cbda 835a47e2336bf8f79f68c71c40cca6be23c05f33d5e0d01dae60309ed2500364."
+    },
+    {
+      "propositionId": "lk-6fc575bc-4dd4-40a6-a0f5-3886b473d1be",
+      "inputSha256": "c88dffe7b2b4835cd84b61c68ab6013c2d7c964f36b1a02acaeb17a62c344df1",
+      "outputSha256": "d79b685a590d8fdbe21fe9af3d70888127fff732139f1e296f776d8df7d93c72",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record joins three independently amendable articles with different triggers: art. 3.2.1 (appointment, itself with three distinct triggers: first class by law, second class only where the Government designates, others only where the permit authority imposes it, which also sets the required level), art. 3.2.4 (operator must enable the coordinator to perform the task) and art. 3.2.5 (coordinator may suffer no disadvantage).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Split into an appointment record for art. 3.2.1 (stating that the § 2 and § 3 duties exist only after Government designation or a permit condition) and separate records for art. 3.2.4 and art. 3.2.5, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 3.2.1, 3.2.4 and 3.2.5 (from 3 November 2026) and the amending decree (arts. 5, 8, 9). Split into lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b (art. 3.2.1 §§ 1-3: first class by law with Government exemption, second class only if designated, others only if the permitting authority imposes it and sets the level), lk-237e0aea-dd0a-4a86-af47-f9514ba536e4 (art. 3.2.4) and lk-2416242c-e4aa-4986-bc77-60236e74cf18 (art. 3.2.5).",
+          "resolutionEvidence": [
+            "p-b9009d272fb4fd9b48083387",
+            "p-673d574fc6a45ed59149b7e0",
+            "p-8396367cbb4965c960513e53",
+            "p-723e563840c82edfcbc68c3e",
+            "p-56aa42b25869311391ff474b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Art. 3.2.5 is phrased impersonally ('De milieucoördinator mag geen nadeel ondervinden'); it is not limited to the operator as the action text ('does not disadvantage the coordinator') states.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State art. 3.2.5 as a protection of the coordinator without restricting it to the operator.",
+          "resolutionNote": "Verified: art. 3.2.5 is impersonal ('mag geen nadeel ondervinden'). lk-2416242c-e4aa-4986-bc77-60236e74cf18 states it as a protection with no named addressee and records that art. 9 of the decree of 10 July 2026 deleted 'die een werknemer is van de exploitant,' (p-8fa11bc8dae3ce2778ed97b2).",
+          "resolutionEvidence": ["p-56aa42b25869311391ff474b", "p-8fa11bc8dae3ce2778ed97b2"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] Art. 3.2.3 § 2 lets the Government adopt transitional measures or derogations for employees already acting as coordinator before the decree of 10 July 2026 entered into force; this transitional point is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 3.2.3 § 2 transitional power to limitations.",
+          "resolutionNote": "Art. 3.2.3 § 2, second paragraph (Government transitional measures or derogations for employees already acting as coordinator before the decree of 10 July 2026 entered into force) is now in the limitations of lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b.",
+          "resolutionEvidence": ["p-2aeab44d362956af6b767e0a"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 3.2.1 (duty to appoint a coordinator), art. 3.2.4 (operator does what is needed for the coordinator to perform the task) and art. 3.2.5 (coordinator may suffer no disadvantage for the task) are three separate articles with distinct consequences; the decree of 10 July 2026 amended them by separate provisions (arts. 5, 8 and 9), showing they are independently amendable. One record should carry one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6", "e7"],
+          "proposedCorrection": "Split into (a) appointment duty (art. 3.2.1, with paras. 1-3 as alternative triggers and the Government exemption power; para. 4 employee/external), (b) operator support duty (art. 3.2.4), (c) protection against disadvantage (art. 3.2.5, which since 3 November 2026 covers external coordinators too, the employee restriction and second subparagraph having been repealed); keep successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a-f1: split into lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b, lk-237e0aea-dd0a-4a86-af47-f9514ba536e4, lk-2416242c-e4aa-4986-bc77-60236e74cf18; the separate amending provisions (arts. 5, 8 and 9) are cited in the successors.",
+          "resolutionEvidence": [
+            "p-b56c7a9d9ec2c19527654f9a",
+            "p-2b622b2ab110673c3513fff6",
+            "p-8fa11bc8dae3ce2778ed97b2"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f2] The limitation says the amending decree of 10 July 2026 and its entry-into-force clause were not archived. It is archived (legal-sources/flemish-dabm-amendment-decree-2026-07-10.html, Justel): art. 23 lets the Government set the date, at the latest 1 January 2027, and the Justel record states entry into force on 3 November 2026, matching the Codex heading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace with: 'Amending decree of 10 July 2026 (Gazette 13 August 2026), arts. 5-11; art. 23: entry into force on a date set by the Government, at the latest 1 January 2027; Justel gives 3 November 2026.'",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: the amending decree is archived (flemish-dabm-amendment-decree-2026-07-10). Art. 23 (p-4b8541450932728292c2c06f): entry into force on a date set by the Government, at the latest 1 January 2027; Justel header (p-2eb49c51635a1563937dfca9): 'Inwerkingtreding : 3 november 2026'. The successors use both; the original carries an LR5 line marking its stale limitation.",
+          "resolutionEvidence": ["p-4b8541450932728292c2c06f", "p-2eb49c51635a1563937dfca9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a702f06902d2b58e7f37fa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-499ac9397219a75b8466f424",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9009d272fb4fd9b48083387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-673d574fc6a45ed59149b7e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8396367cbb4965c960513e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f75a1dcf9d75403cb114c4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c7498fd8f9f15c46b534e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2aeab44d362956af6b767e0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-723e563840c82edfcbc68c3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56aa42b25869311391ff474b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5660294d95f21fc58fe34cb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b8541450932728292c2c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eb49c51635a1563937dfca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56c7a9d9ec2c19527654f9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b622b2ab110673c3513fff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fa11bc8dae3ce2778ed97b2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b",
+        "lk-237e0aea-dd0a-4a86-af47-f9514ba536e4",
+        "lk-2416242c-e4aa-4986-bc77-60236e74cf18"
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)",
+        "Flemish decree of 10 July 2026 amending the DABM (entry-into-force clause; the archived amendment file was not relied on for the date)",
+        "VLAREM II as replaced on 1 October 2026 (coordinator designation, letters A/B/N)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: all findings of reviews run-lr5-opus-w22-ecb0-a and -b verified against the archived Codex DABM text (and, where cited, the archived decree of 10 July 2026 and Environmental Permit Decree art. 6). Split into 3 successors with SPLIT_FROM edges; original kept with lifecycle SPLIT, an LR5 limitation line and review set to null. Successor digests: lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b c96772fca606ed8817b9bd7bcda5326177bcea343bca3e02bb08ca5333f1d0a6; lk-237e0aea-dd0a-4a86-af47-f9514ba536e4 2acfcdb1e95178e7dc8f1a42802759535470be6aa73aa6e028d441b09ad60f2b; lk-2416242c-e4aa-4986-bc77-60236e74cf18 01dc7e78248cd36dc8e77ce423b4406a5c4d74f1ec44c43fc48f72fd463e1106."
+    },
+    {
+      "propositionId": "lk-74e7d3a0-6aef-4e8f-baf3-ff2ad00f11f6",
+      "inputSha256": "af994373c1c8f134104ff9a12f851271dbfef87abdd2b39efa0f11de72ed8095",
+      "outputSha256": "641b17ba8efa269949e84bc02bff96f39dad7d31892efb51486b2df392068f02",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Three separate offences in three articles (art. 16.6.3ter protected species, art. 16.6.3quater habitats in a special protection area, art. 16.6.3quinquies forest removal), each with an intentional and a negligent variant, are combined; art. 16.6.3quater also has a separate offence for art. 25 § 3, 2° of the Nature Conservation Decree that the record leaves out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e7"],
+          "proposedCorrection": "Split into one record per article (or per offence), each stating its intentional and negligent penalties, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 16.6.3ter, 16.6.3quater and 16.6.3quinquies (from 12 July 2018). Split into lk-c2a6263a-4096-48c0-af6e-8df043986b2f (protected species), lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d (habitat damage in a special protection area), lk-804d6d04-3f89-47a6-abfe-30f900f8a162 (the separate art. 25 § 3, 2° Nature Conservation Decree offence of art. 16.6.3quater, third and fourth paragraphs) and lk-2787c4a1-8685-4f65-8790-c384e9dded92 (deforestation), each with its intentional and negligent ranges.",
+          "resolutionEvidence": [
+            "p-97417583151a27219344547c",
+            "p-93ad8555336ac0ef889b6e32",
+            "p-204f9c963b228cb7009ace00"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f2] Since 1 April 2026 art. 16.6.5 (passage p-398a6f479c714e7d4c575513, in Afdeling I 'Misdrijven' of chapter VI) provides that the offences in that section, when prosecuted administratively, are sanctioned with an alternative administrative fine of EUR 50 to 2,000,000. The record presents only the criminal ranges as 'penalties', omitting a current sanction route whose maximum is four times the criminal fine.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 16.6.5 alternative administrative fine (EUR 50 to 2,000,000, from 1 April 2026) as a second sanction route, and note that the choice of criminal or administrative prosecution is made under title XVI/Kaderdecreet Vlaamse Handhaving.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 16.6.5 (from 1 April 2026, p-398a6f479c714e7d4c575513) applies to 'de misdrijven, vermeld in deze afdeling', and the archived table of contents (p-700550a09a3e6982f338896b) places arts. 16.6.1-16.6.5 in Afdeling I 'Misdrijven'. Each successor now states the alternative administrative fine of EUR 50 to 2,000,000 when prosecuted administratively, with the Kaderdecreet procedure left to that decree.",
+          "resolutionEvidence": ["p-398a6f479c714e7d4c575513", "p-700550a09a3e6982f338896b"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Three separate offences in three articles are combined: protected species and their nests/resting/breeding places (art. 16.6.3ter), significant damage to protected habitats inside a definitively designated special protection area plus non-compliance with art. 25 para. 3, 2 deg of the Nature Conservation Decree (art. 16.6.3quater), and removal of a wooded area with change of use (art. 16.6.3quinquies). Each has its own material element and is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e7"],
+          "proposedCorrection": "Split into one prohibition/offence record per article (16.6.3ter, 16.6.3quater, 16.6.3quinquies), each with the intentional and negligent penalty ranges; keep successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a-f1: split into lk-c2a6263a-4096-48c0-af6e-8df043986b2f, lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d, lk-804d6d04-3f89-47a6-abfe-30f900f8a162, lk-2787c4a1-8685-4f65-8790-c384e9dded92.",
+          "resolutionEvidence": [
+            "p-97417583151a27219344547c",
+            "p-93ad8555336ac0ef889b6e32",
+            "p-204f9c963b228cb7009ace00"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f2] The sanction picture is incomplete in the same section of the binding text: art. 16.6.5 (version from 1 April 2026) provides that the offences of this section that are prosecuted administratively are sanctioned with an alternative administrative fine of EUR 50 to 2,000,000. The record states only the criminal ranges and so materially understates the financial exposure and the enforcement route.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add (in each split record) that under art. 16.6.5 an administratively prosecuted offence of this section carries an alternative administrative fine of EUR 50 to 2,000,000 (procedure in the Kaderdecreet Vlaamse Handhaving); cite the art. 16.6.5 passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a-f2: art. 16.6.5 alternative administrative fine added to each successor.",
+          "resolutionEvidence": ["p-398a6f479c714e7d4c575513"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f3] Art. 16.6.3ter, 1 deg also covers possession and appropriation ('in bezit heeft ... of zich toe-eigent') and eggs, parts and derived products; the action text omits possession.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "rootCause": "OTHER",
+          "resolutionNote": "lk-c2a6263a-4096-48c0-af6e-8df043986b2f states possession and appropriation ('in bezit heeft ... of zich toe-eigent') and eggs, parts and derived products, quoting the full 1°.",
+          "resolutionEvidence": ["p-97417583151a27219344547c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-310b6b5506feeefdaa265982",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97417583151a27219344547c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-102d255d77c45089769cc6e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d059c3ee5c305f964402c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93ad8555336ac0ef889b6e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-204f9c963b228cb7009ace00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2937b15b29773974deedcfc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-c2a6263a-4096-48c0-af6e-8df043986b2f",
+        "lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d",
+        "lk-804d6d04-3f89-47a6-abfe-30f900f8a162",
+        "lk-2787c4a1-8685-4f65-8790-c384e9dded92"
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)",
+        "Forest Decree of 13 June 1990",
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023",
+        "Nature Conservation Decree of 21 October 1997 (annexes)",
+        "Nature Conservation Decree of 21 October 1997 and Forest Decree of 13 June 1990 (species, habitat and forest definitions) - not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-16: all findings of reviews run-lr5-opus-w22-ecb0-a and -b verified against the archived Codex DABM text (and, where cited, the archived decree of 10 July 2026 and Environmental Permit Decree art. 6). Split into 4 successors with SPLIT_FROM edges; original kept with lifecycle SPLIT, an LR5 limitation line and review set to null. Successor digests: lk-c2a6263a-4096-48c0-af6e-8df043986b2f 9d1ba275947073f3bff70e3459f2574b48bfff08555997b9a046338b0e9a4d3f; lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d 4ab35d5220b520667394af5bcd7bf7fe20718c021e01b83625f360e95a078917; lk-804d6d04-3f89-47a6-abfe-30f900f8a162 220e57f803fcc11c9ac7040cf45be00bc13e9c3deabf0614bc652dc2d595df02; lk-2787c4a1-8685-4f65-8790-c384e9dded92 c447e20f0543412f1c527afb0901e3d2e4dd47d5f448ee38697e4c351e5e2c16."
+    },
+    {
+      "propositionId": "lk-7a0621fc-f21b-4e7d-9d3a-2c5f1bb106db",
+      "inputSha256": "de53129ccdd88bab26dcf1d66b9742821b956796cb663c3613a2fb6ac4d32fc6",
+      "outputSha256": "0c9b4bfbfb854d8934f77ec4e0b93c8a2658b150cdb51db5904b6a6c9937cfd7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record combines the emission offence (art. 16.6.2), the waste offence (art. 16.6.3) and the court-ordered clean-up and cost repayment for abandoned waste (art. 16.6.4, a different consequence imposed by the criminal court and tied to the Materials Decree). These are independently amendable rules with different triggers and consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into separate records for art. 16.6.2 (with its § 2 municipal-sanction route and EUR 43.75 default), art. 16.6.3 (with § 2) and art. 16.6.4, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 16.6.2, 16.6.3 (from 12 July 2018) and 16.6.4 (from 1 June 2012). Split into lk-a05e51a6-92e9-4755-996f-e70f1d7249b0 (emission offence with § 2 municipal sanctions and the EUR 43.75 default fine), lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f (waste offence with § 2 municipal sanctions) and lk-c42ad44b-2a2f-4723-92d6-476aaa66989a (criminal court clean-up order and optional cost repayment).",
+          "resolutionEvidence": [
+            "p-065ee08b19c7a23df7637018",
+            "p-1b6696bfc95224bb78290dae",
+            "p-cf803f33ae3eb3366939f265"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f2] Since 1 April 2026 art. 16.6.5 (passage p-398a6f479c714e7d4c575513) provides an alternative administrative fine of EUR 50 to 2,000,000 for the offences of Afdeling I, including arts. 16.6.2 and 16.6.3, when prosecuted administratively. The record's limitation correctly notes that these offences cannot become 'inbreuken' under art. 16.6.6, but the penalty statement omits this current administrative sanction route.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 16.6.5 alternative administrative fine (EUR 50 to 2,000,000, from 1 April 2026) to the sanction statement of each split record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified as for lk-74e7d3a0: art. 16.6.5 covers the offences of Afdeling I, which include arts. 16.6.2 and 16.6.3. lk-a05e51a6-92e9-4755-996f-e70f1d7249b0, lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f state the EUR 50 to 2,000,000 alternative administrative fine and that art. 16.6.6 § 1, 1° and 2° exclude this conduct from the administrative-infringement route.",
+          "resolutionEvidence": [
+            "p-398a6f479c714e7d4c575513",
+            "p-700550a09a3e6982f338896b",
+            "p-e928c9f19b3a897496966bce"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Three distinct rules are combined: the emission offence (art. 16.6.2), the waste offence (art. 16.6.3) and the criminal court's mandatory clean-up order and possible cost repayment for abandoned waste (art. 16.6.4, a different actor and consequence, version from 2012). Each is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into (a) emission offence art. 16.6.2 (with the para. 2 municipal-sanction derogation and EUR 43.75 default fine), (b) waste offence art. 16.6.3 (with its para. 2 municipal-sanction derogation), (c) court clean-up order art. 16.6.4; keep successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a-f1: split into lk-a05e51a6-92e9-4755-996f-e70f1d7249b0, lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f, lk-c42ad44b-2a2f-4723-92d6-476aaa66989a.",
+          "resolutionEvidence": [
+            "p-065ee08b19c7a23df7637018",
+            "p-1b6696bfc95224bb78290dae",
+            "p-cf803f33ae3eb3366939f265"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f2] Art. 16.6.5 (version from 1 April 2026), in the same section, provides that these offences, when prosecuted administratively, carry an alternative administrative fine of EUR 50 to 2,000,000. The record gives only the criminal ranges (and the art. 16.6.6 note that they cannot be inbreuken), so the financial exposure and enforcement route are materially incomplete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add the art. 16.6.5 alternative administrative fine (EUR 50 to 2,000,000) for administratively prosecuted emission and waste offences, citing the art. 16.6.5 passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a-f2.",
+          "resolutionEvidence": ["p-398a6f479c714e7d4c575513"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f3] The EUR 43.75 default fine is in art. 16.6.2 para. 2 only; art. 16.6.3 para. 2 allows municipal sanctions for small waste nuisance without a default fine. The exception text says 'emission-type', which is right, but should cite both paragraphs and state the difference explicitly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: art. 16.6.2 § 2 (p-daf1097ce8b543e91d5e7451) has the EUR 43.75 default fine; art. 16.6.3 § 2 (p-22c0d7744f0220cf24670c7f) has only the municipal-sanction derogation. lk-a05e51a6-92e9-4755-996f-e70f1d7249b0 and lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f each cite their own paragraph and lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f states the difference explicitly.",
+          "resolutionEvidence": ["p-daf1097ce8b543e91d5e7451", "p-22c0d7744f0220cf24670c7f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9295eb383e02ba79cbfd7613",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-065ee08b19c7a23df7637018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf1097ce8b543e91d5e7451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02d59f5e8d7291bcbd58ad9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b6696bfc95224bb78290dae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22c0d7744f0220cf24670c7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1c76ea1b0ac74d54af99a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf803f33ae3eb3366939f265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f1f5568b52a926ba5233d06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86e1c847afb4b2e13937c2aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-a05e51a6-92e9-4755-996f-e70f1d7249b0",
+        "lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f",
+        "lk-c42ad44b-2a2f-4723-92d6-476aaa66989a"
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)",
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023"
+      ],
+      "notes": "LR5 improvement 2026-12-16: all findings of reviews run-lr5-opus-w22-ecb0-a and -b verified against the archived Codex DABM text (and, where cited, the archived decree of 10 July 2026 and Environmental Permit Decree art. 6). Split into 3 successors with SPLIT_FROM edges; original kept with lifecycle SPLIT, an LR5 limitation line and review set to null. Successor digests: lk-a05e51a6-92e9-4755-996f-e70f1d7249b0 9ec1406fad999de0af0ed135c255e6903f63c71cf7412f6ad17b60f5ca198c6e; lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f b3a9faef1c7eb5cd9af693a0b4df48d5bf835118fb205d27e004c3aa6031e672; lk-c42ad44b-2a2f-4723-92d6-476aaa66989a 91d4dde1aea8903ba1095bda163d09f14e361c2c8d51e4b939d1033fe387f787."
+    },
+    {
+      "propositionId": "lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b",
+      "inputSha256": "d1be3c81bcb515feaf025111274d97151eb351bb8b623b004d7d81d27bb76be0",
+      "outputSha256": "fa4412c70b18499028e4c46bed8a653f740c71180845039b5e988834d0f4fe7a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Four distinct defences with different proof requirements and scopes (art. 15.5.3 third party, art. 15.5.4 compulsory public order, both covering all measures; art. 15.5.5 permit defence and art. 15.5.6 state-of-knowledge defence, both limited to remedial measures and requiring absence of fault) plus the reimbursement procedure of art. 15.5.1 are combined in one record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into one exception record per defence (15.5.3, 15.5.4, 15.5.5, 15.5.6) and a procedural deadline record for art. 15.5.1 (§ 1 reasoned claim by registered letter within 90 days on pain of forfeiture; § 2 decision within 60 days), with EXCEPTION_TO/DEPENDS_ON edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 15.5.1-15.5.6 (from 30 April 2007): 15.5.3 and 15.5.4 cover the costs of all measures; 15.5.5 and 15.5.6 only remedial measures and require absence of fault. Split into lk-d1587fbb-70c1-4ee0-bcbd-9a35a172be20 (third party), lk-9a3a2141-b7c4-43ca-9642-67ce3b185966 (public order), lk-f5d0c37e-1ee0-46ce-a961-d19a352de381 (permit), lk-2b0e8be6-a256-4ab1-98bf-25f7f645ce4f (state of knowledge) and the deadline record lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0 (art. 15.5.1). Each defence states the title XV scope (arts. 15.1.2, 15.1.6) and the soil exclusion (art. 15.5.2), has an EXCEPTION_TO edge to the cost record lk-be47b4a6 (art. 15.4.1 'onverminderd ... 15.5.1 tot en met 15.5.6') and a DEPENDS_ON edge to the procedure.",
+          "resolutionEvidence": [
+            "p-dd44dcca16973d502c7c6472",
+            "p-59bb6696e5096f51df3497eb",
+            "p-9079e25b415a787c174b1592",
+            "p-ea4cd6ded2ea994efaff6efb",
+            "p-064f25c6cef279d54dd0aae8",
+            "p-63eff049856dae7327812cce"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Art. 15.5.1 § 4 (operator relying on the third-party defence must first recover costs from the third party) and § 3 (reimbursement only within Minafonds credits) are material conditions of the reimbursement and are only mentioned in limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "State § 4 as a condition of the third-party defence record and § 3 in the procedural record.",
+          "resolutionNote": "Art. 15.5.1 § 4 (prior recovery from the third party) is a condition of lk-d1587fbb-70c1-4ee0-bcbd-9a35a172be20; § 3 (Minafonds credits) is a quantity of lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0.",
+          "resolutionEvidence": ["p-f5e6b5156f425cb875d2eef1", "p-2fcbfc48407c538132180441"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Four independent defences (third-party causation art. 15.5.3; compulsory public order art. 15.5.4; permit defence art. 15.5.5; state-of-knowledge defence art. 15.5.6), each with its own conditions and scope (15.5.3/15.5.4 all measures; 15.5.5/15.5.6 remedial measures only and require absence of fault), plus a separate procedural rule (art. 15.5.1: reasoned claim by registered letter within 90 days on pain of forfeiture; 60-day decision; Minafonds limit; prior recovery from the third party) are combined in one record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into one exception record per defence (15.5.3, 15.5.4, 15.5.5, 15.5.6), each with the soil-damage exclusion (art. 15.5.2), and one deadline record for the art. 15.5.1 reimbursement claim (90 days, registered letter, forfeiture; 60-day decision; Minafonds limit; para. 4 first recourse against the third party); keep successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a-f1: split into lk-d1587fbb-70c1-4ee0-bcbd-9a35a172be20, lk-9a3a2141-b7c4-43ca-9642-67ce3b185966, lk-f5d0c37e-1ee0-46ce-a961-d19a352de381, lk-2b0e8be6-a256-4ab1-98bf-25f7f645ce4f, lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0.",
+          "resolutionEvidence": [
+            "p-dd44dcca16973d502c7c6472",
+            "p-59bb6696e5096f51df3497eb",
+            "p-9079e25b415a787c174b1592",
+            "p-ea4cd6ded2ea994efaff6efb",
+            "p-064f25c6cef279d54dd0aae8"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The permit defence (art. 15.5.5, 2 deg) applies only to a permit granted under rules implementing the Community measures listed in annex IV, as applied on the date of the emission; the title and action say only 'its permit'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the annex IV restriction in the permit-defence record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "lk-f5d0c37e-1ee0-46ce-a961-d19a352de381 states the annex IV restriction (permit granted under rules implementing the Community measures of annex IV, as applicable on the date of the emission or event).",
+          "resolutionEvidence": ["p-9079e25b415a787c174b1592"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd44dcca16973d502c7c6472",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59bb6696e5096f51df3497eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9079e25b415a787c174b1592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4cd6ded2ea994efaff6efb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b8e17f261b2201c1aced839",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-848391baee0d4e4cfa2c5c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1669313298e3d3c4c3588036",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fcbfc48407c538132180441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5e6b5156f425cb875d2eef1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-d1587fbb-70c1-4ee0-bcbd-9a35a172be20",
+        "lk-9a3a2141-b7c4-43ca-9642-67ce3b185966",
+        "lk-f5d0c37e-1ee0-46ce-a961-d19a352de381",
+        "lk-2b0e8be6-a256-4ab1-98bf-25f7f645ce4f",
+        "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0"
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: all findings of reviews run-lr5-opus-w22-ecb0-a and -b verified against the archived Codex DABM text (and, where cited, the archived decree of 10 July 2026 and Environmental Permit Decree art. 6). Split into 5 successors with SPLIT_FROM edges; original kept with lifecycle SPLIT, an LR5 limitation line and review set to null. Successor digests: lk-d1587fbb-70c1-4ee0-bcbd-9a35a172be20 aa6640aac5285ce49f93280a0c6824614a7e70337d57e251ffd7838384bf8f40; lk-9a3a2141-b7c4-43ca-9642-67ce3b185966 c7abba2d94a69c81c656248a5d0b9b3754dd80aed16bd3e2cecef2839d23a7ba; lk-f5d0c37e-1ee0-46ce-a961-d19a352de381 71854264c87ebed98735df03acd2bc92fb387b6aef73a6b625255aa91a1dbfd3; lk-2b0e8be6-a256-4ab1-98bf-25f7f645ce4f 3dfd9c9a9b82c392033b80883573e70b4b3c079c37844281ad9f891ce5caf202; lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0 b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8444 propositions (8423 + 21 successors); no warning names a proposition of this package or its successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 0 cycles; 1 new warning: unassigned lk-83095565-0069-4baf-8f81-9b74e200b3d9 DEPENDS_ON the split original lk-6fc575bc (successor lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w22/stage-imp/run-lr5-opus-w22-ecb0-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  },
+  "notes": "Improvement of 6 compound DABM records (all SPLIT by both blind Opus reviews) into 21 atomic successors. Every finding was verified against the archived Codex DABM text, the archived decree of 10 July 2026 (Justel) and Environmental Permit Decree art. 6; all 27 findings RESOLVED. No GPT-6.2 result names these IDs. Unassigned lk-83095565-0069-4baf-8f81-9b74e200b3d9 keeps a DEPENDS_ON edge to the split original lk-6fc575bc; it should point to lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b. Registers untouched."
+}

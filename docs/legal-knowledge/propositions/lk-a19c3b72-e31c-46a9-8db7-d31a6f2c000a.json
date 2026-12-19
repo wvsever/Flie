@@ -35,42 +35,116 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "1 januari 2027"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het in de handel brengen van de in bijlage IV vermelde producten, met inbegrip van onderdelen daarvan, en apparatuur, met een vrijstelling voor militaire apparatuur, is met ingang van de in die bijlage vastgestelde datum verboden, waarbij voor zover van toepassing wordt gedifferentieerd naargelang van het type of het aardopwarmingsvermogen van het gas."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van de eerste alinea is het in de handel brengen van onderdelen van producten en apparatuur die nodig zijn voor de reparatie en de service van de in bijlage IV vermelde bestaande apparatuur toegestaan, mits de reparatie of de service niet leidt tot:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het in de eerste alinea van lid 1 bedoelde verbod geldt niet voor apparatuur waarvoor op grond van uit hoofde van Richtlijn 2009/125/EG vastgestelde eisen inzake ecologisch ontwerp is vastgesteld dat de CO2-equivalente emissies tijdens de levenscyclus ervan lager zijn dan die van equivalente apparatuur die aan die desbetreffende eisen inzake ecologisch ontwerp voldoet."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-d86417ec4d5d718aa243d0c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan de Commissie, bij wijze van uitzondering, door middel van uitvoeringshandelingen, een vrijstelling van maximaal vier jaar toestaan teneinde het in de handel brengen mogelijk te maken van de in de lijst van bijlage IV vermelde producten en apparatuur"
+    },
+    {
+      "id": "e8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Autonoom opererende klimaatregelingsapparatuur en warmtepompen, met uitzondering van chillers:"
+    },
+    {
+      "id": "e9",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-a78c1685ac2239c6e6427d12",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van deze verordening worden vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen als “split” (categorie 9) beschouwd en aan dezelfde eisen onderworpen."
     }
   ],
   "actor": {
-    "text": "Person placing covered equipment on market",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Undertaking placing covered equipment on the EU market",
+    "evidenceIds": ["e4"]
   },
   "action": {
-    "text": "Annex IV point 8(d) restricts specified monobloc and other self-contained air-conditioning equipment and heat pumps above 12 kW and at most 50 kW containing F-gases with GWP at least 150.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Article 11(1) prohibits, from the date set in Annex IV, placing on the market the products and equipment listed there, including their parts; Annex IV point 8(d) lists monobloc and other self-contained air-conditioning equipment and heat pumps, other than chillers, with a rated capacity above 12 kW and not above 50 kW containing F-gases with a GWP of 150 or more.",
+    "evidenceIds": ["e1", "e4", "e8"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Classification: Annex IV footnote (1) treats fixed heat pumps and double-duct air-conditioning equipment as \"split\" (point 9) and subjects them to the same requirements, so such equipment falls under point 9 rather than point 8(d).",
+      "evidenceIds": ["e9"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "Safety exception with GWP limit 750 when site safety requirements preclude gases below 150.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Safety: the prohibition does not apply where needed to meet safety requirements; where safety requirements on the site preclude F-gases with a GWP below 150, the GWP limit is 750.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Military equipment is exempt from the Article 11(1) prohibition.",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Parts needed to repair and service existing Annex IV equipment may still be placed on the market, provided the repair or service does not increase capacity, the quantity of F-gas or the GWP of the gas used (Article 11(1) second subparagraph, points a to c; stated in lk-e731b69a-e25a-4b13-8c40-8df9b31c000f).",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "The prohibition does not apply to equipment whose life-cycle CO2-equivalent emissions are established, under ecodesign requirements adopted under Directive 2009/125/EC, to be lower than those of equivalent equipment meeting those requirements (Article 11(2)).",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "The Commission may by implementing act grant an exemption of up to four years for specific Annex IV products or equipment (Article 11(5)). Commission Implementing Regulations (EU) 2026/1975 (compressed-air refrigerated dryers), 2026/2486 (indoor-installed monoblock heat pumps) and 2026/2520 (commercial laundry equipment with heat pumps) are recorded in the project's acquisition list as derogations touching point 8(d) but are not archived: their scope, conditions, periods and labelling requirements are unknown, and none is a general derogation for air conditioning or heat pumps.",
+      "evidenceIds": ["e7"]
     }
   ],
   "timing": [
     {
       "text": "From 1 January 2027.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "evidenceIds": ["e3", "e4"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Verify Annex IV equipment category, Article 11 scope and exceptions, Article 13(19) commissioning restrictions separately, and subsequent amendments.",
+    "LR5 improvement 2026-12-16: restated the action as the Article 11(1) placing-on-the-market prohibition and added the Article 11(1) military and repair-part exceptions, the Article 11(2) ecodesign exception, the Article 11(5) implementing-act exemptions with the unarchived Implementing Regulations 2026/1975, 2026/2486 and 2026/2520 marked unknown, the point 8 chiller exclusion and Annex IV footnote (1) (MAJOR findings of the GPT-6.2 near-ready and p1-005 readiness reviews; MINOR findings of both wave-16 reviews).",
+    "Related separate rules: the Article 13(19) prohibition on putting the same equipment into operation after the Annex IV date (with the retention duty in lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009), and the Article 11(1) rule that, one year after the Annex IV date, further supply of equipment lawfully placed on the market before that date is allowed only with proof of that earlier placing. The Dutch \"vaste warmtepompen\" in footnote (1) has not been compared with other language versions (not archived).",
+    "Source: archived Dutch consolidated text of Regulation (EU) 2024/573 of 20 February 2024; later amendments are not archived and stay unknown.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "87859ac9cbf78164a55c7233adcda31facf0a452e43304da8df25b4ee03743c8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 11(1) and Annex IV point 8 of Regulation 2024/573 read; point 8(d), its safety limit of 750 and its date of 1 January 2027 are quoted correctly and matter to an installer of air conditioning and heat pumps."
-  }
+  "review": null
 }

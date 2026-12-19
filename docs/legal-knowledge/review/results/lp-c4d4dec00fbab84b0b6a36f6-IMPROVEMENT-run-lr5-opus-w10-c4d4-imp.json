@@ -1,0 +1,820 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c4d4dec00fbab84b0b6a36f6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-c4d4-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ae74eaf348e2f29f3ffa4682175cd15d2265f640",
+  "startedAt": "2026-12-16T03:16:47Z",
+  "completedAt": "2026-12-16T03:29:34Z",
+  "assigned": [
+    "lk-411d3886-d4ab-45a5-bc74-5d36dfb578da",
+    "lk-4eac78d4-64d1-41ee-880e-2fa60ad670c1",
+    "lk-55b2605d-9165-45c5-96b7-71df0bd4735b",
+    "lk-6351995a-ab0d-4b34-8a00-6b88e519b929",
+    "lk-7605bd0f-5659-4b0e-b82f-d7fb9043cfb6",
+    "lk-9d5ec1f3-35f4-48a3-8421-093d6c7f3b03",
+    "lk-a39828f4-af4d-49b4-be29-7108b916d043",
+    "lk-a9bd6b8b-4852-44ac-89a9-b67f2a4fc373"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7774 propositions; no errors for the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7774 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w10/stage-imp/run-lr5-opus-w10-c4d4-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  },
+  "items": [
+    {
+      "propositionId": "lk-411d3886-d4ab-45a5-bc74-5d36dfb578da",
+      "inputSha256": "c77837d03c40a564112852ee5eac63ffd85f770151e80a4b139849e9c147aeb8",
+      "outputSha256": "4f047f381be8c08ea9f2597e5122f7be7ad9a7190b24959efebe38ce769aecb3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The record combines two independently amendable rules with different actors: art. 147 § 5, second paragraph (title 3, contracting entity, 'the economically most advantageous tender') and art. 66 § 1, third paragraph (title 2, contracting authority, 'the tender of the tenderer to whom it intends to award'). The title 2 rule is placed in /conditions as if it were a prerequisite of the title 3 rule, which misstates the logic; for most construction clients (municipalities, regions) the title 2 rule is the operative one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "SPLIT into a title 3 record (art. 147 § 5) and a title 2 record (art. 66 § 1, third paragraph), each with its own actor, with art. 7 as a linked dependency rather than a condition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 147 § 5 and 66 § 1: separate actors (entity, authority) and triggers. Split into lk-1fe8bb22-d981-404d-a440-041548f52d21 (title 3, art. 147 § 5) and lk-7cb206b3-18f6-44d3-8711-dc76520f52a2 (title 2, art. 66 § 1, third paragraph); art. 7 is stated in each as the content of the obligations the finding concerns.",
+          "resolutionEvidence": [
+            "p-fa2f2eeb14707c2cfdf4961b",
+            "p-1e90b112d89e78f450ebf412",
+            "p-1fcc3296e113f4628b9b407d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Arts. 92 (title 2) and 162 (title 3) of the Act, as consolidated (amended by the Acts of 22 December 2023 and 8 February 2023, the latter from 1 January 2025), make public contracts with an estimated value below EUR 30,000 subject only to title 1 (except arts. 12 to 12/8 and 14), the personal and material scope rules of chapter 1 of title 2 or 3, and art. 165 § 2; such contracts may be concluded by accepted invoice. Arts. 66 and 147 are in titles 2 and 3 and therefore does not apply to contracts below EUR 30,000, a range in which many small construction contracts fall; the record states the rule without this value-based exclusion from its own title and neither its conditions nor its limitations mention it. Art. 7 (title 1) still applies below EUR 30,000.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition (and a negative scenario) that the rule applies only to contracts with an estimated value of EUR 30,000 or more (art. 92, or art. 162 for title 3), citing the art. 92/162 passages, and state that below that value only title 1 and art. 165 § 2 apply.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 162 (passage p-8d409594d3837d1cd5617de5) and art. 94 (passage p-c96226db47a06e49498ca210): art. 162 covers only the art. 94, first paragraph, 1°, contracts; the 2° entities fall under title 3 only at or above the EU thresholds. Added as a quoted condition with the amendment history in lk-1fe8bb22-d981-404d-a440-041548f52d21. Verified against art. 92 (passage p-a87745043ee071a5a07da9ba): below an estimated EUR 30,000 only title 1 (except arts. 12 to 12/8 and 14), the scope rules of chapter 1 of title 2 and art. 165 § 2 apply. Added as a quoted condition with the amendment history (Acts of 22 December 2023 and 8 February 2023) in lk-7cb206b3-18f6-44d3-8711-dc76520f52a2.",
+          "resolutionEvidence": [
+            "p-a87745043ee071a5a07da9ba",
+            "p-8d409594d3837d1cd5617de5",
+            "p-c96226db47a06e49498ca210"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f3] Both rules apply 'without prejudice to' § 2 of art. 66 and § 6 of art. 147 (examination of tenders before checking suitability); the record mentions this only in the limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add the 'onverminderd' reference as an explicit limitation of the rule.",
+          "resolutionNote": "Each successor states the 'onverminderd' reservation as a quoted exception: art. 147 § 6 in lk-1fe8bb22-d981-404d-a440-041548f52d21, art. 66 § 2 in lk-7cb206b3-18f6-44d3-8711-dc76520f52a2.",
+          "resolutionEvidence": ["p-fa2f2eeb14707c2cfdf4961b", "p-1e90b112d89e78f450ebf412"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] Art. 147 s.5, second paragraph (contracting entity, title 3, trigger: economically most advantageous tender) and art. 66 s.1, third paragraph (contracting authority, title 2, trigger: tender it intends to award) are distinct rules with a distinct actor and trigger and are independently amendable. The record places the title 2 rule under 'conditions' of the title 3 rule, which is false Boolean logic: the special-sector refusal does not depend on art. 66.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Split into (a) art. 147 s.5 for contracting entities in title 3 and (b) art. 66 s.1, third paragraph, for contracting authorities in title 2; in each, keep art. 7 as the referenced obligation (or link a separate art. 7 record) and remove the other title's rule from conditions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 147 § 5 and 66 § 1: separate actors (entity, authority) and triggers. Split into lk-1fe8bb22-d981-404d-a440-041548f52d21 (title 3, art. 147 § 5) and lk-7cb206b3-18f6-44d3-8711-dc76520f52a2 (title 2, art. 66 § 1, third paragraph); art. 7 is stated in each as the content of the obligations the finding concerns.",
+          "resolutionEvidence": [
+            "p-fa2f2eeb14707c2cfdf4961b",
+            "p-1e90b112d89e78f450ebf412",
+            "p-1fcc3296e113f4628b9b407d"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Both rules are 'without prejudice to' a paragraph allowing tenders to be examined before suitability (art. 147 s.6; art. 66 s.2); this reservation is only in limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Mention the reservation in each split record.",
+          "resolutionNote": "Each successor states the 'onverminderd' reservation as a quoted exception: art. 147 § 6 in lk-1fe8bb22-d981-404d-a440-041548f52d21, art. 66 § 2 in lk-7cb206b3-18f6-44d3-8711-dc76520f52a2.",
+          "resolutionEvidence": ["p-fa2f2eeb14707c2cfdf4961b", "p-1e90b112d89e78f450ebf412"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa2f2eeb14707c2cfdf4961b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fcc3296e113f4628b9b407d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e90b112d89e78f450ebf412",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96226db47a06e49498ca210",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Acts of 22 December 2023 and 8 February 2023 amending arts. 92 and 162 (not archived)"
+      ],
+      "successorIds": [
+        "lk-1fe8bb22-d981-404d-a440-041548f52d21",
+        "lk-7cb206b3-18f6-44d3-8711-dc76520f52a2"
+      ],
+      "notes": "Split; successors and their digests: lk-1fe8bb22-d981-404d-a440-041548f52d21 90b77870183be794061f568fec9011c9909441bbf00ab0aa774b524b5035799c; lk-7cb206b3-18f6-44d3-8711-dc76520f52a2 5f6099af7931af68becd01a1245b877a700b8389bb766db1a8e8af0805cd50fe. Original keeps its meaning and history with lifecycle SPLIT; review set to null."
+    },
+    {
+      "propositionId": "lk-4eac78d4-64d1-41ee-880e-2fa60ad670c1",
+      "inputSha256": "1b2ea95e11fd59aa3207388f7764bf9ff8a6bea604a74cb33e5c3913bbe51bbc",
+      "outputSha256": "d4224d0642c47e3e323f11b7af73df7558f490a42b2a8c86681b94a01250ecab",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Arts. 92 (title 2) and 162 (title 3) of the Act, as consolidated (amended by the Acts of 22 December 2023 and 8 February 2023, the latter from 1 January 2025), make public contracts with an estimated value below EUR 30,000 subject only to title 1 (except arts. 12 to 12/8 and 14), the personal and material scope rules of chapter 1 of title 2 or 3, and art. 165 § 2; such contracts may be concluded by accepted invoice. Art. 57 (title 2, chapter 3) therefore does not apply to contracts below EUR 30,000, a range in which many small construction contracts fall; the record states the rule without this value-based exclusion from its own title and neither its conditions nor its limitations mention it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition (and a negative scenario) that the rule applies only to contracts with an estimated value of EUR 30,000 or more (art. 92, or art. 162 for title 3), citing the art. 92/162 passages, and state that below that value only title 1 and art. 165 § 2 apply.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 92 (passage p-a87745043ee071a5a07da9ba): below an estimated EUR 30,000 only title 1 (except arts. 12 to 12/8 and 14), the scope rules of chapter 1 of title 2 and art. 165 § 2 apply. Added as a quoted condition with the amendment history (Acts of 22 December 2023 and 8 February 2023) in lk-a0e8df8f-4766-4627-aad8-2bba7dc0351a, lk-19a6ac74-79d6-4c0f-903e-bd40bb44007f.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-94fedc8845b0b4ffbf8cc5b8"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus a f2] Kind 'definition' fits poorly: art. 57 is a permission for the authority with consequences (bound only by fixed parts) and limits on extensions.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [],
+          "proposedCorrection": "Consider kind 'permission' or 'rule' as the schema allows.",
+          "resolutionNote": "The proposition schema has no 'permission' kind; 'definition' is kept in both successors and the reason is recorded in their limitations.",
+          "resolutionEvidence": ["p-94fedc8845b0b4ffbf8cc5b8"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] Art. 57 contains two mechanisms: fixed/conditional parts (first paragraph, authority must show the need, bound only by fixed parts) and extension clauses (second paragraph, total term generally limited to four years). The action covers only conditional parts, yet the extension requirements are listed as its conditions and the four-year term limit as its timing, so the record suggests the four-year limit and the extension rules govern conditional parts. These are distinct triggers and independently amendable consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "proposedCorrection": "Split into (a) conditional parts: authority shows the need, bound only by fixed parts, execution of a conditional part on its decision notified per the initial documents, no change of general nature; (b) extension clauses: may be included from conclusion per the initial documents, total term generally limited to four years, no change of general nature. Keep the clear-wording requirement (third paragraph) in both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 57: the first paragraph (conditional parts, need shown) and the second (extensions, general four-year term) are separate mechanisms. Split into lk-a0e8df8f-4766-4627-aad8-2bba7dc0351a (conditional parts) and lk-19a6ac74-79d6-4c0f-903e-bd40bb44007f (extension clauses, four-year term as its timing); the third paragraph on clear wording is in both.",
+          "resolutionEvidence": ["p-94fedc8845b0b4ffbf8cc5b8"]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus b f2] Kind 'definition' does not fit a permission with conditions.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use kind 'permission' (or the schema's nearest kind).",
+          "resolutionNote": "The proposition schema has no 'permission' kind; 'definition' is kept in both successors and the reason is recorded in their limitations.",
+          "resolutionEvidence": ["p-94fedc8845b0b4ffbf8cc5b8"]
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f3] The text says a contract 'kan van bij de sluiting ... verlengingen omvatten'; 'extensions must be provided for from conclusion' is a reasonable reading but should be phrased as: extensions are possible only if included from conclusion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Rephrase as a permission limited to extensions included at conclusion.",
+          "resolutionNote": "lk-19a6ac74-79d6-4c0f-903e-bd40bb44007f now states that a contract 'can include extensions from its conclusion' and records the reading that only extensions provided for at conclusion are covered, with the modification route left unresearched.",
+          "resolutionEvidence": ["p-94fedc8845b0b4ffbf8cc5b8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94fedc8845b0b4ffbf8cc5b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Acts of 22 December 2023 and 8 February 2023 amending arts. 92 and 162 (not archived)"
+      ],
+      "successorIds": [
+        "lk-a0e8df8f-4766-4627-aad8-2bba7dc0351a",
+        "lk-19a6ac74-79d6-4c0f-903e-bd40bb44007f"
+      ],
+      "notes": "Split; successors and their digests: lk-a0e8df8f-4766-4627-aad8-2bba7dc0351a fc9f69d3f6be106b71b3bf64a7b9e3c89ae40fdbcd87718a5e0c9db511dc868a; lk-19a6ac74-79d6-4c0f-903e-bd40bb44007f 993afeb06a09eb321bbfd8f9495e77170cd318c6c594ee8e9c55cfbb1fd1470b. Original keeps its meaning and history with lifecycle SPLIT; review set to null."
+    },
+    {
+      "propositionId": "lk-55b2605d-9165-45c5-96b7-71df0bd4735b",
+      "inputSha256": "c60453d812d2527512346c4abed3aa6858ec47a8088423ec904f5d9b020f0f7e",
+      "outputSha256": "2c95892a410b746e2267710ae0f35863e6c82ed1b57dc551abfb4bbf919fbf66",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] Art. 136 (title 3, contracting entity, choice stated in the contract documents) and art. 56 (title 2, contracting authority, choice stated in the contract notice, and 'without such statement no variants or options are allowed') are separate, independently amendable rules with different actors and different publication requirements; the title 2 rule is placed in /conditions of the title 3 rule. The record also bundles distinct consequences (statement of choice, free variants, base-tender requirement, no duty to order options).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "SPLIT into a title 2 record (art. 56) and a title 3 record (art. 136); consider a separate record for the free-variant rule below the EU thresholds.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 56 and 136. Split by title and by rule: art. 56 § 1 statement with free variants as its derogation (lk-a6ab22c9-372e-469f-a419-cbd6e3443e6c), art. 56 § 2, second paragraph, base tender (lk-b750693a-dd78-4f85-89b3-6fffb29d3487), art. 56 § 4 no duty to order (lk-641f7e5a-6b3c-4762-969c-840b0a6fc68d), art. 136 § 1 statement with free variants (lk-ad379fce-39a7-4e75-b089-98630dc667ff), art. 136 § 1, third paragraph, base tender (lk-6672a2c9-3886-4771-8a39-8b8b92e6c1c6), art. 136 § 3 no duty to order (lk-e3772934-8cbf-4b26-bbe1-31f868ed78f6). The free-variant permission is kept with the statement rule as its express derogation ('in afwijking van het eerste lid').",
+          "resolutionEvidence": ["p-e9abcd22fc5d0bfd4073946e", "p-783b4a8e8adaef0e499da8c6"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Arts. 92 (title 2) and 162 (title 3) of the Act, as consolidated (amended by the Acts of 22 December 2023 and 8 February 2023, the latter from 1 January 2025), make public contracts with an estimated value below EUR 30,000 subject only to title 1 (except arts. 12 to 12/8 and 14), the personal and material scope rules of chapter 1 of title 2 or 3, and art. 165 § 2; such contracts may be concluded by accepted invoice. Arts. 56 and 136; the 'free variants and free options below the EU publication thresholds' rule therefore does not apply to contracts below EUR 30,000, a range in which many small construction contracts fall; the record states the rule without this value-based exclusion from its own title and neither its conditions nor its limitations mention it. The record's statement that below the EU thresholds tenderers may submit free variants and options is thus wrong for contracts below EUR 30,000.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition (and a negative scenario) that the rule applies only to contracts with an estimated value of EUR 30,000 or more (art. 92, or art. 162 for title 3), citing the art. 92/162 passages, and state that below that value only title 1 and art. 165 § 2 apply.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 92 (passage p-a87745043ee071a5a07da9ba): below an estimated EUR 30,000 only title 1 (except arts. 12 to 12/8 and 14), the scope rules of chapter 1 of title 2 and art. 165 § 2 apply. Added as a quoted condition with the amendment history (Acts of 22 December 2023 and 8 February 2023) in lk-a6ab22c9-372e-469f-a419-cbd6e3443e6c, lk-b750693a-dd78-4f85-89b3-6fffb29d3487, lk-641f7e5a-6b3c-4762-969c-840b0a6fc68d. Verified against art. 162 (passage p-8d409594d3837d1cd5617de5) and art. 94 (passage p-c96226db47a06e49498ca210): art. 162 covers only the art. 94, first paragraph, 1°, contracts; the 2° entities fall under title 3 only at or above the EU thresholds. Added as a quoted condition with the amendment history in lk-ad379fce-39a7-4e75-b089-98630dc667ff, lk-6672a2c9-3886-4771-8a39-8b8b92e6c1c6, lk-e3772934-8cbf-4b26-bbe1-31f868ed78f6. The free-variant successors say that free variants exist only from EUR 30,000 up to the EU thresholds.",
+          "resolutionEvidence": [
+            "p-a87745043ee071a5a07da9ba",
+            "p-8d409594d3837d1cd5617de5",
+            "p-c96226db47a06e49498ca210"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The record combines art. 136 (contracting entity, title 3: states in contract documents) with art. 56 (contracting authority, title 2: states in the contract notice, and without a statement no variants or options are allowed), listing the title 2 rule as a 'condition' of the title 3 rule. It also bundles independently amendable rules: the entity's statement and minimum requirements, the tenderer's right to free variants/options below EU thresholds, the base-tender requirement for options, and the entity's freedom never to order an option (put under timing).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e7", "e8"],
+          "proposedCorrection": "Split by title (art. 136 and art. 56) and, within each, at least separate (a) the free-variants/free-options permission below EU thresholds for tenderers, (b) the rule that options need a base tender, and (c) the authority/entity's freedom not to order an option (as a permission, not timing).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 56 and 136. Split by title and by rule: art. 56 § 1 statement with free variants as its derogation (lk-a6ab22c9-372e-469f-a419-cbd6e3443e6c), art. 56 § 2, second paragraph, base tender (lk-b750693a-dd78-4f85-89b3-6fffb29d3487), art. 56 § 4 no duty to order (lk-641f7e5a-6b3c-4762-969c-840b0a6fc68d), art. 136 § 1 statement with free variants (lk-ad379fce-39a7-4e75-b089-98630dc667ff), art. 136 § 1, third paragraph, base tender (lk-6672a2c9-3886-4771-8a39-8b8b92e6c1c6), art. 136 § 3 no duty to order (lk-e3772934-8cbf-4b26-bbe1-31f868ed78f6). The free-variant permission is kept with the statement rule as its express derogation ('in afwijking van het eerste lid').",
+          "resolutionEvidence": ["p-e9abcd22fc5d0bfd4073946e", "p-783b4a8e8adaef0e499da8c6"]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus b f2] Kind 'exception' and actor 'a tenderer ... and the contracting entity' mix two actors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "One actor per split record with a matching kind.",
+          "resolutionNote": "Each successor has one actor (authority, entity or tenderer) and a matching kind (obligation, prohibition or exception).",
+          "resolutionEvidence": ["p-e9abcd22fc5d0bfd4073946e", "p-783b4a8e8adaef0e499da8c6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-783b4a8e8adaef0e499da8c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9abcd22fc5d0bfd4073946e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96226db47a06e49498ca210",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Acts of 22 December 2023 and 8 February 2023 amending arts. 92 and 162 (not archived)"
+      ],
+      "successorIds": [
+        "lk-a6ab22c9-372e-469f-a419-cbd6e3443e6c",
+        "lk-b750693a-dd78-4f85-89b3-6fffb29d3487",
+        "lk-641f7e5a-6b3c-4762-969c-840b0a6fc68d",
+        "lk-ad379fce-39a7-4e75-b089-98630dc667ff",
+        "lk-6672a2c9-3886-4771-8a39-8b8b92e6c1c6",
+        "lk-e3772934-8cbf-4b26-bbe1-31f868ed78f6"
+      ],
+      "notes": "Split; successors and their digests: lk-a6ab22c9-372e-469f-a419-cbd6e3443e6c 328ddaec1886d8fa712aa5f931900987d06f5c243a25d17c509f8ca79f55675c; lk-b750693a-dd78-4f85-89b3-6fffb29d3487 a81fa8bbb4c8069cf62f823e037585547e71371efa384e43c1718fe2fc269c5a; lk-641f7e5a-6b3c-4762-969c-840b0a6fc68d c5a7ed43a130f520066c9326a94be6d8010175b3240f72acca8bec1ec5ac2981; lk-ad379fce-39a7-4e75-b089-98630dc667ff ebb791dc4d9064108f8c958e2f65c689ff59c24507a08601c7b2f40424de0446; lk-6672a2c9-3886-4771-8a39-8b8b92e6c1c6 a8ba6f17f8e607812755bbcbd28b70430cfbbeea597d7ea7a5b6a2e474b6ad6f; lk-e3772934-8cbf-4b26-bbe1-31f868ed78f6 c8738d532a8ed450496f897486bd7589f997a62f4e7c9a1d6525b5be2f407324. Original keeps its meaning and history with lifecycle SPLIT; review set to null."
+    },
+    {
+      "propositionId": "lk-6351995a-ab0d-4b34-8a00-6b88e519b929",
+      "inputSha256": "74f482cdad517615712e1f618e382a9dceaaa673895a94ac0ab0aba5e7451c87",
+      "outputSha256": "6ca256c98c86584e80b1d29a09797bd320cddfdf72e01d7e052d0ac8e618b056",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The condition on exclusion grounds of arts. 67-69 where the entity is a contracting authority comes from art. 151 § 1, second paragraph, and is a separate rule not needed for the ESPD submission duty; the title 2 timing line likewise belongs to a title 2 record on art. 73.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e10", "e11"],
+          "proposedCorrection": "Move the art. 151 § 1 sentence and the title 2 timing to separate or linked records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The art. 151 § 1 condition and the title 2 timing line were removed from the claims (with evidence e7, e10 and e11) and kept as context in the limitations.",
+          "resolutionEvidence": ["p-ac4296f2065c28338a35f51c", "p-bd5f373e33eabc4f9caef8d0"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f2] For title 3 the royal decree of 18 June 2017, art. 130, last paragraph (inserted from 18 April 2018), brings into force art. 73 § 2 'read together with art. 151 § 3, first and second paragraph' on 18 April 2018; the record attaches that date only to the electronic form, while the text can be read as also dating the art. 151 § 3 ESPD duty itself for title 3. Historical only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "State the decree wording verbatim and that the date may cover the art. 151 § 3 duty too.",
+          "resolutionNote": "The timing now quotes the decree wording 'art. 73 § 2 read together with art. 151 § 3, first and second paragraphs' and states that it dates the title 3 ESPD duty itself; what applied before 18 April 2018 is recorded as not researched.",
+          "resolutionEvidence": ["p-320054ca94981f49b0e442ac", "p-4cb1d444b2024f1a1dd3399f"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The condition 'where the entity is a contracting authority, the exclusion grounds of arts. 67 to 69 are part of the rules' comes from art. 151 s.1, second paragraph, which governs the content of the entity's exclusion rules. It is not a condition of the tenderer's duty to submit the ESPD under art. 151 s.3, second paragraph; listing it as a prerequisite misstates the rule's logic and bundles a separate rule with a different actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e1"],
+          "proposedCorrection": "Remove the art. 151 s.1 condition (record it separately if needed) and keep only the threshold condition and the King's power for below-threshold cases.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 151: § 1, second paragraph, governs the content of the entity's exclusion rules, not the § 3 ESPD duty. The condition and its evidence (e7) were removed from the claims and noted as context only.",
+          "resolutionEvidence": ["p-ac4296f2065c28338a35f51c"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus b f2] The title 2 entry-into-force date of art. 73 s.2 belongs to a classic-sector ESPD record; in this title 3 record it may suggest that the title 3 threshold condition also applies in title 2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Move the title 2 date to limitations or to an art. 73 record.",
+          "resolutionNote": "The title 2 commencement line (royal decree of 18 April 2017, art. 132) was removed from timing with evidence e10 and e11 and kept as context in the limitations.",
+          "resolutionEvidence": ["p-bd5f373e33eabc4f9caef8d0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac4296f2065c28338a35f51c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eac3e0abf51e19952f2bf60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cb1d444b2024f1a1dd3399f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-320054ca94981f49b0e442ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5f373e33eabc4f9caef8d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Corrected in place; review set to null."
+    },
+    {
+      "propositionId": "lk-7605bd0f-5659-4b0e-b82f-d7fb9043cfb6",
+      "inputSha256": "4c5fb1d791b96aff6d5cb8208e255c4446a3fc5b02a3ea01480d37b607f94621",
+      "outputSha256": "edf1228cef488b907f373e6f74e83f64b1a69a6fbd179ccd8513fe5ac844011d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Art. 70 sits in title 2 and, like arts. 67 and 69, does not apply to contracts below EUR 30,000 (art. 92); in title 3 it applies through art. 151 § 1, third paragraph. Neither point is stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add both scope notes to the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 92 (passage p-a87745043ee071a5a07da9ba): below an estimated EUR 30,000 only title 1 (except arts. 12 to 12/8 and 14), the scope rules of chapter 1 of title 2 and art. 165 § 2 apply. Added as a quoted condition with the amendment history (Acts of 22 December 2023 and 8 February 2023) in lk-21a90521-1e62-4b65-9320-02cf1e0217c9, lk-5d6fe640-18ff-4be7-96ed-05c04a9488e1, lk-c0ad2a63-0e07-4d10-b514-83e92916007a. Each successor also records that art. 151 § 1, last sentence, carries the art. 70 corrective measures into title 3.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-ac4296f2065c28338a35f51c"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] Art. 70 § 2, second sentence ('De aanbestedende overheid geeft in de opdrachtdocumenten aan dat de onderhavige paragraaf van toepassing is') is an instruction to the authority; reading it as a condition ('where the contract documents say so') is one interpretation and should be marked as such.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Phrase as: the authority must state in the documents that § 2 applies; the effect of a missing statement was not researched.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "lk-5d6fe640-18ff-4be7-96ed-05c04a9488e1 states both § 2 sentences as duties, the authority's announcement as an accompanying duty, and records that the effect of a missing statement was not researched.",
+          "resolutionEvidence": ["p-05ef94cff7628ce3e4929b6c"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] Art. 70 s.1 gives the candidate a right to prove corrective measures; s.2 (inserted 2022) imposes on the candidate a duty to state on its own initiative at the start whether it took measures for art. 67 grounds, with the authority stating in the documents that s.2 applies; s.3 (inserted 2022) imposes on the authority a duty to offer the opportunity during the procedure for art. 69 grounds, with a derogation by the documents. These are distinct actors, triggers and independently amended rules, and the s.2/s.3 duties are listed as 'conditions' of the s.1 right, which they are not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) s.1 right and assessment (including the bar during a court-ordered exclusion), (b) s.2 candidate's own-initiative reporting for art. 67 grounds, (c) s.3 authority's duty to offer the opportunity for art. 69 grounds with the documents derogation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 70 (as amended by the Act of 18 May 2022, from 31 May 2022): split into lk-21a90521-1e62-4b65-9320-02cf1e0217c9 (§ 1 right, assessment and court-ordered exclusion bar), lk-5d6fe640-18ff-4be7-96ed-05c04a9488e1 (§ 2 own-initiative statement for art. 67 grounds) and lk-c0ad2a63-0e07-4d10-b514-83e92916007a (§ 3 authority duty for art. 69 grounds with the documents derogation).",
+          "resolutionEvidence": ["p-05ef94cff7628ce3e4929b6c"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f2] S.3 also applies where the candidate did not refer to corrective measures in its ESPD, and its first paragraph applies again where the candidate cannot determine from art. 69 and the documents whether the ground may apply; both are omitted. 'Where the contract documents say so' for s.2 reads the authority's duty to announce s.2 as a precondition; the text states both as duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Add the two s.3 clauses and phrase s.2 as: the candidate states it; the authority announces in the documents that s.2 applies.",
+          "resolutionNote": "lk-c0ad2a63-0e07-4d10-b514-83e92916007a adds the quoted § 3 clauses (opportunity also where the ESPD has no reference; first paragraph applies again where the candidate cannot determine whether the ground may apply); lk-5d6fe640-18ff-4be7-96ed-05c04a9488e1 phrases § 2 as two duties.",
+          "resolutionEvidence": ["p-05ef94cff7628ce3e4929b6c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05ef94cff7628ce3e4929b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4296f2065c28338a35f51c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Act of 18 May 2022 amending the Public Procurement Act (not archived)"],
+      "successorIds": [
+        "lk-21a90521-1e62-4b65-9320-02cf1e0217c9",
+        "lk-5d6fe640-18ff-4be7-96ed-05c04a9488e1",
+        "lk-c0ad2a63-0e07-4d10-b514-83e92916007a"
+      ],
+      "notes": "Split; successors and their digests: lk-21a90521-1e62-4b65-9320-02cf1e0217c9 3b62c4aadb4e8fc79973d854828d270f3889fc0e0d86f672a6599e610af0f65d; lk-5d6fe640-18ff-4be7-96ed-05c04a9488e1 9c937c042c362afbf50dc61b06dc543ff3230df7f71561d4a907f3a9951af792; lk-c0ad2a63-0e07-4d10-b514-83e92916007a f077b31112d234b09660174dc211c063135272c11bd4a777b1b10379e857ad31. Original keeps its meaning and history with lifecycle SPLIT; review set to null."
+    },
+    {
+      "propositionId": "lk-9d5ec1f3-35f4-48a3-8421-093d6c7f3b03",
+      "inputSha256": "43928bea7a394e501486c207f43f7ef085c2a008e6635d8c3b76aac1d45cd597",
+      "outputSha256": "745dd980dd8cac3a72462d632a089b42ab6f20d801de0b6538e3e2e57f05cf8c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Arts. 92 (title 2) and 162 (title 3) of the Act, as consolidated (amended by the Acts of 22 December 2023 and 8 February 2023, the latter from 1 January 2025), make public contracts with an estimated value below EUR 30,000 subject only to title 1 (except arts. 12 to 12/8 and 14), the personal and material scope rules of chapter 1 of title 2 or 3, and art. 165 § 2; such contracts may be concluded by accepted invoice. Art. 135 (title 3) therefore does not apply to contracts below EUR 30,000, a range in which many small construction contracts fall; the record states the rule without this value-based exclusion from its own title and neither its conditions nor its limitations mention it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition (and a negative scenario) that the rule applies only to contracts with an estimated value of EUR 30,000 or more (art. 92, or art. 162 for title 3), citing the art. 92/162 passages, and state that below that value only title 1 and art. 165 § 2 apply.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 162 (passage p-8d409594d3837d1cd5617de5) and art. 94 (passage p-c96226db47a06e49498ca210): art. 162 covers only the art. 94, first paragraph, 1°, contracts; the 2° entities fall under title 3 only at or above the EU thresholds. Added as a quoted condition with the amendment history in lk-ef01f884-4918-4447-8d44-9046bfe80aad, lk-12095de6-522d-4ead-8d42-1c4787b0e494.",
+          "resolutionEvidence": [
+            "p-8d409594d3837d1cd5617de5",
+            "p-c96226db47a06e49498ca210",
+            "p-b240f044288134b19f3fa1c1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus a f2] Kind 'definition' fits poorly for a permission with consequences.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [],
+          "proposedCorrection": "Consider kind 'permission' or 'rule'.",
+          "resolutionNote": "The proposition schema has no 'permission' kind; 'definition' is kept in both successors and the reason is recorded in their limitations.",
+          "resolutionEvidence": ["p-b240f044288134b19f3fa1c1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] Art. 135 holds two mechanisms: fixed/conditional parts (first paragraph) and extension clauses (second paragraph, total term generally limited to eight years). The action covers only conditional parts, but the eight-year limit is recorded as its timing and the extension requirement as its condition, suggesting they govern conditional parts. Distinct trigger and independently amendable consequence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split into (a) conditional parts for contracting entities (no need-showing requirement, unlike art. 57) and (b) extension clauses with the general eight-year limit; keep the clear-wording requirement in both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 135: split into lk-ef01f884-4918-4447-8d44-9046bfe80aad (conditional parts; no need-showing requirement, unlike art. 57) and lk-12095de6-522d-4ead-8d42-1c4787b0e494 (extension clauses, general eight-year term, with the quoted sentence that an extension may not change the general nature); the clear-wording requirement is in both.",
+          "resolutionEvidence": ["p-b240f044288134b19f3fa1c1"]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus b f2] Kind 'definition' does not fit a permission.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use kind 'permission' (or the schema's nearest kind).",
+          "resolutionNote": "The proposition schema has no 'permission' kind; 'definition' is kept in both successors and the reason is recorded in their limitations.",
+          "resolutionEvidence": ["p-b240f044288134b19f3fa1c1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b240f044288134b19f3fa1c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96226db47a06e49498ca210",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Acts of 22 December 2023 and 8 February 2023 amending arts. 92 and 162 (not archived)"
+      ],
+      "successorIds": [
+        "lk-ef01f884-4918-4447-8d44-9046bfe80aad",
+        "lk-12095de6-522d-4ead-8d42-1c4787b0e494"
+      ],
+      "notes": "Split; successors and their digests: lk-ef01f884-4918-4447-8d44-9046bfe80aad c172f85ebfffe790be558332317fb52788c1a327d2ce8822bc20326ac01aa48e; lk-12095de6-522d-4ead-8d42-1c4787b0e494 d57a661d0dbd3d54e61ce99f191ac3cbed26259345e7fec4ae6f8b7e1b25e149. Original keeps its meaning and history with lifecycle SPLIT; review set to null."
+    },
+    {
+      "propositionId": "lk-a39828f4-af4d-49b4-be29-7108b916d043",
+      "inputSha256": "64fa224e161674613924627959ed37d1a33900180ab8266f4e19353b82805682",
+      "outputSha256": "a855e65e70886324c1a961fb3675a0a5fe2db525e7567bcd31b6faf19f65c657",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Arts. 92 (title 2) and 162 (title 3) of the Act, as consolidated (amended by the Acts of 22 December 2023 and 8 February 2023, the latter from 1 January 2025), make public contracts with an estimated value below EUR 30,000 subject only to title 1 (except arts. 12 to 12/8 and 14), the personal and material scope rules of chapter 1 of title 2 or 3, and art. 165 § 2; such contracts may be concluded by accepted invoice. Art. 69 (title 2, chapter 4) therefore does not apply to contracts below EUR 30,000, a range in which many small construction contracts fall; the record states the rule without this value-based exclusion from its own title and neither its conditions nor its limitations mention it. In title 3 the grounds apply through art. 151 § 1, not mentioned either.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition (and a negative scenario) that the rule applies only to contracts with an estimated value of EUR 30,000 or more (art. 92, or art. 162 for title 3), citing the art. 92/162 passages, and state that below that value only title 1 and art. 165 § 2 apply.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 92: added as a quoted condition (e17 to e20) with the amendment history; the title 3 route through art. 151 § 1 is noted in the limitations.",
+          "resolutionEvidence": ["p-a87745043ee071a5a07da9ba", "p-ac4296f2065c28338a35f51c"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f2] Art. 69, third paragraph (Act of 18 May 2022, from 31 May 2022) also allows the authority to exclude before the competent authority's decision if all conditions, including the three-year calculation, are met; ground 2° also covers comparable situations under foreign procedures.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e3"],
+          "proposedCorrection": "Add both points.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added, quoted: the 2022 sentence allowing exclusion before the competent authority's decision (e14), its commencement on 31 May 2022 (e15) and the comparable foreign-procedure part of ground 2° (e16).",
+          "resolutionEvidence": ["p-e2bad6f675c139df59307d7e"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The last sentence of the third paragraph (inserted 2022) is omitted: the authority may exclude before the competent authority's decision if all conditions, including the three-year calculation, are met.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add that sentence to timing.",
+          "resolutionNote": "Added, quoted: the 2022 sentence allowing exclusion before the competent authority's decision (e14), its commencement on 31 May 2022 (e15) and the comparable foreign-procedure part of ground 2° (e16).",
+          "resolutionEvidence": ["p-e2bad6f675c139df59307d7e"]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus b f2] Kind 'exception' fits poorly a permission of the contracting authority; the title-3 route (art. 151 s.1) is not mentioned.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use kind 'permission' and note that art. 151 s.1 lets title 3 entities use these grounds (mandatorily where the entity is a contracting authority).",
+          "resolutionNote": "The schema has no 'permission' kind, so 'exception' is kept with the reason recorded; the art. 151 § 1 title 3 route is now noted in the limitations.",
+          "resolutionEvidence": ["p-ac4296f2065c28338a35f51c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2bad6f675c139df59307d7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4296f2065c28338a35f51c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Act of 18 May 2022 amending the Public Procurement Act (not archived)"],
+      "notes": "Corrected in place; review set to null."
+    },
+    {
+      "propositionId": "lk-a9bd6b8b-4852-44ac-89a9-b67f2a4fc373",
+      "inputSha256": "b470c26ee89b786baa21c18b623b9c0d28dd4cec0e6246cf9892fdd64938b044",
+      "outputSha256": "fdfab6d92c3514af389dad84ddaec03e2070711bcd51125ac887f1f0c5bb37d1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] Art. 2(1) of Directive (EU) 2024/2853 limits the directive to products placed on the market or put into service after 9 December 2026, and art. 21 keeps Directive 85/374/EEC applying to products placed on the market before that date. The record gives only the transposition deadline and never states this temporal scope, so it presents the disclosure duty and presumptions as covering all products; for most products a construction company installs today the old regime (Civil Code Book 6, arts. 6.41 ff.) remains the relevant one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition that the rules concern only products placed on the market or put into service after 9 December 2026 (art. 2(1)), and that art. 21 keeps the 1985 directive for earlier products, citing those passages.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 2(1) (products placed on the market or put into service after 9 December 2026) and art. 21 (Directive 85/374/EEC repealed from 9 December 2026 but applying to earlier products). Both successors (lk-fff11bed-2690-4dfa-be5a-f2077173a45a, lk-b3e7455d-b062-4440-9962-3e5976d85438) state this as quoted timing, with the art. 22(1) transposition date.",
+          "resolutionEvidence": [
+            "p-4c18c0fc0fd410241aa7f60e",
+            "p-f858349c523446d7bc24da6d",
+            "p-4ed078248242cd5ccd890895"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Art. 9 (a defendant's duty to disclose evidence on request) and art. 10 (the claimant's burden of proof and three separate court presumptions) are different articles with different actors (defendant, claimant, national court) and independently amendable consequences; the record's actor and action cover only art. 9 while most of its conditions state art. 10.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e13"],
+          "proposedCorrection": "SPLIT into a disclosure record (art. 9) and a burden-of-proof/presumptions record (art. 10), each addressed as what Member States must provide.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-fff11bed-2690-4dfa-be5a-f2077173a45a (art. 9, disclosure, with § 9(5)-(7) added) and lk-b3e7455d-b062-4440-9962-3e5976d85438 (art. 10, claimant's burden with the presumptions as exceptions and the rebuttal right), each addressed as what member states must provide.",
+          "resolutionEvidence": ["p-d591b4c49667cc6cd7950339", "p-0ec2c6943de8f28fad51c02b"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f3] The condition on documents to be created ex novo rests on recital 42, which is not an operative provision.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Mark it as recital (interpretive) text, not a binding condition.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The recital 42 point was removed from the claims and kept in lk-fff11bed-2690-4dfa-be5a-f2077173a45a's limitations as interpretive, non-operative text.",
+          "resolutionEvidence": ["p-3ca09e490bf8b98fc3470fe7"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Art. 9 (defendant's duty to disclose evidence on request, with proportionality and trade-secret safeguards) and art. 10 (claimant's burden of proof, presumptions of defectiveness and causation, the court's presumption in complex cases and rebuttal) are distinct rules with different actors and consequences; the record presents the whole of art. 10 as 'conditions' of the disclosure obligation, which is false Boolean logic.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6", "e9", "e13"],
+          "proposedCorrection": "Split into (a) art. 9(1),(3)-(6) disclosure by the defendant and (b) art. 10 burden of proof and presumptions (possibly (b1) art. 10(1)-(3), (b2) art. 10(4), with art. 10(5) rebuttal in both). Keep art. 10(2)(a) as the link to the disclosure record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-fff11bed-2690-4dfa-be5a-f2077173a45a (art. 9, disclosure, with § 9(5)-(7) added) and lk-b3e7455d-b062-4440-9962-3e5976d85438 (art. 10, claimant's burden with the presumptions as exceptions and the rebuttal right), each addressed as what member states must provide.",
+          "resolutionEvidence": ["p-d591b4c49667cc6cd7950339", "p-0ec2c6943de8f28fad51c02b"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] Art. 2(1) limits the directive to products placed on the market or put into service after 9 December 2026, and art. 21 keeps Directive 85/374/EEC applicable to products placed on the market before that date. The record has empty timing and mentions only the transposition deadline, so it could be read as covering damage from products already in use, which remain under the old regime (Civil Code Book 6, arts. 6.41-6.53).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: applies only to products placed on the market or put into service after 9 December 2026 (art. 2(1)); earlier products stay under Directive 85/374/EEC and its Belgian transposition (art. 21). Cite those passages.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 2(1) (products placed on the market or put into service after 9 December 2026) and art. 21 (Directive 85/374/EEC repealed from 9 December 2026 but applying to earlier products). Both successors (lk-fff11bed-2690-4dfa-be5a-f2077173a45a, lk-b3e7455d-b062-4440-9962-3e5976d85438) state this as quoted timing, with the art. 22(1) transposition date.",
+          "resolutionEvidence": [
+            "p-4c18c0fc0fd410241aa7f60e",
+            "p-f858349c523446d7bc24da6d",
+            "p-4ed078248242cd5ccd890895"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f3] The claim that evidence includes documents the defendant must create ex novo comes from recital 42, not the operative text, but is listed as a condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the recital 42 point to limitations as interpretive context.",
+          "resolutionNote": "The recital 42 point was removed from the claims and kept in lk-fff11bed-2690-4dfa-be5a-f2077173a45a's limitations as interpretive, non-operative text.",
+          "resolutionEvidence": ["p-3ca09e490bf8b98fc3470fe7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d591b4c49667cc6cd7950339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ca09e490bf8b98fc3470fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ec2c6943de8f28fad51c02b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d39cc9d5e81be601ff9c9f6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ed078248242cd5ccd890895",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian act transposing Directive (EU) 2024/2853 (not found, not archived)"
+      ],
+      "successorIds": [
+        "lk-fff11bed-2690-4dfa-be5a-f2077173a45a",
+        "lk-b3e7455d-b062-4440-9962-3e5976d85438"
+      ],
+      "notes": "Split; successors and their digests: lk-fff11bed-2690-4dfa-be5a-f2077173a45a e6ca07c2efb756d99093f2963599bc8559dbb3e280c2c348f894557169158211; lk-b3e7455d-b062-4440-9962-3e5976d85438 b55f5896011f7f550c3da54d06e8ad77ad3e4d5e3271cece0c769f41f4e23c2f. Original keeps its meaning and history with lifecycle SPLIT; review set to null."
+    }
+  ]
+}

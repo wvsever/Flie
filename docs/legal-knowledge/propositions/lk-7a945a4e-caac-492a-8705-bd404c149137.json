@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7a945a4e-caac-492a-8705-bd404c149137",
   "kind": "exception",
-  "title": "VLAREBO: non-recoverable dredging sediment construction use",
+  "title": "VLAREBO art. 168 par. 4: removal of non-recoverable dredging and clearance sediment under the Materials Decree",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
   "evidence": [
@@ -15,6 +15,26 @@
       "versionStart": "2019-04-01",
       "versionEnd": "",
       "quote": "§ 4. In afwijking van paragraaf 1 tot en met 3 kan bagger- en ruimingsspecie die vanuit bouwtechnisch of milieukundig oogpunt niet valoriseerbaar is om te gebruiken voor bouwkundig bodemgebruik of in een vormvast product, worden verwijderd conform de bepalingen van het decreet van 23 december 2011 betreffende het duurzaam beheer van materiaalkringlopen en afvalstoffen. Het potentieel tot valorisatie van bagger- en ruimingsspecie die vanuit bouwtechnisch of milieukundig oogpunt geschikt is, wordt bepaald op basis van de beste beschikbare technieken die geen overmatig hoge kosten met zich meebrengen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-8f35e07cd7ab84c0668ecf47",
+      "versionId": "1356539",
+      "versionStart": "2019-04-01",
+      "versionEnd": "",
+      "quote": "De reinigbaarheid, vermeld in paragraaf 3, tweede lid, laatste zin, en de valorisatie, vermeld in paragraaf 4, worden beoordeeld conform een code van goede praktijk die op voorstel van de OVAM wordt vastgesteld door de minister."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-f80ce151c8ea2359416d4352",
+      "versionId": "1356530",
+      "versionStart": "2019-04-01",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk regelen de traceerbaarheid en het gebruik van bodemmaterialen in de volgende toepassingen"
     }
   ],
   "actor": {
@@ -22,13 +42,21 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Sediment unsuitable for construction soil use or dimensionally stable product from technical or environmental perspective may be disposed of under the 23 December 2011 materials and waste decree.",
+    "text": "In derogation from art. 168 paras. 1 to 3, dredging and clearance sediment that, from a construction-technical or environmental point of view, cannot be valorised for constructional soil use or in a shape-retaining product may be removed under the Flemish decree of 23 December 2011 on sustainable management of material cycles and waste.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
     {
-      "text": "Recovery potential of suitable sediment is determined by best available techniques without excessively high costs.",
+      "text": "Whether the sediment can be valorised under para. 4 is assessed according to a code of good practice adopted by the minister on OVAM's proposal (art. 168 para. 5, second sentence). The content of that code is not archived and remains unknown.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "For sediment that is suitable from a construction-technical or environmental point of view, the recovery (valorisation) potential is determined on the basis of the best available techniques not entailing excessive costs.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Scope: the provision sits in the VLAREBO chapter governing the traceability and use of soil materials as soil, for constructional soil use and in a shape-retaining product (art. 159).",
+      "evidenceIds": ["e3"]
     }
   ],
   "exceptions": [],
@@ -36,16 +64,8 @@
   "quantities": [],
   "limitations": [
     "Unreviewed research from archived Codex version 1356539. Verify authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.",
-    "No executable rule, eligibility determination or government submission."
+    "No executable rule, eligibility determination or government submission.",
+    "LR5 improvement 2026-12-16: added the binding art. 168 para. 5 second-sentence requirement that valorisation under para. 4 is assessed according to the ministerial code of good practice (content not archived, unknown), restated the BAT sentence as the method for determining recovery potential of suitable sediment, added the chapter scope (art. 159) and retitled the record as a removal derogation. The Materials Decree removal rules were not read for this record."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-1cc2f949-a294-424f-92f2-1da01744e317",
-    "propositionSha256": "292bf3b8ecbbf84ae18546ab14e95e706fab0b68f39b751d34fd8d20231d5c0a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREBO art. 168 (version from 1 April 2019), paragraphs 3 to 5, read; paragraph 4 permits ('kan') disposal under the materials decree of dredging and clearance sediment that cannot be valorised for constructional soil use or in a shaped product. It belongs to the chapter on the use of soil materials and applies to a company doing dredging or ditch-clearance works in Flanders."
-  }
+  "review": null
 }

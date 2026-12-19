@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-14a7063eeb5eb378607c7ce8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-004-20261212-0950"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:24:40Z",
+  "completedAt": "2026-12-14T19:24:41Z",
+  "assigned": [
+    "lk-0298d649-a71e-45c1-8863-64e02d4ba91d",
+    "lk-0ab8ff96-ab94-479f-8ea8-a976d7290379",
+    "lk-14df8a52-caa6-4f69-a9c2-51f99cba8551"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0298d649-a71e-45c1-8863-64e02d4ba91d",
+      "inputSha256": "ecc4e7b340f86039aa2afa1f4d3bb83c4347c2a6033ad540090d42d4d362f8e9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "Article 83(6) is a permissive presumption of disproportionality where estimated differences in contract value exceed 10%, on objective and transparent evidence. The threshold is absent from the actual structured action and quantities; exactly 10% does not satisfy this presumption.",
+          "proposedCorrection": "Specify strictly greater than 10% estimated difference in contract value, not at least 10% or an automatic cost exclusion.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 83(6) is a derogation from paragraph 2 only following prior market consultation and an established ground in (a), (b) or (c). The presumption concerns disproportionate cost in (c), not an automatic right of the bidder. The relevant procurement is within the Article 83(2) scope and minimum sustainability requirements are set through paragraph 1 delegated acts.",
+          "proposedCorrection": "Limit the claim to the presumption in point (c), bind the prior market consultation and Article 83(1)-(2),(6) context; preserve the distinction between authority discretion and contractor rights.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0cf4c9287c9d670db91a0564",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6630a9b35fe1e5162cbbf4ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90c05795edde4d1b9e2b0a17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Original rejection as an affirmative contractor rule remains justified. Indirect tendering context can be useful; retain the restriction, no specific applicable delegated act or procurement is established."
+    },
+    {
+      "propositionId": "lk-0ab8ff96-ab94-479f-8ea8-a976d7290379",
+      "inputSha256": "7aefab439811adf247dfb6a2f1bfc72ef8707e12a7d642d76192f672d51f122d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Article 92 addresses Member States, not construction companies. The original quotation and two date statements are accurate: notification text specifies 8 December 2026 while Article 96 specifies Article 92 applies from 8 January 2027. The existing record expressly preserves this tension; no invented resolution or company penalty follows.",
+          "proposedCorrection": "Retain as restricted contextual legal knowledge; verify actual Belgian sanctions legislation and resolve the timing question separately before any company-facing penalties rule.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-382b163229d5d7197d89d29b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "The original rejection is a product-scope decision, not a finding of legal falsity. Both dates independently corroborated in EUR-Lex official text; the record does not establish a Belgian sanctions regime or present enforceability."
+    },
+    {
+      "propositionId": "lk-14df8a52-caa6-4f69-a9c2-51f99cba8551",
+      "inputSha256": "55198bad3f9cb7595186632087e005effd0543c103884e323f8fe195bda664c7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The top-two-class rule is accurately quoted, but Article 82 additionally requires identifying the parameter on which the rule is implemented when performance classes relate to several sustainability parameters. The Commission considers class population and affordability. The record must not imply that the top two classes across any parameter necessarily qualify.",
+          "proposedCorrection": "Add the multi-parameter selection condition and cite the surrounding Article 82 text; preserve the conditional incentive-offering and classification triggers and absence of an individual entitlement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2deb3fad41a65b84e9afce89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Member-State targeting rule only. Retain the restricted/contextual status; no automatic subsidy eligibility or construction-company obligation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 87440437ebc45137b68f45af152abcb114d8ea7c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 87440437ebc45137b68f45af152abcb114d8ea7c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.4
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    }
+  ],
+  "notes": "Non-blind reassessment of three formally rejected records. Prior substantive reading and draft findings rechecked against matching fenced digests; preserve original rejection history. Distinguish legal accuracy from contextual construction relevance. Do not promote public-authority powers as contractor obligations. Official EUR-Lex confirms Article 92/96 date wording; no specific actual Belgian sanctions or subsidy eligibility established."
+}

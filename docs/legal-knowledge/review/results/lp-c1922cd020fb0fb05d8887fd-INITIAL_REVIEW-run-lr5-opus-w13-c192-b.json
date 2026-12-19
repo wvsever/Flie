@@ -1,0 +1,777 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c1922cd020fb0fb05d8887fd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-c192-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "66a19eca92b914ab1ee63d58d58d8ed14a59900a",
+  "startedAt": "2026-12-16T08:14:42Z",
+  "completedAt": "2026-12-16T08:18:01Z",
+  "assigned": [
+    "lk-13331255-48a8-434a-a8c1-879138db2b42",
+    "lk-36a0ac7a-607f-483a-86cd-ed11444ef9a0",
+    "lk-3c848726-9eb3-4028-9c32-4d22393f8743",
+    "lk-3dd49322-ad40-4a81-8a6f-caaf56c4e0bc",
+    "lk-58693728-f99b-4b30-a5d3-83e2d956b990",
+    "lk-5d9897ee-ea6c-487d-8a94-b506aebe3dd0",
+    "lk-ad11ec94-8c45-427a-b96a-bfea4de21a26",
+    "lk-ba69f4f9-81ea-41b5-97fb-b9134c2900ea",
+    "lk-c1d6b229-c603-43d4-9e7a-64babc6a332c",
+    "lk-f57fc8ab-0571-4fa8-8cc7-2d1a5b574567"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-13331255-48a8-434a-a8c1-879138db2b42",
+      "inputSha256": "465ed6e54d9336d69ef9a2f6237644f1b4bd8a341e295edcb5c6c6523ac0d119",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The chapter scope exclusions made under art. 138, second paragraph (Limosa royal decree of 20 March 2007, art. 1, eleven categories) are described only in limitations; the exceptions array is empty. Also, the limitation on art. 5 of the decree (12-month declaration for multi-country workers) omits that art. 5 does not apply to activities in the construction sector or temporary agency work.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception pointing to art. 138, second paragraph and decree art. 1 (noting that 1, 2° does not apply to construction), and add to the art. 5 note that it does not apply to construction or agency work.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Chapter VIII of Title IV (arts. 137-167) entered into force on 1 April 2007 (art. 167), with a transitional deadline of six months after entry into force for work already started (art. 165); the record does not state this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add a timing note: chapter in force 1 April 2007 (art. 167); art. 165 transitional rule (spent).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13348c4dcb72b2d88eddd8dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18ee5fdb1ae08ed61a43e514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb69082d36445aea0e4ce2b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34b6cf0775de0c84a0b6e7ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5daa6f2190e0069043f05e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd8cffdf2a533225d752d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6b18f74776d1497e6da064d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "465ed6e54d9336d69ef9a2f6237644f1b4bd8a341e295edcb5c6c6523ac0d119",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Foreign employers posting workers to Belgian construction sites and Belgian construction clients who receive them are directly concerned; historical reading of the 2006 text, current rule recorded elsewhere.",
+        "blind": true
+      },
+      "notes": "Art. 139 first paragraph verified in the Gazette (NL/FR), the workinginbelgium copy and the Justel consolidation to 4 June 2024; the 2013 Act touches only the second and third paragraphs. No later archived amendment found."
+    },
+    {
+      "propositionId": "lk-36a0ac7a-607f-483a-86cd-ed11444ef9a0",
+      "inputSha256": "f8cad65e493b80e9dc00b6abae2da1e53e44d4e2df709094baff5ccc2af7acbe",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines independently amendable rules with distinct triggers and actors: the prior declaration itself (art. 153, first paragraph), the fax/letter fallback when electronic declaration is impossible, RSVZ's receipt and acknowledgment, the King's power to set a cancellation period, and the separate duty to make a new declaration when the posting runs beyond the foreseen duration (a distinct trigger and a separately sanctioned obligation). For employees the same content is split between lk-13331255 and lk-ad11ec94.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into (a) the prior declaration by the posted self-employed person or agent before starting, and (b) the new declaration before the end of the initially foreseen duration when the posting is extended; keep fallback/receipt/cancellation as context or a separate procedural record, with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exclusions of categories of posted self-employed persons made under art. 138, third paragraph (Limosa royal decree art. 2, e.g. first installation up to eight days, not for construction; urgent repairs up to five days a month; business visits) are not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception or limitation pointing to Limosa royal decree art. 2.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Chapter VIII of Title IV (arts. 137-167) entered into force on 1 April 2007 (art. 167), with a transitional deadline of six months after entry into force for work already started (art. 165); the record does not state this.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the entry into force of 1 April 2007 and the spent art. 165 transition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e92a368e631c72079d46d18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30f0cbaf29de39f2755181a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d96b95e131c1c6af25666c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd8cffdf2a533225d752d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f789b2d942d9776d582af8db",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f8cad65e493b80e9dc00b6abae2da1e53e44d4e2df709094baff5ccc2af7acbe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Posted self-employed subcontractors on Belgian construction sites (a risk sector) are directly concerned; historical reading.",
+        "blind": true
+      },
+      "notes": "Text of art. 153 verified in Gazette and consolidation; risk-sector limit from 1 January 2019 and trainee removal from 1 July 2013 verified."
+    },
+    {
+      "propositionId": "lk-3c848726-9eb3-4028-9c32-4d22393f8743",
+      "inputSha256": "297f6ae126805154351667ec8c23a547100f6de389c267927bc8bad3efa1dfdf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The historical sanction (art. 150 administrative fine) is stored as a condition of the client's duty although it is a separate provision and not a prerequisite; it is also incomplete for the 2006 text, which also made non-compliance with arts. 141 and 155 a criminal offence (art. 158: fine of EUR 250 to 2,500 per posted person, capped).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Move the sanction note to limitations and mention original art. 158 alongside art. 150.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action text carries a statement from the explanatory memorandum (receipt as proof on inspection); although labelled 'not law', guidance belongs in limitations, not in the normative action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e22"],
+          "proposedCorrection": "Move the memorandum statement to limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Chapter VIII of Title IV (arts. 137-167) entered into force on 1 April 2007 (art. 167), with a transitional deadline of six months after entry into force for work already started (art. 165); the record does not state this.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the entry into force of 1 April 2007.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dab26c10d933d847aef774f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18ee5fdb1ae08ed61a43e514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53f4d577d01610752fb647a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f7a87826124114a3283a88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b19d889881f918a8754d454",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-025989938e4a0764f37a5a4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd8cffdf2a533225d752d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51d68d6da8bb27531cc90ade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d71b81a2ff823b8119252b89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca518fe6d3fe75bc20083a8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-581bacce5eaf7cb83d9ea5e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13461db86d1b0f1c0c8a5cf2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "297f6ae126805154351667ec8c23a547100f6de389c267927bc8bad3efa1dfdf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies acting as client or main contractor of posted workers are the actors of art. 141; historical reading.",
+        "blind": true
+      },
+      "notes": "Art. 141 verified (Gazette, consolidation, 2013 Act art. 5, erratum of 23 February 2007, Limosa decree art. 8)."
+    },
+    {
+      "propositionId": "lk-3dd49322-ad40-4a81-8a6f-caaf56c4e0bc",
+      "inputSha256": "45107c9cfdd47027c00efe0cb225e515b10cc3295bbcc6934a03b12469dd9661",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The record states the 2006 wording of Wage Protection Act art. 15bis §§ 2 and 5 but attaches as 'the period set by the King' the twelve months of royal decree of 1 April 2007 art. 1 in its wording from 1 February 2018. Art. 15bis §§ 1-4 were replaced by the Act of 11 December 2016 (art. 11) from 30 December 2016 (now: employers with substantial activities abroad must 'bezorgen' documents and translations on request), so the 2006 § 2 was no longer in force when the twelve-month wording took effect. The quantity belongs to a different version of the rule; the period applicable under the 2006 wording (1 April 2007 to 29 December 2016) is unknown in the archive. The record also does not state that its 2006 § 2 ended on 29 December 2016 (only § 5 survives unchanged).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "State the validity of the 2006 § 2 wording (1 April 2007 to 29 December 2016, replaced by Act of 11 December 2016 art. 11), record the period under that wording as unknown (earlier wording of decree art. 1 not archived), and attach the twelve-month period only to the current rule (lk-5a37d7d7 / lk-68807b89).",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The King used the power to exempt: royal decree of 1 April 2007 art. 2 (wording from 1 February 2018) exempts the employers for workers in Limosa decree art. 1, 4° to 11°. Not recorded (and belongs to the current wording).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation referring to decree art. 2 for the current rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac1f3b6e8c744da017531ab7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01134e434ba1c0a4b1cd21c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ca1f4c233ee91889bf3fd51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7b71fd448171d2f06be888b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0aab8adae346513a98dcd85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b83011f7a531b781f1a895e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c62d8949029c10564a27156",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "45107c9cfdd47027c00efe0cb225e515b10cc3295bbcc6934a03b12469dd9661",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Foreign employers posting workers to Belgian construction sites; historical reading of the 2006 insertion of art. 15bis.",
+        "blind": true
+      },
+      "notes": "Art. 148 text verified in Gazette and consolidation; current art. 15bis and RD 1 April 2007 arts. 1-2 read."
+    },
+    {
+      "propositionId": "lk-58693728-f99b-4b30-a5d3-83e2d956b990",
+      "inputSha256": "47ce177422b994d94e1cf6eede30d847ff6c530dc768fc9805d35f387ad044ff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 92 of the Act (Justel text to 16 February 2026) subjects public contracts with an estimated value below EUR 30,000 only to Title 1, the scope provisions of chapter 1 of Title 2 and art. 165, § 2; art. 67 therefore does not apply to these low-value contracts. The record presents the exclusion duty for every award procedure without this scope limit; for small construction companies many public jobs are low-value contracts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception/scope condition: not applicable to contracts with an estimated value below EUR 30,000 (art. 92), and state that the scope covers award procedures under Title 2 (classical sectors); special-sector and defence regimes not checked.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 70, § 1, fourth paragraph: an operator excluded by a final judgment from procurement procedures cannot rely on corrective measures during that exclusion; art. 70, § 2 requires the candidate to state its corrective measures for art. 67 grounds on its own initiative at the start of the procedure (when the documents say so).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add these limits to the corrective-measures exception.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 67, § 2, third paragraph fixes the reference moment (the day after the deadline for requests to participate or tenders) at which an operator in a mandatory exclusion situation may not take part; not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the reference date.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b9cdc842c16c8eee9f2de68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "47ce177422b994d94e1cf6eede30d847ff6c530dc768fc9805d35f387ad044ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tendering for public works are candidates or tenderers under art. 67; the duty rests on the contracting authority.",
+        "blind": true
+      },
+      "notes": "Art. 67 wording verified against the Justel consolidation to 16 February 2026; arts. 70 and 92 read for context."
+    },
+    {
+      "propositionId": "lk-5d9897ee-ea6c-487d-8a94-b506aebe3dd0",
+      "inputSha256": "b843fe26c694b7396d0d5fcb20513953972e73631e36a6b3ea7947a1c319d2ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The memorandum statement (modelled on art. 69 of the 1978 Act) sits in the normative action; labelled not law but belongs in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Move to limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Chapter VIII of Title IV (arts. 137-167) entered into force on 1 April 2007 (art. 167), with a transitional deadline of six months after entry into force for work already started (art. 165); the record does not state this. Exclusions of self-employed categories under Limosa decree art. 2 limit who counts under art. 137, 8° and are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the entry-into-force note and a reference to decree art. 2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b29e4661e4f48b2036c5797f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2609d9a6aa28741b18f1bf4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efa66e8ced311b1489cb337c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7cc56ddf76646c3f7a3abfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd8cffdf2a533225d752d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13461db86d1b0f1c0c8a5cf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07183d57a4276d483acdbac3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b843fe26c694b7396d0d5fcb20513953972e73631e36a6b3ea7947a1c319d2ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction clients of posted self-employed persons (construction is a risk sector); historical reading.",
+        "blind": true
+      },
+      "notes": "Art. 155 verified (Gazette, consolidation, 2013 Act art. 7, decree art. 8)."
+    },
+    {
+      "propositionId": "lk-ad11ec94-8c45-427a-b96a-bfea4de21a26",
+      "inputSha256": "39665d629a2045cadccce40448660d6edc38ddfdece6d641040bfbe8ffd8ea56",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record bundles four independently amendable rules with different actors and triggers: the fax/letter fallback (trigger: inability to declare electronically), RSZ's receipt/acknowledgment (actor RSZ), the King's power to set a cancellation period (actor King; decree art. 6) and the declarant's duty to make a new declaration before the end of the declared duration when the posting is extended (distinct trigger, separately sanctioned). The action mixes an entitlement (receiving a receipt) with an obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5", "e6", "e7", "e10"],
+          "proposedCorrection": "Split at least the new-declaration-on-extension obligation into its own record; keep the fallback/receipt and the cancellation delegation as separate procedural or reference records, with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Chapter VIII of Title IV (arts. 137-167) entered into force on 1 April 2007 (art. 167), with a transitional deadline of six months after entry into force for work already started (art. 165); the record does not state this.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the entry into force of 1 April 2007.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-156fcbfeca561e666804f27b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aeeef0ced697c0a0d1007aa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb69082d36445aea0e4ce2b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5daa6f2190e0069043f05e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd8cffdf2a533225d752d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37df9272ebb51d2fc1e540d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46094611b353c5f394e50525",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "39665d629a2045cadccce40448660d6edc38ddfdece6d641040bfbe8ffd8ea56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Foreign employers posting workers to Belgian construction sites; historical reading.",
+        "blind": true
+      },
+      "notes": "Art. 139, third to sixth paragraphs verified (Gazette and consolidation); decree art. 6 read."
+    },
+    {
+      "propositionId": "lk-ba69f4f9-81ea-41b5-97fb-b9134c2900ea",
+      "inputSha256": "62ae63bbfc864ae277ff1da9eed3d0ce0a1014cec680384846a08f86137698ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "A purpose statement from the explanatory memorandum is stored as a condition; it is not a legal condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move to limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e28b4e257da6bc17dd532954",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b258444eaa049fab798981bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8f5022b4089a462b804ed28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bb432292e89a6445dd72356",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "62ae63bbfc864ae277ff1da9eed3d0ce0a1014cec680384846a08f86137698ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Delegation provision behind the Limosa declaration that posting employers on Belgian construction sites must make.",
+        "blind": true
+      },
+      "notes": "Art. 140 identical in Gazette and consolidation; decree art. 4 § 1 read."
+    },
+    {
+      "propositionId": "lk-c1d6b229-c603-43d4-9e7a-64babc6a332c",
+      "inputSha256": "773da214581950fa3e03c2b9a0a29ea9d6dc3d37a684bd199bf35d94a6deaa75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation 'review is pending' is stale, and 'the data groups are in the implementing royal decree ... not read here' is out of date: Limosa decree art. 4, § 2 (archived) lists the self-employed data groups. The documentary analysis of the cross-reference slip is stored as conditions although it states no legal prerequisite.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the limitations, refer to decree art. 4, § 2, and move the slip analysis to limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9b218d85d3bef356956d4aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa638ff53bf450cf03c10c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a4f9dcadc0db56e3383d5cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca518fe6d3fe75bc20083a8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2aa1f2b9222527f22a4189e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eba9e25b0d7492a5e48327f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdc375151c6f638f92b8fbf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae1fa2e3880cc7a01efff1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-def3153e633d38b2c8109f1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-494875a935f9e4ee1752cd9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51d68d6da8bb27531cc90ade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ee6d05e88ee4137e0b069e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdf22525f564b1ff1b4f9cd7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "773da214581950fa3e03c2b9a0a29ea9d6dc3d37a684bd199bf35d94a6deaa75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Delegation provision behind the declaration of posted self-employed persons working on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Dutch 'artikel 150' vs French 'article 153' verified in Gazette, consolidations and bill documents."
+    },
+    {
+      "propositionId": "lk-f57fc8ab-0571-4fa8-8cc7-2d1a5b574567",
+      "inputSha256": "95ff8205d1ce8aaa2b2013464053c35562927b8b9e8139279839a9cc4e9c12a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The current-text note mentions only § 3; § 4 (and §§ 1-2) were also replaced by the Act of 11 December 2016 from 30 December 2016, and the original §§ 3-4 entered into force on 1 April 2007 (art. 167).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "State validity 1 April 2007 to 29 December 2016 for the original §§ 3-4.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The memorandum statement sits in a timing entry; move to limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Move to limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5578117e63f2892c16cddb87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-016221c0d97510675806f077",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-babc0833fd791adb135df614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4550c4b76a1c751dd6bba10",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "95ff8205d1ce8aaa2b2013464053c35562927b8b9e8139279839a9cc4e9c12a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Foreign employers posting workers to Belgian construction sites; historical reading.",
+        "blind": true
+      },
+      "notes": "Art. 148 §§ 3-4 verified; current art. 15bis § 3 (one year) verified in the Wage Protection Act consolidation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

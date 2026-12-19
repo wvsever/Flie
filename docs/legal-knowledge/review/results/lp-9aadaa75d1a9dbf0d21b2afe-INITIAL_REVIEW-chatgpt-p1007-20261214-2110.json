@@ -1,0 +1,475 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9aadaa75d1a9dbf0d21b2afe",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1007-20261214-2110"
+  },
+  "baseCommit": "07412150da6eedf441df513a0ea0d3acdf70775d",
+  "startedAt": "2026-12-15T14:47:00Z",
+  "completedAt": "2026-12-15T14:51:30Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-11d4fd1e-f401-41e6-b12d-e7ee859d5e58",
+    "lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039",
+    "lk-2409cbcb-bcfc-4552-b76c-19db5fb5695a",
+    "lk-2aecf1f9-ced3-45a9-a852-10dad86c9f64",
+    "lk-2cec0c0d-d271-42ca-a184-bd03fd371d13",
+    "lk-2d26baee-df96-453a-88ee-2652b5b67ee1",
+    "lk-3d1a8782-4c6f-4aa3-93ec-82c0152d1883",
+    "lk-3f775134-dcf6-4787-8cf4-d1fb863163e4",
+    "lk-c6759173-97d9-4c97-9921-50997b765daf",
+    "lk-fd5d33e8-1c43-4fdc-a321-230d7863c8f5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-11d4fd1e-f401-41e6-b12d-e7ee859d5e58",
+      "inputSha256": "37288e2857dbfe380c428bb96713272daee6fd6351b9b113a4bb8b458a6127bf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Section 8.2 allows the requested information to be supplied in an exposure scenario attached to the SDS. The record's unconditional body requirement omits this possibility; 8.2.2.2(b)(i) also requires additional hand-protection measures where necessary.",
+          "proposedCorrection": "Add the attached exposure-scenario alternative (only if it contains the same information), and the conditional additional hand-protection measures; cite both exact passages. Keep the supplier's document duty distinct from workplace PPE selection.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-736cec6fbf22529b53010540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba08d1badd0503cace5f551",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8703571373963c5e50a73403",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every later amending act, corrigendum and referenced instrument not completed; current full English 22 June 2026 consolidation could not be retrieved via EUR-Lex. Relevant archived Dutch original articles/annex subsections and surrounding provisions read; mechanical Article 135 index aggregates unrelated annexes, not all read. Official EUR-Lex metadata and search excerpts for 2020/878 checked, not all full authentic annex text. No specific Belgian operator/product facts verified."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Material, thickness and breakthrough time are correctly identified. Generic workplace glove specifications are not established. Official Regulation 2020/878 confirms the section 8.2 exception.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039",
+      "inputSha256": "eb577a72a04f591cb361248b4ec7de8accbf965c71a58dd40cb5627dc2fd485d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The trigger is correctly stated but omits the general statutory scope and the delivery timing; empty exceptions give insufficient scope for reuse. Article 2(6) concerns specified finished mixtures, not an unrestricted exemption for a listed substance supplied as such.",
+          "proposedCorrection": "Link the actual Article 2 scope exclusions, define substance and supplier roles, and bind the existing Art 31(8) first-delivery requirement. Explicitly distinguish conditional Art 31(4) hazardous public-sale cases from a c-only substance. Do not extend c to all mixtures containing a Candidate List substance; Art 31(3) is separate.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a07f77b8a62028b95d18ec41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d95b8eb8cf9320e142e1339",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-757e5bb6dc1bc47834d23ac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c104dc3a25c3c7fa91c1b676",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every later amending act, corrigendum and referenced instrument not completed; current full English 22 June 2026 consolidation could not be retrieved via EUR-Lex. Relevant archived Dutch original articles/annex subsections and surrounding provisions read; mechanical Article 135 index aggregates unrelated annexes, not all read. Official EUR-Lex metadata and search excerpts for 2020/878 checked, not all full authentic annex text. No specific Belgian operator/product facts verified."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Candidate List inclusion for grounds other than a/b is the actual substance trigger; neither mere nomination nor Annex XIV listing substitutes for inclusion. Do not equate Article 31(4)'s hazardous public-sale exception with a universal exemption for a substance falling solely under (c).",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-2409cbcb-bcfc-4552-b76c-19db5fb5695a",
+      "inputSha256": "0f2e3e0c8d3d8de2b19173cfd67da9773d2b662e649ebc4b9a2f8c8940e66be5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b21c28c8e75ebf0f37dcfc9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbb004fdc46020524e617224",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7a92a8b7357a56d3b91b987",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e686d71f5593fea7c13c3ec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8703571373963c5e50a73403",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5d0a9e4b11877d83c9fb178",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every later amending act, corrigendum and referenced instrument not completed; current full English 22 June 2026 consolidation could not be retrieved via EUR-Lex. Relevant archived Dutch original articles/annex subsections and surrounding provisions read; mechanical Article 135 index aggregates unrelated annexes, not all read. Official EUR-Lex metadata and search excerpts for 2020/878 checked, not all full authentic annex text. No specific Belgian operator/product facts verified."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Annex I 0.7 correctly concerns the manufacturer/importer and applicable scenarios of a substance placed on the market. Art 14(1),(2),(4), Annex I 0.6.2–0.6.3 and Art 31(7) govern whether scenarios must exist; not every SDS must carry one. Other actors' Art 31(7) duties are separate. No specific product facts verified.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0f2e3e0c8d3d8de2b19173cfd67da9773d2b662e649ebc4b9a2f8c8940e66be5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-2aecf1f9-ced3-45a9-a852-10dad86c9f64",
+      "inputSha256": "8d42d6a83b81584e31876646e16b2d4ac3a605e1b7aa2c6ccd0c99beab6e6195",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Section 10's immediately following sentence requires reasons where a property is not applicable or information is unavailable. The title is broad and the action omits this material document-content requirement; a reminder to check it is not the requirement.",
+          "proposedCorrection": "Add the explicit conditional reason-giving duty, or create/link a separate atomic proposition with exact evidence. Retain the bounded description and conditional test-method reference; preserve distinct 10.1–10.6 coverage.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7bcb613fb53ea509d4aa879b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39ceeea96378d640f295354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8703571373963c5e50a73403",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every later amending act, corrigendum and referenced instrument not completed; current full English 22 June 2026 consolidation could not be retrieved via EUR-Lex. Relevant archived Dutch original articles/annex subsections and surrounding provisions read; mechanical Article 135 index aggregates unrelated annexes, not all read. Official EUR-Lex metadata and search excerpts for 2020/878 checked, not all full authentic annex text. No specific Belgian operator/product facts verified."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "First sentence and conditional test-method reference are correct; the record expressly flags but does not capture the adjacent mandatory reason-giving duty. Distinct detailed 10.1–10.6 claims should not be collapsed into a vague exhaustive statement.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-2cec0c0d-d271-42ca-a184-bd03fd371d13",
+      "inputSha256": "bb4197edff0b34bfe3eb04d1988a9f56dd39cd62a91dbdbfc577f454e750c7ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5eba2ac8f73340b35fe4a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687c240e00982f442c81be8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1dde55bfca38f7c8047a24c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every later amending act, corrigendum and referenced instrument not completed; current full English 22 June 2026 consolidation could not be retrieved via EUR-Lex. Relevant archived Dutch original articles/annex subsections and surrounding provisions read; mechanical Article 135 index aggregates unrelated annexes, not all read. Official EUR-Lex metadata and search excerpts for 2020/878 checked, not all full authentic annex text. No specific Belgian operator/product facts verified."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "The 12-month outer compliance deadline runs from receipt of the registration number communicated in the supplier SDS; not a new period on every update and not a general occupational-safety grace period. Article 37 duties and exemptions govern actual scope, as do Article 2(5),(7) Title V exclusions. Separate Article 38 six-month deadline. No specific receipt event or operator facts verified.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "bb4197edff0b34bfe3eb04d1988a9f56dd39cd62a91dbdbfc577f454e750c7ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-2d26baee-df96-453a-88ee-2652b5b67ee1",
+      "inputSha256": "5c8f7c98dd180fd9c28baddf9a3480b5752a1cd6574a99f2004f0a689b91d474",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The subsection additionally requires address and telephone of a nominated responsible person when the supplier is not located in the relevant market Member State; for registrants it requires consistency with the registration identity. The vague limitation does not capture these mandatory conditional details.",
+          "proposedCorrection": "Add or link separate propositions for the nominated-person condition and registration identity consistency. Distinguish the optional non-EU manufacturer/formulator contact details where an only representative is appointed; keep existing identity requirements.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-127c37fec4b6ef97ddaf44bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-847365c0b6b7cf4bcbbe2c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8703571373963c5e50a73403",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every later amending act, corrigendum and referenced instrument not completed; current full English 22 June 2026 consolidation could not be retrieved via EUR-Lex. Relevant archived Dutch original articles/annex subsections and surrounding provisions read; mechanical Article 135 index aggregates unrelated annexes, not all read. Official EUR-Lex metadata and search excerpts for 2020/878 checked, not all full authentic annex text. No specific Belgian operator/product facts verified."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Basic supplier identity, address/phone and competent person's email are supported. The responsible-person clause is conditional and is not an obligation to appoint one. Official 2020/878 Annex II 1.3 confirms the distinction.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-3d1a8782-4c6f-4aa3-93ec-82c0152d1883",
+      "inputSha256": "136f6e857680eb6ad971b2135d508f7e977003772f69a150942d7be5aad5a2df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-80249697ee5a09094aa80c15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c753324065b3d5888bb3c8f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2129f0b671795d1c9f91d406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c774e9eb0cca676d0ee45b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8703571373963c5e50a73403",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every later amending act, corrigendum and referenced instrument not completed; current full English 22 June 2026 consolidation could not be retrieved via EUR-Lex. Relevant archived Dutch original articles/annex subsections and surrounding provisions read; mechanical Article 135 index aggregates unrelated annexes, not all read. Official EUR-Lex metadata and search excerpts for 2020/878 checked, not all full authentic annex text. No specific Belgian operator/product facts verified."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "All sixteen headings and their listed subsections are required under Part B; section 3 only uses the applicable substance or mixture subsection. Annex II Part A 0.4 requires information when relevant and available and no blank subsections. A correctly structured SDS is not evidence that content is substantively adequate. Article 31(6) date duty is distinct.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "136f6e857680eb6ad971b2135d508f7e977003772f69a150942d7be5aad5a2df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-3f775134-dcf6-4787-8cf4-d1fb863163e4",
+      "inputSha256": "4c552d77bc37869b0df75a09cd51fddbfe05b041b0d118cd25c8ffcfe2f95a02",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-127c37fec4b6ef97ddaf44bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-847365c0b6b7cf4bcbbe2c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8703571373963c5e50a73403",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every later amending act, corrigendum and referenced instrument not completed; current full English 22 June 2026 consolidation could not be retrieved via EUR-Lex. Relevant archived Dutch original articles/annex subsections and surrounding provisions read; mechanical Article 135 index aggregates unrelated annexes, not all read. Official EUR-Lex metadata and search excerpts for 2020/878 checked, not all full authentic annex text. No specific Belgian operator/product facts verified."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Section 1.4 requires emergency service references, the official advisory body's telephone where such a body exists in the Member State of marketing, and disclosure of service availability/information limitations. No general requirement to invent an official body if none exists. The specific Belgian telephone and availability remain outside the verified claim; mere construction SDS receipt does not turn the recipient into the supplier.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4c552d77bc37869b0df75a09cd51fddbfe05b041b0d118cd25c8ffcfe2f95a02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c6759173-97d9-4c97-9921-50997b765daf",
+      "inputSha256": "2f9b92dcdeaf53eed9df53f1bf99aa71ef4d67aefe194cbfaf7bfe03d9d1e16e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b7d5d067e659e4a83ca8807",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8703571373963c5e50a73403",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every later amending act, corrigendum and referenced instrument not completed; current full English 22 June 2026 consolidation could not be retrieved via EUR-Lex. Relevant archived Dutch original articles/annex subsections and surrounding provisions read; mechanical Article 135 index aggregates unrelated annexes, not all read. Official EUR-Lex metadata and search excerpts for 2020/878 checked, not all full authentic annex text. No specific Belgian operator/product facts verified."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Section 4.2 accurately requires concise main acute and delayed symptoms/effects information in the SDS. Section 4.3 medical care requirements are separate. No inference of actual product symptoms, diagnosis or worker duty; the construction recipient does not author an SDS merely by receiving it.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2f9b92dcdeaf53eed9df53f1bf99aa71ef4d67aefe194cbfaf7bfe03d9d1e16e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-fd5d33e8-1c43-4fdc-a321-230d7863c8f5",
+      "inputSha256": "deeee814ef6d9b2829762ce67ecf12940b302ebc590eb32e4bc5f957563bd700",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ad8524fd6d2f9c172137e73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c939ee6f4edc8b3a02b1ec53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8703571373963c5e50a73403",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every later amending act, corrigendum and referenced instrument not completed; current full English 22 June 2026 consolidation could not be retrieved via EUR-Lex. Relevant archived Dutch original articles/annex subsections and surrounding provisions read; mechanical Article 135 index aggregates unrelated annexes, not all read. Official EUR-Lex metadata and search excerpts for 2020/878 checked, not all full authentic annex text. No specific Belgian operator/product facts verified."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Section 6.3.3 expressly requires other appropriate release information including advice on unsuitable containment/cleanup methods. Applies to SDS supplier and product-specific information, not a generic site cleanup method. Sections 6.3.1/2 and 6.4 are distinct. No inference of a specific operational procedure.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "deeee814ef6d9b2829762ce67ecf12940b302ebc590eb32e4bc5f957563bd700",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 07412150da6eedf441df513a0ea0d3acdf70775d",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 07412150da6eedf441df513a0ea0d3acdf70775d",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "notes": "Independent review of the ten unchanged digests in this package, not an improvement. Conservative non-blind attestation because previous queue status and record limitations were visible. PASS is scoped to semantic interpretation of the archive; current applicability not confirmed. EUR-Lex current consolidation metadata 22 June 2026 and Regulation 2020/878 (https://eur-lex.europa.eu/eli/reg/2020/878/oj) metadata/search excerpts confirm application from 1 January 2021 and transitional allowance until 31 December 2022; complete authentic text access was limited. Current schema, evidence, graph checks all pass, binding 0aa49c53c1d62120b4cef7c2d0b98cbb776b9afab92dda418efd9e8b68d7007e. No legal certification."
+}

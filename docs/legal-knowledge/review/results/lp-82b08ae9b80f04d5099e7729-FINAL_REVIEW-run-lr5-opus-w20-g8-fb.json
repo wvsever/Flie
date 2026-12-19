@@ -1,0 +1,708 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-82b08ae9b80f04d5099e7729",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-g8-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c0b4e35e26259b29936005095079ab9fd9fb9d5c",
+  "startedAt": "2026-12-16T19:53:19Z",
+  "completedAt": "2026-12-16T19:56:31Z",
+  "assigned": [
+    "lk-14f48186-3d96-4960-8e1f-f030e843d6c8",
+    "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+    "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb",
+    "lk-8926333a-3849-4fe7-86d8-51a9458ed729",
+    "lk-975381cf-f9db-4694-bbc7-f704285ed112",
+    "lk-986928f9-feed-44e9-9c1b-71a9707d4d34",
+    "lk-e9557f6b-5f3e-46cd-a5e8-b2912b81c645",
+    "lk-ec53492b-3e83-4a90-ab4c-c4ff77db4858",
+    "lk-f05a9841-9a3f-4582-b02b-e2929113c545",
+    "lk-f158739d-2da4-4bc4-95fe-e4a0080eadf6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-14f48186-3d96-4960-8e1f-f030e843d6c8",
+      "inputSha256": "f87ffade5eacb1859b95f17e54bdcda2d4d7a214569561855abb0a7e7640f4e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3fbb203e3288de2a105cc253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-980a70c2e693e4187e9c76d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "f87ffade5eacb1859b95f17e54bdcda2d4d7a214569561855abb0a7e7640f4e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules on Brussels urban planning permits and archaeological permit conditions bind construction companies acting as permit applicants or holders or as contractors executing permitted works in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 245 § 3, fourth paragraph, and art. 247 read in the archived consolidation; suspension and lapse, scope (only permits threatening the goods) and compensation correctly stated; no other ACTIVE record states the same rule (art. 246 § 3 chance-find suspension is a separate record)."
+    },
+    {
+      "propositionId": "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+      "inputSha256": "d3b18368b82258b3f70af1c5e6be33dd75938b5af16ba236e906c29fae92f3bc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record lists the suspensions of the art. 178 period (arts. 177/1 § 2 and 191 § 1) but omits art. 194/1 (ORD 2017-11-30/19, art. 170, in force 1 September 2019, passage p-ec2415b4a7d8b6a93bd51b3d): § 1 suspends the examination and the periods of arts. 156, 178 and 178/2 from notification of the acknowledgement of a complete protection proposal or request concerning the property until notification of the Government's decision whether to start the protection procedure (or nullity under art. 222 § 5), with a copy sent to the applicant; § 2 allows suspension on the applicant's request or the authority's initiative where a separate administrative act must be taken into account. A deemed refusal under art. 178/1 computed without these suspensions can be wrong, so the omitted exception changes the legal status the record derives.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Add an exception citing art. 194/1 §§ 1-2 (passage p-ec2415b4a7d8b6a93bd51b3d) with a quote: mandatory suspension during a pending protection proposal or request for the property, and optional suspension on request or initiative pending a separate administrative act (from acceptance or decision until that act is definitively approved); keep the title's deemed-refusal statement subject to these suspensions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1803b404342554f5dca1dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e3678ddc1410edde10c20a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47c6cd4f2f957a589262ab1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cb84e9f8b71a217e1d0c1ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdea5eb878234b0df0848f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a756be5d69807e06d93d6ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d104489524d86b4b55016bba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86fd3ca07e2e09a6d84c60e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f6aa20389d21f82259bf1f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62a39c1b441aac0c0e1a3172",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa18fd6ddf09ea7842a11b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0334328ee154136d52199e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "d3b18368b82258b3f70af1c5e6be33dd75938b5af16ba236e906c29fae92f3bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules on Brussels urban planning permits and archaeological permit conditions bind construction companies acting as permit applicants or holders or as contractors executing permitted works in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 178 §§ 1, 2, 4 and 178/1 read in the consolidation; periods, starting point, summer and sixty-day extensions, chapter IIIbis and IIIter derogations and 2019 entry into force are correct; one statutory suspension (art. 194/1) is missing. Bundling the periods with the deemed refusal is acceptable as one deadline rule with its default consequence. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb",
+      "inputSha256": "8d03313fd15b1e1e8e1ecabe3af17a7a839c8e12e52c5c873f0ea0d6902c7773",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3fbb203e3288de2a105cc253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8d03313fd15b1e1e8e1ecabe3af17a7a839c8e12e52c5c873f0ea0d6902c7773",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules on Brussels urban planning permits and archaeological permit conditions bind construction companies acting as permit applicants or holders or as contractors executing permitted works in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 245 § 2 read; 21-day maximum, suspension and 5-day notice on pain of lapse correctly stated with the reading flagged; art. 300, 10° offence verified. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-8926333a-3849-4fe7-86d8-51a9458ed729",
+      "inputSha256": "b7c56cc66a968b493d12ee1104de6cb134e3ec6b238bd558ec7741d807af7e33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eb7a260d242e6b55bb152d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "b7c56cc66a968b493d12ee1104de6cb134e3ec6b238bd558ec7741d807af7e33",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules on Brussels urban planning permits and archaeological permit conditions bind construction companies acting as permit applicants or holders or as contractors executing permitted works in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 197/21, fourth paragraph, and art. 197/19 scope read; limited to 1° to 3° applications, art. 123/2 § 1, 3° heritage restriction verified in the consolidation; entry into force 20 August 2026 (BESL 2026-07-09/28) correct. No duplicate."
+    },
+    {
+      "propositionId": "lk-975381cf-f9db-4694-bbc7-f704285ed112",
+      "inputSha256": "811f30eb3360c09c0b6587778fed6d31ee4c9df1ef957ec3f04f066c8851f7da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06397fea360307b5c3bd6279",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e3678ddc1410edde10c20a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c6cd4f2f957a589262ab1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eb7a260d242e6b55bb152d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ec53492b-3e83-4a90-ab4c-c4ff77db4858": "b728bc92cf3965106e9448673e446f787891e2cbe21a7a1f87e3352806c2e626"
+      },
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "811f30eb3360c09c0b6587778fed6d31ee4c9df1ef957ec3f04f066c8851f7da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules on Brussels urban planning permits and archaeological permit conditions bind construction companies acting as permit applicants or holders or as contractors executing permitted works in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 197/22 read; deemed grant only for 1° solar applications within the existing grid-connection capacity, otherwise art. 178/1; dependency on lk-ec53492b bound to its current digest. No duplicate."
+    },
+    {
+      "propositionId": "lk-986928f9-feed-44e9-9c1b-71a9707d4d34",
+      "inputSha256": "7ec290d9a8d4f59999019c881ff770060c140f244b063b7269b1bc8f586b5283",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 194/1 § 1, second paragraph (passage p-ec2415b4a7d8b6a93bd51b3d), suspends the periods of section III (Government appeal, including the art. 188/1 thirty-day periods) when the acknowledgement of a complete protection proposal or request is notified while an appeal is pending or during the period for lodging it. Omission errs on the side of an earlier filing, so it is minor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or exception noting the art. 194/1 § 1, second paragraph, suspension of the appeal periods during a pending protection proposal or request.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa8c9794f73cc586aefb5835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11129c323ebae28893181ca0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e1525ddd11f4a062167b3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f6aa20389d21f82259bf1f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b918896c32795eccb1afb8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2c82b0d6c14978ed6be077",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62a39c1b441aac0c0e1a3172",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa18fd6ddf09ea7842a11b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0334328ee154136d52199e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84186d5fbbb3dd1c8bb9820d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f595df2caef1ad2cdd0abf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03724212f03e227ac65f67d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "7ec290d9a8d4f59999019c881ff770060c140f244b063b7269b1bc8f586b5283",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules on Brussels urban planning permits and archaeological permit conditions bind construction companies acting as permit applicants or holders or as contractors executing permitted works in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 188/1, first, third and fourth paragraphs, art. 197/15 transitional derogation and art. 12/1 read; periods, addressee and hearing correctly stated. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-e9557f6b-5f3e-46cd-a5e8-b2912b81c645",
+      "inputSha256": "112061ac8e0c451a5cbd6835f566b3141806111e65ce52768dc2523750c908cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 194/1 § 1, second paragraph (passage p-ec2415b4a7d8b6a93bd51b3d), also suspends the section III appeal periods during a pending protection proposal or request; not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention the art. 194/1 § 1, second paragraph, suspension in the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa8c9794f73cc586aefb5835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11129c323ebae28893181ca0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e1525ddd11f4a062167b3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f6aa20389d21f82259bf1f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b918896c32795eccb1afb8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2c82b0d6c14978ed6be077",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62a39c1b441aac0c0e1a3172",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa18fd6ddf09ea7842a11b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0334328ee154136d52199e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "112061ac8e0c451a5cbd6835f566b3141806111e65ce52768dc2523750c908cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules on Brussels urban planning permits and archaeological permit conditions bind construction companies acting as permit applicants or holders or as contractors executing permitted works in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 188/1, second paragraph, read; conditions (municipality neither applicant nor initially competent), suspensive effect, simultaneous registered letter on pain of inadmissibility and chapter IIIbis 15-day derogation correct; the reading of 'suspensive' is flagged. No duplicate."
+    },
+    {
+      "propositionId": "lk-ec53492b-3e83-4a90-ab4c-c4ff77db4858",
+      "inputSha256": "b728bc92cf3965106e9448673e446f787891e2cbe21a7a1f87e3352806c2e626",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1eb7a260d242e6b55bb152d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e60a4412e27931ff99b63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e89b27fae240e9dcd9310bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12a635bc01d1ed120578f764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ff337cbfae32691607698a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1981bd5950ac40bdf5fd05dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06397fea360307b5c3bd6279",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "b728bc92cf3965106e9448673e446f787891e2cbe21a7a1f87e3352806c2e626",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules on Brussels urban planning permits and archaeological permit conditions bind construction companies acting as permit applicants or holders or as contractors executing permitted works in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 197/19, 197/21 first to third paragraphs, 123/2 § 1, 6° and 176 read; 30/90-day periods, starting point, exclusions of arts. 177/1, 178 § 2 second paragraph and 191, heritage restriction and 20 August 2026 entry into force correct. No duplicate."
+    },
+    {
+      "propositionId": "lk-f05a9841-9a3f-4582-b02b-e2929113c545",
+      "inputSha256": "d8c3bdedd7027d861b0747dffd5ebc074b1128c0dc44513e573d4bf6e0d55841",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record lists the suspensions of the art. 156 period (arts. 126/1 § 2 and 191 § 1) but omits art. 194/1 (passage p-ec2415b4a7d8b6a93bd51b3d): § 1 suspends the examination and the periods of arts. 156, 178 and 178/2 while a complete protection proposal or request concerning the property is pending until the Government decides whether to start the protection procedure, and § 2 allows suspension on request or initiative pending a separate administrative act. Without it the record can wrongly derive the automatic referral to the delegated official under art. 156/1 and the art. 178/2 period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Add an exception citing art. 194/1 §§ 1-2 (passage p-ec2415b4a7d8b6a93bd51b3d) with a quote, covering both the art. 156 period and the art. 178/2 period after automatic referral.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e500eb781bcbfc6bcb6d858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631deef28d2a6a11b6eff2b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f056e690b5dcfbff3294f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f56ab4d5968f6a3704ce2eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47c6cd4f2f957a589262ab1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf354e476ddf0c2840794885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a66bcf47dd4333ca4a8ed9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ed1a49e3decca9d56fbcbde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec5b73f56a8c63e5f248beaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a756be5d69807e06d93d6ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "d8c3bdedd7027d861b0747dffd5ebc074b1128c0dc44513e573d4bf6e0d55841",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules on Brussels urban planning permits and archaeological permit conditions bind construction companies acting as permit applicants or holders or as contractors executing permitted works in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 156 §§ 1-2, 156/1, 178/2 and 126/1 read; current bracketed amounts (75/90/160 days) and the 2019 wording correct; one statutory suspension (art. 194/1) missing. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-f158739d-2da4-4bc4-95fe-e4a0080eadf6",
+      "inputSha256": "c42f1fb7340418681b8113e3a11721befa9c73691b172e75034645a1b925d969",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3fbb203e3288de2a105cc253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb": "8d03313fd15b1e1e8e1ecabe3af17a7a839c8e12e52c5c873f0ea0d6902c7773"
+      },
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c42f1fb7340418681b8113e3a11721befa9c73691b172e75034645a1b925d969",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules on Brussels urban planning permits and archaeological permit conditions bind construction companies acting as permit applicants or holders or as contractors executing permitted works in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 245 § 3, first to third paragraphs, and art. 300, 12° read; five-day registered-letter notice duty of the permit holder, recipients and offence correct; dependency on lk-74ac8214 bound to its current digest. No duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

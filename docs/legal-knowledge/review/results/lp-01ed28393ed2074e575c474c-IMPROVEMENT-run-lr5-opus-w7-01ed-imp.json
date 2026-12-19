@@ -1,0 +1,266 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-01ed28393ed2074e575c474c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-01ed-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "151239dbde0407530c2dabef522cfae1e62b193b",
+  "startedAt": "2026-12-16T00:22:29Z",
+  "completedAt": "2026-12-16T00:30:21Z",
+  "assigned": [
+    "lk-2ca8c131-3ff0-4e49-a2a0-ffcbd489e3fa",
+    "lk-f3627c82-e3b5-4131-a008-7463bb6a3346"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2ca8c131-3ff0-4e49-a2a0-ffcbd489e3fa",
+      "inputSha256": "4c93591d7ee6c71d0329266148f091af39dd23ed997b2f3664a719bb986ded4a",
+      "outputSha256": "7a253ff8dfe9568f1e8946c5a74cd85fd90a33e4bb9f5c6468f2ba03bbc35958",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus run-lr5-opus-w7-01ed-a f1] The record bundles independently amendable rules of art. XII.13 (§1 consent prohibition, §2 per-message objection information and electronic means, §3 three separate sending prohibitions, §4 burden of proof) and also restates the two royal-decree exceptions of 4 April 2003 art. 1, which already have their own proposition (lk-f3627c82-e3b5-4131-a008-7463bb6a3346). Distinct consequences and a second instrument in one record break the one-rule requirement and duplicate the exception record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e7", "e9"],
+          "proposedCorrection": "Split into: (a) §1 prior-consent prohibition with an EXCEPTION_TO edge from the royal-decree exception record(s) instead of restating them; (b) §2 objection information and electronic means in each advertising e-mail; (c) §3 sending prohibitions (third-party address/identity, hidden origin, encouraging visits to sites breaching XII.12); (d) §4 provider's burden of proof. Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against archived art. XII.13: par. 1 (consent prohibition with the King's power to make exceptions), par. 2 (per-message objection information and electronic means, plus the King's power to set opt-out rules), par. 3 (three sending prohibitions) and par. 4 (burden of proof) are separately amendable rules; par. 2 and 3 apply to every advertising e-mail, including mail exempt under the royal decree, which exempts only from asking prior consent (RD art. 1). Split into lk-48d5e5e1-88f4-48bf-a6ec-99317ead15ca (par. 1 prohibition; the RD exceptions are not restated but referenced, and the RD successors lk-7d95b2a1-8ba1-4ef1-98e1-3ab652d761e0 and lk-5a83f675-4851-4c11-aed6-c6a4abcb4245 carry EXCEPTION_TO edges to it), lk-98f548ef-e087-42a9-be2a-eb7784e582bd (par. 2), lk-cdedd3e8-1a01-49f4-8ca3-d94ba36a985e (par. 3, kept as one record: one trigger and one consequence in one paragraph, as reviewer a proposed) and lk-973f755b-4cb3-4152-bdb0-efc242572835 (par. 4, DEPENDS_ON lk-48d5e5e1-88f4-48bf-a6ec-99317ead15ca). Each successor states the I.18 definitions, the Title 1 scope and exclusions of art. XII.1 par. 2, the internal-market position of arts. XII.3 and XII.4, the 31 May 2014 entry into force and the unknown transitional rules of the unarchived Act of 15 December 2013.",
+          "resolutionEvidence": ["p-0328e412d586d75d3085e1a5", "p-945a93915a0e24d5fe9c346b"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w7-01ed-b f1] The record bundles several independently amendable rules of art. XII.13 and of the royal decree: the prior-consent prohibition (§1, first para.), the per-message information and electronic opt-out duty (§2), the three sending prohibitions of §3 (stored as a 'condition' although they are separate prohibitions that apply also to consented or exempt mail), the burden of proof (§4) and the royal decree art. 1 exemptions, which are already a separate proposition (lk-f3627c82). The opt-out duty of §2 applies even where consent is not needed, so mixing it with the consent prohibition obscures scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e7", "e9"],
+          "proposedCorrection": "Keep this record for the §1 consent prohibition with the King's power to make exceptions and a GRAPH link to lk-f3627c82 for the exemptions; split §2 (information and electronic opt-out with every advertising e-mail), §3 (sending prohibitions) and §4 (burden of proof that advertising was requested) into their own records, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against archived art. XII.13: par. 1 (consent prohibition with the King's power to make exceptions), par. 2 (per-message objection information and electronic means, plus the King's power to set opt-out rules), par. 3 (three sending prohibitions) and par. 4 (burden of proof) are separately amendable rules; par. 2 and 3 apply to every advertising e-mail, including mail exempt under the royal decree, which exempts only from asking prior consent (RD art. 1). Split into lk-48d5e5e1-88f4-48bf-a6ec-99317ead15ca (par. 1 prohibition; the RD exceptions are not restated but referenced, and the RD successors lk-7d95b2a1-8ba1-4ef1-98e1-3ab652d761e0 and lk-5a83f675-4851-4c11-aed6-c6a4abcb4245 carry EXCEPTION_TO edges to it), lk-98f548ef-e087-42a9-be2a-eb7784e582bd (par. 2), lk-cdedd3e8-1a01-49f4-8ca3-d94ba36a985e (par. 3, kept as one record: one trigger and one consequence in one paragraph, as reviewer a proposed) and lk-973f755b-4cb3-4152-bdb0-efc242572835 (par. 4, DEPENDS_ON lk-48d5e5e1-88f4-48bf-a6ec-99317ead15ca). Each successor states the I.18 definitions, the Title 1 scope and exclusions of art. XII.1 par. 2, the internal-market position of arts. XII.3 and XII.4, the 31 May 2014 entry into force and the unknown transitional rules of the unarchived Act of 15 December 2013.",
+          "resolutionEvidence": ["p-0328e412d586d75d3085e1a5", "p-945a93915a0e24d5fe9c346b"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-01ed-a f2] The limitation says the boundary between service messages and advertising is not settled by the text, but Code art. I.18, 6° defines 'reclame' for Book XII (with listed exclusions) and art. I.18, 2° defines 'elektronische post' broadly (including messages stored in terminal equipment, e.g. SMS); 'dienstverlener' is an information-society service provider (I.18, 3°), not simply 'any undertaking'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite or link the I.18 definitions of reclame, elektronische post and dienstverlener in the successor records and narrow the actor wording accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. I.18 (p-3f6edba...) defines for Book XII elektronische post (2°), dienstverlener (3°, via 1°) and reclame (6°) with its two listed non-advertising communications; arts. XV.120 and XV.121 set level 3 and level 4 sanctions. The successors quote the definitions in a condition, narrow the actor to the dienstverlener (with the impersonal wording of par. 1 and par. 3 and an interpretation note on construction companies), replace the 'boundary not settled' line with a reference to I.18, 6° and its exclusions, and state the sanctions as context in limitations.",
+          "resolutionEvidence": ["p-3f6edba020192e7c75d858ca", "p-43d183af5b03b7124d602785"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-01ed-b f2] The definitions in art. I.18 (2° 'elektronische post', 3° 'dienstverlener', 6° 'reclame' and its listed non-advertising communications) and the scope exclusions in art. XII.1 §2 govern what XII.13 covers; the limitation says the advertising boundary is unsettled without pointing to I.18, 6°, second paragraph. Breach is a level 3 sanction under art. XV.120 (seen in the archive), which the limitation says was not researched.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. I.18, 2°, 3° and 6° (including the communications that are not advertising) and art. XV.120 in limitations or as graph links.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. I.18 (p-3f6edba...) defines for Book XII elektronische post (2°), dienstverlener (3°, via 1°) and reclame (6°) with its two listed non-advertising communications; arts. XV.120 and XV.121 set level 3 and level 4 sanctions. The successors quote the definitions in a condition, narrow the actor to the dienstverlener (with the impersonal wording of par. 1 and par. 3 and an interpretation note on construction companies), replace the 'boundary not settled' line with a reference to I.18, 6° and its exclusions, and state the sanctions as context in limitations.",
+          "resolutionEvidence": [
+            "p-3f6edba020192e7c75d858ca",
+            "p-43d183af5b03b7124d602785",
+            "p-68957417207ae746d1e8a67b",
+            "p-e01e7e8d83b1b67a5008a34a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0328e412d586d75d3085e1a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6edba020192e7c75d858ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d183af5b03b7124d602785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71961c3fd561e5e2a55f1a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f07e36a688759bc5362bcd32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-945a93915a0e24d5fe9c346b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68957417207ae746d1e8a67b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01e7e8d83b1b67a5008a34a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de8b9c97e706f460659482d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-861aea5805f23d9f547c7603",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-48d5e5e1-88f4-48bf-a6ec-99317ead15ca",
+        "lk-98f548ef-e087-42a9-be2a-eb7784e582bd",
+        "lk-cdedd3e8-1a01-49f4-8ca3-d94ba36a985e",
+        "lk-973f755b-4cb3-4152-bdb0-efc242572835"
+      ],
+      "unreadSources": [
+        "Act of 15 December 2013 inserting Book XII (W 2013-12-15/51): transitional provisions, not archived",
+        "Act of 11 March 2003 on certain legal aspects of information-society services (art. 14), not archived",
+        "Belgian Official Gazette amendments after the archived Justel consolidation"
+      ]
+    },
+    {
+      "propositionId": "lk-f3627c82-e3b5-4131-a008-7463bb6a3346",
+      "inputSha256": "d6fa34c7af9fa7bf3e6ac293ac00f25ff15bbcc76b6cd9404da12326f7b5a7be",
+      "outputSha256": "428730e62be5392d9b8dd6a24deab2dd7c5ca7cda91d7fa60ef8799c64a229cc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus run-lr5-opus-w7-01ed-a f1] Art. 1 of the royal decree contains two alternative exceptions with distinct triggers: 1° own customers (three cumulative conditions) and 2° impersonal addresses of legal persons. They are independently amendable and the report-to-the-King readings attach only to 2°; one record merging them obscures which conditions belong to which exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Split into (a) customer exception, art. 1, 1° a)-c), cumulative; (b) legal-person impersonal-address exception, art. 1, 2°; each with an EXCEPTION_TO edge to the art. XII.13 §1 consent prohibition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against archived RD art. 1: 1° (own customers, three cumulative conditions a-c) and 2° (impersonal contact details of legal persons) are alternative exemptions with distinct triggers, and the report-to-the-King readings attach to 2° only. Reviewer b's justified non-split is not followed because each branch is independently amendable and carries different conditions. Split into lk-7d95b2a1-8ba1-4ef1-98e1-3ab652d761e0 (art. 1, 1°) and lk-5a83f675-4851-4c11-aed6-c6a4abcb4245 (art. 1, 2°), each with EXCEPTION_TO lk-48d5e5e1-88f4-48bf-a6ec-99317ead15ca (XII.13 par. 1, King's power in its second paragraph), the 'without prejudice to art. 2' exception, the remaining duties of XII.13 par. 2 and 3, entry into force on publication (28 May 2003) and the unknown continued effect under XII.13 (Act of 15 December 2013 not archived).",
+          "resolutionEvidence": [
+            "p-945a93915a0e24d5fe9c346b",
+            "p-2838eedf27730e3cd0555d29",
+            "p-0328e412d586d75d3085e1a5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w7-01ed-a f2] Readings taken from the report to the King (staff addresses, products meant for legal persons, proof of exemption, SMS) sit in the conditions array. They are attributed and a limitation says they are explanatory, but conditions should hold operative requirements; the Council of State opinion even asked that the staff-address distinction be written into the operative text, which was not done.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Move the report-to-the-King readings from conditions to limitations.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Confirmed: the staff-address, products-for-legal-persons, proof-of-exemption and SMS readings come from the report to the King (p-2838...), not the operative art. 1. In the successors they are limitations only, attributed to the report, with the Council of State's unadopted request (p-6fc31de...) noted; their evidence entries were dropped. Partly dismissed as to reviewer b's suggestion to cite XII.13 par. 4 for proof of exemption: par. 4 requires proof that advertising was requested, not proof of exemption; lk-5a83f675-4851-4c11-aed6-c6a4abcb4245 and lk-973f755b-4cb3-4152-bdb0-efc242572835 now say that how par. 4 applies to exempt mail is not settled by the text. The SMS point is now grounded in the binding definition of art. I.18, 2° (lk-7d95b2a1-8ba1-4ef1-98e1-3ab652d761e0).",
+          "resolutionEvidence": [
+            "p-2838eedf27730e3cd0555d29",
+            "p-6fc31de81a55008b2c398f27",
+            "p-0328e412d586d75d3085e1a5",
+            "p-3f6edba020192e7c75d858ca"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w7-01ed-b f1] Conditions 2 and 3 come from the report to the King, not the operative decree. They are attributed and a limitation says they are explanatory, but holding them in /conditions presents an extra requirement (advertised products must be meant for legal persons) and a scope reading (SMS) as rule conditions. The burden of proof also has a binding basis in art. XII.13 §4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Move the report-to-the-King readings from /conditions to /limitations as explanatory readings, and cite art. XII.13 §4 for the burden of proof.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Confirmed: the staff-address, products-for-legal-persons, proof-of-exemption and SMS readings come from the report to the King (p-2838...), not the operative art. 1. In the successors they are limitations only, attributed to the report, with the Council of State's unadopted request (p-6fc31de...) noted; their evidence entries were dropped. Partly dismissed as to reviewer b's suggestion to cite XII.13 par. 4 for proof of exemption: par. 4 requires proof that advertising was requested, not proof of exemption; lk-5a83f675-4851-4c11-aed6-c6a4abcb4245 and lk-973f755b-4cb3-4152-bdb0-efc242572835 now say that how par. 4 applies to exempt mail is not settled by the text. The SMS point is now grounded in the binding definition of art. I.18, 2° (lk-7d95b2a1-8ba1-4ef1-98e1-3ab652d761e0).",
+          "resolutionEvidence": [
+            "p-2838eedf27730e3cd0555d29",
+            "p-6fc31de81a55008b2c398f27",
+            "p-0328e412d586d75d3085e1a5",
+            "p-3f6edba020192e7c75d858ca"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-945a93915a0e24d5fe9c346b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b152d3bf230e14506917cb99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-159c1be156b3b7551430bdcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0328e412d586d75d3085e1a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2838eedf27730e3cd0555d29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fc31de81a55008b2c398f27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-861aea5805f23d9f547c7603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f4c6c6d4be09893ba81ab70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-7d95b2a1-8ba1-4ef1-98e1-3ab652d761e0",
+        "lk-5a83f675-4851-4c11-aed6-c6a4abcb4245"
+      ],
+      "unreadSources": [
+        "Act of 15 December 2013 inserting Book XII (W 2013-12-15/51): transitional provisions on the continued effect of the decree, not archived",
+        "Act of 11 March 2003 (art. 14), not archived"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w7/stage-imp/run-lr5-opus-w7-01ed-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "Successor digests: lk-48d5e5e1-88f4-48bf-a6ec-99317ead15ca cadedfb934dd16c14094a34c0e4a0fb10bca505878ae9f1749da14547d8125a0; lk-98f548ef-e087-42a9-be2a-eb7784e582bd 648aeb7f076bab0f9f32a35606f87d3983c99f90f28c71f334e4b67924bcc287; lk-cdedd3e8-1a01-49f4-8ca3-d94ba36a985e 6f300b3530a99c02e90cfc9a8103f8d18ed56eb8826b43128719332703616233; lk-973f755b-4cb3-4152-bdb0-efc242572835 5bc4e0d7795b5b1a52ea3eeb64da86773dc2e30d01d21138c902ac6b775931ef; lk-7d95b2a1-8ba1-4ef1-98e1-3ab652d761e0 9cbc62bfd7c8ae5a55778aa4e8b8058d29ce662f18146579224516106a6d9eed; lk-5a83f675-4851-4c11-aed6-c6a4abcb4245 bc3ad667f8ae52a823323068882130572f36f8bb8634f52e13ef159dc97d81ef. No GPT-6.2 result mentions either assigned ID. No typed relationship in any unassigned record targets either split original. Unassigned lk-fb432fc6-c99b-4f85-aaeb-7d0461593354 (RD art. 2) is referenced in successor text only; an IMPLEMENTS edge from it to lk-98f548ef-e087-42a9-be2a-eb7784e582bd (XII.13 par. 2, second paragraph) could be considered by its owner."
+}

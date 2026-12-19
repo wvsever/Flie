@@ -1,0 +1,664 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-874f035665dd017c7ec71c0a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-874f-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "66a19eca92b914ab1ee63d58d58d8ed14a59900a",
+  "startedAt": "2026-12-16T08:14:41Z",
+  "completedAt": "2026-12-16T08:17:25Z",
+  "assigned": [
+    "lk-000ce0a7-da59-44f1-bef6-44afa214abb7",
+    "lk-0048ee3a-e913-4bc0-8b63-905b3aff4370",
+    "lk-1d8c296b-7d98-4806-acca-83585eed0e1b",
+    "lk-4189f158-e208-4aa3-81af-86896a052397",
+    "lk-42219bf6-cf67-457f-bebb-eeda2761fd3c",
+    "lk-477899bb-41b7-42ab-90cd-a0314aaf5194",
+    "lk-5a37d7d7-c3be-41b7-8ca4-05985ef10b23",
+    "lk-5c2742c9-023d-49e8-8a2d-9e0c0ff8f2ac",
+    "lk-78103a57-1304-479a-b292-e7564c989d7c",
+    "lk-a1937daa-f687-42d0-a662-ea1e46788ed1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-000ce0a7-da59-44f1-bef6-44afa214abb7",
+      "inputSha256": "4dd87372fc43516598489cfdc424ea502e7ccd88133071809f46ddc9e43cde08",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles at least three independently amendable rules with different actors and triggers: the frequency rule of art. I.4-32 § 1 (annex I.4-5, highest frequency for several risks), the physician's and the medical social inspector's powers to raise the frequency (§§ 3 and 4), the physician's own duty to report globally to the employer and the Committee at least once a year (§ 6) and the physician's proposal of individual and collective measures on the results of an assessment (art. I.4-33). The § 6 reporting duty and the art. I.4-33 measures are the physician's duties, not conditions of the employer's frequency obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e11", "e12"],
+          "proposedCorrection": "Split into: (a) frequency per annex I.4-5 and highest frequency for several risks (I.4-32 § 1); (b) physician/inspector may raise the frequency, motivated in a signed document (§§ 2-4); (c) physician's at least annual global report to employer and Committee (§ 6); (d) physician proposes individual and collective measures, collective measures notified to the Committee (I.4-33). Keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says annex I.4-5 is not in the batch and was not read, but the archived Code holds the annex text (art. NI.4-5 passages, with existing record lk-c5c9cb77-6b37-473d-b6a5-efad3d3aefb1). Art. I.4-32 § 2 (decisions after an unusual result of complementary acts) is also not mapped.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that annex I.4-5 is archived and covered by its own record, and link it; mention § 2 or leave it to a successor record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-feeb96f57e1fc807057b47d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cdaf297960b780ba2c8398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c0052a3dd4d3e67ad3d1b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32946baade452e2bca4537df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4dd87372fc43516598489cfdc424ea502e7ccd88133071809f46ddc9e43cde08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work (wellbeing-at-work-code-2017), consolidated Justel text read in the archived version; applies to employers with workers in Belgium, including construction employers.",
+        "blind": true
+      },
+      "notes": "Content matches arts. I.4-32 and I.4-33 as read; compound record across two articles and three actors."
+    },
+    {
+      "propositionId": "lk-0048ee3a-e913-4bc0-8b63-905b3aff4370",
+      "inputSha256": "403e217041eee3a2ba877905d6d070b9f4070555ce74c82540bbe2fb69b58fad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "In the archived version the tuberculosis subsection (art. VII.1-69) prescribes tuberculin tests and, in § 2, allows a vaccination certificate as an alternative; it holds no express compulsory tuberculosis vaccination. The limitation calls VII.1-69 a vaccination duty. The trigger of art. VII.1-70 may therefore rarely or never arise; say so rather than implying a current vaccination obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Reword the limitation: art. VII.1-69 as read prescribes tuberculin tests; no express tuberculosis vaccination duty was found, so the referral trigger of art. VII.1-70 is uncertain in practice.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8e4aea47d81629084f67a13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-515f4055cdc4a8686fc6d6ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8a154c1c369f0be9f0a79bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Annex VII.1-6 of the Code on well-being at work (image, not extracted)"],
+      "attestation": {
+        "propositionSha256": "403e217041eee3a2ba877905d6d070b9f4070555ce74c82540bbe2fb69b58fad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work (wellbeing-at-work-code-2017), consolidated Justel text read in the archived version; applies to employers with workers in Belgium, including construction employers.",
+        "blind": true
+      },
+      "notes": "Atomic; wording, actor inference and timing match art. VII.1-70. Low construction relevance."
+    },
+    {
+      "propositionId": "lk-1d8c296b-7d98-4806-acca-83585eed0e1b",
+      "inputSha256": "f0d03fe5c932e5a42c6c2852d646a1eb47389e09b9cc8e838577d0ef54d5d9e4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. VI.1-42 is a separate duty of the occupational physician towards the worker, triggered by a surveillance outcome (link to disease or a binding biological limit value exceeded). The record lists it as a condition of the employer's art. VI.1-37 surveillance obligation, which misstates both actor and trigger; art. VI.1-42 also triggers the employer's own duties of art. VI.1-43 (review of risk analysis and measures, continued surveillance), which the record does not show.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Split art. VI.1-42 (physician informs the worker of his results and gives advice on post-exposure surveillance) into its own record, linked to a record for art. VI.1-43; keep art. VI.1-37 (employer's surveillance duty, exception where useless, mandatory where a binding biological limit value exists, prior information) with the art. VI.1-14 slight-risk exception.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The useless-surveillance exception requires that the risk analysis was made in cooperation with the occupational physician and submitted for the prior advice of the Committee; \"submitted to the Committee\" understates the prior-advice step.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say \"submitted for the Committee's prior advice\".",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d3daaf80c2ad935e4bc24e58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d10af1365064075f10b739fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f32f9af6e007a9277d34506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f53f90ab7c9a29334865f3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e79a34b46b31611ab3c568ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb78cd6c8d3c1521327196c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b2b9e6c44b5df1da858196e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-076db34b10e8c097ef805278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd6fe646ac7e3baeccbf39c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f0d03fe5c932e5a42c6c2852d646a1eb47389e09b9cc8e838577d0ef54d5d9e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work (wellbeing-at-work-code-2017), consolidated Justel text read in the archived version; applies to employers with workers in Belgium, including construction employers.",
+        "blind": true
+      },
+      "notes": "Art. VI.1-37 content is correct as read; the VI.1-42 physician duty is folded in as a condition."
+    },
+    {
+      "propositionId": "lk-4189f158-e208-4aa3-81af-86896a052397",
+      "inputSha256": "51f08b78a92304df39f7344134f0f8e24e04ce44f3e569fd67f7b1cee2d479e0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Arts. 35/9, 35/10 and 35/11 are three regimes with different actors, triggers and scope: art. 35/9 makes the contractor or intermediate contractor liable for its direct subcontractor's wage debt unless it holds the written declaration (and again from knowledge); art. 35/10 makes main and intermediate contractors liable for an indirect subcontractor only from knowledge and only for work done for them; art. 35/11 makes a principal liable only from knowledge, for its contractor outside subcontracting (§ 1, first paragraph) or for a subcontractor within it (second paragraph), with the private-purpose exclusion. The record presents the declaration as a general exception and the title says principals are liable for workers \"employed by their subcontractors\", which omits the principal's liability for its own contractor's workers. A rule engine could wrongly treat the declaration as a defence under arts. 35/10 or 35/11.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e9"],
+          "proposedCorrection": "Split into one record per article (35/9 with the declaration exception and the knowledge override; 35/10 knowledge-based liability for indirect subcontractors limited to work done for them; 35/11 principal liability from knowledge with the § 2 private-purpose exclusion), keep art. 35/7 definitions as shared context, and link the art. 35/8 record (Civil Code arts. 5.160-5.165, assimilation to employer).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 35/12 (posting of the art. 49/2 notice) is a separate obligation of the notified employer and, failing it, of the liable parties; it is recorded as a condition of liability, which it is not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Move art. 35/12 to its own record or to limitations as context.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad6a99e196695e2692ab37d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76657260942f455ee2aa99c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf4d9b19afc56b01a79c150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c7653b30a5a60bb8d515d90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-777fb6514578df9cc50e45a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b529326b285dd021b230a4da",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "51f08b78a92304df39f7344134f0f8e24e04ce44f3e569fd67f7b1cee2d479e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act arts. 35/7-35/12 apply to contractors and principals in Belgium, including construction subcontracting chains.",
+        "blind": true
+      },
+      "notes": "Text current in the archived consolidation (to 14 April 2026); wording matches; compound across three liability regimes."
+    },
+    {
+      "propositionId": "lk-42219bf6-cf67-457f-bebb-eeda2761fd3c",
+      "inputSha256": "36b49272408bda886b297ba6f63bb71ffce12b8a2de48be6493c0c554c416474",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The trigger is narrower than \"workers exposed to musculoskeletal risks\": art. VIII.1-6 applies only to exposure \"as referred to in art. I.4-1, § 2, 3°, b)\", i.e. an activity with a well-defined risk where the risk analysis shows a link between exposure to an ergonomic load, heavy work or monotonous and pace-bound work and an identifiable risk of physical or mental workload. The record leaves conditions empty and the actor and action read as covering every exposed worker; the limitation says art. I.4-1 was not read although it is archived. Title and actor suggest broader scope than the operative condition (SELF_CONTAINED probe).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the condition from art. I.4-1, § 2, 3°, b): surveillance is required where the risk analysis identifies such a risk (activity with a well-defined risk); reword the actor accordingly and cite the art. I.4-1 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "No non-triggering scenario: a worker who handles loads but for whom the risk analysis identifies no ergonomic risk is not subject to this surveillance duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a negative scenario in limitations.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72c493d192676a8f37e35596",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89e860f50072edaff5d037cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cb14f4490bac2715001a47c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "36b49272408bda886b297ba6f63bb71ffce12b8a2de48be6493c0c554c416474",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work (wellbeing-at-work-code-2017), consolidated Justel text read in the archived version; applies to employers with workers in Belgium, including construction employers.",
+        "blind": true
+      },
+      "notes": "Quote and insertion date (royal decree of 19 March 2024, in force 25 May 2024) verified; condition from art. I.4-1 missing."
+    },
+    {
+      "propositionId": "lk-477899bb-41b7-42ab-90cd-a0314aaf5194",
+      "inputSha256": "dbade1723ba44e184892ed39a25da08eb98ebb396f0cfaa8b3002111d7d487c4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. V.3-21 of the same title provides that workers exposed to mechanical vibration above the daily exposure action values of arts. V.3-3 and V.3-4 are \"in any case\" subject to appropriate health surveillance. The record states the no-health-risk exception without this override, so it could be read as allowing no surveillance where action values are exceeded. Art. V.3-19 (when surveillance is appropriate) and art. V.3-20 (carried out under book I title 4) are also not reflected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the exception: it does not apply where the daily exposure action values of arts. V.3-3 and V.3-4 are exceeded (art. V.3-21: surveillance in any case); cite art. V.3-21 and mention arts. V.3-19 and V.3-20 as context.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-152ee417b9ff723dcc37fcf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c7a4681f787ac405064f331",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf90cf2e7f74006610a3c876",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dbade1723ba44e184892ed39a25da08eb98ebb396f0cfaa8b3002111d7d487c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work (wellbeing-at-work-code-2017), consolidated Justel text read in the archived version; applies to employers with workers in Belgium, including construction employers.",
+        "blind": true
+      },
+      "notes": "Art. V.3-18 wording matches; scope art. V.3-1 covers all activities with vibration exposure; omitted counter-exception of art. V.3-21."
+    },
+    {
+      "propositionId": "lk-5a37d7d7-c3be-41b7-8ca4-05985ef10b23",
+      "inputSha256": "c2003bda7632b698c5c66c63d84818772b7840c397d646235229cf4e5c81ae87",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The exemption period is set by the royal decree of 1 April 2007, art. 1 (twelve months, lk-68807b89-6824-4d1a-b598-95191d8e276a); the record names it only in limitations, without a DEPENDS_ON relation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a DEPENDS_ON relation to lk-68807b89-6824-4d1a-b598-95191d8e276a and bind its digest.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a9b99c42e724bb6b549b3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-babc0833fd791adb135df614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f78b273552aebf88e0222b80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c2003bda7632b698c5c66c63d84818772b7840c397d646235229cf4e5c81ae87",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 15bis applies to foreign employers posting workers to Belgium, e.g. foreign subcontractors on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Art. 15bis §§ 1-7 read in the archived version; definitions, exemption, one-year supply duty, fallback, § 5 and the road-transport exclusion (art. 15ter) correctly stated. Tightly coupled regime accepted as one exception record."
+    },
+    {
+      "propositionId": "lk-5c2742c9-023d-49e8-8a2d-9e0c0ff8f2ac",
+      "inputSha256": "bd348580d41c0f0b31f5bc445ddabd335644900fa3e3ef7ca730dd1a6af3bbfc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines a definition (art. VII.1-64: basic vaccination schedule), the workers' periodic booster obligation every ten years while the work continues (art. VII.1-67) and a separate duty of the occupational physician to give an immediate booster for a wound possibly infected by Clostridium tetani more than five years after the last injection (art. VII.1-68, \"without prejudice to art. VII.1-59\"). These have different actors and triggers and are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into: (a) art. VII.1-67 ten-year booster while the work requiring compulsory tetanus vaccination continues; (b) art. VII.1-68 physician's immediate booster after a risky wound; keep art. VII.1-64 definitions as a definition record or context; link art. VII.1-65 (who needs the vaccination) and art. VII.1-66 (first injection at the latest 14 days after starting).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aea4887fe9eb822efa3d7e31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d70f5c9d11185ed71d61ddcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f132e517411d13cc3f2d94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141a9705f394f7afb09aaf45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-859d69ca649acc50257abb0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c10238ebbe50b3d77a2d592c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8e4aea47d81629084f67a13",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Annex VII.1-6 of the Code on well-being at work (image, not extracted)"],
+      "attestation": {
+        "propositionSha256": "bd348580d41c0f0b31f5bc445ddabd335644900fa3e3ef7ca730dd1a6af3bbfc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work (wellbeing-at-work-code-2017), consolidated Justel text read in the archived version; applies to employers with workers in Belgium, including construction employers.",
+        "blind": true
+      },
+      "notes": "Quantities and intervals verified against arts. VII.1-64, VII.1-67 and VII.1-68; compound across two actors."
+    },
+    {
+      "propositionId": "lk-78103a57-1304-479a-b292-e7564c989d7c",
+      "inputSha256": "520563850aa44676dabd5cae2ed73da1afe849d22bb794f023f17b284a218fb4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 103 caps the multiplied fine at one hundred times the maximum fine; the multiplication applies to criminal and administrative fines. Level 2 under art. 101 as replaced by the Act of 16 March 2026 (in force 1 September 2026) also includes probation, work penalty and benefit-based fines; the record states no amounts, which is acceptable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add the art. 103 cap to the quantity.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title speaks of examinations \"outside the permitted purposes\" but the action also covers 1° b) (tests carried out by a person other than the occupational physician of the prevention service used).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e9"],
+          "proposedCorrection": "Extend the title to both infringements of 1°.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ff169d595bdb2ef6217c26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ec3dc3c2f5ade361dbd2422",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57a23e9058036c8a8487da0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42299fcfcb3f6e614215a1a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 28 January 2003 on medical examinations in employment relations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "520563850aa44676dabd5cae2ed73da1afe849d22bb794f023f17b284a218fb4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Social Penal Code art. 117 applies to every employer in Belgium, including construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 117 1° a) and b) read in the PDF consolidation of 10 September 2026; level 2 and per-worker multiplication verified. Act of 28 January 2003 not archived; record paraphrases only the penal provision."
+    },
+    {
+      "propositionId": "lk-a1937daa-f687-42d0-a662-ea1e46788ed1",
+      "inputSha256": "a769aa0718c0535a5249f79c088fdbcb8d35beadc27863e182a77c8d44fd531b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Evidence e7 and e14 are taken from passage p-c5322080fa5d3738ea359a1d, which is § 7 of the German-speaking Community version of art. 32bis; the federal text in p-85756fcbde62f72ba8d52384 holds identical wording. Timing e8 also cites a footnote of the Community version.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e14", "e8"],
+          "proposedCorrection": "Cite § 7 of the federal version in p-85756fcbde62f72ba8d52384 for e7 and e14.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Where the user has no union delegation, § 3 requires it to inform the worker organisations represented in its joint committee; § 8 (user informs the employer in writing before work in another EEA state or Switzerland) is not mapped.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the fallback notification and mention § 8 in limitations.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5322080fa5d3738ea359a1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-754620cc7a6914494f350ea6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-752970ddee3515a20a7e4605",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-118839aca43a2b1cecc96324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea40487da96632fac0ac0c86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3248eb598da08206257e4ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ed12691025f1ef4842e925e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3f1fe098bf4bb0cefced2dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a769aa0718c0535a5249f79c088fdbcb8d35beadc27863e182a77c8d44fd531b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 32bis applies to any user in Belgium of workers made available in a regional employment trajectory; low relevance for construction.",
+        "blind": true
+      },
+      "notes": "Art. 32bis federal version read in full; Special Act art. 6 § 1, IX, 13° and its 1 July 2014 effect verified. Exception regime accepted as one record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

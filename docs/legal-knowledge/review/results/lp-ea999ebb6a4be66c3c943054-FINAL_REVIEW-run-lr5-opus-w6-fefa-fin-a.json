@@ -1,0 +1,760 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ea999ebb6a4be66c3c943054",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-fefa-fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8f8c55c099b07745ba69539eb4a193fd21d4bba9",
+  "startedAt": "2026-12-15T23:18:38Z",
+  "completedAt": "2026-12-15T23:20:58Z",
+  "assigned": [
+    "lk-07e75b96-4a82-47d0-b9cf-ca092b3a74e6",
+    "lk-19314cbc-c248-4d54-a970-487f6bd9cbfa",
+    "lk-1dd3ba16-2e28-4179-b41f-d13a10535a2a",
+    "lk-32c76dd9-1bb5-4aad-a715-42663af570fe",
+    "lk-8e0e673a-e15a-46e5-b443-7ec53d79b31a",
+    "lk-c1f884f1-5e1b-4319-b7e3-1ab50d1cda02",
+    "lk-d9540f79-45fd-4e03-afb1-3a9fb7366135",
+    "lk-e5b75822-e7e5-4040-942f-1c93e5c5bc73"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-07e75b96-4a82-47d0-b9cf-ca092b3a74e6",
+      "inputSha256": "3bde24d1d40e8942b5bb9a56dba8715fc0ed60260248eee485fd356216a1ca8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5b40e1967740c43e7ac9787f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7778f8fe16f386697a37e368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab9dc17ed161902501003b33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dc524ad72e237ef25b30b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3bde24d1d40e8942b5bb9a56dba8715fc0ed60260248eee485fd356216a1ca8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds architects, not the contractor; relevant to a construction company only as the party working with the site's architect, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 2 § 4 verified; 2019 replacement supersedes the 2008 carve-out for art. 9 § 2 architects; insurance acts' own scope (e.g. 2019 Act art. 3 employee case) correctly left to separate records."
+    },
+    {
+      "propositionId": "lk-19314cbc-c248-4d54-a970-487f6bd9cbfa",
+      "inputSha256": "22bbc87cc03782550cedef76ba5aa6569b05948e443d9132ab919a9407e49abd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The record says the art. 2 § 1 list is not exhaustive but names only § 2 (legal persons) and § 5 (language). Art. 8 of the same Act (archived, listed in the context bundle) also lets architects of third countries practise under reciprocity or by royal-decree authorisation, and art. 8 of the Act of 26 June 1963 requires prior application for registration with the Order. Neither changes the § 1 categories, so this does not block.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that art. 8 of the 1939 Act (third-country architects) and the Order registration duty of the 1963 Act also bear on who may practise, and that they were not restated here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b40e1967740c43e7ac9787f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7778f8fe16f386697a37e368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab9dc17ed161902501003b33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dc524ad72e237ef25b30b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "22bbc87cc03782550cedef76ba5aa6569b05948e443d9132ab919a9407e49abd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines who may act as architect; a construction contractor is concerned only as counterpart and is itself excluded from § 2 legal persons.",
+        "blind": true
+      },
+      "notes": "Art. 2 § 1 categories, § 2 and § 5 verified against the Justel text; atomic after the split."
+    },
+    {
+      "propositionId": "lk-1dd3ba16-2e28-4179-b41f-d13a10535a2a",
+      "inputSha256": "2a53fbd03030e45b3c9345403c456a1563316c508977bf096143ee9a7311f11c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 5.53 § 4, first paragraph, bars any § 2 premium for a dwelling once the § 1 premium was obtained, and art. 5.53 § 3 makes the right lapse (advance reclaimed) if the art. 5.54 documents are not filed within 12 months of provisional acceptance or the works do not meet the conditions; art. 5.52, first paragraph, makes permit-requiring renovations subject to the urban-planning rules and EPB requirements. The record mentions some of these only as 'not restated'. They are bounded in the limitations, so the gap is minor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e13"],
+          "proposedCorrection": "Add one limitation naming art. 5.53 § 3 (lapse and reclaim of the advance) and § 4, first paragraph (no § 2 premium after a § 1 premium), and art. 5.52, first paragraph (urban-planning and EPB requirements for permit-requiring works).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36a969a9d0d51b1050f922bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d637a185824b0143cf0c75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6633d980500b69e86fff6b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f86b5523aa86580114ad792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-823ddf49734d75f2c08a4e9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6b0d509f8696a2e42d3185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3a6052d2fa7de8b3f4ac99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f10d5be94d5da96c7657f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ccfdc752996e6e4dccc946",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50586b24aecd4a95a3122414",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89594eb7f6b7aa1a980a9fe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 6 to the Flemish ministerial decree of 28 December 2018 (airtightness quality framework)"
+      ],
+      "attestation": {
+        "propositionSha256": "2a53fbd03030e45b3c9345403c456a1563316c508977bf096143ee9a7311f11c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish premium paid by the VMSW to social housing companies; a contractor is concerned only as the party carrying out and invoicing the works.",
+        "blind": true
+      },
+      "notes": "Amounts, increases, art. 5.49, 5.51 § 4 and 5.53 § 1 verified in the 10 October 2026 versions; schedule kept as one financial record, acceptable."
+    },
+    {
+      "propositionId": "lk-32c76dd9-1bb5-4aad-a715-42663af570fe",
+      "inputSha256": "878b9aa04964ee8bbd6d40ce4ed1d552f33dfc66c8705f2b9361ae0c73873f91",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-80f5a5893488f50f5bd450a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-617bd647639864e56b3e205a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8df5cffd76635044c13ceb83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd8986e39e69cf8f96d9bad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea710ca3a7ed2eac07b4f4c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fddcf9c3f713787d95b6f22f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-513ce14a605cc44ec0284e2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Art. 30bis of the Act of 27 June 1969 (scope of the 30bis declaration)"],
+      "attestation": {
+        "propositionSha256": "878b9aa04964ee8bbd6d40ce4ed1d552f33dfc66c8705f2b9361ae0c73873f91",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish premium file content that depends on data the asbestos-removing contractor supplies in its signed certificate.",
+        "blind": true
+      },
+      "notes": "Rebased on the 2026 decree art. 3, 7°, c) and art. 6, 7°, f); arts. 7-9 (repeal, transition before 1 March 2026, entry into force) verified; guidance correctly secondary."
+    },
+    {
+      "propositionId": "lk-8e0e673a-e15a-46e5-b443-7ec53d79b31a",
+      "inputSha256": "8b026f48feeb36a9e211943ae86cdd9d5cb935c6ce8eac4d8504a0919695709e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e184a5b1c8e5234db390731e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cdb8370cb6fee163447277f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b05cc8705d70beacb6c51f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-691ce4e670ac16b0c322dd9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd29037bd9872a7456e34f8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efa8fc3f740963e37855b6c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddc9049ae83ece9391952850",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08fd67450f3f1e680d66b5f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c26dd172318ef4b6f7f4e07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2682a09e657729e2ea5905df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68544565f8d8ff6c0aba4f81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51d83118986700a1b6a16f0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70c2c4c59c729a351b60e8e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fba1cfffaee26cc9df3f9a5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-216fc9b6b8b337109ab5a7f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2326afa63b911a5eee9200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b6870d6ae7d8452326ccb70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b670569378bf5169617d2c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1c7c5b5ac0ea440af1c2759",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d69db01ba6b96239a6a25c2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56b1af6a0d609d6b5c4022f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fcb11d03e76e14679ede163",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84b6c25ce6ec732945340123",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f359b24198a90836dcdd65b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8b026f48feeb36a9e211943ae86cdd9d5cb935c6ce8eac4d8504a0919695709e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical Flemish premium file content for applications before 1 July 2025, supplied in part by the asbestos-removing contractor.",
+        "blind": true
+      },
+      "notes": "Art. 2, 7° verified; 2024 amendment art. 3 repeal and art. 8 deferral (arts. 1, 2, 5, 6 only) checked in the archived text; 2022-06-29 amendment touches art. 3 only."
+    },
+    {
+      "propositionId": "lk-c1f884f1-5e1b-4319-b7e3-1ab50d1cda02",
+      "inputSha256": "dc452a7cf9458a11a4fca36bc1e9d0d68cb63a8daf2540988e11552333b13b5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 2, 7° of the 2025 decree applies to the asbestos removal of Energiebesluit art. 6.4.1/1 § 1, fifth and sixth paragraphs, and art. 6.4.1/5, third and fourth paragraphs; the record gives no scope condition with these references (the 2022 sibling record does), and the title's 'with roof insulation' is a paraphrase. Wording only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a scope condition quoting the 7° heading with both Energiebesluit references.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37878ed823efdd760310a14c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0cbd2f9ada39bae404b3a39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33fd99c215c92a09ee43d368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d745bfdae347ea85bedc3c90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4ba102efbf7ce21290d173",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-513ce14a605cc44ec0284e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dc452a7cf9458a11a4fca36bc1e9d0d68cb63a8daf2540988e11552333b13b5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical Flemish premium file content for applications from 1 July 2025 to 28 February 2026, supplied in part by the roofing contractor.",
+        "blind": true
+      },
+      "notes": "Window 1 July 2025 to 28 February 2026 verified from 2025 art. 8 and 2026 arts. 7-8."
+    },
+    {
+      "propositionId": "lk-d9540f79-45fd-4e03-afb1-3a9fb7366135",
+      "inputSha256": "221f47da03ccc178ce6a18118332b0333ff8bc01f29920dab2a3ec11428c5a43",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e184a5b1c8e5234db390731e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cdb8370cb6fee163447277f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b05cc8705d70beacb6c51f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b0c95757707b118b55623ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-691ce4e670ac16b0c322dd9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd29037bd9872a7456e34f8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efa8fc3f740963e37855b6c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b6870d6ae7d8452326ccb70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b670569378bf5169617d2c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1c7c5b5ac0ea440af1c2759",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d69db01ba6b96239a6a25c2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56b1af6a0d609d6b5c4022f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "221f47da03ccc178ce6a18118332b0333ff8bc01f29920dab2a3ec11428c5a43",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical Flemish glazing-premium file content for applications before 1 July 2025, supplied in part by the glazing contractor.",
+        "blind": true
+      },
+      "notes": "Art. 2, 6° a)-f) verified in the original and last consolidated version; neither amendment changes it."
+    },
+    {
+      "propositionId": "lk-e5b75822-e7e5-4040-942f-1c93e5c5bc73",
+      "inputSha256": "7d03697dbc0ecbecbdd3c07b6f171e530686e2989af8697b6046bcf6be544f93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 13 § 4 of the technical regulation says the cable or pipe manager chooses the guarantee mode (per site or global), and art. 14 § 2, second paragraph, requires a guarantee that has been drawn on to be restored to its initial value within thirty days. Neither is stated. Both are adjacent rules and do not change the per-site deadline, amount or proof stated here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e30", "e31"],
+          "proposedCorrection": "Add a limitation that the cable or pipe manager opts for per-site or global guarantee (art. 13 § 4) and that a drawn guarantee must be restored within thirty days (art. 14 § 2).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-29b7790595598ee3f96d4574",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd571fe52d5c5f6d690638b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b813fd5b9b3d9befe825903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8e88edc5c7610ac4c9c0897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ca90971e458985a90e40bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-269b0977e8ee3fe20ae366da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce6111fb78ffe2f0f65f3c0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77820d8495111190ac66684c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91bdcdd744c87fab167c66b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55ca4c63df286185d5aa2895",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07ea8aef7f68f6c4f6e0f9f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00cdacee434c2922e4c704be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79af082e491e321ae334be26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14d94cf26798ba71a02731fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f6139dd790f359fa7d47cfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b1f74bf98c2b0089274eb18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb978c2e47064ac253163d52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f37b8afe4cb32f7085145de3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc894f3cfd2e49679c40cce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af73e24a693b5eb3329ab0d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f06103c571171dc37819845",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77ec579d288518a9bd90474a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98faba5fa9e37dac0ba1290f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-194f38ed58888df65fdba1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9ebfdd854912efccdaada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287b1870deec34dc12ea2c8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-596ddc6366f88d14d01a0f81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6567be951cbce0935e99ad27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b6695fe3efa09dc8be5851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24f20a5f29e08c79c934745e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb9f325422c55b5d2967860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57522cf34ed07404e7695a62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab54ff10f9ee5baae002281b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f100c1f45734f48fc8b2d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbf1257e00c5cbac6cddcc4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a60b5f46fa429bf26afa7d1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d8673f5f673256b2e164d60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec7fee2b29c314e6d8eb0a88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e41718f4aa6761e0bc707540",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44d8c35bf6ddc452d4ecbc9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-877545d8c479ece2b5b89a66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any Commission regulation under art. 29 § 2 of the Walloon decree of 30 April 2009 listing sites exempt from the guarantee"
+      ],
+      "attestation": {
+        "propositionSha256": "7d03697dbc0ecbecbdd3c07b6f171e530686e2989af8697b6046bcf6be544f93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a contractor in Wallonia that holds, or is treated as holding, a site-execution authorisation for works on roads or watercourses.",
+        "blind": true
+      },
+      "notes": "Arts. 13-16 of the technical regulation, decree arts. 1, 12° and 29, and exemptions regulation arts. 4-5 verified; art. 29 § 2 list correctly left unknown."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.9,
+      "detail": "run once by the orchestrator at 8f8c55c099b07745ba69539eb4a193fd21d4bba9 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 8f8c55c099b07745ba69539eb4a193fd21d4bba9 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

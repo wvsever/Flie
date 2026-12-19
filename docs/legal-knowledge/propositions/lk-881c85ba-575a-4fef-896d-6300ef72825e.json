@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-881c85ba-575a-4fef-896d-6300ef72825e",
   "kind": "obligation",
   "title": "ORES sheet G-04 (version 07, November 2021, not law): for a building with at least 10 separately metered dwellings or shops, the developer provides a meter room on the ground floor or first basement as close as possible to the road, with plans approved by ORES; it does not adjoin lift shafts, stairwells or refuse chutes, is at least 2.2 m high, always accessible to ORES technicians and occupants from outside or a common area, with a door opening towards the exit, openable without a key from inside but closed to third parties; it is reserved for gas (and possibly water) meters, fire-protected with walls of at least two hours and a door of one hour fire resistance (in existing buildings a half-hour cabinet if this is impossible), has only ATEX IP54 low-voltage lighting, and a permanent high ventilation opening of at least 500 cm² to the outside or a vertical duct above the roof; in passive or low-energy buildings it is outside the protected volume; beyond 25 m from the property boundary the meters go in a shelter at the boundary",
@@ -286,7 +286,8 @@
   "limitations": [
     "Source: ORES (Walloon distribution system operator) technical sheet G-04 'Préparation du local technique pour 10 compteurs et plus', version 07 of November 2021, as archived (SHA-256 63b4f71d…4874); a network operator's connection requirement, not law (TECHNICAL_SPEC). It applies, as far as it applies at all, to connections to the ORES gas distribution network, not to Flanders, Brussels or other Walloon operators. Whether this version is still the one ORES applies on 9 December 2026 was not verified; ORES may impose other or additional measures.",
     "Fire-safety rules for the building as such (basic standards, regional rules) are separate and were not read; REG-632154b9 (fire safety) is linked only as a topic hint.",
-    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions."
+    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-16: split into lk-e1d19b0a-c3f0-4941-b6ff-72203ff2d402, lk-bacf537d-f2a9-4aef-9d58-2c623fa1e372, lk-dc782c40-d532-4515-b22e-4f19409fabea, lk-c35ebaea-e1b8-4954-a31c-7c654b9d42db, lk-c44906d9-1436-42f2-8b95-92a145de3ec7, lk-e468c6ff-a4ab-478e-ad75-10bbb4dd204c, lk-da0a1c57-0294-49b2-b713-c2522bb2827b (location and plan approval; placement, size and height; access and door; fire protection with the existing-building cabinet; electrical equipment; ventilation; passive or low-energy buildings) after two blind Opus initial reviews (run-lr5-opus-w12-5985-a and -b, package lp-59850a9bfec060d375866b53). The successors state each item as ORES's connection requirement, not a legal obligation, with its binding force unknown, and drop the inference that contractors are bound. The original text is kept for history and must not be used."
   ],
   "secondOpinions": [
     {
@@ -296,5 +297,18 @@
       "report": "docs/legal-knowledge/research-results/p1-125-review.md"
     }
   ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record packing some fifteen requirements of ORES sheet G-04 (an operator's technical sheet, not law) into one obligation of the developer 'and in practice its contractors'; two blind Opus initial reviews (run-lr5-opus-w12-5985-a and -b, package lp-59850a9bfec060d375866b53) asked for reclassification as an operator connection requirement and a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-e1d19b0a-c3f0-4941-b6ff-72203ff2d402",
+      "lk-bacf537d-f2a9-4aef-9d58-2c623fa1e372",
+      "lk-dc782c40-d532-4515-b22e-4f19409fabea",
+      "lk-c35ebaea-e1b8-4954-a31c-7c654b9d42db",
+      "lk-c44906d9-1436-42f2-8b95-92a145de3ec7",
+      "lk-e468c6ff-a4ab-478e-ad75-10bbb4dd204c",
+      "lk-da0a1c57-0294-49b2-b713-c2522bb2827b"
+    ]
+  },
   "review": null
 }

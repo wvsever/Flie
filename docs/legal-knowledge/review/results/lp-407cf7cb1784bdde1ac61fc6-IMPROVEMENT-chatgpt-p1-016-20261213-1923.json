@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-407cf7cb1784bdde1ac61fc6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-016-20261213-1923"
+  },
+  "baseCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "startedAt": "2026-12-14T11:00:00Z",
+  "completedAt": "2026-12-14T11:06:16Z",
+  "assigned": [
+    "lk-5cb88882-2df7-42b3-8e1d-ce7047ed7bcc",
+    "lk-69294932-5eaf-4ad2-b546-d8161edcc3d7",
+    "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+    "lk-a8083196-fa39-4ddb-96a2-7539c692c2e4",
+    "lk-b374a34a-3ba2-4bf5-a129-8ead02d482bb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5cb88882-2df7-42b3-8e1d-ce7047ed7bcc",
+      "inputSha256": "eaf7884f69414750cd9d2c5a39ce3489465b079c6fcdef39d9baa194acb9a214",
+      "outputSha256": "0d2e35fd6c4e91cb964a10b5f45c5e8cd21e7df268060cc77c0e0154caa5bc90",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Actor is owner/user but action describes OVAM's discretionary power. The obligation of the owner/user is conditional on an OVAM order; §3 also restricts access to parts or dependencies of dwellings to prior written judicial authorization.",
+          "proposedCorrection": "Express the owner/user's obligation to admit designated persons when ordered under §1; limit scope, explicitly address §3 or link a separate restriction; cross-reference arts. 156–157 and 172 consequences separately.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action is now the owner/user's conditional duty to admit OVAM-designated persons following an order; §3's judicial-authorization requirement is explicitly included. No general right to enter dwellings or automatic contractor obligation is inferred.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-838e7792a7b6dce379f67010",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef0051f0d7b850823cc265a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46c98ec1337abdfae22706c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e9c803f27d5726fe378b9f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3e0cb660bbb4244bdd9bebc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914542e12ac3518b63b9c837",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and the complete amending-instrument history have not been independently verified.",
+        "Case-specific applicability and the current digital notification channel/ministerial form are not established where relevant; limitations preserved. Independent final legal review is required."
+      ],
+      "notes": "Targeted remediation based on previously recorded findings. Corrected text is bound to the exact digest returned by remote schema, evidence, graph and history validation. No self-review or formal readiness attestation."
+    },
+    {
+      "propositionId": "lk-69294932-5eaf-4ad2-b546-d8161edcc3d7",
+      "inputSha256": "8983c38f25d31e125baf09394981f28485d2764107ad51f5469d55352bd904c9",
+      "outputSha256": "35b8938dc1b481d8c5cdd35e5c545ad58a592357868a775d5c9c29691dbcdf8d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Action refers to §1 without stating its 90-day period after closure; the record has empty timing despite a concrete deadline, and does not address Art. 4 deadline calculation.",
+          "proposedCorrection": "Add §1 as evidence, encode the 90-day closure trigger and Art. 4 end-day extension; retain report deadline at latest the notification date.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added §1's 90-day closure trigger, Art. 4's end-of-period rule and the report's notification-date deadline.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 122 §3 authorizes implementing rules; VLAREBO art. 151 specifies letter notification and minimum form details, including proof of mandate if someone other than operator notifies. The record omits that procedure.",
+          "proposedCorrection": "Add or link the current VLAREBO art. 151 notification procedure and distinguish reuse of existing investigation from an unconditional new-investigation requirement; preserve §3 admissibility conditions.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added VLAREBO Art. 151 letter and form-content requirements with Art. 4 §2's conditional digital procedure. Distinguished the notification obligation from the separate investigation duty and noted that a new study is not always required; actual digital channel and ministerial form remain explicitly unverified.",
+          "resolutionEvidence": ["e1", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d02055c93e3680c213b808b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e033ae280449003aa490cc21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f837685556155237967b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aeb9447882a808f53b660a05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-987cf6eaa684f45738283d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd1102e1ecc5e06279335e0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and the complete amending-instrument history have not been independently verified.",
+        "Case-specific applicability and the current digital notification channel/ministerial form are not established where relevant; limitations preserved. Independent final legal review is required."
+      ],
+      "notes": "Targeted remediation based on previously recorded findings. Corrected text is bound to the exact digest returned by remote schema, evidence, graph and history validation. No self-review or formal readiness attestation."
+    },
+    {
+      "propositionId": "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+      "inputSha256": "a90b5ef5b92e3d8b8ba5468346325b93a4a35b53e743bc21eb64aed89e72f869",
+      "outputSha256": "24fa1127a257a4ec8cb4549f5b231061b8071672b39b21c3d8472e67b30362a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 30 identifies the triggering risk installations but VLAREBO art. 64 §1 permits use of qualifying existing exploratory investigations for transfers under arts. 29,30,102, subject to mandatory new-study overrides. Current claim can be read as requiring a new study each time.",
+          "proposedCorrection": "Clarify the covered co-ownership categories and distinguish the investigation requirement from requirement for a new investigation; add art. 64 §1 evidence and its conditions/overrides or link a verified separate record.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Explicitly identifies the Civil Code co-ownership categories, OR triggers and cost responsibility; separates investigation applicability from whether a new study is necessary. Added VLAREBO Art. 64 §1 reuse routes and all listed overrides.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c94da8cc001eb7a90ac2eec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cc6f670adecf049a59f2ce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92dd74a43c0e9dfe587778da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a4a912de91de26c4547b4e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b82063272e8429464dca946",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and the complete amending-instrument history have not been independently verified.",
+        "Case-specific applicability and the current digital notification channel/ministerial form are not established where relevant; limitations preserved. Independent final legal review is required."
+      ],
+      "notes": "Targeted remediation based on previously recorded findings. Corrected text is bound to the exact digest returned by remote schema, evidence, graph and history validation. No self-review or formal readiness attestation."
+    },
+    {
+      "propositionId": "lk-a8083196-fa39-4ddb-96a2-7539c692c2e4",
+      "inputSha256": "21c75e1c959cab85fb4cd59645efd5e0bf541c582d4402590b5ad06ff1547747",
+      "outputSha256": "aabdc14fc7f063eff2477c04c8375501376f0c1eb5deb8569635f99d4e9920a9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The action includes the threshold exception but omits the approved management-plan exemption and applies separate heritage authorization without accounting for the integrated permit route. Art. 6.4.4 §§1–3 and implementing arts. 6.2.2 and 6.3.1 govern this distinction.",
+          "proposedCorrection": "Add evidence from the decree art. 6.4.4 and implementing arts. 6.2.2 and 6.3.1; distinguish independent authorization from integrated advice/permit and explicit plan exemptions. Keep both thresholds conjunctive.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The corrected action distinguishes standalone heritage authorization and integrated permit routing. Both statutory thresholds remain conjunctive. Explicit approved management-plan exemptions and the temporary movable-structure exception are now recorded.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c82bf749c3857115034677b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d70a887ea9bba5ba202708",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100455ed9a8bc7a3a0d9da3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-491309badacaa5cd956c6351",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49750c41df18e486690dea3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e5a990d3a474372ddb8b232",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and the complete amending-instrument history have not been independently verified.",
+        "Case-specific applicability and the current digital notification channel/ministerial form are not established where relevant; limitations preserved. Independent final legal review is required."
+      ],
+      "notes": "Targeted remediation based on previously recorded findings. Corrected text is bound to the exact digest returned by remote schema, evidence, graph and history validation. No self-review or formal readiness attestation."
+    },
+    {
+      "propositionId": "lk-b374a34a-3ba2-4bf5-a129-8ead02d482bb",
+      "inputSha256": "9295fd533e4fe299ce5b7c0f42a7f9bd05820cf1f2071cc14f9668dfa2a95902",
+      "outputSha256": "50a95f3a219e9ece137318178fae17f0bc879f69f89f4c91b6a2da928eb170d7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The first two sentences of art. 52 are correctly represented. The record's evidence continues into an uncompleted sentence about individual derogations; the distinct derogation power and both cumulative safeguards are not represented or linked.",
+          "proposedCorrection": "Narrow e1 to the two sentences supporting the current claim. Check existing corpus for a separate atomic derogation proposition (motivated request, good local planning, equivalent protection) and link or propose only if missing. Note art. 59 applies arts. 52–53 correspondingly.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The main evidence ends at the core certificate conditions. The separate evidence and conditional exception now capture the discretionary derogation within the same certificate decision, motivated individual request and both safeguards. Art. 59's distinct scope is noted as outside this claim.",
+          "resolutionEvidence": ["e1", "e2", "p-a8e0db3894f0024564431aae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e1411dcfa159f0f3fa3787e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8e0db3894f0024564431aae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and the complete amending-instrument history have not been independently verified.",
+        "Case-specific applicability and the current digital notification channel/ministerial form are not established where relevant; limitations preserved. Independent final legal review is required."
+      ],
+      "notes": "Targeted remediation based on previously recorded findings. Corrected text is bound to the exact digest returned by remote schema, evidence, graph and history validation. No self-review or formal readiness attestation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "remote validate.proposition fr-762b7ce0-4b6a-4a81-9a9f-abc458de0125",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "All five inline corrected propositions valid, schema/evidence/graph, binding 1c6072f07010b5b831c732a48a355f07ba8825d49c8df4c6c63d1eca068e8128"
+    },
+    {
+      "command": "remote validate.history fr-762b7ce0-4b6a-4a81-9a9f-abc458de0126",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "History prevalidation, binding 7c0d4eeb65367c40eca6feac7fc3b2a0b6df3a96238195a428641267e3beed2e; publication guard remains required."
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7fd66c67f272573ac348c56d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-d69a2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "da4d7308bd80618d2390fd8c1703e19114fc10da",
+  "startedAt": "2026-12-16T02:47:24Z",
+  "completedAt": "2026-12-16T02:51:31Z",
+  "assigned": ["lk-7a11bc36-58c4-47de-ad40-88ae2b77a4f5"],
+  "items": [
+    {
+      "propositionId": "lk-7a11bc36-58c4-47de-ad40-88ae2b77a4f5",
+      "inputSha256": "f77c6ce4e51c4df407fa57c48b5b02526303e0ae9dcf9cc5bc3bf1de2e4390b2",
+      "outputSha256": "12ad1a6c4c80e310e983ba52bc205fbbb19582c24e64b26ea1277eda954fe696",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w9-d69a2-fa f1] The record joins the whole royal decree of 14 March 2002 (arts. 1 to 10) in one proposition: the contractor's option and the list of eligible sureties (arts. 1-2), the surety's own obligations to lodge a deposit of at least EUR 20,000, top it up after a fall of more than 20% and respect the per-award undertaking and the tenfold and per-contractor caps (arts. 3-8), and the Office's call on the surety and realisation of the joint security when a contractor defaults (arts. 9-10). These are independently amendable rules with different main actors (contractor, surety, Office) and a distinct trigger (contractor default and non-payment within fifteen days); the limitation calls the default procedure a 'consequence' but it is not the consequence of breaching the surety's deposit rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e10", "e13", "e14", "e15", "e17"],
+          "proposedCorrection": "Keep this record as SPLIT and create successors: (1) contractors of public contracts and public works concessionaires may use a joint security through an eligible surety (arts. 1-2, with the RD 2020 art. 1 acceptance note); (2) the surety's deposit, top-up and undertaking limits (arts. 3-8); (3) on a contractor's default the Office asks the surety to pay and, failing payment within fifteen days of the notice, realises the joint security up to the debt; the Minister may then withdraw the admission of an art. 1, 3°, a) company (arts. 9-10).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against the archived decree: arts. 1-2 (contractor's option, eligible sureties, withdrawal of admission and duty to inform), arts. 3-5 (surety's deposit, form, top-up), arts. 6-8 (undertaking per award and caps) and arts. 9-10 (call on the surety and realisation after a contractor's default) have different actors and triggers. Split into lk-f6aad392-543a-442c-980d-81d20d434c6a (arts. 1-2), lk-41124e7b-dd90-4cbd-87f7-34ad0afafd04 (arts. 3-5, with RD 4 May 2020 art. 1), lk-4588d7c8-4bf5-4f39-8ec9-2b1a9dd3ec1b (arts. 6-8) and lk-5217c49b-1ac3-4769-ac11-5d620fbc80c9 (arts. 9-10, now including the omitted art. 10 second sentence on discretionary withdrawal of admission). Each successor states the decree's scope, its entry into force on 29 March 2002 without transitional period, the art. 11 repeal and the outdated cross-references; no exception was found in the archive and none is asserted. Original kept as SPLIT with successorIds.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "e5",
+            "e15",
+            "e17",
+            "p-ef8ce040df985a7060421d6d",
+            "p-0c8e494c869d9c91fe726559",
+            "p-01637a2b30c60dc778baac26",
+            "p-747a9dd608183576f50a618c",
+            "p-645638aa4e242d27c042e07b",
+            "p-472b41e649e609aa57cd8c92"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w9-d69a2-fb f1] The record joins independently amendable rules with different actors and triggers: the contractor's option to use a joint security and the eligible sureties (art. 1, with withdrawal of admission art. 2), the surety's deposit obligation of at least EUR 20,000 and its form (arts. 3-4), the surety's top-up obligation on a fall of more than 20% (art. 5), the surety's undertaking per award and its caps (arts. 6-8), and the Office's call on the surety and realisation of the security after a contractor default (arts. 9-10). These have distinct actors (contractor, surety, Office) and triggers (award, value fall, default), contrary to the atomicity check this split was meant to satisfy.",
+          "evidenceIds": ["e1", "e4", "e10", "e11", "e13", "e14", "e15", "e17"],
+          "proposedCorrection": "Split into at least: (1) contractor option and eligible sureties (arts. 1-2); (2) surety deposit, form and top-up (arts. 3-5); (3) surety undertaking per award and caps (arts. 6-8); (4) call on the surety and realisation after default (arts. 9-10); keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed against the archived decree: arts. 1-2 (contractor's option, eligible sureties, withdrawal of admission and duty to inform), arts. 3-5 (surety's deposit, form, top-up), arts. 6-8 (undertaking per award and caps) and arts. 9-10 (call on the surety and realisation after a contractor's default) have different actors and triggers. Split into lk-f6aad392-543a-442c-980d-81d20d434c6a (arts. 1-2), lk-41124e7b-dd90-4cbd-87f7-34ad0afafd04 (arts. 3-5, with RD 4 May 2020 art. 1), lk-4588d7c8-4bf5-4f39-8ec9-2b1a9dd3ec1b (arts. 6-8) and lk-5217c49b-1ac3-4769-ac11-5d620fbc80c9 (arts. 9-10, now including the omitted art. 10 second sentence on discretionary withdrawal of admission). Each successor states the decree's scope, its entry into force on 29 March 2002 without transitional period, the art. 11 repeal and the outdated cross-references; no exception was found in the archive and none is asserted. Original kept as SPLIT with successorIds.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "e5",
+            "e15",
+            "e17",
+            "p-ef8ce040df985a7060421d6d",
+            "p-0c8e494c869d9c91fe726559",
+            "p-01637a2b30c60dc778baac26",
+            "p-747a9dd608183576f50a618c",
+            "p-645638aa4e242d27c042e07b",
+            "p-472b41e649e609aa57cd8c92"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f376e94d5239dd457059afd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8ce040df985a7060421d6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8e494c869d9c91fe726559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01637a2b30c60dc778baac26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3198623a7ae13cdbbff6063d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26570580fdbecdf0af63e93d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-747a9dd608183576f50a618c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af1f61bccd5bea68dadc107",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e6331694083f2f92cea3389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-645638aa4e242d27c042e07b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-472b41e649e609aa57cd8c92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-230beb85fad1130a631a35db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b68dc8b9b851f542a4fc6a73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d5bdd4a8955d07901b1803d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b33917e6e07e6641c1e626c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-977ac84e1ee46370d7203109",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca4863d060c49935bae111e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa9e0b3ea3f0898df2b6c815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb40b1a7d871f741e636fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd67ca4c9a72d6ff4e30691c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0be1452dfaa329f9d3d0c29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20522f99cb9a08f432a5e6e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce6faf3e7b18a755a08e4163",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-f6aad392-543a-442c-980d-81d20d434c6a",
+        "lk-41124e7b-dd90-4cbd-87f7-34ad0afafd04",
+        "lk-4588d7c8-4bf5-4f39-8ec9-2b1a9dd3ec1b",
+        "lk-5217c49b-1ac3-4769-ac11-5d620fbc80c9"
+      ],
+      "unreadSources": [
+        "Royal decree of 26 September 1996 annex art. 20 para 2 and royal decree of 14 January 2013 (referenced, not archived/read)"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned record or its successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w9/stage-fix/run-lr5-opus-w9-d69a2-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ]
+}

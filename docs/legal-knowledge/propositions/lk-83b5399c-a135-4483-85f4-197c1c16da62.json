@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-83b5399c-a135-4483-85f4-197c1c16da62",
   "kind": "financial",
   "title": "Brussels gas technical regulation 2018, arts. 117 and 103: the distribution system operator maintains the connection equipment it owns at its own cost unless a third party caused damage, and alone decides whether an old connection needs renewal; renewal because the user's installations were modified is at the cost of the user or, if different, the building owner; under art. 103 the operator bears the cost of adapting technical solutions and settings unless the adaptation results from a modification of the user's installations (the article does not name who pays in that case)",
@@ -92,6 +92,7 @@
     "PDF extraction marked EXTRACTED_WITH_GAPS; page footers such as '119 / 169 05/12/2018' and section headings are interleaved in the extracted text and were left out of the quotations.",
     "Art. 103 sits in the non-standard connection sub-section; applying it to standard connections was not verified.",
     "A renovation quote could flag that a change to the gas installation may trigger connection renewal costs charged by Sibelga under its tariffs; the amounts are in the tariffs, not in this text.",
+    "LR5 improvement 2026-12-16: split into lk-2aa02e2f-7a49-40ea-85d5-7a9c4be5b3f5 (art. 117, maintenance and renewal of connection equipment) and lk-12653fc1-e66c-44b0-b567-26d9ca67626d (art. 103, adaptation costs in the non-standard connection procedure), each bounded to 31 December 2026; the 2027 version of art. 103 (art. 3.55, adding a regulatory-change exception) is recorded in lk-57a8959c-795d-4cd0-9ded-0610bd1502e7. This compound record is kept unchanged otherwise as the split original. The formal review was cleared because the digest changed.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -102,14 +103,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8b3e66149bf794ace0efce82c3e17c9caa06c2e0c01c429659d564e4464a8de9",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 117 supports the renewal cost on the user or owner; the corrected art. 103 reading (the operator bears adaptation costs unless they result from a modification of the user's installations, without naming who then pays) matches the text. It concerns renovation works that change a Brussels gas installation."
-  }
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound of two independently amendable rules (art. 117 maintenance and renewal costs; art. 103 adaptation costs of non-standard connections) with different 2027 fates; split into one record per article.",
+    "successorIds": [
+      "lk-2aa02e2f-7a49-40ea-85d5-7a9c4be5b3f5",
+      "lk-12653fc1-e66c-44b0-b567-26d9ca67626d"
+    ]
+  },
+  "review": null
 }

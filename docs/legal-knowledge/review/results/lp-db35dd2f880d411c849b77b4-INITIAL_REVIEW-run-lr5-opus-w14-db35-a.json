@@ -1,0 +1,751 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-db35dd2f880d411c849b77b4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-db35-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2c34eac2223138238beb5168c694bb3c7e12ad1a",
+  "startedAt": "2026-12-16T10:59:29Z",
+  "completedAt": "2026-12-16T11:02:36Z",
+  "assigned": [
+    "lk-0412bd98-513a-485d-9df8-28d51d93fe78",
+    "lk-0d025ab7-e37b-42cc-904a-a2aba105cfc3",
+    "lk-1a94a080-13f3-45a2-936a-665733eec6a4",
+    "lk-1e9523d1-4694-455c-a232-b6ab3d90b8b3",
+    "lk-20aa9b7a-ac34-4470-838c-8d9d1ab4e433",
+    "lk-e601ee75-24df-42a2-840a-de58cd3b8162",
+    "lk-e632ade7-0feb-42ef-800d-b927f381e9c9",
+    "lk-ecca8dbe-f091-47f9-ab08-c772da9457b6",
+    "lk-f3387721-ca1e-49bd-8b0f-1f50b19c408a",
+    "lk-fcc6401b-f685-4b3b-88b0-a048ae4ec061"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0412bd98-513a-485d-9df8-28d51d93fe78",
+      "inputSha256": "e4209e149943593f013ac3451342ab7d4090f0c6e346e465bd3472c838c5d8e1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The binding texts are archived and read: art. 50, third and last paragraphs, of the Act of 3 July 1978 (normal wage for the days of actual suspension if the communication is not made; if made late, only for the period before it), RD 3 May 1999 art. 1 (7 days normal wage from the first day of actual suspension, then the capped normal wage for the days actually suspended) and RD 14 Nov 2011 art. 1bis (earliest the working day before). The action still states the leaflet's version: capped wage 'for the rest of the month' (the law limits it to days of actual suspension) and 'no right to benefits for that month', which no read binding text states. The discrepancy is only buried in a limitation; binding text must lead.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Restate the action from art. 50 last para and RD 3 May 1999 art. 1 (normal wage 7 days, then capped normal wage for days of actual suspension); state that a communication earlier than art. 1bis allows does not meet art. 50, third para (reading); keep 'rest of the month', 'counts as none' and 'no benefits for that month' explicitly as RVA E29 statements in a condition or limitation.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Combines the premature-communication definition, the loss of benefits, the employer wage liability and a duty to cancel a mistaken communication (the latter is lk-20aa9b7a's subject).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Keep the wage liability as the main claim; move the cancellation duty out or reference lk-20aa9b7a.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "First limitation says the statutory rules were not read, contradicted by the 2026-12-08 limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Drop or update the stale sentence.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2db6785ed14161a2e26feb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e13e692c4d79eb116b20ac5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e076038a353ee8d1ba96128b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b650332081dddd908632581",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Unemployment royal decree of 25 November 1991 provisions on loss of benefits for a month after an invalid communication (not located)"
+      ],
+      "attestation": {
+        "propositionSha256": "e4209e149943593f013ac3451342ab7d4090f0c6e346e465bd3472c838c5d8e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment (art. 50 Employment Contracts Act) is a core construction (PC 124) employer procedure.",
+        "blind": true
+      },
+      "notes": "Binding art. 50 last para + RD 3 May 1999 art. 1 + RD 14 Nov 2011 art. 1bis are archived and differ from the leaflet; they must lead."
+    },
+    {
+      "propositionId": "lk-0d025ab7-e37b-42cc-904a-a2aba105cfc3",
+      "inputSha256": "46a98850b87754f0f0490386fe0059d5faac6985a5f01bb0171dff14e78a1c0f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The binding basis is archived: art. 42bis of the royal decree of 25 November 1991 (inserted by RD 7 July 2022, in force 1 July 2022; reference to art. 30 since 1 March 2026 by the Act of 18 July 2025). It admits with exemption from the waiting period the full-time worker and the voluntary part-time worker who becomes temporarily unemployed, and certain apprentices (art. 27, 2°, c). The record says the statute was not read and states the leaflet's blanket rule for every temporarily unemployed worker, which overgeneralises the binding scope.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Lead with art. 42bis (full-time and voluntary part-time workers, and the apprentices it names) as evidence; keep E29 as guidance; remove the 'statutory basis not read' limitation.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9bb41f7d2dc08ffc6be9322",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3885de1362b61c73ddb90346",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-245f33a0fb74531f9c007ba6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "46a98850b87754f0f0490386fe0059d5faac6985a5f01bb0171dff14e78a1c0f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Benefit entitlement of construction workers on temporary unemployment; context only for Flie, not an employer duty.",
+        "blind": true
+      },
+      "notes": "Art. 42bis RD 25 Nov 1991 (archived) is the binding basis and is narrower than the record."
+    },
+    {
+      "propositionId": "lk-1a94a080-13f3-45a2-936a-665733eec6a4",
+      "inputSha256": "771364c59797aa8a7e11c61b8195a3d777462e5987150104dab0026ab0565b55",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Timing is evidenced only by E29 although RD 14 Nov 2011 art. 1bis gives the same three moments and art. 50, third para, the exemption (also after an art. 49 § 2 technical-breakdown communication). The office of the 'operating seat' is guidance: the decree names the office of the place where the undertaking is established only for the registered-letter route.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. 1bis and art. 50 third para as evidence; mark the operating-seat reading as RVA practice.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "First limitation says the statutory rules were not read, contradicted by the second-reader limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the stale sentence.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-261c31e387d350cf8f35fb0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41f0efbc4df12e0456c37f51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74474ce5c59477fc2d4308b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-455845fada78637380d28b52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbfe27826863c9761db862fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "771364c59797aa8a7e11c61b8195a3d777462e5987150104dab0026ab0565b55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment (art. 50 Employment Contracts Act) is a core construction (PC 124) employer procedure.",
+        "blind": true
+      },
+      "notes": "Timing and exemption match RD 14 Nov 2011 art. 1bis and art. 50 third para; calendar rules are labelled RVA practice."
+    },
+    {
+      "propositionId": "lk-1e9523d1-4694-455c-a232-b6ab3d90b8b3",
+      "inputSha256": "3bbea7297423e471da762ce647d0eefb53e279c52326def2346b4c3a4c15dd01",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action bundles independently amendable obligations with different legal bases: the monthly first-effective-day communication (art. 50 third para, RD 14 Nov 2011 arts. 1bis-3), the ASR scenario 2 and ASR scenario 5 declarations (unemployment regulation, not read), the agency-worker allocation and the electronic channel with its registered-letter exceptions; it overlaps lk-1a94a080.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Split into: (a) the monthly communication and its electronic channel with the three registered-letter cases of RD 14 Nov 2011 art. 3 as exceptions; (b) ASR scenario 2; (c) ASR scenario 5; (d) agency-worker allocation (guidance).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The electronic acknowledgement with a unique communication number is legislation (RD 14 Nov 2011 art. 2, last para), not only E53 guidance; the electronic duty is art. 50 third para of the Act.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. 2 and art. 3 of the 2011 decree as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba5839325e790f008a2bc06b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef02f57890546e6dcefb4705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8aa990b25ee391b40ffc84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-261c31e387d350cf8f35fb0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbfe27826863c9761db862fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-497d9c520481d2ddae055b14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2db6785ed14161a2e26feb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eafef34c59b4076e9712c491",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a4cc34a52d574f644e79f51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96d91d7f23590f907fd8068e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a1e5dc2b3996a89d0b84e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b28b09a7b7649dae4b80ae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dd9e315468013acf0b11661",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Legal basis of the ASR scenario 2 and 5 social-risk declarations (not located in the archived texts)"
+      ],
+      "attestation": {
+        "propositionSha256": "3bbea7297423e471da762ce647d0eefb53e279c52326def2346b4c3a4c15dd01",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment (art. 50 Employment Contracts Act) is a core construction (PC 124) employer procedure.",
+        "blind": true
+      },
+      "notes": "Compound list of formalities with different legal bases."
+    },
+    {
+      "propositionId": "lk-20aa9b7a-ac34-4470-838c-8d9d1ab4e433",
+      "inputSha256": "e6c6bcf03bed8df77e0ccf8be1d0c1b53060882cb4e65d98fdc7a53d2592f9f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "RD 14 Nov 2011 is archived: its cancellation regime (art. 1ter last para, art. 3bis) applies only to economic-unemployment communications; no binding text read provides cancellation of a bad-weather communication, so the duty to cancel is RVA practice. The limitation still says the statutory rules were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State that the decree provides no cancellation rule for bad-weather communications and that the duty is RVA practice.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b650332081dddd908632581",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ffb5255801e443eb5c5b9d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abafb40a2209717c34271210",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d91d7f23590f907fd8068e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a1e5dc2b3996a89d0b84e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b28b09a7b7649dae4b80ae2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e6c6bcf03bed8df77e0ccf8be1d0c1b53060882cb4e65d98fdc7a53d2592f9f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment (art. 50 Employment Contracts Act) is a core construction (PC 124) employer procedure.",
+        "blind": true
+      },
+      "notes": "Guidance-only duty correctly labelled; the 2011 decree's cancellation regime covers economic communications only."
+    },
+    {
+      "propositionId": "lk-e601ee75-24df-42a2-840a-de58cd3b8162",
+      "inputSha256": "7dea3683bef5efd19ed3e4cd3532f18ffee0dcbc39e9c9ddd02979a83bbae8f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The content list is binding law: RD 14 Nov 2011 art. 1ter, second para (and for PC 124 RD 13 March 2011 art. 3 as amended by RD 14 Nov 2011 art. 4); the record cites only E21 and says the law was not re-read. The site A/B and allotment rules remain RVA practice.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. 1ter as leading evidence; keep the site-choice rules labelled guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf681c608af3d252897385fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b42100cef2453c86a912c3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0da92a8ff4344910937764e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93d2134065a2c16682691d70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7dea3683bef5efd19ed3e4cd3532f18ffee0dcbc39e9c9ddd02979a83bbae8f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Leaflet E21 and the cited decrees concern PC 124 construction employers' economic temporary unemployment of manual workers.",
+        "blind": true
+      },
+      "notes": "The four required items match RD 14 Nov 2011 art. 1ter second para and RD 13 March 2011 art. 3 (as amended)."
+    },
+    {
+      "propositionId": "lk-e632ade7-0feb-42ef-800d-b927f381e9c9",
+      "inputSha256": "e133212aba6bbfd6b9baf7e71b369c2af3f17d364674f9ed4c5d79f0a205b08c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action and timing state the paper C3.2A-bouw hand-out as a current monthly obligation, while the read binding texts end it: MD 9 July 2024 repealed MD 1991 arts. 83-86bis from 1 January 2025 (confirmed in the consolidated MD, 'Opgeheven ... Inwerkingtreding 01-01-2025'), RD 9 July 2024 replaced art. 71ter § 4 and kept the old rules only in the art. 7 transition up to 30 June 2025 (movable to at most 31 December 2025); only PC 327-type workshops are excluded (art. 6). The record negates its own rule in 'exceptions', so a consumer reading kind/action/timing gets a non-existent duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Recast as historical: the main claim states the current law (no employer paper-card hand-out duty for PC 124; worker uses the electronic eC3.2 under art. 71ter § 4) with the paper-card rules as a historical rule valid until the end of the transition (30 June 2025, at the latest 31 December 2025, Minister's decision unknown); or supersede by the electronic-card record.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "New-hire, DIMONA dummy-number and duplicate rules are separate procedures; the eC3.2 DIMONA dummy numbers may still be current and should not be buried in a historical record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Move the eC3.2 DIMONA dummy-number point to its own guidance record if kept.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-773d1caacfb580480dead188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6b2de4d256618583b2681ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d31e2fe16e96c8bf4b2744b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f273a14f3dcaf03d81b62f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac6a5c83c6e711fb917beb0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbe8f50729c751c6e899bbb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ed820d177a7af60da274bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f19f75b0b9a7b0f32915d0ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd831696a1c73c66baea3c4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-317e39eb9ea6fd7012be9267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df07fb666ec144eed12e56c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17888de10873ab030c9676ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad687790dbb8a4d023c4379e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61292c06fad2226bc6f4697f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295a6f0470d923c044599f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e098df50599688f92a6bead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d48b25fa138422896be386c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decision (if any) moving the 30 June 2025 transition date",
+        "Former wording of MD 26 Nov 1991 arts. 83-86bis"
+      ],
+      "attestation": {
+        "propositionSha256": "e133212aba6bbfd6b9baf7e71b369c2af3f17d364674f9ed4c5d79f0a205b08c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Leaflet E21 and the cited decrees concern PC 124 construction employers' economic temporary unemployment of manual workers.",
+        "blind": true
+      },
+      "notes": "Action states a repealed paper-card duty as a current obligation."
+    },
+    {
+      "propositionId": "lk-ecca8dbe-f091-47f9-ab08-c772da9457b6",
+      "inputSha256": "ca693a77af1c3f664c336c6dd8d06eb840dfd047e77c80297fb9d68f297a7885",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "For PC 124 the regime is set under art. 51 § 1 (royal decree), whose third para carries the same-day electronic communication duty; the condition attributes it to § 2 (the default regime) and quotes § 2's sentence.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite § 1, third para, for construction or say both §§ 1 and 2 carry the duty.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Limitations still say the provision was 'not identified' and the law 'not re-read', superseded by the 2026-12-09 follow-up.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Remove the stale sentences.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42619382434cd9ab831386a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2beb41e3c7d6a06c1d4bfdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac369d1e5ff117670b0e374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3e367fa1e8324ea1b56dd6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81bf010a85e467d78a3b6018",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ca693a77af1c3f664c336c6dd8d06eb840dfd047e77c80297fb9d68f297a7885",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Leaflet E21 and the cited decrees concern PC 124 construction employers' economic temporary unemployment of manual workers.",
+        "blind": true
+      },
+      "notes": "7-day normal wage matches art. 51 § 7 first para; regularisation routes labelled RVA practice."
+    },
+    {
+      "propositionId": "lk-f3387721-ca1e-49bd-8b0f-1f50b19c408a",
+      "inputSha256": "effaa46e59643feacfbe463887e84758f8e8a7d3df9719304e66d61fc3a3882d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "'Via web or batch' omits the three binding cases in which a registered letter to the unemployment office may replace the electronic communication (RD 14 Nov 2011 art. 3 § 1); the operating-seat reading and entity matching are RVA practice.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. 3 § 1 as exception and label the operating-seat and matching rules as RVA practice.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aed719447e6f7a6d6492ec28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd76718bb8a85014002b65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf681c608af3d252897385fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b42100cef2453c86a912c3d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "effaa46e59643feacfbe463887e84758f8e8a7d3df9719304e66d61fc3a3882d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Leaflet E21 and the cited decrees concern PC 124 construction employers' economic temporary unemployment of manual workers.",
+        "blind": true
+      },
+      "notes": "Guidance-labelled practice; consistent with RD 14 Nov 2011 arts. 2-3."
+    },
+    {
+      "propositionId": "lk-fcc6401b-f685-4b3b-88b0-a048ae4ec061",
+      "inputSha256": "634303718ca9c46089cb33106c18a079a9d6fdc197d7da0e22a0a9878798f511",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Records the other event on the control card' should refer to the electronic control card eC3.2, compulsory for PC 124 since the end of the RD 9 July 2024 transition.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Say eC3.2 (electronic control card).",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7805b5c1e393608015f088e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30a68822a125482d957c63d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aed719447e6f7a6d6492ec28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "634303718ca9c46089cb33106c18a079a9d6fdc197d7da0e22a0a9878798f511",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Leaflet E21 and the cited decrees concern PC 124 construction employers' economic temporary unemployment of manual workers.",
+        "blind": true
+      },
+      "notes": "Guidance-only practice, correctly labelled; no binding text found that addresses it."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.5,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.7,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

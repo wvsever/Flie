@@ -1,0 +1,676 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0375240a0eb08360495f0d3a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7d-20261215-handoff"
+  },
+  "baseCommit": "b1098d5dc9c7f749838b79ecfa1ec619f8f24a40",
+  "startedAt": "2026-12-15T14:06:00Z",
+  "completedAt": "2026-12-15T14:13:07.976Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    }
+  ],
+  "assigned": [
+    "lk-0c6611d0-dad0-434c-a8b3-587522e35f11",
+    "lk-37d22b13-3196-4f1b-878a-125ce7ec41f3",
+    "lk-3d855568-a057-4ac9-99a1-a71b9fc143fe",
+    "lk-442e2fa4-dccb-4440-ac27-6629fd89429c",
+    "lk-4879bc58-d4e9-4435-8dd7-cfd2b61a326c",
+    "lk-53d95109-e1f9-47c7-9287-96e750bf046d",
+    "lk-67e8b248-af6d-44b7-a66d-d4cd3a1a3926",
+    "lk-87b6d2f8-922e-425d-a848-492856161abf",
+    "lk-a0a759a6-0755-47bd-8239-9e98f5d5527b",
+    "lk-fc4c7a16-e632-465a-811e-55c66c68f8df"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c6611d0-dad0-434c-a8b3-587522e35f11",
+      "inputSha256": "a1a08074f311d73d6095626ef40da5eec9c72ef65271352a0196bdadf87a1ea9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "Article 54/5 is a range for eligible remediation works; arts. 54/3 and 54/7 require qualifying projects, costs, exclusions and decision-specific rates. The record does not bound the range to that scheme.",
+          "proposedCorrection": "Link the qualifying beneficiary, works and exclusions; do not infer a rate or grant entitlement for a contractor.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-482caa96ceb70fe7742c87a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-a357403f827100c18cab4487",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-4f75fd3a479c01da0d51a58c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        }
+      ],
+      "unreadSources": [
+        "Authentic current amendment history, complete art. 54/2 applicant criteria and applicable ministerial rate and eligible-cost instrument."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The 20–80% range is supported, but applies to statutory cofinancing, not all soil works or an automatic rate. The costs, qualifying contamination, applicant and exclusions are separate cumulative criteria; the applicable rate is fixed at decision and the amount is capped.",
+      "attestation": {
+        "propositionSha256": "a1a08074f311d73d6095626ef40da5eec9c72ef65271352a0196bdadf87a1ea9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-37d22b13-3196-4f1b-878a-125ce7ec41f3",
+      "inputSha256": "cb1b977868bd1b1c0d4ef91202bdf919dc645a53e15eee066030625c14ba0cb3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The OVAM approval/refusal within 60 days and organisation's obligation after refusal have different actors and timing triggers.",
+          "proposedCorrection": "Separate the two rules and link the annual programme and refusal condition; never apply to ordinary construction schedules.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "This is recognition-supervision context, not a generic contractor annual filing.",
+          "proposedCorrection": "Preserve contextual knowledge and the rejection restriction.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-79a70d33c33fd32dcb954ac4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-19bbe353cad48f89cf244c05",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-f1a67f4fc60d69e5aa39048f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        }
+      ],
+      "unreadSources": [
+        "Authentic publication and amendment history; full art. 129 annual-programme obligation and related recognition context."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The 60-day authority decision and conditional resubmission deadline are supported but are distinct duties with different actors and triggers.",
+      "attestation": {
+        "propositionSha256": "cb1b977868bd1b1c0d4ef91202bdf919dc645a53e15eee066030625c14ba0cb3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-3d855568-a057-4ac9-99a1-a71b9fc143fe",
+      "inputSha256": "38a2697b358ef977023a0c3f0da9e8ff38e06d01e7465ed586b6f7c546ae9906",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The request-specific deadline belongs to the recognised organisation, not contractors generally.",
+          "proposedCorrection": "Retain narrow contextual classification; preserve separate link to art. 131 §1 information powers.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab35b416214ad9db68ca4d0c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-44f6ff320a4bdfcfda93b296",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-79a70d33c33fd32dcb954ac4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        }
+      ],
+      "unreadSources": [
+        "Authentic current publication history and linked Bodemdecreet arts. 96–97; exhaustive overlap check against the separate §1 proposition."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The narrow deadline on OVAM request is textually supported. It does not impose a universal fixed reporting period or duty on a contractor. The original scope rejection remains justified; it is not evidence of legal incorrectness.",
+      "attestation": {
+        "propositionSha256": "38a2697b358ef977023a0c3f0da9e8ff38e06d01e7465ed586b6f7c546ae9906",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-442e2fa4-dccb-4440-ac27-6629fd89429c",
+      "inputSha256": "8a508ec3a3a1b2b262ef43054c629a67f507d13cdc71a72965df74c65140a4c4",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 136 also requires forecasts and financial reports; art. 135 restricts the proposal to organisations using the statutory subsidy option. The narrow deadline is not a complete submission specification.",
+          "proposedCorrection": "Link the opt-in scheme, reports and current procedure separately.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The deadline concerns a recognised soil remediation organisation's programme, not an ordinary contractor.",
+          "proposedCorrection": "Retain contextual research, not a contractor obligation.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1a67f4fc60d69e5aa39048f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-e63850c47b43d5e85b149356",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-6c664e4d6bd3869ccb6516d1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        }
+      ],
+      "unreadSources": [
+        "Authentic publication and current amendment history, complete art. 135 digital procedure and current art. 137 decision context."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "28 February of the fourth subsidy year is supported; this is a specialised subsidy cycle, not an ordinary construction company grant deadline. First proposal and later programme conditions are distinct.",
+      "attestation": {
+        "propositionSha256": "8a508ec3a3a1b2b262ef43054c629a67f507d13cdc71a72965df74c65140a4c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-4879bc58-d4e9-4435-8dd7-cfd2b61a326c",
+      "inputSha256": "1e697d6705ec98f17873f688b1f3af85146aa7135fdbd0c2ce893f2ca02b92a1",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The quoted wording is historical; the current consolidation since 6 December adds a discretionary reserve-based deferral and documentary proof. The first-paragraph deadline alone cannot be used as current unconditional law.",
+          "proposedCorrection": "Retain the historical record and existing successor reference, verify authentic commencement and review successor independently.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f5f2f80d05cd0e2005b106f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-3f20b21dea9a08b99e90694a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-3b651ae05f059a743c466d68",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        }
+      ],
+      "unreadSources": [
+        "Independent authentic Gazette verification of the 16 October 2026 amendment and its commencement; current successor review must remain separate."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The archived sentence is correct within its historical scope. The current Codex version adds a discretionary deferral when reserves exceed a specified maximum and a proof requirement. Existing successor lk-ed9ceb21-0f25-4bb1-880d-7f37a187ca64 covers both. This record must not answer current timing without that successor.",
+      "attestation": {
+        "propositionSha256": "1e697d6705ec98f17873f688b1f3af85146aa7135fdbd0c2ce893f2ca02b92a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "successorIds": ["lk-ed9ceb21-0f25-4bb1-880d-7f37a187ca64"]
+    },
+    {
+      "propositionId": "lk-53d95109-e1f9-47c7-9287-96e750bf046d",
+      "inputSha256": "6a614ee61ba3c6e19619699f53aaa259bd82932312b7413c0d7e7d0ebfbf3dcc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The stated actor covers directors and staff but the action also includes OVAM powers and requests directed to the organisation. These actors are not interchangeable.",
+          "proposedCorrection": "Split authority powers, organisation duties and personal explanation duty; bind §2 deadline separately.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Information, access, copying and processing powers have distinct legal modalities; the action compresses them.",
+          "proposedCorrection": "Separate or explicitly link actor-specific powers and duties without broadening to construction companies.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d90202769edaa939dbd1c1a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-ab35b416214ad9db68ca4d0c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-44f6ff320a4bdfcfda93b296",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        }
+      ],
+      "unreadSources": [
+        "Authentic publication history and full linked Bodemdecreet arts. 96–97; full semantic overlap review of the separate deadline proposition."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The record conflates an authority investigation power with organisation/document duties and individual duties. Readable access, copies and processing on request and the linked deadline need distinct actor-specific scope.",
+      "attestation": {
+        "propositionSha256": "6a614ee61ba3c6e19619699f53aaa259bd82932312b7413c0d7e7d0ebfbf3dcc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-67e8b248-af6d-44b7-a66d-d4cd3a1a3926",
+      "inputSha256": "72a362b67c6fc85116b415ff57f03dfa97937c607790583a7a1e76e56dccad1a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The current consolidated consultation clause has an ambiguous unpunctuated actor list. The provision cannot establish an exhaustive consultation workflow from the present record.",
+          "proposedCorrection": "Verify the authentic original and amendments; identify the consultation recipients, preserve the request trigger and distinguish the subsequent art. 80 advice procedure.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The record does not resolve the art. 47ter §2 trigger and arts. 83–84 cross-referenced advisory authorities.",
+          "proposedCorrection": "Bind the primary linked provisions and make the scope conditional on a remediation project subject to project-MER.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e729a6f21542d3d075ada050",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-ff3a727b860c52aa3e5e2868",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-9df2e3d32325086257a04cd3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2015 insertion, 2017 modification and 2025 art. 81 publication; full Bodemdecreet 47ter §2 and VLAREBO arts. 83–84 consultation list."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The advisory consultation is triggered by a remediation actor's request regarding project-MER contents. Current Codex syntax lacks punctuation between the remediation person and VECM; amendment art. 81 replaces the environmental-impact division with VECM, but complete authentic wording and the list in arts. 83–84 are not yet established. The later fourteen-day advice procedure is distinct.",
+      "attestation": {
+        "propositionSha256": "72a362b67c6fc85116b415ff57f03dfa97937c607790583a7a1e76e56dccad1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-87b6d2f8-922e-425d-a848-492856161abf",
+      "inputSha256": "f91c8d8149627df12696e822d65b173baeda32a0bf51e6cd9a4f079995b181cb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "explanation": "The record combines several separately testable recognition duties with different conditions and a type-2-only model.",
+          "proposedCorrection": "Split obligations by task and recognition type; link omitted requirements without asserting a general contractor duty.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e5", "e6"],
+          "explanation": "The structured action does not express register access for the supervising authority or that equipment must be in good condition and satisfy all regulatory requirements.",
+          "proposedCorrection": "Include the express register-access and equipment conditions in their separate scoped rules.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91db95012c8ec3f0330593ff",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-b6f058103c3f2bbe9f2f64e5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-b14491bafda3391d2d3bff9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-8df62ed7174100cace2313f2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-117649a370696673d14a956e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-b3fa8c505d49f9c73182ea88",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        }
+      ],
+      "unreadSources": [
+        "Authentic current amendment and commencement evidence; CMA/WAC and standard procedures, Bodemdecreet art. 8bis and individual recognition scope."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "Cited requirements are recognisable in the source but combine sampling, fieldwork, announcement, register, staff training, equipment and audit duties. Equipment must be suitable, in good condition and meet statutory requirements; the complaints register must be available to supervision. Type 2 groundwater model is distinct from risk-analysis model.",
+      "attestation": {
+        "propositionSha256": "f91c8d8149627df12696e822d65b173baeda32a0bf51e6cd9a4f079995b181cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a0a759a6-0755-47bd-8239-9e98f5d5527b",
+      "inputSha256": "954f761534fbc076d27b62508adb0a9e6c1eaaeccf368a255e3650338489b721",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e4", "e8", "e9", "e10"],
+          "explanation": "Report content, self-performance rule and different outsourcing exceptions are distinct legal claims; the record combines them.",
+          "proposedCorrection": "Split and bind the separate exceptions, actors and accountability.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e3", "e8", "e9", "e10"],
+          "explanation": "Art. 50 §2 requires attaching the receiving laboratory report with method and detailed sample reference; art. 53 allocates sample transfer and reporting responsibility for cases 1°–2° and requires proof of compliance. Art. 25 requires recipients to perform the analyses themselves.",
+          "proposedCorrection": "Bind complete passages and add the missing reporting, responsibility and self-performance requirements.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1af57f3051fc717d3181d90c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-82bf3045af04f4191d993bec",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-62e70ce8eec9ecdae4d5dcd8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-c2027af0c9b7a886dbcdf122",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-98d55ec38f3f2e31a3b01215",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-f92605f6a45319d2a2a29260",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-a2159a9688e74fe7b131d156",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Relevant excerpt inspected; full linked source context not certified."
+        },
+        {
+          "passageId": "p-b836f64f4ab9dda3c95104f4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        }
+      ],
+      "unreadSources": [
+        "Authentic publication and amendment history, applicable compendium requirements and permit-specific sampling rules; no claim about contractor self-sampling."
+      ],
+      "registerLinks": [
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+        "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+        "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+      ],
+      "notes": "Reporting and outsourcing are separate duties. Outsourcing under arts. 25/53 requires recognised recipients who analyse themselves, proof of compliance, transfer/reporting accountability, and separate attached analysis report with method and sample reference. Non-recognised sampling is permitted only for listed disciplines.",
+      "attestation": {
+        "propositionSha256": "954f761534fbc076d27b62508adb0a9e6c1eaaeccf368a255e3650338489b721",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-fc4c7a16-e632-465a-811e-55c66c68f8df",
+      "inputSha256": "0ccd53417cb77567a8e80f0d4d0f2efd5ae5f64fb3701655f1d0d1c1aeb18248",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e6", "e7"],
+          "explanation": "The evidence quotations establish a fallback and binding order but omit the actual list; the full archived passage contains it and authorises the minister to determine CEN/ISO methods.",
+          "proposedCorrection": "Bind the complete ordered list and ministerial power; keep method selection conditional on recognition and absence of compendium method.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e7"],
+          "explanation": "Primary compendium use and fallback hierarchy can be separately represented; scope already excludes c) and d).",
+          "proposedCorrection": "Separate or link the fallback rule and preserve discipline-specific scope.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0955143360f760990bc1eb6a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-e9cb2c9e6e7c2f622b1e1738",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-b3fa8c505d49f9c73182ea88",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-91db95012c8ec3f0330593ff",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        },
+        {
+          "passageId": "p-47c859b0032be308bbe03f05",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived statutory passage inspected."
+        }
+      ],
+      "unreadSources": [
+        "Authentic current amendment history, approved WAC/LUC/CMA and specific methods/ministerial decisions."
+      ],
+      "registerLinks": [
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+        "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+        "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+      ],
+      "notes": "The ordered fallback hierarchy is supported by the full passage, but the quoted fragments e6/e7 omit the list and the minister's authority to determine CEN/ISO methods. The generic title must remain bounded to the listed disciplines, not BOC or BAM.",
+      "attestation": {
+        "propositionSha256": "0ccd53417cb77567a8e80f0d4d0f2efd5ae5f64fb3701655f1d0d1c1aeb18248",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at b1098d5dc9c7f749838b79ecfa1ec619f8f24a40",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at b1098d5dc9c7f749838b79ecfa1ec619f8f24a40",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.8
+    }
+  ],
+  "notes": "Independent non-blind LR7-D research review: prior formal rejection notes were visible during selection. Exact evidence and relevant archived context passages were inspected and compared with current official Codex consolidations (VLAREBO document 1016744; VLAREL document 1019973; 2025 MER implementing decree 1041482 art. 81). No claim that all authentic publication histories or full linked context have been checked. All records retain legacy rejection and restricted retrieval; no readiness or approval."
+}

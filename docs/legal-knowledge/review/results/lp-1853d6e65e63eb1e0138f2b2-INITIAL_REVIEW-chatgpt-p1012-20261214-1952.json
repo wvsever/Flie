@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1853d6e65e63eb1e0138f2b2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1012-20261214-1952"
+  },
+  "baseCommit": "92f6a0a54d18627ed884295cdf017bb5c30d7047",
+  "startedAt": "2026-12-15T09:17:00Z",
+  "completedAt": "2026-12-15T09:19:28Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-000628d5-763d-41a7-a4ab-a026d4e5f6a7",
+    "lk-00c8c986-1e5c-49fa-ad48-8979d4e5f6a7",
+    "lk-04af815b-567f-45e4-ae48-a01bc3d4e5f6",
+    "lk-12f7db6c-74dc-4a18-8e39-d1a703b5c62f",
+    "lk-12fb75b5-2b7f-4dde-a3e7-a335d4e5f6a7",
+    "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+    "lk-33d7b91e-ab30-4c67-bd9a-86fe102c457b",
+    "lk-3d4a9b70-b5f7-4a82-9d10-ce6f183b52a7",
+    "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6",
+    "lk-4137d318-3785-4678-a1c5-6bf4c3d4e5f6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-000628d5-763d-41a7-a4ab-a026d4e5f6a7",
+      "inputSha256": "d00665a71c7587fa7257fbd4070406ba5ed94a78fe7354367b7df0f65b10d79f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The 10% and 90% rules agree with art. 8.8.1 §2, but the next sentence requires at least half of on-site checks to address reported leakage or mechanical flow accuracy. The inspection description is materially incomplete.",
+          "proposedCorrection": "Add the at-least-50% subset requirement (not 50% of all practitioners); cite the omitted sentence. Preserve 10% per control type and 90% practitioner coverage.",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "§1 restricts the obligation to organisers of the minister-defined airtightness-test or ventilation-report quality frameworks; art. 8.8.2 governs recognition. The record is not a general contractor examination duty.",
+          "proposedCorrection": "Represent framework scope and link recognition; distinguish organiser qualification procedure from individual practitioners' duties.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-000628d5763d81a744aba026",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea8d953ecc00d92e328f10f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97b84f2aa50b4cb19e39627d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d2d09696ce99d60bc677e74",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicable ministerial framework and full authentic amendment history not exhaustively examined."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "The source specifies other organiser requirements (independence, confidentiality, database and unpredictable checks); these are separate obligations, not an exhaustive checklist. Exactly half meets the minimum.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-00c8c986-1e5c-49fa-ad48-8979d4e5f6a7",
+      "inputSha256": "8e4a8ff067bb0cdbdbaf684b221fa9f85c206aff18ae25b1514f0fe8de9f9c18",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Article 7.14.1 §1 ends the scheme on 31 March 2023 inclusive. Historical status is mentioned only in limitations; §6 refers to §1 and cannot create an ongoing entitlement.",
+          "proposedCorrection": "Encode the historical cohort and distinguish commissioning/award cutoff from §4 application deadlines (including the 2021 derogation). Do not promote for current subsidy retrieval.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The corresponding substantive conditions include §1 budget and recipient rules and §3 installation/metering requirements; §6 is not a stand-alone eligibility test based solely on a private-network connection.",
+          "proposedCorrection": "Link and verify the referenced provisions, including the 2009 decree art. 4.7.1 §2 first subparagraph 1°. Preserve corresponding application rather than assuming all building investors qualify.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00c8c9861e5cd9fa2d488979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c381791c9aef7f416c1ded18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c823be2aa94c14e14611c5a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cff158f23aea70e774ff564a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea9718b9d51d70189c5fb6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4b8ac99435bf3180f9c0d1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical 2009 decree network definition, award-specific eligibility and State-aid transitions not exhaustively examined."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Historical contextual relevance; a private network connection alone is insufficient.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-04af815b-567f-45e4-ae48-a01bc3d4e5f6",
+      "inputSha256": "0aae64838f8b935e53e4de2e610af7efa1ac48743aaa93ca904134555a2c2d03",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The annual training reading and illness/maternity derogation are supported. The same article delegates form, content, duration and a possible test and fee; actual implementing conditions and art. 8.1.1/1 persons are not bound.",
+          "proposedCorrection": "Link the legally applicable ministerial training provisions and art. 8.1.1/1; distinguish discretionary training test from separate five-year central examination. Do not invent hours or automatic exemption.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-04af815b567f45e46e48a01b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial training conditions, derogation procedure, full dated recognition definitions and examination amendments not independently verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "The three-month illness threshold is inclusive and consecutive. Not a general duty for every construction contractor.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-12f7db6c-74dc-4a18-8e39-d1a703b5c62f",
+      "inputSha256": "c255d3c7b22cd1364e3036bcaf4d6b4f527ed218c394661f209078f0b734f2b2",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 7.6.3 §5 requires at least five information categories. Items 4° energy source description and 5° references to granted environmental, planning and integrated permits are missing. The first three categories cannot serve as a complete application list.",
+          "proposedCorrection": "Add the two omitted categories with verbatim archived evidence, or represent a clearly partial list linked to the full required payload; preserve the distinction between principle and final award.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe5d4c2cb27a1f6bc739f5f5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Article 7.6.4 §1 inspection requirements, operative call/eligibility conditions and authentic amendment history not exhaustively examined."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "No final application trigger before a complete inspection report. No inference of unconditional subsidy entitlement.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-12fb75b5-2b7f-4dde-a3e7-a335d4e5f6a7",
+      "inputSha256": "a0e6feddb89672446a9408eecfd94f75e7f0076647cc875f70481073a91d4dbe",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The cited §3 is situated within the renewable heat/cooling guarantees-of-origin scheme. §§1–2 specify eligible installations of at least 300 kW thermal power and monthly measurement/reporting. The record reads as a general inspection duty whenever a network operator is not independent.",
+          "proposedCorrection": "Explicitly link §1–2 scope (nominal thermal power ≥300 kW for award eligibility, exactly 300 included) and art. 6.2/3.3 report conditions; distinguish scheme eligibility from an independent general safety inspection threshold.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12fb75b52b7f3dde23e7a335",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06f4d578e3d588ce1f8c0c03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f58d99488ea22445a4a8892",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full art. 6.2/3.3 inspection requirements, registrar procedures and version history not exhaustively examined."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "A non-independent network operator alone does not establish a general construction inspection duty. Preserve the biennial producer submission actor.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+      "inputSha256": "6ea6f9df4680f1fe658e09b6c90b5ccf95bfc6aa8e1a1975bfcad8b268c36efb",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The narrow enabling-power reading matches art. 9.1.32/2 and distinguishes contractor-specific art. 9.1.32/1 in prose. Actual applicable annex calculation scope and implementing quality-control instruments remain unverified.",
+          "proposedCorrection": "Bind the relevant annex/implementing context or explicitly retain as a non-self-executing reference; link the contractor counterpart without conflating reporters, contractors and control organisations.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-306f98a9b89c289a9f38de43",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Annexes V–XIII and binding implementation instruments not exhaustively verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "No incorrect modality detected; this is a targeted incomplete-context review, not rejection of the underlying delegated power.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-33d7b91e-ab30-4c67-bd9a-86fe102c457b",
+      "inputSha256": "b9ccb866281837e6389fede3c9e9d3c3cb2443be93511d492fd369103e6d7863",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 8.6.3 permits a test after substantial changes and specifies delegated annual training conditions. Annual attendance and illness/maternity derogation are correct but do not determine recognition status on their own.",
+          "proposedCorrection": "Link art. 8.6.2 and applicable ministerial conditions; state the substantial-change test is discretionary, not automatic. Preserve at least three consecutive months for illness.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54e87fd1211c56b3e417f63d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Applicable training hours, ministerial decisions, recognition definition and historical amendments not fully verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Conditional EPB reporter relevance, not all employers; no automatic illness derogation.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-3d4a9b70-b5f7-4a82-9d10-ce6f183b52a7",
+      "inputSha256": "0ad6fd68b37f69df4497dc47b2805e9151b2aa8ce17a14e936ad654573210d72",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 7.14.1 §5 assigns repayment to the person in §1 second subparagraph 1° or 2°, and separately assigns notification to owner, lessee and leasing company. The combined actor/action wording can suggest all are repayment debtors.",
+          "proposedCorrection": "Split repayment and notification actor/trigger combinations or explicitly bind each clause to its own actor; do not assert joint repayment liability. Preserve disposal exception and separate start dates.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Repayment for noncompliance refers to §3 first subparagraph, not every technical/administrative condition in §3. Historical award duties may survive the 2023 cutoff.",
+          "proposedCorrection": "Identify the three §3 first-subparagraph conditions precisely; distinguish registration and lease-start ten-year periods. Verify historical award cohort and any later recovery rules before applying today.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4b8ac99435bf3180f9c0d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c381791c9aef7f416c1ded18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cff158f23aea70e774ff564a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00c8c9861e5cd9fa2d488979",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical award conditions and later recovery/transitional instruments not exhaustively examined."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Real-estate transfer exception concerns disposal, not all lease termination or technical noncompliance. Historical awards only.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6",
+      "inputSha256": "5aa5567939945d1dc3a02218d728a54db383b79a19b16212299a2e55983402dc",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 6.5.13 §2 points 5°–8° also require a measures list, seven measure-specific elements, list of measures with after-tax IRR at least 13%, and chronological implementation plan. Current record states only points 1°–4°.",
+          "proposedCorrection": "Keep the basic-information proposition explicitly partial and link or represent remaining minimum elements; cite original passages. Exactly 13% after tax qualifies; link three-year implementation and discretionary extension/exemption separately.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The audit regime is establishment-specific and has scope and exclusions in arts. 6.5.9–10; no applicability conditions are encoded.",
+          "proposedCorrection": "Verify dated enterprise and energy-use thresholds, EPC-NR exemptions and actor; do not apply to all construction companies.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d9c82d546a37dd893aeaccc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e038c3de83a30a046b07e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-519122bbe2a53caaeb48415c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670e3e732736b3fe627c7028",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full dated scope criteria and exemptions, implementing template and authentic amendment history not exhaustively verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Conditional establishment relevance. The content rule is not itself a universal obligation to obtain an audit.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-4137d318-3785-4678-a1c5-6bf4c3d4e5f6",
+      "inputSha256": "5fcf55f2e3710a9a2e19830cd1fc64a1dfd8a3b308cbcea56a3060d871ee1991",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 6.4.15 §1 sets a prior-calendar-year draft REG report before 1 February, but delegates data requirements and permits supplementary obligations and VEKA requests. Referenced energy and housing-code obligations are not resolved.",
+          "proposedCorrection": "Retain the atomic deadline; link applicable obligations and ministerial data specifications. Distinguish the distribution-operator-only portal requirement from both operators' report duty and monthly reporting.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4137d31837857678c1c56bf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd4f28435de16d6758d8d10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c43397b365091b2799eb0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1195e3ec1fcc2961188364a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Referenced housing and energy provisions, implementing reporting specifications and authentic amendment history not exhaustively verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Before 1 February excludes 1 February. Network operator role, not ordinary construction contractor.",
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 92f6a0a54d18627ed884295cdf017bb5c30d7047",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 92f6a0a54d18627ed884295cdf017bb5c30d7047",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.1
+    }
+  ],
+  "notes": "Targeted independent substantive review of the ten unchanged records using blind proposition bundle, selected archived whole-article context and current official Codex 1019755. Fresh digest validation at 0215e7fffe111 matched all ten; fenced claim 208. No PASS or full-context/applicability attestation; remaining sources explicitly recorded. No proposition edits or legal certification."
+}

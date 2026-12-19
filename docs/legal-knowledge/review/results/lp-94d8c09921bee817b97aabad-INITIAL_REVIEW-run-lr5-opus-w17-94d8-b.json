@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-94d8c09921bee817b97aabad",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-94d8-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "54ba1fb8540020549be7c212be58b4f8b5452775",
+  "startedAt": "2026-12-16T15:23:38Z",
+  "completedAt": "2026-12-16T15:26:02Z",
+  "assigned": [
+    "lk-2b850880-32d2-48ec-812e-0a06536b7ed0",
+    "lk-2b8764fd-bd38-4ded-9786-74d2a609fc99",
+    "lk-2ce2101e-6e21-45bc-897a-defa342c4b84",
+    "lk-2d8eff9d-01e9-4013-a9d5-ee188afdd761",
+    "lk-31b5aa34-fcb2-4725-aeaf-83a075bafedd",
+    "lk-3554a94a-8df8-419b-a830-d207e5424113",
+    "lk-38d20161-d11a-49e7-aadb-b9f1e1b9acc5",
+    "lk-396e59ee-a0fe-4fce-8e5e-9cb56991db0d",
+    "lk-3b97731e-7026-40a6-a1c5-6492fec690fe",
+    "lk-3cdfc78e-9bf1-405a-a841-64f10a902059"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2b850880-32d2-48ec-812e-0a06536b7ed0",
+      "inputSha256": "260ab23bc75776aa1f2349c768025e8012a23d60607029a3443a1f101b63434a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 54/15/1 makes cofinancing discretionary (the OVAM administrator-general 'kan' grant it, within available budget credits, under de-minimis rules) and art. 54/15/2 excludes persons exempt from the remediation duty, non-de-minimis enterprises and persons with an official report for breach; art. 54/15/6 caps the cumulated amount at EUR 300,000. The record's actor 'eligible applicants' and action 'apply the percentages' could read as an entitlement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name OVAM (administrator-general) as the actor applying the rates, and add a limitation that the grant is discretionary within budget, subject to arts. 54/15/2 exclusions, de-minimis rules and the EUR 300,000 cap of art. 54/15/6 (separate records).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45d9d12c95c41ef1527833bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f582f247c47f0d254b0b3104",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52d56824866ccca2538ae2bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "260ab23bc75776aa1f2349c768025e8012a23d60607029a3443a1f101b63434a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns, operates or uses Flemish land with PFAS contamination from fire-fighting may apply as an enterprise (35%).",
+        "blind": true
+      },
+      "notes": "Art. 54/15/5 (version 1520644, from 2025-02-01, no later or future version) matches 35%/50%/95% and the EUR 500 own-contribution cap in 3°. Discretionary nature and exclusions sit in linked articles; MINOR only."
+    },
+    {
+      "propositionId": "lk-2b8764fd-bd38-4ded-9786-74d2a609fc99",
+      "inputSha256": "d4028356624fb1ed45cb3d99d7c5b1350ab47cd5ed1cf0f0711bd324dbee1f88",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c8cb1b1c0ede6d6f0fe85700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f809709dc474c7bafb0fc0f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e114546b40af6dafc01fc0d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d4028356624fb1ed45cb3d99d7c5b1350ab47cd5ed1cf0f0711bd324dbee1f88",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a Belgian construction company only where it operates, acquires or transfers Flemish land on which this historical risk installation was operated before 1 June 2015; the rubric itself is not a construction activity.",
+        "blind": true
+      },
+      "notes": "Annex I (item 1356683, from 2019-04-01, current) lists 41.7 with category O; art. 21 (version 1494946) and footnotes (1)-(4) correctly reflected. No current or future amending version of Annex I or art. 21 found in the archive."
+    },
+    {
+      "propositionId": "lk-2ce2101e-6e21-45bc-897a-defa342c4b84",
+      "inputSha256": "041187f6198d579c38a0348b854efc583b1f118af7c6995a4344401b45878980",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "041187f6198d579c38a0348b854efc583b1f118af7c6995a4344401b45878980",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company handling transfer or closure of Flemish land with pre-June 2015 risk installations must read Annex I against the 31 May 2015 VLAREM I list.",
+        "blind": true
+      },
+      "notes": "Annex I footnotes (1)-(4) in version 1356683 quoted accurately; one coherent interpretive rule. Current version; no future version archived."
+    },
+    {
+      "propositionId": "lk-2d8eff9d-01e9-4013-a9d5-ee188afdd761",
+      "inputSha256": "d87d76d1de16dc74416439700196b36c8848d55bf66efd86899a4d4c5de9871b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "For a deadline record the only timing given is OVAM's 60 days. The linked Bodemdecreet arts. 105 §3 and 110 §3 (versions in force from 2024-07-20) require, on pain of inadmissibility, that the reasoned request for exemption based on §1, 2° and 3° be filed with OVAM before the transfer has taken place, and VLAREBO art. 144 allows the transfer only after OVAM has communicated its decision. Omitting the transferor's own pre-transfer deadline makes the record misleading for the actor who must act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add timing: the transferor's reasoned position for elements 2° and 3° of art. 105 §1 / 110 §1 Bodemdecreet must reach OVAM before the transfer, on pain of inadmissibility (arts. 105 §3, 110 §3), cite those Bodemdecreet passages, and note art. 144 VLAREBO (transfer only after OVAM decision); state that the 60 days is OVAM's decision period.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing text 'Within 60 days of receipt of reasoned position' does not name OVAM as the party bound by it, while the actor combines transferor and OVAM.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Write 'OVAM notifies its decision within 60 days of receipt of the reasoned position'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab2558b6b1938b7455993fdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77998c50b6b7b940c7ccf92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6ba0f57b52d11631920c9c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d87d76d1de16dc74416439700196b36c8848d55bf66efd86899a4d4c5de9871b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company transferring Flemish risk land as owner or user may need the art. 105/110 exemption.",
+        "blind": true
+      },
+      "notes": "Art. 143 VLAREBO (version 1356523, current) quoted correctly; the cross-referenced Bodemdecreet arts. 105 and 110 carry a pre-transfer inadmissibility deadline that the record omits."
+    },
+    {
+      "propositionId": "lk-31b5aa34-fcb2-4725-aeaf-83a075bafedd",
+      "inputSha256": "9e17d81961264373b2848a01b0d1ce356717e73d6f2f7bbe6079f51617d40c17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 122 §5 Bodemdecreet (version in force; a 3000-01-01 placeholder future version stays unknown) sets the cumulative conditions (not caused by the operator; contamination predates operation) and the derogation where OVAM shows a legal predecessor caused it; §6 gives an appeal to the Flemish Government. These are not mentioned even by reference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation referring to the art. 122 §5 cumulative conditions and predecessor derogation and the §6 appeal, or link the records that hold them."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-987cf6eaa684f45738283d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9e17d81961264373b2848a01b0d1ce356717e73d6f2f7bbe6079f51617d40c17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a risk installation in Flanders that closes it may receive an OVAM formal notice and seek the art. 122 §5 exemption.",
+        "blind": true
+      },
+      "notes": "Art. 152/1 VLAREBO (version 1356528, current) supports 90 days on pain of forfeiture for the operator and 60 days for OVAM."
+    },
+    {
+      "propositionId": "lk-3554a94a-8df8-419b-a830-d207e5424113",
+      "inputSha256": "a88b7a1d8e3b764ff213f42ad6d6429f796836dba42a0a4d3466215144305211",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 181 §1 requires the study to be drawn up and submitted under the direction of a soil remediation expert following the ministerial standard procedure; 'person preparing the study' is vague, and when the study is required follows from art. 161 §4 (use as soil above Annex V values).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the soil remediation expert (art. 181 §1) and refer to art. 161 §4 as the trigger."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b3997170ee9cfef5e708127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e50149cf17823eb94175777e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dfbed23beb1fdb6b44613b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a88b7a1d8e3b764ff213f42ad6d6429f796836dba42a0a4d3466215144305211",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies supplying or receiving excavated soil for use as soil, including filling pits under rubric 60, depend on the receiving-land study.",
+        "blind": true
+      },
+      "notes": "Art. 181 §2 (version 1526758 from 2025-06-02, current) quoted and paraphrased correctly."
+    },
+    {
+      "propositionId": "lk-38d20161-d11a-49e7-aadb-b9f1e1b9acc5",
+      "inputSha256": "070e789d0981b90c7833e174c57c2e227fd01b1bdbaafbc96d0344e9c24b99cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b564fa0820959decd886341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6a6b51961651870335f8bc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "070e789d0981b90c7833e174c57c2e227fd01b1bdbaafbc96d0344e9c24b99cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a Belgian construction company only where it operates, acquires or transfers Flemish land on which this historical risk installation was operated before 1 June 2015; the rubric itself is not a construction activity.",
+        "blind": true
+      },
+      "notes": "Annex I lists 30.5 (processing of free asbestos) with category B; legend B correctly rendered. Current version."
+    },
+    {
+      "propositionId": "lk-396e59ee-a0fe-4fce-8e5e-9cb56991db0d",
+      "inputSha256": "4035a8e8e5a0a9bc79a875cc29a92d0f179461db228e58ef44826805321c1a68",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0bb9f624e3c974ca2b55b4a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19ec668b8dd7e3f32ed9153f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f621760f385383ec722e5c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4035a8e8e5a0a9bc79a875cc29a92d0f179461db228e58ef44826805321c1a68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a Belgian construction company only where it operates, acquires or transfers Flemish land on which this historical risk installation was operated before 1 June 2015; the rubric itself is not a construction activity.",
+        "blind": true
+      },
+      "notes": "Annex I lists 42.3 (construction and repair of aircraft) with category A; legend A correctly rendered. Current version."
+    },
+    {
+      "propositionId": "lk-3b97731e-7026-40a6-a1c5-6492fec690fe",
+      "inputSha256": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 173/1 §1 (current) still requires notification of transport to the soil management organisation, and the contractor must hold the client's statement that no technical report is needed, where the art. 173 exemptions apply (subject to the <3.5 t vehicle exemption of §2). Also, the first exception's wording 'non-suspect land (including the specified crop sorting/washing material)' mislabels crop washing as land: in 1° the crop-washing material counts towards the volume.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation that exemption under art. 173 does not remove the transport notification and builder's statement of art. 173/1, and reword the first exception to follow 1°."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earthmoving on Flemish construction sites directly triggers the technical report, earthmoving permission and soil management report or one of these exemptions.",
+        "blind": true
+      },
+      "notes": "Art. 173 (version 1356544, current; no future version) quoted accurately; strict <250 m3 and >250 m3 override boundaries correct; codes of good practice are made binding conditions by art. 173 itself."
+    },
+    {
+      "propositionId": "lk-3cdfc78e-9bf1-405a-a841-64f10a902059",
+      "inputSha256": "5b88a89a8f4e89819ddfcd46b074f433ea40542f688a93d378af246c0e1a25d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32ba42aa64b608b83f034967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f3124f1879c60ae1267fec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-618023694cc81bc9241cc283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5b88a89a8f4e89819ddfcd46b074f433ea40542f688a93d378af246c0e1a25d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a Belgian construction company only where it operates, acquires or transfers Flemish land on which this historical risk installation was operated before 1 June 2015; the rubric itself is not a construction activity.",
+        "blind": true
+      },
+      "notes": "Annex I lists 34.3 (storage of cleaning and polishing agents >10 t, except rubrics 17 and 48) with category O; legend O correctly rendered. Current version."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.0,
+      "detail": "run once by the orchestrator at 54ba1fb8540020549be7c212be58b4f8b5452775 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 54ba1fb8540020549be7c212be58b4f8b5452775 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

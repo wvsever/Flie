@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a8027026-dfe7-4b46-a5a1-ddf92f2b22f0",
   "kind": "obligation",
   "title": "Death of a natural-person contractor and termination for exclusion or incapacity in public contracts (royal decree of 14 January 2013, arts. 61 and 62): when a contract concluded with a single natural person ends by death, the heirs notify the authority in writing within thirty days of the death whether they wish to continue, the authority decides within thirty days and otherwise the contract is terminated by law; with several natural persons the survivors and heirs notify within thirty days and the authority decides within thirty days on a joint statement of the contract; the authority may terminate when the contractor is in an exclusion situation (except under business-continuity legislation and the optional ground on conflicts of interest) or under listed incapacity measures, with a single chance during performance to regularise social and tax debts",
@@ -130,7 +130,8 @@
     "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, subject to art. 6; art. 6 lists exclusions), and many provisions may be derogated from in the contract documents under art. 9; private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules.",
     "For Flie: no behaviour. A sole trader's death is outside Flie; Flie's personal-data rules for former workers apply unchanged.",
     "Art. 62, first paragraph, 2° to 4° name incapacity measures in the words of older law (bijstandstelling wegens verkwisting, onbekwaamverklaring, voorlopige onderbewindstelling, voogdij, internering); how they map to today's protection measures was not checked. A contractor in an exclusion situation may still prove corrective measures within the period of art. 44 § 2. The second and third paragraphs (corrective measures, regularising debts) do not apply to defence and security contracts. The quote on regularising debts stops before a damaged character ('één maal'). Art. 9 § 1, 2° lists art. 62 among the provisions the contract documents may not derogate from.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16: split into lk-31e35ac5-d43c-4ab0-863f-52496a6a59c4, lk-2cf989c4-bca0-4d4c-b3a8-d77acbec1ccd (art. 61, death of a natural-person contractor; art. 62, termination for exclusion or incapacity, adding the second-paragraph case of a mandatory exclusion ground at award); this record keeps its original meaning and history and is no longer the record to cite."
   ],
   "secondOpinions": [
     {
@@ -140,14 +141,13 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "192b40784b9a233ba9a16d1725ce5eae0942399d3ccc3221cdbe5dad9c366daf",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 61 and 62 of the royal decree of 14 January 2013 were read in full with arts. 2, 5, 6 and 9; quotes were added for the grounds of termination and for the authority's thirty-day decision where several natural persons hold the contract, which the title stated without a quote. It applies to a company that performs public contracts, in particular a sole trader or partners who are natural persons; the limitations state the scope and the consolidation date."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 61 (death of a natural-person contractor) and art. 62 (termination for exclusion grounds or incapacity), with different actors, triggers and consequences; two blind Opus initial reviews (run-lr5-opus-w10-3952-a and -b, package lp-39527d3e18ec24aaaafe1b52) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-31e35ac5-d43c-4ab0-863f-52496a6a59c4",
+      "lk-2cf989c4-bca0-4d4c-b3a8-d77acbec1ccd"
+    ]
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-56c43397-b365-491b-a799-eb0ed4e5f6a7",
   "kind": "deadline",
   "title": "Monthly premium dossier and complaint reporting",
@@ -61,7 +61,17 @@
   "quantities": [],
   "limitations": [
     "Archived article 6.4.15., publisher version 1448009; start metadata 2022-07-01T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
-    "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule."
+    "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+    "LR5 improvement 2026-12-16: split after a blind review (package lp-9de90fb9f22b37816cf4abcd) into lk-ad4fad34-af90-46f0-ae74-c08aea3c8d10 (monthly premium-file report), lk-880ccecb-036c-4116-9827-fd5dc3435be2 (reporting-module use, electricity distribution network operators and listed categories only) and lk-359dd7ea-5c94-4291-9e06-8a886c9f6b20 (monthly complaint report). The condition above wrongly extended the module duty to all three reports and to the local transport network operator; this compound record is no longer maintained."
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Three reporting duties of art. 6.4.15, § 3 with different actors and scope split into one record per rule",
+    "successorIds": [
+      "lk-ad4fad34-af90-46f0-ae74-c08aea3c8d10",
+      "lk-880ccecb-036c-4116-9827-fd5dc3435be2",
+      "lk-359dd7ea-5c94-4291-9e06-8a886c9f6b20"
+    ]
+  }
 }

@@ -1,0 +1,662 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e9d22bbacab6ad015033bfa6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-e9d2-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T20:42:44Z",
+  "completedAt": "2026-12-16T20:45:41Z",
+  "assigned": [
+    "lk-797f65bf-0ee7-4105-be1b-d325590496e8",
+    "lk-7d9338ea-4dd7-4d8d-b876-45fa4877e935",
+    "lk-89998fb4-a27a-44c1-bb5c-59c614b95cff",
+    "lk-91dc686e-466d-4842-9c87-c2922329fdaf",
+    "lk-927153b1-e363-4cd7-89b6-787dea1c567a",
+    "lk-9d18b865-dd40-4f00-9250-88f7a78b68e0",
+    "lk-a23630da-101f-4daf-8ab2-aa9392d10baf",
+    "lk-a396b3e7-504f-48da-a9b7-1bc57b0c16b8",
+    "lk-a3b942c5-9297-4805-a168-a4f004cdb9f4",
+    "lk-b0124cbe-1a39-4fda-b0ef-06b14d42c9cf"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-797f65bf-0ee7-4105-be1b-d325590496e8",
+      "inputSha256": "66da52c2de072a4be519dffe7b08c6c0663649cd58a6c866a4e9f697046e5e75",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 194/2 contains three independently amendable duties with different actors and triggers: the applicant's on-site posting of the permit notice (para. 1, with timing in decree art. 4), keeping the permit and file or a certified copy available on site for the art. 301 officers (para. 2, no actor named), and the permit holder's registered notification of the start and the posting at least eight days before starting (para. 3, contents in decree art. 6). One record mixes them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Split into three records: (a) posting duty of the applicant (CoBAT 194/2 para. 1 with decree of 8 September 2011 arts. 2-5); (b) permit and file kept available on site during works (para. 2); (c) registered start notification by the permit holder at least eight days before works (para. 3 with decree art. 6). Keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Decree art. 6 (contents of the start notification: permit references, holder name, start date, posting date, contractor contact) and art. 3 (notice must state contractor contact and site hours) are archived and directly relevant to a contractor checklist but are only summarised.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Quote decree arts. 3 and 6 in the successor records for posting and notification."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec2415b4a7d8b6a93bd51b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d336fe2f7faad4a977cfb256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-727d3b9a0ebc49ddabae7849",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bcf474ee53daf30302e1a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a571f7a095f377980efdff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b200dcb18c0eac9bc6e38f6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 (equally authentic French CoBAT text; only the Dutch Justel consolidation updated to 27 October 2026 is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "66da52c2de072a4be519dffe7b08c6c0663649cd58a6c866a4e9f697046e5e75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Site formalities before and during permitted works in Brussels that a construction company performs or supports for the permit holder.",
+        "blind": true
+      },
+      "notes": "Text verified against archived Justel CoBAT art. 194/2 (inserted 2009, art. 301 reference updated by ORD 2017-11-30, in force 1 September 2019) and decree of 8 September 2011 (in force 1 October 2011, no later amendments shown). Wording correct; compound record. Failure to observe art. 194/2 is an offence under art. 300, 4°."
+    },
+    {
+      "propositionId": "lk-7d9338ea-4dd7-4d8d-b876-45fa4877e935",
+      "inputSha256": "9aaac6c1a5245fdf8180ee7d0dc99732a5963fa2e1737b9792b1288f6547207d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 193 para. 1 (permitting authorities must impose the fire service conditions, with a heritage exception) and para. 2 (fire service control visit after completion and before use, with a Government exemption) have different actors, triggers and consequences and are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) authorities impose DBDMH/SIAMU opinion conditions in the permit unless they harm the heritage interest of protected, listed or pending property; (b) DBDMH control visit after completion of permitted works and before any use, unless exempted by the Government.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor names the permit holder and contractor, but neither paragraph addresses them: para. 1 binds the college, delegated official and Government, para. 2 the fire service. The holder is only indirectly concerned (conditions in the permit; use only after the visit).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name the authorities (para. 1) and the fire service (para. 2) as actors; describe the holder/contractor only as indirectly affected.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59cd865bcd108f44ec8632ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30de0b0bf12fef96722a3583",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 (equally authentic French CoBAT text; only the Dutch Justel consolidation updated to 27 October 2026 is archived)",
+        "Brussels Government decree exempting acts and works from the DBDMH control visit (CoBAT art. 193 para. 2; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9aaac6c1a5245fdf8180ee7d0dc99732a5963fa2e1737b9792b1288f6547207d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire service conditions and the pre-use control visit affect handover of permitted Brussels building works.",
+        "blind": true
+      },
+      "notes": "Verified against archived CoBAT art. 193 (last amended by ORD 2009-05-14, in force 1 January 2010; no later Justel marker). The Government exemption decree for control visits is not archived."
+    },
+    {
+      "propositionId": "lk-89998fb4-a27a-44c1-bb5c-59c614b95cff",
+      "inputSha256": "6fe4454c55f6ad5c51ae2ebeddc12c1b264a62606a940e63cba8b1df5622f058",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines the nature of the certificate (art. 198), the exemption from special publicity measures (art. 205 para. 1, with the consultation committee reservation), the exemption from impact assessment formalities (art. 205 para. 2, with its own time and conformity conditions and the annex A/B re-trigger) and the two-year lapse (art. 204 para. 1). These are distinct triggers and consequences, independently amendable (para. 2 of art. 205 was inserted by ORD 2017-11-30).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into: (a) art. 198 certificate does not exempt from the permit; (b) art. 205 para. 1 publicity exemption; (c) art. 205 para. 2 impact-assessment exemption including the annex A/B re-trigger in its second subparagraph; (d) art. 204 lapse and suspension for mixed projects.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'definition' does not fit the operative exemptions and lapse rule in the record; after the split only the art. 198 record is definitional.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set kinds per successor (definition for art. 198, exception for art. 205, obligation/timing for art. 204)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06397fea360307b5c3bd6279",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e03ba67e31b69b41b1189bc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ac4efe40d47e88d026e4c19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b431338dee4f067749534853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b0a1409dc6339dd6fad51e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb946b9f231c98e6a3bf011",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 (equally authentic French CoBAT text; only the Dutch Justel consolidation updated to 27 October 2026 is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6fe4454c55f6ad5c51ae2ebeddc12c1b264a62606a940e63cba8b1df5622f058",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns the permit route for Brussels construction projects; mainly an owner/developer matter, relevant to planning start of works.",
+        "blind": true
+      },
+      "notes": "Quotes match the archived Justel text of arts. 198, 204 and 205 (art. 205 as replaced by ORD 2017-11-30, in force 1 September 2019)."
+    },
+    {
+      "propositionId": "lk-91dc686e-466d-4842-9c87-c2922329fdaf",
+      "inputSha256": "1f9c8f2305061d903c170348a1799a014d033b2742234a5a263f5eb36a826983",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title says the duty applies where 'the permit's validity has expired'. Art. 305 para. 1 refers to the expiry of the validity period of the permits 'bedoeld in artikel 102', i.e. permits of limited duration for acts and works on the Government's list (art. 102). It does not cover a permit that lapsed for non-use or any expired permit in general; the title overstates the trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Rephrase the trigger as: on expiry of a permit of limited duration under art. 102, or where acts or works requiring a prior planning permit were carried out without one.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 305 para. 1 contains two duties with different actors and triggers: restoration to the original state by the responsible person (unpermitted works or expiry of an art. 102 limited-duration permit) and conformity works by the permit holder who built otherwise than permitted. The ex officio execution and cost recovery of para. 2 are a separate consequence for the authority.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split into (a) restoration duty of the responsible person and (b) conformity duty of the permit holder, each with the prior one-month observation procedure; keep ex officio execution and cost recovery (para. 2, including the art. 313/5 period and the dwangbevel) either in both or as a separate authority-power record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06b38a4961eb1cb911c05dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7dea855dfa7d0dd96464403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fed7978f31fe427d9f5456b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 (equally authentic French CoBAT text; only the Dutch Justel consolidation updated to 27 October 2026 is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1f9c8f2305061d903c170348a1799a014d033b2742234a5a263f5eb36a826983",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Restoration or conformity orders hit Brussels building works carried out without or contrary to a permit.",
+        "blind": true
+      },
+      "notes": "Verified against archived CoBAT art. 305 (replaced by ORD 2014-04-03, in force 1 August 2014; amended by ORD 2017-11-30, in force 1 September 2019) and art. 102."
+    },
+    {
+      "propositionId": "lk-927153b1-e363-4cd7-89b6-787dea1c567a",
+      "inputSha256": "db7e3e40765f78694eeab9ab61d5316c2c3ef078efa3b8d9e5f3fcea382c3ae8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Art. 192 para. 4 (inserted by ORD 2014-04-03, in force 1 August 2014) is a distinct rule with its own trigger: a permit issued to end an art. 300 infringement must set the period to start and finish the remedial works. It is mandatory for the authority, whereas the schedule of paras. 1-3 is optional ('kan'). Merging it into the schedule record blurs the modality and trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move para. 4 into a separate record (regularisation permit must fix start and completion periods for the remedial works); keep paras. 1-3 (optional schedule, financial guarantees, forfeiture, revision on reasoned request) together.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says the holder 'must execute' in the scheduled order without stating the condition that the permit actually attaches a schedule, which art. 192 makes optional for the authority.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Begin the action with 'Where the permit attaches a schedule, ...'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59cd865bcd108f44ec8632ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 (equally authentic French CoBAT text; only the Dutch Justel consolidation updated to 27 October 2026 is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "db7e3e40765f78694eeab9ab61d5316c2c3ef078efa3b8d9e5f3fcea382c3ae8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A permit schedule binds the execution order of Brussels construction works.",
+        "blind": true
+      },
+      "notes": "Quotes match archived CoBAT art. 192. Paras. 1-3 unchanged in Justel; para. 4 inserted in 2014."
+    },
+    {
+      "propositionId": "lk-9d18b865-dd40-4f00-9250-88f7a78b68e0",
+      "inputSha256": "80fd5beaec2de8beb4c90a8ca08cc739efb53caf843f8e38546dc042cffa3c06",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 234 (context passage) allows the mayor, by derogation from arts. 133 and 135 of the New Municipality Act, to order partial or full demolition of a protected property after notifying the Government and the delegated heritage official, subject to Government approval (deemed after forty days). This is a linked exception to the demolition prohibition in 1° and is relevant to a contractor executing such an order.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. 234 as an exception or limitation to 1°."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 233 (road and building police easements do not apply where they would lead to measures prohibited by art. 232) is a consequence of the prohibition, not a condition of it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the art. 233 statement to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8db9b7e39a8df7f54213b013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e92b45d5211460577d7ace8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8724f9e278cf9af9395e316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8750464401ff9ab1eec40038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 (equally authentic French CoBAT text; only the Dutch Justel consolidation updated to 27 October 2026 is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "80fd5beaec2de8beb4c90a8ca08cc739efb53caf843f8e38546dc042cffa3c06",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Prohibitions apply to anyone, including contractors, working on protected heritage in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Verified against archived CoBAT art. 232 (para. on archaeological sites inserted by ORD 2009-05-14, in force 1 January 2010). Justified non-split: the four prohibitions share one actor (anyone), one trigger (protected immovable heritage) and one sanction route (art. 300, 5°, a); pending procedures are covered via art. 236."
+    },
+    {
+      "propositionId": "lk-a23630da-101f-4daf-8ab2-aa9392d10baf",
+      "inputSha256": "471a3d2fbc2ef89b3ea525b9d1396470d0d8c513659fa139bddf8c0d7230c1cc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 188/11 para. 1 and para. 2 are separate exemptions with different triggers and scope: para. 1 (special land-use plan approved after 29 June 2001) exempts only from publicity measures required by the regional land-use plan and yields where the plan expressly imposes them; para. 2 (unexpired subdivision permit issued after that date) exempts from measures required 'by the plans' and has no such reservation. Each has its own road-works carve-out. One record with an OR condition risks applying the para. 1 reservation or the para. 2 wider scope to the wrong instrument.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) special land-use plan exemption (para. 1) and (b) subdivision permit exemption (para. 2), each with the traffic-road carve-out.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c138eddc46ed2175880c878f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e38310a20cdbab045d85b897",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-391cf8f2881063a500fe91ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 (equally authentic French CoBAT text; only the Dutch Justel consolidation updated to 27 October 2026 is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "471a3d2fbc2ef89b3ea525b9d1396470d0d8c513659fa139bddf8c0d7230c1cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Affects the procedure and lead time of Brussels permits for construction projects.",
+        "blind": true
+      },
+      "notes": "Quotes match archived CoBAT art. 188/11 (inserted by ORD 2017-11-30, in force 1 September 2019; no later marker)."
+    },
+    {
+      "propositionId": "lk-a396b3e7-504f-48da-a9b7-1bc57b0c16b8",
+      "inputSha256": "e0449eda24621a23882566b9c36b089ef40f6c04dd46e1bd3eee548540750143",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 218 (with art. 231: Royal Commission advice before permits for listed or protected property, deemed favourable if the Government-organised deadline passes) and art. 237 (Commission and consultation committee advice for acts changing the view in the safeguard zone, with the art. 237 para. 2 exemption list) have different triggers, advisory bodies and exceptions. The exceptions array presents the art. 237 para. 2 exemption list without limiting it to the safeguard zone, so it reads as also exempting the art. 218 advice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) arts. 218/231 advice for listed and protected property and (b) art. 237 safeguard-zone advice with its exemption list; state that the art. 237 para. 2 list concerns the safeguard-zone advice only.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the Government's exemption list was not read, but the decree of 13 November 2008 (source brussels-permit-architect-exemption-decree-2008-11-13) is archived and contains sections exempting acts and works from the art. 237 Commission advice and, for protected goods, from the Commission advice. Art. 177 para. 1, 2° also makes the Commission advice on protected parts binding (eensluidend) for the delegated official.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Cite the relevant sections of the archived 2008 decree and art. 177 para. 1, 2° in the successor records, or keep them as explicitly unread."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-296deae14235a41a2835173e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adbb267dd7b62d90f8718212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22e2b95e5932f462fb6a4163",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6e5beb24a98195d5620428",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd3b4ba3401e3bace3a18c4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bc1267c2a9fedd604186179",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df10246e83da3055dafc389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db9b7e39a8df7f54213b013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e92b45d5211460577d7ace8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 (equally authentic French CoBAT text; only the Dutch Justel consolidation updated to 27 October 2026 is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e0449eda24621a23882566b9c36b089ef40f6c04dd46e1bd3eee548540750143",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Advice requirements affect the permit lead time for works on or near heritage in Brussels.",
+        "blind": true
+      },
+      "notes": "Quotes match archived CoBAT arts. 218, 231 and 237 (art. 237 para. 2 amended by ORD 2017-11-30)."
+    },
+    {
+      "propositionId": "lk-a3b942c5-9297-4805-a168-a4f004cdb9f4",
+      "inputSha256": "ad03ca979c606039d94b9e846ccfd01811352a689d328b7564b64b0c63583a6e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 190/1 para. 2 (applicant building or substantially renovating a clubbing venue must include measures protecting neighbouring lawful activities within twenty metres, under amplified-sound and neighbourhood-noise standards) and para. 3 (applicant for a housing or hotel project must include measures protecting future occupants from noise of such venues within twenty metres, neighbourhood-noise standards only) have different actors, triggers and standards. The record also applies the 'substantial renovation' definition (located in para. 3) to both without noting that.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) para. 2 venue applicant duty and (b) para. 3 residential/hotel applicant duty, each with the para. 1 definitions and the para. 4 Government power.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 190/1 was inserted by ORD 2026-06-18/03 (in force 6 July 2026). The amending ordinance is not archived, so its transitional rules for pending applications are unknown; the limitation says so but unreadSources should carry it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Keep the transitional application to applications pending on 6 July 2026 as UNKNOWN and name the unarchived amending ordinance."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa9554fb7a276f246eef9127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a756be5d69807e06d93d6ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 (equally authentic French CoBAT text; only the Dutch Justel consolidation updated to 27 October 2026 is archived)",
+        "Brussels ordinance of 18 June 2026 (ORD 2026-06-18/03) inserting CoBAT art. 190/1 (transitional provisions; not archived)",
+        "Any Government decree under CoBAT art. 190/1 para. 4 (none found in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "ad03ca979c606039d94b9e846ccfd01811352a689d328b7564b64b0c63583a6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Design-stage permit content for Brussels construction and renovation projects near clubbing venues.",
+        "blind": true
+      },
+      "notes": "Quotes match archived CoBAT art. 190/1."
+    },
+    {
+      "propositionId": "lk-b0124cbe-1a39-4fda-b0ef-06b14d42c9cf",
+      "inputSha256": "78e36fc49c87c81741005c71d89b2175756527ad6b2c8a4d06ab8ce3ffaafbe0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three rules with different actors and triggers: the steering committee's fifteen-day decision on scope, alternatives, duration (max. six months save reasoned exceptional circumstances) and consultant (art. 175/5, an authority duty, with the art. 175/6 referral if it fails), the applicant's cost burden and the contract duty to respect those decisions (art. 175/7), and the minimum contents of the impact study (art. 175/8, binding on the study/consultant). The actor field mixes the applicant and the steering committee.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) art. 175/5 steering committee decision and timing; (b) art. 175/7 applicant bears the cost and the consultant contract must respect the decisions; (c) art. 175/8 minimum contents including the construction-site description and mitigation measures.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1914e8039d61aef29d36e152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bef8368a7cabb5bb4621a3fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54014ee3b2af5b0ced2fcb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-754fb07bdfe30a1d30ba2061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b88fbd0bae7fac86b6d2c4e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4fe9cb9b77c8c99ab889a30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 (equally authentic French CoBAT text; only the Dutch Justel consolidation updated to 27 October 2026 is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "78e36fc49c87c81741005c71d89b2175756527ad6b2c8a4d06ab8ce3ffaafbe0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Impact study for annex A Brussels projects covers the construction site and execution schedule.",
+        "blind": true
+      },
+      "notes": "Quotes match archived CoBAT arts. 175/5, 175/7 and 175/8 (all inserted by ORD 2017-11-30, in force 1 September 2019; no later marker)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

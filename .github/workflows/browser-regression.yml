@@ -74,13 +74,13 @@ jobs:
           cache: npm
 
       - name: Install the locked dependency tree
-        run: npm ci
+        run: python3 .github/scripts/ci-retry.py -- npm ci
 
       - name: Build the frontend for the local Worker
         run: npm run build -w frontend
 
       - name: Install Chromium for browser tests
-        run: npx playwright install --with-deps chromium
+        run: bash .github/scripts/install-chromium.sh
 
       - name: Run selected browser tests without retries
         env:

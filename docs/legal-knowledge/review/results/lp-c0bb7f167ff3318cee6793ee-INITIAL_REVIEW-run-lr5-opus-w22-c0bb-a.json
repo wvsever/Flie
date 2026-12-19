@@ -1,0 +1,508 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c0bb7f167ff3318cee6793ee",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-c0bb-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d84d38d441471dbc064fabdbb5ee28de4b513ef",
+  "startedAt": "2026-12-16T23:16:07Z",
+  "completedAt": "2026-12-16T23:19:02Z",
+  "assigned": [
+    "lk-0809b33c-c952-469c-958f-92657e5e4d86",
+    "lk-0de749f3-3d6a-4f5a-95e2-9edf51a3a2dd",
+    "lk-103c20a0-fd83-490d-8e83-aa6ea61fa68d",
+    "lk-10f2d89c-e244-4685-9ea2-f9e727bb246d",
+    "lk-12f7db6c-74dc-4a18-8e39-d1a703b5c62f",
+    "lk-12fb75b5-2b7f-4dde-a3e7-a335d4e5f6a7",
+    "lk-146e1294-d361-4c8e-b2f7-29b0214de26d",
+    "lk-170fe315-6cdd-4cfb-acc5-177bc3d4e5f6",
+    "lk-19bc6de3-d1f6-4f82-a4b3-e7c2d5a91b60",
+    "lk-1a917db3-e2b4-407e-a3e6-fafdd4e5f6a7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0809b33c-c952-469c-958f-92657e5e4d86",
+      "inputSha256": "12f9112ec7e8077649a7a73a9cf2c45986469e73d05763a21ec0ad7291f5e495",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 6.2/1.7 § 2 (version 1526507, from 20 May 2025, no later or future version in the archive) places the one-month final-application term in the regime for projects that obtained a provisional banding factor after a principe-aanvraag under § 1 (project-specific categories listed in § 1, new projects with start date from 1 January 2013). The record has an unscoped actor 'Support applicant' and no conditions, so it reads as a general duty of any support applicant; § 2, sixth paragraph also lets an applicant file a final application immediately without the provisional route.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: the installation falls in a § 1 project-specific category (new project, start date from 1 January 2013) and a provisional banding factor was granted after a principe-aanvraag; trigger is obtaining the last required environmental, planning or omgevingsvergunning. Scope the actor as the support applicant for a project-specific banding factor.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The legal effect of a late first final application is stated in § 2, third paragraph: the provisional banding factor and the validated calculation methodology lapse (and the final-factor application lapses if final data are not supplied within nine months). The record states no consequence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the lapse consequence from § 2, third paragraph, citing it as separate evidence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91c618555dacf9fc1322c65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ee3c456c1540db4c9b53bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf6b9374ad551213d821e3ee",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "12f9112ec7e8077649a7a73a9cf2c45986469e73d05763a21ec0ad7291f5e495",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "BE-VLG energy-support or certificate rule; applies to a Belgian construction company only where it is itself the installation owner, applicant, operator or payee in Flanders.",
+        "blind": true
+      },
+      "notes": "Quote verified. Not amended by the decree of 29 May 2026 (searched). Deadline is real but scope and consequence are missing."
+    },
+    {
+      "propositionId": "lk-0de749f3-3d6a-4f5a-95e2-9edf51a3a2dd",
+      "inputSha256": "241dc54f674d8da1ef2f91335bdedf95e0811ccaf05ecd830bb94a90c3ccb896",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor field names the excluded electricity/installations, not a party. Note also that § 5 excludes only §§ 1-3; § 4 (DSO balance responsibility and 0 EUR/kWh minimum for uncovered injection) is not excluded. Commissioning date is defined in art. 7.13.1 (first AREI inspection report).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Rephrase actor as 'Network user, supplier (§§ 1-3 addressees)' and keep the excluded electricity as condition; mention that § 4 remains applicable."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-120db8b54ecaf2ef5a856099",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e292356f132d50af76ff95a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3290f2dde8ba55b87631cd4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "241dc54f674d8da1ef2f91335bdedf95e0811ccaf05ecd830bb94a90c3ccb896",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "BE-VLG energy-support or certificate rule; applies to a Belgian construction company only where it is itself the installation owner, applicant, operator or payee in Flanders.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 7.13.2 § 5, version 1527314 from 19 June 2025, the current version; no future version; not touched by the 29 May 2026 amending decree."
+    },
+    {
+      "propositionId": "lk-103c20a0-fd83-490d-8e83-aa6ea61fa68d",
+      "inputSha256": "46895c20e865c5b620f6e5b4a8f6f0215db861dc8a3ef196eb065e4188a823aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The same sentence group requires the notice to give the reasons for incompleteness and the completion term, on pain of lapse of the application, extendable on simple request up to three years. Not essential to the VEKA two-month term but useful.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the content of the notice and the lapse/extension rule as context or limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc9eb74291e939f5a293bc2c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-eea9bafb0106b803be1ddab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fcb983536f16b0c5bfc1f7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "46895c20e865c5b620f6e5b4a8f6f0215db861dc8a3ef196eb065e4188a823aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Authority-side deadline in the Flemish CHP-certificate procedure; relevant to a construction company only as applicant for CHP certificates.",
+        "blind": true
+      },
+      "notes": "Art. 6.2.2 § 1, version 1482778 from 7 Sep 2023, current. Authority duty within the CHP-certificate expertise-dossier procedure; correctly attributed to VEKA."
+    },
+    {
+      "propositionId": "lk-10f2d89c-e244-4685-9ea2-f9e727bb246d",
+      "inputSha256": "8aec04e716e33141e64ea0dfc3b7215b0e3ffc5a4594d1fe861bb6812a22a1dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca31f72702d7161b10d5afbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-effa814110725614d92b5dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5faf1b1a1eec585fed2892b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8aec04e716e33141e64ea0dfc3b7215b0e3ffc5a4594d1fe861bb6812a22a1dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out renovation of noodkoopwoningen under an OCMW project in Flanders are the payees; no duty on the contractor.",
+        "blind": true
+      },
+      "notes": "Art. 7.2.26 (version 1482940 from 1 July 2023) verified; consistent with art. 7.2.22 § 1 as in force from 20 July 2026 (version 1545981: credit line to the OCMW, loan paid directly to contractors per works carried out). Limitation correctly avoids assigning a named payer or a contractor entitlement."
+    },
+    {
+      "propositionId": "lk-12f7db6c-74dc-4a18-8e39-d1a703b5c62f",
+      "inputSha256": "c255d3c7b22cd1364e3036bcaf4d6b4f527ed218c394661f209078f0b734f2b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 7.6.3 § 5 requires at least five items; the record lists 1°-3° and omits 4° (description of energy sources to be used) and 5° (reference to the permits granted). The limitation discloses this, but the condition text reads as complete. Scope (holder of a principebeslissing in a biomethane call under art. 7.6.1) is only in the title.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List all five minimum items and add the condition that the applicant holds a biomethane principebeslissing under art. 7.6.3 § 3."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ab20cb64e178140d6501f0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe5d4c2cb27a1f6bc739f5f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a0eebbad5680fa5ac7dd23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c255d3c7b22cd1364e3036bcaf4d6b4f527ed218c394661f209078f0b734f2b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "BE-VLG energy-support or certificate rule; applies to a Belgian construction company only where it is itself the installation owner, applicant, operator or payee in Flanders.",
+        "blind": true
+      },
+      "notes": "Quotes verified against art. 7.6.3, version 1430278 from 13 Aug 2021, current; no deadline in § 5 itself (art. 7.6.4 § 1: report to VEKA within the month)."
+    },
+    {
+      "propositionId": "lk-12fb75b5-2b7f-4dde-a3e7-a335d4e5f6a7",
+      "inputSha256": "a0e6feddb89672446a9408eecfd94f75e7f0076647cc875f70481073a91d4dbe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 6.2/3.16 sits in the guarantee-of-origin chapter: § 1 limits GOs for renewable heat/cold to installations with nominal thermal capacity of 300 kW or more, and the report is a condition for GO award (art. 6.2/3.3 § 1), not a free-standing duty of every heat or cooling producer. The record's only condition is the non-independent network operator, so a heat producer that never applies for GOs or is below 300 kW would wrongly be bound.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate as: for renewable heat/cold installations of at least 300 kW thermal for which guarantees of origin are requested from the production registrar (VEKA, art. 6.2/3.1 § 2), where the heat/cold network operator is not independent of the producer, the producer must submit a compliant inspection report every two years (derogating from art. 6.2/3.3 § 3, so no 1 MW threshold); otherwise no GOs are awarded.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f58d99488ea22445a4a8892",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12fb75b52b7f3dde23e7a335",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd971abcbf9d72aeda474bfc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a0e6feddb89672446a9408eecfd94f75e7f0076647cc875f70481073a91d4dbe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "BE-VLG energy-support or certificate rule; applies to a Belgian construction company only where it is itself the installation owner, applicant, operator or payee in Flanders.",
+        "blind": true
+      },
+      "notes": "Quote verified; version 1424855 from 7 June 2021 is current. Kind should reflect a GO award condition."
+    },
+    {
+      "propositionId": "lk-146e1294-d361-4c8e-b2f7-29b0214de26d",
+      "inputSha256": "ffec42d601c8d327e48f5137f06a9d758559b2d4fc8bace66a3e5d2421d88a1a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing bundles three rules: the 30-day term to submit proof of admissible notification (§ 1), the six-month complete-request term (§ 2) and the 36/42-month absolute payout cap (§ 2, last paragraph). They are framed as context for one payout deadline, which is acceptable, but the 30-day proof duty and the absolute cap are independently amendable and would be cleaner as linked records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the six-month rule here and move the 30-day proof term and the 36/42-month cap to linked records, or mark them explicitly as context only."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76c460d044b3095ff0fe23f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5f49dfadf0fa5609b2a157",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e75af79ea9dd8489b941047",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2e445a985a71329d4433b61",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ffec42d601c8d327e48f5137f06a9d758559b2d4fc8bace66a3e5d2421d88a1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "BE-VLG energy-support or certificate rule; applies to a Belgian construction company only where it is itself the installation owner, applicant, operator or payee in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 7.11.4 version 1483048 from 7 Sep 2023 current; quotes verified. Scheme scope (art. 7.11.1: new solar > 25 kW AC, onshore wind 10-300 kWe, call-based) is adequately signalled by title and actor."
+    },
+    {
+      "propositionId": "lk-170fe315-6cdd-4cfb-acc5-177bc3d4e5f6",
+      "inputSha256": "77b0d8136288097e6f23bad2571fa066f54ba7bc80151b509251bd8f8246628e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c831183ca5d7ef40b54a881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-170fe3156cddfcfb9cc5177b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e6d23f4e92e95f6eab8467f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial rules under Energiebesluit arts. 10.1.3, 10.1.7 and 10.1.8 (technical characteristics, sector classification, reporting form) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "77b0d8136288097e6f23bad2571fa066f54ba7bc80151b509251bd8f8246628e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "BE-VLG energy-support or certificate rule; applies to a Belgian construction company only where it is itself the installation owner, applicant, operator or payee in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 10.1.3, version 1414535 from 1 Jan 2021, current; applies to every CHP installation's operator. The minister fixes the technical characteristics, form and reporting method (arts. 10.1.3, 10.1.7, 10.1.8); those ministerial rules are not archived, so content details stay limited."
+    },
+    {
+      "propositionId": "lk-19bc6de3-d1f6-4f82-a4b3-e7c2d5a91b60",
+      "inputSha256": "0acd9de9d75fb302e9a312a8da9c13d119963f173d37c1740cc701596d2ac96e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6.2/3.3 § 3 is derogated from in the same chapter: art. 6.2/3.14 § 2 requires an annual (not biennial) inspection report for renewable-gas installations where the production registrar is not the network operator or the producer reads and reports the monthly data, and art. 6.2/3.16 § 3 requires a biennial report for renewable heat/cold installations whose network operator is not independent, without the 1 MW threshold. The record applies the biennial >1 MW rule to every renewable installation and lists only the independent-operator exception, so the frequency is wrong for those gas installations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions citing art. 6.2/3.14 § 2 (annual report for the gas cases) and art. 6.2/3.16 § 3 (heat/cold), or scope the record to electricity (and other cases not covered by those derogations); also note § 6 (no GOs after five years without periodic re-inspection unless no changes are confirmed).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Actor is an installation; the party is the GO applicant (owner or designated party, art. 6.2/3.1 § 1) submitting to the production registrar.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the applicant and the production registrar."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89cc54a119fd4c59eeeedd30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28ef6e411f6d3d5f86a1011c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f17a0aaa924e6e52834c1a1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0acd9de9d75fb302e9a312a8da9c13d119963f173d37c1740cc701596d2ac96e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "BE-VLG energy-support or certificate rule; applies to a Belgian construction company only where it is itself the installation owner, applicant, operator or payee in Flanders.",
+        "blind": true
+      },
+      "notes": "Quotes verified against art. 6.2/3.3 version 1381621 from 17 Aug 2019, current."
+    },
+    {
+      "propositionId": "lk-1a917db3-e2b4-407e-a3e6-fafdd4e5f6a7",
+      "inputSha256": "8a5182cee80f1b7002c6c9bb02b85c28d2e379bd4eccef6ac7fa271f79bbd515",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 7.8.1 § 5 contains two rules with different actors: a repayment duty (first paragraph, passive: 'de premie moet worden teruggestort', i.e. by the premium beneficiary) and a notification duty to VEKA for owner, lessee and the leasing company (second paragraph). Combining them attributes repayment to the leasing company and lessee 'as applicable', which the text does not support.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into (a) repayment of the premium by the premium recipient on disposal within three years of first registration or lease termination within three years of lease start (two years for car-sharing providers), and (b) notification of VEKA by owner, lessee and leasing company when ownership or leasing ends within those periods.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The scheme closed for new applications (registration with VEKA by 1 March 2021, extendable by the minister up to three times by a month, § 4); with the three-year (two-year) windows, the repayment trigger can only arise for awards registered by about mid-2021 and has in practice run out before this review date. The limitation says only 'old premium scheme'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the application cut-off (1 March 2021, maximum extension to 1 June 2021) and that the repayment/notification windows are historical."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3342228a84fffcffffd85784",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a917db3e2b4207e53e6fafd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cfe83fcb3d24f4aba5100b2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8a5182cee80f1b7002c6c9bb02b85c28d2e379bd4eccef6ac7fa271f79bbd515",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical Flemish zero-emission vehicle premium; a construction company could only have been concerned as lessee via a non-profit or car-sharing route; windows now closed.",
+        "blind": true
+      },
+      "notes": "Quotes verified against art. 7.8.1, version 1414502 from 1 Jan 2021, current text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.1,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

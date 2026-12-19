@@ -1,0 +1,414 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-276ced6f099c7999009072b4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-v2-20261213"
+  },
+  "baseCommit": "7eb6418e4a37620e499eb5bd2957c386cd0b8979",
+  "startedAt": "2026-12-14T14:23:25Z",
+  "completedAt": "2026-12-14T14:27:48Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "constructiv-statutes-cao-2016",
+      "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2026",
+      "sourceSha256": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801"
+    },
+    {
+      "sourceId": "annual-holidays-laws-1971",
+      "sourceSha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8"
+    }
+  ],
+  "assigned": [
+    "lk-2f15a43f-0660-4662-bfea-4ee397ed377e",
+    "lk-6f01be40-3fd2-43b2-96db-1c0e479338fe",
+    "lk-aba498d3-c549-4a5c-9fc8-56987418936c",
+    "lk-e9f947f6-be8b-4ffa-862c-ca024bb3f6f8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2f15a43f-0660-4662-bfea-4ee397ed377e",
+      "inputSha256": "2c1815f1953ad79d3bdc0099d96bdcd76e9eca99ebc5690f7b9ce713092dd08e",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Annex 1 art 1 entries 2° and 3° match the identifiers and 2014 amendment. However main CAO art 3 §§1–2 supplies the legal effect: references to BOTH the former training and safety funds in PC124 agreements must be read as references to fbz-fse Constructiv, and the annex lists concerned agreements. This is a material retrieval dependency, not merely an unimportant list. The record's limitations already mention the training-fund redirection, so the historical claim is not false. The annex does not extend expired training schemes or establish current eligibility.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the enumerated agreements as source-navigation context; explicitly link the separate main-agreement Article 3 identity redirection and verify each applicable scheme's later amendments."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived CAO of 19 March 2026, 199672/CO/124, arts 2–4 and annex, identifies the 2016 coordinated statutes and adds art 4 §1 point 16° (supplement for workers in end-of-career employment) with effect 1 January 2026. It is not a wholesale replacement and does not by itself repeal the reviewed provisions. Its text extraction was read; visual confirmation of this amendment and full subsequent amendment/binding history remain outstanding. The 2016 deposited text was independently visually checked at https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2016-009904.pdf. The original agreement's declared commencement is 1 October 2016, indefinite duration; a generally binding decree for registration 134501/CO/124 itself was not located. Do not confuse it with decrees for registrations 134503–134505 or the 1960 founding decision. The Gazette reproduction of RD 11 June 2018, NUMAC 2018201650, confirms subsequent amendment and extension of the framework CAO 95392/CO/124 and name changes (https://etaamb.openjustice.be/nl/koninklijk-besluit-van-11-juni-2018_n2018201650.html). That is not proof of continuation of 95393 or 95394.",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Verify each relevant CAO's current version and generally-binding status separately."
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Annex list is contextual for resolving PC124 training/premium source identifiers, not a direct employer reporting obligation. Original rejection is justified for operational retrieval, not deletion of source knowledge.",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Retain as restricted source-navigation context.",
+          "resolutionEvidence": [
+            "p-bf3a333f478ab3e670d1f455",
+            "p-d7fce8fa962995d157d515b6",
+            "p-de0686ceaa621cda1c48d079",
+            "p-76b3c22be7aa27aa9a3d613d",
+            "p-8c1fc1ba24df1527eab8839e",
+            "p-2a148a430f08209c8e442607",
+            "p-e53d50018896b94ece0d9a27",
+            "p-3adbf0d6f58c941ae1175b00"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf3a333f478ab3e670d1f455",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7fce8fa962995d157d515b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de0686ceaa621cda1c48d079",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b3c22be7aa27aa9a3d613d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c1fc1ba24df1527eab8839e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a148a430f08209c8e442607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e53d50018896b94ece0d9a27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3adbf0d6f58c941ae1175b00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current effective versions and successor chains of listed CAOs 95392, 95393, 95394 and 123031; generally binding declaration for 134501 itself and subsequent amendment/termination history; authentic status of 199672; visual verification of the 2026 amendment."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 non-blind review; legacy decisions visible. Exact archive passages read. Visually checked official 2016 bilingual PDF pp 2,4,8,9,14–16; 2026 amendment extracted text only. Source force and completeness remain bounded. No proposition edit, approval or promotion."
+    },
+    {
+      "propositionId": "lk-6f01be40-3fd2-43b2-96db-1c0e479338fe",
+      "inputSha256": "7239b705640475c56776769c6315a72ebd00e588915fcf0e9a037d5c08fd80fc",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Official bilingual PDF pages 14–16 visually confirm Article 19 §§1–4, not Article 18, and Article 20 §§5–6. The extracted index mislabels the Article 19 passages as 18; the record expressly corrects this in limitations. Preserve the verified printed article context rather than treating mechanical labels as substantive law.",
+          "evidenceIds": ["e1", "e4", "e6", "e7"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Printed article number verified; no semantic correction to the cited annual-report deadline.",
+          "resolutionEvidence": [
+            "p-a62d7939690b0942b74c087a",
+            "p-0bc241575d9fb22fe64f77c7",
+            "p-ae7f7f5f33cf77491354c470",
+            "p-4e760f84d31eee6fec111c8f",
+            "p-8712b4af1e41b5d595271098",
+            "p-2a148a430f08209c8e442607",
+            "p-e53d50018896b94ece0d9a27",
+            "p-3adbf0d6f58c941ae1175b00"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The Article 19 §4 approval reference to Article 20 §6 means unanimous decisions, verified directly. Article 19 §2 reserves matters expressly reserved by law or these statutes to PC124. The current record references the approval article but does not state its condition explicitly; it also omits the required contents of the internal rules (governance powers, daily management and internal auditor). If retained as a complete governance rule, make those distinct conditions and actors explicit.",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate annual report, general board authority, internal regulation content and unanimous approval, and director proxy rules."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Several distinct duties/powers and a director proxy permission are combined. The proxy is not a condition of the annual report.",
+          "evidenceIds": ["e1", "e2", "e3", "e6", "e7", "e8"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Archived CAO of 19 March 2026, 199672/CO/124, arts 2–4 and annex, identifies the 2016 coordinated statutes and adds art 4 §1 point 16° (supplement for workers in end-of-career employment) with effect 1 January 2026. It is not a wholesale replacement and does not by itself repeal the reviewed provisions. Its text extraction was read; visual confirmation of this amendment and full subsequent amendment/binding history remain outstanding. The 2016 deposited text was independently visually checked at https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2016-009904.pdf. The original agreement's declared commencement is 1 October 2016, indefinite duration; a generally binding decree for registration 134501/CO/124 itself was not located. Do not confuse it with decrees for registrations 134503–134505 or the 1960 founding decision.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep exact version and legal-force uncertainty until the binding and subsequent amendment history is verified."
+        },
+        {
+          "id": "f5",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Six-month annual reporting and board governance bind Constructiv's directors/board vis-à-vis PC124, not ordinary construction employers; they can matter as institutional context only.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Original rejection remains justified for direct employer compliance.",
+          "resolutionEvidence": [
+            "p-a62d7939690b0942b74c087a",
+            "p-0bc241575d9fb22fe64f77c7",
+            "p-ae7f7f5f33cf77491354c470",
+            "p-4e760f84d31eee6fec111c8f",
+            "p-8712b4af1e41b5d595271098",
+            "p-2a148a430f08209c8e442607",
+            "p-e53d50018896b94ece0d9a27",
+            "p-3adbf0d6f58c941ae1175b00"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a62d7939690b0942b74c087a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bc241575d9fb22fe64f77c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae7f7f5f33cf77491354c470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e760f84d31eee6fec111c8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8712b4af1e41b5d595271098",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a148a430f08209c8e442607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e53d50018896b94ece0d9a27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3adbf0d6f58c941ae1175b00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete current statutes including Article 19 §§3,5,6 and Article 20 governance conditions, generally binding decree for 134501 itself and subsequent amendment history; authentic status and visual verification of 199672."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 non-blind review; legacy decisions visible. Exact archive passages read. Visually checked official 2016 bilingual PDF pp 2,4,8,9,14–16; 2026 amendment extracted text only. Source force and completeness remain bounded. No proposition edit, approval or promotion."
+    },
+    {
+      "propositionId": "lk-aba498d3-c549-4a5c-9fc8-56987418936c",
+      "inputSha256": "8c2cf63d7a2011001206c17bdcd14e80da1af8589d1874d863d463432a179a9d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Archived Article 65 §2 of the coordinated annual-holiday laws, read in full, empowers the King to determine non-application of the specified annual contribution for employers liable to the construction subsistence fund when the fund contribution finances specified holiday-pay components, and in that case requires the fund to transfer amounts actually collected to the paying institution. It excludes specified assimilated days from the described funding basis. The current CAO statement is faithful but only a cross-reference; it does not establish a current contribution rate, exemption or employer payment mechanism on its own. The specific implementing decision and current rate history remain unread.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN",
+          "missingSource": "Applicable implementing royal decision under Article 65 §2, complete current contribution provisions and authentic binding decree for 2016 CAO."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Archived CAO of 19 March 2026, 199672/CO/124, arts 2–4 and annex, identifies the 2016 coordinated statutes and adds art 4 §1 point 16° (supplement for workers in end-of-career employment) with effect 1 January 2026. It is not a wholesale replacement and does not by itself repeal the reviewed provisions. Its text extraction was read; visual confirmation of this amendment and full subsequent amendment/binding history remain outstanding. The 2016 deposited text was independently visually checked at https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2016-009904.pdf. The original agreement's declared commencement is 1 October 2016, indefinite duration; a generally binding decree for registration 134501/CO/124 itself was not located. Do not confuse it with decrees for registrations 134503–134505 or the 1960 founding decision.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Distinguish the existing statutory enabling rule from proof of the current implementation and rates."
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The immediate obligation is the fund's financing contribution, not a direct payment instruction to a construction employer. However Article 65 §2 expressly concerns employers liable to the construction fund, so there is indirect relevance to payroll and holiday-pay financing, beyond the original blanket irrelevance conclusion.",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Retain as indirect, non-executable statutory context; separate any future employer-facing rule from this one.",
+          "resolutionEvidence": [
+            "p-b748051207962f862a5d7edf",
+            "p-07bbb4237d6e59c0e094eba1",
+            "p-236b7dc551bd03967a8ef356",
+            "p-2a148a430f08209c8e442607",
+            "p-e53d50018896b94ece0d9a27",
+            "p-3adbf0d6f58c941ae1175b00"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b748051207962f862a5d7edf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07bbb4237d6e59c0e094eba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-236b7dc551bd03967a8ef356",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a148a430f08209c8e442607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e53d50018896b94ece0d9a27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3adbf0d6f58c941ae1175b00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Specific decision implementing coordinated annual-holiday laws Article 65 §2; current contribution provisions, rate changes and payment mechanics; generally binding decree for 134501 itself and subsequent amendments, authentic status and visual verification of 199672."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 non-blind review; legacy decisions visible. Exact archive passages read. Visually checked official 2016 bilingual PDF pp 2,4,8,9,14–16; 2026 amendment extracted text only. Source force and completeness remain bounded. No proposition edit, approval or promotion."
+    },
+    {
+      "propositionId": "lk-e9f947f6-be8b-4ffa-862c-ca024bb3f6f8",
+      "inputSha256": "adc76c8070bfd511533c7058fe71cb3541019ccf07c437151b6bd4f8918065a6",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Article 10 accurately covers institutions in Articles 7 §1, 8 and 9. Article 7 §1 permits PC124 by CAO to delegate specified administrative tasks to expressly designated bodies; Article 8 concerns recognised primary unemployment payment institutions paying supplementary benefits; Article 9 §1 concerns bodies created by signatory parties to pay the Article 4 §1 point 8 benefit, with recognition or withdrawal under §2. The record's example is accurate but actor context is incomplete. Read Article 9 and distinguish a specifically designated institution from any entity that merely pays a benefit.",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "resolution": "OPEN",
+          "missingSource": "Complete relevant Article 4 benefit categories, Article 7 §2 mandate conditions, current individual implementing CAOs and institutional designations."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Archived CAO of 19 March 2026, 199672/CO/124, arts 2–4 and annex, identifies the 2016 coordinated statutes and adds art 4 §1 point 16° (supplement for workers in end-of-career employment) with effect 1 January 2026. It is not a wholesale replacement and does not by itself repeal the reviewed provisions. Its text extraction was read; visual confirmation of this amendment and full subsequent amendment/binding history remain outstanding. The 2016 deposited text was independently visually checked at https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2016-009904.pdf. The original agreement's declared commencement is 1 October 2016, indefinite duration; a generally binding decree for registration 134501/CO/124 itself was not located. Do not confuse it with decrees for registrations 134503–134505 or the 1960 founding decision.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Verify any later amendment, applicable designating CAOs and binding status before a current institutional rule is approved."
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Liability for advances and accounting for their use are duties of the designated bodies to Constructiv, not the ordinary employer. They remain useful context for tracing payment responsibility and potential disputes over disbursement, without imposing an employer duty.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Original operational rejection is justified; preserve institutional payment context.",
+          "resolutionEvidence": [
+            "p-4fe161cb23f125011cd3ef8b",
+            "p-eaf5f49bd1f56fee7c7cc262",
+            "p-a099c09077e60a8f8d49db6b",
+            "p-3feef190a339c9627bbaf205",
+            "p-562b5fb13e36a170cb07beaa",
+            "p-2a148a430f08209c8e442607",
+            "p-e53d50018896b94ece0d9a27",
+            "p-3adbf0d6f58c941ae1175b00"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4fe161cb23f125011cd3ef8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaf5f49bd1f56fee7c7cc262",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a099c09077e60a8f8d49db6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3feef190a339c9627bbaf205",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-562b5fb13e36a170cb07beaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a148a430f08209c8e442607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e53d50018896b94ece0d9a27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3adbf0d6f58c941ae1175b00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full Article 4 benefit and Article 7 §2 mandate context; current implementing CAOs and actual designations; generally binding decree for 134501 itself and subsequent amendments; authentic status and visual verification of 199672."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent supplemental GPT-6.2 non-blind review; legacy decisions visible. Exact archive passages read. Visually checked official 2016 bilingual PDF pp 2,4,8,9,14–16; 2026 amendment extracted text only. Source force and completeness remain bounded. No proposition edit, approval or promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "OTHER",
+      "command": "Factory package 039, validate.proposition 040, bundle.context 043, claim 044 and corrected source.passages 045; official 2016 CAO visual checks and comparative public Gazette search",
+      "result": "PASS",
+      "detail": "Four expected proposition digests match current claimed records, 4 structural checks valid with zero diagnostics; first source request 041 rejected malformed passage identifier and was corrected in 045. Legal semantic results are bounded by listed unread sources."
+    }
+  ],
+  "notes": "Four independent semantic reviews; no edits or promotions."
+}

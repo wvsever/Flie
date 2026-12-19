@@ -1,0 +1,607 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c4d4dec00fbab84b0b6a36f6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-c4d4-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "670cca295e92276c4ad784e79f9d66b19d287b8e",
+  "startedAt": "2026-12-16T03:08:29Z",
+  "completedAt": "2026-12-16T03:11:29Z",
+  "assigned": [
+    "lk-23557173-22aa-4edc-8ba8-beabee751e3a",
+    "lk-411d3886-d4ab-45a5-bc74-5d36dfb578da",
+    "lk-4eac78d4-64d1-41ee-880e-2fa60ad670c1",
+    "lk-55b2605d-9165-45c5-96b7-71df0bd4735b",
+    "lk-6351995a-ab0d-4b34-8a00-6b88e519b929",
+    "lk-7605bd0f-5659-4b0e-b82f-d7fb9043cfb6",
+    "lk-9d07c3bb-55cf-41b4-9bb4-72ce0f4f6c87",
+    "lk-9d5ec1f3-35f4-48a3-8421-093d6c7f3b03",
+    "lk-a39828f4-af4d-49b4-be29-7108b916d043",
+    "lk-a9bd6b8b-4852-44ac-89a9-b67f2a4fc373"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-23557173-22aa-4edc-8ba8-beabee751e3a",
+      "inputSha256": "37be41a1cab0e0ec4e311565fe4ceb996c0cb56df20f760851dc000aa6ca2815",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Six separate definitions (contractor, public contract, works, work, supplies, services) sit in one record; 18-21 build on 17, but 16 (opdrachtnemer) is independent. Acceptable as a definitions record, but finer records would be easier to link.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Optionally keep 16 (contractor) separate from the contract-type definitions 17-21."
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'aanbesteder' (art. 2, 5) covers contracting authorities and contracting entities, and 17 expressly includes title 3 contracts by public undertakings and holders of special or exclusive rights; 'contracting authorities' is narrower. 18 c) also requires that the authority exerts a decisive influence on the type or design of the work, which the title shortens to 'meets the authority's requirements'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Use 'contracting authorities or entities (aanbesteders)' and add 'which exerts a decisive influence on the type or design of the work' to 18 c).",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f2081cdf2e5ddbb9cf15f7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93e1f944893d367cae889a6e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "37be41a1cab0e0ec4e311565fe4ceb996c0cb56df20f760851dc000aa6ca2815",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for and execute public works contracts defined by art. 2, 16-21 of the Act.",
+        "blind": true
+      },
+      "notes": "Definitions of art. 2, 16-21 match the archived Justel text (updated to 16 February 2026); only minor wording and grouping points."
+    },
+    {
+      "propositionId": "lk-411d3886-d4ab-45a5-bc74-5d36dfb578da",
+      "inputSha256": "c77837d03c40a564112852ee5eac63ffd85f770151e80a4b139849e9c147aeb8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 147 s.5, second paragraph (contracting entity, title 3, trigger: economically most advantageous tender) and art. 66 s.1, third paragraph (contracting authority, title 2, trigger: tender it intends to award) are distinct rules with a distinct actor and trigger and are independently amendable. The record places the title 2 rule under 'conditions' of the title 3 rule, which is false Boolean logic: the special-sector refusal does not depend on art. 66.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Split into (a) art. 147 s.5 for contracting entities in title 3 and (b) art. 66 s.1, third paragraph, for contracting authorities in title 2; in each, keep art. 7 as the referenced obligation (or link a separate art. 7 record) and remove the other title's rule from conditions.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Both rules are 'without prejudice to' a paragraph allowing tenders to be examined before suitability (art. 147 s.6; art. 66 s.2); this reservation is only in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Mention the reservation in each split record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa2f2eeb14707c2cfdf4961b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fcc3296e113f4628b9b407d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e90b112d89e78f450ebf412",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c77837d03c40a564112852ee5eac63ffd85f770151e80a4b139849e9c147aeb8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies tendering for public works in Belgium are the tenderers whose tenders are refused under arts. 66 and 147.",
+        "blind": true
+      },
+      "notes": "Wording of art. 147 s.5 and art. 66 s.1 is correctly read, but two rules for different actors are merged and the classic-sector rule is mislabelled as a condition."
+    },
+    {
+      "propositionId": "lk-4eac78d4-64d1-41ee-880e-2fa60ad670c1",
+      "inputSha256": "1b2ea95e11fd59aa3207388f7764bf9ff8a6bea604a74cb33e5c3913bbe51bbc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 57 contains two mechanisms: fixed/conditional parts (first paragraph, authority must show the need, bound only by fixed parts) and extension clauses (second paragraph, total term generally limited to four years). The action covers only conditional parts, yet the extension requirements are listed as its conditions and the four-year term limit as its timing, so the record suggests the four-year limit and the extension rules govern conditional parts. These are distinct triggers and independently amendable consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "proposedCorrection": "Split into (a) conditional parts: authority shows the need, bound only by fixed parts, execution of a conditional part on its decision notified per the initial documents, no change of general nature; (b) extension clauses: may be included from conclusion per the initial documents, total term generally limited to four years, no change of general nature. Keep the clear-wording requirement (third paragraph) in both.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'definition' does not fit a permission with conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use kind 'permission' (or the schema's nearest kind)."
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The text says a contract 'kan van bij de sluiting ... verlengingen omvatten'; 'extensions must be provided for from conclusion' is a reasonable reading but should be phrased as: extensions are possible only if included from conclusion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Rephrase as a permission limited to extensions included at conclusion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94fedc8845b0b4ffbf8cc5b8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1b2ea95e11fd59aa3207388f7764bf9ff8a6bea604a74cb33e5c3913bbe51bbc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies execute title 2 public works contracts with fixed and conditional parts or extension clauses.",
+        "blind": true
+      },
+      "notes": "Art. 57 text is correctly quoted; the record mixes the conditional-parts rule with the separate extension-clause rule and mislabels kind."
+    },
+    {
+      "propositionId": "lk-55b2605d-9165-45c5-96b7-71df0bd4735b",
+      "inputSha256": "c60453d812d2527512346c4abed3aa6858ec47a8088423ec904f5d9b020f0f7e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The record combines art. 136 (contracting entity, title 3: states in contract documents) with art. 56 (contracting authority, title 2: states in the contract notice, and without a statement no variants or options are allowed), listing the title 2 rule as a 'condition' of the title 3 rule. It also bundles independently amendable rules: the entity's statement and minimum requirements, the tenderer's right to free variants/options below EU thresholds, the base-tender requirement for options, and the entity's freedom never to order an option (put under timing).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e7", "e8"],
+          "proposedCorrection": "Split by title (art. 136 and art. 56) and, within each, at least separate (a) the free-variants/free-options permission below EU thresholds for tenderers, (b) the rule that options need a base tender, and (c) the authority/entity's freedom not to order an option (as a permission, not timing).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'exception' and actor 'a tenderer ... and the contracting entity' mix two actors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "One actor per split record with a matching kind."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-783b4a8e8adaef0e499da8c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9abcd22fc5d0bfd4073946e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c60453d812d2527512346c4abed3aa6858ec47a8088423ec904f5d9b020f0f7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies tender variants and options in public works procedures under titles 2 and 3.",
+        "blind": true
+      },
+      "notes": "Art. 136 and art. 56 are correctly read; the record merges several rules and the classic-sector counterpart."
+    },
+    {
+      "propositionId": "lk-6351995a-ab0d-4b34-8a00-6b88e519b929",
+      "inputSha256": "74f482cdad517615712e1f618e382a9dceaaa673895a94ac0ab0aba5e7451c87",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The condition 'where the entity is a contracting authority, the exclusion grounds of arts. 67 to 69 are part of the rules' comes from art. 151 s.1, second paragraph, which governs the content of the entity's exclusion rules. It is not a condition of the tenderer's duty to submit the ESPD under art. 151 s.3, second paragraph; listing it as a prerequisite misstates the rule's logic and bundles a separate rule with a different actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e1"],
+          "proposedCorrection": "Remove the art. 151 s.1 condition (record it separately if needed) and keep only the threshold condition and the King's power for below-threshold cases.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The title 2 entry-into-force date of art. 73 s.2 belongs to a classic-sector ESPD record; in this title 3 record it may suggest that the title 3 threshold condition also applies in title 2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Move the title 2 date to limitations or to an art. 73 record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac4296f2065c28338a35f51c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eac3e0abf51e19952f2bf60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cb1d444b2024f1a1dd3399f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-320054ca94981f49b0e442ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5f373e33eabc4f9caef8d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "74f482cdad517615712e1f618e382a9dceaaa673895a94ac0ab0aba5e7451c87",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies tendering for special-sector public works at or above EU thresholds submit the ESPD.",
+        "blind": true
+      },
+      "notes": "ESPD obligation, exception for art. 124 s.1 cases and 18 April 2018 date are correct (RD 18 June 2017 art. 130 as amended by RD 15 April 2018); an unrelated exclusion-ground rule is listed as a condition."
+    },
+    {
+      "propositionId": "lk-7605bd0f-5659-4b0e-b82f-d7fb9043cfb6",
+      "inputSha256": "4c5fb1d791b96aff6d5cb8208e255c4446a3fc5b02a3ea01480d37b607f94621",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 70 s.1 gives the candidate a right to prove corrective measures; s.2 (inserted 2022) imposes on the candidate a duty to state on its own initiative at the start whether it took measures for art. 67 grounds, with the authority stating in the documents that s.2 applies; s.3 (inserted 2022) imposes on the authority a duty to offer the opportunity during the procedure for art. 69 grounds, with a derogation by the documents. These are distinct actors, triggers and independently amended rules, and the s.2/s.3 duties are listed as 'conditions' of the s.1 right, which they are not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) s.1 right and assessment (including the bar during a court-ordered exclusion), (b) s.2 candidate's own-initiative reporting for art. 67 grounds, (c) s.3 authority's duty to offer the opportunity for art. 69 grounds with the documents derogation.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "S.3 also applies where the candidate did not refer to corrective measures in its ESPD, and its first paragraph applies again where the candidate cannot determine from art. 69 and the documents whether the ground may apply; both are omitted. 'Where the contract documents say so' for s.2 reads the authority's duty to announce s.2 as a precondition; the text states both as duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Add the two s.3 clauses and phrase s.2 as: the candidate states it; the authority announces in the documents that s.2 applies."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05ef94cff7628ce3e4929b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4c5fb1d791b96aff6d5cb8208e255c4446a3fc5b02a3ea01480d37b607f94621",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies facing exclusion grounds in Belgian public tenders can invoke corrective measures under art. 70.",
+        "blind": true
+      },
+      "notes": "Art. 70 (as amended by the Act of 18 May 2022, in force 31 May 2022) is correctly read; the right and two separate procedural duties of different actors are merged."
+    },
+    {
+      "propositionId": "lk-9d07c3bb-55cf-41b4-9bb4-72ce0f4f6c87",
+      "inputSha256": "e0e5e9b7bf209b340aeb6b3018e1c27fabfbec7b26aa1c7951a7e5f91d38cd75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The general commencement of titles 2 and 3 and the staged commencement of art. 14 s.1, first paragraph, are separately amendable (as the 2018 amendment shows); accepted as one commencement record but could be split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e10", "e12"],
+          "proposedCorrection": "Optionally separate the art. 14 s.1 staged dates."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 193 itself entered into force on publication (14 July 2016) and arts. 185, 189 and 191 on the tenth day after publication (24 July 2016); the RDs bring into force 'the articles not yet in force' for title 2/3 contracts, which includes general provisions, not only titles 2 and 3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e10", "e14"],
+          "proposedCorrection": "Mention the art. 193, 1 and 2 exceptions and phrase the 30 June 2017 date as applying to the remaining articles for contracts under titles 2 and 3."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12950f4a755d443510aa050f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab9f4fc0af9f049ca57ecc3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34c1d3757b362750497f329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5f373e33eabc4f9caef8d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4e6d6f301ab76dd56e99048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-320054ca94981f49b0e442ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e0e5e9b7bf209b340aeb6b3018e1c27fabfbec7b26aa1c7951a7e5f91d38cd75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical commencement dates of the Act that governs public works tenders by construction companies.",
+        "blind": true
+      },
+      "notes": "Dates confirmed against art. 193, RD 18 April 2017 arts. 131-132 and RD 18 June 2017 arts. 129-130 as amended by RD 15 April 2018; the 2018 amendment is correctly handled."
+    },
+    {
+      "propositionId": "lk-9d5ec1f3-35f4-48a3-8421-093d6c7f3b03",
+      "inputSha256": "43928bea7a394e501486c207f43f7ef085c2a008e6635d8c3b76aac1d45cd597",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Art. 135 holds two mechanisms: fixed/conditional parts (first paragraph) and extension clauses (second paragraph, total term generally limited to eight years). The action covers only conditional parts, but the eight-year limit is recorded as its timing and the extension requirement as its condition, suggesting they govern conditional parts. Distinct trigger and independently amendable consequence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split into (a) conditional parts for contracting entities (no need-showing requirement, unlike art. 57) and (b) extension clauses with the general eight-year limit; keep the clear-wording requirement in both.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'definition' does not fit a permission.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use kind 'permission' (or the schema's nearest kind)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b240f044288134b19f3fa1c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "43928bea7a394e501486c207f43f7ef085c2a008e6635d8c3b76aac1d45cd597",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies execute title 3 public works contracts with conditional parts or extension clauses.",
+        "blind": true
+      },
+      "notes": "Art. 135 is correctly quoted; conditional parts and extension clauses are merged as in the title 2 counterpart."
+    },
+    {
+      "propositionId": "lk-a39828f4-af4d-49b4-be29-7108b916d043",
+      "inputSha256": "64fa224e161674613924627959ed37d1a33900180ab8266f4e19353b82805682",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The last sentence of the third paragraph (inserted 2022) is omitted: the authority may exclude before the competent authority's decision if all conditions, including the three-year calculation, are met.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add that sentence to timing."
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'exception' fits poorly a permission of the contracting authority; the title-3 route (art. 151 s.1) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use kind 'permission' and note that art. 151 s.1 lets title 3 entities use these grounds (mandatorily where the entity is a contracting authority)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2bad6f675c139df59307d7e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "64fa224e161674613924627959ed37d1a33900180ab8266f4e19353b82805682",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies tendering for Belgian public works can be excluded on the art. 69 grounds, including breaches of social and labour law.",
+        "blind": true
+      },
+      "notes": "Art. 69 grounds 1-9, the three-year periods (as amended by the Act of 18 May 2022) and the management-member exception match the archived text; alternative grounds of one permission are acceptably kept together."
+    },
+    {
+      "propositionId": "lk-a9bd6b8b-4852-44ac-89a9-b67f2a4fc373",
+      "inputSha256": "b470c26ee89b786baa21c18b623b9c0d28dd4cec0e6246cf9892fdd64938b044",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 9 (defendant's duty to disclose evidence on request, with proportionality and trade-secret safeguards) and art. 10 (claimant's burden of proof, presumptions of defectiveness and causation, the court's presumption in complex cases and rebuttal) are distinct rules with different actors and consequences; the record presents the whole of art. 10 as 'conditions' of the disclosure obligation, which is false Boolean logic.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e9", "e13"],
+          "proposedCorrection": "Split into (a) art. 9(1),(3)-(6) disclosure by the defendant and (b) art. 10 burden of proof and presumptions (possibly (b1) art. 10(1)-(3), (b2) art. 10(4), with art. 10(5) rebuttal in both). Keep art. 10(2)(a) as the link to the disclosure record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Art. 2(1) limits the directive to products placed on the market or put into service after 9 December 2026, and art. 21 keeps Directive 85/374/EEC applicable to products placed on the market before that date. The record has empty timing and mentions only the transposition deadline, so it could be read as covering damage from products already in use, which remain under the old regime (Civil Code Book 6, arts. 6.41-6.53).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: applies only to products placed on the market or put into service after 9 December 2026 (art. 2(1)); earlier products stay under Directive 85/374/EEC and its Belgian transposition (art. 21). Cite those passages.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The claim that evidence includes documents the defendant must create ex novo comes from recital 42, not the operative text, but is listed as a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the recital 42 point to limitations as interpretive context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d591b4c49667cc6cd7950339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ca09e490bf8b98fc3470fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ec2c6943de8f28fad51c02b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d39cc9d5e81be601ff9c9f6f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["belgian-product-liability-transposition-2024-2853"],
+      "attestation": {
+        "propositionSha256": "b470c26ee89b786baa21c18b623b9c0d28dd4cec0e6246cf9892fdd64938b044",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "The directive binds member states; whether and how Belgium transposed arts. 9-10 and when a construction company is a liable economic operator were not verifiable.",
+        "blind": true
+      },
+      "notes": "Arts. 9 and 10 are correctly read, but disclosure and burden-of-proof rules are merged and the directive's temporal scope (art. 2(1), art. 21) is missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

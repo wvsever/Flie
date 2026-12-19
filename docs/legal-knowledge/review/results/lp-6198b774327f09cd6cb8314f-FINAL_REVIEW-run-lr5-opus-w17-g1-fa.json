@@ -1,0 +1,696 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6198b774327f09cd6cb8314f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-g1-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "656feb3eba48b5546f374bf5d069892d0924e634",
+  "startedAt": "2026-12-16T15:49:02Z",
+  "completedAt": "2026-12-16T15:51:07Z",
+  "assigned": [
+    "lk-0b160003-b110-4e16-8016-000000004eea",
+    "lk-0b160003-b110-4e16-8016-000000004f51",
+    "lk-0b160003-b110-4e16-8016-00000000526f",
+    "lk-0b160003-b110-4e16-8016-00000000529d",
+    "lk-0b160003-b110-4e16-8016-0000000052ea",
+    "lk-0b160003-b110-4e16-8016-000000005346",
+    "lk-0caf2eab-46d3-4e71-bff6-b34cd0dce7bb",
+    "lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502",
+    "lk-101b714a-cc72-4ae3-836a-5bd982212da1",
+    "lk-5c36ca44-d80c-413f-8f4a-8fd254859768",
+    "lk-ceac734f-80e0-4a0c-9630-9d0556d02e9f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000004eea",
+      "inputSha256": "f6248a48cf7b7eec44cfed61e105e8a015197a6c051b942b2e82275c6e169255",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the remediation goals of arts. 10 and 21 'differ again' from the reference values, but art. 10, § 1 (version 1478420, from 15 April 2024) makes the reference values (richtwaarden) the aim of remediation of new contamination; only the fallback goals of art. 10, §§ 2 to 5 and the risk-based goal of art. 21 differ.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say that art. 10, § 1 aims remediation of new contamination at the reference values, with fallback goals in art. 10, §§ 2 to 5, while art. 21 sets a risk-based goal for historical contamination.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c755b3cabfb0f7fb15bca131",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f432ce9c7e03aed3e51b577d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa7ae2b45e6e0cc3b482b6af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f6248a48cf7b7eec44cfed61e105e8a015197a6c051b942b2e82275c6e169255",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 3, § 2 states a policy aim and a power of the Flemish Government; it places no duty on a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 3 version 1540452 (from 23 March 2026) read in full; no future version archived. Quote and modality correct."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000004f51",
+      "inputSha256": "38ac39774a7886655406d02691ee6812a2ebafd7862df6bc2d3e07020f27808b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c46604dca28804611dffb53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b9b65585d070c2bbaa8c60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6948cb17a7411ef3dba1ca7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3f76654d80e3e21b8a91333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8": "0076c77e7b0803ea7b0497ac12b314dfe3ffb9b9edf0e163f5c2a24562883b3f",
+        "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3": "a9a272ad317f8196ef64db3bf2b24a7b95d697d0175dc754397097797979d7a0",
+        "lk-95361508-c4d5-4fef-b39f-4655f36c9f81": "8145e00eaec5cd3d4d7c658fae8c8a659766866cd3d547b5480b26e69840eda7",
+        "lk-da6c82f9-9a21-4419-bb85-14a427d6982b": "a3a0f22dbd5f1e6cce31b4018dbd90345f6cd5dbc6585cf9f0f5ace7e178dea2"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "38ac39774a7886655406d02691ee6812a2ebafd7862df6bc2d3e07020f27808b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that causes a soil damage incident on a site it operates or uses can be the person treating it under arts. 74 to 82, so the disapplication of art. 9, §§ 2 and 4 bears on it.",
+        "blind": true
+      },
+      "notes": "Art. 9 (version 1540453), art. 74 (1329960) and art. 2, 26° (1505113) read; no future versions of arts. 9 or 74 archived (art. 11 has a 3000-01-01 placeholder future version, outside this record). Section VI of chapter VI covers arts. 74 to 82. Exception and conditions correct."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-00000000526f",
+      "inputSha256": "7607c0722be8ea7b11eacc2d077e4d2d28381f16dd57cdfb0b43b8aa5fd60faf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/3",
+          "explanation": "The open-clause examples omit art. 174sexies (version 1505178, from 22 June 2024), which makes the Fund of art. 82bis, 2° controller for heating-oil-tank dossiers; the list is stated as non-exhaustive, so this is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 174sexies (the Fund of art. 82bis, 2°) to the examples of other express provisions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41d3e33e8faad16a3d971093",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-486b62f5fbd3a4617881197f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97e356c581d8b16eb736c282",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3e0cb660bbb4244bdd9bebc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86b8a28778da001d4911a19b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de2b2da54b7d7727b9a87ee1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be7638ee59ce44ecbdb628",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-951d4e895821464fccfa67ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0fb903629bfe6b446f64a6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0f48091c372d35699b337af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65932e48a1ab600a0e08cd65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6c60fe1277c1710464181b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e259364e287a571dcfece9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a193f828e9cfdf7050d7f61b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2924b6e6da268967d428cf9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7607c0722be8ea7b11eacc2d077e4d2d28381f16dd57cdfb0b43b8aa5fd60faf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule allocates GDPR controller roles to OVAM and the Flemish Government; a construction company is only a data subject or supplier of data here.",
+        "blind": true
+      },
+      "notes": "Arts. 174bis to 174septies read in their current versions (2024-06-22 and 2026-08-20); no future versions archived."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-00000000529d",
+      "inputSha256": "f8bf47eb7a2fc27518a1759dcf803546f1b8cc8d2ee64326f4688d1662ee2d2d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-82808c1b0ccd3fe2dce39cff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be7638ee59ce44ecbdb628",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-951d4e895821464fccfa67ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1af062c4eecd6482b8862f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41d3e33e8faad16a3d971093",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-486b62f5fbd3a4617881197f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc73c9266de8d92c73dd1553",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c870695c216e9a8f05b3be6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040af99ade28440742236ad6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f8bf47eb7a2fc27518a1759dcf803546f1b8cc8d2ee64326f4688d1662ee2d2d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The retention ceiling binds the controllers of art. 174bis, § 2 (OVAM, Flemish Government), not a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 174bis, §§ 1, 2 and 7 (version 1548632) and art. 5, § 1 read; maximum periods and land-register derogation correctly stated. The list of other controllers omits art. 174sexies (Fund), immaterial."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-0000000052ea",
+      "inputSha256": "c9badf0608c872595c852f7440379195b2b5b669ea5302013c380da9462c7d13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b93c3cc6b6d29eba36901813",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0f48091c372d35699b337af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65932e48a1ab600a0e08cd65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be7638ee59ce44ecbdb628",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-951d4e895821464fccfa67ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0fb903629bfe6b446f64a6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e2132b40a68232cb568bd73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c9badf0608c872595c852f7440379195b2b5b669ea5302013c380da9462c7d13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule binds soil remediation experts, not a construction company as such.",
+        "blind": true
+      },
+      "notes": "Art. 174quater (version 1548634, from 20 August 2026) read in full; permissive ceiling, scope and purposes correct."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000005346",
+      "inputSha256": "6afba444fefef3b7194af7bc10c9390cf4bb511af6a1f30e48039160ddcca2ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7ed922426d4d04a81d6debc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e259364e287a571dcfece9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a193f828e9cfdf7050d7f61b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0f48091c372d35699b337af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65932e48a1ab600a0e08cd65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6c60fe1277c1710464181b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ca84fe42616c596dca1566",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738fe7806669ccfa14b8fc23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6afba444fefef3b7194af7bc10c9390cf4bb511af6a1f30e48039160ddcca2ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule binds soil management organisations and similar recognised facilities, not construction companies that only use soil materials.",
+        "blind": true
+      },
+      "notes": "Art. 174quinquies (1548635), art. 138 (1540454) and art. 139 read; title III, chapter XIII, section II holds only art. 138, which the record discloses."
+    },
+    {
+      "propositionId": "lk-0caf2eab-46d3-4e71-bff6-b34cd0dce7bb",
+      "inputSha256": "07518789de861d6efcc05afdd00b8a95d71ccda0cbfb89034f7a42291e5c97b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9c7daf7a5710d6d64bb7bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4ae794f5db6c5d9d931cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22d069a8d846f4560aca6038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c46604dca28804611dffb53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62457d9634bc24cb84cc34b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government designations of water beds under Soil Decree art. 124, § 1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "07518789de861d6efcc05afdd00b8a95d71ccda0cbfb89034f7a42291e5c97b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty rests on the water-bed manager (normally the waterway authority), not on a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 124 (1083103), art. 125, art. 2, 40° (1505113) and VLAREBO art. 153 (1106210, 30-day report) read; no future version of art. 124 archived."
+    },
+    {
+      "propositionId": "lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502",
+      "inputSha256": "66dc01e7532726e6e291b400206a6a38b0698b582440c9f8e33a9964b370eaf6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/0",
+          "explanation": "The DEPENDS_ON edge (and the cross-reference in limitations[2]) targets lk-2343e65a, which now has lifecycle SPLIT with successors lk-3822e406 (expert's split and OVAM's decision, art. 27, § 1, first and second sentences) and lk-71fc7c4a (appeal under arts. 153 to 155). The prerequisite of art. 27, § 2 is OVAM's decision on the split, which is lk-3822e406; the appeal is not a prerequisite. A dependency on a retired compound record, whose digest would be bound by a PASS, does not link the actual current prerequisite (DEPENDENCY_COMPLETENESS) and points users to a record that also carries the appeal rule that the archived future version of art. 27 removes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Retarget the DEPENDS_ON relationship from lk-2343e65a-b31d-4681-ba68-d53355eeef30 to lk-3822e406-7c93-48de-b95e-4255060ffcd3 (current digest 05608340bbaba492fa511fe6031dd99479a9907d7cb52e0f481bd99c79e7258a), keep evidence e3, and change limitations[2] to name lk-3822e406 for the split and OVAM's decision and lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06 for the appeal; no DEPENDS_ON to lk-71fc7c4a is needed.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcb362d4612071d6ae150623",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bacf8683910d5749eca62bf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d39862839ecea9f602fc9987",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2343e65a-b31d-4681-ba68-d53355eeef30": "33be68f57c2bdb0fcdf33ef83bfa7f77f49d0c70ea93496f66333c526c5c7d6f"
+      },
+      "unreadSources": [
+        "Amending decree behind the archived future version 1429113 of art. 27 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "66dc01e7532726e6e291b400206a6a38b0698b582440c9f8e33a9964b370eaf6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Whether a construction company that operates or uses contaminated land faces the new or the historical regime for mixed contamination follows from this rule.",
+        "blind": true
+      },
+      "notes": "Art. 27 current version 1248593 (2015-01-01 to placeholder 2999-12-31) and future version 1429113 (placeholder start 3000-01-01, unknown commencement) both read: § 2 is identical in both; the future version only drops the appeal sentence of § 1, as the record says. Substance of § 2 (equality to historical, larger part after 28 October 1995 to new) is correct. Only the stale dependency edge blocks."
+    },
+    {
+      "propositionId": "lk-101b714a-cc72-4ae3-836a-5bd982212da1",
+      "inputSha256": "462ec2c20a0b63c7a7d2422e28e69deecc75c3c2c7a938a9c6976685a26faa66",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "462ec2c20a0b63c7a7d2422e28e69deecc75c3c2c7a938a9c6976685a26faa66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company designated as person liable for remediation, or refused exemption, can appeal to the Flemish Government and the review standard determines what it can contest.",
+        "blind": true
+      },
+      "notes": "Art. 155 (1548630), art. 154 (1548629) and art. 153 (1124492) current versions read; future versions 1429133 to 1429135 (placeholder 3000-01-01) show only '...', correctly recorded as unknown commencement."
+    },
+    {
+      "propositionId": "lk-5c36ca44-d80c-413f-8f4a-8fd254859768",
+      "inputSha256": "55331f7868b29b3ce1f2c1a27dbc3fbac02ffc6d54436b28a36ef45f541de676",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-57b7c3e74700a3ce3dc6c76c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac023e6425904203235d8f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69ce5045289f876e7699f356",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80d129330c5a1eba447b446",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e1e67f8a595e9e6ed4652cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94e5b10442cf446831f0690",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c755b3cabfb0f7fb15bca131",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-158ffac758f2021ea0457270",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fdb0fe928b1eb219d2a4d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5e8ab9f5bd6ce124bed1b2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1": "ff9f49a6f19f69fd30a10773b2e76cbdcce823dfb5335176b6cce602284a2c7f"
+      },
+      "unreadSources": [
+        "DABM annex II (decree of 5 April 1995) and Flemish Government rules on project-MER content"
+      ],
+      "attestation": {
+        "propositionSha256": "55331f7868b29b3ce1f2c1a27dbc3fbac02ffc6d54436b28a36ef45f541de676",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company undertaking soil remediation as part of a development can be the person drawing up the soil remediation project that needs a project-MER.",
+        "blind": true
+      },
+      "notes": "Art. 47ter (1514081), art. 47bis (1535204) and DABM art. 4.4.5 (consolidated 'vanaf 2025-12-01') read; the DABM amendment decree of 10 July 2026 does not amend art. 4.4.5. DABM annex II not read and stated as unknown."
+    },
+    {
+      "propositionId": "lk-ceac734f-80e0-4a0c-9630-9d0556d02e9f",
+      "inputSha256": "69cd46c033096f85e37905262bab99ce6fa4bfc6dfc4311b898ad281cd2a0a42",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-57b7c3e74700a3ce3dc6c76c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac023e6425904203235d8f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69ce5045289f876e7699f356",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80d129330c5a1eba447b446",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e1e67f8a595e9e6ed4652cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94e5b10442cf446831f0690",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c755b3cabfb0f7fb15bca131",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1": "ff9f49a6f19f69fd30a10773b2e76cbdcce823dfb5335176b6cce602284a2c7f"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "69cd46c033096f85e37905262bab99ce6fa4bfc6dfc4311b898ad281cd2a0a42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company undertaking soil remediation may use the optional advice request before notifying its project.",
+        "blind": true
+      },
+      "notes": "Art. 47ter, § 2 (1514081) and art. 47bis, § 3 (1535204) read; optional modality and the art. 47ter, § 1 trigger correct; the OVAM consultation step belongs to the same procedure and does not need a separate record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.5,
+      "detail": "run once by the orchestrator at 656feb3eba48b5546f374bf5d069892d0924e634 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.5,
+      "detail": "run once by the orchestrator at 656feb3eba48b5546f374bf5d069892d0924e634 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c1fc9b76-17f2-4979-b969-6c134df986a0",
   "kind": "obligation",
   "title": "REACH Annex XVII entry 82: site-specific PFAS foam management plan",
@@ -35,6 +35,76 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het beheerplan wordt jaarlijks herzien en wordt ten minste 15 jaar ter beschikking gehouden voor inspectie, op verzoek, door de bevoegde autoriteiten."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-b196152b124e0262551535e7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bijzonderheden over de gebruiksomstandigheden en de volumes van het blusschuim op de locatie, waarbij wordt gedocumenteerd hoe aan de voorwaarden van punt b) is voldaan;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-b196152b124e0262551535e7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "informatie over de inzameling en de passende behandeling overeenkomstig punt c);"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-b196152b124e0262551535e7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bijzonderheden over het soort reiniging, de reinigingsmethoden en het onderhoud van de apparatuur;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-b196152b124e0262551535e7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "plannen die moeten worden uitgevoerd in geval van accidentele lekkage/lozing van blusschuim, in voorkomend geval met inbegrip van de documentatie van de follow-upmaatregelen;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-b196152b124e0262551535e7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een strategie voor de vervanging van PFAS-houdend blusschuim door fluorvrij blusschuim."
+    },
+    {
+      "id": "e9",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-b196152b124e0262551535e7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "beperkt de emissies naar de milieucompartimenten en de rechtstreekse en onrechtstreekse blootstelling van de mens aan blusschuim tot het laagste technisch en praktisch haalbare niveau;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-b196152b124e0262551535e7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zorgt ervoor dat voorraden niet-gebruikt blusschuim evenals PFAS-houdend afval, met inbegrip van afvalwater, afkomstig van het gebruik van blusschuim, voor zover dat technisch en praktisch mogelijk is, gescheiden worden ingezameld en worden verwerkt met het oog op een passende behandeling op zodanige wijze dat de aanwezige hoeveelheid PFAS wordt vernietigd of onomkeerbaar wordt omgezet;"
     }
   ],
   "actor": {
@@ -42,12 +112,12 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Create a site-specific PFAS firefighting foam management plan.",
-    "evidenceIds": ["e2"]
+    "text": "Create a site-specific PFAS foam management plan covering site use conditions and volumes and evidence of minimised emissions/exposure, collection and treatment, equipment cleaning and maintenance, accidental leak/spill response including follow-up documentation where relevant, and a substitution strategy for fluorine-free foam.",
+    "evidenceIds": ["e2", "e4", "e5", "e6", "e7", "e8", "e9", "e10"]
   },
   "conditions": [
     {
-      "text": "Covered use as described in point 7, sum at least 1 mg/L.",
+      "text": "Use within paragraph 7: use pursuant to paragraph 1 and paragraph 6(c), with aggregate PFAS concentration at least 1 mg/L.",
       "evidenceIds": ["e1"]
     }
   ],
@@ -64,17 +134,8 @@
   ],
   "quantities": [],
   "limitations": [
-    "Entry 82 point 7(d), not a universal obligation for every portable extinguisher. Resolve the scope and full plan contents in subpoints i–v, including replacement strategy. See https://eur-lex.europa.eu/eli/reg/2025/1988/oj.",
+    "Entry 82 paragraph 7(d)(i)–(v). Do not extend paragraph 7 automatically to portable extinguishers under paragraph 6(b); distinguish the separate paragraph 9 user labelling duty. Verify paragraph 2 exclusions, paragraph 3 aggregate calculation, paragraph 4 residual contamination derogation and full use scenario. Plan is not permission to use restricted foam.",
     "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "11e44e84332f2f928d185c1896778b73eae17cdc7955750e99e5bd8d692c9cfd",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex XVII entry 82 was read in full; from 23 October 2026 a user of PFAS firefighting foam under points 1 and 6(c) must keep a site-specific management plan, review it yearly and keep it 15 years for inspection. It applies to a company that holds PFAS foam at its premises or sites; whether portable extinguishers are covered is left open, as the proposition itself says."
-  }
+  "review": null
 }

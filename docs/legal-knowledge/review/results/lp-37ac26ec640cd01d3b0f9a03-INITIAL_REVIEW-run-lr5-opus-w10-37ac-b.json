@@ -1,0 +1,876 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-37ac26ec640cd01d3b0f9a03",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-37ac-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "670cca295e92276c4ad784e79f9d66b19d287b8e",
+  "startedAt": "2026-12-16T03:08:28Z",
+  "completedAt": "2026-12-16T03:11:53Z",
+  "assigned": [
+    "lk-afb3d2b8-af9f-4999-b641-c770ad23b1e4",
+    "lk-ba84c5a5-395e-476f-94b1-af3f48ea459e",
+    "lk-c23b6f79-dd90-4c3d-972d-6ee23c450fae",
+    "lk-ccf8efdf-6448-45cc-bf90-e29fc3fd436b",
+    "lk-d6a72485-8e76-48fb-9e1d-f4da92a61d07",
+    "lk-e0904a91-7b6c-4027-b321-0b7dd601d5ca",
+    "lk-e0d7d39f-078d-457f-ad0b-6feefbd2a561",
+    "lk-e88d9151-760b-42ed-b9a7-e920d6fd85a1",
+    "lk-e99bbc5f-3b0e-4d4b-a52d-145580f4c68e",
+    "lk-fc09a5e5-51d0-4c05-9e08-074c41fc56d2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-afb3d2b8-af9f-4999-b641-c770ad23b1e4",
+      "inputSha256": "d303ce76930bb71d63271665f9d450668dbf8e5c5bb38b76e608d00a76247752",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins four independently amendable paragraphs of art. 76 with different triggers and consequences: § 2 (only non-substantial irregularities: no nullity, all procedures), § 3 (open and restricted procedures and final tenders: mandatory nullity), § 4 (negotiated procedures at or above the EU threshold, non-final tenders: nullity unless the documents allow regularisation, mandatory offer to regularise cumulated non-substantial irregularities before negotiation) and § 5 (negotiated procedures below the threshold: the authority chooses nullity or regularisation). The actor, trigger (procedure type and value) and consequence differ per paragraph.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e7", "e8"],
+          "proposedCorrection": "Split into successors per paragraph: (a) § 2 no nullity for non-substantial irregularities that even cumulated have no § 1 effect; (b) § 3 mandatory nullity in open/restricted procedures and for final tenders, including cumulated non-substantial irregularities; (c) § 4 above-threshold negotiated procedures; (d) § 5 below-threshold negotiated procedures; each citing the operative consolidated art. 76 text first and the Report only as explanation, with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Condition 1 states generally that several non-substantial irregularities with § 1 effects can lead to nullity. Under § 4, second paragraph, the authority must first give the tenderer the opportunity to regularise them before negotiations, and under § 5 it chooses between nullity and regularisation; § 4 also lets the documents exclude regularisation of named substantial irregularities, and §§ 4 and 5 are without prejudice to art. 39 § 7, second paragraph, of the Act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "State the cumulated non-substantial rule per procedure in the split successors and add the documents' power to exclude regularisation and the art. 39 § 7 reservation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4 of the decree limits its scope to contracts under Title 2 of the Act of 17 June 2016 and, by art. 4 § 3, applies only arts. 6, 7 and 124 to low-value contracts (art. 92 of the Act); name that exclusion in the limitations so a small construction company does not read the rule as applying to every public order.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the art. 4 § 3 low-value exclusion to the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12b6f076c39e9cb75d3d7417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e55f12792d9673e25aef12d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8c548ebb2ecea4f8ac8f918",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39fab8c863741911d26d0860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c79161827f26a740f56e4511",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a96a09939909dcc51e95bd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924dd746ab6c91f71724e7f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e020e9246d73532d5aa7a5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdf16eb5138a13f1a6b9b87a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43a3f1a50a59e506f191d8ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d303ce76930bb71d63271665f9d450668dbf8e5c5bb38b76e608d00a76247752",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as tenderer for a public contract in the classic sectors awarded under the royal decree of 18 April 2017 (art. 4 scope, not low-value contracts), checked against the archived consolidated text.",
+        "blind": true
+      },
+      "notes": "Content largely matches art. 76 (consolidated, no amendment marker), but the record is a composite of four procedure-specific rules; split."
+    },
+    {
+      "propositionId": "lk-ba84c5a5-395e-476f-94b1-af3f48ea459e",
+      "inputSha256": "9dd8c178b5a2c77260dc145a2323041c740bbaa85627726c4bd25f76fbf6164a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The trigger is only the authority's own finding of an abnormal price. For works contracts in open or restricted procedures, art. 36 § 4 makes the interrogation mandatory for every tender at least 15 % below the corrected average (price-only award, or price at least 50 % of the weighting); this is the trigger most relevant to a construction tenderer and is only mentioned as context in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation pointing to art. 36 § 4 as a further mandatory trigger for works, or link a separate proposition for it.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4 of the decree limits its scope to contracts under Title 2 of the Act of 17 June 2016 and, by art. 4 § 3, applies only arts. 6, 7 and 124 to low-value contracts (art. 92 of the Act); name that exclusion in the limitations so a small construction company does not read the rule as applying to every public order.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Add the art. 4 § 3 low-value exclusion to the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1fd32dd4fc0e234a7335fedf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a24c18fa7385dedfed53476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09a6a6b0461c84ae4c73a773",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c2f586908b881f0bf2c4cd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f00357eef8c3a12f286811fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da358b1d98c4f1b5676e02df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2739fe79039ae3954330dc69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-849456f3a559f90c6c222c76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9dd8c178b5a2c77260dc145a2323041c740bbaa85627726c4bd25f76fbf6164a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as tenderer for a public contract in the classic sectors awarded under the royal decree of 18 April 2017 (art. 4 scope, not low-value contracts), checked against the archived consolidated text.",
+        "blind": true
+      },
+      "notes": "Art. 36 §§ 1, 2 and 6 checked in the 2017 Gazette text and the consolidated text (no amendment marker in art. 36): twelve days, longer period by invitation, shorter period only in the negotiated procedure without prior publication by reasoned clause, burden of proof of sending, art. 7 compliance justification, negligible items, re-questioning, § 6 exclusion (EUR 500,000 for works) all correct."
+    },
+    {
+      "propositionId": "lk-c23b6f79-dd90-4c3d-972d-6ee23c450fae",
+      "inputSha256": "668068bebdd7c36348c1048ec10ce312e5dc077168601ca50f6872e91bc79b59",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The title and quantities state the 2017 rule that tender amounts are evaluated including VAT. The consolidated text shows that the last paragraph of art. 29 was replaced by the royal decree of 15 April 2018, art. 31 (in force 28 April 2018): amounts are evaluated including VAT only where VAT is a cost for the contracting authority. A superseded rule is carried as part of the proposition while the in-force wording is only mentioned in a limitation, so the record would mislead on how a tender is compared today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Drop the 2017 evaluation rule from the title and quantities, or replace it by the in-force wording quoted from the consolidated text (public-procurement-award-royal-decree-2017-04-18, art. 29 last paragraph, inserted by KB 2018-04-15/01 art. 31, in force 28 April 2018) with versionStart, keeping the 2017 sentence only as a dated historical note.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4 of the decree limits its scope to contracts under Title 2 of the Act of 17 June 2016 and, by art. 4 § 3, applies only arts. 6, 7 and 124 to low-value contracts (art. 92 of the Act); name that exclusion in the limitations so a small construction company does not read the rule as applying to every public order.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 4 § 3 low-value exclusion to the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15aabbbc88670e92316f28bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f46705aa4b420b041c171e86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87db161905e9affd3ce2caf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "668068bebdd7c36348c1048ec10ce312e5dc077168601ca50f6872e91bc79b59",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as tenderer for a public contract in the classic sectors awarded under the royal decree of 18 April 2017 (art. 4 scope, not low-value contracts), checked against the archived consolidated text.",
+        "blind": true
+      },
+      "notes": "First two paragraphs of art. 29 correct and unchanged; the VAT evaluation rule is history since 28 April 2018."
+    },
+    {
+      "propositionId": "lk-ccf8efdf-6448-45cc-bf90-e29fc3fd436b",
+      "inputSha256": "83b29c4d4d16c1553940c7607ec266186749db805c57c96a57ae6593b4daa5f6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Arts. 58 and 89 are separate rules with different scope, trigger and actor. Art. 58 (Title 1, Chapter 11) binds every tenderer for ninety days in all procedures except the negotiated procedure without prior publication. Art. 89 stands in Title 2 and applies only to award in the open or restricted procedure; its trigger is expiry of the (extended) period without conclusion and its actor is the contracting authority. The combined title presents the art. 89 re-confirmation procedure as if it followed every binding period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e17", "e18"],
+          "proposedCorrection": "Split into (a) art. 58 binding period, documents' other period, voluntary extension, not for the negotiated procedure without prior publication; (b) art. 89 procedure after expiry in the open or restricted procedure, with its own scope in the title.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 89 applies only if the authority does not at that stage apply art. 85 of the Act (decision not to award); and where the award is on price alone, the revision under the fourth paragraph, 2°, may concern only the tender price. Both are omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17"],
+          "proposedCorrection": "Add the art. 85 Act condition and the price-only limit to the art. 89 successor.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4 of the decree limits its scope to contracts under Title 2 of the Act of 17 June 2016 and, by art. 4 § 3, applies only arts. 6, 7 and 124 to low-value contracts (art. 92 of the Act); name that exclusion in the limitations so a small construction company does not read the rule as applying to every public order.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 4 § 3 low-value exclusion to the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e151342028ce5ecdb09fa19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf6f28a6a8367d7c61f2b66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd4389bd891aa1b26ccec275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98fb064d0e4e989c80d7187e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d97c364d1a82ef78506f3bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6469f8094a125e606d2490a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4700d3ddebaaf76c461e8c1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-837788606339fe166a2ce1e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc68af44690d9fa1a1e3f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec53d154dd9fdec4a45eb757",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "83b29c4d4d16c1553940c7607ec266186749db805c57c96a57ae6593b4daa5f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as tenderer for a public contract in the classic sectors awarded under the royal decree of 18 April 2017 (art. 4 scope, not low-value contracts), checked against the archived consolidated text.",
+        "blind": true
+      },
+      "notes": "Wording of arts. 58 and 89 is quoted correctly (2018 terminology change noted); split because two rules with different scope are combined."
+    },
+    {
+      "propositionId": "lk-d6a72485-8e76-48fb-9e1d-f4da92a61d07",
+      "inputSha256": "c1ef1adcab8642f66372ddb259187f221f6e4a493ab5a55af85839b5bc18cb6a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title covers the open procedure and the simplified negotiated procedure with prior publication, the two-phase procedures' initial/final report rule and art. 42 § 3, but not art. 42 § 2 for the restricted procedure and competitive dialogue (request to participate and ESPD need no individual signature; tenders in the later phase are signed globally on the submission report). The chapter applies only where the art. 14 § 7 platforms are used (art. 41). The nullity statement is filed under quantities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Mention art. 42 § 2 for the restricted procedure and competitive dialogue and the art. 41 scope in the limitations, and move the nullity statement from quantities to conditions.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cbf922c2045ded7e6d6817dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d60e06081e473f398427c76d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36642f1a8210bc9dd6dc06b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e39928ee6b3f46ff69625d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49364c6f33dc6e241634c6d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8024e1f5bab4b8dfd02c109",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67a6466945163eaf69864b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6d7a51edcc3fa4369de8802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0301210d17a517658b3ae347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c1ef1adcab8642f66372ddb259187f221f6e4a493ab5a55af85839b5bc18cb6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as tenderer for a public contract in the classic sectors awarded under the royal decree of 18 April 2017 (art. 4 scope, not low-value contracts), checked against the archived consolidated text.",
+        "blind": true
+      },
+      "notes": "Arts. 42 and 43 checked in the 2017 text and the consolidated text (no amendment markers): global signature on the submission report, qualified e-signature unless the documents provide otherwise, new signed report for change or withdrawal, nullity limited to the change or withdrawal, not for electronic auctions. One signature regime; non-split justified."
+    },
+    {
+      "propositionId": "lk-e0904a91-7b6c-4027-b321-0b7dd601d5ca",
+      "inputSha256": "4ffeb31e265f1f7a1ed3e0dbf097ef92650625237f1b3022e2c463876392347a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three independent mechanisms of art. 86 with different triggers and consequences: § 1 checking and rectifying quantities a tenderer corrected (with the lump-sum and unverifiable presumed-quantity rules), § 2 an item left unpriced (authority may reject the tender as irregular or complete it with P = L x Y / X), and § 4 the asymmetric treatment of accepted increases and reductions for ranking. § 3 (gaps filled under art. 79 § 2, 3°, formula S) is not covered although it sits between them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e7", "e8", "e12"],
+          "proposedCorrection": "Split into (a) § 1 rectification of corrected quantities; (b) § 2 unpriced item: rejection or completion by formula, with L, X and Y defined and the abnormal-price exclusion; (c) § 4 ranking effect of accepted increases and reductions; each stating it applies in the open or restricted procedure (Title 2); link § 3 or mark it uncovered.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4 of the decree limits its scope to contracts under Title 2 of the Act of 17 June 2016 and, by art. 4 § 3, applies only arts. 6, 7 and 124 to low-value contracts (art. 92 of the Act); name that exclusion in the limitations so a small construction company does not read the rule as applying to every public order.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 4 § 3 low-value exclusion to the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e9960d7998f4e7a082e0dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e743ca28a421677b76e584e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a573553528185350b3f12f59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa72f84c1d24281f89572a21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a40f7f7c0c7e8a550959f46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d16b76bf68a0001e6cff3c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81898eca0fb1a3cf4ffab5e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8143afc60d9cd3d7226b6b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95311482bc5b55cf5e7ceef7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-837788606339fe166a2ce1e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc68af44690d9fa1a1e3f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec53d154dd9fdec4a45eb757",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4ffeb31e265f1f7a1ed3e0dbf097ef92650625237f1b3022e2c463876392347a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as tenderer for a public contract in the classic sectors awarded under the royal decree of 18 April 2017 (art. 4 scope, not low-value contracts), checked against the archived consolidated text.",
+        "blind": true
+      },
+      "notes": "Statements match art. 86 §§ 1, 2 and 4 (no amendment marker); split because three independent rules are combined."
+    },
+    {
+      "propositionId": "lk-e0d7d39f-078d-457f-ad0b-6feefbd2a561",
+      "inputSha256": "40fb70e28a1cdacfddeeb7581b88505ca9421fccd7eb4155ac7a3d00aee22dac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Supplies (§ 2) and services (§ 3) are separate paragraphs with different contract-type triggers; the non-split is acceptable because both have the same structure and consequence (default price inclusion unless the documents provide otherwise), but the reason should be recorded. Relevance to construction is limited to a company supplying goods or services under a public contract.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Record in the limitations why §§ 2 and 3 stay together, and note the low construction relevance.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4 of the decree limits its scope to contracts under Title 2 of the Act of 17 June 2016 and, by art. 4 § 3, applies only arts. 6, 7 and 124 to low-value contracts (art. 92 of the Act); name that exclusion in the limitations so a small construction company does not read the rule as applying to every public order.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 4 § 3 low-value exclusion to the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7117402a9f57ed2dbc9bba2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea09b41830c5252fc7f75080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-379eca751aab85c6a8155cb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ae819b931ad93c189726700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "40fb70e28a1cdacfddeeb7581b88505ca9421fccd7eb4155ac7a3d00aee22dac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as tenderer for a public contract in the classic sectors awarded under the royal decree of 18 April 2017 (art. 4 scope, not low-value contracts), checked against the archived consolidated text.",
+        "blind": true
+      },
+      "notes": "Art. 32 §§ 2-3 lists match the 2017 text and the consolidated text; the 2018 change 'metingen en prestaties' to 'maatregelen en lasten' is correctly recorded."
+    },
+    {
+      "propositionId": "lk-e88d9151-760b-42ed-b9a7-e920d6fd85a1",
+      "inputSha256": "764800baa92dd42cf8dc6f362d15100f00964ee8a14389411a7a42bdda4827f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4 of the decree limits its scope to contracts under Title 2 of the Act of 17 June 2016 and, by art. 4 § 3, applies only arts. 6, 7 and 124 to low-value contracts (art. 92 of the Act); name that exclusion in the limitations so a small construction company does not read the rule as applying to every public order.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 4 § 3 low-value exclusion to the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19706df581ce402624f0b1ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-033a39c99d4c1cd9ca8deae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7117402a9f57ed2dbc9bba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea09b41830c5252fc7f75080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "764800baa92dd42cf8dc6f362d15100f00964ee8a14389411a7a42bdda4827f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as tenderer for a public contract in the classic sectors awarded under the royal decree of 18 April 2017 (art. 4 scope, not low-value contracts), checked against the archived consolidated text.",
+        "blind": true
+      },
+      "notes": "Art. 32 § 1 matches the 2017 text and the consolidated text (no amendment marker in § 1): safety and health measures, shoring and dewatering, cables and pipes unless the owners bear it, removal with the half-cubic-metre rock rule and the rocky-ground exception, spoil transport, general and maintenance costs through the guarantee period, and related work."
+    },
+    {
+      "propositionId": "lk-e99bbc5f-3b0e-4d4b-a52d-145580f4c68e",
+      "inputSha256": "340d4ec22c2182952d59e98956f76453a973822ec71df531c32ab47f0acee649",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 73 § 1, second paragraph, also lets the authority require replacement of an entity under an optional exclusion ground (art. 69 of the Act), and the third paragraph extends the rule to combinations of operators; § 2 requires the answer to ESPD part II, C, only where an ESPD must be completed, and the mentions go in the tender (one phase) or in both the request to participate and the tender (two phases). The 'appropriate share' proof is a Report recommendation, correctly attributed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e10"],
+          "proposedCorrection": "Add the optional replacement for art. 69 grounds, the combinations rule and the one-phase/two-phase placement of the mentions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4 of the decree limits its scope to contracts under Title 2 of the Act of 17 June 2016 and, by art. 4 § 3, applies only arts. 6, 7 and 124 to low-value contracts (art. 92 of the Act); name that exclusion in the limitations so a small construction company does not read the rule as applying to every public order.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the art. 4 § 3 low-value exclusion to the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-457a6acd79b8b23d9632a0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b22c4f417ebb9b93ec036023",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab684ce4056121bc8b8ce5e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fef2aae42475087eae9e453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ae9a77aece34810d33adbd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83c3ab12dcf276c043059954",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4700640592ffe8ec17bb3ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1abbbe8eba569f4e9c555b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e2472f6449727724a0f92d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba4b37dde6bdfced1c23de8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "340d4ec22c2182952d59e98956f76453a973822ec71df531c32ab47f0acee649",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as tenderer for a public contract in the classic sectors awarded under the royal decree of 18 April 2017 (art. 4 scope, not low-value contracts), checked against the archived consolidated text.",
+        "blind": true
+      },
+      "notes": "Checked against the consolidated art. 73 (no amendment marker) and the Report: reliance whatever the legal link, proof of available resources, qualifications/experience only if the entity performs, mandatory replacement for arts. 67-68 Act grounds or failed criterion, non-selection, liability unaffected."
+    },
+    {
+      "propositionId": "lk-fc09a5e5-51d0-4c05-9e08-074c41fc56d2",
+      "inputSha256": "8db6a76f04ba8dd3bfa8615531f5bc9b58548b88381e3482297a1f061ac4be8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 79 stands in Title 2 of the decree (award in the open or restricted procedure) and covers works, supplies and services; the title 'Public tenders' and the limitations do not say that the rule is placed in Title 2, and art. 4 § 3 excludes low-value contracts. Art. 4 of the decree limits its scope to contracts under Title 2 of the Act of 17 June 2016 and, by art. 4 § 3, applies only arts. 6, 7 and 124 to low-value contracts (art. 92 of the Act); name that exclusion in the limitations so a small construction company does not read the rule as applying to every public order.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State in the title or conditions that art. 79 is in Title 2 (open or restricted procedure) and add the art. 4 § 3 exclusion.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "That a missing justification note is not a substantial irregularity, and that the authority may then ask for justification or disregard an unverifiable correction, comes from the Report to the King (p-11cdc574), not the operative text; it is consistent with art. 76 § 1, 2°, which does not list art. 79, and with art. 86 § 1, third paragraph, but should be attributed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Phrase the exception as the Report's explanation, citing art. 76 § 1, 2° (art. 79 not listed) and art. 86 § 1 as the binding basis.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ab7955e842b6ea0ebe994ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba1bca38735eacaa8a3eecc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11cdc574b61bbf80c622841f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f7cbcec8421c8fdc626118",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f5a5b765ecb7394c2e5e14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f36d9c0f56e935158f68afe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090569e22b364bda5a499fc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b79e558547c053d3de6a8e02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8db6a76f04ba8dd3bfa8615531f5bc9b58548b88381e3482297a1f061ac4be8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as tenderer for a public contract in the classic sectors awarded under the royal decree of 18 April 2017 (art. 4 scope, not low-value contracts), checked against the archived consolidated text.",
+        "blind": true
+      },
+      "notes": "Operative art. 79 § 2 (consolidated, no amendment marker) supports lump-sum and gap corrections, presumed-quantity corrections only where the documents allow and at least 10 % up or down, and the justification note."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

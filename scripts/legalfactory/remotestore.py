@@ -10,6 +10,7 @@ import random
 import subprocess
 import tempfile
 import time
+import uuid
 
 from .claims import LedgerError, PushRejected
 
@@ -38,12 +39,18 @@ def safe_path(path):
 
 
 class Store:
-    def __init__(self, repo, remote="origin", branch="legal-factory/responses", sleep=time.sleep):
+    def __init__(self, repo, remote="origin", branch="legal-factory/responses", sleep=time.sleep, *,
+                 shallow_read_only=False):
         if not branch or branch.startswith("-") or " " in branch or not remote or remote.startswith("-"):
             raise ValueError("bad store branch or remote")
         self.repo, self.remote, self.branch, self.sleep = pathlib.Path(repo), remote, branch, sleep
         self.tip = None
         self._fetched = False
+        self.shallow_read_only = shallow_read_only
+        # FETCH_HEAD is shared by all worktrees/processes in a clone. Each response
+        # reader owns a private ref, so concurrent fetches cannot mix up snapshots.
+        self._fetch_ref = "refs/legal-factory/store/" + uuid.uuid4().hex
+        self.last_attempts = 0
 
     def git(self, *args, input=None, check=True, env=None):
         done = subprocess.run(["git", *args], cwd=self.repo, input=input, capture_output=True, env=git_env(env))
@@ -53,14 +60,16 @@ class Store:
 
     def refresh(self):
         """Fetch the branch tip; an absent branch is an empty store."""
-        done = self.git("fetch", "--quiet", "--no-tags", self.remote, f"refs/heads/{self.branch}", check=False)
+        depth = ["--depth=1"] if self.shallow_read_only else []
+        done = self.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--refmap=", *depth, self.remote,
+                        f"+refs/heads/{self.branch}:{self._fetch_ref}", check=False)
         if done.returncode:
             err = done.stderr.decode(errors="replace")
             if "couldn't find remote ref" not in err:
                 raise LedgerError(f"git fetch failed: {err.strip()[:300]}")
             self.tip = None
         else:
-            self.tip = self.git("rev-parse", "FETCH_HEAD").stdout.decode().strip()
+            self.tip = self.git("rev-parse", self._fetch_ref).stdout.decode().strip()
         self._fetched = True
         return self.tip
 
@@ -73,14 +82,38 @@ class Store:
         self._ensure()
         if self.tip is None:
             return None
-        done = self.git("show", f"{self.tip}:{safe_path(path)}", check=False)
-        return done.stdout if done.returncode == 0 else None
+        path = safe_path(path)
+        # A failed blob read is not proof of absence (notably in a partial
+        # clone). Verify membership at the same immutable tree before
+        # allowing callers to turn absence into a terminal refusal.
+        done = self.git("show", f"{self.tip}:{path}", check=False)
+        if done.returncode == 0:
+            return done.stdout
+        if not self.exists(path):
+            return None
+        # One bounded retry of the immutable read; never retry a mutation
+        # here. Persistent failures must leave the request unanswered.
+        return self.git("show", f"{self.tip}:{path}").stdout
 
     def exists(self, path):
+        """Whether path is on the fetched tip. Reads the tree only: in a blob-less (partial) clone, `cat-file -e`
+        would fetch the blob from the remote, one round trip per call."""
         self._ensure()
         if self.tip is None:
             return False
-        return self.git("cat-file", "-e", f"{self.tip}:{safe_path(path)}", check=False).returncode == 0
+        path = safe_path(path)
+        # A failed tree lookup must not masquerade as an absent write-once
+        # response or dependency. Let the scheduled recovery retry it.
+        done = self.git("ls-tree", "--name-only", "-z", self.tip, "--", path)
+        return path in done.stdout.decode().split("\0")
+
+    def names(self, directory):
+        """Names of the entries directly in directory at the fetched tip (one tree read, no blobs)."""
+        self._ensure()
+        if self.tip is None:
+            return set()
+        out = self.git("ls-tree", "--name-only", "-z", self.tip, "--", safe_path(directory) + "/").stdout
+        return {p.rsplit("/", 1)[-1] for p in out.decode().split("\0") if p}
 
     def list(self, prefix):
         self._ensure()
@@ -89,35 +122,138 @@ class Store:
         out = self.git("ls-tree", "-r", "--name-only", "-z", self.tip, "--", safe_path(prefix)).stdout
         return [p for p in out.decode().split("\0") if p]
 
-    def write(self, files, message, attempts=8):
-        """Add every file in one commit. Raises AlreadyExists if any path is already on the branch (the first
-        writer wins and nothing of this write is stored)."""
+    def blobs(self, prefix):
+        """Path -> immutable Git blob identity, without fetching the contents."""
+        self._ensure()
+        if self.tip is None:
+            return {}
+        out = self.git("ls-tree", "-r", "-z", self.tip, "--", safe_path(prefix)).stdout
+        result = {}
+        for entry in out.split(b"\0"):
+            if not entry:
+                continue
+            meta, path = entry.split(b"\t", 1)
+            _, kind, sha = meta.split()
+            if kind == b"blob":
+                result[path.decode()] = sha.decode()
+        return result
+
+    def read_blob(self, sha):
+        # Caller gets this identity from a trusted Git tree, not the request payload.
+        return self.git("cat-file", "blob", sha).stdout
+
+    def existing_paths(self, paths):
+        self._ensure()
+        if self.tip is None or not paths:
+            return set()
+        names = {safe_path(path) for path in paths}
+        out = self.git("ls-tree", "-r", "--name-only", "-z", self.tip, "--", *sorted(names)).stdout
+        return names & set(out.decode().split("\0"))
+
+    def index_entries(self, files):
+        """Hash immutable payloads in one Git process for multi-file responses.
+        Use numbered private files and no filters: no request-controlled path or
+        attributes may affect blob bytes. Reuse these entries across CAS retries."""
+        rows = sorted(files.items())
+        if not rows:
+            return b""
+        if len(rows) == 1:
+            hashes = [self.git("hash-object", "-w", "--stdin", input=rows[0][1]).stdout.strip()]
+        else:
+            with tempfile.TemporaryDirectory() as temp:
+                paths = []
+                for i, (_, data) in enumerate(rows):
+                    path = pathlib.Path(temp) / str(i)
+                    path.write_bytes(data)
+                    paths.append(os.fsencode(path))
+                if any(b"\n" in p or b"\r" in p for p in paths):
+                    # Unusual TMPDIR: avoid the line-oriented pathname interface.
+                    hashes = [self.git("hash-object", "-w", "--stdin", input=data).stdout.strip()
+                              for _, data in rows]
+                else:
+                    hashes = self.git("hash-object", "-w", "--no-filters", "--stdin-paths",
+                                      input=b"\n".join(paths) + b"\n").stdout.splitlines()
+        if len(hashes) != len(rows) or any(
+                len(h) not in (40, 64) or any(c not in b"0123456789abcdef" for c in h) for h in hashes):
+            raise LedgerError("Git returned an invalid blob inventory")
+        return b"".join(b"100644 " + h + b"\t" + path.encode() + b"\0"
+                        for (path, _), h in zip(rows, hashes))
+
+    def write(self, files, message, attempts=None, *, publication=None, before_push=None,
+              publication_expected_head=""):
+        """Add every file in one commit. A publication (branch, commit) is created or advanced
+        in the SAME atomic push as the response, or neither ref changes.
+        A create-only lease is the default; sync supplies the exact old head and must be
+        a fast-forward. Never fall back to a non-atomic push. AlreadyExists means nothing
+        from this write was stored."""
+        if self.shallow_read_only:
+            raise LedgerError("routing-only shallow store cannot write responses")
+        if publication_expected_head and (not publication or self.git(
+                "merge-base", "--is-ancestor", publication_expected_head, publication[1],
+                check=False).returncode):
+            raise LedgerError("publication sync must fast-forward its expected head")
+        # Independent response writers compete on a single ref. Give ordinary
+        # write-once commits more chances with a capped backoff; the maximum
+        # cumulative sleep (24 s) remains below the old eight-attempt budget
+        # (25.4 s). Keep atomic publication's existing retry policy.
+        if attempts is None:
+            attempts = 8 if publication else 12
         files = {safe_path(p): bytes(b) for p, b in files.items()}
+        # Blob content never changes on CAS retry. Prepare index entries once.
+        index_entries = self.index_entries(files)
         for attempt in range(attempts):
+            self.last_attempts = attempt + 1
             self.refresh()
-            for path in sorted(files):
-                if self.exists(path):
-                    raise AlreadyExists(path)
+            collisions = self.existing_paths(files)
+            if collisions:
+                raise AlreadyExists(min(collisions))
             with tempfile.TemporaryDirectory() as temp:
                 env = {"GIT_INDEX_FILE": str(pathlib.Path(temp) / "index")}
                 if self.tip:
                     self.git("read-tree", self.tip, env=env)
                 else:
                     self.git("read-tree", "--empty", env=env)
-                for path, data in sorted(files.items()):
-                    blob = self.git("hash-object", "-w", "--stdin", input=data).stdout.decode().strip()
-                    self.git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}", env=env)
+                self.git("update-index", "-z", "--index-info", input=index_entries, env=env)
                 tree = self.git("write-tree", env=env).stdout.decode().strip()
             commit = self.git("commit-tree", tree, *(["-p", self.tip] if self.tip else []), "-m",
                               message).stdout.decode().strip()
-            done = self.git("push", "--quiet", self.remote, f"{commit}:refs/heads/{self.branch}", check=False)
+            if before_push:
+                before_push()
+            push_args = ["push", "--quiet"]
+            refs = [f"{commit}:refs/heads/{self.branch}"]
+            if publication:
+                branch, published_commit = publication
+                ref = f"refs/heads/{branch}"
+                push_args += ["--atomic", f"--force-with-lease={ref}:{publication_expected_head}"]
+                refs.append(f"{published_commit}:{ref}")
+            done = self.git(*push_args, self.remote, *refs, check=False)
             if done.returncode == 0:
                 self.tip = commit
                 return commit
             err = done.stderr.decode(errors="replace")
             if not any(t in err for t in ("rejected", "non-fast-forward", "fetch first", "cannot lock ref",
-                                          "failed to update ref", "stale info")):
+                                          "failed to update ref", "stale info", "atomic push failed", "atomic transaction failed")):
                 raise LedgerError(f"git push failed: {err.strip()[:300]}")
+            if publication:
+                # A concurrent same-request winner has the response and branch, so the
+                # next refresh must inspect write-once markers before any retry.
+                self.refresh()
+                if not self.existing_paths(files):
+                    existing = self.git("ls-remote", "--heads", self.remote,
+                                        f"refs/heads/{publication[0]}").stdout
+                    actual_head = existing.decode().split()[0] if existing else ""
+                    if actual_head != publication_expected_head:
+                        raise LedgerError("publication head changed without matching response; retry original request")
             if attempt == attempts - 1:
+                # A concurrent same-request winner may have committed on the
+                # final rejected push. Reconcile against a fresh immutable
+                # tree before reporting an interruption, never overwrite it.
+                self.refresh()
+                collisions = self.existing_paths(files)
+                if collisions:
+                    raise AlreadyExists(min(collisions))
                 raise PushRejected("the response branch kept changing while this write ran")
-            self.sleep(0.2 * (2 ** attempt) * (0.5 + random.random() / 2))
+            delay = 0.2 * (2 ** attempt)
+            if not publication:
+                delay = min(delay, 3.0)
+            self.sleep(delay * (0.5 + random.random() / 2))

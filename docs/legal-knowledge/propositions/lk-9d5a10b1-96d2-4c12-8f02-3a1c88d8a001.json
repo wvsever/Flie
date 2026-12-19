@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a001",
+  "kind": "obligation",
+  "title": "VLAREM II art. 5.15.0.3: ventilation of garages and repair workshops within rubric 15",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-666de531f7cab816edf1e7c0",
+      "versionId": "",
+      "versionStart": "2012-03-31",
+      "versionEnd": "",
+      "quote": "De garages en herstellingswerkplaatsen worden doeltreffend verlucht zodat de atmosfeer er nooit giftig of ontplofbaar kan worden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f6be92769453c9643f4fb0e2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in rubriek 15 van de indelingslijst."
+    }
+  ],
+  "actor": {
+    "text": "Operator of a covered garage or repair workshop.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Ensure effective ventilation so the atmosphere cannot become toxic or explosive.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The establishment falls within rubric 15 of the classification list (article 5.15.0.1).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Article 5.15.0.3 and chapter scope in article 5.15.0.1 are unchanged between the original archive and the dated 10 December 2026 consolidation. Publisher date of article 5.15.0.3: 31 March 2012; scope heading undated. The complete classification list, permit conditions and possible derogations still need establishment for individual installations.",
+    "Negative scenario: a construction business that merely owns vehicles but does not operate a garage or repair workshop covered by rubric 15 is not shown to fall under this specific claim. Do not infer a general site duty or an executable compliance rule."
+  ],
+  "review": null,
+  "authorityType": "LEGISLATION",
+  "applicability": {
+    "status": "PARTIAL",
+    "jurisdiction": "BE-VLG",
+    "actors": ["Operator of a covered garage or repair workshop"],
+    "activities": ["Garage or repair workshop within rubric 15"],
+    "evidenceIds": ["e1", "e2"],
+    "limits": "Classification must be established separately under annex 1 and actual activities; merely owning vehicles or parking at a construction site does not by itself establish the specific garage/repair workshop trigger."
+  },
+  "coverage": {
+    "context": {
+      "status": "PARTIAL",
+      "justification": "Both versions of article 5.15.0.3 and article 5.15.0.1 read; annex classification and permits not fully verified.",
+      "passageIds": [
+        "p-666de531f7cab816edf1e7c0",
+        "p-f6be92769453c9643f4fb0e2",
+        "p-df10ace3c783eea94cefbbb0",
+        "p-8bda3d9fd61447cc79ca1c18"
+      ]
+    },
+    "annexes": {
+      "status": "PARTIAL",
+      "justification": "Rubric 15 is the scope reference; classification rows and installation facts must be checked."
+    }
+  }
+}
