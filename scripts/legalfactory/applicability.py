@@ -191,8 +191,8 @@ def eligible(mapping, row, assessment, as_of):
     return (assessment["id"] == mapping["assessmentId"]
             and assessment["propositionDigest"] == mapping["propositionDigest"]
             and not assessment["staleReasons"]
-            and (assessment["asOf"] == as_of or assessment["temporalValidity"]["status"] == "VALID")
-            and set(POSITIVE) <= set(assessment["qualifiedDimensions"])
+            and quality.assessment_current(assessment, as_of)
+            and {*POSITIVE, "productRelevance/construction"} <= set(assessment["qualifiedDimensions"])
             and assessment["dependencyDigests"] == mapping["dependencyDigests"]
             and assessment["sourceDigests"] == mapping["sourceDigests"])
 
@@ -232,7 +232,9 @@ def evaluate(root, rule_id, facts, as_of):
             if (not dependency or dependency["digest"] != expected or dependency["factoryReady"] is not True
                     or dependency["evidenceValidation"] != "PASS" or dependency["graphValidation"] != "PASS"
                     or dependency["reviewStatus"] != "PASSED" or dependency["conflicts"]
-                    or dependency["negativeAssessments"]):
+                    or dependency["negativeAssessments"] or dependency["lifecycle"] != "ACTIVE"
+                    or dependency["formalStatus"] == "REJECTED"
+                    or retrieval.legal_force(dependency, as_of)[0] != "IN_FORCE"):
                 return dict(result, reason="DEPENDENCY_NOT_VERIFIED")
         entries, errors = rejection_inventory._load_results(root)
         if errors:
