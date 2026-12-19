@@ -2027,6 +2027,46 @@ def accepted_temporal(ex, rid, ident):
     return blob
 
 
+def verified_temporal_publication(ex, path, att):
+    """Authenticate a pinned-main sidecar against the trusted write-once store.
+
+    The accepted submission binds the exact bytes, identity and reviewer. The
+    atomic publication marker and successful prepare response bind publication.
+    A staged submission or a hand-added file alone can never authorize reuse.
+    """
+    ident = path.stem
+    try:
+        if temporal_attestation.attestation_id(att) != ident:
+            return False
+        rel = path.relative_to(ex.root).as_posix()
+        if rel != f"{temporal_attestation.DIRECTORY}/{ident}.json":
+            return False
+        marker = ex.store.read(f"staged-temporal/{ident}")
+        if marker is None:
+            return False
+        rid = marker.decode()
+        if not REQUEST_ID.fullmatch(rid):
+            return False
+        publication_marker = ex.store.read(f"publications/{rid}")
+        if publication_marker is None:
+            return False
+        pubid = publication_marker.decode()
+        if not REQUEST_ID.fullmatch(pubid):
+            return False
+        response = ex.stored_response(pubid)
+        if not response or response.get("operation") != "publish.prepare" or response.get("status") != "OK":
+            return False
+        result = response["result"]
+        checks = result.get("checks", [])
+        if (rel not in result.get("changedFiles", []) or not checks
+                or any(c.get("exitCode") != 0 for c in checks + result.get("steps", []))):
+            return False
+        blob = accepted_temporal(ex, rid, ident)
+        return json.loads(blob) == att
+    except (Refusal, ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
 def check_temporal_publication(ex, wt, paths, publication_id):
     """Refuse substituted/hand-added temporal payloads even when structurally valid."""
     att = []
@@ -2529,7 +2569,8 @@ def op_quality_report(ex, request, given):
     p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
     from . import quality, rejection_inventory
     report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None,
-                           assessment_cache=_assessment_cache(ex))
+                           assessment_cache=_assessment_cache(ex),
+                           authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att))
     files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
              "quality-baseline.md": quality.markdown(report).encode()}
     return {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
