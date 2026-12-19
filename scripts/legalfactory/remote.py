@@ -2526,15 +2526,26 @@ def _assessment_cache(ex):
 
 
 def op_quality_report(ex, request, given):
-    p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
+    p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean,
+                                                         "temporalCandidatesOnly": boolean})
     from . import quality, rejection_inventory
+    if p.get("temporalCandidatesOnly") and not p.get("validateEvidence", True):
+        raise invalid("temporalCandidatesOnly requires evidence validation")
     report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None,
                            assessment_cache=_assessment_cache(ex))
-    files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
-             "quality-baseline.md": quality.markdown(report).encode()}
-    return {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
-            "invalidAssessments": len(report["invalidAssessments"]), "baseCommit": report["baseCommit"],
-            "evidenceValidationPerformed": report["evidenceValidationPerformed"]}, files
+    if p.get("temporalCandidatesOnly"):
+        from . import temporal_discovery
+        candidates = temporal_discovery.discover(report)
+        files = {"temporal-review-candidates.json": rejection_inventory.stable(candidates).encode()}
+    else:
+        files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
+                 "quality-baseline.md": quality.markdown(report).encode()}
+    result = {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
+              "invalidAssessments": len(report["invalidAssessments"]), "baseCommit": report["baseCommit"],
+              "evidenceValidationPerformed": report["evidenceValidationPerformed"]}
+    if p.get("temporalCandidatesOnly"):
+        result["temporalCandidates"] = {k: v for k, v in candidates.items() if k != "candidates"}
+    return result, files
 
 
 def op_source_coverage(ex, request, given):

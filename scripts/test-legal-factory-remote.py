@@ -1884,6 +1884,72 @@ class AssessmentTest(Fixture):
         self.assertIn(f"docs/legal-knowledge/review/assessments/{qa}.json", files)
         self.assertTrue(remote.publishable(f"docs/legal-knowledge/review/assessments/{qa}.json"))
 
+    def test_compact_temporal_candidates_only(self):
+        from legalfactory import temporal_discovery
+
+        as_of = "2026-12-19"
+        gap = "TEMPORAL_COVERAGE_UNKNOWN"
+        def item(n, **overrides):
+            a = {"id": "qa-" + f"{n:064x}", "asOf": "2026-12-18",
+                 "propositionDigest": HEX, "policyVersion": "2.1.0",
+                 "sourceDigests": {"src-a": HEX}, "staleReasons": [gap],
+                 "temporalValidity": {"reasons": [gap], "status": "REASSESS",
+                                      "evaluatedAsOf": as_of, "reviewCompletedOn": "2026-12-18"}}
+            return {**a, **overrides}
+
+        def row(n, priority, assessments, **overrides):
+            return {"propositionId": pid(n), "propositionDigest": HEX, "priority": priority,
+                    "assessments": assessments, "evidenceValidation": "PASS",
+                    "graphValidation": "PASS", **overrides}
+
+        projection = {"asOf": as_of, "baseCommit": "a" * 40, "policyVersion": "2.1.0",
+                      "corpusDigest": HEX, "sourceRegistryDigest": HEX,
+                      "evidenceValidationPerformed": True, "invalidAssessments": [],
+                      "summary": {"validAssessments": 10},
+                      "records": [
+                          row(3, "P2", [item(3)]),
+                          row(1, "P0", [item(1), item(2, asOf="2026-12-17")]),
+                          row(2, "P1", [item(4)]),
+                          row(4, "P0", [item(5, propositionDigest="b" * 64)]),
+                          row(5, "P0", [item(6, staleReasons=[gap, "LEGAL_TRANSITION_CROSSED"])]),
+                          row(6, "P0", [item(7)], evidenceValidation="FAIL"),
+                          row(7, "P1", [item(8, staleReasons=[])]),
+                          row(8, "P1", [item(9, policyVersion="old")]),
+                          row(9, "P0", [item(10, asOf=as_of)]),
+                      ]}
+        compact = temporal_discovery.discover(projection)
+        self.assertEqual([r["propositionId"] for r in compact["candidates"]],
+                         [pid(1), pid(2), pid(3)])
+        self.assertEqual(compact["candidatePropositions"], 3)
+        self.assertEqual(compact["candidateAssessments"], 4)
+        self.assertEqual(compact["candidatePropositionsByPriority"],
+                         {"P0": 1, "P1": 1, "P2": 1, "P3": 0, "UNKNOWN": 0})
+        self.assertEqual([a["assessmentId"] for a in compact["candidates"][0]["assessments"]],
+                         [item(1)["id"], item(2)["id"]])
+        self.assertEqual(compact["excludedAssessments"],
+                         {"DIGEST_CHANGED": 1, "POLICY_CHANGED": 1,
+                          "OTHER_OR_INCONSISTENT_BLOCKERS": 1,
+                          "EVIDENCE_OR_GRAPH_NOT_VERIFIED": 1, "NOT_HISTORICAL_STALE": 2})
+        self.assertFalse(compact["semanticApproval"])
+        self.assertFalse(compact["liveClaimsChecked"])
+        self.assertFalse(compact["openPrsChecked"])
+        self.assertEqual(temporal_discovery.discover({**projection, "records": list(
+            reversed(projection["records"]))}), compact)
+        with self.assertRaisesRegex(ValueError, "requires evidence validation"):
+            temporal_discovery.discover({**projection, "evidenceValidationPerformed": False})
+
+        ex = self.runner()
+        with mock.patch.object(quality, "build", return_value=projection), \
+                mock.patch.object(quality, "markdown", side_effect=AssertionError("full serialization")):
+            answer = self.ok(ex, "quality.report", {"asOf": as_of, "temporalCandidatesOnly": True})
+        self.assertEqual(ex.stored_json(answer["requestId"], "temporal-review-candidates.json"), compact)
+        self.assertEqual([f["path"].rsplit("/", 1)[-1] for f in answer["files"]],
+                         ["temporal-review-candidates.json"])
+        self.assertEqual(answer["result"]["temporalCandidates"]["candidateAssessments"], 4)
+        refused = self.send(ex, self.request("quality.report", {
+            "asOf": as_of, "temporalCandidatesOnly": True, "validateEvidence": False}))
+        self.assertEqual(refused["status"], "INVALID")
+
     def test_temporal_exclusive_claim_submission_and_publication(self):
         from legalfactory import temporal_attestation as t
 
