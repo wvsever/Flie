@@ -6,7 +6,7 @@ checkout, a sidecar filename, or an independent semantic result alone is not pro
 from collections import defaultdict
 from datetime import date, timedelta
 
-from . import protocol, queue, temporal_attestation
+from . import protocol, queue
 
 REPAIRABLE = frozenset({"TEMPORAL_COVERAGE_UNKNOWN", "TEMPORAL_VERIFICATION_UNKNOWN"})
 PUBLICATION_REQUIRED = "TEMPORAL_ATTESTATION_PUBLICATION_PROTOCOL_REQUIRED"
@@ -24,7 +24,7 @@ def scope_binding(a):
                                   for k, d in dimensions(a).items()})
 
 
-def candidate(a, temporal, att, indexed, raw, records, as_of):
+def candidate(a, temporal, att, indexed, raw, records, as_of, policies, registry):
     """Called only after structural freshness, sidecar validation and publication proof.
 
     An entire assessment is restored or none of it is. Partial sidecars cannot
@@ -54,6 +54,15 @@ def candidate(a, temporal, att, indexed, raw, records, as_of):
         return None
     reviewed_sources = {s["sourceId"]: s["sourceSha256"] for s in verification.get("sourceSnapshot", [])}
     if not a["sourceDigests"] or any(not h or reviewed_sources.get(s) != h for s, h in a["sourceDigests"].items()):
+        return None
+    # Match the exact-binding contract introduced by PR #833. Legacy sidecars
+    # without explicit source and policy content digests remain diagnostic.
+    expected_sources = {**a["sourceDigests"], **reviewed_sources}
+    if (att.get("sourceDigests") != expected_sources
+            or att.get("policySha256") != queue.sha(policies[a["policyVersion"]])
+            or any(not h or registry.get(s, {}).get("sha256") != h
+                   or registry.get(s, {}).get("status") != "VERIFIED"
+                   for s, h in expected_sources.items())):
         return None
     through = q.day(att["verifiedThrough"])
     if through < evaluated or evaluated <= original:
@@ -125,7 +134,7 @@ def candidate(a, temporal, att, indexed, raw, records, as_of):
     return {"from": start.isoformat(), "until": until.isoformat()}, selected
 
 
-def restore(by_pid, report, sidecars, indexed, raw, records, as_of, authenticate=None):
+def restore(by_pid, report, sidecars, indexed, raw, records, as_of, authenticate=None, *, policies, registry):
     """Project verified reuse without mutating immutable assessment/result objects.
 
     Authentication is an executor-internal capability, never a request parameter.
@@ -150,6 +159,7 @@ def restore(by_pid, report, sidecars, indexed, raw, records, as_of, authenticate
             continue
         diagnostic["reasons"] = sorted(set(diagnostic["reasons"]) - {PUBLICATION_REQUIRED})
         diagnostic["publicationVerified"] = True
+        diagnostic["projection"] = "BLOCKED"
         by_id[diagnostic["assessmentId"]].append((diagnostic, att))
     for pid, entries in sorted(by_pid.items()):
         for entry in entries:
@@ -171,7 +181,7 @@ def restore(by_pid, report, sidecars, indexed, raw, records, as_of, authenticate
                 if blockers:
                     contested = True
                     continue
-                projection = candidate(a, temporal, att, indexed, raw, records, as_of)
+                projection = candidate(a, temporal, att, indexed, raw, records, as_of, policies, registry)
                 if projection is None:
                     contested = True
                     diagnostic["reasons"].append("TEMPORAL_RESTORATION_BINDING_INCOMPLETE")
@@ -201,4 +211,5 @@ def restore(by_pid, report, sidecars, indexed, raw, records, as_of, authenticate
                 propositions.add(pid)
                 for diagnostic, _, _ in alternatives:
                     diagnostic["usable"] = True
+                    diagnostic["projection"] = "RESTORED"
     return restored, propositions
