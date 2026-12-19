@@ -5,6 +5,7 @@ Only creates an ordinary unqueued PR; never opens a closed PR, changes refs,
 labels, claims or legal results. A bot-created PR still needs owner approval.
 """
 import base64
+import hashlib
 import json
 import os
 import re
@@ -70,6 +71,40 @@ def accepted(row, rid, operations):
             and isinstance(row.get("result"), dict))
 
 
+def legacy_submission_inventory(row, rid, message):
+    """Recover the exact inventory from the original immutable marker manifest.
+
+    Older successful preparations lack result.submissionRequestIds. Require the
+    complete marker manifest and the independently bound commit trailer to agree.
+    Never accept a malformed explicit inventory or infer IDs from a PR body.
+    """
+    files = row.get("files")
+    if not isinstance(files, list) or not 1 <= len(files) <= 10:
+        return None
+    expected = rid.encode()
+    digest = hashlib.sha256(expected).hexdigest()
+    marker_ids = []
+    for entry in files:
+        if not isinstance(entry, dict):
+            return None
+        path = entry.get("path")
+        if not isinstance(path, str) or not path.startswith("publications/"):
+            return None
+        submission = path[len("publications/"):]
+        if (not RID.fullmatch(submission) or type(entry.get("bytes")) is not int
+                or entry["bytes"] != len(expected) or entry.get("sha256") != digest):
+            return None
+        marker_ids.append(submission)
+    trailers = [line[len("Submissions: "):] for line in message.splitlines()
+                if line.startswith("Submissions: ")]
+    if len(trailers) != 1:
+        return None
+    ordered = trailers[0].split(", ")
+    if len(set(marker_ids)) != len(marker_ids) or len(ordered) != len(marker_ids) or set(ordered) != set(marker_ids):
+        return None
+    return ordered
+
+
 def verified_preparation(repo, ref, rid, head):
     """Require the original successful prepare and exact commit, not a legacy
     replay or a later synchronized head. The existing CI gates remain mandatory."""
@@ -77,20 +112,26 @@ def verified_preparation(repo, ref, rid, head):
     if not accepted(row, rid, {"publish.prepare"}):
         return None
     result = row["result"]
-    base, submissions = result.get("baseCommit"), result.get("submissionRequestIds")
+    base = result.get("baseCommit")
+    submissions = result.get("submissionRequestIds")
+    legacy = "submissionRequestIds" not in result
     checks, steps = result.get("checks"), result.get("steps")
     if (result.get("replayed") is not False or result.get("branch") != PREFIX + rid
             or result.get("commit") != head or not isinstance(base, str) or not SHA.fullmatch(base)
-            or not isinstance(submissions, list) or not 1 <= len(submissions) <= 10
-            or any(not isinstance(s, str) or not RID.fullmatch(s) for s in submissions)
-            or len(set(submissions)) != len(submissions)
             or not isinstance(checks, list) or not checks or not isinstance(steps, list)
             or any(not isinstance(c, dict) or type(c.get("exitCode")) is not int
                    or c["exitCode"] != 0 for c in checks + steps)):
         return None
     commit = api("GET", f"/repos/{repo}/git/commits/{head}")
     if (commit.get("sha") != head or [p.get("sha") for p in commit.get("parents", [])] != [base]
-            or f"Published by the remote factory executor for request {rid}." not in commit["message"].splitlines()
+            or not isinstance(commit.get("message"), str)
+            or f"Published by the remote factory executor for request {rid}." not in commit["message"].splitlines()):
+        return None
+    if legacy:
+        submissions = legacy_submission_inventory(row, rid, commit["message"])
+    if (not isinstance(submissions, list) or not 1 <= len(submissions) <= 10
+            or any(not isinstance(s, str) or not RID.fullmatch(s) for s in submissions)
+            or len(set(submissions)) != len(submissions)
             or f"Submissions: {', '.join(submissions)}" not in commit["message"].splitlines()):
         return None
     for submission in submissions:
