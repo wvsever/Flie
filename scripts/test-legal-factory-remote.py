@@ -1273,8 +1273,8 @@ class PendingLaneRoutingTest(Fixture):
         spec.loader.exec_module(cli)
         branch = remote.REQUEST_PREFIX + SESSION_A
         git(self.seed, "checkout", "-b", branch, "main")
-        light = self.request("packages.define", {"propositionIds": [pid(1)]})
-        heavy = self.request("bundle.review", {"propositionIds": [pid(1)]})
+        light = self.request("claims.status", {})
+        heavy = self.request("packages.define", {"propositionIds": [pid(1)]})
         def push(body):
             write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
             git(self.seed, "add", "-A")
@@ -1300,6 +1300,52 @@ class PendingLaneRoutingTest(Fixture):
             self.assertEqual(fields["read_only"], "1")
             self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch]), 0)
             self.assertTrue(ex.store.exists(remote.response_path(heavy["requestId"])))
+
+    def test_package_definition_requires_evidence_setup(self):
+        ex = self.runner()
+        body = self.request("packages.define", {"propositionIds": [pid(1)]})
+        self.assertFalse(remote.lightweight_read_only(json.dumps(body).encode()))
+        shard = ex.root / "docs/legal-knowledge/generated/passages/src-a.jsonl"
+        shard.parent.mkdir(parents=True, exist_ok=True)
+        shard.write_text(json.dumps({"id": "p-" + f"{1:024x}", "status": "VERIFIED"}) + "\n")
+        response = self.send(ex, body)
+        self.assertEqual(response["status"], "OK", response["errors"])
+        self.assertEqual(response["result"]["evidenceBindingBlockers"], [])
+        shard.unlink()
+        response = self.ok(ex, "packages.define", {"propositionIds": [pid(1)]})
+        self.assertEqual(
+            [x["code"] for x in response["result"]["evidenceBindingBlockers"]],
+            ["PASSAGE_MISSING_FROM_SOURCE"])
+
+    def test_serialized_full_setup_gate(self):
+        # A skipped lease fast path has no output. It must not suppress a
+        # detected ordinary claim. Only explicit no-work or a successful
+        # lease-only drain can suppress full setup.
+        gate = HERE / "legal-factory-full-setup.sh"
+        output = self.base / "setup-output"
+        cases = [
+            ("push", "", "1", "skipped", "", "1"),
+            ("push", "", "0", "skipped", "", "0"),
+            ("push", "", "", "skipped", "", "1"),
+            ("push", "", "1", "success", "0", "0"),
+            ("push", "", "1", "success", "1", "1"),
+            ("push", "", "1", "success", "", "1"),
+            ("push", "", "1", "failure", "0", "1"),
+            ("schedule", "", "", "success", "0", "0"),
+            ("schedule", "", "", "success", "1", "1"),
+            ("workflow_dispatch", "serialized", "1", "skipped", "", "1"),
+            ("workflow_dispatch", "serialized", "0", "skipped", "", "0"),
+            ("workflow_dispatch", "recovery", "", "skipped", "", "1"),
+        ]
+        for event, mode, pending, outcome, lease_required, expected in cases:
+            with self.subTest(event=event, mode=mode, pending=pending,
+                              outcome=outcome, lease_required=lease_required):
+                output.write_text("")
+                env = dict(os.environ, EVENT=event, MODE=mode, PENDING=pending,
+                           LEASE_OUTCOME=outcome, LEASE_REQUIRED=lease_required,
+                           GITHUB_OUTPUT=str(output))
+                subprocess.run(["bash", str(gate)], env=env, check=True, capture_output=True)
+                self.assertEqual(output.read_text(), f"required={expected}\n")
 
     def test_existence_gate_prioritizes_trigger_and_preserves_exact_pending(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
