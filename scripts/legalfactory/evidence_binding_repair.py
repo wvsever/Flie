@@ -211,33 +211,47 @@ def verify(proposal, assessment, indexed, raw, digests, registry, snapshots, pol
     return {**receipt, "repairId": "er-" + queue.sha(receipt)}
 
 
-def load_inputs(root, assessment_id):
-    require(assessment_id.startswith("qa-") and protocol.SHA.fullmatch(assessment_id[3:]),
-            "invalid assessment ID")
-    assessment = json.loads((root / quality.ASSESSMENTS / (assessment_id + ".json")).read_bytes())
-    require(quality.assessment_id(assessment) == assessment_id, "assessment filename digest mismatch")
+def load_inputs_many(root, assessment_ids, *, snap=None):
+    """Reuse the pinned corpus, result inventory and passage scan for a bounded batch."""
+    require(1 <= len(assessment_ids) <= 10 and len(set(assessment_ids)) == len(assessment_ids),
+            "select one to ten distinct assessment IDs")
     schema, _ = quality.load_contract(root)
-    quality.validate_schema(assessment, schema)
-    snap = queue.snapshot(root)
+    snap = queue.snapshot(root) if snap is None else snap
     raw = snap["raw"]
     digests = {pid: queue.review_module().proposition_digest(p) for pid, p in raw.items()}
     entries, _ = rejection_inventory._load_results(root)
     indexed = {f"{queue.RESULTS}/{name}": result for name, result in entries}
-    original = indexed[assessment["resultReference"]]
-    item = review_item(original, assessment["propositionId"], assessment["propositionDigest"])
-    pid = assessment["propositionId"]
-    extra = set(assessment["dependencyDigests"]) | set(item.get("dependencyDigests", {}))
-    canonical = assessment.get("dimensions", {}).get("uniqueness", {}).get("canonicalId")
-    if canonical:
-        extra.add(canonical)
-    deps = quality.dependencies(raw, digests, pid, extra)
-    snapshots = {p["passageId"]: None for p in item.get("passages", [])}
-    snapshots.update({e["passageId"]: None for ident in {pid, *deps}
-                      for e in raw.get(ident, {}).get("evidence", []) if e.get("passageId")})
+    policies = policy.load(root / quality.REVIEW / "policy")
+    incoming = quality.dependency_incoming(raw)
+    assessments, snapshots = {}, {}
+    for assessment_id in sorted(assessment_ids):
+        try:
+            require(assessment_id.startswith("qa-") and protocol.SHA.fullmatch(assessment_id[3:]),
+                    "invalid assessment ID")
+            assessment = json.loads((root / quality.ASSESSMENTS / (assessment_id + ".json")).read_bytes())
+            require(quality.assessment_id(assessment) == assessment_id, "assessment filename digest mismatch")
+            quality.validate_schema(assessment, schema)
+            original = indexed[assessment["resultReference"]]
+            pid = assessment["propositionId"]
+            item = review_item(original, pid, assessment["propositionDigest"])
+            extra = set(assessment["dependencyDigests"]) | set(item.get("dependencyDigests", {}))
+            canonical = assessment.get("dimensions", {}).get("uniqueness", {}).get("canonicalId")
+            if canonical:
+                extra.add(canonical)
+            deps = quality.dependencies(raw, digests, pid, extra, incoming=incoming)
+            snapshots.update({p["passageId"]: None for p in item.get("passages", [])})
+            snapshots.update({e["passageId"]: None for ident in {pid, *deps}
+                              for e in raw.get(ident, {}).get("evidence", []) if e.get("passageId")})
+            assessments[assessment_id] = assessment
+        except (ValueError, KeyError, TypeError, FileNotFoundError) as error:
+            raise ValueError(f"{assessment_id}: {error}") from None
     quality.index_passages(root, snapshots)
-    return (assessment, indexed, raw, digests, snap["sources"], snapshots,
-            policy.load(root / quality.REVIEW / "policy"))
+    return {ident: (assessment, indexed, raw, digests, snap["sources"], snapshots, policies)
+            for ident, assessment in assessments.items()}
 
+
+def load_inputs(root, assessment_id):
+    return load_inputs_many(root, [assessment_id])[assessment_id]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
