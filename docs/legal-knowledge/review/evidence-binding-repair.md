@@ -62,7 +62,11 @@ protocol as a replacement for the fenced temporal attestation work.
 1. Request `repair.prepare` with `assessmentIds` (one to ten). The response contains
    explicit technical candidates, blockers or no-repair-needed dispositions, plus
    the canonical `repair-proposals.json` artifact. Read the full proposal. A
-   candidate is not an equivalence attestation.
+   missing or malformed historical assessment is reported separately; valid peers
+   are still prepared. Counts account for every requested assessment, and invalid
+   records never produce proposals. Shared corpus, policy or index failures still
+   refuse the request, and single-record verification remains strict. A candidate
+   is not an equivalence attestation.
 2. An independent reviewer uses ordinary `packages.define`, `claims.claim`, source
    and context operations, and `submit.result` with a live REVIEWER fence. Include
    the exact repair marker and an explicit evidence-read and context-read attestation.
