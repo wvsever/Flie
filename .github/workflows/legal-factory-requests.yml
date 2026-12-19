@@ -16,9 +16,10 @@
 # - serialized: claims and submissions, one writer over all request branches.
 # - publication: publication preparation/sync in a separate writer group. Accepted submissions are immutable.
 #   Publication writers still serialize with each other to protect duplicate markers and interrupted replay.
-# The branch-local read-only worker classifies unanswered requests in its own checkout and only sets up the
-# evidence tools when read-only work exists. Pending workers coalesce per branch; the newest worker scans the tip.
-# Failed or incomplete classification falls back to read-only work and the serialized sweep.
+# A short read-only router classifies the pushed branch, then admits the read-only and serialized jobs independently.
+# The read-only worker reclassifies the current tip in its own checkout and prepares evidence tools only if needed.
+# Pending classifiers and readers coalesce in separate per-branch groups; both inspect the current tip.
+# Failed or incomplete classification wakes the applicable workers; durable recovery is unchanged.
 # The scheduled and manual sweep answers every request of both lanes and requeues expired leases.
 # A third job starts ci.yml on publication branches whose pull-request runs wait for approval (see that job).
 name: Legal factory requests
@@ -31,9 +32,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Full recovery or a serialized merge-queue wake-up
+        description: Full recovery, legacy serialized wake-up, or publication-only wake-up
         type: choice
-        options: [recovery, serialized]
+        options: [recovery, serialized, publication]
         default: recovery
 
 permissions:
@@ -41,18 +42,19 @@ permissions:
 
 jobs:
   route:
-    name: Classify and answer read-only legal factory requests
+    name: Classify legal factory requests
     if: github.event_name == 'push' && github.event.deleted != true
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 5
     concurrency:
-      # Preserve the existing read-only group during rollout. A replaced pending worker loses no requests:
-      # each worker scans the current branch tip, not just files in the push event.
-      group: legal-factory-read-only-${{ github.ref }}
+      # Routing must never queue behind evidence-heavy read-only execution.
+      # Coalesced classifiers inspect the current branch tip.
+      group: legal-factory-route-${{ github.ref }}
       cancel-in-progress: false
     permissions:
-      contents: write # read-only operations write only their immutable responses, never the claims ledger
+      contents: read
     outputs:
+      read_only: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.read_only || 'unknown' }}
       serialized: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.serialized || 'unknown' }}
       publication: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.publication || 'unknown' }}
     steps:
@@ -62,9 +64,40 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0 # request branch validation needs the merge base
           sparse-checkout: scripts # checkout uses a blob-less fetch for sparse mode
-      - name: Count unanswered requests of both lanes on the pushed branch
+      - name: Classify unanswered requests on the pushed branch
         id: pending
-        # A failed classification must not silently skip work: missing outputs fall back to both lanes.
+        # A failed classification must not silently skip work: missing outputs wake all applicable lanes.
+        continue-on-error: true
+        env:
+          REQUEST_BRANCH: ${{ github.ref_name }}
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" pending --branch "$REQUEST_BRANCH"
+
+  read-only:
+    name: Answer read-only legal factory requests
+    needs: route
+    if: >-
+      always() && !cancelled() && github.event_name == 'push' && github.event.deleted != true &&
+      (needs.route.result != 'success' || needs.route.outputs.read_only != '0')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    concurrency:
+      # Retain the legacy read-only group during rollout. A pending replacement
+      # reclassifies the current branch tip before it executes any request.
+      group: legal-factory-read-only-${{ github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: write # immutable read-only responses only
+    steps:
+      - name: Check out main, not the request branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0 # request branch validation needs the merge base
+          sparse-checkout: scripts # checkout uses a blob-less fetch for sparse mode
+      - name: Recheck read-only work and setup requirements at current tip
+        id: pending
+        # Routing is only a wake-up hint; use a fresh tip and response inventory for setup.
         continue-on-error: true
         env:
           REQUEST_BRANCH: ${{ github.ref_name }}
@@ -154,9 +187,11 @@ jobs:
   execute:
     name: Answer legal factory requests
     needs: route
-    # Scheduled/manual recovery is unconditional. A read-only push must not enter the global mutation queue.
+    # Recovery and legacy dispatches keep their original semantics. A publication-only
+    # wake-up must not reserve a runner or wait for the global claim/submission group.
     if: >-
       always() && !cancelled() &&
+      (github.event_name != 'workflow_dispatch' || inputs.mode != 'publication') &&
       (github.event_name != 'push' || (github.event.deleted != true &&
       (needs.route.result != 'success' || needs.route.outputs.serialized != '0')))
     runs-on: ubuntu-24.04
@@ -182,17 +217,25 @@ jobs:
         env:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
           REQUEST_BRANCH: ${{ github.ref_name }}
-        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized pending --any --first "$REQUEST_BRANCH"
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized pending --any --lease-candidate --first "$REQUEST_BRANCH"
+
+      - name: Drain lease-only requests without corpus or evidence setup
+        id: lease_fast
+        if: steps.pending.outputs.pending == '1' && steps.pending.outputs.lease_candidate == '1'
+        env:
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+          REQUEST_BRANCH: ${{ github.ref_name }}
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --lease-only --first "$REQUEST_BRANCH" --drain-passes 3
 
       - name: Materialize the pinned corpus for state-changing work
-        if: (github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0'
+        if: (github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0')
         run: |
           before=$(git rev-parse HEAD)
           git sparse-checkout disable
           test "$before" = "$(git rev-parse HEAD)"
 
       - name: Ensure PDF text extractor is available
-        if: (github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0'
+        if: (github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0')
         run: |
           # The runner's package lists usually suffice; otherwise refreshed from the Ubuntu archive with retries.
           bash .github/scripts/apt-install.sh pdftotext poppler-utils
@@ -200,7 +243,7 @@ jobs:
 
       - name: Restore evidence, extraction and context caches
         id: cache
-        if: (github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0'
+        if: (github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0')
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           # .cache/legal-index holds pdftotext output keyed by content hash; without it every run re-extracts each
@@ -215,7 +258,7 @@ jobs:
             legal-factory-
 
       - name: Answer requests
-        if: (github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0'
+        if: (github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0')
         env:
           EVENT: ${{ github.event_name }}
           MODE: ${{ inputs.mode }}
@@ -223,22 +266,22 @@ jobs:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           if [ "$EVENT" = push ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --first "$REQUEST_BRANCH" --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --first "$REQUEST_BRANCH" --drain-passes 3
           elif [ "$MODE" = serialized ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --first legal-factory/requests/flie-merge-queue --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane core sweep
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane core sweep --adaptive --drain-passes 3
           fi
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
       # one full set per legal-index.py or Python version.
       - name: Drop cached extractions of other extraction code
-        if: success() && ((github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0')
+        if: success() && ((github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0'))
         run: python3 scripts/legal-index.py --prune-extractions
 
       - name: Fingerprint the caches
         id: fingerprint
-        if: success() && ((github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0')
+        if: success() && ((github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0'))
         run: |
           # Content hash of every cached file: an unchanged cache is not uploaded again.
           hash=$(find docs/legal-knowledge/review/.cache .cache/legal-context .cache/legal-index -type f -print0 2>/dev/null \
@@ -246,7 +289,7 @@ jobs:
           echo "hash=$hash" >> "$GITHUB_OUTPUT"
 
       - name: Save the caches if their content changed
-        if: success() && ((github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0') && !endsWith(steps.cache.outputs.cache-matched-key, steps.fingerprint.outputs.hash)
+        if: success() && ((github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0')) && !endsWith(steps.cache.outputs.cache-matched-key, steps.fingerprint.outputs.hash)
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -255,10 +298,27 @@ jobs:
             .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ steps.fingerprint.outputs.hash }}
 
+  report:
+    name: Report durable request health
+    needs: execute
+    # Advisory reporting does not hold the exclusive claim writer or delay publication.
+    if: always() && !cancelled() && github.event_name != 'push' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'recovery')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    continue-on-error: true
+    concurrency:
+      group: legal-factory-health-report
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - name: Check out trusted reporting scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          sparse-checkout: scripts
       - name: Report durable request health
-        # Reuse the recovery runner, not one additional job per push. Reporting is advisory.
-        if: always() && !cancelled() && github.event_name != 'push' && inputs.mode != 'serialized'
-        continue-on-error: true
         env:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
         run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" report
@@ -266,8 +326,9 @@ jobs:
   publish:
     name: Prepare and synchronize legal publications
     needs: [route, execute]
-    # A mixed push waits for its own submission worker, but a publication-only push does not
-    # join the claim queue. Recovery runs cover cancelled and older workflow definitions.
+    # A mixed push waits for its own submission worker. A publication-only dispatch skips
+    # execute entirely; always() admits it despite the skipped dependency. The existing
+    # publication writer sweeps durable requests and coalesces pending workers.
     if: >-
       always() && !cancelled() &&
       (github.event_name != 'push' || (github.event.deleted != true &&
@@ -342,11 +403,11 @@ jobs:
           LEGAL_FACTORY_FORMATTER: npx --yes prettier@3.10.1
         run: |
           if [ "$EVENT" = push ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first "$REQUEST_BRANCH" --drain-passes 3
-          elif [ "$MODE" = serialized ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first legal-factory/requests/flie-merge-queue --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4 --first "$REQUEST_BRANCH" --drain-passes 3
+          elif [ "$MODE" = serialized ] || [ "$MODE" = publication ]; then
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4 --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4 --drain-passes 3
           fi
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
@@ -396,6 +457,7 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
+          sparse-checkout: .github/scripts
       - name: Dispatch CI where the head has no usable run
         env:
           GITHUB_TOKEN: ${{ github.token }}

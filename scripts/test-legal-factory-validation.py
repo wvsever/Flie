@@ -524,7 +524,11 @@ class CrossLaneOrderTest(rt.Fixture):
         claim = self.request("claims.claim", {"packageId": package, "role": "REVIEWER",
                                               "queueRequestId": define["requestId"]})
         claim["createdAt"] = "2026-12-12T09:01:00Z"
-        for body in (define, claim):
+        # A separate, older read is not a prerequisite of the claim. It must
+        # stay in the read-only worker even when the writer starts first.
+        unrelated = self.request("validate.digests", {"propositionIds": [rt.pid(2)]})
+        unrelated["createdAt"] = "2026-12-12T08:59:00Z"
+        for body in (unrelated, define, claim):
             rt.write_json(work / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
         rt.git(work, "add", "-A")
         rt.git(work, "commit", "--quiet", "-m", "requests")
@@ -533,6 +537,11 @@ class CrossLaneOrderTest(rt.Fixture):
         self.assertEqual(cli.process_branch(ex, branch, commit, "origin/main", lane="serialized", answered=set()), 2)
         stored = json.loads(ex.store.read(remote.response_path(claim["requestId"])))
         self.assertEqual(stored["status"], "OK", stored["errors"])
+        self.assertFalse(ex.store.exists(remote.response_path(unrelated["requestId"])))
+        self.assertEqual(cli.process_branch(ex, branch, commit, "origin/main", lane="read-only"), 1)
+        self.assertTrue(ex.store.exists(remote.response_path(unrelated["requestId"])))
+        # Count response envelopes, not attachment directories under responses/.
+        self.assertEqual(cli.answered_ids(ex), {define["requestId"], claim["requestId"], unrelated["requestId"]})
         # a branch with only read-only requests is left to the read-only lane
         other = self.request("validate.digests", {"propositionIds": [rt.pid(1)]})
         rt.write_json(work / remote.REQUEST_DIR / f"{other['requestId']}.json", other)
@@ -552,8 +561,26 @@ class WorkflowTest(unittest.TestCase):
     def test_request_workflow_lanes_and_concurrency(self):
         wf = self.load("legal-factory-requests.yml")
         jobs = wf["jobs"]
-        serialized, read_only = jobs["execute"], jobs["route"]
-        self.assertNotIn("read-only", jobs)
+        serialized, router, read_only = jobs["execute"], jobs["route"], jobs["read-only"]
+        self.assertEqual(router["permissions"], {"contents": "read"})
+        self.assertEqual(router["concurrency"], {"group": "legal-factory-route-${{ github.ref }}",
+                                                  "cancel-in-progress": False})
+        self.assertNotEqual(router["concurrency"]["group"], read_only["concurrency"]["group"])
+        self.assertEqual(read_only["needs"], "route")
+        self.assertIn("needs.route.outputs.read_only != '0'", read_only["if"])
+        self.assertIn("needs.route.result != 'success'", read_only["if"])
+        self.assertIn("always() && !cancelled()", read_only["if"])
+        self.assertIn("github.event.deleted != true", read_only["if"])
+        self.assertEqual(len(router["steps"]), 2)
+        self.assertEqual(router["steps"][0]["with"]["sparse-checkout"], "scripts")
+        self.assertEqual(router["steps"][0]["with"]["ref"], "${{ github.event.repository.default_branch }}")
+        route_pending = router["steps"][1]
+        self.assertEqual(route_pending["id"], "pending")
+        self.assertTrue(route_pending["continue-on-error"])
+        self.assertIn('pending --branch "$REQUEST_BRANCH"', route_pending["run"])
+        self.assertNotIn("--capabilities", route_pending["run"])
+        self.assertNotIn("process", route_pending["run"])
+        self.assertNotIn("read-only", jobs["publish"]["needs"])
         self.assertEqual(serialized["concurrency"], {"group": "legal-factory-requests", "cancel-in-progress": False})
         self.assertIn("${{ github.ref }}", read_only["concurrency"]["group"])
         self.assertFalse(read_only["concurrency"]["cancel-in-progress"])
@@ -581,15 +608,61 @@ class WorkflowTest(unittest.TestCase):
         pending = next(step for step in read_only["steps"] if step.get("id") == "pending")
         self.assertTrue(pending["continue-on-error"])
         self.assertIn('pending --branch "$REQUEST_BRANCH"', pending["run"])
-        self.assertIn("steps.pending.outcome == 'success'", read_only["outputs"]["serialized"])
-        self.assertIn("'unknown'", read_only["outputs"]["serialized"])
+        for output in ("read_only", "serialized", "publication"):
+            self.assertIn("steps.pending.outcome == 'success'", router["outputs"][output])
+            self.assertIn("'unknown'", router["outputs"][output])
+        self.assertIn("--capabilities", pending["run"])
         process = next(step for step in read_only["steps"] if "--lane read-only" in step.get("run", ""))
         self.assertIn("steps.pending.outcome != 'success'", process["if"])
         self.assertIn("steps.pending.outputs.read_only != '0'", process["if"])
         self.assertIn('process --branch "$REQUEST_BRANCH"', process["run"])
         self.assertNotIn("sweep", json.dumps(read_only))
         self.assertIn("--lane serialized", json.dumps(serialized))
-        self.assertIn("sweep --first", json.dumps(serialized))
+        # Verify the actual state-changing sweep, including adaptive scheduling and priority routing.
+        answer = next(step for step in serialized["steps"] if step.get("name") == "Answer requests")
+        self.assertIn('sweep --adaptive --first "$REQUEST_BRANCH" --drain-passes 3', answer["run"])
+        self.assertIn("sweep --adaptive --first legal-factory/requests/flie-merge-queue --drain-passes 3",
+                      answer["run"])
+        self.assertIn("--lane core sweep", answer["run"])
+
+    def test_publication_dispatch_does_not_enter_claim_writer(self):
+        wf = self.load("legal-factory-requests.yml")
+        triggers = wf.get("on", wf.get(True))
+        mode = triggers["workflow_dispatch"]["inputs"]["mode"]
+        self.assertEqual(mode["default"], "recovery")
+        self.assertEqual(mode["options"], ["recovery", "serialized", "publication"])
+        jobs = wf["jobs"]
+        self.assertEqual(jobs["route"]["if"], "github.event_name == 'push' && github.event.deleted != true")
+        self.assertIn("github.event_name != 'workflow_dispatch' || inputs.mode != 'publication'",
+                      jobs["execute"]["if"])
+        self.assertEqual(jobs["publish"]["needs"], ["route", "execute"])
+        self.assertIn("always() && !cancelled()", jobs["publish"]["if"])
+        self.assertIn("github.event_name != 'push'", jobs["publish"]["if"])
+        answer = next(step for step in jobs["publish"]["steps"] if step.get("name") == "Answer requests")
+        self.assertIn('[ "$MODE" = serialized ] || [ "$MODE" = publication ]', answer["run"])
+        self.assertIn("--first legal-factory/requests/flie-merge-queue --drain-passes 3", answer["run"])
+        self.assertEqual(jobs["publish"]["concurrency"]["group"], "legal-factory-publications")
+        self.assertFalse(jobs["publish"]["concurrency"]["cancel-in-progress"])
+
+    def test_lease_fast_path_and_reporting_do_not_hold_unnecessary_setup(self):
+        jobs = self.load("legal-factory-requests.yml")["jobs"]
+        writer = jobs["execute"]
+        steps = writer["steps"]
+        fast = next(step for step in steps if step.get("id") == "lease_fast")
+        self.assertIn("--lease-only", fast["run"])
+        self.assertIn("steps.pending.outputs.lease_candidate == '1'", fast["if"])
+        for name in ("Materialize the pinned corpus for state-changing work",
+                     "Ensure PDF text extractor is available", "Answer requests"):
+            step = next(s for s in steps if s.get("name") == name)
+            self.assertLess(steps.index(fast), steps.index(step))
+            self.assertIn("steps.lease_fast.outputs.full_setup_required != '0'", step["if"])
+        self.assertNotIn("Report durable request health", [step.get("name") for step in steps])
+        report = jobs["report"]
+        self.assertEqual(report["needs"], "execute")
+        self.assertEqual(report["permissions"], {"contents": "read"})
+        self.assertNotEqual(report["concurrency"]["group"], writer["concurrency"]["group"])
+        self.assertNotIn("report", jobs["publish"]["needs"])
+        self.assertEqual(report["steps"][0]["with"]["sparse-checkout"], "scripts")
 
     def test_lr7_pipeline_is_one_workflow(self):
         names = {p.name for p in (HERE.parent / ".github/workflows").glob("*.yml")}

@@ -206,7 +206,8 @@ def profiled_answer(ex, raw, name, session, commit, problem, lane):
 
 
 def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, statuses=None,
-                   pending_rows=None, known_pending=None, global_cycles=None, deferred=None):
+                   pending_rows=None, known_pending=None, global_cycles=None, deferred=None,
+                   waiting_responses=None):
     if not branch.startswith(remote.REQUEST_PREFIX):
         raise SystemExit(f"{branch} is not a request branch ({remote.REQUEST_PREFIX}<session>)")
     session = branch[len(remote.REQUEST_PREFIX):]
@@ -253,6 +254,8 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                 print(f"{name[:-5]}: deferred until its pending request dependencies are answered")
                 if deferred is not None:
                     deferred.add(branch)
+                if waiting_responses is not None:
+                    waiting_responses[name[:-5]] = paths - present
                 continue
         response = profiled_answer(ex, raw, name, session, commit, problem, lane)
         if response is None:
@@ -350,14 +353,14 @@ def cmd_process(args):
     return 0
 
 
-def independent_queue_syncs(branch, rows, known_pending):
+def independent_queue_syncs(branch, rows, known_pending, *, minimum=2):
     """Only independent, explicitly fenced, same-base queue syncs may overlap.
 
     Do not parallelize arbitrary sessions, mixed operations, dependent
     requests or duplicate targets. Each selected row still passes the full
     process_branch/Executor validation and atomic response/publication CAS.
     """
-    if branch != remote.REQUEST_PREFIX + "flie-merge-queue" or len(rows) < 2:
+    if branch != remote.REQUEST_PREFIX + "flie-merge-queue" or len(rows) < minimum:
         return False
     bases, targets, ids = set(), set(), set()
     try:
@@ -523,10 +526,97 @@ def prioritize_independent_claims(ex, visits, active, known_pending, global_rows
     return ordered, promotions, bypassed
 
 
+LEASE_ONLY_OPERATIONS = frozenset({"claims.renew", "claims.release", "claims.expire"})
+
+
+def lease_only_request(raw):
+    """Setup capability only: these handlers require no checked-out corpus.
+    Unknown, oversized, malformed or explicitly dependent work needs the full
+    worker. Authoritative request validation and the ledger still run normally."""
+    try:
+        if len(raw) > remote.MAX_REQUEST_BYTES:
+            return False
+        body = json.loads(raw)
+        operation = body.get("operation")
+        return (isinstance(operation, str) and operation in LEASE_ONLY_OPERATIONS
+                and isinstance(body.get("parameters"), dict) and not request_dependencies(raw))
+    except (ValueError, AttributeError, TypeError):
+        return False
+
+
+def lease_setup_result(required):
+    print(f"Lease-only worker: full setup required={int(required)}", flush=True)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            out.write(f"full_setup_required={int(required)}\n")
+
+
+ADAPTIVE_MAX_PASSES = 6
+ADAPTIVE_MAX_SECONDS = 180
+ADAPTIVE_BACKLOG_THRESHOLD = 4
+ADAPTIVE_AGE_THRESHOLD = 60
+
+
+def scheduling_backlog(rows, lane, now):
+    """Count unique durable IDs in this lane, with bounded advisory age.
+    Agent timestamps never authorize work or override request ordering."""
+    ids, ages = set(), {}
+    for created, path, raw in rows:
+        if not lane_matches(remote.lane_of(raw), lane):
+            continue
+        rid = path.rsplit("/", 1)[1][:-5]
+        ids.add(rid)
+        at = timestamp(created)
+        if at is not None and at <= now:
+            ages[rid] = min(ages.get(rid, float("inf")), max(0, now - at))
+    return len(ids), max(ages.values(), default=None), len(ids - ages.keys())
+
+
+def adaptive_drain_budget(count, oldest, configured_passes):
+    """Expand only a busy worker's next-pass budget; never poll an idle queue."""
+    busy = count >= ADAPTIVE_BACKLOG_THRESHOLD or (
+        count >= 2 and oldest is not None and oldest >= ADAPTIVE_AGE_THRESHOLD)
+    return ((max(configured_passes, ADAPTIVE_MAX_PASSES), ADAPTIVE_MAX_SECONDS)
+            if busy else (configured_passes, 120))
+
+
+def available_cpus():
+    try:
+        count = len(os.sched_getaffinity(0))
+    except (AttributeError, OSError):
+        count = os.cpu_count()
+    return max(1, count or 1)
+
+
+def publication_capacity(configured, jobs, cpus):
+    """Bound existing independent cohorts, leaving capacity for validation subprocesses.
+    Never increase beyond configured concurrency or admit additional kinds of work."""
+    return min(configured, max(1, jobs), max(1, cpus - 1))
+
+
+def newly_ready_dependencies(ex, waiting_responses):
+    """One fresh, batched readiness observation, not an idle polling loop.
+
+    Only previously deferred requests whose entire missing response set is
+    now durable and which have not themselves been answered can reopen a
+    no-progress pass. This does not certify the dependency's success.
+    """
+    if not waiting_responses:
+        return set()
+    own = {rid: remote.response_path(rid) for rid in waiting_responses}
+    paths = set(own.values()).union(*waiting_responses.values())
+    ex.store.refresh()
+    present = ex.store.existing_paths(paths)
+    return {rid for rid, missing in waiting_responses.items()
+            if own[rid] not in present and missing <= present}
+
+
 def cmd_sweep(args):
     """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
     the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
     run that replaced it. One failing branch does not stop the others; the exit status reports it."""
+    if args.lease_only and args.lane != "serialized":
+        raise SystemExit("--lease-only requires the serialized lane")
     ex = executor(args)
     started = time.monotonic()
     failed = 0
@@ -543,7 +633,9 @@ def cmd_sweep(args):
             print(f"lease expiry not finished: {type(error).__name__}: {error}", file=sys.stderr)
 
     # Reap before fetching the corpus or enumerating requests, which may be
-    # slow or fail. Only the claim-writing lanes may mutate the ledger.
+    # slow or fail. The sparse lease-only path holds the same exclusive writer
+    # slot and needs no corpus for expiry, even if heavy work forces fallback.
+    # Only the claim-writing lanes may mutate the ledger.
     if args.lane not in ("read-only", "publication"):
         reap_leases()
     main_ref = fetch_main(args)
@@ -555,14 +647,26 @@ def cmd_sweep(args):
     cached_rows = {}
     passes = 0
     tree_reads = inactive_skips = other_lane_skips = visited = 0
-    lightweight_promotions = expensive_bypasses = 0
+    lightweight_promotions = expensive_bypasses = priority_sync_promotions = 0
     scheduling_seconds = inventory_seconds = processing_seconds = 0.0
-    for pass_number in range(args.drain_passes):
+    adaptive = args.adaptive and args.lane in ("serialized", "publication", "core")
+    dependency_rechecks = dependency_continuations = 0
+    planned_passes, planned_seconds = args.drain_passes, 120
+    scheduling_history = []
+    peak_workers = 0
+    cpus = available_cpus() if adaptive else None
+    def worker_count(jobs):
+        nonlocal peak_workers
+        workers = (publication_capacity(args.publication_workers, jobs, cpus) if adaptive
+                   else min(args.publication_workers, max(1, jobs)))
+        peak_workers = max(peak_workers, workers)
+        return workers
+    for pass_number in range(ADAPTIVE_MAX_PASSES if adaptive else args.drain_passes):
         if pass_number:
             # Never keep a warm executor working against a known superseded corpus. Check the current
             # main before admitting another pass. A new workflow/recovery will pick up the remainder.
-            if time.monotonic() - started >= 120 or git("rev-parse", "HEAD").strip() != git(
-                    "rev-parse", fetch_main(args)).strip():
+            if (pass_number >= planned_passes or time.monotonic() - started >= planned_seconds
+                    or git("rev-parse", "HEAD").strip() != git("rev-parse", fetch_main(args)).strip()):
                 break
             heads = request_heads(args)
         changed = [(sha, branch) for sha, branch in heads if seen.get(branch) != sha or branch in deferred]
@@ -599,6 +703,21 @@ def cmd_sweep(args):
                 failed += 1
                 print(f"{branch}: request scan failed: {error}", file=sys.stderr)
         global_rows = sorted(row for rows in active.values() for row in rows)
+        if args.lease_only:
+            # Decide on the exact inventory that will be executed, not the
+            # earlier workflow's hint. No heavy request or read prerequisite
+            # may enter the sparse worker, even on a later warm pass.
+            if scan_errors or any(not lease_only_request(raw) for _, _, raw in global_rows
+                                  if remote.lane_of(raw) == "serialized"):
+                lease_setup_result(True)
+                return 0
+        if adaptive:
+            count, oldest, unknown = scheduling_backlog(global_rows, args.lane, time.time())
+            planned_passes, planned_seconds = adaptive_drain_budget(count, oldest, args.drain_passes)
+            scheduling_history.append({"pass": pass_number + 1, "pendingIds": count,
+                                       "oldestAgeSeconds": round(oldest, 2) if oldest is not None else None,
+                                       "unknownAgeIds": unknown, "passLimit": planned_passes,
+                                       "secondsLimit": planned_seconds})
         known_pending = {path.rsplit("/", 1)[1][:-5] for _, path, _ in global_rows}
         _, cycles = dependency_order(global_rows)
         inventory_seconds += time.monotonic() - inventory_started
@@ -606,25 +725,30 @@ def cmd_sweep(args):
         passes += 1
         before = sum(statuses.values())
         deferred = set()
+        waiting_responses = {}
         def visit(worker, sha, branch, rows=None):
             local_statuses = collections.Counter()
             local_deferred = set()
+            local_waiting = {}
             try:
                 process_branch(worker, branch, sha, main_ref, args.lane, answered, local_statuses,
-                               active[branch] if rows is None else rows, known_pending, cycles, local_deferred)
-                return local_statuses, local_deferred, 0, 0
+                               active[branch] if rows is None else rows, known_pending, cycles, local_deferred,
+                               local_waiting)
+                return local_statuses, local_deferred, local_waiting, 0, 0
             except SystemExit as error:
                 print(f"{branch}: skipped: {error}", file=sys.stderr)
-                return local_statuses, local_deferred, 1, 0
+                return local_statuses, local_deferred, local_waiting, 1, 0
             except Exception as error:
                 print(f"{branch}: not finished, retried by the next run: {type(error).__name__}: {error}", file=sys.stderr)
-                return local_statuses, local_deferred, 0, 1
+                return local_statuses, local_deferred, local_waiting, 0, 1
 
         def collect(outcome):
             nonlocal skipped, failed
-            counts, waiting, skip_count, fail_count = outcome
+            counts, waiting, missing, skip_count, fail_count = outcome
             statuses.update(counts)
             deferred.update(waiting)
+            for rid, paths in missing.items():
+                waiting_responses.setdefault(rid, set()).update(paths)
             skipped += skip_count
             failed += fail_count
 
@@ -650,11 +774,49 @@ def cmd_sweep(args):
                     parallel.append((sha, branch))
                     continue
             sequential.append((sha, branch))
+        def visit_sequential(sha, branch):
+            rows = active[branch]
+            if (args.lane == "publication" and args.publication_workers > 1
+                    and independent_queue_syncs(branch, rows, known_pending)):
+                # Separate executors and private response-store refs; the
+                # shared response ref arbitrates each atomic push via CAS.
+                # No other publication branch visit overlaps this cohort.
+                workers = worker_count(len(rows))
+                print(f"Parallel fenced queue syncs: {len(rows)} requests, "
+                      f"{workers} workers", flush=True)
+                with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                    # Construct private executors inside the bounded worker pool, not for
+                    # the entire backlog before any response has been persisted.
+                    def sync_row(row):
+                        return visit(executor(args), sha, branch, [row])
+                    futures = [pool.submit(sync_row, row) for row in rows]
+                    for future in futures:
+                        collect(future.result())
+                ex.store.refresh()
+            else:
+                collect(visit(ex, sha, branch))
+        # Honor an explicit merge-queue wake-up before starting the prepare pool.
+        # Adaptive recovery without a trigger also has to unblock the queue when
+        # its wake-up was lost or coalesced. Never overtake an explicit agent
+        # trigger, or promote a mixed, dependent or ambiguous queue cohort.
+        queue_branch = remote.REQUEST_PREFIX + "flie-merge-queue"
+        if args.lane == "publication" and (args.first == queue_branch or (adaptive and not args.first)):
+            for item in sequential:
+                sha, branch = item
+                if branch == queue_branch and independent_queue_syncs(
+                        branch, active[branch], known_pending, minimum=1):
+                    sequential.remove(item)
+                    priority_sync_promotions += len(active[branch])
+                    visit_sequential(sha, branch)
+                    break
         if parallel:
             # Each worker has its own response store and pinned publication worktree.
             # Atomic branch+response commits arbitrate overlapping submission sets.
-            with concurrent.futures.ThreadPoolExecutor(max_workers=args.publication_workers) as pool:
-                futures = [pool.submit(visit, executor(args), sha, branch) for sha, branch in parallel]
+            with concurrent.futures.ThreadPoolExecutor(max_workers=worker_count(len(parallel))) as pool:
+                def prepare_branch(item):
+                    sha, branch = item
+                    return visit(executor(args), sha, branch)
+                futures = [pool.submit(prepare_branch, item) for item in parallel]
                 for future in futures:
                     collect(future.result())
             ex.store.refresh()
@@ -666,32 +828,35 @@ def cmd_sweep(args):
             expensive_bypasses += bypassed
             scheduling_seconds += time.monotonic() - scheduling_started
         for sha, branch in sequential:
-            rows = active[branch]
-            if (args.lane == "publication" and args.publication_workers > 1
-                    and independent_queue_syncs(branch, rows, known_pending)):
-                # Separate executors and private response-store refs; the
-                # shared response ref arbitrates each atomic push via CAS.
-                # No other publication branch visit overlaps this cohort.
-                print(f"Parallel fenced queue syncs: {len(rows)} requests, "
-                      f"{args.publication_workers} workers", flush=True)
-                with concurrent.futures.ThreadPoolExecutor(max_workers=args.publication_workers) as pool:
-                    futures = [pool.submit(visit, executor(args), sha, branch, [row]) for row in rows]
-                    for future in futures:
-                        collect(future.result())
-                ex.store.refresh()
-            else:
-                collect(visit(ex, sha, branch))
+            visit_sequential(sha, branch)
         processing_seconds += time.monotonic() - processing_started
-        # A no-work pass exits immediately; no idle polling, and no retry loop on a failing branch.
-        if failed or skipped or sum(statuses.values()) == before:
+        # No retry loop on failure. A pass with no local responses may still
+        # have made progress in another lane: check only actual deferred
+        # dependencies, once, and only if a further pass can be admitted.
+        if failed or skipped:
             break
+        if sum(statuses.values()) == before:
+            if (not waiting_responses or pass_number + 1 >= planned_passes
+                    or time.monotonic() - started >= planned_seconds):
+                break
+            dependency_rechecks += 1
+            if not newly_ready_dependencies(ex, waiting_responses):
+                break
+            dependency_continuations += 1
     diagnostics = {"requestTreeReads": tree_reads, "inactiveBranchSkips": inactive_skips,
                    "otherLaneBranchSkips": other_lane_skips, "branchVisits": visited,
                    "lightweightClaimPromotions": lightweight_promotions,
+                   "priorityQueueSyncPromotions": priority_sync_promotions,
                    "expensiveBranchBypasses": expensive_bypasses,
                    "claimSchedulingSeconds": round(scheduling_seconds, 2),
                    "inventorySeconds": round(inventory_seconds, 2),
-                   "processingSeconds": round(processing_seconds, 2)}
+                   "processingSeconds": round(processing_seconds, 2),
+                   "dependencyReadinessRechecks": dependency_rechecks,
+                   "dependencyReadyContinuations": dependency_continuations}
+    if adaptive:
+        diagnostics.update({"adaptiveScheduling": True, "availableCpus": cpus,
+                            "peakPublicationWorkers": peak_workers,
+                            "backlogAdmission": scheduling_history})
     print("Factory sweep diagnostics: " + json.dumps(diagnostics, sort_keys=True))
     if args.lane in ("read-only", "publication"):
         print(f"{len(heads)} request branch(es) swept in the {args.lane} lane")
@@ -701,6 +866,8 @@ def cmd_sweep(args):
         return 1 if failed else 0
     # A long sweep may have seen additional leases expire since its start.
     reap_leases()
+    if args.lease_only and not failed and not skipped:
+        lease_setup_result(False)
     print(f"{len(heads)} request branch(es) swept; {expired} expired lease(s) requeued")
     step_summary("Factory sweep", {"lane": args.lane, "branches": len(seen), "passes": passes, "skippedBranches": skipped,
                                   **diagnostics, "failures": failed, "responsesWritten": sum(statuses.values()),
@@ -715,6 +882,8 @@ def cmd_pending(args):
     A push router can classify its branch in one scan, before either execution lane is queued."""
     if args.capabilities and (not args.branch or args.any):
         raise SystemExit("--capabilities requires --branch and exact counts")
+    if args.lease_candidate and (not args.any or args.lane != "serialized"):
+        raise SystemExit("--lease-candidate requires --any and the serialized lane")
     # Classification uses request and response refs only. The actual executor
     # independently fetches main and checks branch cleanliness before execution.
     store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
@@ -724,13 +893,15 @@ def cmd_pending(args):
         # A workflow gate only needs existence, not exact counts. A negative result still
         # requires scanning every head; the writer independently rechecks a fresh snapshot.
         heads.sort(key=lambda row: (row[1] != args.first, row[1]))
-        found = any(lane_matches(remote.lane_of(raw), args.lane)
-                    for sha, _ in heads for _, _, raw in request_rows(sha, answered))
-        pending = int(found)
+        found = next((raw for sha, _ in heads for _, _, raw in request_rows(sha, answered)
+                      if lane_matches(remote.lane_of(raw), args.lane)), None)
+        pending = int(found is not None)
         print(f"Unanswered {args.lane} work present: {bool(pending)}")
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
                 out.write(f"pending={pending}\n")
+                if args.lease_candidate:
+                    out.write(f"lease_candidate={int(found is not None and lease_only_request(found))}\n")
         return 0
     counts = {"read-only": 0, "serialized": 0, "publication": 0}
     read_only_needs_evidence = False
@@ -986,6 +1157,10 @@ def main(argv=None):
     s.set_defaults(fn=cmd_process)
     s = sub.add_parser("sweep")
     s.add_argument("--first", help="request branch to answer before the others (the branch that was pushed)")
+    s.add_argument("--adaptive", action="store_true",
+                   help="bounded backlog-aware draining and publication worker capacity")
+    s.add_argument("--lease-only", action="store_true",
+                   help="serialized sparse fast path; report full_setup_required if any heavy work exists")
     s.add_argument("--publication-workers", type=int, choices=(1, 2, 3, 4), default=1,
                    help="maximum parallel prepare workers across request branches; sync stays sequential")
     s.add_argument("--drain-passes", type=int, choices=(1, 2, 3), default=1,
@@ -994,6 +1169,7 @@ def main(argv=None):
     s = sub.add_parser("pending")
     s.add_argument("--branch", help="one request branch (default: all)")
     s.add_argument("--any", action="store_true", help="existence only: pending=0 or 1, no exact lane counts")
+    s.add_argument("--lease-candidate", action="store_true", help="hint whether first serialized work is lease-only")
     s.add_argument("--capabilities", action="store_true", help="include setup requirements and pinned branch tip")
     s.add_argument("--first", help="prefer this branch for the existence check")
     s.set_defaults(fn=cmd_pending)
