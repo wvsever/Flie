@@ -1116,13 +1116,15 @@ def op_source_dependencies(ex, request, given):
 def op_source_acquire(ex, request, given):
     p = params(given, required={"sourceIds": id_list(acquisition.SOURCE_ID, "approved acquisition IDs",
                                                     high=acquisition.MAX_SOURCES)})
-    missing = sorted(set(p["sourceIds"]) - acquisition.approved_ids(ex.root))
+    bindings = acquisition.approved_bindings(ex.root)
+    missing = sorted(set(p["sourceIds"]) - bindings.keys())
     if missing:
         raise Refusal("INVALID", "SOURCE_NOT_FETCH_APPROVED",
                       "No unambiguous fetch-approved dated manifest for: " + ", ".join(missing))
     intent = {"schemaVersion": SCHEMA_VERSION, "requestId": request["requestId"],
               "sessionId": request["sessionId"], "createdAt": stamp(ex.now()),
-              "executorCommit": ex.head(), "sourceIds": p["sourceIds"]}
+              "executorCommit": ex.head(), "sourceIds": p["sourceIds"],
+              "sourceBindings": {sid: bindings[sid] for sid in p["sourceIds"]}}
     return {"state": "QUEUED", "sourceIds": p["sourceIds"],
             "receiptPath": acquisition.receipt_path(request["requestId"]),
             "notice": "Intent accepted; no download or archive approval yet."}, {

@@ -1,5 +1,4 @@
 import datetime
-import hashlib
 import json
 import pathlib
 import sys
@@ -34,7 +33,7 @@ class Store:
 
 def intent(ident, sources):
     return {"schemaVersion": "1.0.0", "requestId": ident, "createdAt": "2026-12-19T00:00:00Z",
-            "sourceIds": sources}
+            "sourceIds": sources, "sourceBindings": {sid: SHA for sid in sources}}
 
 
 class Requests(unittest.TestCase):
@@ -63,6 +62,23 @@ class Requests(unittest.TestCase):
                 with self.assertRaises(remote.Refusal):
                     remote.op_source_acquire(ex, req, bad)
 
+    def test_changed_manifestation_cannot_be_substituted(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "docs").mkdir()
+            path = root / "docs/legal-acquisition-2026-12-19.json"
+            row = {"id": "one", "url": "https://example.invalid/original",
+                   "mode": "fetch", "authority": "LEGISLATION"}
+            path.write_text(json.dumps({"sources": [row]}))
+            old = intent(ID, ["one"])
+            old["sourceBindings"] = a.approved_bindings(root)
+            row["url"] = "https://example.invalid/consolidated"
+            path.write_text(json.dumps({"sources": [row]}))
+            plan = a.bind_plan({"requests": [old]}, root)
+            self.assertEqual(plan["approvedSourceIds"], [])
+            receipts = a.receipts(plan, {"rows": []}, {"results": []}, {}, "123")
+            self.assertEqual(receipts[0]["sources"][0]["status"], "MANIFESTATION_CHANGED_OR_NO_LONGER_APPROVED")
+
     def test_completed_intents_not_replayed(self):
         store = Store({a.intent_path(ID): a.encode(intent(ID, ["one"])),
                        a.intent_path(ID2): a.encode(intent(ID2, ["one", "two"])),
@@ -73,6 +89,7 @@ class Requests(unittest.TestCase):
 
     def test_shared_source_receipts_and_deferral(self):
         plan = {"requests": [intent(ID, ["one", "two"]), intent(ID2, ["one"])],
+                "approvedByRequest": {ID: ["one", "two"], ID2: ["one"]},
                 "approvedSourceIds": ["one", "two"]}
         backlog = {"rows": [{"sourceIds": ["one"], "key": "k1", "status": "READY_FOR_CANDIDATE_FETCH"},
                             {"sourceIds": ["two"], "key": "k2", "status": "RETRY_DEFERRED"}]}

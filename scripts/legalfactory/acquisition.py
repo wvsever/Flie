@@ -4,6 +4,7 @@ Only IDs from fetch-approved dated manifests on trusted main are admitted. The
 request executor never downloads bytes; the separate acquisition worker handles
 transport, and only the independent reviewed importer can publish legal sources.
 """
+import hashlib
 import json
 import re
 import urllib.parse
@@ -22,7 +23,7 @@ def encode(value):
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
 
 
-def approved_ids(root):
+def approved_bindings(root):
     """Same dated-manifest admission boundary as the existing backlog planner."""
     locations = {}
     for path in sorted((root / "docs").glob("legal-acquisition-*.json")):
@@ -39,10 +40,26 @@ def approved_ids(root):
                     or parsed.password is not None or parsed.port not in (None, 443)
                     or "/mopdf/" in parsed.path.lower()):
                 continue
-            locations.setdefault(ident, set()).add(url)
+            binding = hashlib.sha256(encode({k: row.get(k) for k in
+                                              ('url', 'authority', 'mode', 'language', 'version', 'instrumentDate')})).hexdigest()
+            locations.setdefault(ident, set()).add(binding)
     # Multiple locations for a single ID require reconciliation rather than
     # arbitrarily selecting a legal manifestation for an agent.
-    return {ident for ident, urls in locations.items() if len(urls) == 1}
+    return {ident: next(iter(bindings)) for ident, bindings in locations.items() if len(bindings) == 1}
+
+
+def approved_ids(root):
+    return set(approved_bindings(root))
+
+
+def bind_plan(plan, root):
+    current = approved_bindings(root)
+    plan['approvedByRequest'] = {
+        i['requestId']: [sid for sid in i['sourceIds'] if current.get(sid) == i['sourceBindings'][sid]]
+        for i in plan['requests']
+    }
+    plan['approvedSourceIds'] = sorted({sid for ids in plan['approvedByRequest'].values() for sid in ids})
+    return plan
 
 
 def intent_path(request_id):
@@ -62,6 +79,10 @@ def check_intent(intent, ident):
             or not all(isinstance(s, str) and SOURCE_ID.fullmatch(s) for s in ids)
             or len(ids) != len(set(ids))):
         raise ValueError("invalid stored acquisition source IDs")
+    bindings = intent.get("sourceBindings")
+    if (not isinstance(bindings, dict) or set(bindings) != set(ids)
+            or not all(isinstance(v, str) and re.fullmatch(r"[a-f0-9]{64}", v) for v in bindings.values())):
+        raise ValueError("invalid stored acquisition manifestation bindings")
     return intent
 
 
@@ -95,7 +116,7 @@ def candidate_view(artifact):
         return None
     sid, name, sha, size, run_id = (artifact.get(k) for k in ("sourceId", "file", "sha256", "bytes", "runId"))
     if (not isinstance(sid, str) or not SOURCE_ID.fullmatch(sid)
-            or name not in {sid + ".html", sid + ".pdf"}
+            or not isinstance(name, str) or name not in {sid + ".html", sid + ".pdf"}
             or not isinstance(sha, str) or not re.fullmatch(r"[a-f0-9]{64}", sha)
             or type(size) is not int or not 0 < size <= 16 * 1024 * 1024
             or not isinstance(run_id, str) or not run_id.isdecimal()
@@ -105,21 +126,21 @@ def candidate_view(artifact):
                                      "expectedExpiryDay") if k in artifact}
 
 
-def receipts(plan, backlog, report, attempts, run_id):
+def receipts(plan, backlog, report, attempts, run_id, artifact_id=None):
     """Produce terminal attempt receipts, not an assertion of legal validity.
     A later explicit request is subject to existing backoff and archive checks.
     """
     rows = backlog["rows"]
     results = {r["backlogKey"]: r for r in report["results"]}
-    approved = set(plan["approvedSourceIds"])
     out = []
     for intent in plan["requests"]:
+        approved = set(plan["approvedByRequest"][intent["requestId"]])
         items = []
         for sid in intent["sourceIds"]:
             matches = [r for r in rows if sid in r["sourceIds"]]
             item = {"sourceId": sid}
             if sid not in approved:
-                item["status"] = "NO_LONGER_APPROVED"
+                item["status"] = "MANIFESTATION_CHANGED_OR_NO_LONGER_APPROVED"
             elif len(matches) != 1:
                 item["status"] = "AMBIGUOUS_MANIFESTATION" if matches else "NOT_IN_BACKLOG"
             else:
@@ -138,6 +159,8 @@ def receipts(plan, backlog, report, attempts, run_id):
                 if item["status"] in {"DOWNLOADED_UNREVIEWED", "CANDIDATE_AWAITING_REVIEW"}:
                     artifact = candidate_view(old.get("candidateArtifact"))
                     if artifact:
+                        if artifact["runId"] == str(run_id) and isinstance(artifact_id, str) and artifact_id.isdecimal():
+                            artifact["artifactId"] = int(artifact_id)
                         item["candidate"] = artifact
                     else:
                         item["status"] = "CANDIDATE_METADATA_UNAVAILABLE"

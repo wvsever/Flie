@@ -18,17 +18,20 @@ def load(path):
 def plan(output):
     store = Store(ROOT)
     data = a.pending(store)
-    data["approvedSourceIds"] = sorted(set(data["sourceIds"]) & a.approved_ids(ROOT))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(a.encode(data))
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
         stream.write(f"count={len(data['requests'])}\n")
 
 
+def bind(path):
+    path.write_bytes(a.encode(a.bind_plan(load(path), ROOT)))
+
+
 def prepare(directory, candidates):
     data = a.receipts(load(directory / "request-plan.json"), load(directory / "backlog.json"),
                       load(candidates / "acquisition-report.json"), load(directory / "attempts.json"),
-                      os.environ["GITHUB_RUN_ID"])
+                      os.environ["GITHUB_RUN_ID"], os.environ.get("CANDIDATE_ARTIFACT_ID"))
     (directory / "request-receipts.json").write_bytes(a.encode(data))
 
 
@@ -57,6 +60,8 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("plan")
     p.add_argument("output", type=pathlib.Path)
+    p = sub.add_parser("bind")
+    p.add_argument("path", type=pathlib.Path)
     p = sub.add_parser("prepare")
     p.add_argument("directory", type=pathlib.Path)
     p.add_argument("candidates", type=pathlib.Path)
@@ -65,6 +70,8 @@ def main():
     args = parser.parse_args()
     if args.command == "plan":
         plan(args.output)
+    elif args.command == "bind":
+        bind(args.path)
     elif args.command == "prepare":
         prepare(args.directory, args.candidates)
     else:
