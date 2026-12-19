@@ -1,0 +1,70 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-19T17:17:07Z",
+  "executorCommit": "1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+  "requestCommit": "f42259b87f3541481bfb759bbed59025e4f48348",
+  "runAttempt": "1",
+  "runId": "50516118036",
+  "startedAt": "2026-12-19T17:17:06Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b907",
+ "requestSha256": "060d213a10f869ca810983752d6227b5481489bcbe0acdd679efb415928d5b3d",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 427,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 107,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 21,
+     "COMPLETE": 172,
+     "IMPROVING": 0,
+     "QUEUED": 233,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 534
+   },
+   "membersBlocked": 31,
+   "membersCompleted": 1774,
+   "revision": 768,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 21,
+    "COMPLETE": 172,
+    "IMPROVING": 0,
+    "QUEUED": 340,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt-temporal-p2-20261219-b",
+ "status": "OK"
+}
