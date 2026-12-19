@@ -2920,3 +2920,23 @@ Raw acquisition provenance:
 | `flemish-heritage-subsidy-amendment-2026-04-03` | 42,338 | `a0d67dc4c966480e011578d1424f35576f3207bdf8c430044507e5888333b194` |
 | `flemish-heritage-enforcement-amendment-2025-12-12` | 68,076 | `7331fa4ce25271a16281a0d7b50ed7c0e80d9260d8c866a6d521aeed001a4f22` |
 | `flemish-heritage-local-policy-amendment-2022-09-02` | 136,011 | `56269e5fc7cb5917733dd51d71c17bb4b9b8b5c6b5f486fd800e9031bcd150b7` |
+
+## Reviewed EPB amendment archive copies of 19 December 2026
+
+Independent archive review by GPT-6.2 session chatgpt-source-reconcile-20261219-1054. Gazette original reviews merged in PR #821. Original ZIP checksums, CRC, candidate report and receipt hashes and lengths matched. The official Codex print rendering is dated 18 December 2026, not an authentic Gazette manifestation. Independently inspected Codex articles 1–37, including art. 26, both formula subscripts in art. 36, and art. 37 commencement and application. No separate annex or private-person notice identified. No legal-force verification or finding closure.
+
+The current index decodes HTML as UTF-8. Raw Gazette originals are ISO-8859-1. Only publisher script elements were removed from the three copies, and the two Gazette encodings were converted losslessly to UTF-8 with the charset declaration updated. Independent local DOM inspection confirmed identical normalized visible text, unchanged tables, subscripts and superscripts and all non-script attributes except the explicit charset update. Codex derived bytes are script-free; manual privacy screen found zero valid national register numbers and zero notice markers. The import rechecks exact raw and derived hashes, normalized text and markup signatures, extraction and privacy before writing. Belgian official acts may be reused under article XI.172 section 2 of the Code of Economic Law. Registry hashes bind derived copies; original provenance remains separately recorded. No automatic legal finding closure.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2017011332-gazette-article` | [Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUMAC 2017011332](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2017-03-30&numac=2017011332) | browser | LEGISLATION | VERIFIED | 38420 | `468c6bc78b58dd6a7b611d344c8824429a332c8ff52d43a213588ec6ddc1b336` |
+| `be-2023047706-gazette-article` | [Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficiency and environmentally friendly energy production, NUMAC 2023047706](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-12-07&numac=2023047706) | browser | LEGISLATION | VERIFIED | 49147 | `1c57d7c09f22e30735e8112340e7b9b1f24c9e0904fdfa0a1ba0c46d6220ca87` |
+| `flemish-energy-amending-decree-2022-03-18-codex` | [Flemish decree of 18 March 2022 amending the Energiedecreet of 8 May 2009, Codex 1036783, Dutch consolidation dated 18 December 2026](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1036783) | browser | LEGISLATION | VERIFIED | 49779 | `d75ed69ca3e9e4e388482f468a00fba15f6a69902c300fe654e83a254031d361` |
+
+Raw acquisition provenance:
+
+| Source | Artifact | Raw bytes | Raw SHA-256 | Original encoding |
+|---|---|---|---|---|
+| be-2017011332-gazette-article | [Artifact 17206446455](https://github.com/wvsever/Flie/actions/runs/50250356739/artifacts/17206446455) | 38499 | `98bb75491d46686a4ac153401b55776aea3487e948832076565299d4c66747eb` | iso-8859-1 |
+| be-2023047706-gazette-article | [Artifact 17302687747](https://github.com/wvsever/Flie/actions/runs/50471001352/artifacts/17302687747) | 49202 | `92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c` | iso-8859-1 |
+| flemish-energy-amending-decree-2022-03-18-codex | [Artifact 17206446455](https://github.com/wvsever/Flie/actions/runs/50250356739/artifacts/17206446455) | 51995 | `0c328c685db0481f5d6bee712e85d7994b748e245206c32c6622c43fcea55616` | utf-8 |

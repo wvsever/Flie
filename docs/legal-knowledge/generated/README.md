@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1353. Passage ranges: 165587.
+Sources: 1356. Passage ranges: 165733.
 
 ## Extraction status
 
-- EXTRACTED: 1323
+- EXTRACTED: 1326
 - EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -495,6 +495,8 @@ Sources: 1353. Passage ranges: 165587.
 | [Royal decree of 17 June 1994 on keeping an attendance register, Justel](sources/attendance-register-royal-decree-1994-06-17.md) | VERIFIED | EXTRACTED | 28 |
 | [Royal decree of 3 May 1999 amending the royal decree of 16 December 1981 on bad-weather wages in construction](sources/bad-weather-wages-amendment-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 16 December 1981 on the wages of construction workers for working hours lost to bad weather, consolidated](sources/bad-weather-wages-royal-decree-1981.md) | VERIFIED | EXTRACTED | 18 |
+| [Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUMAC 2017011332](sources/be-2017011332-gazette-article.md) | VERIFIED | EXTRACTED | 42 |
+| [Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficiency and environmentally friendly energy production, NUMAC 2023047706](sources/be-2023047706-gazette-article.md) | VERIFIED | EXTRACTED | 56 |
 | [The Belgian act transposing Directive (EU) 2024/2853 on liability for defective products (transposition deadline 9 December 2026), presumably amending Civil Code Book 6, arts. 6.41 to 6.53](sources/belgian-product-liability-transposition-2024-2853.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text](sources/breyne-act-1971.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree of 21 October 1971 implementing the Breyne Act of 9 July 1971, consolidated](sources/breyne-royal-decree-1971.md) | VERIFIED | EXTRACTED | 15 |
@@ -663,6 +665,7 @@ Sources: 1353. Passage ranges: 165587.
 | [Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 1995, numac 1995035716), Codex consolidated text](sources/flemish-dabm-decree-1995.md) | VERIFIED | EXTRACTED | 986 |
 | [Flemish ministerial decree of 19 May 2025 designating the areas named in art. 5.53.6.1/2.2 of VLAREM II, under art. 63 of the Flemish government decree of 21 June 2024, Justel text (map annex not reproduced)](sources/flemish-dewatering-areas-ministerial-decree-2025-05-19.md) | VERIFIED | EXTRACTED | 10 |
 | [Flemish ministerial decree of 19 May 2025 designating the areas of VLAREM II art. 5.53.6.1/2.2, end of the decree and its map annex, as published in the Belgian Official Gazette of 3 June 2025, first edition (excerpt: PDF pages 46 and 47)](sources/flemish-dewatering-areas-ministerial-decree-2025-05-19-map-gazette.md) | VERIFIED | EXTRACTED | 6 |
+| [Flemish decree of 18 March 2022 amending the Energiedecreet of 8 May 2009, Codex 1036783, Dutch consolidation dated 18 December 2026](sources/flemish-energy-amending-decree-2022-03-18-codex.md) | VERIFIED | EXTRACTED | 48 |
 | [Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit amendments)](sources/flemish-energy-climate-amending-decree-2026-05-29.md) | VERIFIED | EXTRACTED | 103 |
 | [Flemish decree of 8 May 2009 on general energy policy provisions (Energiedecreet, incl. EPB duties) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2009.md) | VERIFIED | EXTRACTED | 844 |
 | [Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energy premiums) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2010.md) | VERIFIED | EXTRACTED | 1731 |
