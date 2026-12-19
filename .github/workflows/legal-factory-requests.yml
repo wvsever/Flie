@@ -184,17 +184,25 @@ jobs:
         env:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
           REQUEST_BRANCH: ${{ github.ref_name }}
-        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized pending --any --first "$REQUEST_BRANCH"
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized pending --any --lease-candidate --first "$REQUEST_BRANCH"
+
+      - name: Drain lease-only requests without corpus or evidence setup
+        id: lease_fast
+        if: steps.pending.outputs.pending == '1' && steps.pending.outputs.lease_candidate == '1'
+        env:
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+          REQUEST_BRANCH: ${{ github.ref_name }}
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --lease-only --first "$REQUEST_BRANCH" --drain-passes 3
 
       - name: Materialize the pinned corpus for state-changing work
-        if: (github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0'
+        if: (github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0')
         run: |
           before=$(git rev-parse HEAD)
           git sparse-checkout disable
           test "$before" = "$(git rev-parse HEAD)"
 
       - name: Ensure PDF text extractor is available
-        if: (github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0'
+        if: (github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0')
         run: |
           # The runner's package lists usually suffice; otherwise refreshed from the Ubuntu archive with retries.
           bash .github/scripts/apt-install.sh pdftotext poppler-utils
@@ -202,7 +210,7 @@ jobs:
 
       - name: Restore evidence, extraction and context caches
         id: cache
-        if: (github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0'
+        if: (github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0')
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           # .cache/legal-index holds pdftotext output keyed by content hash; without it every run re-extracts each
@@ -217,7 +225,7 @@ jobs:
             legal-factory-
 
       - name: Answer requests
-        if: (github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0'
+        if: (github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0')
         env:
           EVENT: ${{ github.event_name }}
           MODE: ${{ inputs.mode }}
@@ -225,9 +233,9 @@ jobs:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           if [ "$EVENT" = push ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --first "$REQUEST_BRANCH" --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --first "$REQUEST_BRANCH" --drain-passes 3
           elif [ "$MODE" = serialized ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --first legal-factory/requests/flie-merge-queue --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane core sweep
           fi
@@ -235,12 +243,12 @@ jobs:
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
       # one full set per legal-index.py or Python version.
       - name: Drop cached extractions of other extraction code
-        if: success() && ((github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0')
+        if: success() && ((github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0'))
         run: python3 scripts/legal-index.py --prune-extractions
 
       - name: Fingerprint the caches
         id: fingerprint
-        if: success() && ((github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0')
+        if: success() && ((github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0'))
         run: |
           # Content hash of every cached file: an unchanged cache is not uploaded again.
           hash=$(find docs/legal-knowledge/review/.cache .cache/legal-context .cache/legal-index -type f -print0 2>/dev/null \
@@ -248,7 +256,7 @@ jobs:
           echo "hash=$hash" >> "$GITHUB_OUTPUT"
 
       - name: Save the caches if their content changed
-        if: success() && ((github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0') && !endsWith(steps.cache.outputs.cache-matched-key, steps.fingerprint.outputs.hash)
+        if: success() && ((github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0')) && !endsWith(steps.cache.outputs.cache-matched-key, steps.fingerprint.outputs.hash)
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -257,10 +265,27 @@ jobs:
             .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ steps.fingerprint.outputs.hash }}
 
+  report:
+    name: Report durable request health
+    needs: execute
+    # Advisory reporting does not hold the exclusive claim writer or delay publication.
+    if: always() && !cancelled() && github.event_name != 'push' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'recovery')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    continue-on-error: true
+    concurrency:
+      group: legal-factory-health-report
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - name: Check out trusted reporting scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          sparse-checkout: scripts
       - name: Report durable request health
-        # Reuse the recovery runner, not one additional job per push. Reporting is advisory.
-        if: always() && !cancelled() && github.event_name != 'push' && inputs.mode != 'serialized'
-        continue-on-error: true
         env:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
         run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" report
@@ -345,11 +370,11 @@ jobs:
           LEGAL_FACTORY_FORMATTER: npx --yes prettier@3.10.1
         run: |
           if [ "$EVENT" = push ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first "$REQUEST_BRANCH" --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4 --first "$REQUEST_BRANCH" --drain-passes 3
           elif [ "$MODE" = serialized ] || [ "$MODE" = publication ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first legal-factory/requests/flie-merge-queue --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4 --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4
           fi
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
@@ -399,6 +424,7 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
+          sparse-checkout: .github/scripts
       - name: Dispatch CI where the head has no usable run
         env:
           GITHUB_TOKEN: ${{ github.token }}
