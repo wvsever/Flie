@@ -1,0 +1,183 @@
+"""Read-only, snapshot-conditioned LR7 progress metrics.
+
+Reuse validated projections and the independent resolution ledger. Never turn
+publication volume, a clean checklist or temporal attestation into approval.
+"""
+import collections
+import datetime
+import math
+
+from . import protocol, quality
+
+HOURS = (1, 6, 24, 168, 720)
+UTC = datetime.timezone.utc
+
+
+def instant(value, anchor):
+    try:
+        at = protocol._when(value, "throughput timestamp").astimezone(UTC)
+        return at if at <= anchor else None
+    except (ValueError, TypeError, OverflowError):
+        return None
+
+
+def unique_rows(rows, field):
+    indexed = {}
+    for row in rows:
+        key = row[field]
+        if key in indexed:
+            raise ValueError("duplicate throughput identity: " + key)
+        indexed[key] = row
+    return indexed
+
+
+def latency_summary(samples, population):
+    values = sorted(samples)
+    def percentile(p):
+        return round(values[math.ceil(p * len(values)) - 1], 3) if values else None
+    return {"population": population, "measured": len(values),
+            "unknown": population - len(values), "p50Hours": percentile(.5),
+            "p95Hours": percentile(.95), "maxHours": percentile(1)}
+
+
+def build(projection, reconciliation, acceptance, resolution, history, anchor):
+    """Count each proposition once per snapshot; never reconstruct historical state.
+
+    History is the existing validated result index. Timestamps are reviewer
+    completion, not publication time or a measured claim-to-merge interval.
+    """
+    for source in (reconciliation, acceptance, resolution):
+        if any(source[k] != projection[k] for k in ("baseCommit", "asOf")):
+            raise ValueError("effective throughput snapshot mismatch")
+    if not projection["evidenceValidationPerformed"]:
+        raise ValueError("effective throughput requires evidence-validated projection")
+    if projection["invalidAssessments"] or projection["invalidResults"]:
+        raise ValueError("invalid assessment or result records")
+    end = protocol._when(anchor, "report anchor").astimezone(UTC)
+    if instant(resolution["anchor"], end) != end:
+        raise ValueError("resolution throughput anchor mismatch")
+    rows = unique_rows(projection["records"], "propositionId")
+    reconciled = unique_rows(reconciliation["records"], "propositionId")
+    checklist = unique_rows(acceptance["records"], "propositionId")
+    if not set(checklist) <= set(reconciled) <= set(rows):
+        raise ValueError("effective throughput population mismatch")
+    for pid, row in {**reconciled, **checklist}.items():
+        if row["propositionDigest"] != rows[pid]["propositionDigest"]:
+            raise ValueError("effective throughput digest mismatch")
+    data = {}
+    for pid, row in sorted(rows.items()):
+        digest = row["propositionDigest"]
+        assessments = unique_rows(row["assessments"], "id")
+        indexed = unique_rows([h for h in history.get(pid, []) if "item" in h], "reference")
+        current = [a for a in assessments.values()
+                   if quality.assessment_current(a, projection["asOf"])]
+        qualified = []
+        dates = []
+        for a in current:
+            result = indexed.get(a["resultReference"])
+            if (not result or result["resultSha256"] != a["resultSha256"]
+                    or result["item"]["inputSha256"] != digest
+                    or result["actor"]["role"] != "REVIEWER"
+                    or result["phase"] not in ("INITIAL_REVIEW", "FINAL_REVIEW")):
+                raise ValueError("current assessment/result binding mismatch: " + pid)
+            qualified.append(a)
+            dates.append(instant(result["completedAt"], end))
+        assessed = bool(qualified) and not row["conflicts"] and (
+            row["evidenceValidation"] == "PASS" and row["graphValidation"] == "PASS")
+        # A completed assessment can expose a genuine defect rather than verify
+        # legal correctness. Report coverage and positive correctness separately.
+        core = row["dimensions"]
+        verified = assessed and all(core.get(k) == v for k, v in {
+            "correctness": "CORRECT", "contextCompleteness": "COMPLETE",
+            "evidenceCompleteness": "COMPLETE", "applicability": "VERIFIED",
+            "atomicity": "ATOMIC", "uniqueness": "UNIQUE",
+            "logicalCompleteness": "COMPLETE"}.items()) and (
+                core.get("legalForce") in ("IN_FORCE", "FUTURE", "REPEALED", "EXPIRED", "ANNULLED"))
+        persistent = assessed and any(
+            a["asOf"] < projection["asOf"] and
+            a.get("temporalValidity", {}).get("status") == "VALID"
+            for a in qualified)
+        first = min(dates) if assessed and dates and all(d is not None for d in dates) else None
+        # Conservative latency proxy: first earlier explicit same-digest REJECT
+        # result to first currently qualifying assessment completion. Formal
+        # status alone, session naming, and missing dates cannot supply a start.
+        rejects = [instant(h["completedAt"], end) for h in indexed.values()
+                   if h["phase"] in ("INITIAL_REVIEW", "FINAL_REVIEW")
+                   and h["actor"]["role"] == "REVIEWER"
+                   and h["item"]["inputSha256"] == digest
+                   and h["item"]["disposition"] == "REJECT"]
+        prior = [d for d in rejects if d is not None and first is not None and d < first]
+        latency = ((first - min(prior)).total_seconds() / 3600
+                   if prior and all(d is not None for d in rejects) else None)
+        candidate = checklist.get(pid)
+        # Checklist is explicitly not formal LR7-D acceptance.
+        ready = bool(candidate and not candidate["blockers"]
+                     and candidate["status"] == "NO_RECORDED_CHECKLIST_BLOCKERS"
+                     and candidate["currentAssessmentLinkedFinalPassResults"]
+                     and "SUBSTANTIVE" in reconciled[pid]["currentRevisionChangeKinds"]
+                     and row["existingFactoryReady"] is True)
+        data[pid] = {"assessments": len(assessments), "current": len(current),
+                     "assessed": assessed, "verified": verified, "persistent": persistent,
+                     "first": first, "latency": latency, "candidate": ready}
+    def scope(members, closure):
+        selected = [data[p] for p in sorted(members)]
+        assessed = [r for r in selected if r["assessed"]]
+        windows = {}
+        def window(start, stop, hours):
+            count = sum(r["first"] is not None and start < r["first"] <= stop for r in assessed)
+            return {"uniqueCurrentlyAssessedPropositionsByFirstQualifyingCompletion": count,
+                    "perHour": round(count / hours, 6)}
+        for hours in HOURS:
+            middle = end - datetime.timedelta(hours=hours)
+            windows[str(hours)] = {"current": window(middle, end, hours),
+                                   "previous": window(middle - datetime.timedelta(hours=hours), middle, hours)}
+        return {"population": len(selected),
+                "validatedAssessmentFiles": sum(r["assessments"] for r in selected),
+                "currentAssessmentFiles": sum(r["current"] for r in selected),
+                "uniquePropositionsWithCurrentAssessment": sum(r["current"] > 0 for r in selected),
+                "additionalCurrentAssessmentFiles": sum(max(0, r["current"] - 1) for r in selected),
+                "uniqueEvidenceValidatedNonconflictedAssessedPropositions": len(assessed),
+                "uniqueVerifiedCorrectPropositions": sum(r["verified"] for r in selected),
+                "uniqueCrossDateValidAssessedPropositions": sum(r["persistent"] for r in selected),
+                "uniqueCrossDateValidVerifiedCorrectPropositions": sum(r["persistent"] and r["verified"] for r in selected),
+                "assessedPropositionsWithoutUsableCompletion": sum(r["first"] is None for r in assessed),
+                "independentlyResolvedMaterialObservations": closure["currentlyVerifiedOriginObservations"],
+                "distinctLegalDefectsResolved": None,
+                "currentSubstantiveRemediationWithoutRecordedAcceptanceBlockers": sum(r["candidate"] for r in selected),
+                "formallyAcceptedLR7DRemediation": None,
+                "sameDigestRejectionToCurrentAssessmentLatency": latency_summary(
+                    [r["latency"] for r in assessed if r["latency"] is not None], len(assessed)),
+                "windows": windows}
+    scopes = {"wholeCorpus": set(rows),
+              "originalLR7DBaseline": {p for p, r in reconciled.items() if r["baselineMember"]},
+              "currentlyRejected": {p for p, r in reconciled.items() if r["currentlyRejected"]}}
+    return {"schemaVersion": "1.0.0", "baseCommit": projection["baseCommit"],
+            "asOf": projection["asOf"], "anchor": end.isoformat(),
+            "policyVersion": projection["policyVersion"],
+            "corpusDigest": projection["corpusDigest"], "sourceRegistryDigest": projection["sourceRegistryDigest"],
+            "scope": "SNAPSHOT_CONDITIONED_NOT_HISTORICAL_NET_FLOW",
+            "limitations": [
+                "Additional assessment files are activity, not necessarily duplicate content or progress.",
+                "Correctness is independently assessed coverage, not measured legal accuracy or retrieval authorization.",
+                "Cross-date validity is evaluated by the existing predicate; no inferred future validity.",
+                "Windows use first currently qualifying reviewer completion, not publication or historical state transitions.",
+                "Latency is a same-digest rejection-to-assessment proxy, not claim-to-merge latency.",
+                "Resolved observations are not deduplicated semantic legal defects.",
+                "Formal LR7-D acceptance is not attested by the existing checklist; null means unknown."
+            ],
+            "scopes": {name: scope(members, resolution["scopes"][name]) for name, members in scopes.items()}}
+
+
+def markdown(report):
+    lines = ["## Effective legal Factory throughput", "",
+             "Pinned snapshot; counts are not approval or historical net flow.", "",
+             "| Scope | Current assessment files | Unique assessed | Verified correct | Cross-date valid | Resolved observations | Remediation candidates |",
+             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for name, s in report["scopes"].items():
+        keys = ("currentAssessmentFiles", "uniqueEvidenceValidatedNonconflictedAssessedPropositions",
+                "uniqueVerifiedCorrectPropositions", "uniqueCrossDateValidAssessedPropositions",
+                "independentlyResolvedMaterialObservations", "currentSubstantiveRemediationWithoutRecordedAcceptanceBlockers")
+        lines.append("| " + name + " | " + " | ".join(str(s[k]) for k in keys) + " |")
+    lines += ["", "Formal LR7-D acceptance and distinct legal defects resolved: unknown.",
+              "See effective-throughput.json for adjacent windows, latency samples and limitations.", ""]
+    return "\n".join(lines)
