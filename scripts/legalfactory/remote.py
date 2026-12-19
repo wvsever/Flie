@@ -82,6 +82,52 @@ def response_path(request_id):
     return f"responses/{request_id}.json"
 
 
+def verified_temporal_publication(ex, path, att):
+    """Authenticate a pinned-main sidecar against the trusted write-once store.
+
+    The accepted submission binds the exact bytes, identity and reviewer. The
+    atomic publication marker and successful prepare response bind publication.
+    A staged submission or a hand-added file alone can never authorize reuse.
+    """
+    ident = path.stem
+    try:
+        if temporal_attestation.attestation_id(att) != ident:
+            return False
+        rel = path.relative_to(ex.root).as_posix()
+        if rel != f"{temporal_attestation.DIRECTORY}/{ident}.json":
+            return False
+        marker = ex.store.read(f"staged-temporal/{ident}")
+        if marker is None:
+            return False
+        rid = marker.decode()
+        if not REQUEST_ID.fullmatch(rid):
+            return False
+        publication_marker = ex.store.read(f"publications/{rid}")
+        if publication_marker is None:
+            return False
+        pubid = publication_marker.decode()
+        if not REQUEST_ID.fullmatch(pubid):
+            return False
+        response = ex.stored_response(pubid)
+        if not response or response.get("operation") != "publish.prepare" or response.get("status") != "OK":
+            return False
+        result = response["result"]
+        checks = result.get("checks", [])
+        if (rel not in result.get("changedFiles", []) or not checks
+                or any(c.get("exitCode") != 0 for c in checks + result.get("steps", []))):
+            return False
+        submitted = ex.stored_response(rid)
+        fence = (submitted or {}).get("result", {}).get("fence")
+        if type(fence) is not int or fence < 1:
+            return False
+        if "submissionRequestIds" in result and rid not in result["submissionRequestIds"]:
+            return False
+        blob = accepted_temporal(ex, rid, ident)
+        return json.loads(blob) == att
+    except (Refusal, ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
 def stored_response_files(response):
     """Canonical response plus optional bounded navigation sidecar, stored atomically."""
     request_id = response["requestId"]
@@ -300,6 +346,7 @@ class Executor:
         self._remediation_reports = improvement.RunReports()
         self._staged_cache = {}
         self._assessment_context = None
+        self._assessment_validation_cache = None
         self._validator = validator
         self.digest_fn = digest_fn or queue.review_module().proposition_digest
         self.tools = tools or Tools(self.root)
@@ -610,7 +657,9 @@ def op_packages_define(ex, request, given):
     package = {"packageId": pilot.package_id(package_scope, [(m["id"], m["digest"]) for m in members], version),
                "scope": package_scope, "protocolVersion": version, "members": members, "size": len(members),
                "baseCommit": ex.member_base_commit()}
-    return {"package": package}, {"package.json": dumps(package)}
+    from . import quality
+    return {"package": package, "evidenceBindingBlockers": quality.package_binding_blockers(ex.root, members)}, {
+        "package.json": dumps(package)}
 
 
 def research_batch_ids(root, batch, raw):
@@ -683,7 +732,7 @@ def op_packages_find(ex, request, given):
         from . import quality
         now = ex.now()
         report = quality.build(ex.root, now.date().isoformat(), ex.ledger(request).load(), now.isoformat(),
-                               evidence_cache=_quality_cache(ex))
+                               evidence_cache=_quality_cache(ex), assessment_cache=_assessment_cache(ex))
         if report["invalidAssessments"] or report["invalidResults"]:
             raise Refusal("FAILED", "ADVERSARIAL_DISCOVERY_REFUSED", "invalid published assessments or results")
         rows = [row for row in report["adversarialDiscovery"] if row["propositionId"] in wanted]
@@ -850,11 +899,13 @@ def op_claim(ex, request, given):
                 package.get("findingTargets") != improvement.finding_targets(recheck["items"])):
             raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records and finding scope",
                           {"items": recheck["items"]})
+    from . import quality
+    evidence_blockers = quality.package_binding_blockers(ex.root, package["members"])
     base = ex.member_base_commit() if ordinary else ex.snapshot(False)["baseCommit"]
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
     view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
     return {"revision": revision, "fence": led.last_fence, "claim": view,
-            "leaseUsable": view is not None, "replayed": False}, {}
+            "leaseUsable": view is not None, "replayed": False, "evidenceBindingBlockers": evidence_blockers}, {}
 
 
 def op_renew(ex, request, given):
@@ -1342,12 +1393,24 @@ def op_validate_results(ex, request, given):
     entries, errors = results_mod.load_results(ex.root / queue.RESULTS)
     problems = [f"{e['file']}: {e['error']}" for e in errors] + results_mod.reconcile(entries)["errors"]
     stale = []
+    blockers = []
     if "packageId" in p:
         rec = results_mod.reconcile(entries, ex.find_package(request, p))
         problems += [e for e in rec["errors"] if e not in problems]
         stale = rec["stale"]
+        selected = [(name, result) for name, result in entries if result["packageId"] == p["packageId"]
+                    and (result["protocolVersion"] != "1.0.0" or result.get("sourceSnapshot"))]
+        if selected:
+            from . import quality
+            snap = ex.snapshot(False)
+            digests = {pid: row["digest"] for pid, row in snap["records"].items()}
+            passages = quality.index_passages(ex.root)
+            for name, result in selected:
+                blockers.extend({"resultFile": name, **detail} for detail in
+                                quality.declared_result_blockers(result, snap["raw"], digests, snap["sources"], passages))
     return {"validFiles": len(entries), "invalidFiles": len(errors), "problems": problems[:500], "stale": stale[:500],
-            "ok": not problems}, {}
+            "ok": not problems, "bindingBlockers": blockers[:500], "bindingBlockerCount": len(blockers),
+            "bindingCheckScope": "package" if "packageId" in p else "not-requested"}, {}
 
 
 def op_validate_graph(ex, request, given):
@@ -1755,6 +1818,15 @@ def op_submit_result(ex, request, given):
     if stale:
         raise Refusal("STALE", "DIGEST_CHANGED", f"{len(stale)} record(s) were read at a digest that is not current",
                       {"stale": stale})
+    if result["protocolVersion"] != "1.0.0" or result.get("sourceSnapshot"):
+        from . import quality
+        passages = (ex.assessment_context(snap)[3] if p.get("assessments")
+                    else quality.index_passages(ex.root) if phase in REVIEW_PHASES and
+                    result["protocolVersion"] != "1.0.0" else {})
+        blockers = quality.declared_result_blockers(result, snap["raw"], current, snap["sources"], passages)
+        if blockers:
+            raise Refusal("STALE", "RESULT_EVIDENCE_BINDING_INVALID", "asserted result bindings are not current",
+                          {"blockers": blockers})
     files = {}
     known = results_mod.plain(snap["results"]) + [r for _, r in staged_results]
     if phase in REVIEW_PHASES:
@@ -1824,6 +1896,7 @@ def check_assessments(ex, snap, result, name, writers_index, assessments):
     registry = snap["sources"]
     raw = snap["raw"]
     out, seen = [], set()
+    stages_by_pid = {}
     for n, a in enumerate(assessments):
         where = f"assessments[{n}]"
         try:
@@ -1833,8 +1906,13 @@ def check_assessments(ex, snap, result, name, writers_index, assessments):
             digest = a.get("propositionDigest")
             writers = (protocol.indexed_writers(writers_index, pid, digest)
                        if pid in raw and isinstance(digest, str) else set())
+            blockers = []
             stale = quality.validate_assessment(a, schema, domains, raw, digests, registry, indexed, policies,
-                                                passages, writers=writers, incoming=incoming)
+                                                passages, writers=writers, incoming=incoming, blocker_details=blockers)
+            stage = a.get("lifecycleStage")
+            if stage is not None:
+                if stages_by_pid.setdefault(pid, stage) != stage:
+                    raise ValueError("conflicting lifecycle stages for the same proposition and result")
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
             raise Refusal("INVALID", "ASSESSMENT_INVALID", f"{where}: {error}"[:1500]) from None
         if stale:
@@ -1848,7 +1926,7 @@ def check_assessments(ex, snap, result, name, writers_index, assessments):
                        if refs <= passages.keys() else None)
             raise Refusal("STALE", "ASSESSMENT_NOT_FRESH", f"{where}: {', '.join(stale)}",
                           {"propositionId": pid, "reasons": stale, "expectedDependencyDigests": expected,
-                           "expectedSourceDigests": sources})
+                           "expectedSourceDigests": sources, "blockers": blockers})
         qa_id = quality.assessment_id(a)
         if qa_id in seen or (ex.root / quality.ASSESSMENTS / f"{qa_id}.json").exists():
             raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{where}: {qa_id} is already submitted")
@@ -1991,6 +2069,11 @@ def op_submit_temporal(ex, request, given):
             or any(a.get("reviewerSession") != request["sessionId"] for a in attestations)):
         raise invalid("attestation digests and reviewer must match the exclusive claim")
     snap = ex.snapshot(False)
+    for att in attestations:
+        try:
+            temporal_attestation.require_fenced_bindings(att)
+        except ValueError as error:
+            raise invalid(str(error)) from None
     check_temporal_payloads(ex.root, snap, attestations, ex.now())
     files, ids = {}, []
     for att in attestations:
@@ -2019,31 +2102,59 @@ def accepted_temporal(ex, rid, ident):
             or not any(f["path"] == path and f["sha256"] == sha256(blob) for f in response["files"])):
         raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", f"{ident} has no matching accepted submission")
     att = json.loads(blob)
-    if (temporal_attestation.attestation_id(att) != ident
+    if (type(response["result"].get("fence")) is not int or response["result"]["fence"] < 1
+            or temporal_attestation.attestation_id(att) != ident
             or att["reviewerSession"] != response["result"]["reviewerSession"]
             or response["sessionId"] != att["reviewerSession"]):
         raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", f"{ident} content or reviewer mismatch")
     return blob
 
 
-def check_temporal_publication(ex, wt, paths, publication_id):
-    """Refuse substituted/hand-added temporal payloads even when structurally valid."""
-    att = []
-    for rel in paths:
+def check_temporal_publication(ex, wt, paths, publication_id, submission_ids=None):
+    """Verify the complete accepted payload set, including files already present in main.
+
+    Recovery receives the original request's explicit submission IDs; normal sync
+    reads the immutable publication response. Older responses fall back to markers.
+    """
+    recovering = submission_ids is not None
+    if submission_ids is None:
+        response = ex.stored_response(publication_id)
+        if response and response.get("operation") == "publish.prepare" and response.get("status") == "OK":
+            submission_ids = response["result"].get("submissionRequestIds")
+            if submission_ids is None and not paths and "changedFiles" in response["result"] and not any(
+                    p.startswith(temporal_attestation.DIRECTORY + "/") for p in response["result"]["changedFiles"]):
+                return
+        if submission_ids is None:
+            submission_ids = [path.rsplit("/", 1)[-1] for path in ex.store.list("publications")
+                              if ex.store.read(path) == publication_id.encode()]
+    expected = {}
+    for rid in submission_ids:
+        response = ex.stored_response(rid)
+        if not response or response.get("status") != "OK" or response.get("operation") not in (
+                "submit.result", "submit.temporal"):
+            raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", rid)
+        if response["operation"] != "submit.temporal":
+            continue
+        if not recovering and ex.store.read(f"publications/{rid}") != publication_id.encode():
+            raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", rid)
+        for ident in response["result"]["attestations"]:
+            rel = f"{temporal_attestation.DIRECTORY}/{ident}.json"
+            if rel in expected:
+                raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", f"duplicate {rel}")
+            expected[rel] = accepted_temporal(ex, rid, ident)
+    if set(paths) - expected.keys():
+        raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", "unexpected temporal publication paths")
+    pending = []
+    for rel, blob in sorted(expected.items()):
         path = wt / rel
-        ident = path.stem
-        marker = ex.store.read(f"staged-temporal/{ident}")
-        if marker is None or not path.is_file():
-            raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", rel)
-        rid = marker.decode()
-        if ex.store.read(f"publications/{rid}") != publication_id.encode():
-            raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", f"{ident} belongs to another publication")
-        blob = accepted_temporal(ex, rid, ident)
-        if json.loads(path.read_bytes()) != json.loads(blob):
-            raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", f"{ident} differs from accepted payload")
-        att.append(json.loads(blob))
-    if att:
-        check_temporal_payloads(wt, queue.snapshot(wt), att, ex.now())
+        if path.is_symlink() or not path.is_file() or json.loads(path.read_bytes()) != json.loads(blob):
+            raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", f"{rel} missing or differs from accepted payload")
+        # Already merged immutable history needs no freshness recheck on an
+        # otherwise idempotent sync; pending changes still must be revalidated.
+        if rel in paths:
+            pending.append(json.loads(blob))
+    if pending:
+        check_temporal_payloads(wt, queue.snapshot(wt), pending, ex.now())
 
 
 # ---- operations: publication --------------------------------------------------------------------------------------
@@ -2087,6 +2198,18 @@ def default_publish_checks(ex, worktree, base_ref):
             return rows + future.result()
     finally:
         _PUBLICATION_CHECK_SLOT.release()
+
+
+def check_fresh_publication(root, paths, stage):
+    """Refuse newly stale sidecars without rejecting unrelated historical evidence gaps."""
+    from . import quality
+    assessments = [path for path in paths if path.startswith(quality.ASSESSMENTS + "/") and path.endswith(".json")]
+    result_paths = [path for path in paths if path.startswith(queue.RESULTS + "/") and path.endswith(".json")]
+    blockers = quality.fresh_publication_blockers(root, assessments, result_paths)
+    if blockers:
+        raise Refusal("STALE", "PUBLICATION_EVIDENCE_BINDING_INVALID",
+                      f"{stage}: {len(blockers)} evidence binding blocker(s); nothing was pushed",
+                      {"stage": stage, "blockers": blockers})
 
 
 def assessment_check(ex, worktree):
@@ -2247,11 +2370,18 @@ def op_publish_prepare(ex, request, given):
                 earlier = ex.store.read(f"publications/{rid}")
                 if earlier is not None:
                     raise Refusal("CONFLICT", "ALREADY_PUBLISHED", f"{rid} already has a publication marker")
+            recovered_paths = ex.git("diff", "--name-only", "--no-renames", "-z",
+                                     parents[0], tip).split("\0")
+            temporal_paths = [path for path in recovered_paths if path.startswith(temporal_attestation.DIRECTORY + "/")]
+            with Worktree(ex, tip) as recovered:
+                check_fresh_publication(recovered, recovered_paths, "publish.prepare.recovery")
+                check_temporal_publication(ex, recovered, temporal_paths, request["requestId"], p["submissionRequestIds"])
             title = message[0]
             body = (f"Recovered legacy Factory publication {request['requestId']} on {parents[0][:12]}.\n\n"
                     f"Submissions: {', '.join(p['submissionRequestIds'])}\n\n"
                     "Required CI and independent review gates still apply.")
             return {"branch": branch, "commit": tip, "baseCommit": parents[0], "replayed": True,
+                    "submissionRequestIds": p["submissionRequestIds"],
                     "compareUrl": compare_url(ex, branch), "pullRequest": {
                         "title": title, "head": branch, "base": ex.main_ref, "body": body}}, {
                         f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
@@ -2324,6 +2454,7 @@ def op_publish_prepare(ex, request, given):
                 path.write_bytes(blob)
                 written.append(str(path.relative_to(wt)))
         format_files(ex, wt, written)
+        check_fresh_publication(wt, written, "publish.prepare")
         steps = []
         if any(props for _, _, _, props in staged):
             steps.append(run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex"))
@@ -2359,7 +2490,8 @@ def op_publish_prepare(ex, request, given):
             + ", ".join(f"{c['name']} exit {c['exitCode']}" for c in checks)
             + ".\nThis is reviewed research, not a compliance rule. Required CI and review gates still apply.")
     markers = {f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
-    return {**summary, "commit": commit, "compareUrl": compare_url(ex, branch), "replayed": False, "pullRequest": {
+    return {**summary, "commit": commit, "compareUrl": compare_url(ex, branch), "replayed": False,
+            "submissionRequestIds": p["submissionRequestIds"], "pullRequest": {
         "title": title, "head": branch, "base": ex.main_ref, "body": body}}, markers
 
 
@@ -2430,9 +2562,10 @@ def op_publish_sync(ex, request, given):
             raise Refusal("CONFLICT", "BRANCH_NOT_PUBLISHABLE", f"{branch} changes {len(foreign)} file(s) a publication "
                                                                 f"may not change (first: {foreign[0]}); nothing was run",
                           {"paths": foreign[:50]})
-        temporal_paths = [path for path in ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
-                                                   cwd=wt).split("\0")
-                          if path.startswith(temporal_attestation.DIRECTORY + "/")]
+        changed_paths = ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
+                               cwd=wt).split("\0")
+        check_fresh_publication(wt, changed_paths, "publish.sync")
+        temporal_paths = [path for path in changed_paths if path.startswith(temporal_attestation.DIRECTORY + "/")]
         check_temporal_publication(ex, wt, temporal_paths, p["publicationRequestId"])
         steps = [run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex")]
         regenerated = status_paths(ex, wt)
@@ -2517,22 +2650,44 @@ def _quality_cache(ex):
     return path
 
 
+def _assessment_cache(ex):
+    from . import quality
+    if getattr(ex, "_assessment_validation_cache", None) is None:
+        ex._assessment_validation_cache = quality.AssessmentValidationCache()
+    return ex._assessment_validation_cache
+
+
 def op_quality_report(ex, request, given):
-    p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
+    p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean,
+                                                         "temporalCandidatesOnly": boolean})
     from . import quality, rejection_inventory
-    report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None)
-    files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
-             "quality-baseline.md": quality.markdown(report).encode()}
-    return {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
-            "invalidAssessments": len(report["invalidAssessments"]), "baseCommit": report["baseCommit"],
-            "evidenceValidationPerformed": report["evidenceValidationPerformed"]}, files
+    if p.get("temporalCandidatesOnly") and not p.get("validateEvidence", True):
+        raise invalid("temporalCandidatesOnly requires evidence validation")
+    report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None,
+                           assessment_cache=_assessment_cache(ex),
+                           authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att))
+    if p.get("temporalCandidatesOnly"):
+        from . import temporal_discovery
+        candidates = temporal_discovery.discover(report)
+        files = {"temporal-review-candidates.json": rejection_inventory.stable(candidates).encode()}
+    else:
+        files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
+                 "quality-baseline.md": quality.markdown(report).encode()}
+        files.update(quality.history_report_files(report))
+    result = {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
+              "invalidAssessments": len(report["invalidAssessments"]), "baseCommit": report["baseCommit"],
+              "evidenceValidationPerformed": report["evidenceValidationPerformed"]}
+    if p.get("temporalCandidatesOnly"):
+        result["temporalCandidates"] = {k: v for k, v in candidates.items() if k != "candidates"}
+    return result, files
 
 
 def op_source_coverage(ex, request, given):
     p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
     from . import quality, sourcecoverage
     cache = _quality_cache(ex)
-    projection = quality.build(ex.root, p["asOf"], evidence_cache=cache if p.get("validateEvidence", True) else None)
+    projection = quality.build(ex.root, p["asOf"], evidence_cache=cache if p.get("validateEvidence", True) else None,
+                               assessment_cache=_assessment_cache(ex))
     report = sourcecoverage.build(ex.root, projection, cache_dir=ex.root / ".cache" / "legal-quality" / "source-coverage")
     return {"baseCommit": report["baseCommit"], "metrics": report["metrics"],
             "confirmedCompleteness": report["confirmedCompleteness"]}, sourcecoverage.files(report)

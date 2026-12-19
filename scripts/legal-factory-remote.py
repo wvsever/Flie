@@ -16,6 +16,7 @@ import collections
 import concurrent.futures
 import datetime
 import heapq
+import itertools
 import json
 import os
 import pathlib
@@ -27,7 +28,7 @@ import time
 import uuid
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from legalfactory import claims, remote  # noqa: E402
+from legalfactory import claims, remote, scheduling  # noqa: E402
 from legalfactory.remotestore import Store, git_env  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -92,12 +93,34 @@ def request_entries(commit):
     return rows
 
 
-def request_rows(commit, answered=frozenset(), entries=None):
-    """Yield unanswered request blobs only; callers that only need existence may stop early."""
-    for path, blob in (request_entries(commit) if entries is None else entries):
-        if path.rsplit("/", 1)[1][:-5] in answered:
-            continue
-        size = int(git("cat-file", "-s", blob).strip())
+def batched_request_sizes(entries):
+    """Bound the metadata query; never retrieve payloads before validating the complete size inventory."""
+    entries = iter(entries)
+    while chunk := list(itertools.islice(entries, 64)):
+        names = [blob.encode("ascii") for _, blob in chunk]
+        result = subprocess.run(["git", "cat-file", "--batch-check=%(objectname) %(objecttype) %(objectsize)"],
+                                input=b"\n".join(names) + b"\n", cwd=ROOT, capture_output=True,
+                                env=git_env(), check=True)
+        rows = result.stdout.splitlines()
+        if len(rows) != len(chunk):
+            raise claims.LedgerError("incomplete request blob size inventory; retry retrieval")
+        sizes = []
+        for expected, row in zip(names, rows):
+            fields = row.split()
+            if len(fields) != 3 or fields[0] != expected or fields[1] != b"blob" or not fields[2].isdigit():
+                raise claims.LedgerError("invalid request blob size inventory; retry retrieval")
+            sizes.append(int(fields[2]))
+        for (path, blob), size in zip(chunk, sizes):
+            yield path, blob, size
+
+
+def request_rows(commit, answered=frozenset(), entries=None, *, batch_sizes=False):
+    """Yield unanswered request blobs only; existence callers keep lazy per-blob metadata reads."""
+    pending = ((path, blob) for path, blob in (request_entries(commit) if entries is None else entries)
+               if path.rsplit("/", 1)[1][:-5] not in answered)
+    sized = (batched_request_sizes(pending) if batch_sizes else
+             ((path, blob, int(git("cat-file", "-s", blob).strip())) for path, blob in pending))
+    for path, blob, size in sized:
         if size <= remote.MAX_REQUEST_BYTES:
             # Partial-clone blob retrieval can fail transiently. Do not turn
             # missing/truncated bytes into a permanent INVALID response.
@@ -206,7 +229,8 @@ def profiled_answer(ex, raw, name, session, commit, problem, lane):
 
 
 def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, statuses=None,
-                   pending_rows=None, known_pending=None, global_cycles=None, deferred=None):
+                   pending_rows=None, known_pending=None, global_cycles=None, deferred=None,
+                   waiting_responses=None):
     if not branch.startswith(remote.REQUEST_PREFIX):
         raise SystemExit(f"{branch} is not a request branch ({remote.REQUEST_PREFIX}<session>)")
     session = branch[len(remote.REQUEST_PREFIX):]
@@ -216,6 +240,8 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                if pending_rows is None else pending_rows)
     pending, cycles = dependency_order(pending)
     cycles |= global_cycles or set()
+    if lane == "read-only" and not cycles:
+        pending = scheduling.prioritize_pinned_reads(pending, request_dependencies)
     rows_by_id = {path.rsplit("/", 1)[1][:-5]: raw for _, path, raw in pending}
     pending_ids = set(rows_by_id) | (known_pending or set())
     # Pull in only explicit local read prerequisites for the claim writer, not unrelated expensive reads.
@@ -229,6 +255,7 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                     frontier.append(dep)
     problem = branch_problem(commit, main_ref) if pending else None
     count = 0
+    isolated_failures = 0
     for _, path, raw in pending:
         name = path.rsplit("/", 1)[1]
         kind = remote.lane_of(raw)
@@ -253,8 +280,26 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                 print(f"{name[:-5]}: deferred until its pending request dependencies are answered")
                 if deferred is not None:
                     deferred.add(branch)
+                if waiting_responses is not None:
+                    waiting_responses[name[:-5]] = paths - present
                 continue
-        response = profiled_answer(ex, raw, name, session, commit, problem, lane)
+        try:
+            response = profiled_answer(ex, raw, name, session, commit, problem, lane)
+        except (claims.LedgerError, OSError, subprocess.SubprocessError):
+            # Only the dedicated read lane may continue after an uncertain
+            # attempt. Mutations and their local prerequisites retain their
+            # original ordering. Cyclic inventories are not independent.
+            if lane != "read-only" or kind != "read-only" or cycles:
+                raise
+            isolated_failures += 1
+            print(f"{name[:-5]}: interrupted read; original ID retained for recovery", file=sys.stderr)
+            # A broad outage must not cause an unbounded series of failed
+            # attempts. Re-establish the durable response view before any
+            # further admission, including checks of explicit dependencies.
+            if isolated_failures >= 3:
+                raise
+            ex.store.refresh()
+            continue
         if response is None:
             continue
         count += 1
@@ -263,6 +308,11 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
         print(f"{response['requestId']} {response['operation']} -> {response['status']}"
               + (f" ({response['errors'][0]['code']})" if response["errors"] else ""))
     print(f"{branch}: {count} request(s) answered" + (f" in the {lane} lane" if lane != "all" else ""))
+    if isolated_failures:
+        # Keep the workflow visibly failed and stop warm draining. The
+        # next scheduled sweep observes immutable successful responses and
+        # resumes only the original unanswered IDs.
+        raise claims.LedgerError(f"{isolated_failures} interrupted read request(s); recovery required")
     return count
 
 
@@ -283,15 +333,16 @@ def request_heads(args):
             for sha, ref in (row.split(" ", 1) for row in rows) if ref.startswith(prefix)]
 
 
-def fetch_request_tip(args, branch):
+def fetch_request_tip(args, branch, *, shallow=False):
     """Fetch one exact branch in one remote round trip. A genuinely absent ref
     is empty; transport/permission failures must never masquerade as no work."""
     if not branch.startswith(remote.REQUEST_PREFIX) or not remote.SESSION.fullmatch(branch[len(remote.REQUEST_PREFIX):]):
         raise SystemExit("bad request branch")
     ref = f"refs/heads/{branch}"
     tracking = f"refs/remotes/{args.remote}/{branch}"
+    depth = ["--depth=1"] if shallow else []
     done = subprocess.run(["git", "fetch", "--quiet", "--no-tags", "--no-write-fetch-head",
-                           args.remote, f"+{ref}:{tracking}"], cwd=ROOT, capture_output=True, env=git_env())
+                           *depth, args.remote, f"+{ref}:{tracking}"], cwd=ROOT, capture_output=True, env=git_env())
     if done.returncode:
         err = done.stderr.decode(errors="replace")
         if f"couldn't find remote ref {ref}" in err:
@@ -303,7 +354,7 @@ def fetch_request_tip(args, branch):
 def selected_heads(args):
     if not args.branch:
         return request_heads(args)
-    tip = fetch_request_tip(args, args.branch)
+    tip = fetch_request_tip(args, args.branch, shallow=True) if getattr(args, "shallow_route", False) else fetch_request_tip(args, args.branch)
     return [(tip, args.branch)] if tip else []
 
 
@@ -327,25 +378,47 @@ def cmd_process(args):
     commit = args.commit or tip
     ex = executor(args)
     started = time.monotonic()
-    count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+    waiting = {}
+    count = process_branch(ex, args.branch, commit, main_ref, args.lane, waiting_responses=waiting)
     passes, responses = 1, count
+    readiness_rechecks = readiness_continuations = 0
     for _ in range(1, args.drain_passes):
-        if not count or time.monotonic() - started >= 120:
+        if time.monotonic() - started >= 120:
             break
+        ready = False
+        if not count:
+            # No local progress: only a newly durable dependency can justify
+            # another pass. Never poll an idle branch or retry a refusal.
+            if not waiting:
+                break
+            readiness_rechecks += 1
+            ready = bool(newly_ready_dependencies(ex, waiting))
+            if not ready:
+                break
         # The checked-out corpus stays immutable. Stop before admitting any
         # new request on a superseded main; later workflows recover it.
         if git("rev-parse", "HEAD").strip() != git("rev-parse", fetch_main(args)).strip():
             break
         tip = fetch_request_tip(args, args.branch)
-        if tip is None or tip == commit:
+        if tip is None:
             break
+        if tip == commit:
+            if not ready and waiting:
+                readiness_rechecks += 1
+                ready = bool(newly_ready_dependencies(ex, waiting))
+            if not ready:
+                break
+            readiness_continuations += 1
         commit = tip
         ex.store.refresh()
-        count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+        waiting = {}
+        count = process_branch(ex, args.branch, commit, main_ref, args.lane, waiting_responses=waiting)
         passes += 1
         responses += count
     if args.drain_passes > 1:
         step_summary("Read-only branch drain", {"passes": passes, "responsesWritten": responses,
+                                                "dependencyReadinessRechecks": readiness_rechecks,
+                                                "dependencyReadyContinuations": readiness_continuations,
                                                 "seconds": round(time.monotonic() - started, 2)})
     return 0
 
@@ -591,17 +664,33 @@ def publication_capacity(configured, jobs, cpus):
     return min(configured, max(1, jobs), max(1, cpus - 1))
 
 
+def newly_ready_dependencies(ex, waiting_responses):
+    """One fresh, batched readiness observation, not an idle polling loop.
+
+    Only previously deferred requests whose entire missing response set is
+    now durable and which have not themselves been answered can reopen a
+    no-progress pass. This does not certify the dependency's success.
+    """
+    if not waiting_responses:
+        return set()
+    own = {rid: remote.response_path(rid) for rid in waiting_responses}
+    paths = set(own.values()).union(*waiting_responses.values())
+    ex.store.refresh()
+    present = ex.store.existing_paths(paths)
+    return {rid for rid, missing in waiting_responses.items()
+            if own[rid] not in present and missing <= present}
+
+
 def cmd_sweep(args):
     """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
     the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
     run that replaced it. One failing branch does not stop the others; the exit status reports it."""
-    if args.lease_only and args.lane != "serialized":
-        raise SystemExit("--lease-only requires the serialized lane")
+    if args.lease_only and args.lane not in ("serialized", "core"):
+        raise SystemExit("--lease-only requires the serialized or core lane")
     ex = executor(args)
     started = time.monotonic()
     failed = 0
     expired = 0
-    lease_reaped = False
 
     def reap_leases():
         nonlocal expired, failed
@@ -614,8 +703,10 @@ def cmd_sweep(args):
             print(f"lease expiry not finished: {type(error).__name__}: {error}", file=sys.stderr)
 
     # Reap before fetching the corpus or enumerating requests, which may be
-    # slow or fail. Only the claim-writing lanes may mutate the ledger.
-    if args.lane not in ("read-only", "publication") and not args.lease_only:
+    # slow or fail. The sparse lease-only path holds the same exclusive writer
+    # slot and needs no corpus for expiry, even if heavy work forces fallback.
+    # Only the claim-writing lanes may mutate the ledger.
+    if args.lane not in ("read-only", "publication"):
         reap_leases()
     main_ref = fetch_main(args)
     heads = request_heads(args)
@@ -628,9 +719,12 @@ def cmd_sweep(args):
     tree_reads = inactive_skips = other_lane_skips = visited = 0
     lightweight_promotions = expensive_bypasses = priority_sync_promotions = 0
     scheduling_seconds = inventory_seconds = processing_seconds = 0.0
-    adaptive = args.adaptive and args.lane in ("serialized", "publication")
+    adaptive = args.adaptive and args.lane in ("serialized", "publication", "core")
+    dependency_rechecks = dependency_continuations = 0
     planned_passes, planned_seconds = args.drain_passes, 120
     scheduling_history = []
+    publication_admissions = []
+    publication_history = {}
     peak_workers = 0
     cpus = available_cpus() if adaptive else None
     def worker_count(jobs):
@@ -686,12 +780,9 @@ def cmd_sweep(args):
             # earlier workflow's hint. No heavy request or read prerequisite
             # may enter the sparse worker, even on a later warm pass.
             if scan_errors or any(not lease_only_request(raw) for _, _, raw in global_rows
-                                  if remote.lane_of(raw) == "serialized"):
+                                  if lane_matches(remote.lane_of(raw), args.lane)):
                 lease_setup_result(True)
                 return 0
-            if not lease_reaped:
-                reap_leases()
-                lease_reaped = True
         if adaptive:
             count, oldest, unknown = scheduling_backlog(global_rows, args.lane, time.time())
             planned_passes, planned_seconds = adaptive_drain_budget(count, oldest, args.drain_passes)
@@ -706,25 +797,30 @@ def cmd_sweep(args):
         passes += 1
         before = sum(statuses.values())
         deferred = set()
+        waiting_responses = {}
         def visit(worker, sha, branch, rows=None):
             local_statuses = collections.Counter()
             local_deferred = set()
+            local_waiting = {}
             try:
                 process_branch(worker, branch, sha, main_ref, args.lane, answered, local_statuses,
-                               active[branch] if rows is None else rows, known_pending, cycles, local_deferred)
-                return local_statuses, local_deferred, 0, 0
+                               active[branch] if rows is None else rows, known_pending, cycles, local_deferred,
+                               local_waiting)
+                return local_statuses, local_deferred, local_waiting, 0, 0
             except SystemExit as error:
                 print(f"{branch}: skipped: {error}", file=sys.stderr)
-                return local_statuses, local_deferred, 1, 0
+                return local_statuses, local_deferred, local_waiting, 1, 0
             except Exception as error:
                 print(f"{branch}: not finished, retried by the next run: {type(error).__name__}: {error}", file=sys.stderr)
-                return local_statuses, local_deferred, 0, 1
+                return local_statuses, local_deferred, local_waiting, 0, 1
 
         def collect(outcome):
             nonlocal skipped, failed
-            counts, waiting, skip_count, fail_count = outcome
+            counts, waiting, missing, skip_count, fail_count = outcome
             statuses.update(counts)
             deferred.update(waiting)
+            for rid, paths in missing.items():
+                waiting_responses.setdefault(rid, set()).update(paths)
             skipped += skip_count
             failed += fail_count
 
@@ -772,12 +868,14 @@ def cmd_sweep(args):
             else:
                 collect(visit(ex, sha, branch))
         # Honor an explicit merge-queue wake-up before starting the prepare pool.
-        # Only the existing narrow, fenced, dependency-free cohort may overtake;
-        # normal sweeps and mixed or ambiguous queue branches retain their order.
-        if args.lane == "publication" and args.first == remote.REQUEST_PREFIX + "flie-merge-queue":
+        # Adaptive recovery without a trigger also has to unblock the queue when
+        # its wake-up was lost or coalesced. Never overtake an explicit agent
+        # trigger, or promote a mixed, dependent or ambiguous queue cohort.
+        queue_branch = remote.REQUEST_PREFIX + "flie-merge-queue"
+        if args.lane == "publication" and (args.first == queue_branch or (adaptive and not args.first)):
             for item in sequential:
                 sha, branch = item
-                if branch == args.first and independent_queue_syncs(
+                if branch == queue_branch and independent_queue_syncs(
                         branch, active[branch], known_pending, minimum=1):
                     sequential.remove(item)
                     priority_sync_promotions += len(active[branch])
@@ -786,13 +884,27 @@ def cmd_sweep(args):
         if parallel:
             # Each worker has its own response store and pinned publication worktree.
             # Atomic branch+response commits arbitrate overlapping submission sets.
-            with concurrent.futures.ThreadPoolExecutor(max_workers=worker_count(len(parallel))) as pool:
-                def prepare_branch(item):
-                    sha, branch = item
-                    return visit(executor(args), sha, branch)
-                futures = [pool.submit(prepare_branch, item) for item in parallel]
-                for future in futures:
-                    collect(future.result())
+            def prepare_branch(item):
+                sha, branch = item
+                return visit(executor(args), sha, branch)
+            workers = worker_count(len(parallel))
+            if adaptive:
+                workloads = [scheduling.classify(
+                    [row for row in active[branch] if remote.lane_of(row[2]) == "publication"],
+                    request_dependencies) for _, branch in parallel]
+                ids = [path.rsplit("/", 1)[1][:-5] for _, path, _ in global_rows]
+                # Dependency and duplicate-ID ambiguity is an ordering barrier.
+                reorder = len(ids) == len(set(ids)) and not any(
+                    request_dependencies(raw) & known_pending for _, _, raw in global_rows)
+                preferred = next((i for i, (_, branch) in enumerate(parallel) if branch == args.first), None)
+                publication_admissions.append(scheduling.run_publications(
+                    parallel, workloads, workers, prepare_branch, collect, reorder=reorder,
+                    preferred=preferred, history=publication_history))
+            else:
+                with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                    futures = [pool.submit(prepare_branch, item) for item in parallel]
+                    for future in futures:
+                        collect(future.result())
             ex.store.refresh()
         if args.lane == "serialized":
             scheduling_started = time.monotonic()
@@ -804,9 +916,19 @@ def cmd_sweep(args):
         for sha, branch in sequential:
             visit_sequential(sha, branch)
         processing_seconds += time.monotonic() - processing_started
-        # A no-work pass exits immediately; no idle polling, and no retry loop on a failing branch.
-        if failed or skipped or sum(statuses.values()) == before:
+        # No retry loop on failure. A pass with no local responses may still
+        # have made progress in another lane: check only actual deferred
+        # dependencies, once, and only if a further pass can be admitted.
+        if failed or skipped:
             break
+        if sum(statuses.values()) == before:
+            if (not waiting_responses or pass_number + 1 >= planned_passes
+                    or time.monotonic() - started >= planned_seconds):
+                break
+            dependency_rechecks += 1
+            if not newly_ready_dependencies(ex, waiting_responses):
+                break
+            dependency_continuations += 1
     diagnostics = {"requestTreeReads": tree_reads, "inactiveBranchSkips": inactive_skips,
                    "otherLaneBranchSkips": other_lane_skips, "branchVisits": visited,
                    "lightweightClaimPromotions": lightweight_promotions,
@@ -814,11 +936,14 @@ def cmd_sweep(args):
                    "expensiveBranchBypasses": expensive_bypasses,
                    "claimSchedulingSeconds": round(scheduling_seconds, 2),
                    "inventorySeconds": round(inventory_seconds, 2),
-                   "processingSeconds": round(processing_seconds, 2)}
+                   "processingSeconds": round(processing_seconds, 2),
+                   "dependencyReadinessRechecks": dependency_rechecks,
+                   "dependencyReadyContinuations": dependency_continuations}
     if adaptive:
         diagnostics.update({"adaptiveScheduling": True, "availableCpus": cpus,
                             "peakPublicationWorkers": peak_workers,
-                            "backlogAdmission": scheduling_history})
+                            "backlogAdmission": scheduling_history,
+                            "publicationAdmission": publication_admissions})
     print("Factory sweep diagnostics: " + json.dumps(diagnostics, sort_keys=True))
     if args.lane in ("read-only", "publication"):
         print(f"{len(heads)} request branch(es) swept in the {args.lane} lane")
@@ -842,13 +967,15 @@ def cmd_pending(args):
     """Print the number of unanswered requests of a lane over every request branch (or one), from tree reads and
     the new requests' blobs only; write pending=<n> and both lane counts to $GITHUB_OUTPUT when it is set.
     A push router can classify its branch in one scan, before either execution lane is queued."""
+    if args.shallow_route and (not args.branch or args.any or args.capabilities or args.lane != "all"):
+        raise SystemExit("--shallow-route requires exact all-lane counts on one branch in an isolated router")
     if args.capabilities and (not args.branch or args.any):
         raise SystemExit("--capabilities requires --branch and exact counts")
     if args.lease_candidate and (not args.any or args.lane != "serialized"):
         raise SystemExit("--lease-candidate requires --any and the serialized lane")
     # Classification uses request and response refs only. The actual executor
     # independently fetches main and checks branch cleanliness before execution.
-    store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
+    store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH, shallow_read_only=args.shallow_route)
     answered = {name[:-5] for name in store.names("responses") if name.endswith(".json")}
     heads = selected_heads(args)
     if args.any:
@@ -868,7 +995,9 @@ def cmd_pending(args):
     counts = {"read-only": 0, "serialized": 0, "publication": 0}
     read_only_needs_evidence = False
     for sha, _ in heads:
-        for _, _, raw in requests_at(sha, answered):
+        # Exact routing needs counts, not createdAt order. Batch only size metadata;
+        # the existence gate above deliberately retains lazy single-blob reads.
+        for _, _, raw in request_rows(sha, answered, batch_sizes=True):
             lane = remote.lane_of(raw)
             counts[lane] += 1
             if lane == "read-only" and not remote.lightweight_read_only(raw):
@@ -1122,7 +1251,7 @@ def main(argv=None):
     s.add_argument("--adaptive", action="store_true",
                    help="bounded backlog-aware draining and publication worker capacity")
     s.add_argument("--lease-only", action="store_true",
-                   help="serialized sparse fast path; report full_setup_required if any heavy work exists")
+                   help="serialized/core sparse fast path; report full_setup_required if any selected work needs full setup")
     s.add_argument("--publication-workers", type=int, choices=(1, 2, 3, 4), default=1,
                    help="maximum parallel prepare workers across request branches; sync stays sequential")
     s.add_argument("--drain-passes", type=int, choices=(1, 2, 3), default=1,
@@ -1132,6 +1261,8 @@ def main(argv=None):
     s.add_argument("--branch", help="one request branch (default: all)")
     s.add_argument("--any", action="store_true", help="existence only: pending=0 or 1, no exact lane counts")
     s.add_argument("--lease-candidate", action="store_true", help="hint whether first serialized work is lease-only")
+    s.add_argument("--shallow-route", action="store_true",
+                   help="isolated read-only router: fetch current request and response trees without history")
     s.add_argument("--capabilities", action="store_true", help="include setup requirements and pinned branch tip")
     s.add_argument("--first", help="prefer this branch for the existence check")
     s.set_defaults(fn=cmd_pending)
