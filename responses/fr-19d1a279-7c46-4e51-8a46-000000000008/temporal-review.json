@@ -1,0 +1,1600 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+   "assessmentSha256": "1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "9fe31a9d2ebf160587798ed7efc6060fd0fb117a6ac8fe224939c2b299cb6cfd",
+    "atomicity": "3dec66d914c791e469ef33940c9902a949e76ec9df8a7f3effde153cff0873ff",
+    "contextCompleteness": "00b772c1938bcf0c82358678651ca6b1403e695a6c14b0290dcd29b673cbf49a",
+    "correctness": "2c8aef380ff21081be417f5f2fec39f73532a3ca0f749a4815ece39845cc8012",
+    "evidenceCompleteness": "a5ebe12e70fe15de26e2c8a06896d194d5d8dfe5e3801dbca425533dadbfa865",
+    "legalForce": "11143fa7a04a59713ded6c8d30268e2db6a83e5aa348de8079a97e5cce9e5e9b",
+    "logicalCompleteness": "c7a563f49d9ea376c1fd8c96898bcf92fbe4c76b68166ee0416cc1d399321f74",
+    "productRelevance/cleaning": "aef3b2ad57373d5c53ab36d51f5e0bd3816be9c5831f7b4532e62f12f7563e62",
+    "productRelevance/construction": "94339a32f7fb520b4362d4f0b7eb6e2bf7f390705f5bfa6c768dc6c0fb6b7fb4",
+    "productRelevance/employment-agencies": "61bb633aba14bccd5a929d520dac7cba8a1f8d717a20fa694b70cc4f4b2a03ba",
+    "productRelevance/logistics": "7f97b35824b20c75cca12164764e9f4da0686d04fab4007e1d26db44676dbbfe",
+    "productRelevance/maintenance": "bde1f25d3d499d56e3e5f56a5857e4774223fec138ee4dd6be763b6bdb413aa4",
+    "productRelevance/manufacturing": "5188d17d6c2babae96cb6c1927acf8f7fccd1824412d74dd298635fbc1b6f470",
+    "uniqueness": "9e4ad88341e804218ab22c14f76baa2085451ac33280cb970f9cd8056575a86d"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "ATOMICITY",
+     "evidenceIds": [
+      "e2",
+      "e3"
+     ],
+     "explanation": "The record combines separately testable storage, treatment and fibre-prevention duties with a distinct mini-park collection prohibition.",
+     "id": "f1",
+     "path": "/action",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "LOGIC",
+     "evidenceIds": [
+      "e1",
+      "e3"
+     ],
+     "explanation": "The mini-park collection ban is a distinct prohibition applying to a different facility subtype, rather than a permission exception to sorting.",
+     "id": "f2",
+     "path": "/exceptions/0",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "The archived version marker alone does not establish current legal force.",
+     "id": "f3",
+     "missingSource": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+     "path": "/limitations/0",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-a84b2fcca0f13496538c53fb-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json",
+   "originalResultSha256": "fbd81989511a97e5f487a4bd1df7742c9fadaa6d6f566fc71231cb6c63b75086",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-vlarem-ii-1995",
+     "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b196ea6621681caaf187ca23"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-370c3425fda3b2439ee83657"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-c3de5d26e0f3ee3198002b78"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-f7e135b5e4943923446384af"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-e7999b777417aa49f2cd29ca"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-c0f382fe074ab1453d8aeb7f"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a1197ef25655f8e47f7c9317"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-be1234e9a5ebb748a76f1e2c"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-46c429cb0dc53b5e68d82258"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7-vlarem-agent6-20261217",
+   "originalUnreadSources": [
+    "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+    "Current classification list rubric 2.2.1.b and applicable permit terms"
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+   "propositionId": "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+   "records": {
+    "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d": {
+     "declaredLegalValidity": null,
+     "digest": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-370c3425fda3b2439ee83657",
+       "quote": "De bepalingen van deze subafdeling zijn van toepassing op de inrichtingen vermeld in rubriek 2.2.1.b) van de indelingslijst.",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-e7999b777417aa49f2cd29ca",
+       "quote": "§ 3. Het ingezamelde asbestcementafval of ander asbesthoudend afval waarin asbest in gebonden vorm aanwezig is, moet gescheiden van de rest van het bouw- en sloopafval worden opgeslagen. Er mag geen enkele bewerking, andere dan het sorteren, op het asbesthoudend afval worden uitgevoerd. Alle nodige maatregelen moeten genomen worden om verspreiding van asbestvezels te voorkomen.",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-be1234e9a5ebb748a76f1e2c",
+       "quote": "§2. Inzameling van asbesthoudend materiaal is niet toegestaan op het minirecyclagepark.",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+   }
+  },
+  {
+   "assessmentId": "qa-16e2d4774a3a1cd004b09de228413475b9995b0af76aca9cbe97066a6577b4f2",
+   "assessmentSha256": "16e2d4774a3a1cd004b09de228413475b9995b0af76aca9cbe97066a6577b4f2",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "ecfc77f52bc4af8d1ce474b479f5b7f0324aefcf7fdfb70d110420cd2dae2e31",
+    "atomicity": "cef2e1927da937cca31f88719921cd5c641146f397713cec55bff314dbc35a70",
+    "contextCompleteness": "8530253f3d3da67247d9c215bd62aa62f8c0dea7e61fe5d0426640085a1bbacd",
+    "correctness": "1789525b863a9e5503fa395aaff552dc0bfc5ed47384587a8aa80368c98ff7a1",
+    "evidenceCompleteness": "222d153a4ab88bac571651d60a6d1efb7f2e00fb1323dc13cdad1e10a7ca0e3f",
+    "legalForce": "0f178365af5f3fc5ab1f868553f0b3059078e96d3820427a870bfca18dfb9eeb",
+    "logicalCompleteness": "0b6958be8774fb76bad2da39de1be9f427e652234eeac22102bb6009283fc805",
+    "productRelevance/construction": "0483f23ce07a303bc320ed158a52cca1723251c567d2b7467256ce14643dd15d",
+    "uniqueness": "fe82db05e546425794803c07743a3b11e78fa85aae0cfe231244332575e355ea"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "explanation": "Target 2006 decree and current 2025 enforcement decree are now archived; stale source limitation should not persist.",
+     "id": "f1",
+     "path": "/limitations",
+     "proposedCorrection": "Link verified supervisor definition and preserve narrow contextual classification; no direct employer promotion.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+   "originalResultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+     "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    },
+    {
+     "sourceId": "flemish-vlarel-2010",
+     "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    },
+    {
+     "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+     "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    },
+    {
+     "sourceId": "pc124-cao-2022-05-12-basic-safety",
+     "sourceSha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108"
+    },
+    {
+     "sourceId": "pc124-cao-2023-09-14-basic-safety",
+     "sourceSha256": "89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be"
+    },
+    {
+     "sourceId": "royal-decree-2001-01-25",
+     "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93"
+    },
+    {
+     "sourceId": "social-penal-code-2010",
+     "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+     "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+     "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472"
+    },
+    {
+     "sourceId": "wellbeing-at-work-code-2017",
+     "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-8be5beafe9774b5a31875a07"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-045547985e3d7e305a6b281d"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c06-20261214",
+   "originalUnreadSources": [],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "SOURCE_NOT_VERIFIED",
+     "sourceId": "vat-royal-decrees-fisconet-collection-2026-02"
+    }
+   ],
+   "propositionDigest": "05655fd86c1cd27c7e23d58dbb326bfd97f521c89739437dff4936d07f1243b7",
+   "propositionId": "lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13",
+   "records": {
+    "lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13": {
+     "declaredLegalValidity": null,
+     "digest": "05655fd86c1cd27c7e23d58dbb326bfd97f521c89739437dff4936d07f1243b7",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-8be5beafe9774b5a31875a07",
+       "quote": "In artikel 2, punt 5° van het besluit van de Vlaamse Regering van 8 december 2006 betreffende het onderhoud en het nazicht van centrale stooktoestellen voor de verwarming van gebouwen of voor de aanmaak van warm verbruikswater",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-8be5beafe9774b5a31875a07",
+       "quote": "wordt de zinsnede “het besluit van de Vlaamse Regering van 12 december 2008 tot uitvoering van titel XVI van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid, die het toezicht uitoefent op de toepassing van de wet van 28 december 1964 betreffende de bestrijding van de luchtverontreiniging” vervangen door de zinsnede “artikel 2, 10° van het besluit van de Vlaamse Regering van 23 mei 2025 over de omgevingshandhaving”.",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-8be5beafe9774b5a31875a07",
+       "quote": "ART 39. (vanaf 2026-12-11)",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      },
+      {
+       "id": "e4",
+       "passageId": "p-045547985e3d7e305a6b281d",
+       "quote": "Dit besluit treedt in werking op 11 december 2026.",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+    "flemish-vlarel-2010": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+    "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+    "pc124-cao-2022-05-12-basic-safety": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108",
+    "pc124-cao-2023-09-14-basic-safety": "89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be",
+    "royal-decree-2001-01-25": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+    "social-penal-code-2010": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+    "vat-royal-decrees-fisconet-collection-2026-02": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+    "wellbeing-at-work-code-2017": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+   }
+  },
+  {
+   "assessmentId": "qa-1dc5409fc5ffb1c0afe2f3fc7510c3c98f993026ca2210b61237bfe4d1923fac",
+   "assessmentSha256": "1dc5409fc5ffb1c0afe2f3fc7510c3c98f993026ca2210b61237bfe4d1923fac",
+   "dependencyDigests": {
+    "lk-42f99247-63b1-4968-8184-61a8e0314cf0": "7b0d40ce5fd0986b321b99fdec6c7638c28082451bf86e5a2ebb57e358813a7c"
+   },
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "5d8c70870da66c90d1bafc4c752253ebc5c62279da6dd10f65471ce01fbde942",
+    "atomicity": "c57b69d6aa5fc1af531bcc8c1b27d7a4b17f4d62699f1cdbddbc617e19fea3cb",
+    "contextCompleteness": "2cabc590f57c712f3ad57d30e94ed3ff135fe3d8a98d8c086568fa217f584e29",
+    "correctness": "f57ae993cc015b6d032a9988d0f9ca417e6cfede22fd7a55b39f2aef54d04707",
+    "evidenceCompleteness": "f09defccf0aaf6c9d125dfb06858a2be8a894520fc1c2bb2f78fa26db3b1197a",
+    "legalForce": "ab04671162cf8fda9916e58ed45a6a02930cee45ef070c1c08f0ed389ef0458d",
+    "logicalCompleteness": "1af1f4a61dc2c3434078000e7bc7cb61e0e038ade0d4f40277444983a54afd7c",
+    "productRelevance/construction": "b14e6c7b7afa378b49a7765cee4c81c2ac07c57d9dfe94a29f4f77ae3c6ccb05",
+    "uniqueness": "2aaf3b32bddc442d9e5edb140e8fee3f22990ee25f4bd39d949e67e8f9efc417"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "ATOMICITY",
+     "explanation": "Subdomain lapse, training-hours lapse, soil-expert staffing lapse and authority notification are different legal propositions.",
+     "id": "f1",
+     "path": "/action",
+     "proposedCorrection": "Split paragraphs 1/1, 2/1 and 3/1; share or link paragraph 4 notice. Re-recognition may require separate actor-specific records.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "COVERAGE",
+     "explanation": "Paragraph 2/1 re-recognition remaining hours and grandfathering and paragraph 3 exceptions need actor- and version-specific boundaries; title omits paragraph 3/1.",
+     "id": "f2",
+     "path": "/conditions",
+     "proposedCorrection": "Use correct paragraph 3/1 and verify 2027 replacement, signatory definition, and existing siblings 97f53fc1, e42e3712 and 47315b62 before adding successors.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "GRAPH",
+     "explanation": "Paragraph 4 notification overlaps lk-42f99247-63b1-4968-8184-61a8e0314cf0; no equivalence of lapse grounds.",
+     "id": "f3",
+     "path": "/conditions",
+     "proposedCorrection": "Reuse or link notification clause, do not merge unrelated lapse criteria.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+   "originalResultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+     "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    },
+    {
+     "sourceId": "flemish-vlarel-2010",
+     "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    },
+    {
+     "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+     "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    },
+    {
+     "sourceId": "pc124-cao-2022-05-12-basic-safety",
+     "sourceSha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108"
+    },
+    {
+     "sourceId": "pc124-cao-2023-09-14-basic-safety",
+     "sourceSha256": "89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be"
+    },
+    {
+     "sourceId": "royal-decree-2001-01-25",
+     "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93"
+    },
+    {
+     "sourceId": "social-penal-code-2010",
+     "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+     "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+     "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472"
+    },
+    {
+     "sourceId": "wellbeing-at-work-code-2017",
+     "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-703c7f8145ff1a2b35f861e6"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a2f55c5bc4aae5cbaf3e09c5"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-4c0e5a6f5f41863bec3dea4a"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-74af18caec36e0f8648a9ff1"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-90bb5697c77a526a3d608f02"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c06-20261214",
+   "originalUnreadSources": [
+    "Full 2027 amendment instrument, art. 53/4 authorisation details, and complete current legal-force history."
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "SOURCE_NOT_VERIFIED",
+     "sourceId": "vat-royal-decrees-fisconet-collection-2026-02"
+    }
+   ],
+   "propositionDigest": "dd58f1ece48fb50bcbab3433714349d5e286683b77a2385e9269745cdf38d231",
+   "propositionId": "lk-7d67a560-96d0-4bf9-847d-2d2765587650",
+   "records": {
+    "lk-42f99247-63b1-4968-8184-61a8e0314cf0": {
+     "declaredLegalValidity": null,
+     "digest": "7b0d40ce5fd0986b321b99fdec6c7638c28082451bf86e5a2ebb57e358813a7c",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-a2f55c5bc4aae5cbaf3e09c5",
+       "quote": "§ 1. De erkenning vervalt van rechtswege op de dag dat de erkenninghouder aan de bevoegde afdeling de stopzetting van het gebruik van de erkenning meedeelt.",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "2026-12-31",
+       "versionId": "",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-90bb5697c77a526a3d608f02",
+       "quote": "§ 4. De bevoegde afdeling brengt de persoon op de hoogte van de schorsing of het verval van rechtswege van zijn erkenning.",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "2026-12-31",
+       "versionId": "",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-703c7f8145ff1a2b35f861e6",
+       "quote": "ART. 55. (vanaf 2025-01-01 tot 2026-12-31)",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "2026-12-31",
+       "versionId": "",
+       "versionStart": "2025-01-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": [
+      {
+       "evidenceIds": [
+        "e1"
+       ],
+       "note": "Atomic successor for art. 55, § 1.",
+       "target": "lk-86fe1719-b458-4464-8664-3f41dd6c894b",
+       "type": "SPLIT_FROM"
+      }
+     ]
+    },
+    "lk-7d67a560-96d0-4bf9-847d-2d2765587650": {
+     "declaredLegalValidity": null,
+     "digest": "dd58f1ece48fb50bcbab3433714349d5e286683b77a2385e9269745cdf38d231",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-703c7f8145ff1a2b35f861e6",
+       "quote": "ART. 55. (vanaf 2025-01-01 tot 2026-12-31)",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "2026-12-31",
+       "versionId": "",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-a2f55c5bc4aae5cbaf3e09c5",
+       "quote": "De erkenning als laboratorium als vermeld in artikel 6, 5°, a), voor een deeldomein van een pakket vervalt van rechtswege als het deeldomein niet meer vastgelegd is door de minister.",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "2026-12-31",
+       "versionId": "",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+       "quote": "De erkenning van een deskundige als vermeld in artikel 6, 1°, c), d), e) of g), of een milieucoördinator als vermeld in artikel 6, 3°, a), vervalt ook als hij gedurende twee opeenvolgende kalenderjaren het totale aantal te volgen uren van de bijscholing niet gevolgd heeft.",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "2026-12-31",
+       "versionId": "",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e4",
+       "passageId": "p-74af18caec36e0f8648a9ff1",
+       "quote": "vervalt de erkenning niet van rechtswege als de bevoegde afdeling beslist, op basis van de door de erkende persoon voor te leggen bewijzen, dat hij om redenen van overmacht niet in staat was de bijscholing te volgen of de proef af te leggen.",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "2026-12-31",
+       "versionId": "",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e5",
+       "passageId": "p-74af18caec36e0f8648a9ff1",
+       "quote": "1° als het gaat om een bodemsaneringsdeskundige van type 1 : hij beschikt gedurende een periode van negentig opeenvolgende dagen niet over minstens één persoon met een individuele handtekeningsbevoegdheid als vermeld in artikel 53/4, § 2, eerste lid;",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "2026-12-31",
+       "versionId": "",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e6",
+       "passageId": "p-74af18caec36e0f8648a9ff1",
+       "quote": "2° als het gaat om een bodemsaneringsdeskundige van type 2 : hij beschikt gedurende een periode van negentig opeenvolgende dagen niet over minstens één persoon met een individuele handtekeningsbevoegdheid als vermeld in artikel 53/4, § 2, tweede lid.",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "2026-12-31",
+       "versionId": "",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e7",
+       "passageId": "p-90bb5697c77a526a3d608f02",
+       "quote": "De bevoegde afdeling brengt de persoon op de hoogte van de schorsing of het verval van rechtswege van zijn erkenning.",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "2026-12-31",
+       "versionId": "",
+       "versionStart": "2025-01-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+    "flemish-vlarel-2010": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+    "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+    "pc124-cao-2022-05-12-basic-safety": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108",
+    "pc124-cao-2023-09-14-basic-safety": "89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be",
+    "royal-decree-2001-01-25": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+    "social-penal-code-2010": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+    "vat-royal-decrees-fisconet-collection-2026-02": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+    "wellbeing-at-work-code-2017": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+   }
+  },
+  {
+   "assessmentId": "qa-1e3ae1556956a01b468183e19ed1e9a6a3c62b8625f35a15865fcd0b3a95bd46",
+   "assessmentSha256": "1e3ae1556956a01b468183e19ed1e9a6a3c62b8625f35a15865fcd0b3a95bd46",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "ccf56da3ea6c7720be3225a42f27e94f61944b01bf096dae023d1cf94ea16fae",
+    "atomicity": "4b2dc0710e7a1ed761c132b369ac4c84480732ed163bddb7b7b310804fa2fd2c",
+    "contextCompleteness": "b2dd0435b38944282f9d7bb5f21f063d6b81ccc10ed80580f4badc1d3120a986",
+    "correctness": "c687e52f9827feaebd77924f9674d68c2dd423e187f0f9d68634c065c2b030b1",
+    "evidenceCompleteness": "1e9b814d09dbabfb34659e0279714104973696c305dbacbed6ff18d4d6024ec8",
+    "legalForce": "77d3acd8a9eae62e820350acff2e1fc9c720d182b10c69670c7ccc0252329392",
+    "logicalCompleteness": "f9af3ce4a90900120f0748ce699138b398c7db68ce578771322147a86654c6a2",
+    "productRelevance/construction": "b0885bccc2b7f10346dbde72d896edabce74f8dc060acb5516550be11132aa9f",
+    "uniqueness": "d1608630f09a1c4c456a1236d0cdcf89d6ec3abbdb60ad77ad24de5cce58d1ae"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "explanation": "The target VLAREL text is now archived; the amendment is contextual rather than a direct construction rule.",
+     "id": "f1",
+     "path": "/limitations",
+     "proposedCorrection": "Update the stale limitation and link to the verified current recognition definition; keep restricted.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+   "originalResultSha256": "6a5fb3a34f509eccc1068ecbae9a839432dd370be7ab6add9bdf2b0b9bd2b05f",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+     "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    },
+    {
+     "sourceId": "flemish-vlarel-2010",
+     "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    },
+    {
+     "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+     "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    },
+    {
+     "sourceId": "pc124-cao-2022-05-12-basic-safety",
+     "sourceSha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108"
+    },
+    {
+     "sourceId": "pc124-cao-2023-09-14-basic-safety",
+     "sourceSha256": "89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be"
+    },
+    {
+     "sourceId": "royal-decree-2001-01-25",
+     "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93"
+    },
+    {
+     "sourceId": "social-penal-code-2010",
+     "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+     "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+     "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472"
+    },
+    {
+     "sourceId": "wellbeing-at-work-code-2017",
+     "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-1e784e4c92e42ce37f2befa9"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-045547985e3d7e305a6b281d"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c06-20261214",
+   "originalUnreadSources": [],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "SOURCE_NOT_VERIFIED",
+     "sourceId": "vat-royal-decrees-fisconet-collection-2026-02"
+    }
+   ],
+   "propositionDigest": "dd81122c16893af29963b68aab63398fe8aceedf63ced32715e2ad21e8d5b40e",
+   "propositionId": "lk-4c0f421c-4df3-4003-9b3a-5d9e3db40141",
+   "records": {
+    "lk-4c0f421c-4df3-4003-9b3a-5d9e3db40141": {
+     "declaredLegalValidity": null,
+     "digest": "dd81122c16893af29963b68aab63398fe8aceedf63ced32715e2ad21e8d5b40e",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-1e784e4c92e42ce37f2befa9",
+       "quote": "ART 40. (vanaf 2026-12-11)",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-1e784e4c92e42ce37f2befa9",
+       "quote": "In artikel 6, punt 5°, b) van het besluit van de Vlaamse Regering van 19 november 2010 tot vaststelling van het Vlaams reglement inzake erkenningen met betrekking tot het leefmilieu",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-1e784e4c92e42ce37f2befa9",
+       "quote": "wordt de zinsnede “de wet van 28 december 1964 betreffende de bestrijding van de luchtverontreiniging” vervangen door “titel V, hoofdstuk 6 en titel IX van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid”.",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      },
+      {
+       "id": "e4",
+       "passageId": "p-045547985e3d7e305a6b281d",
+       "quote": "Dit besluit treedt in werking op 11 december 2026.",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+    "flemish-vlarel-2010": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+    "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+    "pc124-cao-2022-05-12-basic-safety": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108",
+    "pc124-cao-2023-09-14-basic-safety": "89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be",
+    "royal-decree-2001-01-25": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+    "social-penal-code-2010": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+    "vat-royal-decrees-fisconet-collection-2026-02": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+    "wellbeing-at-work-code-2017": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+   }
+  },
+  {
+   "assessmentId": "qa-2db8b3634d475a1ccca5049d882eb24ab6db85fac17e15b54fae3aad737ca8ff",
+   "assessmentSha256": "2db8b3634d475a1ccca5049d882eb24ab6db85fac17e15b54fae3aad737ca8ff",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "a9784fb559a4da6fb22d6308e7bc0e9411f4a828681a829a1087fd8598b0a3fc",
+    "atomicity": "06a6de52bf6e0c72da95aa87ece2a9bb211a23889426d8a5109e624d97abac85",
+    "contextCompleteness": "b1f61a7c1cc82c87d22b7cb35f06c5f5eb56a6dbb4f7ef8c72f74b301cb8bbca",
+    "correctness": "331edb385440411ee52d52f0e428fed55dfb2d7b5640f9a313f8bb1b0a1f8ba5",
+    "evidenceCompleteness": "4103ade29ca024ce9450fdbeca475987e40294685442643cf5b3077e8992e83c",
+    "legalForce": "1655d0df5e5fbd80edfd3c62904411156d94ba236b14e99f4a376a67d9d56898",
+    "logicalCompleteness": "72e987b8693158896c54a8a67a7d284f94a237d318484cad0a83af0e8e8569bc",
+    "productRelevance/cleaning": "f22d559e1a5dda76c439538a7e891c596bf54c290a2394ce262d3ba1ad340510",
+    "productRelevance/construction": "66c21f3460dbedd4b42b93ead36c38bc030501ae7fb17785ad899a14c5f36fb2",
+    "productRelevance/employment-agencies": "c34fe7466ae356dac7e2a444138d3fe57c42248dea1aae9ef44239317d806f8a",
+    "productRelevance/logistics": "398a5c490ad760d07674f34eae44898140db33b681878292c25d264c5b28e5f8",
+    "productRelevance/maintenance": "d299f8da6dd94dc41969877003082eb3d1fedf9cf5a79efed946b61d4a6afc04",
+    "productRelevance/manufacturing": "d4069ae1fbdc2851e4210566d866d4558a2927721f3fd2727c248924d147c6c7",
+    "uniqueness": "641610065fea92d2d4bdb47426dee2c5830f287fa7c8064dd8d8578f8e04e07b"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "explanation": "Archived article 58 and Annex 11 support the historical enforcement mechanism and listed examples; the newer environmental enforcement framework must be reconciled before relying on the Title XVI cross-reference.",
+     "id": "f1",
+     "missingSource": "Current DABM enforcement framework and successor enforcement decree not fully reconciled.",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json",
+   "originalResultSha256": "2197c897792375b27013eb33d007d937edab9e3070b1806df42eae7f842fbdd1",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-1e03ca8c1abbf1919ae5aab1"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-0ae2b8e0962989afd5062595"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-80346f13bf1ce086400c9e79"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-b9822e81cd3467c3e96dd8c3"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-83cc2f4d52fb3f634ae36861"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-agent14-env",
+   "originalUnreadSources": [
+    "Current DABM enforcement framework and successor enforcement decree not fully reconciled."
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-1e03ca8c1abbf1919ae5aab1"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-0ae2b8e0962989afd5062595"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-80346f13bf1ce086400c9e79"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-b9822e81cd3467c3e96dd8c3"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-83cc2f4d52fb3f634ae36861"
+    }
+   ],
+   "propositionDigest": "ab5a72b8faf4ec62c93e01ef60e6c23fe889c92d54a5e623be8654b583557391",
+   "propositionId": "lk-631d9121-aeec-4d2e-9507-653e896cea07",
+   "records": {
+    "lk-631d9121-aeec-4d2e-9507-653e896cea07": {
+     "declaredLegalValidity": null,
+     "digest": "ab5a72b8faf4ec62c93e01ef60e6c23fe889c92d54a5e623be8654b583557391",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-1e03ca8c1abbf1919ae5aab1",
+       "quote": "Voor dit besluit worden het toezicht en de bestuurlijke handhaving uitgeoefend en worden veiligheidsmaatregelen genomen volgens de regels, vermeld in de hoofdstukken III, IV en VII van titel XVI van het decreet Milieubeleid.",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2011-01-01"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-0ae2b8e0962989afd5062595",
+       "quote": "Het niet-voldoen aan de hiernavolgende wettelijke verplichtingen, vermeld in het besluit van de Vlaamse Regering van 19 november 2010 tot vaststelling van het Vlaams reglement inzake erkenningen met betrekking tot het leefmilieu, wordt beschouwd als een milieu-inbreuk.",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2011-01-01"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-80346f13bf1ce086400c9e79",
+       "quote": "Art. 34, § 4, tweede zin | Die attesten, vaststellingen, verslagen en andere documenten worden ondertekend door de erkende persoon.",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2011-01-01"
+      },
+      {
+       "id": "e4",
+       "passageId": "p-b9822e81cd3467c3e96dd8c3",
+       "quote": "Art. 49 | Op de verslagen en andere documenten die afgeleverd worden door een erkend laboratorium, wordt duidelijk vermeld voor welke uitgevoerde monsternemingen, metingen, beproevingen en analyses het laboratorium erkend is en voor welke niet.",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2011-01-01"
+      },
+      {
+       "id": "e5",
+       "passageId": "p-83cc2f4d52fb3f634ae36861",
+       "quote": "Aan hetzelfde besluit wordt een bijlage XXII toegevoegd, die als bijlage 11 bij dit besluit is gevoegd.",
+       "sourceId": "flemish-vlarel-2010",
+       "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2011-01-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-vlarel-2010": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+   }
+  },
+  {
+   "assessmentId": "qa-31169e5d9e0b0af3a6ecc2767510bac4714409e6057e91026b629da9c28c9d63",
+   "assessmentSha256": "31169e5d9e0b0af3a6ecc2767510bac4714409e6057e91026b629da9c28c9d63",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "4fda2b39a83c18d27ae88d1cc4cc78b65f61faffe8a1c19dcb95e7a4f7ade5ab",
+    "atomicity": "2cd6d5a4a52f83d6250e561d7514ea4a6feaaf3a8466f6d95fde65f5a72e4c0b",
+    "contextCompleteness": "ffba634e1eb84fe97da76be303b0421bc1feb42556949df90ce53372f246d709",
+    "correctness": "2b0fb56aee702d2af13dffe5dac106e25f75b75876e9b6a211a1e2b25137ae77",
+    "evidenceCompleteness": "3dd2572021afc1faa706cb01f76907b3b32dfee8ae09280e3c62879f2300590c",
+    "legalForce": "d7cfc9743a26cdc7a402b609ee6797d8262a67fb7fbf3616196d8910f370bd53",
+    "logicalCompleteness": "8a0329b29330ad762382f207db28365272614d8c8517a0b358b2eb8cd42307eb",
+    "productRelevance/construction": "0e7f288447bb64db517b36439ddd9ea6362cd1941c3bf3548fff4a181e3e1aa0",
+    "uniqueness": "d1042375edd55e7a212f55d7e2eaf80e10d6269390cd9c421fefdab602f6f079"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e4",
+      "e6"
+     ],
+     "explanation": "Article 42 expressly commences 11 December 2026, already elapsed on assessment date; arts 2,27,38(5) amend/repeal named references. Remaining annex 4.4.1 cross-reference not resolved; no direct company obligation.",
+     "id": "f1",
+     "path": "/limitations/1",
+     "proposedCorrection": "Verify authentic consolidated text, annex 4.4.1 and whether annexes 2.5.1/2.5.2 remain unchanged; preserve date and link asbestos ambient standard.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-82a43a1dec4bfc3eacb717f7-INITIAL_REVIEW-chatgpt-lr7c-07-20261214.json",
+   "originalResultSha256": "31f1b8960a110eb6dc54a587fb49a6a4f6ee5675d5db13606537f1a439dfcf1e",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b941a2d4822eb027685c83ba"
+    },
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-567b2133b12a2204ce04e989"
+    },
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-373cbabf766284d31a30f363"
+    },
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-045547985e3d7e305a6b281d"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-07-20261214",
+   "originalUnreadSources": [
+    "Authentic Gazette decree (NUMAC 2026008291), complete current consolidation and cross-reference in annex 4.4.1."
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-b941a2d4822eb027685c83ba"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-567b2133b12a2204ce04e989"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-373cbabf766284d31a30f363"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-045547985e3d7e305a6b281d"
+    }
+   ],
+   "propositionDigest": "f5ae213eb0d40d8ea2599ba4289995dca904068336c0675ac9ff39b7a029fd92",
+   "propositionId": "lk-2865ad83-b079-4dd2-a617-bdb2add1c791",
+   "records": {
+    "lk-2865ad83-b079-4dd2-a617-bdb2add1c791": {
+     "declaredLegalValidity": null,
+     "digest": "f5ae213eb0d40d8ea2599ba4289995dca904068336c0675ac9ff39b7a029fd92",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-b941a2d4822eb027685c83ba",
+       "quote": "In artikel 2.5.1.1, §1, van het besluit van de Vlaamse regering van 1 juni 1995 houdende algemene en sectorale bepalingen inzake milieuhygiëne, gewijzigd bij de besluiten van de Vlaamse Regering van 18 januari 2002 en 14 januari 2011, wordt de zinsnede “bijlage 2.5.1, 2.5.3 en 2.5.8” vervangen door de zinsnede “bijlage 2.5.1 en 2.5.3”.",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-567b2133b12a2204ce04e989",
+       "quote": "wordt afdeling 2.5.7, die bestaat uit artikel 2.5.7.1 tot en met 2.5.7.4, opgeheven.",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-373cbabf766284d31a30f363",
+       "quote": "In hetzelfde besluit worden de volgende bijlagen opgeheven:",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      },
+      {
+       "id": "e4",
+       "passageId": "p-373cbabf766284d31a30f363",
+       "quote": "5° bijlage 2.5.8, ingevoegd bij het besluit van de Vlaamse Regering van 22 december 2006",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      },
+      {
+       "id": "e5",
+       "passageId": "p-b941a2d4822eb027685c83ba",
+       "quote": "ART 2. (vanaf 2026-12-11)",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      },
+      {
+       "id": "e6",
+       "passageId": "p-045547985e3d7e305a6b281d",
+       "quote": "Dit besluit treedt in werking op 11 december 2026.",
+       "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+       "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2026-12-11"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+   }
+  },
+  {
+   "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+   "assessmentSha256": "62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "eac4e96f700734fbe639590844d80f645d123464bf5eb72a4a9455773f9baede",
+    "atomicity": "66ae1bac2f820ecc6864052c95d4d7f263a7e45334d22b456ab811b598f78f35",
+    "contextCompleteness": "90477df6501c5be100f31c6366250df40f33b83edff14de4158d71734fb1dfad",
+    "correctness": "5f68f47db3e5386c05d3c1298fdd9e5449aa74cc6dc8aebfddc4cbcbc3d2d619",
+    "evidenceCompleteness": "358c2709b37d5f60e3fd94d3a3a8b74c669becd7a949aab9587b6b64265f84b4",
+    "legalForce": "98b078f42695fe0ab57b64e21245f331d19a131546e4f1c55b5eab73ba2e09b6",
+    "logicalCompleteness": "089c16af6e56963a7db0cbdc9611ada8f0c092b5119e7bf20509547fd14335f0",
+    "productRelevance/cleaning": "7d850c76dab6a4785fd7aa956e6e79fb9f6741ccf5251875f39e247c3b21dead",
+    "productRelevance/construction": "af16892071b213bda75bf893a1972fa2f85c045b94db3838bb74c68cdaa5dae6",
+    "productRelevance/employment-agencies": "1f9a53eb253a5c25c653f7041a205c95053fe1d5b32ad571693f7888af4730ff",
+    "productRelevance/logistics": "ac4328302e1422e55eb05a778b6a38a0fda439b595fde1e3acbc74bda86a6309",
+    "productRelevance/maintenance": "7db97cde07020b3a69b8b5aa4b1a33791d9890e1c6cb809dfb02d515e20c726d",
+    "productRelevance/manufacturing": "0949695c370cc8587642e04d9c2870efed975d775eecdb60d2f6b1663a26dba3",
+    "uniqueness": "25a1e8e576dcbe2514065f78daf7e335efaeb6f3bc5ee83fa14306704c14ce54"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "EVIDENCE",
+     "evidenceIds": [
+      "e1",
+      "e3"
+     ],
+     "explanation": "The passage includes the end of an unrelated shooting-noise article and then the explicit Annex 2.5.1 heading. Verify and bind the actual annex independently instead of treating the mixed article locator as legal context.",
+     "id": "f1",
+     "path": "/evidence",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e4"
+     ],
+     "explanation": "The paragraph after the equivalent-method allowance requires conversion of guide and limit values where appropriate for the measurement and analysis method used; the record does not encode it.",
+     "id": "f2",
+     "path": "/exceptions/0",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "The claimed continuation of Annex 2.5.1 after the air-quality amendment is not independently established by this archived passage.",
+     "id": "f3",
+     "missingSource": "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+     "path": "/limitations/0",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-a84b2fcca0f13496538c53fb-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json",
+   "originalResultSha256": "fbd81989511a97e5f487a4bd1df7742c9fadaa6d6f566fc71231cb6c63b75086",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-vlarem-ii-1995",
+     "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-19ef6e162d7045f536785570"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-4ddf005a2d77a379d1bc69f7"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-dae815db509f94546f92b967"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7-vlarem-agent6-20261217",
+   "originalUnreadSources": [
+    "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+    "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+   "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+   "records": {
+    "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de": {
+     "declaredLegalValidity": null,
+     "digest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-4ddf005a2d77a379d1bc69f7",
+       "quote": "De volgende milieukwaliteitsnormen, waarbij het volume moet herleid worden tot op een temperatuur van 293 K en een druk van 101,3 kPa, gelden:",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-4ddf005a2d77a379d1bc69f7",
+       "quote": "parameter referentiemethode | eenheid | richtwaarde | grenswaarde | evenwaardige methode",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-4ddf005a2d77a379d1bc69f7",
+       "quote": "Asbest TEM (transmissie elektronenmicroscopie) | asbestvezels/m3 (l>5 µm, d < 3 µm) | 500 als jaarlijkse gemiddelde concentratie, te meten op 24-uurs of 48-uursbasis | 1.000 als jaarlijkse gemiddelde concentratie, te meten op 24-uurs of 48-uursbasis 5.000 als maximaal gemiddelde concentratie over 24 uur",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e4",
+       "passageId": "p-4ddf005a2d77a379d1bc69f7",
+       "quote": "In afwijking van de bepalingen van het eerste lid is elke andere meetmethode die volgens een code van goede praktijk evenwaardig is, toegelaten.",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+   }
+  }
+ ],
+ "baseCommit": "5903ab46e39c3525a36e51c2aeb2434a19d3eefb",
+ "manifestSha256": "3be3fc75046ff6e1520ea1cde5de57c4bdee7a6a8682cae5023a28a8106d8b73",
+ "packageId": "lp-1b1ff84a3aa5d828f1b0668a",
+ "passages": {
+  "p-045547985e3d7e305a6b281d": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01.jsonl",
+   "indexedRowSha256": "1fe5264ec5cb8011a1522794b54642cf75e5d05a3be63541a5613daffe625ce2",
+   "metadataConsistent": true,
+   "passageId": "p-045547985e3d7e305a6b281d",
+   "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+   "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-0ae2b8e0962989afd5062595": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarel-2010.jsonl",
+   "indexedRowSha256": "ed983d2e0cf950938869e7f4a3e1d2a79252bc169a8f337b45df317b2a7619be",
+   "metadataConsistent": true,
+   "passageId": "p-0ae2b8e0962989afd5062595",
+   "sourceId": "flemish-vlarel-2010",
+   "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-19ef6e162d7045f536785570": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "001f360a2d0ba0656a1b4f8f52b2626715bc66fe71329c30b17235fbf31610a9",
+   "metadataConsistent": true,
+   "passageId": "p-19ef6e162d7045f536785570",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-1e03ca8c1abbf1919ae5aab1": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarel-2010.jsonl",
+   "indexedRowSha256": "90498017830a90fc9d12e76ed06fbade982158cade92c8ee2c3bc042d1b18210",
+   "metadataConsistent": true,
+   "passageId": "p-1e03ca8c1abbf1919ae5aab1",
+   "sourceId": "flemish-vlarel-2010",
+   "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-1e784e4c92e42ce37f2befa9": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01.jsonl",
+   "indexedRowSha256": "12a048875a5ab67874c7332f0798900aade80d7c38ea4040e7ab3c15238fb5e1",
+   "metadataConsistent": true,
+   "passageId": "p-1e784e4c92e42ce37f2befa9",
+   "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+   "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-370c3425fda3b2439ee83657": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "029c5ecbb8bf89e1ae343533b480aa2c957af72127b65429796c49e7ea77ac34",
+   "metadataConsistent": true,
+   "passageId": "p-370c3425fda3b2439ee83657",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-373cbabf766284d31a30f363": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01.jsonl",
+   "indexedRowSha256": "b42683598b45bd200cac1eb5fbd46f9971f7254d1257b60293813615b47b6efc",
+   "metadataConsistent": true,
+   "passageId": "p-373cbabf766284d31a30f363",
+   "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+   "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-46c429cb0dc53b5e68d82258": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "e84dbc4112474d37204d35ee3f4148bbd29634875f153c11df1f3a7d9f4fe304",
+   "metadataConsistent": true,
+   "passageId": "p-46c429cb0dc53b5e68d82258",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-4c0e5a6f5f41863bec3dea4a": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarel-2010.jsonl",
+   "indexedRowSha256": "307a2bbfa2251a22544fef10258012aeb8807426c492bddb1b4f6141bb45c7bb",
+   "metadataConsistent": true,
+   "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+   "sourceId": "flemish-vlarel-2010",
+   "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-4ddf005a2d77a379d1bc69f7": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "987169fbb2fc154746df832fd54f338f684eefa0d154634bc8854e818576dece",
+   "metadataConsistent": true,
+   "passageId": "p-4ddf005a2d77a379d1bc69f7",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-567b2133b12a2204ce04e989": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01.jsonl",
+   "indexedRowSha256": "dcda10a8ef4b9df5e69c058669ae66e780b64a0fbd8ec3bf47e405063ca82164",
+   "metadataConsistent": true,
+   "passageId": "p-567b2133b12a2204ce04e989",
+   "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+   "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-703c7f8145ff1a2b35f861e6": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarel-2010.jsonl",
+   "indexedRowSha256": "8927edaf363d880e5388285f47ceea3b7562629da0dbfa07866e088b7359cf4b",
+   "metadataConsistent": true,
+   "passageId": "p-703c7f8145ff1a2b35f861e6",
+   "sourceId": "flemish-vlarel-2010",
+   "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-74af18caec36e0f8648a9ff1": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarel-2010.jsonl",
+   "indexedRowSha256": "e7bbc6f3c6c7670d70febecf9a20e5d702794a24b19e5dcc455a48f1d434fa8c",
+   "metadataConsistent": true,
+   "passageId": "p-74af18caec36e0f8648a9ff1",
+   "sourceId": "flemish-vlarel-2010",
+   "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-80346f13bf1ce086400c9e79": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarel-2010.jsonl",
+   "indexedRowSha256": "805e79521714db94d8f2693352ea32f7784957991b176f09c23d16d1c5d3650d",
+   "metadataConsistent": true,
+   "passageId": "p-80346f13bf1ce086400c9e79",
+   "sourceId": "flemish-vlarel-2010",
+   "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-83cc2f4d52fb3f634ae36861": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarel-2010.jsonl",
+   "indexedRowSha256": "1df10b9ebef99cb8d79dd16cc483a91a27784d8ab1cb958fbde617600fd9649c",
+   "metadataConsistent": true,
+   "passageId": "p-83cc2f4d52fb3f634ae36861",
+   "sourceId": "flemish-vlarel-2010",
+   "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-8be5beafe9774b5a31875a07": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01.jsonl",
+   "indexedRowSha256": "aeac0e467743b593c905b8b3632434639946b46deb94a0d1536f1540cd7a7477",
+   "metadataConsistent": true,
+   "passageId": "p-8be5beafe9774b5a31875a07",
+   "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+   "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-90bb5697c77a526a3d608f02": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarel-2010.jsonl",
+   "indexedRowSha256": "7296466541750b18f5b45d91aa59d655780a4a135597efa87b38a2e32ac3824a",
+   "metadataConsistent": true,
+   "passageId": "p-90bb5697c77a526a3d608f02",
+   "sourceId": "flemish-vlarel-2010",
+   "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-a1197ef25655f8e47f7c9317": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "188c949eac2c8e709f70165cedb4b36e5de5b18fbf4311155bb985c2b3c59cfa",
+   "metadataConsistent": true,
+   "passageId": "p-a1197ef25655f8e47f7c9317",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-a2f55c5bc4aae5cbaf3e09c5": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarel-2010.jsonl",
+   "indexedRowSha256": "0f5cfcdb50277ffe05c49d65f7b8fc20da38cea9a0446234875188fdff288ecc",
+   "metadataConsistent": true,
+   "passageId": "p-a2f55c5bc4aae5cbaf3e09c5",
+   "sourceId": "flemish-vlarel-2010",
+   "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b196ea6621681caaf187ca23": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "9f0704495c5e94d39099d01f48bfbfa0a3aa8cf734c1c2eebb113946fad6b055",
+   "metadataConsistent": true,
+   "passageId": "p-b196ea6621681caaf187ca23",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b941a2d4822eb027685c83ba": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01.jsonl",
+   "indexedRowSha256": "da46558e4be33f9cf8e0a99ba73ecd019a2c33292fc97bfab5e6e883419958c2",
+   "metadataConsistent": true,
+   "passageId": "p-b941a2d4822eb027685c83ba",
+   "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+   "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b9822e81cd3467c3e96dd8c3": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarel-2010.jsonl",
+   "indexedRowSha256": "efbac5606a427a0424c243d60eca396a0c075303184b6a32fa782b9ec667ed2b",
+   "metadataConsistent": true,
+   "passageId": "p-b9822e81cd3467c3e96dd8c3",
+   "sourceId": "flemish-vlarel-2010",
+   "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-be1234e9a5ebb748a76f1e2c": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "5a4d95370659c7e665f48debfc76ce2005bf583ea373d034d01bfdba0f6d480b",
+   "metadataConsistent": true,
+   "passageId": "p-be1234e9a5ebb748a76f1e2c",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-c0f382fe074ab1453d8aeb7f": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "930c1e2bec64da3ec270a6a61e8651b9845b3fc982b10ef64652fdcd14ac81e9",
+   "metadataConsistent": true,
+   "passageId": "p-c0f382fe074ab1453d8aeb7f",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-c3de5d26e0f3ee3198002b78": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "89efdd71eae6f13d3e13e421683e9dd9884355d6a043fe6325fa1a3f0e4d80c0",
+   "metadataConsistent": true,
+   "passageId": "p-c3de5d26e0f3ee3198002b78",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-dae815db509f94546f92b967": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "d30a453a906c5411b91b198ec155cf93150eae7d05374ba2fcd0d69658045e1a",
+   "metadataConsistent": true,
+   "passageId": "p-dae815db509f94546f92b967",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e7999b777417aa49f2cd29ca": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "da61ab8b7d26af34081c939b9166a59ad16e51edece8cac93352c236a1e485f3",
+   "metadataConsistent": true,
+   "passageId": "p-e7999b777417aa49f2cd29ca",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-f7e135b5e4943923446384af": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "328d0360400ff674adfb106c89a36679422bdbcfe4239a5317c348cffab0b8ab",
+   "metadataConsistent": true,
+   "passageId": "p-f7e135b5e4943923446384af",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "flemish-environmental-enforcement-government-decree-2025-05-23": {
+   "authority": "LEGISLATION",
+   "sha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+   "status": "VERIFIED"
+  },
+  "flemish-vlarel-2010": {
+   "authority": "LEGISLATION",
+   "sha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+   "status": "VERIFIED"
+  },
+  "flemish-vlarem-ii-1995": {
+   "authority": "LEGISLATION",
+   "sha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED"
+  },
+  "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": {
+   "authority": "LEGISLATION",
+   "sha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+   "status": "VERIFIED"
+  },
+  "pc124-cao-2022-05-12-basic-safety": {
+   "authority": "CAO",
+   "sha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108",
+   "status": "VERIFIED"
+  },
+  "pc124-cao-2023-09-14-basic-safety": {
+   "authority": "CAO",
+   "sha256": "89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be",
+   "status": "VERIFIED"
+  },
+  "royal-decree-2001-01-25": {
+   "authority": "LEGISLATION",
+   "sha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+   "status": "VERIFIED"
+  },
+  "social-penal-code-2010": {
+   "authority": "LEGISLATION",
+   "sha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+   "status": "VERIFIED"
+  },
+  "vat-royal-decrees-fisconet-collection-2026-02": {
+   "authority": "SECONDARY",
+   "sha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+   "status": "SECONDARY_SOURCE"
+  },
+  "wellbeing-at-work-code-2017": {
+   "authority": "LEGISLATION",
+   "sha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
