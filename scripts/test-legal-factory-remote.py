@@ -23,7 +23,7 @@ from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from legalfactory import claims, contextview, guard, protocol, quality, queue, remote  # noqa: E402
+from legalfactory import claims, contextview, guard, protocol, quality, queue, remote, scheduling  # noqa: E402
 from legalfactory.remotestore import Store  # noqa: E402
 
 REG0 = "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"  # P0
@@ -649,6 +649,93 @@ class AdaptiveSchedulingTest(Fixture):
             self.assertEqual(scans.call_count, 1)
             self.assertEqual(summary.call_args.args[1]["backlogAdmission"][0]["passLimit"], 6)
             self.assertEqual(summary.call_args.args[1]["responsesWritten"], 0)
+
+
+class WorkloadAdmissionTest(unittest.TestCase):
+    def workload(self, weight, seconds):
+        return scheduling.Workload("publish.prepare", weight, 0, "publication", weight, seconds)
+
+    def test_capacity_fairness_and_priority_simulation(self):
+        jobs = [self.workload(3, 100)] + [self.workload(1, 1)] * 8
+        admission = scheduling.Admission(jobs, 4)
+        self.assertEqual(admission.pick(2), 1)
+        self.assertEqual(admission.pick(2), 2)
+        # Starvation prevention: reserve capacity rather than bypass again.
+        self.assertIsNone(admission.pick(2))
+        self.assertEqual(admission.pick(0), 0)
+        self.assertEqual(admission.pick(3), 3)
+        self.assertEqual(admission.bypasses[0], scheduling.MAX_BYPASSES)
+        priority = scheduling.Admission(jobs, 4, preferred=0)
+        self.assertIsNone(priority.pick(2))
+        self.assertEqual(priority.pick(0), 0)
+        ordered = scheduling.Admission(jobs, 4, reorder=False)
+        self.assertEqual(ordered.pick(0), 0)
+
+    def test_duration_history_changes_admission_without_changing_weights(self):
+        jobs = [self.workload(3, 100), self.workload(1, 1)]
+        history = {}
+        admission = scheduling.Admission(jobs, 4, history=history)
+        admission.observe(0, 0.1)
+        self.assertEqual(admission.pick(0), 0)
+        self.assertEqual(admission.weight(0), 3)
+        admission.observe(0, 4.1)
+        self.assertAlmostEqual(history[jobs[0].key], 1.1)
+
+    def test_classification_and_dependency_barriers(self):
+        def row(op, params=None, rid=None):
+            return ("", "factory-requests/" + (rid or str(uuid.uuid4())) + ".json",
+                    json.dumps({"operation": op, "parameters": params or {}}).encode())
+        def deps(raw):
+            return set(json.loads(raw).get("parameters", {}).get("submissionRequestIds", []))
+        heavy = row("validate.proposition")
+        cheap = row("validate.digests")
+        self.assertEqual(scheduling.prioritize_pinned_reads([heavy, cheap], deps), [cheap, heavy])
+        mutation = row("source.acquire")
+        self.assertEqual(scheduling.prioritize_pinned_reads([heavy, mutation, cheap], deps),
+                         [heavy, mutation, cheap])
+        dependent = row("validate.digests", {"submissionRequestIds": ["pending"]})
+        self.assertEqual(scheduling.prioritize_pinned_reads([heavy, dependent], deps), [heavy, dependent])
+        duplicate = ("", heavy[1], cheap[2])
+        self.assertEqual(scheduling.prioritize_pinned_reads([heavy, duplicate], deps), [heavy, duplicate])
+        publish = row("publish.prepare", {"submissionRequestIds": list(map(str, range(10)))})
+        estimate = scheduling.classify([publish], deps)
+        self.assertEqual((estimate.weight, estimate.dependencies, estimate.contention), (3, 10, "publication"))
+        self.assertEqual(scheduling.classify([row("unrecognized")], deps).contention, "unknown")
+
+    def test_bounded_pool_reports_all_completions(self):
+        workloads = [self.workload(3, 100), self.workload(1, 1), self.workload(3, 100)]
+        collected = []
+        report = scheduling.run_publications(list(range(3)), workloads, 2, lambda i: i,
+                                             collected.append, reorder=True)
+        self.assertEqual(sorted(collected), [0, 1, 2])
+        self.assertEqual(report["completedJobs"], 3)
+        self.assertLessEqual(report["peakWorkers"], 2)
+        self.assertLessEqual(report["peakCostWeight"], 4)
+        self.assertGreaterEqual(report["maxQueueSeconds"], report["meanQueueSeconds"])
+
+    def test_deterministic_mixed_cost_simulation(self):
+        # Same arrival snapshot and simulated service times, capacity 4.
+        jobs = [self.workload(3, 20)] + [self.workload(1, 1)] * 6
+        def simulate(reorder):
+            admission = scheduling.Admission(jobs, 4, reorder=reorder)
+            now = 0
+            active = []
+            starts = {}
+            while admission.pending or active:
+                while len(active) < 2:
+                    i = admission.pick(sum(admission.weight(j) for _, j in active))
+                    if i is None:
+                        break
+                    starts[i] = now
+                    active.append((now + jobs[i].seconds, i))
+                now = min(end for end, _ in active)
+                active = [(end, i) for end, i in active if end > now]
+            return starts, now
+        fifo, _ = simulate(False)
+        adaptive, total = simulate(True)
+        self.assertLess(sum(adaptive[i] for i in range(1, 7)), sum(fifo[i] for i in range(1, 7)))
+        self.assertLessEqual(adaptive[0], 2)
+        self.assertGreaterEqual(total, 20)
 
 
 class WarmSweepTest(Fixture):
