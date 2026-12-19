@@ -83,9 +83,17 @@ def load_contract(root):
     return schema, domains
 
 
+class PassageIndex(dict):
+    """Source lookup with separately recorded contradictory shard metadata."""
+    def __init__(self):
+        super().__init__()
+        self.binding_defects = {}
+
+
 def index_passages(root, snapshot_bindings=None):
     """Keep the existing source lookup and exact rows for requested epoch evidence."""
-    out = {}
+    out = PassageIndex()
+    registry = queue.read_sources(root)
     generated = pathlib.Path(root) / "docs/legal-knowledge/generated"
     sources = {}
     if snapshot_bindings:
@@ -102,6 +110,14 @@ def index_passages(root, snapshot_bindings=None):
                 pid = row["id"]
                 require(pid not in out or out[pid] == path.stem, f"ambiguous passage {pid}")
                 out[pid] = path.stem
+                registered_digest = registry.get(path.stem, {}).get("sha256")
+                if (row.get("source", path.stem) != path.stem or
+                        (registered_digest and row.get("sourceSha256", registered_digest) != registered_digest)):
+                    out.binding_defects[pid] = {
+                        "code": "PASSAGE_SOURCE_BINDING_CHANGED", "passageId": pid,
+                        "sourceId": path.stem, "actualSourceId": row.get("source", path.stem),
+                        "expectedDigest": registered_digest,
+                        "actualDigest": row.get("sourceSha256", registered_digest)}
                 if snapshot_bindings is not None and pid in snapshot_bindings:
                     require(row.get("source", path.stem) == path.stem, f"passage source mismatch {pid}")
                     src = sources.get(path.stem)
@@ -664,6 +680,9 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
         if any(v is None for v in expected_sources.values()) or any(v is None for v in a["sourceDigests"].values()):
             stale.append("SOURCE_UNKNOWN")
     stale.extend(source_recheck.validate_links(a, result, item, indexed_results, passages, raw))
+    passage_defects = getattr(passages, "binding_defects", {})
+    if referenced_passages & passage_defects.keys():
+        stale.append("PASSAGE_SOURCE_BINDING_CHANGED")
     reasons = sorted(set(stale))
     if blocker_details is not None:
         def add(code, **fields):
@@ -694,6 +713,8 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
                         expectedDigest=actual_dependencies.get(target), actualDigest=review_bound.get(target))
         for passage_id in sorted(referenced_passages - passages.keys()):
             add("PASSAGE_MISSING", passageId=passage_id)
+        for passage_id in sorted(referenced_passages & passage_defects.keys()):
+            blocker_details.append({"propositionId": pid, **passage_defects[passage_id]})
         if not referenced_passages - passages.keys():
             actual_sources = a["sourceDigests"]
             for sid in sorted(set(expected_sources) | set(actual_sources)):
@@ -802,6 +823,9 @@ def declared_result_blockers(result, raw, digests, registry, passages):
                 evidence_sources[e["sourceId"]].add(e["sourceSha256"])
         for passage_id in sorted({p["passageId"] for p in item["passages"] if p["outcome"] != "BLOCKED"}):
             sid = passages.get(passage_id)
+            defect = getattr(passages, "binding_defects", {}).get(passage_id)
+            if defect:
+                blockers.append({"propositionId": pid, **defect})
             if sid is None:
                 blockers.append({"code": "PASSAGE_MISSING", "propositionId": pid, "passageId": passage_id})
                 continue
@@ -1151,6 +1175,8 @@ class AssessmentValidationInputs:
             # is read by this item. Include blocked passages and missing mappings too.
             passage_ids = {p["passageId"] for p in item["passages"]}
             passage_bindings = {p: self.passages.get(p) for p in sorted(passage_ids)}
+            passage_defects = {p: getattr(self.passages, "binding_defects", {}).get(p)
+                               for p in sorted(passage_ids)}
             source_ids = set(a["sourceDigests"])
             source_ids.update(s["sourceId"] for s in result.get("sourceSnapshot", []))
             source_ids.update(s for s in passage_bindings.values() if s is not None)
@@ -1160,7 +1186,8 @@ class AssessmentValidationInputs:
                               "records": {i: self.record(i) for i in sorted({pid, *expected})},
                               "dependencies": expected, "results": {r: self.result(r) for r in sorted(references)},
                               "sources": {s: self.source(s) for s in sorted(source_ids)},
-                              "passages": passage_bindings, "writers": sorted(writers)})
+                              "passages": passage_bindings, "passageDefects": passage_defects,
+                              "writers": sorted(writers)})
         except (ValueError, KeyError, TypeError, AttributeError, protocol.ProtocolError):
             return None
 
