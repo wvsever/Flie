@@ -43208,7 +43208,7 @@
    "baseCommit": "69dffb9bbc8639afccfd07d410e591b47c1ca407",
    "claimedAt": "2026-12-19T19:18:20Z",
    "completion": null,
-   "expiresAt": "2026-12-19T20:18:20Z",
+   "expiresAt": null,
    "fence": 545,
    "heartbeatAt": "2026-12-19T19:18:20Z",
    "history": [
@@ -43221,6 +43221,14 @@
      "requestDigest": "ea9f768c1839f2f8826d2fa71fe5a929bd0b08b068f575d2f64d80ccb4a11b0c",
      "requestId": "fr-29d754f7-72a3-4f66-9c5e-32a855a7ad13",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "ledger",
+     "at": "2026-12-19T20:46:44Z",
+     "baseCommit": "69dffb9bbc8639afccfd07d410e591b47c1ca407",
+     "from": "CLAIMED",
+     "reason": "lease expired",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -43250,7 +43258,7 @@
    },
    "role": "REVIEWER",
    "session": "gpt62-history-reconcile-20261219-c",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 3600
   },
   {
@@ -43865,5 +43873,5 @@
  },
  "fence": 558,
  "ledgerVersion": "1.0.0",
- "revision": 797
+ "revision": 798
 }
