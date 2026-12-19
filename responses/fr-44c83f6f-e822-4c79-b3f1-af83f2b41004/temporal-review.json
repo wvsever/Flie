@@ -1,0 +1,259 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-463d5d9f0e367dc8a85ad9dff1b21dfc0ffdbd146a1ca73b3fc29a47b0b4e297",
+   "assessmentSha256": "463d5d9f0e367dc8a85ad9dff1b21dfc0ffdbd146a1ca73b3fc29a47b0b4e297",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "d401ec55c7eae0c98a919f7623239dd4a7f3877dee6954dce094fe4382b61c71",
+    "atomicity": "bd9f20caff04221a0fe3c5e58337bee86617a9c1425a00bdabf72261927f0f27",
+    "contextCompleteness": "e9a6d7b8c0cb832172a0aa7f214e9d460c36d2362b2bf1627f5a5bb0190e5107",
+    "correctness": "1f85ec41232697e415c8b036c2b24375d2df3a241b8bde6624192d1054389a2f",
+    "evidenceCompleteness": "35fddeef1b5d381cbdad8cea9df7647016ac8594891252ea9acfe0ddc4a6bc5f",
+    "legalForce": "e8e5a3622cb5b77df3e4e40c200a5049c4a0cbc7aae3001a7551c6de1d7c670b",
+    "logicalCompleteness": "c849e0a6b1c48d567960687ae60d16e64d3a8d18c71bc1968d8392674b9faeda",
+    "productRelevance/cleaning": "6937b786eb3a010d214e2b6ce722a913aba465329343e05fdbbf20198e1cf40e",
+    "productRelevance/construction": "efeb5ce6c4c1aa6faa4e8193e896e15f5f4556f60d073c2ca5bf34f3e247082f",
+    "productRelevance/employment-agencies": "6937b786eb3a010d214e2b6ce722a913aba465329343e05fdbbf20198e1cf40e",
+    "productRelevance/logistics": "6937b786eb3a010d214e2b6ce722a913aba465329343e05fdbbf20198e1cf40e",
+    "productRelevance/maintenance": "6937b786eb3a010d214e2b6ce722a913aba465329343e05fdbbf20198e1cf40e",
+    "productRelevance/manufacturing": "6937b786eb3a010d214e2b6ce722a913aba465329343e05fdbbf20198e1cf40e",
+    "uniqueness": "c71276c5fc53a65ad0075547a963affa16e29af7d5795ff66a95bdcebd02ce5c"
+   },
+   "originalAsOf": "2026-12-15",
+   "originalFindings": [
+    {
+     "code": "SCOPE",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "Art. 41 supports the paper control-card rule; RD Art. 71ter §1 permits fully unemployed people to elect electronic use and §4 requires electronic use for temporary unemployment under Arts. 106–108 as of 1 Jan 2025. The generic title and actor do not distinguish these cases.",
+     "id": "f1",
+     "path": "/actor",
+     "proposedCorrection": "Limit the paper proposition to workers lawfully using a paper card; cross-reference Art. 71ter electronic obligations for temporary unemployment.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "TIME",
+     "evidenceIds": [
+      "e2"
+     ],
+     "explanation": "Paper submission is at earliest month end; electronic confirmation is normally from the penultimate working day under Art. 71ter §2, with earlier confirmation exceptions and Saturday/Sunday/holiday exclusion. Do not apply paper timing to electronic cases.",
+     "id": "f2",
+     "path": "/timing",
+     "proposedCorrection": "Keep paper and electronic time rules distinct; verify §2 exceptions and §3 fallback/notification.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "Worker signs or electronically confirms; employer data may be prefilled but no authority for Flie to sign for worker.",
+     "id": "f3",
+     "path": "/action",
+     "proposedCorrection": "Keep informational reminders and lawful employer data only; preserve rejection restrictions.",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+   "originalResultSha256": "108dcd806fddda3d2005860a2bdfce23acb48755aa2a23839b8c85517b7336f8",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+     "sourceSha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256"
+    },
+    {
+     "sourceId": "flemish-vlarebo-2007",
+     "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+     "sourceId": "pc124-frost-allowance-cao-binding-2026-10-22",
+     "sourceSha256": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114"
+    },
+    {
+     "sourceId": "programme-act-2006-12-27",
+     "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+     "sourceId": "unemployment-ministerial-decree-1991",
+     "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+     "sourceId": "unemployment-royal-decree-1991",
+     "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-b98241ff51f7bb12884055a5"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-87c7db0c17cf41ba5492a5b3"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-23a1eafc9d2c02dcd0e8482a"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-1fafe2f78a23b33d5b92142d"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-03-20261214",
+   "originalUnreadSources": [
+    "Authentic RD 9 July 2024 art. 2 and later amendment/transitional history; current RVA instructions for exceptions to electronic use"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+   "propositionId": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+   "records": {
+    "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0": {
+     "declaredLegalValidity": null,
+     "digest": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-b98241ff51f7bb12884055a5",
+       "quote": "De werkloze moet ten laatste de eerste effectieve werkloosheidsdag van de maand op zijn controlekaart zijn identiteit vermelden en de betreffende maand, behalve indien deze gegevens reeds werden ingevuld door de uitbetalingsinstelling of de werkgever.",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-b98241ff51f7bb12884055a5",
+       "quote": "De werkloze moet zijn kaart invullen overeenkomstig de richtlijnen verstrekt door de Rijksdienst, ondertekenen en ten vroegste op het einde van de maand overmaken aan zijn uitbetalingsinstelling.",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "asbestos-fund-royal-decree-2007-05-11": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256",
+    "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+    "pc124-frost-allowance-cao-binding-2026-10-22": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114",
+    "programme-act-2006-12-27": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+    "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+    "unemployment-royal-decree-1991": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+   }
+  }
+ ],
+ "baseCommit": "1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+ "manifestSha256": "be33e37c9d6354504258812bc975616e6672c657b02ca2d79da7c4e7855b6542",
+ "packageId": "lp-897147f9f16fe553b2b42fff",
+ "passages": {
+  "p-1fafe2f78a23b33d5b92142d": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/unemployment-royal-decree-1991.jsonl",
+   "indexedRowSha256": "548e10689e4aa785aaa234485a0a66f363a535e6263572a766e8bf2545386ec8",
+   "metadataConsistent": true,
+   "passageId": "p-1fafe2f78a23b33d5b92142d",
+   "sourceId": "unemployment-royal-decree-1991",
+   "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-23a1eafc9d2c02dcd0e8482a": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/unemployment-royal-decree-1991.jsonl",
+   "indexedRowSha256": "6fe938ef730a20f8a482b4aa113b219c3a263c93db7d6a81acd5baf64eac7740",
+   "metadataConsistent": true,
+   "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+   "sourceId": "unemployment-royal-decree-1991",
+   "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-87c7db0c17cf41ba5492a5b3": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/unemployment-royal-decree-1991.jsonl",
+   "indexedRowSha256": "ba9036d2f4117eee6ee153c4874cf6d82709d9d179c82fa08f5e739bd2f61239",
+   "metadataConsistent": true,
+   "passageId": "p-87c7db0c17cf41ba5492a5b3",
+   "sourceId": "unemployment-royal-decree-1991",
+   "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b98241ff51f7bb12884055a5": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/unemployment-ministerial-decree-1991.jsonl",
+   "indexedRowSha256": "e212e42c5a791d48793e71c97b33e04a84f75cb757ea44536addba433cc92176",
+   "metadataConsistent": true,
+   "passageId": "p-b98241ff51f7bb12884055a5",
+   "sourceId": "unemployment-ministerial-decree-1991",
+   "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "asbestos-fund-royal-decree-2007-05-11": {
+   "authority": "LEGISLATION",
+   "sha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256",
+   "status": "VERIFIED"
+  },
+  "flemish-vlarebo-2007": {
+   "authority": "LEGISLATION",
+   "sha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+   "status": "VERIFIED"
+  },
+  "pc124-frost-allowance-cao-binding-2026-10-22": {
+   "authority": "LEGISLATION",
+   "sha256": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114",
+   "status": "VERIFIED"
+  },
+  "programme-act-2006-12-27": {
+   "authority": "LEGISLATION",
+   "sha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+   "status": "VERIFIED"
+  },
+  "unemployment-ministerial-decree-1991": {
+   "authority": "LEGISLATION",
+   "sha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+   "status": "VERIFIED"
+  },
+  "unemployment-royal-decree-1991": {
+   "authority": "LEGISLATION",
+   "sha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
