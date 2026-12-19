@@ -1,0 +1,285 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-19T12:30:08Z",
+  "executorCommit": "ff9a9edd3c8a71ef2f39542b78ca5949a182157b",
+  "requestCommit": "d820a8124ea230cb5cba16aa0bd1076b91525a42",
+  "runAttempt": "1",
+  "runId": "50487451277",
+  "startedAt": "2026-12-19T12:30:02Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-19c1a7f5-8e21-4c9e-a781-000000000008",
+ "requestSha256": "1500929ffc089413f2523c10b7a31dff540ac8c6767404c6a95a9f16b3500c2b",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "490619c8f398f1ec96366c4c455eaff30b28791670b82ba8bd268f80247f3c69",
+   "digestVersion": "2",
+   "executorCommit": "ff9a9edd3c8a71ef2f39542b78ca5949a182157b",
+   "mainCommit": "ff9a9edd3c8a71ef2f39542b78ca5949a182157b",
+   "propositionDigests": {
+    "lk-172709be-0dd8-4438-a9f1-5e76e73dce22": "b6d6c8e00afc9c51d6da3a829e14e8a64bd27725e783c4c3ff028f2c4c4750eb",
+    "lk-1a0e6b24-778e-44cf-8bc0-aad162799b18": "280669e07195d7563e5af0d79fcc13a1476b9d8f01bb2e92fb72d8d7f7c32058",
+    "lk-7b6a8bb5-bd2f-4ae3-bfa2-77658c11b79a": "05c50974c414069e1c09b0515197ebb3ac4763a1a4389807ee9c1bd7346e7d65",
+    "lk-7b7f06bf-5699-47cd-99d8-a8bcce7afde7": "647667927046a2bf97b579b838cfa5229f3faebdc0f57e52a779ce329ba34191",
+    "lk-cbb7d5d4-c9ad-4ca7-bc9f-2263e8b3c352": "a2ab875c09adc4b6aaeb7e00882c3c60feef2c912d5092e4becf44bdf5d49315",
+    "lk-f6ac47c3-f0e8-47d1-99aa-ce85ef635101": "279f429c444098a178dde1fd01020b0a76b891c3cbf5aeaa16211f239fbf4335",
+    "lk-f9547b27-8111-4f15-b752-f041d732adba": "7e0a77714f2ddcb69ec5130d5211e3650ff052e0ef14e313887736da6dd45c2e",
+    "lk-fb78d612-27a7-4af7-adea-575cf340fdf1": "7f481afb4a426bc9086e3c4adec5c247b7aac1a5d07c9e6bb3300fdcf7b3175f"
+   },
+   "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "kind": "main"
+   },
+   "validatorFingerprint": "fa7e35a0dfbdd5445327f9f11bd4a8fe241ffb99865444551de888ed5c6323da"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 593c1a2157b5; main is ff9a9edd3c8a",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "b6d6c8e00afc9c51d6da3a829e14e8a64bd27725e783c4c3ff028f2c4c4750eb",
+    "diagnostics": [],
+    "digest": "b6d6c8e00afc9c51d6da3a829e14e8a64bd27725e783c4c3ff028f2c4c4750eb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d27fa1d8533d104492d82cbb",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-172709be-0dd8-4438-a9f1-5e76e73dce22",
+    "valid": true
+   },
+   {
+    "currentDigest": "280669e07195d7563e5af0d79fcc13a1476b9d8f01bb2e92fb72d8d7f7c32058",
+    "diagnostics": [],
+    "digest": "280669e07195d7563e5af0d79fcc13a1476b9d8f01bb2e92fb72d8d7f7c32058",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bdf044f7ab7e59dc5b980492",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-bdf044f7ab7e59dc5b980492",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-1a0e6b24-778e-44cf-8bc0-aad162799b18",
+    "valid": true
+   },
+   {
+    "currentDigest": "05c50974c414069e1c09b0515197ebb3ac4763a1a4389807ee9c1bd7346e7d65",
+    "diagnostics": [],
+    "digest": "05c50974c414069e1c09b0515197ebb3ac4763a1a4389807ee9c1bd7346e7d65",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-91183db713c34dbf3392c9a9",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-91183db713c34dbf3392c9a9",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-7b6a8bb5-bd2f-4ae3-bfa2-77658c11b79a",
+    "valid": true
+   },
+   {
+    "currentDigest": "647667927046a2bf97b579b838cfa5229f3faebdc0f57e52a779ce329ba34191",
+    "diagnostics": [],
+    "digest": "647667927046a2bf97b579b838cfa5229f3faebdc0f57e52a779ce329ba34191",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-40c9d47f5349a42df7fb80f4",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-40c9d47f5349a42df7fb80f4",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-40c9d47f5349a42df7fb80f4",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-40c9d47f5349a42df7fb80f4",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-40c9d47f5349a42df7fb80f4",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-7b7f06bf-5699-47cd-99d8-a8bcce7afde7",
+    "valid": true
+   },
+   {
+    "currentDigest": "a2ab875c09adc4b6aaeb7e00882c3c60feef2c912d5092e4becf44bdf5d49315",
+    "diagnostics": [],
+    "digest": "a2ab875c09adc4b6aaeb7e00882c3c60feef2c912d5092e4becf44bdf5d49315",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d27fa1d8533d104492d82cbb",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d27fa1d8533d104492d82cbb",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-cbb7d5d4-c9ad-4ca7-bc9f-2263e8b3c352",
+    "valid": true
+   },
+   {
+    "currentDigest": "279f429c444098a178dde1fd01020b0a76b891c3cbf5aeaa16211f239fbf4335",
+    "diagnostics": [],
+    "digest": "279f429c444098a178dde1fd01020b0a76b891c3cbf5aeaa16211f239fbf4335",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-390e0805b7582151bd7f8986",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-390e0805b7582151bd7f8986",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-390e0805b7582151bd7f8986",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-390e0805b7582151bd7f8986",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-f6ac47c3-f0e8-47d1-99aa-ce85ef635101",
+    "valid": true
+   },
+   {
+    "currentDigest": "7e0a77714f2ddcb69ec5130d5211e3650ff052e0ef14e313887736da6dd45c2e",
+    "diagnostics": [],
+    "digest": "7e0a77714f2ddcb69ec5130d5211e3650ff052e0ef14e313887736da6dd45c2e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9ce86beda78f17f9b5f64360",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-f9547b27-8111-4f15-b752-f041d732adba",
+    "valid": true
+   },
+   {
+    "currentDigest": "7f481afb4a426bc9086e3c4adec5c247b7aac1a5d07c9e6bb3300fdcf7b3175f",
+    "diagnostics": [],
+    "digest": "7f481afb4a426bc9086e3c4adec5c247b7aac1a5d07c9e6bb3300fdcf7b3175f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6d4cf7182e8a0e67d6a90262",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6d4cf7182e8a0e67d6a90262",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6d4cf7182e8a0e67d6a90262",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6d4cf7182e8a0e67d6a90262",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6d4cf7182e8a0e67d6a90262",
+      "sourceId": "civil-code-book-7-act-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-fb78d612-27a7-4af7-adea-575cf340fdf1",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 8,
+   "valid": 8
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7c-p1-insurance-20261219",
+ "status": "OK"
+}
