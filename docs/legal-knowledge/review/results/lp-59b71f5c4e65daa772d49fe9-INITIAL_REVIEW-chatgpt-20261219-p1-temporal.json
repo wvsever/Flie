@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-59b71f5c4e65daa772d49fe9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261219-p1-temporal"
+  },
+  "baseCommit": "1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+  "startedAt": "2026-12-19T19:14:00Z",
+  "completedAt": "2026-12-19T19:19:00Z",
+  "assigned": [
+    "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+    "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+      "inputSha256": "f54bd15e3c7537d7e6af105f3f264aedd7d1043e5f8827f74d227d958386d20b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 21ter §1 distinguishes unused non-capital goods/services later used for eligible transactions and two categories of capital goods for which the Article 48 §2 adjustment period remains open. The one-fifth/one-fifteenth reduction applies to capital goods, not indiscriminately to all input tax.",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The publisher notes insertion on 27 May 2019; §4 restricts chargeability to pre-2019 VAT, and §3 fixes the last monthly/quarterly 2019 return for the remaining amount. These are historical application conditions, not a current filing opportunity or a proof of repeal. Exact historical legal interval, authentic implementing decree and §2 inventory conditions remain unverified.",
+          "evidenceIds": ["e1", "e5", "e6", "e8"],
+          "resolution": "OPEN",
+          "missingSource": "Royal decree 12 May 2019 art. 6, Gazette 27 May 2019, and VAT Code arts. 44, 48"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de2d5b6548d8408aeefc9434",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfc8a05ec8e3e1c104e6bf5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45f75a697a916dd686ccc6e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c47642cb974816a28d4d756e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb248562aa689b69141f5ab2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2019 enactment, §2 inventory, later amendments and exact historical application/verification intervals."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Earlier assessment preparation exposed review history; no semantic PASS, finding closure or verified temporal continuity claimed. Historical restrictions retained."
+    },
+    {
+      "propositionId": "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+      "inputSha256": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Historical art. 53 §1 concerns a document whose issuance was required by articles 50/52 or implementing rules; relief is only to the extent identity and payment of the price and VAT or part thereof are proven. The statutory exception for personal liability under art. 52 must remain distinct.",
+          "evidenceIds": ["e1", "e2", "e3", "e7"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Fisconet headings identify the 1990 revision and 1993 replacement, but are not authentic enactment evidence. Sections 2 and 3 have different liable persons and triggering conditions. Preserve the historical-only restriction; no inference to current joint liability under art. 51bis.",
+          "evidenceIds": ["e4", "e5", "e6", "e8"],
+          "resolution": "OPEN",
+          "missingSource": "Acts of 8 August 1980 art. 62, 22 December 1989 art. 117 and 28 December 1992 art. 58, commencement and transitional provisions"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fb2125737c8db6ba3b6075f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f472cdf9aad9d7dcca40b304",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ca8ad68f1afd1350e766b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b6bc511c2674667e1628ab6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b37a8ae52a92b6d48ac3a7f7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 1980/1989/1992 enactments and transitional provisions, historical arts. 21, 50, 52, 59, and current successor rule not reviewed."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Earlier assessment preparation exposed review history; no semantic PASS, finding closure or verified temporal continuity claimed. Historical restrictions retained."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.1
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "vat-royal-decree-3",
+      "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+    },
+    {
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca"
+    }
+  ],
+  "notes": "Targeted supporting semantic review for temporal restoration; all unresolved findings and historical retrieval restrictions preserved. Not a current-law attestation."
+}
