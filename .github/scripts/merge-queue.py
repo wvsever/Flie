@@ -419,8 +419,14 @@ def same_repo(pr):
 def update_refused(pr, error, enabled):
     """Classify a refused update-branch: a moved head is retried, a conflict or a change the workflow
     token may not push needs the owning agent."""
+    reason, _, _ = recovery.classify(error)
     detail = error.read().decode(errors="replace")[:300] if error.fp else str(error)
     lowered = detail.lower()
+    # A rate-limit refusal is transient, not a branch-specific permission
+    # blocker. No update was accepted, so do not reserve main for this PR.
+    if reason == "API_RATE_LIMIT":
+        mark(pr, "queue:waiting", "Branch synchronization rate limited; retry without reserving the queue", enabled)
+        return "retry"
     if "expected head sha" in lowered or error.code == 409:
         mark(pr, "queue:waiting", "Head moved while synchronizing with main; retry next sweep", enabled)
         return "busy"
@@ -429,6 +435,11 @@ def update_refused(pr, error, enabled):
              "into it by hand", enabled)
     elif "conflict" in lowered:
         mark(pr, "queue:blocked", "Merge conflict with main; the owning agent must merge main and resolve it", enabled)
+    elif reason in {"API_PERMISSION_DENIED", "INTEGRATION_PERMISSION_DENIED", "ACTIONS_PR_CREATION_DISABLED"}:
+        # A permission refusal cannot be cured by polling this exact head/base.
+        # Let the existing snapshot-scoped blocker cache suppress repeated writes.
+        mark(pr, "queue:blocked", f"Branch synchronization permission denied ({error.code}, {reason}); "
+             "maintainer action required", enabled)
     else:
         mark(pr, "queue:waiting", f"update-branch refused ({error.code}): {detail}; retry next sweep", enabled)
         return "busy"

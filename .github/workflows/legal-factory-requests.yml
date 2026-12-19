@@ -444,7 +444,6 @@ jobs:
             .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ steps.fingerprint.outputs.hash }}
 
-
   recover-publication-prs:
     name: Recover stranded prepared publication PRs
     # Explicit owner opt-in. Never run on an agent request branch or reserve a
