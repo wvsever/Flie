@@ -2838,6 +2838,67 @@ def compare_url(ex, branch):
     return f"https://github.com/{ex.repository}/compare/{ex.main_ref}...{branch}?expand=1"
 
 
+def check_legacy_result_publication(ex, wt, paths, submission_ids, record=False):
+    """Authenticate ordinary result and assessment payloads before recovering legacy markers.
+
+    Formatting may change whitespace and object key ordering. Compare canonical JSON,
+    not unformatted bytes, after authenticating the retained bytes against the response.
+    Record mode may generate review metadata on propositions; its corrections still
+    need the exact accepted legal digest.
+    """
+    expected = {}
+    corrections = {}
+    def refuse(message):
+        raise Refusal("CONFLICT", "RESULT_SUBMISSION_NOT_BOUND", message)
+
+    def bind(response, source, target, destination):
+        raw = ex.store.read(source)
+        matches = [f for f in response.get("files", []) if f.get("path") == source]
+        if (target in destination or raw is None or len(matches) != 1
+                or matches[0].get("sha256") != sha256(raw)
+                or matches[0].get("bytes") != len(raw)):
+            refuse("Missing, duplicate or unbound staged publication payload")
+        destination[target] = raw
+
+    for rid in submission_ids:
+        response = ex.stored_response(rid)
+        if response["operation"] != "submit.result":
+            continue
+        result = response["result"]
+        prefix = f"submissions/{rid}/"
+        name = result["resultFile"]
+        bind(response, prefix + "result.json", f"{queue.RESULTS}/{name}", expected)
+        for ident in result.get("assessments", []):
+            bind(response, prefix + f"assessments/{ident}.json",
+                 f"docs/legal-knowledge/review/assessments/{ident}.json", expected)
+        for ident in result.get("corrections", []):
+            bind(response, prefix + f"propositions/{ident}.json",
+                 f"{queue.PROP_DIR}/{ident}.json", corrections)
+
+    actual = {p for p in paths if p.startswith((queue.RESULTS + "/",
+              "docs/legal-knowledge/review/assessments/"))}
+    if actual != set(expected):
+        refuse("Legacy publication result or assessment inventory differs from accepted submissions")
+    if not record:
+        actual_props = {p for p in paths if p.startswith(queue.PROP_DIR + "/") and not generated_index(p)}
+        if actual_props != set(corrections):
+            refuse("Legacy publication correction inventory differs from accepted submissions")
+    for rel, raw in sorted({**expected, **corrections}.items()):
+        path = wt / rel
+        try:
+            if path.is_symlink() or not path.is_file():
+                refuse("Legacy publication payload is not a regular file")
+            observed, accepted = json.loads(path.read_bytes()), json.loads(raw)
+            if record and rel in corrections:
+                equal = ex.digest_fn(observed) == ex.digest_fn(accepted)
+            else:
+                equal = dumps(observed) == dumps(accepted)
+            if not equal:
+                refuse("Legacy publication payload differs from accepted submission")
+        except (ValueError, UnicodeError):
+            refuse("Legacy publication payload is not valid JSON")
+
+
 def op_publish_prepare(ex, request, given):
     p = params(given, required={"submissionRequestIds": id_list(REQUEST_ID, "request IDs", high=10)},
                optional={"record": boolean, "report": pattern(REPORT, "a report file name such as remote-2026-12-12.md"),
@@ -2869,6 +2930,8 @@ def op_publish_prepare(ex, request, given):
                                      parents[0], tip).split("\0")
             temporal_paths = [path for path in recovered_paths if path.startswith(temporal_attestation.DIRECTORY + "/")]
             with Worktree(ex, tip) as recovered:
+                check_legacy_result_publication(ex, recovered, recovered_paths, p["submissionRequestIds"],
+                                                record=p.get("record", False))
                 check_fresh_publication(recovered, recovered_paths, "publish.prepare.recovery")
                 check_temporal_publication(ex, recovered, temporal_paths, request["requestId"], p["submissionRequestIds"])
                 reconciliation_paths = [path for path in recovered_paths if path.startswith(history_reconciliation.DIRECTORY + "/")]
