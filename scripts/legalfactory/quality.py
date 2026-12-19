@@ -419,6 +419,21 @@ def assessment_current(entry, as_of):
     return a["asOf"] == as_of
 
 
+def bound_record_blocker_counts(entries):
+    """Count unique blocked bound records, not repeated assessment publications."""
+    reasons, fields, records = set(), set(), set()
+    for entry in entries:
+        for pid, blocker in entry["temporalValidity"]["temporalBlockersByProposition"].items():
+            records.add(pid)
+            reasons.update((pid, reason) for reason in blocker["reasons"])
+            fields.update((pid, field) for field in blocker["fields"])
+    return {"temporalBlockedBoundRecords": len(records),
+            "temporalBoundRecordReasonCounts": dict(sorted(collections.Counter(
+                reason for _, reason in reasons).items())),
+            "temporalBoundRecordFieldCounts": dict(sorted(collections.Counter(
+                field for _, field in fields).items()))}
+
+
 LIFECYCLE_STAGES = ("CLASSIFICATION", "REASSESSMENT", "INDEPENDENT_ACCEPTANCE")
 
 
@@ -1086,6 +1101,7 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
     summary["legacyAssessmentPropositions"] = sum(bool(r["reviewLifecycle"]["legacyAssessmentIds"]) for r in rows)
     summary["ambiguousLifecyclePropositions"] = sum(bool(r["reviewLifecycle"]["ambiguousResultReferences"]) for r in rows)
     summary.update(assessment_work)
+    summary.update(bound_record_blocker_counts(e for entries in by_pid.values() for e in entries))
     summary["publishedTemporalAttestations"] = len(temporal_report["entries"]) + len(temporal_report["invalid"])
     summary["structurallyValidTemporalAttestations"] = len(temporal_report["entries"])
     summary["invalidTemporalAttestations"] = len(temporal_report["invalid"])
@@ -1134,6 +1150,9 @@ def markdown(report):
     lines += ["", "| Assessment invalidation reason | Count |", "|---|---:|"]
     for reason, count in sorted(s["assessmentInvalidationReasons"].items()):
         lines.append(f"| {reason} | {count} |")
+    lines += ["", "| Temporal blocker field | Distinct bound records |", "|---|---:|"]
+    for field, count in sorted(s.get("temporalBoundRecordFieldCounts", {}).items()):
+        lines.append(f"| {field} | {count} |")
     lines += ["", "Historical source-blocker observations are leads for independent reassessment, not current blockers or remediation authorization.",
               "", "| Historical source-blocker observation | Count |", "|---|---:|"]
     for code, count in sorted(s.get("historicalSourceBlockerObservationCounts", {}).items()):
