@@ -615,7 +615,8 @@ def compare_material_baseline(ledger, baseline=None, baseline_commit=None,
                 "legacyBaselineObservations": MATERIAL_BASELINE_COUNT,
                 "status": "BASELINE_IDENTITY_UNAVAILABLE",
                 "matched": None, "missing": None, "identityConflicts": None,
-                "newObservations": None, "newlyVerified": None, "reopened": None}
+                "newObservations": None, "newlyVerified": None, "reopened": None,
+                "disputed": None, "newlyDisputed": None}
     if baseline is None or not baseline_commit or baseline.get("baseCommit") != baseline_commit:
         raise ValueError("material baseline checkout mismatch")
     if pinned and (baseline["asOf"] != MATERIAL_AUDIT_BASELINE["asOf"] or
@@ -644,16 +645,20 @@ def compare_material_baseline(ledger, baseline=None, baseline_commit=None,
     added = sorted(current.keys() - old.keys())
     conflicts, matched, reopened, newly_verified, unknown = [], [], [], [], []
     corrected_baseline_verified = []
+    newly_disputed = []
     transitions = collections.Counter()
     for oid in sorted(old.keys() & current.keys()):
         before, after = old[oid], current[oid]
         if (not before.get("resultSha256") or
                 any(before.get(k) != after.get(k) for k in
-                    ("propositionId", "inputDigest", "resultReference", "resultSha256", "finding"))):
+                    ("propositionId", "inputDigest", "resultReference", "resultSha256", "finding",
+                     "reviewer", "completedAt"))):
             conflicts.append(oid)
             continue
         matched.append(oid)
         transitions[(before["state"], after["state"])] += 1
+        if after["state"] == "DISPUTED" and before["state"] != "DISPUTED":
+            newly_disputed.append(oid)
         if type(before.get("closureVerified")) is not bool:
             unknown.append(oid)
         elif before["closureVerified"] and not after["closureVerified"]:
@@ -662,6 +667,8 @@ def compare_material_baseline(ledger, baseline=None, baseline_commit=None,
             newly_verified.append(oid)
             if before["state"] == "CORRECTED_UNVERIFIED_CANDIDATE":
                 corrected_baseline_verified.append(oid)
+    disputed = sorted(oid for oid, obs in current.items() if obs["state"] == "DISPUTED")
+    new_disputed = sorted(oid for oid in added if current[oid]["state"] == "DISPUTED")
     return {
         "expectedBaselineObservations": expected_count, "baselineCommit": baseline_commit,
         "baselineAsOf": baseline["asOf"], "baselineLedgerSha256": queue.sha(baseline),
@@ -669,6 +676,9 @@ def compare_material_baseline(ledger, baseline=None, baseline_commit=None,
         "matched": len(matched), "missing": len(missing), "identityConflicts": len(conflicts),
         "newObservations": len(added), "newlyVerified": len(newly_verified), "reopened": len(reopened),
         "unknownPriorClosureState": len(unknown),
+        "disputed": len(disputed), "disputedObservationIds": disputed,
+        "newlyDisputed": len(newly_disputed), "newlyDisputedObservationIds": newly_disputed,
+        "newDisputedObservations": len(new_disputed), "newDisputedObservationIds": new_disputed,
         "correctedBaselineObservationsNowVerified": len(corrected_baseline_verified),
         "correctedBaselineObservationIdsNowVerified": corrected_baseline_verified,
         "netMatchedClosureChange": len(newly_verified) - len(reopened),
@@ -831,6 +841,7 @@ def markdown(report):
         if baseline["matched"] is not None:
             lines += [f"- Matched: {baseline['matched']}; missing: {baseline['missing']}; identity conflicts: {baseline['identityConflicts']}",
                       f"- Newly verified: {baseline['newlyVerified']}; reopened: {baseline['reopened']}",
+                      f"- New observations: {baseline['newObservations']}; disputed: {baseline.get('disputed', 'unknown')}",
                       f"- Previously corrected candidates now verified: {baseline.get('correctedBaselineObservationsNowVerified', 0)}",
                       f"- Net matched closure change: {baseline.get('netMatchedClosureChange', 0)}",
                       "Snapshot changes only; no automatic closure."]
