@@ -382,6 +382,13 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(projected["reasons"], projected["temporalBlockersByProposition"][DEP]["reasons"])
         self.assertIsNone(projected["evidenceBoundReuseInterval"])
         self.assertEqual(projected, self.temporal_entry("2026-12-14")["temporalValidity"])
+        entry = {"temporalValidity": projected}
+        counts = q.bound_record_blocker_counts([entry, entry])
+        self.assertEqual(counts["temporalBlockedBoundRecords"], 1)
+        self.assertEqual(counts["temporalBoundRecordReasonCounts"], {
+            "TEMPORAL_COVERAGE_UNKNOWN": 1, "TEMPORAL_VERIFICATION_UNKNOWN": 1})
+        self.assertEqual(counts["temporalBoundRecordFieldCounts"]["verifiedOn"], 1)
+        self.assertEqual(counts, q.bound_record_blocker_counts(iter([entry])))
 
     def test_mixed_legacy_boundary_cannot_extend_explicit_epoch(self):
         self.set_epochs(PID, self.epoch("2026-01-01", None))
