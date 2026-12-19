@@ -183,6 +183,29 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(ambiguous["ambiguousResultReferences"], [current["id"]])
         self.assertFalse(ambiguous["stages"]["REASSESSMENT"]["currentFullyAccounted"])
 
+    def test_lifecycle_dimension_coverage_is_result_bound_and_fails_closed(self):
+        def entry(ident, ref, dimensions, qualified, stale=()):
+            return {"id": ident, "resultReference": ref, "lifecycleStage": "INDEPENDENT_ACCEPTANCE",
+                    "asOf": DATE, "staleReasons": list(stale), "assessedDimensions": dimensions,
+                    "qualifiedDimensions": qualified}
+        records = [entry("one", "first", ["correctness"], ["correctness"]),
+                   entry("two", "second", ["atomicity"], ["atomicity"]),
+                   entry("old", "first", ["atomicity"], ["atomicity"], ["SOURCE_UNKNOWN"])]
+        def coverage(items):
+            return q.lifecycle_coverage(items, DATE, ["correctness", "atomicity"])["stages"]["INDEPENDENT_ACCEPTANCE"]
+        stage = coverage(records)
+        self.assertTrue(stage["currentFullyAccounted"])
+        self.assertEqual(stage["currentResultDimensionCoverage"]["first"]["qualifiedDimensions"], ["correctness"])
+        self.assertEqual(stage["currentResultDimensionCoverage"]["second"]["qualifiedDimensions"], ["atomicity"])
+        records.append(entry("third", "first", ["atomicity"], []))
+        self.assertEqual(coverage(records)["currentResultDimensionCoverage"]["first"]["qualifiedDimensions"], ["correctness"])
+        records.append(entry("fourth", "first", ["atomicity"], ["atomicity"]))
+        self.assertEqual(coverage(records)["currentResultDimensionCoverage"]["first"]["qualifiedDimensions"], ["correctness"])
+        self.assertEqual(coverage(records), coverage(list(reversed(records))))
+        self.assertEqual(q.qualified_dimensions(self.a), ["correctness", "productRelevance/construction"])
+        self.a["dimensions"]["correctness"] = dim("UNVERIFIED", refs=[], missing=["unread source"])
+        self.assertEqual(q.qualified_dimensions(self.a), ["productRelevance/construction"])
+
     def test_scope_independent_of_correctness(self):
         self.assertEqual(self.validate(),[])
         p=self.project(self.a)
