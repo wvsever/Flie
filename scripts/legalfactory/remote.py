@@ -21,7 +21,7 @@ import tempfile
 import threading
 import time
 
-from . import claims, contextview, guard, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
+from . import acquisition, claims, contextview, guard, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
 from .remotestore import AlreadyExists, git_env
 
 SCHEMA_VERSION = "1.0.0"
@@ -960,10 +960,10 @@ def op_bundle_context(ex, request, given):
     p = params(given, optional={"propositionIds": PROP_IDS, "packageId": PACKAGE, "queueRequestId": REQUEST_REF,
                                 "budget": integer(1000, 400000)})
     ids = package_ids(ex, request, p)
-    records = ex.snapshot(False)["records"]
+    digests = ex.member_digests(ids)
     files, index = {}, []
     for pid in ids:
-        if pid not in records:
+        if digests[pid] is None:
             raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown proposition {pid}")
     budget = ["--budget", str(p.get("budget", 24000))]
     if len(ids) == 1:
@@ -978,7 +978,7 @@ def op_bundle_context(ex, request, given):
                 files[f"context/{pid}.md"] = (pathlib.Path(temp) / (pid + ".md")).read_bytes()
     for pid in ids:
         path = f"context/{pid}.md"
-        index.append({"id": pid, "digest": records[pid]["digest"], "file": path, "bytes": len(files[path])})
+        index.append({"id": pid, "digest": digests[pid], "file": path, "bytes": len(files[path])})
     result = {"bundles": index, "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty "
                                          "section never proves that no exception, amendment or derogation exists"}
     shared = contextview.shared_context_view(files)
@@ -1025,8 +1025,8 @@ def op_bundle_review(ex, request, given):
         tool_output(ex.tools.run("legal-review-package.py", *args), "legal-review-package.py")
         data = out.read_bytes()
         index_data = index.read_bytes()
-    records = ex.snapshot(False)["records"]
-    return {"members": [{"id": i, "digest": records[i]["digest"]} for i in ids if i in records],
+    digests = ex.member_digests(ids)
+    return {"members": [{"id": i, "digest": digests[i]} for i in ids if digests[i] is not None],
             "checks": checks, "blind": "withFindingsFrom" not in p,
             "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"}, \
         {"review-bundle.md": data, "review-bundle-index.json": index_data}
@@ -1111,6 +1111,52 @@ def op_source_dependencies(ex, request, given):
     report = source_dependencies.discover(ex.root, p["sourceIds"], p.get("propositionIds"))
     return {"file": "dependencies.json", "edges": len(report["edges"]),
             "diagnostics": len(report["diagnostics"])}, {"dependencies.json": dumps(report)}
+
+
+def op_source_acquire(ex, request, given):
+    p = params(given, required={"sourceIds": id_list(acquisition.SOURCE_ID, "approved acquisition IDs",
+                                                    high=acquisition.MAX_SOURCES)})
+    bindings = acquisition.approved_bindings(ex.root)
+    missing = sorted(set(p["sourceIds"]) - bindings.keys())
+    if missing:
+        raise Refusal("INVALID", "SOURCE_NOT_FETCH_APPROVED",
+                      "No unambiguous fetch-approved dated manifest for: " + ", ".join(missing))
+    intent = {"schemaVersion": SCHEMA_VERSION, "requestId": request["requestId"],
+              "sessionId": request["sessionId"], "createdAt": stamp(ex.now()),
+              "executorCommit": ex.head(), "sourceIds": p["sourceIds"],
+              "sourceBindings": {sid: bindings[sid] for sid in p["sourceIds"]}}
+    return {"state": "QUEUED", "sourceIds": p["sourceIds"],
+            "receiptPath": acquisition.receipt_path(request["requestId"]),
+            "notice": "Intent accepted; no download or archive approval yet."}, {
+                "/" + acquisition.intent_path(request["requestId"]): acquisition.encode(intent)}
+
+
+def acquisition_status(ex, request_id):
+    intent = ex.store.read(acquisition.intent_path(request_id))
+    if intent is None:
+        raise Refusal("NOT_FOUND", "ACQUISITION_NOT_FOUND", "no accepted acquisition intent")
+    intent = acquisition.check_intent(json.loads(intent), request_id)
+    receipt = ex.store.read(acquisition.receipt_path(request_id))
+    if receipt is None:
+        return {"requestId": request_id, "state": "QUEUED", "sourceIds": intent["sourceIds"]}
+    return json.loads(receipt)
+
+
+def op_source_acquire_status(ex, request, given):
+    p = params(given, required={"acquisitionRequestId": REQUEST_REF})
+    return acquisition_status(ex, p["acquisitionRequestId"]), {}
+
+
+def op_source_candidate_read(ex, request, given):
+    p = params(given, required={"acquisitionRequestId": REQUEST_REF,
+                                "sourceId": pattern(acquisition.SOURCE_ID, "an acquisition source ID")})
+    status = acquisition_status(ex, p["acquisitionRequestId"])
+    row = next((r for r in status.get("sources", []) if r["sourceId"] == p["sourceId"]), None)
+    if row is None:
+        raise Refusal("NOT_FOUND", "CANDIDATE_NOT_AVAILABLE", "no recorded candidate attempt for source")
+    return {"requestId": p["acquisitionRequestId"], **row,
+            "notice": "Use the recorded Actions run and artifact name to retrieve original bytes; "
+                      "availability and independent review are not implied."}, {}
 
 
 def op_source_search(ex, request, given):
@@ -1215,7 +1261,7 @@ def op_precheck(ex, request, given):
     return {"checks": entries, "allPassed": all(e["result"] == "PASS" for e in entries)}, {}
 
 
-def check_proposition(ex, proposition, raw_corpus):
+def check_proposition(ex, proposition, raw_corpus, *, current_graph_problems=None):
     """(digest, problems) of one proposition against the archive validator and the graph with it replaced."""
     problems = []
     try:
@@ -1227,11 +1273,15 @@ def check_proposition(ex, proposition, raw_corpus):
     except Exception as error:  # noqa: BLE001 - the validator raises on any defect
         problems.append(f"validator: {error}"[:1000])
     try:
-        from . import graph
-        corpus = dict(raw_corpus)
-        corpus[proposition["id"]] = proposition
-        checked = graph.check_graph(corpus)
-        problems += [f"graph: {e['code']}: {e['message']}" for e in checked["errors"] if e["id"] == proposition["id"]]
+        if current_graph_problems is not None:
+            # Only callers validating unchanged records from this exact corpus may reuse this index.
+            problems += current_graph_problems.get(proposition["id"], [])
+        else:
+            from . import graph
+            corpus = dict(raw_corpus)
+            corpus[proposition["id"]] = proposition
+            checked = graph.check_graph(corpus)
+            problems += [f"graph: {e['code']}: {e['message']}" for e in checked["errors"] if e["id"] == proposition["id"]]
     except ImportError:
         problems.append("graph: not validated")
     return digest, problems
@@ -1257,8 +1307,22 @@ def op_validate_propositions(ex, request, given):
             if not protocol.PROP_ID.fullmatch(pid) or not isinstance(prop, dict) or prop.get("id") != pid:
                 raise invalid(f"propositions[{pid!r}] must be a proposition whose id is its key")
             candidates.append(prop)
+    # Every current-ID candidate is the very same object already in the corpus.
+    # A complete graph check per candidate would therefore repeat identical work.
+    # Caller-supplied replacements must still be checked in their own hypothetical graph.
+    current_graph_problems = None
+    if "propositionIds" in p:
+        try:
+            from . import graph
+            current_graph_problems = {}
+            for error in graph.check_graph(snap["raw"])["errors"]:
+                current_graph_problems.setdefault(error["id"], []).append(
+                    f"graph: {error['code']}: {error['message']}")
+        except ImportError:
+            current_graph_problems = None
     for prop in candidates:
-        digest, problems = check_proposition(ex, prop, snap["raw"])
+        digest, problems = check_proposition(ex, prop, snap["raw"],
+                                             current_graph_problems=current_graph_problems)
         current = snap["records"].get(prop["id"], {}).get("digest")
         rows.append({"id": prop["id"], "digest": digest, "currentDigest": current, "valid": not problems,
                      "problems": problems})
@@ -2531,6 +2595,9 @@ OPERATIONS = {
     "source.context": (op_source_context, "surrounding provisions, definitions, amendments and cross-references"),
     "source.dependencies": (op_source_dependencies, "discover candidate legal source dependencies"),
     "source.search": (op_source_search, "search the archived legal sources"),
+    "source.acquire": (op_source_acquire, "queue approved legal source acquisition"),
+    "source.acquire.status": (op_source_acquire_status, "read durable acquisition attempt status"),
+    "source.candidate.read": (op_source_candidate_read, "locate original candidate artifact and digest"),
     "improvement.plan": (op_improvement_plan, "findings-only improvement routing for a package"),
     "remediation.plan": (op_remediation_plan, "explicit LR7-D rejected-record remediation routing"),
     "remediation.discover": (op_remediation_discover, "source-specific LR7-D reassessment discovery"),
@@ -2569,7 +2636,8 @@ READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
 
 # Only explicitly audited handlers that never need PDF extraction or evidence caches.
-LIGHTWEIGHT_READ_ONLY = frozenset({"packages.define", "claims.status", "validate.digests"})
+LIGHTWEIGHT_READ_ONLY = frozenset({"packages.define", "claims.status", "validate.digests",
+                                   "source.acquire.status", "source.candidate.read"})
 
 
 def lightweight_read_only(raw):

@@ -225,7 +225,7 @@ jobs:
         env:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
           REQUEST_BRANCH: ${{ github.ref_name }}
-        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --lease-only --first "$REQUEST_BRANCH" --drain-passes 3
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --lease-only --first "$REQUEST_BRANCH" --drain-passes 3
 
       - name: Materialize the pinned corpus for state-changing work
         if: (github.event_name != 'push' && inputs.mode != 'serialized') || (steps.pending.outputs.pending != '0' && steps.lease_fast.outputs.full_setup_required != '0')
@@ -266,9 +266,9 @@ jobs:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           if [ "$EVENT" = push ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --first "$REQUEST_BRANCH" --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --first "$REQUEST_BRANCH" --drain-passes 3
           elif [ "$MODE" = serialized ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --first legal-factory/requests/flie-merge-queue --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane core sweep
           fi
@@ -403,11 +403,11 @@ jobs:
           LEGAL_FACTORY_FORMATTER: npx --yes prettier@3.10.1
         run: |
           if [ "$EVENT" = push ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first "$REQUEST_BRANCH" --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4 --first "$REQUEST_BRANCH" --drain-passes 3
           elif [ "$MODE" = serialized ] || [ "$MODE" = publication ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first legal-factory/requests/flie-merge-queue --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4 --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4
           fi
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
