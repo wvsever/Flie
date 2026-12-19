@@ -84,7 +84,7 @@ def load_contract(root):
 
 
 def index_passages(root, snapshot_bindings=None):
-    """Keep the existing source lookup; retain exact rows only for requested legacy epoch evidence."""
+    """Keep the existing source lookup and exact rows for requested epoch evidence."""
     out = {}
     generated = pathlib.Path(root) / "docs/legal-knowledge/generated"
     sources = {}
@@ -106,8 +106,10 @@ def index_passages(root, snapshot_bindings=None):
                     require(row.get("source", path.stem) == path.stem, f"passage source mismatch {pid}")
                     src = sources.get(path.stem)
                     require(src is not None, f"passage source not registered {pid}")
-                    row = {**row, "source": path.stem, "sourceSha256": src.get("sha256"),
-                           "authority": src.get("authority"), "status": src.get("status")}
+                    # Restore omitted shard metadata, but never mask a conflicting
+                    # explicit value in the indexed row.
+                    row = {"source": path.stem, "sourceSha256": src.get("sha256"),
+                           "authority": src.get("authority"), "status": src.get("status"), **row}
                     prior = snapshot_bindings[pid]
                     require(prior is None or prior == row, f"ambiguous snapshot binding {pid}")
                     snapshot_bindings[pid] = row
@@ -203,12 +205,13 @@ def compile_intervals(record, registry, snapshot_passages=None):
         for ref in refs:
             e = evidence.get(ref, {})
             source = (registry or {}).get(e.get("sourceId"), {})
-            # The index deliberately has no publisher version ID for ordinary HTML/PDF
-            # snapshots. Accept that representation only when the exact immutable
-            # indexed row agrees. Snapshot identity is NOT a legal effective date.
+            # Both versioned and unversioned texts must bind the exact indexed
+            # passage; a nonempty publisher version ID alone proves nothing.
+            # Snapshot identity is NOT a legal effective date.
             row = (snapshot_passages or {}).get(e.get("passageId")) or {}
-            snapshot_bound = (
-                e.get("versionId") == "" and row.get("versionId") == ""
+            indexed_bound = (
+                isinstance(e.get("versionId"), str)
+                and row.get("versionId") == e["versionId"]
                 and bool(e.get("passageId")) and row.get("id") == e["passageId"]
                 and row.get("source") == e.get("sourceId")
                 and row.get("sourceSha256") == e.get("sourceSha256")
@@ -216,14 +219,14 @@ def compile_intervals(record, registry, snapshot_passages=None):
                 and row.get("status") == "VERIFIED"
                 and bool(protocol.SHA.fullmatch(e.get("sourceSha256") or ""))
             )
-            if (not e.get("sourceSha256") or e["sourceSha256"] != source.get("sha256")
+            if (not indexed_bound or e.get("sourceSha256") != source.get("sha256")
                     or source.get("authority") not in INTERVAL_AUTHORITIES
-                    or source.get("status") != "VERIFIED" or not e.get("passageId")
-                    or not (e.get("versionId") or snapshot_bound)):
+                    or source.get("status") != "VERIFIED"):
                 supported = False
             binding = {k: e.get(k) for k in ("id", "sourceId", "sourceSha256", "passageId", "versionId")}
-            if snapshot_bound:
-                binding["bindingKind"] = "INDEXED_ARCHIVE_SNAPSHOT"
+            if indexed_bound:
+                binding["bindingKind"] = ("INDEXED_ARCHIVE_SNAPSHOT" if e["versionId"] == ""
+                                          else "INDEXED_PUBLISHER_VERSION")
             bindings.append(binding)
         compiled.append((start, end, interval, supported, bindings))
     return compiled
@@ -269,11 +272,13 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
     applicable = day(assessment["asOf"])
     completed = protocol._instant(result["completedAt"]).date()
     reasons, boundaries, verified, intervals = set(), [], {}, {}
+    bound_records = {assessment["propositionId"], *assessment["dependencyDigests"]}
+    future_boundaries = set()
     if evaluated < applicable:
         reasons.add("AFTER_PROJECTION_DATE")
     if evaluated < completed:
         reasons.add("REVIEW_AFTER_PROJECTION_DATE")
-    for pid in sorted({assessment["propositionId"], *assessment["dependencyDigests"]}):
+    for pid in sorted(bound_records):
         record = raw.get(pid, {})
         lv = record.get("legalValidity") or {}
         verification = lv.get("verifiedOn")
@@ -287,8 +292,12 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
                 when = day(field["value"])
                 known[key] = when
                 boundaries.append({"propositionId": pid, "kind": key, "date": when.isoformat()})
+                if when > applicable:
+                    future_boundaries.add(when)
                 if applicable < when <= evaluated:
                     reasons.add("LEGAL_TRANSITION_CROSSED")
+            elif field.get("status") == "KNOWN" and (evaluated > applicable or "intervals" in lv):
+                reasons.add("TEMPORAL_EVIDENCE_UNVERIFIED")
         if "intervals" in lv:
             if interval_cache is not None:
                 if pid not in interval_cache:
@@ -300,6 +309,12 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
             reasons.update(interval_reasons)
             intervals[pid] = selected
             for start, end, interval, supported, _ in compiled:
+                # A future competing epoch must terminate the reuse window
+                # even if its own evidence cannot yet be verified.
+                if start > applicable:
+                    future_boundaries.add(start)
+                if interval["until"] is not None and end > applicable:
+                    future_boundaries.add(end)
                 if supported:
                     boundaries.append({"propositionId": pid, "kind": interval["boundaryKind"], "date": start.isoformat()})
                     if interval["until"] is not None:
@@ -339,7 +354,17 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
         # Transitional clauses are structured text, not machine-verified dates.
         if lv.get("transitional"):
             reasons.add("TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT")
+    # The window is a derived projection of persistent, independently
+    # reviewed proposition epochs, not a new attestation or a cache key.
+    # No window is advertised for legacy, incomplete or disputed coverage.
+    reuse_window = None
+    if not reasons and set(intervals) == bound_records and all(intervals.values()):
+        end = min(future_boundaries) if future_boundaries else None
+        start = max(applicable, completed)
+        if end is None or start < end:
+            reuse_window = {"from": start.isoformat(), "until": end.isoformat() if end else None}
     return {"legalApplicabilityDate": assessment["asOf"],
+            "evidenceBoundReuseInterval": reuse_window,
             "reviewCompletedOn": completed.isoformat(),
             "sourceVerificationDate": None,
             "legalValidityVerifiedOnByProposition": verified,
@@ -359,6 +384,41 @@ def assessment_current(entry, as_of):
     if temporal is not None:
         return temporal["status"] == "VALID" and temporal["evaluatedAsOf"] == as_of
     return a["asOf"] == as_of
+
+
+LIFECYCLE_STAGES = ("CLASSIFICATION", "REASSESSMENT", "INDEPENDENT_ACCEPTANCE")
+
+
+def lifecycle_coverage(assessments, as_of, required, conflicts=()):
+    """Track review purpose without changing quality gates or inferring session intent."""
+    by_result = collections.defaultdict(set)
+    for a in assessments:
+        if a.get("lifecycleStage") in LIFECYCLE_STAGES:
+            by_result[a["resultReference"]].add(a["lifecycleStage"])
+    ambiguous = {ref for ref, stages in by_result.items() if len(stages) > 1}
+    out = {"legacyAssessmentIds": sorted(a["id"] for a in assessments if not a.get("lifecycleStage")),
+           "ambiguousResultReferences": sorted(ambiguous), "stages": {}}
+    for stage in LIFECYCLE_STAGES:
+        history = [a for a in assessments if a.get("lifecycleStage") == stage]
+        current = [a for a in history if a["resultReference"] not in ambiguous and assessment_current(a, as_of)]
+        dimensions = {d for a in current for d in a.get("assessedDimensions", [])}
+        missing = sorted(set(required) - dimensions)
+        out["stages"][stage] = {
+            "historicalAssessmentIds": sorted({a["id"] for a in history}),
+            "currentAssessmentIds": sorted({a["id"] for a in current}),
+            "currentResultReferences": sorted({a["resultReference"] for a in current}),
+            "missingDimensions": missing,
+            "currentFullyAccounted": bool(current) and not missing and not conflicts,
+        }
+    return out
+
+
+def lifecycle_summary(rows):
+    return {stage: {
+        "historicalPropositions": sum(bool(r["reviewLifecycle"]["stages"][stage]["historicalAssessmentIds"]) for r in rows),
+        "currentPropositions": sum(bool(r["reviewLifecycle"]["stages"][stage]["currentAssessmentIds"]) for r in rows),
+        "currentFullyAccounted": sum(r["reviewLifecycle"]["stages"][stage]["currentFullyAccounted"] for r in rows),
+    } for stage in LIFECYCLE_STAGES}
 
 
 def validate_assessment(a, schema, domains, raw, digests, registry, indexed_results, policies, passages,
@@ -382,6 +442,12 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
     relevant = [i for i in result["items"] if i["propositionId"] == pid and i["inputSha256"] == digest]
     require(len(relevant) == 1, "result does not review this proposition digest")
     item = relevant[0]
+    if a.get("lifecycleStage") == "INDEPENDENT_ACCEPTANCE":
+        require(result["phase"] == "FINAL_REVIEW" and item["disposition"] == "PASS",
+                "independent acceptance requires a final PASS")
+        require(not item.get("unreadSources") and not any(
+            f["severity"] in protocol.BLOCKING and f["resolution"] in ("OPEN", "BOUNDED")
+            for f in item["findings"]), "independent acceptance requires a clean final review")
     require(actor["sessionId"] not in (writers if writers is not None else
                                        protocol.writers(indexed_results.values(), pid, digest)),
             "self-review cannot establish semantic assessment")
@@ -722,7 +788,89 @@ def require_adversarial_sidecars(result, assessments):
         raise ValueError("targeted review requires exactly one eight-dimensional assessment per reviewed item")
 
 
-def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
+class AssessmentValidationCache:
+    """Process-local positive receipts. Never deserialize receipts from branches or disk.
+
+    Only the diagnostic projection may reuse these; submission and required CI
+    continue to call validate_assessment directly. A changed input is a miss.
+    Temporal validity is always recomputed, even for an equivalent receipt.
+    """
+    LIMIT = 20000
+
+    def __init__(self):
+        self.passes = {}
+
+    def remember(self, ident, key):
+        if len(self.passes) >= self.LIMIT and ident not in self.passes:
+            self.passes.pop(next(iter(self.passes)))
+        self.passes[ident] = key
+
+
+class AssessmentValidationInputs:
+    """Exact inputs of the structural validator, scoped to one projection.
+
+    Bind only the source rows and passage mappings reachable from the reviewed
+    item, dependency closure and assessment. Unrelated source or result additions
+    do not invalidate an otherwise equivalent receipt.
+    """
+
+    def __init__(self, schema, domains, raw, digests, registry, indexed, policies, passages, incoming):
+        self.raw, self.digests, self.indexed, self.incoming = raw, digests, indexed, incoming
+        self.contract = queue.sha([schema, domains, policies])
+        self.registry, self.passages = registry, passages
+        self.records, self.results, self.sources = {}, {}, {}
+
+    def record(self, pid):
+        if pid not in self.records:
+            self.records[pid] = queue.sha(self.raw[pid]) if pid in self.raw else None
+        return [self.digests.get(pid), self.records[pid]]
+
+    def result(self, ref):
+        if ref not in self.results:
+            self.results[ref] = queue.sha(self.indexed[ref])
+        return self.results[ref]
+
+    def source(self, sid):
+        if sid not in self.sources:
+            self.sources[sid] = queue.sha(self.registry[sid]) if sid in self.registry else None
+        return self.sources[sid]
+
+    def key(self, a, writers):
+        try:
+            pid = a["propositionId"]
+            ref = a["resultReference"]
+            result = self.indexed[ref]
+            item, = [i for i in result["items"] if i["propositionId"] == pid
+                     and i["inputSha256"] == a["propositionDigest"]]
+            canonical = a["dimensions"].get("uniqueness", {}).get("canonicalId")
+            expected = dependencies(self.raw, self.digests, pid,
+                                    ([canonical] if canonical else []) + list(item.get("dependencyDigests", {})),
+                                    incoming=self.incoming)
+            if writers is None or any(v is None for v in expected.values()):
+                return None
+            references = {ref}
+            for link in a.get("findingResolutions", []):
+                references.update((link["originResultReference"], link["improvementResultReference"]))
+            references.update(link["resultReference"] for link in a.get("sourceRechecks", []))
+            # Every passage used by validate_assessment or a linked finding/recheck
+            # is read by this item. Include blocked passages and missing mappings too.
+            passage_ids = {p["passageId"] for p in item["passages"]}
+            passage_bindings = {p: self.passages.get(p) for p in sorted(passage_ids)}
+            source_ids = set(a["sourceDigests"])
+            source_ids.update(s["sourceId"] for s in result.get("sourceSnapshot", []))
+            source_ids.update(s for s in passage_bindings.values() if s is not None)
+            for ident in {pid, *expected}:
+                source_ids.update(e["sourceId"] for e in self.raw[ident].get("evidence", []))
+            return queue.sha({"assessment": assessment_id(a), "contract": self.contract,
+                              "records": {i: self.record(i) for i in sorted({pid, *expected})},
+                              "dependencies": expected, "results": {r: self.result(r) for r in sorted(references)},
+                              "sources": {s: self.source(s) for s in sorted(source_ids)},
+                              "passages": passage_bindings, "writers": sorted(writers)})
+        except (ValueError, KeyError, TypeError, AttributeError, protocol.ProtocolError):
+            return None
+
+
+def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessment_cache=None):
     root = pathlib.Path(root)
     day(as_of)
     schema, domains = load_contract(root)
@@ -746,8 +894,8 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
     by_pid = collections.defaultdict(list)
     invalid = []
     paths = sorted((root / ASSESSMENTS).glob("*.json"))
-    # Retain exact indexed rows only for unversioned evidence explicitly cited
-    # by an epoch; legacy records without epochs remain conservative.
+    # Retain exact indexed rows for all evidence explicitly cited by an
+    # epoch; legacy records without epochs remain conservative.
     snapshot_passages = {}
     attestation_rows, invalid_attestations = temporal_attestation.read_sidecars(root)
     for _, att in attestation_rows:
@@ -766,12 +914,16 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
             refs = {ref for epoch in (p.get("legalValidity") or {}).get("intervals", [])
                     for ref in epoch["evidenceIds"]}
             for e in p.get("evidence", []):
-                if e["id"] in refs and e.get("versionId") == "" and e.get("passageId"):
+                if e["id"] in refs and e.get("passageId"):
                     snapshot_passages[e["passageId"]] = None
     passages = index_passages(root, snapshot_passages) if paths or attestation_rows else {}
     interval_cache = {}  # One compilation per proposition per immutable corpus snapshot.
     incoming = dependency_incoming(raw) if paths else None
     writers_index = protocol.writer_index(indexed.values()) if paths else None
+    assessment_inputs = (AssessmentValidationInputs(schema, domains, raw, digests, source_registry,
+                                                   indexed, policies, passages, incoming)
+                         if assessment_cache is not None and paths else None)
+    assessment_work = {"assessmentValidationReused": 0, "assessmentValidationExecuted": 0}
     for path in paths:
         try:
             a = json.loads(path.read_bytes())
@@ -780,14 +932,36 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
             digest = a.get("propositionDigest") if isinstance(a, dict) else None
             writers = (protocol.indexed_writers(writers_index, pid, digest)
                        if isinstance(pid, str) and isinstance(digest, str) else None)
-            reasons = validate_assessment(a, schema, domains, raw, digests, source_registry, indexed, policies,
-                                          passages, writers=writers, incoming=incoming)
-            temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
-                                         interval_cache, snapshot_passages)
+            key = assessment_inputs.key(a, writers) if assessment_inputs is not None else None
+            temporal = None
+            reused = False
+            if key is not None and assessment_cache.passes.get(path.stem) == key:
+                temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
+                                             interval_cache, snapshot_passages)
+                reused = temporal["status"] == "VALID" and not temporal["reasons"]
+            if reused:
+                assessment_work["assessmentValidationReused"] += 1
+                reasons = []
+            else:
+                assessment_work["assessmentValidationExecuted"] += 1
+                reasons = validate_assessment(a, schema, domains, raw, digests, source_registry, indexed, policies,
+                                              passages, writers=writers, incoming=incoming)
+                if temporal is None:
+                    temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
+                                                 interval_cache, snapshot_passages)
+                if assessment_cache is not None:
+                    if key is not None and not reasons and temporal["status"] == "VALID" and not temporal["reasons"]:
+                        assessment_cache.remember(path.stem, key)
+                    else:
+                        assessment_cache.passes.pop(path.stem, None)
             reasons = sorted(set(reasons) | set(temporal["reasons"]))
+            if reasons:
+                temporal["evidenceBoundReuseInterval"] = None
             by_pid[a["propositionId"]].append({"id":path.stem, "assessment":a, "staleReasons":reasons,
                                               "temporalValidity":temporal})
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as e:
+            if assessment_cache is not None:
+                assessment_cache.passes.pop(path.stem, None)
             invalid.append({"file":path.name, "error":str(e)})
     # Catch direct publication that omits the sidecars, as well as remote staging omissions.
     for reference, result in indexed.items():
@@ -820,6 +994,10 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                                     "temporalValidity":e["temporalValidity"],
                                     "resultReference":e["assessment"]["resultReference"],
                                     "resultSha256":e["assessment"]["resultSha256"],
+                                    "propositionDigest":e["assessment"]["propositionDigest"],
+                                    "lifecycleStage":e["assessment"].get("lifecycleStage"),
+                                    "assessedDimensions":sorted([*e["assessment"]["dimensions"],
+                                        *("productRelevance/" + d for d in e["assessment"]["productRelevance"])]),
                                     "sourceDigests":e["assessment"]["sourceDigests"],
                                     "dependencyDigests":e["assessment"]["dependencyDigests"],
                                     "policyVersion":e["assessment"]["policyVersion"],
@@ -827,6 +1005,8 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                                     "adversarialReview":{k:v["outcome"] for k,v in
                                                          e["assessment"].get("adversarialReview", {}).items()},
                                     "findingSubcodes":e["assessment"]["findingSubcodes"]} for e in by_pid[pid]]})
+        row["reviewLifecycle"] = lifecycle_coverage(row["assessments"], as_of,
+            [*DIMENSIONS, *("productRelevance/" + d for d in domains)], row["conflicts"])
         row["sourceBlockerDiagnostics"] = source_blockers.project(
             pid, raw, source_catalog, [e for e in by_pid[pid] if assessment_current(e, as_of)], indexed)
         row["historicalSourceBlockerObservations"] = source_blockers.historical_project(
@@ -867,6 +1047,10 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                "dimensions":{k:dict(collections.Counter(r["dimensions"][k] for r in rows)) for k in DIMENSIONS},
                "productRelevance":{d:dict(collections.Counter(r["productRelevance"][d] for r in rows)) for d in domains},
                "reviewStatus":dict(collections.Counter(r["reviewStatus"] for r in rows))}
+    summary["reviewLifecycle"] = lifecycle_summary(rows)
+    summary["legacyAssessmentPropositions"] = sum(bool(r["reviewLifecycle"]["legacyAssessmentIds"]) for r in rows)
+    summary["ambiguousLifecyclePropositions"] = sum(bool(r["reviewLifecycle"]["ambiguousResultReferences"]) for r in rows)
+    summary.update(assessment_work)
     summary["publishedTemporalAttestations"] = len(temporal_report["entries"]) + len(temporal_report["invalid"])
     summary["structurallyValidTemporalAttestations"] = len(temporal_report["entries"])
     summary["invalidTemporalAttestations"] = len(temporal_report["invalid"])

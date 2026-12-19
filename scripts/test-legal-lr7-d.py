@@ -371,11 +371,22 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(result()["status"], "NO_RECORDED_CHECKLIST_BLOCKERS")
         self.assertEqual(result()["formalAcceptance"], "NOT_ATTESTED")
         self.assertFalse(result()["retrievalPromotionAuthorized"])
+        self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
+        improvement["remediationClaim"] = {"fence": 1, "findingTargetsSha256": "a" * 64}
+        improvement["item"]["findingMappings"] = [{"observationId": "finding-original"}]
+        self.assertIn("NO_CURRENT_EXPLICIT_ACCEPTANCE_REVIEW", result()["independentAcceptanceBlockers"])
+        row["reviewLifecycle"] = {"stages": {"INDEPENDENT_ACCEPTANCE": {
+            "currentResultReferences": ["synthetic-final"]}}}
+        self.assertEqual(result()["independentAcceptanceStatus"], "CHECKLIST_VERIFIED")
+        row["readinessVerifiedByExistingGate"] = False
+        self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
+        row["readinessVerifiedByExistingGate"] = True
         adverse = {**review, "reference":"later-review", "completedAt":"2026-12-15T10:00:00Z",
                    "item":{**review["item"], "disposition":"NEEDS_HUMAN"}}
         row["publishedHistory"].append(adverse)
         self.assertIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
         self.assertEqual(result()["adverseFinalReviewResults"], ["later-review"])
+        self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
         adverse["item"]["disposition"] = "PASS"
         adverse["item"]["unreadSources"] = ["missing-source"]
         self.assertIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
@@ -609,6 +620,54 @@ class FindingLedgerTests(unittest.TestCase):
         self.assertEqual(action(), "RECONCILE_ADVERSE_REVIEW_OR_CONFLICT")
         p["records"][0]["propositionDigest"] = "c"
         self.assertEqual(action(), "REASSESS_CHANGED_OUTPUT_DIGEST")
+
+    def test_resolution_review_targets_are_pinned_and_never_close_findings(self):
+        import copy
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        del a["findingResolutions"]
+        origin, edit, final = history["lk-test"]
+        origin["item"]["inputSha256"] = edit["item"]["inputSha256"] = "a" * 64
+        edit["item"]["outputSha256"] = final["item"]["inputSha256"] = "b" * 64
+        p["records"][0]["propositionDigest"] = "b" * 64
+        for h in (origin, edit, final):
+            h["resultSha256"] = mod.queue.sha(h["item"])
+
+        def report():
+            return mod.finding_ledger.build(p, rows, history)
+
+        ledger = report()
+        work = ledger["resolutionReviewTargets"]
+        self.assertEqual(work["reviewTargetCount"], 1)
+        self.assertEqual(work["distinctOriginObservationCount"], 1)
+        self.assertEqual(work["status"], "ADVISORY_ONLY")
+        group, = work["groups"]
+        target, = group["targets"]
+        self.assertEqual(target["nextAction"], "INDEPENDENT_FINDING_LINK_REVIEW_REQUIRED")
+        self.assertEqual(target["originResultSha256"], origin["resultSha256"])
+        self.assertEqual(target["improvementResultSha256"], edit["resultSha256"])
+        self.assertEqual(target["cleanFinalReviewBindings"][0]["resultSha256"], final["resultSha256"])
+        self.assertEqual(group["targetSetSha256"], mod.queue.sha(group["targets"]))
+        self.assertEqual(ledger["summary"]["verifiedClosures"], 0)
+        self.assertEqual(report()["resolutionReviewTargets"], work)
+        second = copy.deepcopy(origin)
+        second.update(reference="review/second.json", resultSha256="c" * 64)
+        history["lk-test"].append(second)
+        work = report()["resolutionReviewTargets"]
+        self.assertEqual(work["reviewTargetCount"], 2)
+        self.assertEqual(work["propositionDigestGroupCount"], 1)
+        self.assertEqual(work["distinctOriginObservationCount"], 2)
+        self.assertEqual(len({t["targetId"] for t in work["groups"][0]["targets"]}), 2)
+
+        final["resultSha256"] = None
+        work = report()["resolutionReviewTargets"]
+        self.assertEqual(work["reviewTargetCount"], 0)
+        self.assertEqual(work["excludedCorrectionLinksByReason"],
+                         {"MISSING_EXACT_DIGEST_BINDING": 2})
+        p["records"][0]["propositionDigest"] = "d" * 64
+        work = report()["resolutionReviewTargets"]
+        self.assertEqual(work["reviewTargetCount"], 0)
+        self.assertEqual(work["excludedCorrectionLinksByReason"],
+                         {"REASSESS_CHANGED_OUTPUT_DIGEST": 2})
 
     def test_explicit_final_resolution_and_stale_reopening(self):
         p, rows, history, a, indexed, final = self.resolution_fixture()
