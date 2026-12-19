@@ -960,10 +960,10 @@ def op_bundle_context(ex, request, given):
     p = params(given, optional={"propositionIds": PROP_IDS, "packageId": PACKAGE, "queueRequestId": REQUEST_REF,
                                 "budget": integer(1000, 400000)})
     ids = package_ids(ex, request, p)
-    records = ex.snapshot(False)["records"]
+    digests = ex.member_digests(ids)
     files, index = {}, []
     for pid in ids:
-        if pid not in records:
+        if digests[pid] is None:
             raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown proposition {pid}")
     budget = ["--budget", str(p.get("budget", 24000))]
     if len(ids) == 1:
@@ -978,7 +978,7 @@ def op_bundle_context(ex, request, given):
                 files[f"context/{pid}.md"] = (pathlib.Path(temp) / (pid + ".md")).read_bytes()
     for pid in ids:
         path = f"context/{pid}.md"
-        index.append({"id": pid, "digest": records[pid]["digest"], "file": path, "bytes": len(files[path])})
+        index.append({"id": pid, "digest": digests[pid], "file": path, "bytes": len(files[path])})
     result = {"bundles": index, "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty "
                                          "section never proves that no exception, amendment or derogation exists"}
     shared = contextview.shared_context_view(files)
@@ -1025,8 +1025,8 @@ def op_bundle_review(ex, request, given):
         tool_output(ex.tools.run("legal-review-package.py", *args), "legal-review-package.py")
         data = out.read_bytes()
         index_data = index.read_bytes()
-    records = ex.snapshot(False)["records"]
-    return {"members": [{"id": i, "digest": records[i]["digest"]} for i in ids if i in records],
+    digests = ex.member_digests(ids)
+    return {"members": [{"id": i, "digest": digests[i]} for i in ids if digests[i] is not None],
             "checks": checks, "blind": "withFindingsFrom" not in p,
             "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"}, \
         {"review-bundle.md": data, "review-bundle-index.json": index_data}
@@ -1215,7 +1215,7 @@ def op_precheck(ex, request, given):
     return {"checks": entries, "allPassed": all(e["result"] == "PASS" for e in entries)}, {}
 
 
-def check_proposition(ex, proposition, raw_corpus):
+def check_proposition(ex, proposition, raw_corpus, *, current_graph_problems=None):
     """(digest, problems) of one proposition against the archive validator and the graph with it replaced."""
     problems = []
     try:
@@ -1227,11 +1227,15 @@ def check_proposition(ex, proposition, raw_corpus):
     except Exception as error:  # noqa: BLE001 - the validator raises on any defect
         problems.append(f"validator: {error}"[:1000])
     try:
-        from . import graph
-        corpus = dict(raw_corpus)
-        corpus[proposition["id"]] = proposition
-        checked = graph.check_graph(corpus)
-        problems += [f"graph: {e['code']}: {e['message']}" for e in checked["errors"] if e["id"] == proposition["id"]]
+        if current_graph_problems is not None:
+            # Only callers validating unchanged records from this exact corpus may reuse this index.
+            problems += current_graph_problems.get(proposition["id"], [])
+        else:
+            from . import graph
+            corpus = dict(raw_corpus)
+            corpus[proposition["id"]] = proposition
+            checked = graph.check_graph(corpus)
+            problems += [f"graph: {e['code']}: {e['message']}" for e in checked["errors"] if e["id"] == proposition["id"]]
     except ImportError:
         problems.append("graph: not validated")
     return digest, problems
@@ -1257,8 +1261,22 @@ def op_validate_propositions(ex, request, given):
             if not protocol.PROP_ID.fullmatch(pid) or not isinstance(prop, dict) or prop.get("id") != pid:
                 raise invalid(f"propositions[{pid!r}] must be a proposition whose id is its key")
             candidates.append(prop)
+    # Every current-ID candidate is the very same object already in the corpus.
+    # A complete graph check per candidate would therefore repeat identical work.
+    # Caller-supplied replacements must still be checked in their own hypothetical graph.
+    current_graph_problems = None
+    if "propositionIds" in p:
+        try:
+            from . import graph
+            current_graph_problems = {}
+            for error in graph.check_graph(snap["raw"])["errors"]:
+                current_graph_problems.setdefault(error["id"], []).append(
+                    f"graph: {error['code']}: {error['message']}")
+        except ImportError:
+            current_graph_problems = None
     for prop in candidates:
-        digest, problems = check_proposition(ex, prop, snap["raw"])
+        digest, problems = check_proposition(ex, prop, snap["raw"],
+                                             current_graph_problems=current_graph_problems)
         current = snap["records"].get(prop["id"], {}).get("digest")
         rows.append({"id": prop["id"], "digest": digest, "currentDigest": current, "valid": not problems,
                      "problems": problems})
