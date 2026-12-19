@@ -2913,7 +2913,9 @@ READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
 
 # Only explicitly audited handlers that never need PDF extraction or evidence caches.
-LIGHTWEIGHT_READ_ONLY = frozenset({"packages.define", "claims.status", "validate.digests",
+# Package definition performs advisory source/passage binding checks, so it
+# requires the checked-out generated source registry and passage shards.
+LIGHTWEIGHT_READ_ONLY = frozenset({"claims.status", "validate.digests",
                                    "source.acquire.status", "source.candidate.read"})
 
 
