@@ -1,0 +1,162 @@
+# Isolated reviewed import; never merge this operations workflow.
+name: LR7 EPB reviewed source import
+on:
+  push:
+    branches: [ops/lr7-epb-reviewed-import-20261219]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  import:
+    if: github.repository == 'wvsever/Flie' && github.ref == 'refs/heads/ops/lr7-epb-reviewed-import-20261219'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: '5903ab46e39c3525a36e51c2aeb2434a19d3eefb'
+          fetch-depth: 1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: legal-source-candidates
+          run-id: 50250356739
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/epb1
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: legal-source-candidates
+          run-id: 50471001352
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/epb2
+      - name: Review-bound preflight and deterministic safe archive
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, runpy
+          from html.parser import HTMLParser
+          root = pathlib.Path.cwd()
+          imp = runpy.run_path(str(root / ".github/scripts/import-reviewed-legal-sources.py"))
+          sha = lambda b: hashlib.sha256(b).hexdigest()
+          class Signature(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.skip = False
+                  self.text, self.tags = [], []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      self.skip = True
+                  elif not self.skip:
+                      self.tags.append((tag, tuple((k, "utf-8" if tag == "meta" and k == "charset" else v) for k,v in attrs)))
+              def handle_endtag(self, tag):
+                  if tag == "script":
+                      self.skip = False
+                  elif not self.skip:
+                      self.tags.append(("/"+tag, ()))
+              def handle_data(self, value):
+                  if not self.skip:
+                      self.text.append(value)
+          def signature(value):
+              p = Signature()
+              p.feed(value)
+              p.close()
+              return " ".join("".join(p.text).split()), p.tags
+          specs = [
+            ("be-2017011332-gazette-article","epb1","50250356739","17206446455","iso-8859-1",38499,"98bb75491d46686a4ac153401b55776aea3487e948832076565299d4c66747eb",38420,"468c6bc78b58dd6a7b611d344c8824429a332c8ff52d43a213588ec6ddc1b336","2017011332",3),
+            ("be-2023047706-gazette-article","epb2","50471001352","17302687747","iso-8859-1",49202,"92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c",49147,"1c57d7c09f22e30735e8112340e7b9b1f24c9e0904fdfa0a1ba0c46d6220ca87","2023047706",3),
+            ("flemish-energy-amending-decree-2022-03-18-codex","epb1","50250356739","17206446455","utf-8",51995,"0c328c685db0481f5d6bee712e85d7994b748e245206c32c6622c43fcea55616",49779,"d75ed69ca3e9e4e388482f468a00fba15f6a69902c300fe654e83a254031d361",None,1),
+          ]
+          registry, docs = root/"scripts/legal-sources.ts",root/"docs/legal-sources.md"
+          rt, dt = registry.read_text(), docs.read_text()
+          marker = "  // Sources without a copy:"
+          assert rt.count(marker) == 1
+          entries, rows, provenance, copies = [], [], [], []
+          for i,folder,run,artifact,enc,rawlen,rawsha,newlen,newsha,manifest,scripts in specs:
+              directory = pathlib.Path(os.environ["RUNNER_TEMP"])/folder
+              report = json.loads((directory/"acquisition-report.json").read_text())
+              assert report["status"] == "UNREVIEWED_CANDIDATES_ONLY"
+              matches = [r for r in report["results"] if r["id"] == i]
+              assert len(matches) == 1
+              r = matches[0]
+              assert r["outcome"] == "DOWNLOADED_UNREVIEWED" and r["authority"] == "LEGISLATION"
+              assert r["file"] == i+".html" and r["url"] == r["finalUrl"]
+              raw = (directory/r["file"]).read_bytes()
+              assert len(raw) == r["bytes"] == rawlen and sha(raw) == r["sha256"] == rawsha
+              if manifest:
+                  m = json.loads((root/f"docs/legal-acquisition-reviewed-2026-12-19-epb-{manifest}.json").read_text())
+                  review = m["sources"][0]
+                  imp["validate_review"](m,review,r,run)
+                  assert review["id"] == i and review["rawSha256"] == rawsha and review["rawBytes"] == rawlen
+                  title = review["title"]
+              else:
+                  assert r["url"] == "https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1036783"
+                  title = "Flemish decree of 18 March 2022 amending the Energiedecreet of 8 May 2009, Codex 1036783, Dutch consolidation dated 18 December 2026"
+              original = raw.decode(enc,errors="strict")
+              stripped,count = re.subn(rb"<script\b[^>]*>[\s\S]*?</script\s*>",b"",raw,flags=re.I)
+              assert count == scripts
+              value = stripped.decode(enc,errors="strict")
+              if enc == "iso-8859-1":
+                  value,changed = re.subn(r'(?i)(charset=["\x27])iso-8859-1(["\x27])',r'\g<1>utf-8\2',value)
+                  assert changed == 1
+              data = value.encode("utf-8")
+              assert len(data) == newlen and sha(data) == newsha
+              assert "\ufffd" not in value and signature(original) == signature(value)
+              assert not re.search(rb"<(?:script|iframe|form|object|embed)\b|\son[a-z]+\s*=|javascript\s*:",data,re.I)
+              assert ("id: '"+i+"'") not in rt and not list((root/"legal-sources").glob(i+".*"))
+              imp["preflight_privacy"](i,"html",data,newsha)
+              copies.append((root/"legal-sources"/(i+".html"),data))
+              entry = dict(id=i,title=title,url=r["url"],how="browser",authority="LEGISLATION",status="VERIFIED",ext="html",sha256=newsha)
+              entries.append("  {\n"+"\n".join("    "+k+": "+imp["ts_string"](v)+"," for k,v in entry.items())+"\n  },")
+              q=chr(96)
+              rows.append(f"| {q}{i}{q} | [{title}]({r['url']}) | browser | LEGISLATION | VERIFIED | {len(data)} | {q}{newsha}{q} |")
+              provenance.append(f"| {i} | [Artifact {artifact}](https://github.com/wvsever/Flie/actions/runs/{run}/artifacts/{artifact}) | {len(raw)} | {q}{rawsha}{q} | {enc} |")
+              print(i,"preflight passed",newlen,newsha)
+          for path,data in copies:
+              path.write_bytes(data)
+          registry.write_text(rt.replace(marker,"\n".join(entries)+"\n"+marker))
+          section = "\n\n## Reviewed EPB amendment archive copies of 19 December 2026\n\n"
+          section += "Independent archive review by GPT-6.2 session chatgpt-source-reconcile-20261219-1054. Gazette original reviews merged in PR #821. Original ZIP checksums, CRC, candidate report and receipt hashes and lengths matched. The official Codex print rendering is dated 18 December 2026, not an authentic Gazette manifestation. Independently inspected Codex articles 1–37, including art. 26, both formula subscripts in art. 36, and art. 37 commencement and application. No separate annex or private-person notice identified. No legal-force verification or finding closure.\n\n"
+          section += "The current index decodes HTML as UTF-8. Raw Gazette originals are ISO-8859-1. Only publisher script elements were removed from the three copies, and the two Gazette encodings were converted losslessly to UTF-8 with the charset declaration updated. Independent local DOM inspection confirmed identical normalized visible text, unchanged tables, subscripts and superscripts and all non-script attributes except the explicit charset update. Codex derived bytes are script-free; manual privacy screen found zero valid national register numbers and zero notice markers. The import rechecks exact raw and derived hashes, normalized text and markup signatures, extraction and privacy before writing. Belgian official acts may be reused under article XI.172 section 2 of the Code of Economic Law. Registry hashes bind derived copies; original provenance remains separately recorded. No automatic legal finding closure.\n\n"
+          section += "| File id | Source | How | Authority | Status | Bytes | SHA-256 |\n|---|---|---|---|---|---|---|\n"+"\n".join(rows)
+          section += "\n\nRaw acquisition provenance:\n\n| Source | Artifact | Raw bytes | Raw SHA-256 | Original encoding |\n|---|---|---|---|---|\n"+"\n".join(provenance)+"\n"
+          docs.write_text(dt.rstrip()+section)
+          PY
+      - name: Rebuild and validate source navigation
+        run: |
+          set -euo pipefail
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
+          node scripts/legal-sources.ts verify
+          python3 scripts/legal-index.py --build
+          python3 scripts/legal-index.py --check
+          python3 scripts/legal-review.py check --blind
+          python3 scripts/legal-factory.py graph
+          python3 scripts/legal-personal-data.py --check
+      - name: Verify new index entries and publish review branch only
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root=pathlib.Path("docs/legal-knowledge/generated")
+          expected={
+            "be-2017011332-gazette-article":"468c6bc78b58dd6a7b611d344c8824429a332c8ff52d43a213588ec6ddc1b336",
+            "be-2023047706-gazette-article":"1c57d7c09f22e30735e8112340e7b9b1f24c9e0904fdfa0a1ba0c46d6220ca87",
+            "flemish-energy-amending-decree-2022-03-18-codex":"d75ed69ca3e9e4e388482f468a00fba15f6a69902c300fe654e83a254031d361",
+          }
+          records={r["id"]:r for r in map(json.loads,(root/"sources.jsonl").read_text().splitlines())}
+          for i,digest in expected.items():
+              r=records[i]
+              assert r["sha256"]==digest and r["extraction"]=="EXTRACTED" and r["status"]=="VERIFIED"
+              rows=(root/"passages"/(i+".jsonl")).read_text().splitlines()
+              assert r["passages"]==len(rows) and rows
+              print(i,len(rows),digest)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c 'research/lr7-epb-reviewed-archive-20261219'
+          git add legal-sources/be-2017011332-gazette-article.html legal-sources/be-2023047706-gazette-article.html legal-sources/flemish-energy-amending-decree-2022-03-18-codex.html scripts/legal-sources.ts docs/legal-sources.md docs/legal-knowledge/generated
+          git diff --cached --stat
+          git commit -m 'LR7: archive and index three reviewed EPB amendments'
+          git push origin HEAD:refs/heads/research/lr7-epb-reviewed-archive-20261219
