@@ -840,6 +840,61 @@ class FindingLedgerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "checkout mismatch"):
             compare(current, old, "wrong", expected_count=1)
 
+    def test_material_baseline_archive_authentication(self):
+        import hashlib
+        import json
+        import tempfile
+        import zipfile
+        from unittest import mock
+        from legalfactory import material_baseline
+
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        original = mod.finding_ledger.build(p, rows, history)
+        with tempfile.TemporaryDirectory() as directory:
+            archive = pathlib.Path(directory) / "artifact.zip"
+            output = pathlib.Path(directory) / "ledger.json"
+            with self.assertRaisesRegex(ValueError, "BASELINE_IDENTITY_UNAVAILABLE"):
+                material_baseline.extract(archive, output)
+            with zipfile.ZipFile(archive, "w") as zipped:
+                zipped.writestr("finding-ledger.json", json.dumps(original))
+            pin = {
+                "artifactSha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+                "ledgerSha256": mod.queue.sha(original),
+                "baseCommit": original["baseCommit"],
+                "asOf": original["asOf"],
+                "materialObservations": len(original["observations"]),
+            }
+            with mock.patch.dict(mod.finding_ledger.MATERIAL_AUDIT_BASELINE, pin):
+                material_baseline.extract(archive, output)
+                self.assertEqual(json.loads(output.read_bytes()), original)
+                output.unlink()
+                with mock.patch.dict(mod.finding_ledger.MATERIAL_AUDIT_BASELINE, {"ledgerSha256": "0" * 64}):
+                    with self.assertRaisesRegex(ValueError, "ledger digest mismatch"):
+                        material_baseline.extract(archive, output)
+                archive.write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "artifact digest mismatch"):
+                    material_baseline.extract(archive, output)
+                self.assertFalse(output.exists())
+
+    def test_baseline_duplicate_and_changed_origin_provenance(self):
+        import copy
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        old = mod.finding_ledger.build(p, rows, history)
+        compare = mod.finding_ledger.compare_material_baseline
+        duplicate = copy.deepcopy(old)
+        duplicate["observations"].append(copy.deepcopy(duplicate["observations"][0]))
+        with self.assertRaisesRegex(ValueError, "duplicate material observation"):
+            compare(duplicate, old, "commit", expected_count=1)
+        altered = copy.deepcopy(old)
+        altered["observations"][0]["completedAt"] = "2026-12-01T00:00:00Z"
+        self.assertEqual(compare(altered, old, "commit", expected_count=1)["identityConflicts"], 1)
+        disputed = copy.deepcopy(old)
+        disputed["observations"][0]["state"] = "DISPUTED"
+        disputed["observations"][0]["closureVerified"] = False
+        result = compare(disputed, old, "commit", expected_count=1)
+        self.assertEqual(result["disputed"], 1)
+        self.assertEqual(result["newlyDisputed"], 1)
+
     def test_projection_excludes_future_observations(self):
         p, rows, history = self.make()
         p["asOf"] = "2026-12-12"

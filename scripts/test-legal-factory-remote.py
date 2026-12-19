@@ -240,6 +240,27 @@ class StrandedPublicationRecoveryTest(unittest.TestCase):
         self.prepare["result"]["replayed"] = True
         self.assertIsNone(self.verify())
 
+    def test_legacy_marker_manifest_recovers_exact_original_preparation(self):
+        import hashlib
+        del self.prepare["result"]["submissionRequestIds"]
+        marker = self.rid.encode()
+        self.prepare["files"] = [{"path": f"publications/{self.submission}",
+                                  "bytes": len(marker), "sha256": hashlib.sha256(marker).hexdigest()}]
+        self.assertEqual(self.verify(), self.base)
+        self.assertIsNone(self.verify(marker=b"wrong"))
+        duplicate_trailer = self.commit["message"] + "\nSubmissions: " + self.submission
+        self.assertIsNone(self.verify(commit=dict(self.commit, message=duplicate_trailer)))
+        original = dict(self.prepare["files"][0])
+        for bad in (dict(original, sha256="0" * 64), dict(original, bytes=0),
+                    dict(original, path=f"publications/fr-{uuid.uuid4()}")):
+            self.prepare["files"] = [bad]
+            self.assertIsNone(self.verify())
+        self.prepare["files"] = [original, original]
+        self.assertIsNone(self.verify())
+        self.prepare["files"] = [original]
+        self.prepare["result"]["submissionRequestIds"] = None
+        self.assertIsNone(self.verify())
+
     def run_recovery(self, *, apply=True, exists=False, live=None, post=None):
         if post is None:
             post = {"number": 123, "head": {"sha": self.head}}
@@ -314,7 +335,7 @@ class RequestHealthTest(Fixture):
         self.assertEqual(previous, {"duplicate": (3600, "OK"), "old": (1, "ERROR")})
         self.assertEqual(duplicates, 1)
         self.assertEqual(cli.percentiles([1, 2, 3, 10]),
-                         {"samples": 4, "min": 1, "mean": 4, "p50": 2, "p90": 10, "p95": 10, "max": 10})
+                         {"samples": 4, "min": 1, "mean": 4, "p50": 2, "p90": 10, "p95": 10, "p99": 10, "max": 10})
         self.assertIsNone(cli.percentiles([])["mean"])
 
     def test_batch_fetch_and_report_include_durable_backlog_and_response_status(self):
@@ -364,6 +385,11 @@ class RequestHealthTest(Fixture):
             self.assertEqual(tail["queueSeconds"], report["queueDelaySeconds"]["max"])
             self.assertIsNone(tail["runId"])
             self.assertEqual(report["claimQueueDelayTail"], [])
+            self.assertEqual(report["previousWindow"]["queueDelaySeconds"]["samples"], 0)
+            self.assertEqual(report["queueDelaySeconds"]["p99"], report["queueDelaySeconds"]["max"])
+            self.assertEqual(report["sampleResponseStatusesByOperation"]["unknown"]["INVALID"], 1)
+            self.assertIsNone(report["actualResourceUtilization"])
+            self.assertEqual(report["legalOutcomeSnapshots"], {})
             self.assertEqual(report["responseCountDelta"], 1)
             self.assertIsNone(report["verifiedMaterialFindingClosure"]["count"])
             self.assertTrue(report["provenance"]["nonAtomicSnapshot"])
@@ -563,6 +589,43 @@ class PublicationCheckpointTest(unittest.TestCase):
         del receipt["files"]
         records[remote.response_path(rid)] = json.dumps(receipt).encode()
         self.assertEqual(run()["submissionInventory"]["status"], "PARTIAL")
+
+    def test_staged_diagnostic_binds_bytes_and_original_fence_without_authorizing_recovery(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        rid = f"fr-{uuid.uuid4()}"
+        package = "lp-" + "a" * 24
+        name = package + "-INITIAL_REVIEW-chatgpt-a1.json"
+        path = f"submissions/{rid}/result.json"
+        blob = b'{"test": true}'
+        request = json.dumps({"requestId": rid, "sessionId": SESSION_A, "operation": "submit.result",
+                              "parameters": {"fence": 3}}).encode()
+        receipt = {"requestId": rid, "sessionId": SESSION_A, "operation": "submit.result", "status": "OK",
+                   "requestSha256": hashlib.sha256(request).hexdigest(), "execution": {"requestCommit": "a" * 40},
+                   "result": {"packageId": package, "resultFile": name},
+                   "files": [{"path": path, "bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest()}]}
+        store = mock.Mock()
+        store.read.side_effect = lambda p: blob if p == path else json.dumps(receipt).encode()
+        store.list.return_value = [path]
+        ledger = [{"packageId": package, "session": SESSION_A, "fence": 3, "state": "COMPLETE", "role": "REVIEWER"},
+                  {"packageId": package, "session": SESSION_B, "fence": 4, "state": "CLAIMED", "role": "REVIEWER"}]
+        def run(main=None, history=None, complete=True, raw=request):
+            return health.staged_diagnostic(store, rid, ledger, lambda *_: raw, lambda _: main,
+                                             history or [], complete, Clock()())
+        row = run()
+        self.assertEqual(row["state"], "NO_PREPARE_REQUEST_OBSERVED")
+        self.assertEqual(row["publicationEligibility"], "NOT_EVALUATED")
+        self.assertEqual(row["fence"], 3)
+        self.assertEqual(row["laterClaimFences"], [4])
+        self.assertEqual(run(main=blob)["state"], "MAIN_PATH_OCCUPIED")
+        self.assertEqual(run(history=[{"status": "UNANSWERED"}])["state"], "PREPARE_REQUEST_UNANSWERED")
+        self.assertEqual(run(history=[{"status": "OK"}])["state"], "PREPARE_OK_WITHOUT_MARKER")
+        self.assertEqual(run(complete=False)["state"], "PREPARATION_INVENTORY_INCOMPLETE")
+        self.assertEqual(run(raw=b"{}")["state"], "ORIGINAL_REQUEST_UNAVAILABLE_OR_MISMATCH")
+        receipt["files"][0]["sha256"] = "0" * 64
+        self.assertEqual(run()["state"], "STAGED_BYTES_MISMATCH")
 
     def test_open_pr_head_mismatch_is_not_successful_reconciliation(self):
         spec = importlib.util.spec_from_file_location(

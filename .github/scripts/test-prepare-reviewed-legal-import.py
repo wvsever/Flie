@@ -34,6 +34,15 @@ class PreparationTests(unittest.TestCase):
         return m.plan(items, registry, approved, lambda x: (x["url"],),
                       importer.validate_review, preferred)
 
+    def test_publisher_changes_trigger_fresh_main_preparation(self):
+        workflow = (pathlib.Path(__file__).resolve().parents[1] /
+                    "workflows/legal-source-reviewed-import.yml").read_text()
+        push = workflow.split("\n  push:\n", 1)[1].split("\n  workflow_dispatch:", 1)[0]
+        self.assertIn("branches: [main]", push)
+        self.assertIn("'docs/legal-acquisition-reviewed-*.json'", push)
+        self.assertIn("'.github/scripts/publish-reviewed-legal-import.py'", push)
+        self.assertIn("'.github/workflows/legal-source-reviewed-import-publication.yml'", push)
+
     def test_select_independent_review(self):
         groups, rows = self.plan([self.item()])
         self.assertEqual(len(groups), 1)
