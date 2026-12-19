@@ -10,7 +10,7 @@ import json
 import pathlib
 import subprocess
 
-from legalfactory import finding_ledger, protocol, quality, queue, rejection_inventory
+from legalfactory import effective_throughput, finding_ledger, protocol, quality, queue, rejection_inventory
 
 spec = importlib.util.spec_from_file_location("lr7c", pathlib.Path(__file__).with_name("legal-lr7-c.py"))
 lr7c = importlib.util.module_from_spec(spec)
@@ -534,6 +534,10 @@ def main():
     acceptance = acceptance_diagnostics(report, ledger)
     report["summary"]["acceptanceChecklist"] = acceptance["summary"]
     report["acceptanceChecklistFile"] = "acceptance-checklist.json"
+    effective = effective_throughput.build(projection, report, acceptance, throughput, history, anchor)
+    report["effectiveThroughputFile"] = "effective-throughput.json"
+    report["summary"]["effectiveThroughput"] = {name: {k: v for k, v in scope.items() if k != "windows"}
+                                                 for name, scope in effective["scopes"].items()}
     pinned = json.loads((root / "docs/legal-knowledge/review/lr7-c-cohort.json").read_bytes())
     pinned_ids = {r["propositionId"] for r in pinned["records"]}
     if len(pinned_ids) != 96:
@@ -554,11 +558,12 @@ def main():
     report["summary"]["sameSnapshotDateFilterComparison"] = comparison
     output.mkdir(parents=True, exist_ok=True)
     (output / "reconciliation.json").write_text(rejection_inventory.stable(report), encoding="utf-8")
-    (output / "reconciliation.md").write_text(markdown(report) + "\n" + finding_ledger.markdown(ledger), encoding="utf-8")
+    (output / "reconciliation.md").write_text(markdown(report) + "\n" + finding_ledger.markdown(ledger) + "\n" + effective_throughput.markdown(effective), encoding="utf-8")
     (output / "finding-ledger.json").write_text(rejection_inventory.stable(ledger), encoding="utf-8")
     (output / "finding-ledger.md").write_text(finding_ledger.markdown(ledger), encoding="utf-8")
     (output / "acceptance-checklist.json").write_text(rejection_inventory.stable(acceptance), encoding="utf-8")
     (output / "resolution-throughput.json").write_text(rejection_inventory.stable(throughput), encoding="utf-8")
+    (output / "effective-throughput.json").write_text(rejection_inventory.stable(effective), encoding="utf-8")
 
 
 if __name__ == "__main__":
