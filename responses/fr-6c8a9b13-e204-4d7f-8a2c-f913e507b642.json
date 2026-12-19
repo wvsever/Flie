@@ -1,0 +1,73 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-19T21:19:58Z",
+  "executorCommit": "62a57cccf999659990350166b9de41726b445829",
+  "requestCommit": "de4d8ec35f4b2199325ea06e411ac26ec5bbaecb",
+  "runAttempt": "1",
+  "runId": "50540947093",
+  "startedAt": "2026-12-19T21:19:51Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 726,
+   "path": "responses/fr-6c8a9b13-e204-4d7f-8a2c-f913e507b642/package.json",
+   "sha256": "11fd0c09ca93b7d17aa42463fd8db46f388c4576cb2a369d9b3fe571a68016b7"
+  },
+  {
+   "bytes": 15451,
+   "path": "responses/fr-6c8a9b13-e204-4d7f-8a2c-f913e507b642/temporal-review.json",
+   "sha256": "63b86d90c8daee697557a3b4ab04338f6a3b13e577a7a6b689ebde694cf7d5f2"
+  },
+  {
+   "bytes": 41371,
+   "path": "responses/fr-6c8a9b13-e204-4d7f-8a2c-f913e507b642/temporal-source-leads.json",
+   "sha256": "1d29fec51e4aac083e46d6b89e4abd8d0f4ee648565a46113e69acb342095883"
+  }
+ ],
+ "operation": "temporal.define",
+ "requestId": "fr-6c8a9b13-e204-4d7f-8a2c-f913e507b642",
+ "requestSha256": "4d97b28c5f5846a138ab59c686f3e5849f1b3a784618823dc5f528f5a2035f6d",
+ "result": {
+  "package": {
+   "asOf": "2026-12-19",
+   "assessmentIds": [
+    "qa-8c31783880e79906f4412d71142d01dfce9852d80226e9b3616bb4a3f602348a",
+    "qa-a7d59e26a823aa7021794ec457023e5515a5b66db65af0b640f2f07614f5d796"
+   ],
+   "baseCommit": "62a57cccf999659990350166b9de41726b445829",
+   "members": [
+    {
+     "digest": "b6460d05841ba632a074df75e8cff035a6b592e4a1f9445977e5439b835819fd",
+     "id": "lk-31d17ac8-f21a-472d-bb0b-6c8bdc745701"
+    },
+    {
+     "digest": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+     "id": "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4"
+    }
+   ],
+   "packageId": "lp-b659be11680bb4248acdc84b",
+   "protocolVersion": "1.1.0",
+   "scope": "temporal:86caf307befd600b07052d25277afb5626a60e998ee59dc4dc0a77f64666b576",
+   "size": 2
+  },
+  "temporalReview": {
+   "artifact": "temporal-review.json",
+   "assessmentCount": 2,
+   "manifestSha256": "464aed748f4f3e0b62c5704d7e07cf2d7335e55978eb7e4b3bfc3d5993a9e59a",
+   "preparationBlockerCount": 6,
+   "semanticApproval": false
+  },
+  "temporalSourceLeads": {
+   "artifact": "temporal-source-leads.json",
+   "leadSha256": "0c8de6733b1ea1f7dc3c5400752da26a714133f8b72f5bc1f7ea414061a96f8f",
+   "scannedSourceCount": 2,
+   "semanticApproval": false,
+   "skippedSourceCount": 0
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261219-temporal-e2e",
+ "status": "OK"
+}
