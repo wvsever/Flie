@@ -81,6 +81,30 @@ class ImpactTests(unittest.TestCase):
         self.assertEqual(r["summary"]["unavailable"]["BLOCKER_PROVENANCE_UNAVAILABLE"], 1)
         self.assertEqual(r["summary"]["exclusions"]["RECORD_BINDING_CHANGED_OR_MISSING"], 1)
         self.assertEqual(r["summary"]["provenanceStatus"], "INCOMPLETE")
+        self.assertEqual(r["summary"]["staleAssessmentsWithAttribution"], 3)
+        self.assertEqual(r["summary"]["staleAssessmentsWithoutAttribution"], 1)
+        self.assertIsNone(r["summary"]["completePopulationPotentialAssessments"])
+        self.assertIn("Full-population potential is unavailable", impact.markdown(r))
+        self.assertIn("a1", [a["assessmentId"] for a in r["assessmentObservations"]
+                             if a["status"] == "UNAVAILABLE"])
+
+    def test_snapshot_and_source_binding_mismatch(self):
+        report, raw, cohort = fixture()
+        digests = {p: H for p in raw}
+        registry = {"s": {"sha256": J}}
+        report["corpusDigest"] = impact.queue.sha(sorted(digests.items()))
+        report["sourceRegistryDigest"] = impact.queue.sha([["s", J]])
+        impact.validate_snapshot(report, digests, registry)
+        r = impact.analyze(report, raw, cohort, registry)
+        self.assertEqual(r["summary"]["completePopulationPotentialAssessments"], 4)
+        self.assertEqual(r["summary"]["provenanceStatus"], "AVAILABLE")
+        with self.assertRaisesRegex(ValueError, "corpus binding"):
+            impact.validate_snapshot(report, {**digests, "a": J}, registry)
+        with self.assertRaisesRegex(ValueError, "source registry"):
+            impact.validate_snapshot(report, digests, {"s": {"sha256": H}})
+        drift = impact.analyze(report, raw, cohort, {"s": {"sha256": H}})
+        self.assertEqual(drift["summary"]["potentialAssessments"], 0)
+        self.assertEqual(drift["summary"]["exclusions"]["SOURCE_BINDING_CHANGED_OR_MISSING"], 4)
 
     def test_determinism_and_unbound_source(self):
         report, raw, cohort = fixture()

@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from . import graph, temporal_attestation
+from . import graph, queue, temporal_attestation
 
 SHA = re.compile(r"[0-9a-f]{64}")
 PRIORITIES = ("P0", "P1", "P2", "P3", "UNKNOWN")
@@ -80,7 +80,17 @@ def evidence_leads(record, fields, sources):
     return sorted(leads)
 
 
-def analyze(report, raw, cohort):
+def validate_snapshot(report, digests, registry):
+    """Reject stale or modified local data even when git HEAD is unchanged."""
+    projected = {r["propositionId"]: r["propositionDigest"] for r in report["records"]}
+    if (len(projected) != len(report["records"]) or projected != digests
+            or queue.sha(sorted(digests.items())) != report["corpusDigest"]):
+        raise ValueError("projection corpus binding mismatch")
+    if queue.sha(sorted([k, v["sha256"]] for k, v in registry.items())) != report["sourceRegistryDigest"]:
+        raise ValueError("projection source registry mismatch")
+
+
+def analyze(report, raw, cohort, registry=None):
     rows = {r["propositionId"]: r for r in report["records"]}
     if len(rows) != len(report["records"]) or set(rows) != set(raw):
         raise ValueError("projection and proposition inventory differ")
@@ -113,6 +123,10 @@ def analyze(report, raw, cohort):
             stale_ids.add(aid)
             if not same_date or not isinstance(t.get("temporalBlockersByProposition"), dict):
                 unavailable["BLOCKER_PROVENANCE_UNAVAILABLE"] += 1
+                observations.append({"assessmentId": aid, "propositionId": pid,
+                                     "status": "UNAVAILABLE",
+                                     "reasons": ["BLOCKER_PROVENANCE_UNAVAILABLE"],
+                                     "staleReasons": sorted(reasons)})
                 continue
             attribution = t["temporalBlockersByProposition"]
             observed_records.update(attribution)
@@ -133,6 +147,11 @@ def analyze(report, raw, cohort):
             sources = a.get("sourceDigests", {})
             if not sources or any(not valid_digest(h) for h in sources.values()):
                 problems.add("SOURCE_BINDING_MISSING")
+            elif registry is not None and any(
+                    registry.get(sid, {}).get("sha256") != h for sid, h in sources.items()):
+                problems.add("SOURCE_BINDING_CHANGED_OR_MISSING")
+            if any(not block["reasons"] for block in attribution.values()):
+                problems.add("INCONSISTENT_ATTRIBUTION")
             if problems:
                 for reason in problems:
                     excluded[reason] += 1
@@ -257,6 +276,10 @@ def analyze(report, raw, cohort):
                 "staleAssessments": len(stale_ids), "observedBlockedRecords": len(observed_records),
                 "currentlyValidAssessments": len(current_ids), "currentlyValidPropositions": len(current_owners),
                 "potentialAssessments": len(candidate_ids), "potentialPropositions": len(candidate_owners),
+                "staleAssessmentsWithAttribution": len(stale_ids) - unavailable.get("BLOCKER_PROVENANCE_UNAVAILABLE", 0),
+                "staleAssessmentsWithoutAttribution": unavailable.get("BLOCKER_PROVENANCE_UNAVAILABLE", 0),
+                "completePopulationPotentialAssessments": (
+                    None if unavailable.get("BLOCKER_PROVENANCE_UNAVAILABLE", 0) else len(candidate_ids)),
                 "potentialPropositionsWithoutCurrentAssessment": len(candidate_owners - current_owners),
                 "potentialBlockedRecords": len(records), "distinctBlockerSets": len(packages),
                 "sharedSourceVersions": len(source_groups),
@@ -276,7 +299,12 @@ def markdown(result):
     lines = ["# Temporal dependency impact (advisory)", "",
              "No validity or restoration is established by this report. All counts overlap unless stated.",
              "Newly verified restoration is not measured without a comparable prior snapshot.", ""]
-    lines += [f"- {k}: {v}" for k, v in s.items() if not isinstance(v, dict)]
+    if s["staleAssessmentsWithoutAttribution"]:
+        lines += ["**Incomplete blocker provenance.** Observed impact counts are partial, "
+                  "not a zero-impact conclusion. Full-population potential is unavailable.", ""]
+    lines += [f"- {k}: {'unavailable' if v is None else v}" for k, v in s.items() if not isinstance(v, dict)]
+    lines += [f"- unavailable/{k}: {v}" for k, v in s["unavailable"].items()]
+    lines += [f"- exclusions/{k}: {v}" for k, v in s["exclusions"].items()]
     lines += ["", "| Blocked record | Affected propositions | Assessments | Sole blocker | Original P0/P1 |",
               "|---|---:|---:|---:|---:|"]
     for row in result["recordImpact"][:20]:
@@ -307,7 +335,11 @@ def main():
             raise ValueError("record identity differs from filename")
         raw[p.stem] = record
     cohort = json.loads((root / "docs/legal-knowledge/review/lr7-c-cohort.json").read_bytes())
-    result = analyze(report, raw, cohort)
+    review = queue.review_module()
+    digests = {pid: review.proposition_digest(record) for pid, record in raw.items()}
+    registry = queue.read_sources(root)
+    validate_snapshot(report, digests, registry)
+    result = analyze(report, raw, cohort, registry)
     output.mkdir(parents=True, exist_ok=True)
     (output / "temporal-impact.json").write_text(stable(result), encoding="utf-8")
     (output / "temporal-impact.md").write_text(markdown(result), encoding="utf-8")
