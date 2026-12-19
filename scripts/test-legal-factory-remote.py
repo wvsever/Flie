@@ -486,6 +486,76 @@ class PublicationCheckpointTest(unittest.TestCase):
                          "PR_INVENTORY_INCOMPLETE")
         self.assertTrue(all(call[0] in ("names", "read") for call in store.method_calls))
 
+    def test_legacy_inventory_requires_manifest_markers_and_exact_prepared_tree(self):
+        import hashlib
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        rid, sid, extra = [f"fr-{uuid.uuid4()}" for _ in range(3)]
+        sha, parent, tree = "a" * 40, "b" * 40, "c" * 40
+        stage = f"submissions/{sid}/result.json"
+        target = "docs/legal-knowledge/review/results/result.json"
+        raw = b'{"items": []}'
+
+        def binding(path, data):
+            return {"path": path, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+        receipt = {"schemaVersion": "1.0.0", "requestId": rid, "operation": "publish.prepare",
+                   "status": "OK", "files": [binding(f"publications/{sid}", rid.encode())],
+                   "result": {"branch": remote.PUBLISH_PREFIX + rid, "commit": sha, "baseCommit": parent}}
+        records = {remote.response_path(rid): json.dumps(receipt).encode(),
+                   f"publications/{sid}": rid.encode(), stage: raw,
+                   remote.response_path(sid): json.dumps({
+                       "requestId": sid, "operation": "submit.result", "status": "OK",
+                       "result": {"resultFile": "result.json"}, "files": [binding(stage, raw)]}).encode()}
+        store = mock.Mock()
+        store.tip = sha
+        store.names.side_effect = lambda name: {sid} if name == "submissions" else {
+            path.split("/")[1] for path in records if path.startswith("publications/")}
+        store.read.side_effect = records.get
+        message = (f"{sha}\n{parent}\n{tree}\nTitle\n\n"
+                   f"Published by the remote factory executor for request {rid}.\nSubmissions: {sid}\n").encode()
+
+        def run(commit_metadata=message, payload=b'{ "items" : [] }'):
+            def read(_store, *args):
+                if args == ("show", "-s", "--format=%H%n%P%n%T%n%B", sha):
+                    return commit_metadata
+                if args == ("show", f"{tree}:{target}"):
+                    return payload
+                return None
+            with mock.patch.object(health, "exact_git_read", side_effect=read):
+                report = health.reconcile(store, {rid: "d" * 40}, [], True, "example/flie")
+            return report["publications"][0]
+
+        complete = run()
+        self.assertEqual(complete["submissionInventory"]["status"], "VERIFIED_RECONSTRUCTED")
+        self.assertEqual(complete["submissionRequestIds"], [sid])
+        self.assertEqual(complete["state"], "PREPARED_WITHOUT_PR")
+        self.assertEqual(complete["submissionInventory"]["preparedTree"], tree)
+        # A synchronized live head never substitutes for the original tree.
+        self.assertEqual(run(commit_metadata=None)["submissionInventory"]["status"], "PARTIAL")
+        self.assertEqual(run(payload=None)["submissionInventory"]["status"], "PARTIAL")
+        self.assertEqual(run(payload=b'{"items": [1]}')["submissionInventory"]["status"], "CONTRADICTORY")
+        wrong = message.replace(f"Submissions: {sid}".encode(), f"Submissions: {extra}".encode())
+        self.assertEqual(run(commit_metadata=wrong)["submissionInventory"]["status"], "CONTRADICTORY")
+        del records[f"publications/{sid}"]
+        missing = run()
+        self.assertEqual(missing["submissionInventory"]["status"], "PARTIAL")
+        self.assertIsNone(missing["submissionRequestIds"])
+        self.assertEqual(missing["state"], "PREPARE_SUBMISSION_INVENTORY_UNKNOWN")
+        records[f"publications/{sid}"] = rid.encode()
+        records[f"publications/{extra}"] = rid.encode()
+        self.assertEqual(run()["submissionInventory"]["status"], "CONTRADICTORY")
+        del records[f"publications/{extra}"]
+        receipt["result"]["submissionRequestIds"] = []
+        records[remote.response_path(rid)] = json.dumps(receipt).encode()
+        self.assertEqual(run()["submissionInventory"]["status"], "CONTRADICTORY")
+        del receipt["result"]["submissionRequestIds"]
+        del receipt["files"]
+        records[remote.response_path(rid)] = json.dumps(receipt).encode()
+        self.assertEqual(run()["submissionInventory"]["status"], "PARTIAL")
+
     def test_open_pr_head_mismatch_is_not_successful_reconciliation(self):
         spec = importlib.util.spec_from_file_location(
             "publication_health", HERE / "legal-factory-publication-health.py")
@@ -3806,6 +3876,95 @@ class RemoteRepairTests(unittest.TestCase):
         write_json(self.root / self.reference, dict(self.review, notes="changed"))
         with self.assertRaises(remote.Refusal):
             self.verify_publication()
+
+    def test_repair_staging_and_authenticated_coverage(self):
+        from legalfactory import evidence_binding_repair as repair, repair_publication
+        verification, proposal_request, stage, pubid = [f"fr-{uuid.uuid4()}" for _ in range(4)]
+        _, _, binding = self.verify_publication()
+        proposal = {"schemaVersion": repair.VERSION, "assessmentId": "qa-" + "a" * 64,
+                    "propositionId": pid(1), "propositionDigest": "b" * 64,
+                    "technicalDefects": ["MISSING"], "evidenceBlockers": []}
+        receipt = {"schemaVersion": repair.VERSION, "proposalId": repair.proposal_id(proposal),
+                   "proposal": proposal, "verificationResultReference": self.reference,
+                   "verificationResultSha256": queue.sha(self.review),
+                   "verificationReviewerSession": SESSION_B, "verificationCompletedAt": self.review["completedAt"],
+                   "status": "INDEPENDENT_EQUIVALENCE_ATTESTED", "assessmentReuseAuthorized": False,
+                   "findingClosureAuthorized": False}
+        ident = "er-" + queue.sha(receipt)
+        receipt["repairId"] = ident
+        raw = remote.dumps(receipt)
+        path = remote.response_file(verification, "repair-receipt.json")
+        self.store[path] = raw
+        self.responses[verification] = {
+            "requestId": verification, "operation": "repair.verify", "status": "OK", "sessionId": SESSION_B,
+            "result": {"repairId": ident, "proposalId": receipt["proposalId"], "assessmentId": proposal["assessmentId"],
+                       "publicationBinding": binding, "proposalRequestId": proposal_request,
+                       "assessmentReuseAuthorized": False, "findingClosureAuthorized": False},
+            "files": [{"path": path, "sha256": remote.sha256(raw), "bytes": len(raw)}]}
+        self.ex.store.exists.side_effect = lambda name: name in self.store
+        params = {"verificationRequestId": verification}
+        request = {"sessionId": SESSION_B, "requestId": stage}
+        with mock.patch.object(remote, "check_repair_records") as recheck:
+            with self.assertRaises(remote.Refusal):
+                remote.op_submit_repair(self.ex, dict(request, sessionId=SESSION_A), params)
+            meta, files = remote.op_submit_repair(self.ex, request, params)
+            recheck.assert_called_once()
+            self.assertEqual(meta["repairs"], [ident])
+            self.store.update({name.lstrip("/"): blob for name, blob in files.items()})
+            staged = f"submissions/{stage}/repair/{ident}.json"
+            self.responses[stage] = {
+                "requestId": stage, "operation": "submit.repair", "status": "OK", "sessionId": SESSION_B,
+                "result": meta, "files": [{"path": staged, "sha256": remote.sha256(self.store[staged]),
+                                           "bytes": len(self.store[staged])}]}
+            with self.assertRaises(remote.Refusal):
+                remote.op_submit_repair(self.ex, request, params)
+            self.assertEqual(remote.accepted_repair(self.ex, stage, ident), self.store[staged])
+            record = json.loads(self.store[staged])
+            rel = repair_publication.path_for(record)
+            write_json(self.root / rel, record)
+            self.assertFalse(remote.authenticated_repair(self.ex, self.root / rel, record))
+            self.store[f"publications/{stage}"] = pubid.encode()
+            self.responses[pubid] = {"operation": "publish.prepare", "status": "OK",
+                "result": {"submissionRequestIds": [stage], "changedFiles": [rel], "checks": [{"exitCode": 0}]}}
+            self.assertTrue(remote.authenticated_repair(self.ex, self.root / rel, record))
+            summary, _ = remote.op_repair_report(self.ex, {}, {"freshnessLimit": 0})
+            self.assertEqual(summary["counts"]["authenticatedRepairRecords"], 1)
+            self.assertEqual(summary["counts"]["authenticatedCurrentRepairRecords"], 0)
+            summary, _ = remote.op_repair_report(self.ex, {}, {})
+            self.assertEqual(summary["counts"]["affectedCurrentAssessments"], 1)
+            self.assertEqual(summary["counts"]["restorationAuthorizedByRepairs"], 0)
+            self.store[staged] = b"{}"
+            self.assertFalse(remote.authenticated_repair(self.ex, self.root / rel, record))
+
+    def test_repair_publication_refuses_unknown_and_modified_paths(self):
+        from legalfactory import repair_publication
+        rid, pubid = [f"fr-{uuid.uuid4()}" for _ in range(2)]
+        ident = "er-" + "a" * 64
+        rel = f"{repair_publication.DIRECTORY}/{ident}.json"
+        self.responses[rid] = {"operation": "submit.repair", "status": "OK",
+                               "result": {"repairs": [ident]}}
+        self.responses[pubid] = {"operation": "publish.prepare", "status": "OK",
+                                 "result": {"submissionRequestIds": [rid]}}
+        self.store[f"publications/{rid}"] = pubid.encode()
+        blob = remote.dumps({"synthetic": "receipt"})
+        with mock.patch.object(remote, "accepted_repair", return_value=blob), \
+                mock.patch.object(remote, "check_repair_records") as recheck:
+            with self.assertRaises(remote.Refusal):
+                remote.check_repair_publication(self.ex, self.root, [rel], pubid)
+            write_json(self.root / rel, {"synthetic": "receipt"})
+            with self.assertRaises(remote.Refusal):
+                remote.check_repair_publication(self.ex, self.root, [rel + ".bad"], pubid)
+            remote.check_repair_publication(self.ex, self.root, [rel], pubid)
+            recheck.assert_called_once()
+            recheck.reset_mock()
+            remote.check_repair_publication(self.ex, self.root, [], pubid)
+            recheck.assert_not_called()
+            write_json(self.root / rel, {"synthetic": "modified"})
+            with self.assertRaises(remote.Refusal):
+                remote.check_repair_publication(self.ex, self.root, [rel], pubid)
+        self.assertTrue(remote.publishable(rel))
+        self.assertFalse(remote.publishable(rel + ".bad"))
+        self.assertIn("submit.repair", remote.SERIALIZED)
 
     def test_prepare_mixed_batch_accounts_for_every_assessment(self):
         from legalfactory import evidence_binding_repair as repair
