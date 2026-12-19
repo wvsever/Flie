@@ -110,6 +110,7 @@ jobs:
         run: |
           python3 scripts/test-legal-rejection-inventory.py
           python3 scripts/test-legal-quality.py
+          python3 scripts/test-legal-lr7-temporal-impact.py
           python3 scripts/test-legal-lr7-source-blockers.py
           python3 scripts/test-legal-source-coverage.py
           python3 scripts/test-legal-retrieval.py
@@ -190,6 +191,30 @@ jobs:
           git diff --exit-code
           sed '/^## Every rejected ID/,$d' "$RUNNER_TEMP/lr7-a/rejection-inventory.md" >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/lr7-b/quality-baseline.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Analyze temporal dependency impact
+        if: steps.scope.outputs.reconcile == 'true'
+        env:
+          REPEAT: ${{ steps.scope.outputs.repeat }}
+          PYTHONPATH: scripts
+        run: |
+          set -euo pipefail
+          python3 -m legalfactory.temporal_impact --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --output "$RUNNER_TEMP/temporal-impact"
+          if [ "$REPEAT" = true ]; then
+            python3 -m legalfactory.temporal_impact --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --output "$RUNNER_TEMP/temporal-impact-repeat"
+            diff -r "$RUNNER_TEMP/temporal-impact" "$RUNNER_TEMP/temporal-impact-repeat"
+          fi
+          git diff --exit-code
+          cat "$RUNNER_TEMP/temporal-impact/temporal-impact.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/temporal-impact/temporal-impact.md"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.scope.outputs.reconcile == 'true'
+        with:
+          name: lr7-temporal-impact
+          path: ${{ runner.temp }}/temporal-impact/
+          retention-days: 30
+          if-no-files-found: error
 
       - name: Reconcile LR7-C and route LR7-D in parallel
         if: steps.scope.outputs.reconcile == 'true'
