@@ -3655,6 +3655,25 @@ class RemoteRepairTests(unittest.TestCase):
         with self.assertRaises(remote.Refusal):
             self.verify_publication()
 
+    def test_prepare_mixed_batch_accounts_for_every_assessment(self):
+        from legalfactory import evidence_binding_repair as repair
+        valid, missing, blocked = ("qa-" + ch * 64 for ch in ("a", "b", "c"))
+        candidate = {"propositionId": pid(1), "technicalDefects": ["MISSING"], "evidenceBlockers": []}
+        needs_review = {"propositionId": pid(2), "technicalDefects": [], "evidenceBlockers": ["UNREAD"]}
+        def load(ex, ids, *, errors):
+            errors[missing] = {"code": "ASSESSMENT_NOT_FOUND", "message": "missing"}
+            return {valid: (1,), blocked: (2,)}
+        with mock.patch.object(remote, "repair_inputs", side_effect=load), \
+                mock.patch.object(repair, "prepare", side_effect=[candidate, needs_review]):
+            response, files = remote.op_repair_prepare(self.ex, {}, {"assessmentIds": [blocked, missing, valid]})
+        self.assertEqual(response["requestedAssessments"], 3)
+        self.assertEqual(response["counts"], {"TECHNICAL_CANDIDATE": 1, "REASSESSMENT_REQUIRED": 1,
+                                             "NO_REPAIR_NEEDED": 0, "INVALID_ASSESSMENT": 1})
+        self.assertEqual([row["assessmentId"] for row in response["items"]], [valid, missing, blocked])
+        self.assertEqual(response["items"][1]["code"], "ASSESSMENT_NOT_FOUND")
+        self.assertEqual(json.loads(files["repair-proposals.json"]), {valid: candidate, blocked: needs_review})
+        self.assertFalse(response["semanticApproval"])
+
     def test_prepare_diagnostics_do_not_approve(self):
         from legalfactory import evidence_binding_repair as repair
         ident = "qa-" + "a" * 64

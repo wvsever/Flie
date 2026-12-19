@@ -2164,10 +2164,10 @@ REPAIR_ASSESSMENT = pattern(re.compile(r"qa-[a-f0-9]{64}\Z"), "quality assessmen
 REPAIR_REQUEST = pattern(REQUEST_ID, "Factory request ID")
 
 
-def repair_inputs(ex, ids):
+def repair_inputs(ex, ids, *, errors=None):
     from . import evidence_binding_repair as repair
     try:
-        return repair.load_inputs_many(ex.root, ids, snap=ex.snapshot(False))
+        return repair.load_inputs_many(ex.root, ids, snap=ex.snapshot(False), errors=errors)
     except (ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
         raise Refusal("INVALID", "REPAIR_INPUT_INVALID", str(error)[:1500]) from None
 
@@ -2176,12 +2176,16 @@ def op_repair_prepare(ex, request, given):
     """Read-only diagnostic proposals; a candidate is never an approval."""
     from . import evidence_binding_repair as repair
     p = params(given, required={"assessmentIds": TEMPORAL_ASSESSMENT_IDS})
-    proposals, rows = {}, []
-    for ident, inputs in repair_inputs(ex, p["assessmentIds"]).items():
+    proposals, rows, errors = {}, [], {}
+    loaded = repair_inputs(ex, p["assessmentIds"], errors=errors)
+    for ident, diagnostic in sorted(errors.items()):
+        rows.append({"assessmentId": ident, "status": "INVALID_ASSESSMENT", **diagnostic})
+    for ident, inputs in loaded.items():
         try:
             proposal = repair.prepare(*inputs)
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
-            rows.append({"assessmentId": ident, "status": "INVALID_ASSESSMENT", "message": str(error)[:1500]})
+            rows.append({"assessmentId": ident, "status": "INVALID_ASSESSMENT",
+                         "code": "ASSESSMENT_INVALID", "message": str(error)[:1500]})
             continue
         proposals[ident] = proposal
         status = ("REASSESSMENT_REQUIRED" if proposal["evidenceBlockers"] else
@@ -2189,7 +2193,10 @@ def op_repair_prepare(ex, request, given):
         rows.append({"assessmentId": ident, "propositionId": proposal["propositionId"],
                      "proposalId": repair.proposal_id(proposal), "status": status,
                      "technicalDefects": proposal["technicalDefects"], "evidenceBlockers": proposal["evidenceBlockers"]})
-    return ({"baseCommit": ex.head(), "items": rows, "semanticApproval": False},
+    counts = {status: sum(row["status"] == status for row in rows) for status in (
+        "TECHNICAL_CANDIDATE", "REASSESSMENT_REQUIRED", "NO_REPAIR_NEEDED", "INVALID_ASSESSMENT")}
+    return ({"baseCommit": ex.head(), "items": sorted(rows, key=lambda row: row["assessmentId"]),
+             "requestedAssessments": len(p["assessmentIds"]), "counts": counts, "semanticApproval": False},
             {"repair-proposals.json": dumps(proposals)})
 
 

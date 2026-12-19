@@ -211,8 +211,12 @@ def verify(proposal, assessment, indexed, raw, digests, registry, snapshots, pol
     return {**receipt, "repairId": "er-" + queue.sha(receipt)}
 
 
-def load_inputs_many(root, assessment_ids, *, snap=None):
-    """Reuse the pinned corpus, result inventory and passage scan for a bounded batch."""
+def load_inputs_many(root, assessment_ids, *, snap=None, errors=None):
+    """Share pinned inputs; optionally isolate malformed historical assessment records.
+
+    Without an error collector this remains strict (CLI and receipt verification).
+    Shared registry, policy, corpus or passage-index failures always propagate.
+    """
     require(1 <= len(assessment_ids) <= 10 and len(set(assessment_ids)) == len(assessment_ids),
             "select one to ten distinct assessment IDs")
     schema, _ = quality.load_contract(root)
@@ -239,13 +243,21 @@ def load_inputs_many(root, assessment_ids, *, snap=None):
             if canonical:
                 extra.add(canonical)
             deps = quality.dependencies(raw, digests, pid, extra, incoming=incoming)
-            snapshots.update({p["passageId"]: None for p in item.get("passages", [])})
-            snapshots.update({e["passageId"]: None for ident in {pid, *deps}
-                              for e in raw.get(ident, {}).get("evidence", []) if e.get("passageId")})
+            # Do not let a failed assessment contaminate the shared passage selection.
+            selected = {p["passageId"]: None for p in item.get("passages", [])}
+            selected.update({e["passageId"]: None for ident in {pid, *deps}
+                             for e in raw.get(ident, {}).get("evidence", []) if e.get("passageId")})
+            snapshots.update(selected)
             assessments[assessment_id] = assessment
         except (ValueError, KeyError, TypeError, FileNotFoundError) as error:
-            raise ValueError(f"{assessment_id}: {error}") from None
-    quality.index_passages(root, snapshots)
+            if errors is None:
+                raise ValueError(f"{assessment_id}: {error}") from None
+            errors[assessment_id] = {
+                "code": "ASSESSMENT_NOT_FOUND" if isinstance(error, FileNotFoundError) else "ASSESSMENT_INVALID",
+                "message": str(error)[:1500],
+            }
+    if assessments:
+        quality.index_passages(root, snapshots)
     return {ident: (assessment, indexed, raw, digests, snap["sources"], snapshots, policies)
             for ident, assessment in assessments.items()}
 
