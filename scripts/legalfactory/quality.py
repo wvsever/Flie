@@ -809,15 +809,16 @@ class AssessmentValidationCache:
 class AssessmentValidationInputs:
     """Exact inputs of the structural validator, scoped to one projection.
 
-    Registry and passage map fingerprints conservatively cover the entire index.
-    Result references and reviewer-writer membership are bound individually so
-    unrelated new reviews do not invalidate otherwise equivalent receipts.
+    Bind only the source rows and passage mappings reachable from the reviewed
+    item, dependency closure and assessment. Unrelated source or result additions
+    do not invalidate an otherwise equivalent receipt.
     """
 
     def __init__(self, schema, domains, raw, digests, registry, indexed, policies, passages, incoming):
         self.raw, self.digests, self.indexed, self.incoming = raw, digests, indexed, incoming
-        self.contract = queue.sha([schema, domains, policies, registry, passages])
-        self.records, self.results = {}, {}
+        self.contract = queue.sha([schema, domains, policies])
+        self.registry, self.passages = registry, passages
+        self.records, self.results, self.sources = {}, {}, {}
 
     def record(self, pid):
         if pid not in self.records:
@@ -828,6 +829,11 @@ class AssessmentValidationInputs:
         if ref not in self.results:
             self.results[ref] = queue.sha(self.indexed[ref])
         return self.results[ref]
+
+    def source(self, sid):
+        if sid not in self.sources:
+            self.sources[sid] = queue.sha(self.registry[sid]) if sid in self.registry else None
+        return self.sources[sid]
 
     def key(self, a, writers):
         try:
@@ -846,10 +852,20 @@ class AssessmentValidationInputs:
             for link in a.get("findingResolutions", []):
                 references.update((link["originResultReference"], link["improvementResultReference"]))
             references.update(link["resultReference"] for link in a.get("sourceRechecks", []))
+            # Every passage used by validate_assessment or a linked finding/recheck
+            # is read by this item. Include blocked passages and missing mappings too.
+            passage_ids = {p["passageId"] for p in item["passages"]}
+            passage_bindings = {p: self.passages.get(p) for p in sorted(passage_ids)}
+            source_ids = set(a["sourceDigests"])
+            source_ids.update(s["sourceId"] for s in result.get("sourceSnapshot", []))
+            source_ids.update(s for s in passage_bindings.values() if s is not None)
+            for ident in {pid, *expected}:
+                source_ids.update(e["sourceId"] for e in self.raw[ident].get("evidence", []))
             return queue.sha({"assessment": assessment_id(a), "contract": self.contract,
                               "records": {i: self.record(i) for i in sorted({pid, *expected})},
                               "dependencies": expected, "results": {r: self.result(r) for r in sorted(references)},
-                              "writers": sorted(writers)})
+                              "sources": {s: self.source(s) for s in sorted(source_ids)},
+                              "passages": passage_bindings, "writers": sorted(writers)})
         except (ValueError, KeyError, TypeError, AttributeError, protocol.ProtocolError):
             return None
 
@@ -933,8 +949,8 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
                 if temporal is None:
                     temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
                                                  interval_cache, snapshot_passages)
-                if key is not None:
-                    if not reasons and temporal["status"] == "VALID" and not temporal["reasons"]:
+                if assessment_cache is not None:
+                    if key is not None and not reasons and temporal["status"] == "VALID" and not temporal["reasons"]:
                         assessment_cache.remember(path.stem, key)
                     else:
                         assessment_cache.passes.pop(path.stem, None)

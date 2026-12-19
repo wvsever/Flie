@@ -275,6 +275,23 @@ class Remote(unittest.TestCase):
         self.assertIn("retrieval.query", remote.READ_ONLY)
         self.assertIn("quality.report", remote.READ_ONLY)
 
+    def test_diagnostics_share_only_executor_local_assessment_receipts(self):
+        report = {"summary": {"propositions": 3}, "invalidAssessments": [], "baseCommit": "a" * 40,
+                  "evidenceValidationPerformed": False, "asOf": AS_OF}
+        from legalfactory import sourcecoverage
+        coverage = {"baseCommit": "a" * 40, "metrics": {}, "confirmedCompleteness": False}
+        with mock.patch.object(quality, "build", return_value=report) as build, \
+                mock.patch.object(quality, "markdown", return_value="# report\n"), \
+                mock.patch.object(sourcecoverage, "build", return_value=coverage), \
+                mock.patch.object(sourcecoverage, "files", return_value={}):
+            remote.op_quality_report(self.ex, {}, {"asOf": AS_OF, "validateEvidence": False})
+            first = build.call_args.kwargs["assessment_cache"]
+            remote.op_source_coverage(self.ex, {}, {"asOf": AS_OF, "validateEvidence": False})
+            self.assertIs(build.call_args.kwargs["assessment_cache"], first)
+            other = types.SimpleNamespace(root=self.ex.root)
+            remote.op_quality_report(other, {}, {"asOf": AS_OF, "validateEvidence": False})
+            self.assertIsNot(build.call_args.kwargs["assessment_cache"], first)
+
     def test_quality_report(self):
         report = {"summary": {"propositions": 3, "dimensions": {}}, "invalidAssessments": [], "baseCommit": "a" * 40,
                   "evidenceValidationPerformed": False, "asOf": AS_OF}

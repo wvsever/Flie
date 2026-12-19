@@ -695,6 +695,38 @@ class QualityTests(unittest.TestCase):
         self.assertIsNone(key())  # newly reachable, missing dependency
         self.assertIsNone(key(None))  # unknown writer membership cannot authorize reuse
 
+    def test_incremental_source_and_passage_invalidation_is_selective(self):
+        passage = "p-" + "0" * 24
+        self.result["items"][0]["passages"] = [{"passageId": passage, "outcome": "CONTEXT_ONLY"}]
+        passages = {passage: "s"}
+
+        def key():
+            return q.AssessmentValidationInputs(
+                self.schema, self.domains, self.raw, self.digests, self.registry,
+                {REF: self.result}, self.policies, passages, q.dependency_incoming(self.raw)
+            ).key(self.a, set())
+
+        baseline = key()
+        self.assertIsNotNone(baseline)
+        self.registry["unrelated"] = {"sha256": OTHER}
+        passages["p-" + "1" * 24] = "unrelated"
+        self.assertEqual(key(), baseline)
+        self.registry["s"]["status"] = "CHANGED"
+        self.assertNotEqual(key(), baseline)
+        del self.registry["s"]["status"]
+        self.assertEqual(key(), baseline)
+        passages[passage] = "unrelated"
+        self.assertNotEqual(key(), baseline)
+        del passages[passage]
+        self.assertNotEqual(key(), baseline)
+        passages[passage] = "s"
+        self.assertEqual(key(), baseline)
+        self.raw[DEP]["evidence"] = [{"id": "e1", "sourceId": "unrelated", "sourceSha256": OTHER}]
+        dependent = key()
+        self.assertNotEqual(dependent, baseline)
+        self.registry["unrelated"]["sha256"] = SHA
+        self.assertNotEqual(key(), dependent)
+
     def test_schema_enums_match_runtime(self):
         for k, values in q.DIMENSIONS.items():
             self.assertEqual(values,self.schema["properties"]["dimensions"]["properties"][k]["properties"]["value"]["enum"])

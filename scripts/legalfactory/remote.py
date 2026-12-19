@@ -684,7 +684,7 @@ def op_packages_find(ex, request, given):
         from . import quality
         now = ex.now()
         report = quality.build(ex.root, now.date().isoformat(), ex.ledger(request).load(), now.isoformat(),
-                               evidence_cache=_quality_cache(ex))
+                               evidence_cache=_quality_cache(ex), assessment_cache=_assessment_cache(ex))
         if report["invalidAssessments"] or report["invalidResults"]:
             raise Refusal("FAILED", "ADVERSARIAL_DISCOVERY_REFUSED", "invalid published assessments or results")
         rows = [row for row in report["adversarialDiscovery"] if row["propositionId"] in wanted]
@@ -2518,13 +2518,18 @@ def _quality_cache(ex):
     return path
 
 
+def _assessment_cache(ex):
+    from . import quality
+    if getattr(ex, "_assessment_validation_cache", None) is None:
+        ex._assessment_validation_cache = quality.AssessmentValidationCache()
+    return ex._assessment_validation_cache
+
+
 def op_quality_report(ex, request, given):
     p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
     from . import quality, rejection_inventory
-    if ex._assessment_validation_cache is None:
-        ex._assessment_validation_cache = quality.AssessmentValidationCache()
     report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None,
-                           assessment_cache=ex._assessment_validation_cache)
+                           assessment_cache=_assessment_cache(ex))
     files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
              "quality-baseline.md": quality.markdown(report).encode()}
     return {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
@@ -2536,7 +2541,8 @@ def op_source_coverage(ex, request, given):
     p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
     from . import quality, sourcecoverage
     cache = _quality_cache(ex)
-    projection = quality.build(ex.root, p["asOf"], evidence_cache=cache if p.get("validateEvidence", True) else None)
+    projection = quality.build(ex.root, p["asOf"], evidence_cache=cache if p.get("validateEvidence", True) else None,
+                               assessment_cache=_assessment_cache(ex))
     report = sourcecoverage.build(ex.root, projection, cache_dir=ex.root / ".cache" / "legal-quality" / "source-coverage")
     return {"baseCommit": report["baseCommit"], "metrics": report["metrics"],
             "confirmedCompleteness": report["confirmedCompleteness"]}, sourcecoverage.files(report)
