@@ -591,6 +591,45 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("--lane serialized", json.dumps(serialized))
         self.assertIn("sweep --first", json.dumps(serialized))
 
+    def test_publication_dispatch_does_not_enter_claim_writer(self):
+        wf = self.load("legal-factory-requests.yml")
+        triggers = wf.get("on", wf.get(True))
+        mode = triggers["workflow_dispatch"]["inputs"]["mode"]
+        self.assertEqual(mode["default"], "recovery")
+        self.assertEqual(mode["options"], ["recovery", "serialized", "publication"])
+        jobs = wf["jobs"]
+        self.assertEqual(jobs["route"]["if"], "github.event_name == 'push' && github.event.deleted != true")
+        self.assertIn("github.event_name != 'workflow_dispatch' || inputs.mode != 'publication'",
+                      jobs["execute"]["if"])
+        self.assertEqual(jobs["publish"]["needs"], ["route", "execute"])
+        self.assertIn("always() && !cancelled()", jobs["publish"]["if"])
+        self.assertIn("github.event_name != 'push'", jobs["publish"]["if"])
+        answer = next(step for step in jobs["publish"]["steps"] if step.get("name") == "Answer requests")
+        self.assertIn('[ "$MODE" = serialized ] || [ "$MODE" = publication ]', answer["run"])
+        self.assertIn("--first legal-factory/requests/flie-merge-queue --drain-passes 3", answer["run"])
+        self.assertEqual(jobs["publish"]["concurrency"]["group"], "legal-factory-publications")
+        self.assertFalse(jobs["publish"]["concurrency"]["cancel-in-progress"])
+
+    def test_lease_fast_path_and_reporting_do_not_hold_unnecessary_setup(self):
+        jobs = self.load("legal-factory-requests.yml")["jobs"]
+        writer = jobs["execute"]
+        steps = writer["steps"]
+        fast = next(step for step in steps if step.get("id") == "lease_fast")
+        self.assertIn("--lease-only", fast["run"])
+        self.assertIn("steps.pending.outputs.lease_candidate == '1'", fast["if"])
+        for name in ("Materialize the pinned corpus for state-changing work",
+                     "Ensure PDF text extractor is available", "Answer requests"):
+            step = next(s for s in steps if s.get("name") == name)
+            self.assertLess(steps.index(fast), steps.index(step))
+            self.assertIn("steps.lease_fast.outputs.full_setup_required != '0'", step["if"])
+        self.assertNotIn("Report durable request health", [step.get("name") for step in steps])
+        report = jobs["report"]
+        self.assertEqual(report["needs"], "execute")
+        self.assertEqual(report["permissions"], {"contents": "read"})
+        self.assertNotEqual(report["concurrency"]["group"], writer["concurrency"]["group"])
+        self.assertNotIn("report", jobs["publish"]["needs"])
+        self.assertEqual(report["steps"][0]["with"]["sparse-checkout"], "scripts")
+
     def test_lr7_pipeline_is_one_workflow(self):
         names = {p.name for p in (HERE.parent / ".github/workflows").glob("*.yml")}
         self.assertNotIn("legal-lr7-d.yml", names)
