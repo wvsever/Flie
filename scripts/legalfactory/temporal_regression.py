@@ -28,7 +28,8 @@ METADATA = frozenset({
     "TEMPORAL_EVIDENCE_UNVERIFIED", "TEMPORAL_SOURCE_CONFLICT",
     "TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT", "MISSING_TEMPORAL_METADATA",
 })
-CORPUS_PATHS = ("docs", "legal-sources", "contracts")
+CORPUS_PATHS = ("docs/legal-knowledge", "legal-sources", "contracts",
+                "docs/legal-sources.md", ":(glob)docs/regulations*.md")
 ENGINE_PATHS = ("scripts",)
 
 
@@ -66,7 +67,15 @@ def manifest(root, paths):
         mode, kind, oid = metadata.decode().split()
         if kind != "blob" or mode not in ("100644", "100755"):
             raise ValueError("unsupported corpus or engine tree entry")
-        entries[name.decode("utf-8")] = mode + ":" + oid
+        relative = name.decode("utf-8")
+        path = root / relative
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"missing or unsupported checkout input: {relative}")
+        # Bind both the committed identity and the actual bytes read by the
+        # engine, including differences caused by checkout filters.
+        with path.open("rb") as stream:
+            worktree_digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        entries[relative] = mode + ":" + oid + ":" + worktree_digest
     if not entries:
         raise ValueError("empty input manifest")
     return entries
@@ -222,6 +231,15 @@ def compare(before, after, mass_count=10, mass_fraction=0.2):
         for x in changes)
     fraction = unexplained / len(baseline) if baseline else None
     bp, tp = propositions(before, baseline), propositions(after, target)
+    shared = old.keys() & new.keys()
+    reason_changes = []
+    for ident in sorted(shared):
+        previous, current = set(old[ident]["reasons"]), set(new[ident]["reasons"])
+        binding_changed = old[ident]["bindingDigest"] != new[ident]["bindingDigest"]
+        if previous != current or binding_changed:
+            reason_changes.append({"assessmentId": ident, "added": sorted(current - previous),
+                                   "removed": sorted(previous - current),
+                                   "bindingChanged": binding_changed})
     return {
         "before": before["snapshotDigest"], "after": after["snapshotDigest"],
         "beforeAsOf": before["asOf"], "afterAsOf": after["asOf"],
@@ -237,6 +255,13 @@ def compare(before, after, mass_count=10, mass_fraction=0.2):
         "retainedPropositions": len(bp & tp), "lostPropositions": len(bp - tp),
         "newlyCurrentPropositions": len(tp - bp),
         "lossCategories": counts, "lossDetails": changes,
+        "newAssessmentIds": sorted(new.keys() - old.keys()),
+        "missingAssessmentIds": sorted(old.keys() - new.keys()),
+        "reasonTransitions": reason_changes,
+        "newEvidenceDriftAssessmentIds": [x["assessmentId"] for x in reason_changes
+                                          if x["bindingChanged"] or set(x["added"]) & DRIFT],
+        "newMissingMetadataAssessmentIds": [x["assessmentId"] for x in reason_changes
+                                             if set(x["added"]) & METADATA],
         "unexplainedOrUnverifiedLosses": unexplained, "lossFraction": fraction,
         "massInvalidation": ("NOT_COMPARABLE" if not comparable else
                              "NO_BASELINE" if fraction is None else
