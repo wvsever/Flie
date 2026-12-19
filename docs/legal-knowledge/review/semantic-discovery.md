@@ -99,3 +99,17 @@ This is a historical measured baseline, not a current corpus count.
   and signal. Output hashes are streamed in bounded memory.
 - Version 1.1 remains a deterministic triage algorithm, not a legal
   classifier. Compare only equivalent metrics across version boundaries.
+
+### Version 1.1.1 corpus execution correction
+
+The v1.1 synthetic suite passed (20 tests), but full-corpus Actions run
+50488321885 failed because priority is a schema 1.2.0 object, not a string.
+Use the existing Factory `priority_of` resolver (explicit level or derived
+register priority) for both review routing and manifest evidence. Add realistic
+schema-shaped and legacy register-linked fixtures. The gate priority is
+unchanged. Suppress near-duplicate suggestions when any number or negation
+tokens differ, even if the remaining text also changes; keep those signals
+advisory and retain overlap candidates. Cache resolved priority per record,
+use constant-time length-bucket membership, reuse action overlap counts and
+avoid redundant empty fact/passage intersections. These optimizations do not
+alter the candidate inclusion thresholds.

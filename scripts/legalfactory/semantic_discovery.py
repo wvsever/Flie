@@ -17,8 +17,9 @@ import subprocess
 import unicodedata
 
 from . import queue
+from .priority import ORDER, priority_of
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 # Integer arithmetic: Jaccard >= 7/20. Retain negation, numbers and units.
 NUM, DEN = 7, 20
 STOP = frozenset("a an the of to in on by for with and or is are be that this "
@@ -192,7 +193,6 @@ def length_compatible(a, b):
 
 
 NEGATION = frozenset(("not", "never", "no", "niet", "geen", "nooit", "pas", "jamais", "aucun"))
-PRIORITY = {"P0": 0, "P1": 1, "P2": 2, "P3": 3, "UNKNOWN": 4}
 
 
 def action_signals(left, right, a, b):
@@ -216,14 +216,16 @@ def action_signals(left, right, a, b):
         "nearActionText": near,
         "negationContrast": polarity,
         "numberTokenContrast": number_variation,
+        "differentNumberTokens": left_numbers != right_numbers,
+        "differentNegationTokens": left_neg != right_neg,
         "leftOnlyTokens": sorted(a - b),
         "rightOnlyTokens": sorted(b - a),
     }
 
 
 def review_priority(a, b):
-    return min((a.get("priority", "UNKNOWN"), b.get("priority", "UNKNOWN")),
-               key=lambda v: (PRIORITY.get(v, 4), v))
+    """Use the canonical Factory priority resolver, including register fallback."""
+    return min((priority_of(a)[0], priority_of(b)[0]), key=ORDER.index)
 
 
 def file_sha256(path):
@@ -258,11 +260,12 @@ def discover(props, members, emit):
     # Shared passage/fact/conflict channels remain independent.
     postings = [defaultdict(lambda: defaultdict(list)) for _ in range(2)]
     sizes = [sorted({len(features[pid][i]) for pid in ids}) for i in range(2)]
-    allowed_sizes = [{n: tuple(m for m in sizes[i] if length_compatible(n, m))
+    allowed_sizes = [{n: frozenset(m for m in sizes[i] if length_compatible(n, m))
                       for n in sizes[i]} for i in range(2)]
     fact_index = defaultdict(list)
     passage_index = defaultdict(list)
     all_facts = {pid: facts(props[pid]) for pid in ids}
+    priorities = {pid: priority_of(props[pid])[0] for pid in ids}
     passages = {pid: passage_keys(props[pid]) for pid in ids}
     leaves = {pid: direct_claims(props[pid]) for pid in ids}
     linked = defaultdict(set)
@@ -330,13 +333,13 @@ def discover(props, members, emit):
             other = props[previous]
             action_a, combined_a = features[previous]
             action_b, combined_b = features[pid]
-            lexical = lexical_match(action_a, action_b) or lexical_match(combined_a, combined_b)
-            shared_facts = sorted(all_facts[previous] & all_facts[pid])
-            shared_passages = sorted(passages[previous] & passages[pid])
+            overlap, union = similarity(action_a, action_b)
+            lexical = bool(union and DEN * overlap >= NUM * union) or lexical_match(combined_a, combined_b)
+            shared_facts = sorted(all_facts[previous] & all_facts[pid]) if "structuredFact" in channels else []
+            shared_passages = sorted(passages[previous] & passages[pid]) if "sharedPassage" in channels else []
             # Evidence alone is a navigation signal, not proof of overlap.
             # Same-passage pairs with lower but nonzero textual similarity
             # are retained at 1/5 action Jaccard.
-            overlap, union = similarity(action_a, action_b)
             containment = bool(shared_passages and overlap >= 4
                                and 5 * overlap >= 4 * min(len(action_a), len(action_b)))
             passage_match = bool(shared_passages and union and (5 * overlap >= union or containment))
@@ -347,8 +350,8 @@ def discover(props, members, emit):
             differences = [k for k, v in scope.items() if v == "DIFFERENT_RECORDED_VALUE"]
             signals = action_signals(other, prop, action_a, action_b)
             duplicate_review = (signals["exactActionText"] or signals["nearActionText"]) and not (
-                signals["negationContrast"] or signals["numberTokenContrast"])
-            priority = review_priority(other, prop)
+                signals["differentNegationTokens"] or signals["differentNumberTokens"])
+            priority = min((priorities[previous], priorities[pid]), key=ORDER.index)
             conflicts = []
             for fact in sorted(leaves[previous].keys() & leaves[pid].keys()):
                 for i, a, va in leaves[previous][fact]:
@@ -463,10 +466,12 @@ def load(root):
         if file.is_symlink() or file.name != pid + ".json" or pid in props:
             raise ValueError(f"invalid or duplicate proposition path: {path}")
         props[pid] = prop
+        priority, rationale, derived = priority_of(prop)
         members[pid] = {"id": pid, "digest": review.proposition_digest(prop),
                         "fileSha256": hashlib.sha256(raw).hexdigest(),
                         "path": path, "title": prop.get("title"),
-                        "kind": prop.get("kind"), "priority": prop.get("priority", "UNKNOWN"),
+                        "kind": prop.get("kind"), "priority": priority,
+                        "priorityBinding": {"level": priority, "rationale": rationale, "derived": derived},
                         "evidence": evidence(prop)}
     require_clean(root, commit)
     return commit, props, members
