@@ -611,7 +611,9 @@ def op_packages_define(ex, request, given):
     package = {"packageId": pilot.package_id(package_scope, [(m["id"], m["digest"]) for m in members], version),
                "scope": package_scope, "protocolVersion": version, "members": members, "size": len(members),
                "baseCommit": ex.member_base_commit()}
-    return {"package": package}, {"package.json": dumps(package)}
+    from . import quality
+    return {"package": package, "evidenceBindingBlockers": quality.package_binding_blockers(ex.root, members)}, {
+        "package.json": dumps(package)}
 
 
 def research_batch_ids(root, batch, raw):
@@ -851,11 +853,13 @@ def op_claim(ex, request, given):
                 package.get("findingTargets") != improvement.finding_targets(recheck["items"])):
             raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records and finding scope",
                           {"items": recheck["items"]})
+    from . import quality
+    evidence_blockers = quality.package_binding_blockers(ex.root, package["members"])
     base = ex.member_base_commit() if ordinary else ex.snapshot(False)["baseCommit"]
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
     view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
     return {"revision": revision, "fence": led.last_fence, "claim": view,
-            "leaseUsable": view is not None, "replayed": False}, {}
+            "leaseUsable": view is not None, "replayed": False, "evidenceBindingBlockers": evidence_blockers}, {}
 
 
 def op_renew(ex, request, given):
@@ -1756,6 +1760,15 @@ def op_submit_result(ex, request, given):
     if stale:
         raise Refusal("STALE", "DIGEST_CHANGED", f"{len(stale)} record(s) were read at a digest that is not current",
                       {"stale": stale})
+    if result["protocolVersion"] != "1.0.0" or result.get("sourceSnapshot"):
+        from . import quality
+        passages = (ex.assessment_context(snap)[3] if p.get("assessments")
+                    else quality.index_passages(ex.root) if phase in REVIEW_PHASES and
+                    result["protocolVersion"] != "1.0.0" else {})
+        blockers = quality.declared_result_blockers(result, snap["raw"], current, snap["sources"], passages)
+        if blockers:
+            raise Refusal("STALE", "RESULT_EVIDENCE_BINDING_INVALID", "asserted result bindings are not current",
+                          {"blockers": blockers})
     files = {}
     known = results_mod.plain(snap["results"]) + [r for _, r in staged_results]
     if phase in REVIEW_PHASES:
@@ -2100,10 +2113,11 @@ def check_fresh_publication(root, paths, stage):
     """Refuse newly stale sidecars without rejecting unrelated historical evidence gaps."""
     from . import quality
     assessments = [path for path in paths if path.startswith(quality.ASSESSMENTS + "/") and path.endswith(".json")]
-    blockers = quality.fresh_publication_blockers(root, assessments)
+    result_paths = [path for path in paths if path.startswith(queue.RESULTS + "/") and path.endswith(".json")]
+    blockers = quality.fresh_publication_blockers(root, assessments, result_paths)
     if blockers:
         raise Refusal("STALE", "PUBLICATION_EVIDENCE_BINDING_INVALID",
-                      f"{stage}: {len(blockers)} assessment binding blocker(s); nothing was pushed",
+                      f"{stage}: {len(blockers)} evidence binding blocker(s); nothing was pushed",
                       {"stage": stage, "blockers": blockers})
 
 
