@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-97aaa0b0ff8ad0e681c6ae29",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-material-20261219-1756"
+  },
+  "baseCommit": "9c5eeb2fc16835a112bca3ba1969434f16098deb",
+  "startedAt": "2026-12-19T17:03:25Z",
+  "completedAt": "2026-12-19T21:25:29.091Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf"
+    }
+  ],
+  "assigned": ["lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003"],
+  "items": [
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003",
+      "inputSha256": "3bb9a2ef2cfec65fbfe377428aadd3e946d5b58ad37bcd4fde81e62d9f7fddcd",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The original missing Annex 5/1 and Article 1 scope condition has been partly corrected. The applicable annex, permit-date exclusions and Article 2 later-standard equivalence remain unresolved; the proposition is a restricted reference, not a project compliance determination.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Annex 5/1 point 1 and Article 1 support the added condition. Article 2 is reserved in limitations; complete authentic annex scope and project facts remain necessary.",
+          "resolutionEvidence": [
+            "p-6db266901b33ad7e4380dbc3",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The prior omission of performance criteria and conditional pre-1 July 2022 cladding alternative is corrected in the exact reviewed digest.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Point 6.2 requires an eligible large-scale test AND corresponding criteria. Point 6.4 requires pre-1 July 2022 application plus D-s3,d1 for low buildings or B-s3,d1 for medium/high buildings, with at most 5% of visible facade surface exempt. Both are explicitly encoded. This finding-specific semantic conclusion is not verified ledger closure or an overall PASS.",
+          "resolutionEvidence": ["p-f9a8ad2f57d010c53215eb33", "p-4a78e8f2a68352b36815597f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86271f54fa3c25359dce8730",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic complete annexes 2/1, 3/1 and 4/1 and their scope/exclusions; archived text omits images.",
+        "Complete authoritative amendment and applicability chain after the archived consolidation, including applicable referenced technical standards and visual tables/figures."
+      ],
+      "registerLinks": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+      "attestation": {
+        "propositionSha256": "3bb9a2ef2cfec65fbfe377428aadd3e946d5b58ad37bcd4fde81e62d9f7fddcd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted nonblind independent final review of the prior correction, not an unrestricted PASS. No proposition changes, no temporal restoration or formal finding closure asserted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9c5eeb2fc16835a112bca3ba1969434f16098deb",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9c5eeb2fc16835a112bca3ba1969434f16098deb",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.1
+    }
+  ],
+  "notes": "Independent session; original correction retained. All assigned bundle passages and extended legislative context inspected; missing material recorded. Hosted checks only."
+}
