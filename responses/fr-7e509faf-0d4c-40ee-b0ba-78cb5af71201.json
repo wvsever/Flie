@@ -1,0 +1,95 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-19T12:35:51Z",
+  "executorCommit": "4b89d8f3c2379fa9935da9d22e6579fbe86b1717",
+  "requestCommit": "baf4edd92c4d828a25b9448b31efeec92550cf3c",
+  "runAttempt": "1",
+  "runId": "50487941372",
+  "startedAt": "2026-12-19T12:35:22Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 28392,
+   "path": "responses/fr-7e509faf-0d4c-40ee-b0ba-78cb5af71201/plan.json",
+   "sha256": "12f2f8b88d255caa2a8b741f9754601921d467fdaed05d7193f147aad16cb41f"
+  }
+ ],
+ "operation": "remediation.discover",
+ "requestId": "fr-7e509faf-0d4c-40ee-b0ba-78cb5af71201",
+ "requestSha256": "d790404de6b454d1f04fa375acd34f8fe2778f5aa3df5a7ee4d4bd39e90d5fcf",
+ "result": {
+  "affectedPropositions": 11,
+  "allIndexedSources": false,
+  "dispatchablePropositions": 1,
+  "matchedSourceIds": [
+   "various-provisions-act-2007-12-21-i",
+   "withholding-registration-royal-decree-2012-08-03"
+  ],
+  "nonDispatchablePropositions": 10,
+  "recheckPackages": [
+   {
+    "assessmentAsOf": "2026-12-19",
+    "members": [
+     {
+      "digest": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+      "id": "lk-738f76c4-b502-4347-bb4b-97fb92416140"
+     }
+    ],
+    "packageId": "lp-f563cc366471e213f60635b7",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+      "targets": [
+       {
+        "assessmentId": "qa-69bfebd007f445eb5f25bfb6ac05ce5993bb5292d87199d10ed135c23a92fa50",
+        "missingSourceLabels": [
+         "Act 21 December 2007 arts 13-14",
+         "Authentic Act 21 December 2007 NUMAC 2007021149 arts 13-14; old CIR92 arts 402-403; any activation instrument.",
+         "Corpus-wide semantic duplicate review."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-298fff955b4e193ba96d0fe3-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+        "resultSha256": "fb2126de7c3704d20c9b56f71909913ecc5a9852ba0a49ca3fa9b677297f59ac",
+        "sources": [
+         {
+          "indexSha256": "d1b2a1449f6f20ab6cb8444f7e0e55c7a924921261548675bc8ba125813c1d9a",
+          "sourceId": "various-provisions-act-2007-12-21-i",
+          "sourceSha256": "0250112d7a32a86eb42b6c4f1141aa68edeaf4f454c702390f6ca1aea6d5b662"
+         }
+        ]
+       },
+       {
+        "assessmentId": "qa-c6c08a1da245c677bb4dcd6a5a197b04af0f3375b1efc053d7622d240d00549c",
+        "missingSourceLabels": [
+         "Authentic Act 21 December 2007 NUMAC 2007021149 arts 13–14, any activation decree if adopted, and historical CIR92 arts 402–403.",
+         "Authentic official Act 21 December 2007 NUMAC 2007021149 arts 13–14 not retrieved from official endpoint; public Gazette reproduction independently read; actual activation decree if adopted and old CIR92 arts 402–403 not archived.",
+         "Corpus-wide semantic duplicate review.",
+         "Sector-specific statutory scope and product-use review."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-cfa9bda8e0675df2e96ec456-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+        "resultSha256": "cdea894633d6711e2d69ae7beb556ef6d471ca476ac2ef2638b2eb5dadf12023",
+        "sources": [
+         {
+          "indexSha256": "d1b2a1449f6f20ab6cb8444f7e0e55c7a924921261548675bc8ba125813c1d9a",
+          "sourceId": "various-provisions-act-2007-12-21-i",
+          "sourceSha256": "0250112d7a32a86eb42b6c4f1141aa68edeaf4f454c702390f6ca1aea6d5b662"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:4b112e8adce6db625486deb9933e387ba74fbe4cbd33aae42ef2b34c5e08890c"
+   }
+  ],
+  "sourceIds": [
+   "various-provisions-act-2007-12-21-i",
+   "withholding-registration-royal-decree-2012-08-03"
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7d-20261219-1055",
+ "status": "OK"
+}
