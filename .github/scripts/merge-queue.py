@@ -433,7 +433,8 @@ def verified_import_merge_allowed(pr, base):
     try:
         return reviewed_import.verify(pr, base, REPO, api, read_file) is True
     except Exception as error:  # noqa: BLE001 - unavailable or ambiguous evidence never authorizes an App merge
-        notice(f"#{pr['number']}: reviewed-import proof unavailable ({type(error).__name__}); "
+        reason = str(error) if re.fullmatch(r"[A-Z_]{1,80}", str(error)) else type(error).__name__
+        notice(f"#{pr['number']}: reviewed-import proof unavailable ({reason}); "
                "fresh exact preparation or ordinary owner approval required")
         return False
 
@@ -1460,7 +1461,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
             return "retry" if pr["mergeable_state"] == "unknown" else "skip"
     else:
         if not owner_approved(reviews, owner, head):
-            mark(pr, "queue:waiting", "Independent owner approval of this exact head required", enabled)
+            reason = ("Reviewed import not independently bound to this exact head; fresh preparation required"
+                      if reviewed_import_candidate(pr)
+                      else "Independent owner approval of this exact head required")
+            mark(pr, "queue:waiting", reason, enabled)
             return "skip"
         if pr["mergeable_state"] != "clean":
             mark(pr, "queue:waiting", "GitHub protection or review gate not clean", enabled)
