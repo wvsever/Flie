@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import subprocess
 import urllib.request
 
@@ -62,6 +63,169 @@ def pull_inventory(repository, token):
     return pulls, False
 
 
+def inventory_ids(value):
+    if (not isinstance(value, list) or not 1 <= len(value) <= 10
+            or any(not isinstance(s, str) or not remote.REQUEST_ID.fullmatch(s) for s in value)
+            or len(set(value)) != len(value)):
+        return None
+    return sorted(value)
+
+
+def json_object(raw):
+    try:
+        value = json.loads(raw) if raw is not None else None
+        return value if isinstance(value, dict) else None
+    except (ValueError, UnicodeDecodeError):
+        return None
+
+
+def exact_git_read(store, *args):
+    """Read immutable objects only; an unavailable object is not negative evidence."""
+    try:
+        done = subprocess.run(["git", *args], cwd=store.repo, env=git_env(),
+                              capture_output=True, timeout=15, check=False)
+        return done.stdout if done.returncode == 0 else None
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def historical_inventory(store, rid, receipt, submissions, marker_owners):
+    """Reconstruct diagnostic inventory, never authorize publication or legal reuse.
+
+    The legacy executor atomically wrote the response's files manifest and
+    one marker per requested submission. The original prepared commit, not
+    the current (possibly synchronized) branch head, independently records
+    the inventory. Verify retained staging and the exact prepared tree.
+    """
+    result = receipt["result"]
+    candidates = set(s for s, owner in marker_owners.items() if owner == rid)
+    errors = []
+    conflicts = []
+    manifest = receipt.get("files")
+    declared = []
+    owner_bytes = rid.encode("ascii")
+    owner_digest = hashlib.sha256(owner_bytes).hexdigest()
+    if receipt.get("schemaVersion") != "1.0.0" or not isinstance(manifest, list) or not manifest:
+        errors.append("LEGACY_MARKER_MANIFEST_UNAVAILABLE")
+    else:
+        for entry in manifest:
+            path = entry.get("path") if isinstance(entry, dict) else None
+            if (not isinstance(path, str) or not path.startswith("publications/")
+                    or not remote.REQUEST_ID.fullmatch(path[len("publications/"):])
+                    or entry.get("bytes") != len(owner_bytes) or entry.get("sha256") != owner_digest):
+                conflicts.append("INVALID_LEGACY_MARKER_MANIFEST")
+                continue
+            declared.append(path[len("publications/"):])
+        candidates.update(declared)
+        if inventory_ids(declared) is None:
+            conflicts.append("INVALID_LEGACY_MARKER_INVENTORY")
+        if candidates - set(declared):
+            conflicts.append("UNDECLARED_PUBLICATION_MARKER")
+    commit = result.get("commit")
+    metadata = None
+    if isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit):
+        metadata = exact_git_read(store, "show", "-s", "--format=%H%n%P%n%T%n%B", commit)
+    tree = None
+    if metadata is None:
+        errors.append("PREPARED_COMMIT_UNAVAILABLE")
+    else:
+        lines = metadata.decode("utf-8", errors="replace").splitlines()
+        owner_line = f"Published by the remote factory executor for request {rid}."
+        inventory_lines = [line[len("Submissions: "):] for line in lines[3:]
+                           if line.startswith("Submissions: ")]
+        commit_ids = inventory_ids(inventory_lines[0].split(", ")) if len(inventory_lines) == 1 else None
+        if commit_ids:
+            candidates.update(commit_ids)
+        if (len(lines) < 4 or lines[0] != commit or not re.fullmatch(r"[0-9a-f]{40}", lines[1])
+                or not re.fullmatch(r"[0-9a-f]{40}", lines[2])
+                or lines[3:].count(owner_line) != 1 or commit_ids is None
+                or ("baseCommit" in result and result["baseCommit"] != lines[1])):
+            conflicts.append("PREPARED_COMMIT_METADATA_MISMATCH")
+        else:
+            tree = lines[2]
+            if declared and commit_ids != inventory_ids(declared):
+                conflicts.append("PREPARED_COMMIT_INVENTORY_MISMATCH")
+    # The original request is an additional independent witness when retained.
+    execution = receipt.get("execution")
+    request_commit = execution.get("requestCommit") if isinstance(execution, dict) else None
+    if isinstance(request_commit, str) and re.fullmatch(r"[0-9a-f]{40}", request_commit):
+        request_raw = exact_git_read(store, "show", f"{request_commit}:factory-requests/{rid}.json")
+        if request_raw is not None:
+            request = json_object(request_raw)
+            params = request.get("parameters") if request else None
+            request_ids = inventory_ids(params.get("submissionRequestIds")) if isinstance(params, dict) else None
+            if (hashlib.sha256(request_raw).hexdigest() != receipt.get("requestSha256")
+                    or not request or request.get("requestId") != rid
+                    or request.get("operation") != "publish.prepare"
+                    or request.get("sessionId") != receipt.get("sessionId")
+                    or request_ids is None or (declared and request_ids != inventory_ids(declared))):
+                conflicts.append("ORIGINAL_REQUEST_MISMATCH")
+            if request_ids:
+                candidates.update(request_ids)
+    # A missing marker or staged payload is a partial reconstruction, not
+    # authority to synthesize the missing checkpoint.
+    for sid in sorted(candidates):
+        if marker_owners.get(sid) != rid:
+            if sid in marker_owners:
+                conflicts.append(f"FOREIGN_PUBLICATION_MARKER:{sid}")
+            else:
+                errors.append(f"PUBLICATION_MARKER_MISSING:{sid}")
+        if sid not in submissions:
+            errors.append(f"STAGED_SUBMISSION_MISSING:{sid}")
+            continue
+        submitted = json_object(store.read(remote.response_path(sid)))
+        if submitted is None:
+            errors.append(f"SUBMISSION_RECEIPT_UNAVAILABLE:{sid}")
+            continue
+        if submitted.get("requestId") != sid or submitted.get("status") != "OK":
+            conflicts.append(f"SUBMISSION_RECEIPT_MISMATCH:{sid}")
+            continue
+        payload = submitted.get("result")
+        if not isinstance(payload, dict):
+            conflicts.append(f"SUBMISSION_RESULT_INVALID:{sid}")
+            continue
+        operation = submitted.get("operation")
+        if operation == "submit.result":
+            name = payload.get("resultFile")
+            if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_.-]+[.]json", name):
+                conflicts.append(f"SUBMISSION_RESULT_NAME_INVALID:{sid}")
+                continue
+            paths = [(f"submissions/{sid}/result.json", f"docs/legal-knowledge/review/results/{name}")]
+        else:
+            # Older receipts without an explicit inventory are supported for
+            # result submissions only. Other operations remain unresolved.
+            errors.append(f"LEGACY_SUBMISSION_OPERATION_UNSUPPORTED:{sid}")
+            continue
+        files = submitted.get("files")
+        for stage, target in paths:
+            raw = store.read(stage)
+            if raw is None:
+                errors.append(f"STAGED_PAYLOAD_MISSING:{sid}")
+                continue
+            bindings = [entry for entry in files if isinstance(entry, dict) and entry.get("path") == stage] if isinstance(files, list) else []
+            if (len(bindings) != 1 or bindings[0].get("bytes") != len(raw)
+                    or bindings[0].get("sha256") != hashlib.sha256(raw).hexdigest()):
+                conflicts.append(f"STAGED_PAYLOAD_BINDING_MISMATCH:{sid}")
+                continue
+            if tree is None:
+                continue
+            published = exact_git_read(store, "show", f"{tree}:{target}")
+            if published is None:
+                errors.append(f"PREPARED_TREE_PAYLOAD_UNAVAILABLE:{sid}")
+                continue
+            # Historical publication formatted JSON; compare the complete
+            # parsed value, not presentation bytes or a proposition digest.
+            staged_json, published_json = json_object(raw), json_object(published)
+            if (staged_json is None or published_json is None
+                    or json.dumps(staged_json, sort_keys=True) != json.dumps(published_json, sort_keys=True)):
+                conflicts.append(f"PREPARED_TREE_PAYLOAD_MISMATCH:{sid}")
+    status = ("CONTRADICTORY" if conflicts else "PARTIAL" if candidates and errors else
+              "UNRECOVERABLE" if errors or not candidates else "VERIFIED_RECONSTRUCTED")
+    return {"status": status, "source": "LEGACY_MANIFEST_AND_PREPARED_TREE",
+            "candidateSubmissionRequestIds": sorted(candidates),
+            "issues": sorted(set(errors + conflicts)), "preparedTree": tree}
+
+
 def reconcile(store, heads, pulls, pulls_complete, repository, marker_limit=MARKER_SAMPLE_LIMIT):
     submissions = valid_ids(store.names("submissions"))
     markers = valid_ids(store.names("publications"))
@@ -81,7 +245,10 @@ def reconcile(store, heads, pulls, pulls_complete, repository, marker_limit=MARK
     sampled = sorted(markers)[:marker_limit]
     marker_owners = {}
     malformed = []
-    for rid in sampled:
+    # Read every retained marker once so an extra owner marker cannot silently
+    # contradict a reconstructed complete manifest. Sampling still bounds rows
+    # for deleted publication branches.
+    for rid in sorted(markers):
         raw = store.read(f"publications/{rid}")
         try:
             owner = raw.decode("ascii") if raw is not None else ""
@@ -90,9 +257,10 @@ def reconcile(store, heads, pulls, pulls_complete, repository, marker_limit=MARK
         if remote.REQUEST_ID.fullmatch(owner):
             marker_owners[rid] = owner
         else:
-            malformed.append(rid)
+            if rid in sampled:
+                malformed.append(rid)
     rows = []
-    for rid in sorted(set(heads) | set(marker_owners.values())):
+    for rid in sorted(set(heads) | {marker_owners[s] for s in sampled if s in marker_owners}):
         raw = store.read(remote.response_path(rid))
         try:
             receipt = json.loads(raw) if raw is not None else None
@@ -102,14 +270,24 @@ def reconcile(store, heads, pulls, pulls_complete, repository, marker_limit=MARK
         bound = (isinstance(result, dict) and receipt.get("requestId") == rid
                  and receipt.get("operation") == "publish.prepare" and receipt.get("status") == "OK"
                  and result.get("branch") == remote.PUBLISH_PREFIX + rid)
-        declared = result.get("submissionRequestIds") if bound else None
-        if not isinstance(declared, list) or not declared or any(
-                not isinstance(s, str) or not remote.REQUEST_ID.fullmatch(s) for s in declared):
-            declared = None
+        declared = inventory_ids(result.get("submissionRequestIds")) if bound else None
+        inventory = {"status": "DECLARED" if declared is not None else "UNRECOVERABLE",
+                     "source": "PREPARE_RESPONSE" if declared is not None else None,
+                     "candidateSubmissionRequestIds": declared or [], "issues": [],
+                     "preparedTree": None}
+        if bound and "submissionRequestIds" not in result:
+            inventory = historical_inventory(store, rid, receipt, submissions, marker_owners)
+            if inventory["status"] == "VERIFIED_RECONSTRUCTED":
+                declared = inventory["candidateSubmissionRequestIds"]
+        elif bound and declared is None:
+            inventory["status"] = "CONTRADICTORY"
+            inventory["issues"] = ["INVALID_EXPLICIT_SUBMISSION_INVENTORY"]
         marker_mismatches = []
         if declared is not None:
-            marker_mismatches = [s for s in sorted(set(declared))
-                                 if s not in submissions or store.read(f"publications/{s}") != rid.encode()]
+            marker_mismatches = sorted({s for s in declared
+                                        if s not in submissions or marker_owners.get(s) != rid}
+                                       | {s for s, owner in marker_owners.items()
+                                          if owner == rid and s not in declared})
         pr_rows = by_publication.get(rid, [])
         open_prs = sorted(p["number"] for p in pr_rows if p.get("state") == "open")
         exact_open = sorted(p["number"] for p in pr_rows if p.get("state") == "open"
@@ -138,7 +316,7 @@ def reconcile(store, heads, pulls, pulls_complete, repository, marker_limit=MARK
         rows.append({"publicationRequestId": rid, "state": state,
                      "observedHead": heads.get(rid),
                      "preparedCommit": result.get("commit") if bound else None,
-                     "submissionRequestIds": declared,
+                     "submissionRequestIds": declared, "submissionInventory": inventory,
                      "markerMismatches": marker_mismatches,
                      "openPullRequests": open_prs, "mergedPullRequests": merged_prs})
     return {"schemaVersion": "1.0.0", "readOnly": True, "nonAtomicSnapshot": True,
@@ -152,20 +330,14 @@ def reconcile(store, heads, pulls, pulls_complete, repository, marker_limit=MARK
             "markerOwnerSampleSize": len(sampled), "markerOwnerSampleComplete": len(sampled) == len(markers),
             "malformedMarkerSample": malformed,
             "states": dict(sorted(collections.Counter(row["state"] for row in rows).items())),
+            "submissionInventoryStates": dict(sorted(collections.Counter(
+                row["submissionInventory"]["status"] for row in rows).items())),
             "publications": rows,
-            "limitations": ["Retained store only; pruned records cannot be reconstructed here.",
+            "limitations": ["Retained store and exact prepared Git objects only; absent historical evidence remains unresolved.",
+                            "Reconstructed inventories are diagnostic only and never authorize publication or legal validity.",
                             "PR merge metadata is not proof of main-tree inclusion or legal validity.",
                             "Missing branch owners beyond the marker sample are not classified.",
                             "Snapshots can change during collection; recheck before any repair."]}
-
-
-
-def json_object(raw):
-    try:
-        value = json.loads(raw) if raw is not None else None
-        return value if isinstance(value, dict) else None
-    except (ValueError, UnicodeDecodeError, TypeError):
-        return None
 
 
 def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations, history_complete, now):
