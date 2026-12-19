@@ -503,6 +503,7 @@ class QualityTests(unittest.TestCase):
         self.set_epochs(PID, self.epoch("2026-01-01", "2026-12-17"))
         evidence = self.raw[PID]["evidence"][0]
         evidence["versionId"] = ""
+        self.raw[DEP]["evidence"][0]["versionId"] = ""
         row = {"id": evidence["passageId"], "source": "s", "sourceSha256": SHA,
                "authority": "LEGISLATION", "status": "VERIFIED", "versionId": ""}
         snapshot = {row["id"]: row}
