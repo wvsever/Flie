@@ -97,7 +97,12 @@ def validate_resolution_links(a, result, item, indexed):
                 improvement["phase"] == "IMPROVEMENT" and improvement["actor"]["role"] == "IMPROVER" and
                 result["phase"] == "FINAL_REVIEW" and result["actor"]["role"] == "REVIEWER",
                 "expected review, improvement and independent final review")
-        require(result["actor"]["sessionId"] != improvement["actor"]["sessionId"],
+        writers = {r["actor"]["sessionId"] for r in indexed.values()
+                   if r["phase"] == "IMPROVEMENT" and r["actor"]["role"] == "IMPROVER"
+                   and protocol._instant(r["completedAt"]) <= protocol._instant(result["completedAt"])
+                   and any(i["propositionId"] == pid and i.get("outputSha256") == digest
+                           and i.get("inputSha256") != digest for i in r["items"])}
+        require(result["actor"]["sessionId"] not in writers,
                 "self-review of correction")
         require(protocol._instant(origin["completedAt"]) < protocol._instant(improvement["completedAt"]) <
                 protocol._instant(result["completedAt"]), "invalid result chronology")
@@ -166,7 +171,34 @@ def resolution_history(obs, q, history, as_of):
             if f is None:
                 continue
             output = final["item"]["inputSha256"]
-            fresh = (not a["staleReasons"] and
+            improvement = by_ref.get(link["improvementResultReference"])
+            origin = by_ref.get(link["originResultReference"])
+            # The assessment validator verifies the complete result documents. Recheck
+            # their exact projected identities here before granting any ledger credit.
+            writers = {h["actor"]["sessionId"] for h in history
+                       if h["phase"] == "IMPROVEMENT" and h["actor"]["role"] == "IMPROVER"
+                       and protocol._instant(h["completedAt"]) <= protocol._instant(final["completedAt"])
+                       and h.get("item", {}).get("outputSha256") == output
+                       and h["item"].get("inputSha256") != output}
+            bound = (origin is not None and improvement is not None
+                     and origin.get("resultSha256") == link["originResultSha256"]
+                     and improvement.get("resultSha256") == link["improvementResultSha256"]
+                     and final.get("resultSha256") == a["resultSha256"]
+                     and a.get("propositionId") == obs["propositionId"]
+                     and a.get("propositionDigest") == output
+                     and final["actor"]["role"] == "REVIEWER"
+                     and final["actor"]["sessionId"] not in writers
+                     and origin["actor"]["role"] == "REVIEWER"
+                     and improvement["phase"] == "IMPROVEMENT"
+                     and improvement["actor"]["role"] == "IMPROVER"
+                     and origin.get("item", {}).get("inputSha256") == obs["inputDigest"]
+                     and improvement.get("item", {}).get("inputSha256") == obs["inputDigest"]
+                     and improvement["item"].get("outputSha256") == output
+                     and obs["inputDigest"] != output
+                     and protocol._instant(origin["completedAt"]) <
+                         protocol._instant(improvement["completedAt"]) <
+                         protocol._instant(final["completedAt"]))
+            fresh = (bound and not a["staleReasons"] and
                      a.get("temporalValidity", {}).get("status") == "VALID" and
                      a["temporalValidity"].get("evaluatedAsOf") == as_of and
                      output == q["propositionDigest"] and
@@ -189,6 +221,7 @@ def resolution_history(obs, q, history, as_of):
                 "evidenceRefs": f["resolutionEvidence"], "sourceDigests": a["sourceDigests"],
                 "dependencyDigests": a["dependencyDigests"], "policyVersion": a["policyVersion"],
                 "temporalValidity": a.get("temporalValidity"), "staleReasons": a["staleReasons"],
+                "projectedChainBindingVerified": bound,
                 "currentEvidenceValid": fresh, "disputed": bool(q.get("conflicts")) or later_dispute,
             })
     return sorted(records, key=lambda x: (x["completedAt"], x["resolutionId"]))
@@ -368,6 +401,112 @@ def scope_metrics(ledger, gaps, rows):
     }
 
 
+MATERIAL_BASELINE_COUNT = 1389
+
+
+def exact_observation_groups(observations):
+    """Deduplicate work discovery, not legal defects or closure authority.
+
+    Full finding payload (excluding result-local ID), proposition and input
+    digest must agree. Each origin retains its own independent review history.
+    """
+    groups, seen = collections.defaultdict(list), set()
+    for obs in observations:
+        oid = obs["observationId"]
+        if oid in seen:
+            raise ValueError("duplicate material observation identity")
+        seen.add(oid)
+        payload = {k: v for k, v in obs["finding"].items() if k != "id"}
+        key = "lfg-" + queue.sha([obs["propositionId"], obs["inputDigest"], payload])
+        groups[key].append(obs)
+    result = []
+    for key, members in sorted(groups.items()):
+        members = sorted(members, key=lambda o: o["observationId"])
+        closed = [o["observationId"] for o in members if o["closureVerified"]]
+        unresolved = [o["observationId"] for o in members if not o["closureVerified"]]
+        result.append({
+            "groupId": key, "propositionId": members[0]["propositionId"],
+            "inputDigest": members[0]["inputDigest"],
+            "observationIds": [o["observationId"] for o in members],
+            "verifiedObservationIds": closed, "unresolvedObservationIds": unresolved,
+            "stateCounts": dict(sorted(collections.Counter(o["state"] for o in members).items())),
+            "firstObservedAt": min((o["completedAt"] for o in members), key=protocol._instant),
+            "lastObservedAt": max((o["completedAt"] for o in members), key=protocol._instant),
+            "lifecycleState": ("ALL_MEMBERS_CURRENTLY_VERIFIED" if not unresolved else
+                               "PARTIALLY_VERIFIED" if closed else "UNRESOLVED"),
+        })
+    return result
+
+
+def compare_material_baseline(ledger, baseline=None, baseline_commit=None,
+                              expected_count=MATERIAL_BASELINE_COUNT):
+    """Reconcile a pinned observation inventory; never infer identity from totals.
+
+    The caller must supply the original archived ledger and its independently
+    identified checkout. Missing observations and identity drift are blockers,
+    not implicit resolutions. This comparison does not reconstruct past validity.
+    """
+    if baseline is None and baseline_commit is None:
+        return {"expectedBaselineObservations": expected_count,
+                "status": "BASELINE_IDENTITY_UNAVAILABLE",
+                "matched": None, "missing": None, "identityConflicts": None,
+                "newObservations": None, "newlyVerified": None, "reopened": None}
+    if baseline is None or not baseline_commit or baseline.get("baseCommit") != baseline_commit:
+        raise ValueError("material baseline checkout mismatch")
+    if baseline["asOf"] > ledger["asOf"]:
+        raise ValueError("material baseline is after current snapshot")
+
+    def index(rows):
+        result = {}
+        for o in rows:
+            oid = o["observationId"]
+            if oid in result:
+                raise ValueError("duplicate material observation identity")
+            if oid != "lf-" + queue.sha([o["resultReference"], o["propositionId"], o["finding"]["id"]]):
+                raise ValueError("invalid material observation identity")
+            result[oid] = o
+        return result
+
+    old, current = index(baseline["observations"]), index(ledger["observations"])
+    if len(old) != expected_count or baseline["summary"]["materialObservations"] != len(old):
+        raise ValueError("material baseline observation count mismatch")
+    missing = sorted(old.keys() - current.keys())
+    added = sorted(current.keys() - old.keys())
+    conflicts, matched, reopened, newly_verified, unknown = [], [], [], [], []
+    transitions = collections.Counter()
+    for oid in sorted(old.keys() & current.keys()):
+        before, after = old[oid], current[oid]
+        if (not before.get("resultSha256") or
+                any(before.get(k) != after.get(k) for k in
+                    ("propositionId", "inputDigest", "resultReference", "resultSha256", "finding"))):
+            conflicts.append(oid)
+            continue
+        matched.append(oid)
+        transitions[(before["state"], after["state"])] += 1
+        if type(before.get("closureVerified")) is not bool:
+            unknown.append(oid)
+        elif before["closureVerified"] and not after["closureVerified"]:
+            reopened.append(oid)
+        elif not before["closureVerified"] and after["closureVerified"]:
+            newly_verified.append(oid)
+    return {
+        "expectedBaselineObservations": expected_count, "baselineCommit": baseline_commit,
+        "baselineAsOf": baseline["asOf"], "baselineLedgerSha256": queue.sha(baseline),
+        "status": "RECONCILED" if not missing and not conflicts else "IDENTITY_GAPS",
+        "matched": len(matched), "missing": len(missing), "identityConflicts": len(conflicts),
+        "newObservations": len(added), "newlyVerified": len(newly_verified), "reopened": len(reopened),
+        "unknownPriorClosureState": len(unknown),
+        "matchedObservationIds": matched, "missingObservationIds": missing,
+        "identityConflictObservationIds": conflicts, "newObservationIds": added,
+        "newlyVerifiedObservationIds": newly_verified, "reopenedObservationIds": reopened,
+        "unknownPriorClosureStateObservationIds": unknown,
+        "stateTransitions": [{"from": a, "to": b, "observations": n}
+                             for (a, b), n in sorted(transitions.items())],
+        "notice": ("Snapshot differences only, not dated closure events or semantic defect throughput. "
+                   "No finding is closed by reconciliation."),
+    }
+
+
 def build(projection, report_rows, history, registry=None, checklist=""):
     """Use the existing result index and projection; no additional corpus or source parsing."""
     as_of = projection["asOf"]
@@ -443,6 +582,7 @@ def build(projection, report_rows, history, registry=None, checklist=""):
     for f in ledger:
         grouped[f["semanticMatchCandidate"]].append(f["observationId"])
         overlaps[f["overlapCandidate"]].add(f["semanticMatchCandidate"])
+    exact_groups = exact_observation_groups(ledger)
     gaps = source_candidates(rows, ledger, history, as_of, registry or {}, checklist)
     validated = [f for f in ledger if f["provenance"] == "VALIDATED_ASSESSMENT_LINK"]
     return {"schemaVersion":"1.0.0","asOf":as_of,"baseCommit":projection["baseCommit"],
@@ -452,6 +592,10 @@ def build(projection, report_rows, history, registry=None, checklist=""):
                        "verifiedClosures":sum(f["closureVerified"] for f in ledger),
                        "closureVerificationStatus":"EXPLICIT_SAME_PROPOSITION_ATTESTATIONS_ONLY",
                        "distinctUnderlyingDefectCount":None,
+                       "exactDigestPayloadGroups": len(exact_groups),
+                       "duplicateObservationSurplus": len(ledger) - len(exact_groups),
+                       "exactGroupLifecycleStates": dict(sorted(collections.Counter(
+                           g["lifecycleState"] for g in exact_groups).items())),
                        "historicalExplicitResolutionObservations":sum(bool(f["resolutionHistory"]) for f in ledger),
                        "correctionFollowupCounts":dict(sorted(collections.Counter(
                            c["nextAction"] for f in ledger for c in f["correctionFollowups"]).items())),
@@ -461,6 +605,7 @@ def build(projection, report_rows, history, registry=None, checklist=""):
                        "constructionBlockingSourceCandidates":sum(g["constructionBlocking"] for g in gaps),
                        "indexedAwaitingIndependentReview":sum(g["acquisitionState"]=="INDEXED_NEEDS_INDEPENDENT_REVIEW" for g in gaps)},
             "observations":ledger,
+            "exactDigestPayloadGroups": exact_groups,
             "exactMatchCandidates":[{"key":k,"observationIds":v} for k,v in sorted(grouped.items()) if len(v)>1],
             "overlapCandidates":[{"key":k,"semanticMatchCandidates":sorted(v)} for k,v in sorted(overlaps.items()) if len(v)>1],
             "sourceCandidates":gaps,
@@ -483,6 +628,21 @@ def markdown(report):
                   "Counts are correction links, not distinct findings or live claim eligibility.", "",
                   "| Next action | Count |", "|---|---:|"]
         lines += [f"| {k} | {v} |" for k, v in sorted(s["correctionFollowupCounts"].items())]
+    if "exactDigestPayloadGroups" in s:
+        lines += ["", "## Exact digest and payload grouping", "",
+                  f"- Work-discovery groups: {s['exactDigestPayloadGroups']}",
+                  f"- Duplicate observation surplus: {s['duplicateObservationSurplus']}",
+                  "Groups retain all origin IDs and never transfer closure between members.",
+                  "Group counts are not independently verified distinct legal defects."]
+    baseline = report.get("materialBaselineReconciliation")
+    if baseline:
+        lines += ["", "## Material observation baseline", "",
+                  f"- Expected observations: {baseline['expectedBaselineObservations']}",
+                  f"- Identity reconciliation: {baseline['status']}"]
+        if baseline["matched"] is not None:
+            lines += [f"- Matched: {baseline['matched']}; missing: {baseline['missing']}; identity conflicts: {baseline['identityConflicts']}",
+                      f"- Newly verified: {baseline['newlyVerified']}; reopened: {baseline['reopened']}",
+                      "Snapshot changes only; no automatic closure."]
     scope = s.get("scopeMetrics")
     if scope:
         lines += ["", "## Population scope (historical observations)", "",
