@@ -1,0 +1,440 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-ad23c8455abd1949e7075abd0f172205c48a7ad69ef513bc75da2cc067c25646",
+   "assessmentSha256": "ad23c8455abd1949e7075abd0f172205c48a7ad69ef513bc75da2cc067c25646",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "6735b44de3583d39a93dd7867409248a7ca68fa5504d7e888d888efa003e64d2",
+    "atomicity": "e60a40b64f712c557f8ea20a61177ce1debb868051b84e91aef8a39db15081aa",
+    "contextCompleteness": "92f8e1c0892b47af127d66603bb8a5830d7bfa2646206b8098654692bf322946",
+    "correctness": "2e2e52ebf3d261722a8ac67afaa9d8c883991228f9c1cb641e3db320b12dd77f",
+    "evidenceCompleteness": "ae990005d87cab872eec057cc80ee85a0fb5f37c71fba3505b121eeee16c37d4",
+    "legalForce": "03e7cccc8421b913db10e4b03eb5c56bb8f17952779752de808090748f8c61ec",
+    "logicalCompleteness": "49c5e23180254b3d2c27d376c34bcc5433d66d524a3644132687672db10437bd",
+    "productRelevance/construction": "89bd19f6b5418d991c4b7f37d35aca74495ed9368712cfa5bb4c1ec89172109d",
+    "uniqueness": "f6d172bc80b886320af43d9480fd4cb08c894a00b6f5528fc17c295027938cdc"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e6",
+      "e7",
+      "e11",
+      "e12",
+      "e13",
+      "e14"
+     ],
+     "explanation": "Literal bands 1-5 inclusive EUR10k/year, 6-25 EUR50k, 26-262 EUR100k; 0 unaddressed. Strict below EUR4/m2 for site activates manager discretion to request particular EUR4/m2; equality is not below. Replenishment within 30 days from draw, tacit annual renewal. Municipality count change does not rewrite statutory text.",
+     "id": "f1",
+     "path": "/conditions/0",
+     "proposedCorrection": "Preserve literal bands, distinguish site area definition and authority discretion, annual proof and 30-day trigger. Verify municipal mergers without altering 262 absent amendment; obtain 2009 decree and separate §1 site guarantee including emergency exception.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    },
+    {
+     "code": "ATOMICITY",
+     "evidenceIds": [
+      "e1",
+      "e6",
+      "e7",
+      "e11",
+      "e12"
+     ],
+     "explanation": "Bundles annual evidence, replenishment, municipality-based amount, additional guarantee discretion and renewal.",
+     "id": "f2",
+     "path": "/title",
+     "proposedCorrection": "Split into linked scoped propositions; retain distinction between utility and ordinary contractor.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-82a43a1dec4bfc3eacb717f7-INITIAL_REVIEW-chatgpt-lr7c-07-20261214.json",
+   "originalResultSha256": "31f1b8960a110eb6dc54a587fb49a6a4f6ee5675d5db13606537f1a439dfcf1e",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-2b813fd5b9b3d9befe825903"
+    },
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-79af082e491e321ae334be26"
+    },
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-8b1f74bf98c2b0089274eb18"
+    },
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b91bdcdd744c87fab167c66b"
+    },
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0e6386bf43d20f66067e2ac8"
+    },
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-2bc894f3cfd2e49679c40cce"
+    },
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-ec7fee2b29c314e6d8eb0a88"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-07-20261214",
+   "originalUnreadSources": [
+    "Underlying Walloon 30 April 2009 decree, current amendment/municipal merger context and current force."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "SOURCE_NOT_VERIFIED",
+     "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette"
+    },
+    {
+     "code": "SOURCE_NOT_VERIFIED",
+     "passageId": "p-79af082e491e321ae334be26",
+     "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette"
+    },
+    {
+     "code": "SOURCE_NOT_VERIFIED",
+     "passageId": "p-8b1f74bf98c2b0089274eb18",
+     "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette"
+    },
+    {
+     "code": "SOURCE_NOT_VERIFIED",
+     "passageId": "p-b91bdcdd744c87fab167c66b",
+     "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette"
+    },
+    {
+     "code": "SOURCE_NOT_VERIFIED",
+     "passageId": "p-79af082e491e321ae334be26",
+     "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette"
+    },
+    {
+     "code": "SOURCE_NOT_VERIFIED",
+     "passageId": "p-8b1f74bf98c2b0089274eb18",
+     "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette"
+    },
+    {
+     "code": "SOURCE_NOT_VERIFIED",
+     "passageId": "p-b91bdcdd744c87fab167c66b",
+     "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-2b813fd5b9b3d9befe825903"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-79af082e491e321ae334be26"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-8b1f74bf98c2b0089274eb18"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-b91bdcdd744c87fab167c66b"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-0e6386bf43d20f66067e2ac8"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-2bc894f3cfd2e49679c40cce"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-ec7fee2b29c314e6d8eb0a88"
+    }
+   ],
+   "propositionDigest": "d10757beb1191a07b240c08fcba61191d1f08f91fca7cc6085b494a83c2efa8d",
+   "propositionId": "lk-fb36561a-db60-4f6e-a37c-6223d45f0275",
+   "records": {
+    "lk-fb36561a-db60-4f6e-a37c-6223d45f0275": {
+     "declaredLegalValidity": null,
+     "digest": "d10757beb1191a07b240c08fcba61191d1f08f91fca7cc6085b494a83c2efa8d",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-2b813fd5b9b3d9befe825903",
+       "quote": "En cas de cautionnement global c'est-à-dire établi pour l'ensemble des chantiers exécutés annuellement par un ou plusieurs gestionnaire de câbles ou canalisations",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+       "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-2b813fd5b9b3d9befe825903",
+       "quote": "ces derniers adressera/ont au gestionnaire, annuellement, la justification de la constitution du cautionnement.",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+       "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-79af082e491e321ae334be26",
+       "quote": "la justification de la constitution du cautionnement.",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette",
+       "sourceSha256": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-8b1f74bf98c2b0089274eb18",
+       "quote": "Letztere dem Verwalter jährlich den Nachweis der Bildung der Sicherheitsleistung.",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette",
+       "sourceSha256": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-b91bdcdd744c87fab167c66b",
+       "quote": "van de borgtocht aan de beheerder richten.",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette",
+       "sourceSha256": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-0e6386bf43d20f66067e2ac8",
+       "quote": "le gestionnaire pourra solliciter la constitution d'un cautionnement particulier de € 4/m².",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+       "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e7",
+       "passageId": "p-2b813fd5b9b3d9befe825903",
+       "quote": "il doit être reconstitué ou adapté à hauteur de la valeur initiale, dans un délai de trente jours à dater du prélèvement.",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+       "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e8",
+       "passageId": "p-79af082e491e321ae334be26",
+       "quote": "dans un délai de trente jours à dater du prélèvement.",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette",
+       "sourceSha256": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e9",
+       "passageId": "p-8b1f74bf98c2b0089274eb18",
+       "quote": "Wenn die Sicherheitsleistung abgebucht wird, muss sie innerhalb einer Frist von 30 Tagen ab der Abbuchung neu",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette",
+       "sourceSha256": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e10",
+       "passageId": "p-b91bdcdd744c87fab167c66b",
+       "quote": "binnen een termijn van dertig dagen",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette",
+       "sourceSha256": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e11",
+       "passageId": "p-2bc894f3cfd2e49679c40cce",
+       "quote": "Le cautionnement global est reconduit tacitement d'année en année.",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+       "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e12",
+       "passageId": "p-ec7fee2b29c314e6d8eb0a88",
+       "quote": "un montant de € 10.000/an de une à 5 communes;",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+       "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e13",
+       "passageId": "p-ec7fee2b29c314e6d8eb0a88",
+       "quote": "un montant de € 50.000/an de 6 à 25 communes;",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+       "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e14",
+       "passageId": "p-ec7fee2b29c314e6d8eb0a88",
+       "quote": "un montant de € 100.000/an de 26 à 262 communes.",
+       "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+       "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "walloon-site-coordination-rules-decree-2015-07-16-fr": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+    "walloon-site-coordination-rules-decree-2015-07-16-gazette": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4"
+   }
+  }
+ ],
+ "baseCommit": "f889d276da52d4805c5c80cb0f18ccfe965c4cf9",
+ "manifestSha256": "587ff8114ac4ebd1fe78f5a48618de4f909e1c028a7e6cc8c4421d590c34bf94",
+ "packageId": "lp-bc1442099da5aba1694c5ef1",
+ "passages": {
+  "p-0e6386bf43d20f66067e2ac8": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/walloon-site-coordination-rules-decree-2015-07-16-fr.jsonl",
+   "indexedRowSha256": "6c4699ff48cb98a4f38aa8bbdf8655b571d5d5c169febcb8f43b03d3d0371526",
+   "metadataConsistent": true,
+   "passageId": "p-0e6386bf43d20f66067e2ac8",
+   "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+   "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-2b813fd5b9b3d9befe825903": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/walloon-site-coordination-rules-decree-2015-07-16-fr.jsonl",
+   "indexedRowSha256": "eba8c3273c757bf730dc6aa1333639d128febbb79fb7252c3fc74bac64d47572",
+   "metadataConsistent": true,
+   "passageId": "p-2b813fd5b9b3d9befe825903",
+   "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+   "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-2bc894f3cfd2e49679c40cce": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/walloon-site-coordination-rules-decree-2015-07-16-fr.jsonl",
+   "indexedRowSha256": "c7ed151c9aa2b4bfed88ac2b1c380c87a708210a903b73bd6796f773be6eed38",
+   "metadataConsistent": true,
+   "passageId": "p-2bc894f3cfd2e49679c40cce",
+   "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+   "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-79af082e491e321ae334be26": {
+   "authoritativeVerifiedCandidate": false,
+   "authority": "SECONDARY",
+   "indexPath": "docs/legal-knowledge/generated/passages/walloon-site-coordination-rules-decree-2015-07-16-gazette.jsonl",
+   "indexedRowSha256": "891b762b2921faaefcaf580c3ea707c9b75fd3f8e164e7e3da2ed4fb739404f8",
+   "metadataConsistent": true,
+   "passageId": "p-79af082e491e321ae334be26",
+   "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette",
+   "sourceSha256": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+   "status": "SECONDARY_SOURCE",
+   "versionId": ""
+  },
+  "p-8b1f74bf98c2b0089274eb18": {
+   "authoritativeVerifiedCandidate": false,
+   "authority": "SECONDARY",
+   "indexPath": "docs/legal-knowledge/generated/passages/walloon-site-coordination-rules-decree-2015-07-16-gazette.jsonl",
+   "indexedRowSha256": "d45a89b447ee375abe5bbce74db6fda82139004a3e2bed4cb62e9a127473f847",
+   "metadataConsistent": true,
+   "passageId": "p-8b1f74bf98c2b0089274eb18",
+   "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette",
+   "sourceSha256": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+   "status": "SECONDARY_SOURCE",
+   "versionId": ""
+  },
+  "p-b91bdcdd744c87fab167c66b": {
+   "authoritativeVerifiedCandidate": false,
+   "authority": "SECONDARY",
+   "indexPath": "docs/legal-knowledge/generated/passages/walloon-site-coordination-rules-decree-2015-07-16-gazette.jsonl",
+   "indexedRowSha256": "7aa23e8e2f937e20ea9d7c312695932cc8dcca8cad988fcbc8394f29d53390b9",
+   "metadataConsistent": true,
+   "passageId": "p-b91bdcdd744c87fab167c66b",
+   "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette",
+   "sourceSha256": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+   "status": "SECONDARY_SOURCE",
+   "versionId": ""
+  },
+  "p-ec7fee2b29c314e6d8eb0a88": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/walloon-site-coordination-rules-decree-2015-07-16-fr.jsonl",
+   "indexedRowSha256": "8fb1465edd4964b42fa667ef66fbdf8c8863ee264073b0fac2185f6cda9cd147",
+   "metadataConsistent": true,
+   "passageId": "p-ec7fee2b29c314e6d8eb0a88",
+   "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+   "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "walloon-site-coordination-rules-decree-2015-07-16-fr": {
+   "authority": "LEGISLATION",
+   "sha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+   "status": "VERIFIED"
+  },
+  "walloon-site-coordination-rules-decree-2015-07-16-gazette": {
+   "authority": "SECONDARY",
+   "sha256": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+   "status": "SECONDARY_SOURCE"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
