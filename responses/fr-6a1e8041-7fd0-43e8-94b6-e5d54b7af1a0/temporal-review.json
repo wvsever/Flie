@@ -1,0 +1,2571 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-0032cb8b14e10e218d6a99137789e243deec55a503d9b4c48e053ec01cba44a7",
+   "assessmentSha256": "0032cb8b14e10e218d6a99137789e243deec55a503d9b4c48e053ec01cba44a7",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "84f4c524a912603e65f495fc112b95ac7cce90d8566842de119cc4194c3acb4a",
+    "atomicity": "5fc9dab7ed0b9830a0587429893ea03937fda66f84573cee6f50d08b7baa97bc",
+    "contextCompleteness": "503bde5c67b7aef54c622e0c10d56d91a8fa6ae13bcf205af41a159fefaf7c25",
+    "correctness": "e022400be3a450c12b6c68e94616bb994439e0ea4edbf9c063786c65dca05bc1",
+    "evidenceCompleteness": "78c484d2f1115c36c9ba54fd81a9ceed9d81bf44d85a9a20ddbed0f71748040d",
+    "legalForce": "f65605e664eee2e063458f75ff9958dc6f71ef068ee3c16328bc9af1c2e7975c",
+    "logicalCompleteness": "18d360784de9a74048065c6dde4da17bed07ef6b6f7ac4a9c58c40982cc8a12c",
+    "productRelevance/cleaning": "5a831c27a3edeeb9c0a75e556557822bd399836597a004017316e96e99c56081",
+    "productRelevance/construction": "832a4e5f92c3561ad5a8d2c135521fddf0d2d02d527afbdc723679a580434075",
+    "productRelevance/employment-agencies": "5a831c27a3edeeb9c0a75e556557822bd399836597a004017316e96e99c56081",
+    "productRelevance/logistics": "5a831c27a3edeeb9c0a75e556557822bd399836597a004017316e96e99c56081",
+    "productRelevance/maintenance": "5a831c27a3edeeb9c0a75e556557822bd399836597a004017316e96e99c56081",
+    "productRelevance/manufacturing": "5a831c27a3edeeb9c0a75e556557822bd399836597a004017316e96e99c56081",
+    "uniqueness": "a2d9ee7036568dc2d5f91d38d264064c1002b839f5b5e3beda8592a03159a679"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "EVIDENCE",
+     "evidenceIds": [
+      "e1",
+      "e4",
+      "e6",
+      "e7"
+     ],
+     "explanation": "Official bilingual PDF pages 14–16 visually confirm Article 19 §§1–4, not Article 18, and Article 20 §§5–6. The extracted index mislabels the Article 19 passages as 18; the record expressly corrects this in limitations. Preserve the verified printed article context rather than treating mechanical labels as substantive law.",
+     "id": "f1",
+     "path": "/limitations",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-a62d7939690b0942b74c087a",
+      "p-0bc241575d9fb22fe64f77c7",
+      "p-ae7f7f5f33cf77491354c470",
+      "p-4e760f84d31eee6fec111c8f",
+      "p-8712b4af1e41b5d595271098",
+      "p-2a148a430f08209c8e442607",
+      "p-e53d50018896b94ece0d9a27",
+      "p-3adbf0d6f58c941ae1175b00"
+     ],
+     "resolutionNote": "Printed article number verified; no semantic correction to the cited annual-report deadline.",
+     "severity": "MINOR"
+    },
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "explanation": "The Article 19 §4 approval reference to Article 20 §6 means unanimous decisions, verified directly. Article 19 §2 reserves matters expressly reserved by law or these statutes to PC124. The current record references the approval article but does not state its condition explicitly; it also omits the required contents of the internal rules (governance powers, daily management and internal auditor). If retained as a complete governance rule, make those distinct conditions and actors explicit.",
+     "id": "f2",
+     "path": "/action/text",
+     "proposedCorrection": "Separate annual report, general board authority, internal regulation content and unanimous approval, and director proxy rules.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    },
+    {
+     "code": "ATOMICITY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e6",
+      "e7",
+      "e8"
+     ],
+     "explanation": "Several distinct duties/powers and a director proxy permission are combined. The proxy is not a condition of the annual report.",
+     "id": "f3",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    },
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Archived CAO of 19 March 2026, 199672/CO/124, arts 2–4 and annex, identifies the 2016 coordinated statutes and adds art 4 §1 point 16° (supplement for workers in end-of-career employment) with effect 1 January 2026. It is not a wholesale replacement and does not by itself repeal the reviewed provisions. Its text extraction was read; visual confirmation of this amendment and full subsequent amendment/binding history remain outstanding. The 2016 deposited text was independently visually checked at https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2016-009904.pdf. The original agreement's declared commencement is 1 October 2016, indefinite duration; a generally binding decree for registration 134501/CO/124 itself was not located. Do not confuse it with decrees for registrations 134503–134505 or the 1960 founding decision.",
+     "id": "f4",
+     "path": "/limitations",
+     "proposedCorrection": "Keep exact version and legal-force uncertainty until the binding and subsequent amendment history is verified.",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "explanation": "Six-month annual reporting and board governance bind Constructiv's directors/board vis-à-vis PC124, not ordinary construction employers; they can matter as institutional context only.",
+     "id": "f5",
+     "path": "/actor/text",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-a62d7939690b0942b74c087a",
+      "p-0bc241575d9fb22fe64f77c7",
+      "p-ae7f7f5f33cf77491354c470",
+      "p-4e760f84d31eee6fec111c8f",
+      "p-8712b4af1e41b5d595271098",
+      "p-2a148a430f08209c8e442607",
+      "p-e53d50018896b94ece0d9a27",
+      "p-3adbf0d6f58c941ae1175b00"
+     ],
+     "resolutionNote": "Original rejection remains justified for direct employer compliance.",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-276ced6f099c7999009072b4-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+   "originalResultSha256": "95e23f7ca8d57735c1bf6cb47c665eb50ed5783155e5f474f9e16d40b6c1206e",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "constructiv-statutes-cao-2016",
+     "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+    },
+    {
+     "sourceId": "constructiv-statutes-cao-2026",
+     "sourceSha256": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801"
+    },
+    {
+     "sourceId": "annual-holidays-laws-1971",
+     "sourceSha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-a62d7939690b0942b74c087a"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0bc241575d9fb22fe64f77c7"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-ae7f7f5f33cf77491354c470"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-4e760f84d31eee6fec111c8f"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-8712b4af1e41b5d595271098"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-2a148a430f08209c8e442607"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e53d50018896b94ece0d9a27"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3adbf0d6f58c941ae1175b00"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-v2-20261213",
+   "originalUnreadSources": [
+    "Complete current statutes including Article 19 §§3,5,6 and Article 20 governance conditions, generally binding decree for 134501 itself and subsequent amendment history; authentic status and visual verification of 199672."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "7239b705640475c56776769c6315a72ebd00e588915fcf0e9a037d5c08fd80fc",
+   "propositionId": "lk-6f01be40-3fd2-43b2-96db-1c0e479338fe",
+   "records": {
+    "lk-6f01be40-3fd2-43b2-96db-1c0e479338fe": {
+     "declaredLegalValidity": null,
+     "digest": "7239b705640475c56776769c6315a72ebd00e588915fcf0e9a037d5c08fd80fc",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-a62d7939690b0942b74c087a",
+       "quote": "§ 1. De raad van bestuur is belast met de uitvoering",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-a62d7939690b0942b74c087a",
+       "quote": "De raad van bestuur legt ten laatste zes maanden",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-a62d7939690b0942b74c087a",
+       "quote": "na het einde van het boekjaar een jaarverslag met",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-0bc241575d9fb22fe64f77c7",
+       "quote": "§ 2. De raad van bestuur is bevoegd voor het",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-0bc241575d9fb22fe64f77c7",
+       "quote": "met uitzondering van deze die uitdrukkelijk",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-ae7f7f5f33cf77491354c470",
+       "quote": "§ 4. De raad van bestuur maakt een huishoudelijk",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e7",
+       "passageId": "p-4e760f84d31eee6fec111c8f",
+       "quote": "§ 5. Elke bestuurder mag zich voor een vergadering",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e8",
+       "passageId": "p-4e760f84d31eee6fec111c8f",
+       "quote": "per post of elektronisch gegeven worden.",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "annual-holidays-laws-1971": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8",
+    "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+    "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801"
+   }
+  },
+  {
+   "assessmentId": "qa-103defeefbb3ff8f84dd36202ae6ec0cccbf323b92b99c3bfd5749b011e98910",
+   "assessmentSha256": "103defeefbb3ff8f84dd36202ae6ec0cccbf323b92b99c3bfd5749b011e98910",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "c09235daa4c6d960cd80f140a46d49c55cdc8d2cdf7f38f17e673e497b57c8f5",
+    "atomicity": "6171fab529f81ab52a5fb9dc9a0a62de59f099ad4df7ce0da0b9a99f8c166371",
+    "contextCompleteness": "59c8ca78973c9574bc5792d0c90162f9b59679a5ac18bee630a43c4bbfc33258",
+    "correctness": "265a57045de3ba26f7c1912e937fa9767177370fc280e035ec5a8aeacc9cc315",
+    "evidenceCompleteness": "00ddd5e120fa0fa175641829799bfe54635ec08a7c49dee1deeef9935036dbe8",
+    "legalForce": "29e75bcb8b9f7e3cdfa27079e632e0cb123aabd7513c4fa65e94ca1b67359240",
+    "logicalCompleteness": "0c41fad4fc06e7eb1ed72b52e994a406b9ffc976d0383465101ce29c7066d38d",
+    "productRelevance/cleaning": "cd8100c93cf8efcc2e4fed834970d596418f3a97f14c72d4c9ba4751f1c121b8",
+    "productRelevance/construction": "9b32db2381bc877909ab8025e00c352f28b6adbb60d9447dedd650daadb694c4",
+    "productRelevance/employment-agencies": "cd8100c93cf8efcc2e4fed834970d596418f3a97f14c72d4c9ba4751f1c121b8",
+    "productRelevance/logistics": "cd8100c93cf8efcc2e4fed834970d596418f3a97f14c72d4c9ba4751f1c121b8",
+    "productRelevance/maintenance": "cd8100c93cf8efcc2e4fed834970d596418f3a97f14c72d4c9ba4751f1c121b8",
+    "productRelevance/manufacturing": "4344ea60e75115023625d8ed14673d2bc935d5dac4e7dd68156898c494c36449",
+    "uniqueness": "85d34ad7e7c5e2de2010755a8485520accc544e1803a3676b0e7f5bd243a5d76"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "TIME",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "The notice expressly qualifies its summarized term by contrary provisions. Official deposited CAO 183476/CO/106.02, visually checked pages 2–3, Article 8, states the general term is 1 July 2023–30 June 2025, except Articles 1 and 4 continuing until 31 December 2025. Article 4 requires a written worker application to the Social Fund, using the prescribed form and documents, before 31 December 2025 (stated deadline). Article 3 grants the historical benefit for eligible complete months July 2023–June 2025. Do not equate benefit period and application period. Official PDF https://public-search.werk.belgie.be/website-download-service/joint-work-convention/10602/10602-2023-014144.pdf; general binding RD 18 February 2024 NUMAC 2024001147, reproduction https://refli.be/nl/lex/2024001147.",
+     "id": "f1",
+     "path": "/timing/0",
+     "proposedCorrection": "Distinguish general benefit term, extended scope and application provisions, and separately verify individual effects and termination history. Acquire full deposited CAO and binding decree.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Archived 1968 Act arts 25,26,28,32 distinguish notice, limited normative binding effect and general binding declaration. Article 26 does not automatically make every clause binding on every employer after 15 days: it concerns individual employment relations of other employers/workers than Art 19 within committee and CAO scope, subject to a conflicting written individual contract. Article 32 limits retrospective effect of general binding declaration to one year before publication. Full Art 19, hierarchy and residual individual-contract effects remain to be verified. A subsequent agreement dated 27 April 2026 registered 199626/CO/106.02 is identified by public vLex excerpt https://vlex.be/vid/indemnite-complementaire-cas-credit-1120594782. Sector fund guidance https://fondsbeton.be/nl/sociale-voordelen/vergoeding-tijdskrediet-landingsbaan/ confirms 2026 benefit months and application deadline in June 2027, referring to CAO179 for age 55 and CAO103 for age 60. This is a strong acquisition lead, not yet authenticated or archived primary law; do not extend the 2023 CAO or use its historic rates as current.",
+     "id": "f2",
+     "missingSource": "Full authentic CAOs 183476 and 199626, binding decrees and CAO103/170/179 applicable versions; any extension, termination and transitional provisions.",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "The substantive agreement concerns PSC106.02 employers and manual workers, with the supplement paid by the concrete industry's social fund. Not a PC124 employer task; indirect benefit context for concrete manufacturers and potential future sector scope.",
+     "id": "f3",
+     "path": "/actor/text",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-2b9f5b42008d2435eb0ce256",
+      "p-7e368a41bca44b22b1a24544",
+      "p-a697d61c3b1144682431b98f",
+      "p-b10d7b922e4e22a2a1200b1c",
+      "p-0bdd4ed71d11f396d4bbc92d"
+     ],
+     "resolutionNote": "Retain deposit notice as context; separate any future benefit rule and its sector applicability.",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4d5eb633f63066815b9e551b-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+   "originalResultSha256": "a452bee4dcca532c4923b5ebc6a7e2e3790a3927cb1964b2022fdc544e721b75",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "cao-deposit-notice-2023-12-15",
+     "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484"
+    },
+    {
+     "sourceId": "cao-deposit-notice-2022-08-05",
+     "sourceSha256": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba"
+    },
+    {
+     "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+     "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+    },
+    {
+     "sourceId": "collective-agreements-act-1968",
+     "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-2b9f5b42008d2435eb0ce256"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-7e368a41bca44b22b1a24544"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a697d61c3b1144682431b98f"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b10d7b922e4e22a2a1200b1c"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0bdd4ed71d11f396d4bbc92d"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-v2-20261213",
+   "originalUnreadSources": [
+    "Authentic archived deposited CAO 183476 and binding RD 2024001147; full 199626 and binding status, CAO103/170/179, later amendments and residual effects; full current CAO Act Art 19 and hierarchy."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "df436fabee5f28087948a1b19d7edbe5c15716557eba7b867a1d2c32b8a2308e",
+   "propositionId": "lk-a30cfe96-08d6-4b57-97de-5f3bfb5c0c02",
+   "records": {
+    "lk-a30cfe96-08d6-4b57-97de-5f3bfb5c0c02": {
+     "declaredLegalValidity": null,
+     "digest": "df436fabee5f28087948a1b19d7edbe5c15716557eba7b867a1d2c32b8a2308e",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-2b9f5b42008d2435eb0ce256",
+       "quote": "PARITAIR SUBCOMITE VOOR DE BETONINDUSTRIE\nCollectieve arbeidsovereenkomst gesloten op 22/09/2023, neergelegd op 17/10/2023 en geregistreerd op 31/10/2023.\n- onderwerp : Aanvullende vergoeding bij tijdskrediet landingsbaan\n- uitvoering van overeenkomst nummer 110211 van 27/06/2012\n- geldigheidsduur : van 01/07/2023 tot 30/06/2025, met opzeggingsbeding, behoudens andersluidende bepalingen\n- registratienummer : 183476/CO/1060200.",
+       "sourceId": "cao-deposit-notice-2023-12-15",
+       "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "cao-deposit-notice-2022-08-05": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba",
+    "cao-deposit-notice-2023-12-15": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+    "collective-agreements-act-1968": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30",
+    "joint-subcommittees-royal-decree-1985-03-13": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+   }
+  },
+  {
+   "assessmentId": "qa-1ce3ce50836a493225412809a4c7507fb7766c62f5ff2988e9153d211ed0861e",
+   "assessmentSha256": "1ce3ce50836a493225412809a4c7507fb7766c62f5ff2988e9153d211ed0861e",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "03a24eceaf9e0ae83e00fd483a8a7268c305d4ed2da6be3499f09ff1c5a64e3e",
+    "atomicity": "a453f05f8bd7deb849f82d19c9e17ddad3a4d544e52378635f778faa537f8387",
+    "contextCompleteness": "ab7656a6cc891cb46822a291da63d8843607e3a829052c4bca6ca420e29a25a6",
+    "correctness": "6147b40573d263055b4b66033208ad8bdebd1bfc40def9e857cce5455aafaa3f",
+    "evidenceCompleteness": "576bded4d0472d7e26424d3ad8b56edc4d1dc9eb8ae8d8b6207c144ea3805f74",
+    "legalForce": "ef24c518aca57630e8621625fdeefbd2fe30cef2320b5ce0cea7fd0fd3b4411d",
+    "logicalCompleteness": "9dc1c45f7d15e5b6d57ac2ae1cba7db3a12ce4b1cbe51fd926b2432c704aab68",
+    "productRelevance/cleaning": "06f1258bf7395af0199801245a49b6b036a22f779a687d81f591a5f2e4cf9254",
+    "productRelevance/construction": "dbca31ba3ac899f6f72f184bfde34f5aff546ff587505afb13b778fad78611c4",
+    "productRelevance/employment-agencies": "06f1258bf7395af0199801245a49b6b036a22f779a687d81f591a5f2e4cf9254",
+    "productRelevance/logistics": "06f1258bf7395af0199801245a49b6b036a22f779a687d81f591a5f2e4cf9254",
+    "productRelevance/maintenance": "06f1258bf7395af0199801245a49b6b036a22f779a687d81f591a5f2e4cf9254",
+    "productRelevance/manufacturing": "06f1258bf7395af0199801245a49b6b036a22f779a687d81f591a5f2e4cf9254",
+    "uniqueness": "ded8f9c01dc21c5c70507bebf2269a45ae0628c605b8c861a2c9f8a032d3e88f"
+   },
+   "originalAsOf": "2026-12-13",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e5",
+      "e6"
+     ],
+     "explanation": "Original Article 26 §2 repealed; contemporary Article 30bis §3/1 retains substantively similar PC124 fund-debtor criteria, including maximum EUR70, not a current duty under the old decree. Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+     "id": "f1",
+     "path": "/limitations",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-1c4f02a717c577e3790389c5",
+      "p-6f651bd6c8bdf5b4baa2fc55",
+      "p-07a31f6a647d23be01194a45"
+     ],
+     "resolutionNote": "Historical retrieval only; current statutory criteria must be retrieved separately.",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e1",
+      "e3",
+      "e4"
+     ],
+     "explanation": "The original and current text specify DmfA data validated by RSZ before availability through the Crossroads Bank; the summary omits explicit validation. It also must retain the limited purpose of Article 30bis §3 seventh paragraph rather than imply universal absence of debt.",
+     "id": "f2",
+     "path": "/conditions/0",
+     "proposedCorrection": "Qualify the definition by statutory purpose and include RSZ validation in the DmfA route.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-61f74301cd85b380186d4f6d-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+   "originalResultSha256": "8395ef1b9d664396f835b9511690a64e2997e3f25d55be9e6f51864e0537244a",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "royal-decree-2007-12-27-gazette",
+     "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+     "sourceId": "royal-decree-2007-12-27",
+     "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "chamber-55-3697-010",
+     "sourceSha256": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e"
+    },
+    {
+     "sourceId": "royal-decree-38-1967",
+     "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    },
+    {
+     "sourceId": "rsvz-withholding",
+     "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796"
+    },
+    {
+     "sourceId": "rsvz-withholding-press-release-2026-09-28",
+     "sourceSha256": "64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-1c4f02a717c577e3790389c5"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-6f651bd6c8bdf5b4baa2fc55"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-07a31f6a647d23be01194a45"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-v2-20261213",
+   "originalUnreadSources": [
+    "Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+    "Full historical/current parent-law and fund scope chain."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+   "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+   "records": {
+    "lk-b62565af-c28c-4a48-b851-2e046f0a3d83": {
+     "declaredLegalValidity": null,
+     "digest": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-1c4f02a717c577e3790389c5",
+       "quote": "geen schuldenaar te zijn ten overstaan van een Fonds voor bestaans-",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-1c4f02a717c577e3790389c5",
+       "quote": "bouwbedrijf (PC 124);",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-1c4f02a717c577e3790389c5",
+       "quote": "arbeiders tot en met het voorlaatste vervallen kwartaal ter beschikking",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-1c4f02a717c577e3790389c5",
+       "quote": "zijn van de Patronale Dienst voor Organisatie voor Kontrole van de",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-1c4f02a717c577e3790389c5",
+       "quote": "- die niet meer dan 70,00 EUR verschuldigd is als verschuldigde",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-1c4f02a717c577e3790389c5",
+       "quote": "bijdrage voor de financiering van de getrouwheids- en weerverlet-",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "chamber-55-3697-010": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e",
+    "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+    "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+    "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+    "rsvz-withholding": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+    "rsvz-withholding-press-release-2026-09-28": "64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+   }
+  },
+  {
+   "assessmentId": "qa-367d5642c39ca23fa82a6c6497147ffd27a90e542e7b64a35e0849e0025806fd",
+   "assessmentSha256": "367d5642c39ca23fa82a6c6497147ffd27a90e542e7b64a35e0849e0025806fd",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "02120b249afb8331a8d5d4a11e055b81684a758dc0459d0efc0d93a3717ac471",
+    "atomicity": "fc481020be448851330a72ecb659a49f4c6ac83b3018011d1aed8415eae6b53a",
+    "contextCompleteness": "e6b7f917decd4c3ee2a2f38e9814e4684d51b543e2ea7028086cb7d0f04bff44",
+    "correctness": "88062ad3e9f602f9bde8b7d4c38cad7cc955957ba4bcfc0f02c6ef19a00a8e35",
+    "evidenceCompleteness": "8135f777339a6eadbd5bb235adbb07170c857bb8b026da506ac9c789857ec2ac",
+    "legalForce": "495155a2dfcc6cea24f354e8322e919683d1c04387901e08da975de34fd0bb87",
+    "logicalCompleteness": "12637692c84d094b4aa0915ffb2fd1c96f217e184df6691b1ff2bcedfa68175b",
+    "productRelevance/cleaning": "49431f6f5e8156dfe935de7706e884ec247531281b624f52831a27307554a57e",
+    "productRelevance/construction": "564043aae1bd0ad7916b44e702ab13adafc4ea5a46104ad7378fb94173c369e0",
+    "productRelevance/employment-agencies": "49431f6f5e8156dfe935de7706e884ec247531281b624f52831a27307554a57e",
+    "productRelevance/logistics": "49431f6f5e8156dfe935de7706e884ec247531281b624f52831a27307554a57e",
+    "productRelevance/maintenance": "49431f6f5e8156dfe935de7706e884ec247531281b624f52831a27307554a57e",
+    "productRelevance/manufacturing": "49431f6f5e8156dfe935de7706e884ec247531281b624f52831a27307554a57e",
+    "uniqueness": "97f0525cc2c20ea8e22f0d03bca09cb614b558c9ef10f60570f5dfae2336d41c"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e4",
+      "e5"
+     ],
+     "explanation": "Article 10 accurately covers institutions in Articles 7 §1, 8 and 9. Article 7 §1 permits PC124 by CAO to delegate specified administrative tasks to expressly designated bodies; Article 8 concerns recognised primary unemployment payment institutions paying supplementary benefits; Article 9 §1 concerns bodies created by signatory parties to pay the Article 4 §1 point 8 benefit, with recognition or withdrawal under §2. The record's example is accurate but actor context is incomplete. Read Article 9 and distinguish a specifically designated institution from any entity that merely pays a benefit.",
+     "id": "f1",
+     "missingSource": "Complete relevant Article 4 benefit categories, Article 7 §2 mandate conditions, current individual implementing CAOs and institutional designations.",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    },
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Archived CAO of 19 March 2026, 199672/CO/124, arts 2–4 and annex, identifies the 2016 coordinated statutes and adds art 4 §1 point 16° (supplement for workers in end-of-career employment) with effect 1 January 2026. It is not a wholesale replacement and does not by itself repeal the reviewed provisions. Its text extraction was read; visual confirmation of this amendment and full subsequent amendment/binding history remain outstanding. The 2016 deposited text was independently visually checked at https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2016-009904.pdf. The original agreement's declared commencement is 1 October 2016, indefinite duration; a generally binding decree for registration 134501/CO/124 itself was not located. Do not confuse it with decrees for registrations 134503–134505 or the 1960 founding decision.",
+     "id": "f2",
+     "path": "/limitations",
+     "proposedCorrection": "Verify any later amendment, applicable designating CAOs and binding status before a current institutional rule is approved.",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "explanation": "Liability for advances and accounting for their use are duties of the designated bodies to Constructiv, not the ordinary employer. They remain useful context for tracing payment responsibility and potential disputes over disbursement, without imposing an employer duty.",
+     "id": "f3",
+     "path": "/actor/text",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-4fe161cb23f125011cd3ef8b",
+      "p-eaf5f49bd1f56fee7c7cc262",
+      "p-a099c09077e60a8f8d49db6b",
+      "p-3feef190a339c9627bbaf205",
+      "p-562b5fb13e36a170cb07beaa",
+      "p-2a148a430f08209c8e442607",
+      "p-e53d50018896b94ece0d9a27",
+      "p-3adbf0d6f58c941ae1175b00"
+     ],
+     "resolutionNote": "Original operational rejection is justified; preserve institutional payment context.",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-276ced6f099c7999009072b4-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+   "originalResultSha256": "95e23f7ca8d57735c1bf6cb47c665eb50ed5783155e5f474f9e16d40b6c1206e",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "constructiv-statutes-cao-2016",
+     "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+    },
+    {
+     "sourceId": "constructiv-statutes-cao-2026",
+     "sourceSha256": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801"
+    },
+    {
+     "sourceId": "annual-holidays-laws-1971",
+     "sourceSha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-4fe161cb23f125011cd3ef8b"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-eaf5f49bd1f56fee7c7cc262"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a099c09077e60a8f8d49db6b"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3feef190a339c9627bbaf205"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-562b5fb13e36a170cb07beaa"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-2a148a430f08209c8e442607"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e53d50018896b94ece0d9a27"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3adbf0d6f58c941ae1175b00"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-v2-20261213",
+   "originalUnreadSources": [
+    "Full Article 4 benefit and Article 7 §2 mandate context; current implementing CAOs and actual designations; generally binding decree for 134501 itself and subsequent amendments; authentic status and visual verification of 199672."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "adc76c8070bfd511533c7058fe71cb3541019ccf07c437151b6bd4f8918065a6",
+   "propositionId": "lk-e9f947f6-be8b-4ffa-862c-ca024bb3f6f8",
+   "records": {
+    "lk-e9f947f6-be8b-4ffa-862c-ca024bb3f6f8": {
+     "declaredLegalValidity": null,
+     "digest": "adc76c8070bfd511533c7058fe71cb3541019ccf07c437151b6bd4f8918065a6",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-4fe161cb23f125011cd3ef8b",
+       "quote": "Artikel 10. De in artikelen 7 § 1, 8 en 9 beoogde",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-4fe161cb23f125011cd3ef8b",
+       "quote": "instellingen zijn aansprakelijk voor de door",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-4fe161cb23f125011cd3ef8b",
+       "quote": "aanwending ervan verantwoorden.",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-eaf5f49bd1f56fee7c7cc262",
+       "quote": "aan de voor de betaling van de",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-a099c09077e60a8f8d49db6b",
+       "quote": "(een deel van) de administratieve organisatie van",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "annual-holidays-laws-1971": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8",
+    "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+    "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801"
+   }
+  },
+  {
+   "assessmentId": "qa-37acb4afe9e882ff4315e5dc50ee2ad1e4e628cc13aa81a5e51d0ea525642084",
+   "assessmentSha256": "37acb4afe9e882ff4315e5dc50ee2ad1e4e628cc13aa81a5e51d0ea525642084",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "575e69776237409761ff67ae5dc038935a87173b7787fc405b6f0f371acd4376",
+    "atomicity": "950c05c47fda4c3500b48c7e63badc91a15dc3e2b92eba58882c523ad040e161",
+    "contextCompleteness": "bfc2c5d76ad47d8e044248eeae5b27e4d8686913fdd7e5875923cf80f902db13",
+    "correctness": "853e9265285348448f4ce266bb2e7320b368be8cad5e2a85454ba55639dbe084",
+    "evidenceCompleteness": "9e529857670bc5c5b108dd3071864747df6c14fb10c4411fbc3cdcc2f547ca9f",
+    "legalForce": "0b0cdc738a087d559500c1e1ca4cfa26b6e2c7c8572ea02b7fda372df6c8f912",
+    "logicalCompleteness": "51d4b4a842269daafd97f2c859520eb22ff49e569927f27ac0a81570bc878d1b",
+    "productRelevance/cleaning": "fa858a47c68e442430c7c60cfa69c60d8a2ef8bc0019b81ecc221de05b71b55f",
+    "productRelevance/construction": "98e4a73366920da5ae858a3f36a28376d684bc5cba4c454ac33565c1949b4352",
+    "productRelevance/employment-agencies": "fa858a47c68e442430c7c60cfa69c60d8a2ef8bc0019b81ecc221de05b71b55f",
+    "productRelevance/logistics": "fa858a47c68e442430c7c60cfa69c60d8a2ef8bc0019b81ecc221de05b71b55f",
+    "productRelevance/maintenance": "fa858a47c68e442430c7c60cfa69c60d8a2ef8bc0019b81ecc221de05b71b55f",
+    "productRelevance/manufacturing": "565bb17c2ee6a9ad2819fee9a41cf4895f64d870bd717ff1506a9bcb98ad6d81",
+    "uniqueness": "ee55bd6c3a1362ecc0e776ae30d1b90047091f25b99bdac53f19b848a3cc68e5"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "SCOPE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "explanation": "Article 3 covers only the four subcommittees created in Article 1: electricians installation/distribution, bodywork, precious metals and metal trade, for mainly manual workers and their employers. Article 1 expressly excludes certain other committees including construction PC124 from electricians' scope, and includes activity-specific and logistics exclusions. Do not identify a company's committee merely by its worksite or a generic metal-related activity.",
+     "id": "f1",
+     "path": "/actor/text",
+     "proposedCorrection": "Explicitly link Article 1 scope and maintain the distinction between construction and qualifying specialist employers; no committee classification by Flie.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "explanation": "Archived 1968 Act arts 25,26,28,32 distinguish notice, limited normative binding effect and general binding declaration. Article 26 does not automatically make every clause binding on every employer after 15 days: it concerns individual employment relations of other employers/workers than Art 19 within committee and CAO scope, subject to a conflicting written individual contract. Article 32 limits retrospective effect of general binding declaration to one year before publication. Full Art 19, hierarchy and residual individual-contract effects remain to be verified. Parent committee approval under the founding decree is a separate issue from substantive CAO validity, representation, binding status and application to a given employer. Article 37 of the 1968 Act concerns creation and scope of subcommittees. Article 8 of the Act and full Article 19 binding rules require direct review before a complete legal rule can be formed.",
+     "id": "f2",
+     "missingSource": "Current authentic CAO Act Arts 8,19 and complete scope and binding provisions.",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "The archive ends with 2012 amendment history. A later royal decree of 18 April 2023 NUMAC 2023202257 (https://refli.be/nl/lex/2023202257) changes Article 2 point 4 membership numbers; it does not on its face amend Article 3. Complete current consolidated history remains unverified. Acquire authentic amendment, do not infer Article 3 repeal from Article 2 change.",
+     "id": "f3",
+     "missingSource": "Authentic 2023 amending decree and current consolidated 1985 decree, including subsequent amendments.",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "explanation": "The no-parent-approval rule is institutional and indirectly informs validity and retrieval for specialist electricians/metal firms; not a direct ordinary employer task. Original rejection is justified for PC124 operational retrieval but does not imply absence of relevance for other Belgian sectors.",
+     "id": "f4",
+     "path": "/actor/text",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-246b381e39651e662f3c8490",
+      "p-6ed01121a9eb340ab3b83468",
+      "p-5e291e932b6dd5fbb5179260",
+      "p-9972530511d59e4ff1b0966e",
+      "p-8965a4b8e62645e9a98440ca",
+      "p-f6a9cdac2809fbc9e2875a18",
+      "p-7e368a41bca44b22b1a24544",
+      "p-a697d61c3b1144682431b98f",
+      "p-b10d7b922e4e22a2a1200b1c",
+      "p-0bdd4ed71d11f396d4bbc92d"
+     ],
+     "resolutionNote": "Keep as legal-source context; no employer compliance task.",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4d5eb633f63066815b9e551b-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+   "originalResultSha256": "a452bee4dcca532c4923b5ebc6a7e2e3790a3927cb1964b2022fdc544e721b75",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "cao-deposit-notice-2023-12-15",
+     "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484"
+    },
+    {
+     "sourceId": "cao-deposit-notice-2022-08-05",
+     "sourceSha256": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba"
+    },
+    {
+     "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+     "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+    },
+    {
+     "sourceId": "collective-agreements-act-1968",
+     "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-246b381e39651e662f3c8490"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-6ed01121a9eb340ab3b83468"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-5e291e932b6dd5fbb5179260"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-9972530511d59e4ff1b0966e"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-8965a4b8e62645e9a98440ca"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-f6a9cdac2809fbc9e2875a18"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-7e368a41bca44b22b1a24544"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a697d61c3b1144682431b98f"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b10d7b922e4e22a2a1200b1c"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0bdd4ed71d11f396d4bbc92d"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-v2-20261213",
+   "originalUnreadSources": [
+    "Authentic 2023 RD 2023202257 and current consolidated 1985 decree; complete CAO Act Arts 8 and 19 and binding hierarchy, subsequent amendments and employer-specific committee scope."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+   "propositionId": "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+   "records": {
+    "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4": {
+     "declaredLegalValidity": null,
+     "digest": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-246b381e39651e662f3c8490",
+       "quote": "De collectieve arbeidsovereenkomsten, gesloten in de bij artikel 1 opgerichte paritaire subcomit",
+       "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+       "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-246b381e39651e662f3c8490",
+       "quote": "moeten door het Paritair Comit",
+       "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+       "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-246b381e39651e662f3c8490",
+       "quote": "voor de sectors die aan de metaal-, machine- en elektrische bouw verwant zijn, niet worden goedgekeurd.",
+       "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+       "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "cao-deposit-notice-2022-08-05": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba",
+    "cao-deposit-notice-2023-12-15": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+    "collective-agreements-act-1968": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30",
+    "joint-subcommittees-royal-decree-1985-03-13": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+   }
+  },
+  {
+   "assessmentId": "qa-707128316d67ebc20585cb956e1c4d1ae44900092b76b3da5dc10f2305e57552",
+   "assessmentSha256": "707128316d67ebc20585cb956e1c4d1ae44900092b76b3da5dc10f2305e57552",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "f68876ac6f8f2c2ec89a98871f5b69f5075e84034127413284dfe72d5789a1ac",
+    "atomicity": "f5de9bf68aa1c119fd2989f4244ce41d57507ab52eed19713da43a0fe262a92d",
+    "contextCompleteness": "6d4ea4a8d32cf6292a41d9298f28d78503ab383183a530ff097c4399b4ef647c",
+    "correctness": "411fddb868f856c73cd27f088ef5922bbd519442206e1ca417333fa2d0a45251",
+    "evidenceCompleteness": "c930cb0ed1714cc868e378365748b0efafe5f38c40d7a47672dadad575a42157",
+    "legalForce": "9ce9d70778549c4c893ce6e7cc1af75cc5e46d08f619396628eb62e140eab176",
+    "logicalCompleteness": "80d6755637d6e2a9cf9a96f4cc46550f4805ed75bbd3dbf555b647fd702f1c6c",
+    "productRelevance/cleaning": "f4b80b1f9d1f5eb3e72dd39400365adab804e9186e9221af3399d2d8d7f7e52e",
+    "productRelevance/construction": "e79494b88ef7692a29648e51106abaef7110184a8937d73d53dd41dc844f4c3a",
+    "productRelevance/employment-agencies": "f4b80b1f9d1f5eb3e72dd39400365adab804e9186e9221af3399d2d8d7f7e52e",
+    "productRelevance/logistics": "f4b80b1f9d1f5eb3e72dd39400365adab804e9186e9221af3399d2d8d7f7e52e",
+    "productRelevance/maintenance": "f4b80b1f9d1f5eb3e72dd39400365adab804e9186e9221af3399d2d8d7f7e52e",
+    "productRelevance/manufacturing": "f55a3fde24dce3169717bc805c6f4fff4ef2efef018bfa264de84a80fe9f4d7b",
+    "uniqueness": "c1bea836f87379c011258f0b5b946c64e1ef08eb71c82bf60f5b59c5f6a345ae"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "The official deposited CAO 174156/CO/106.02 (https://public-search.werk.belgie.be/website-download-service/joint-work-convention/10602/10602-2022-004963.pdf) confirms the 1 February 2022–31 January 2023 fixed term and three-month registered termination notice in Art 8; visually checked page 2. Scope in Art 1 explicitly names PSC106.02 employers and workers, rather than only inference from the notice suffix. It concerns home-to-usual-workplace transport and separate mode-dependent rules, not a construction-site travel allowance. The notice cannot establish the amount or entitlement.",
+     "id": "f1",
+     "path": "/limitations",
+     "proposedCorrection": "Preserve source identity and precise historical scope; obtain authentic full CAO and any general binding decree, do not infer rates from notice.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "Successive same-subject instruments located: 178078 (RD 15 June 2023 NUMAC 2023042638), 183431 (RD 4 Feb 2024 NUMAC 2024000417), 186325 of 9 Feb 2024 (RD 1 Oct 2024 NUMAC 2024009109, https://etaamb.openjustice.be/nl/2024009109.html, Art 8 term Feb 2024–Jan 2025), 192558 of 14 Feb 2025 (RD 27 May 2025 NUMAC 2025003104, https://refli.be/nl/lex/2025003104, Art 8 term Feb 2025–Jan 2026). ACV's 2026 notice https://www.hetacv.be/acvbie/actualiteit/2026/02/26/tussenkomst-werkgever-vervoerskosten-1-februari-2026 indicates updated transport amounts from Feb 2026; no authentic 2026 CAO confirmed. These are source leads and successive subject terms, not verified legal replacement relations. The 2022 rate must not be used currently.",
+     "id": "f2",
+     "missingSource": "Authentic archived 174156 and later CAOs/decrees; verified successor/version chain and 2026 applicable transport text; Article 23 individual-contract residual effects where relevant.",
+     "path": "/timing/0",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "Transport reimbursement is directly relevant to employers within PSC106.02 manufacturing, but this historical notice is only contextual; ordinary PC124 construction employment requires different verified provisions.",
+     "id": "f3",
+     "path": "/actor/text",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-d10f75546f2641921ece1ff6",
+      "p-37d9ace0c1876636354b51a3",
+      "p-7e368a41bca44b22b1a24544",
+      "p-a697d61c3b1144682431b98f",
+      "p-b10d7b922e4e22a2a1200b1c",
+      "p-0bdd4ed71d11f396d4bbc92d"
+     ],
+     "resolutionNote": "Preserve historical reference for manufacturing/adjacent sectors without promoting it into current employer logic.",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4d5eb633f63066815b9e551b-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+   "originalResultSha256": "a452bee4dcca532c4923b5ebc6a7e2e3790a3927cb1964b2022fdc544e721b75",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "cao-deposit-notice-2023-12-15",
+     "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484"
+    },
+    {
+     "sourceId": "cao-deposit-notice-2022-08-05",
+     "sourceSha256": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba"
+    },
+    {
+     "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+     "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+    },
+    {
+     "sourceId": "collective-agreements-act-1968",
+     "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-d10f75546f2641921ece1ff6"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-37d9ace0c1876636354b51a3"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-7e368a41bca44b22b1a24544"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a697d61c3b1144682431b98f"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b10d7b922e4e22a2a1200b1c"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0bdd4ed71d11f396d4bbc92d"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-v2-20261213",
+   "originalUnreadSources": [
+    "Authentic archived deposited CAO 174156 and binding status, 178078/183431/186325/192558 with verified successor relationship, 2026 primary CAO and applicable individual-contract residual effects."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "1b6faa2fb3309a28167e5cfba9825c597a0c0d70f65f236e1d52df749a549e81",
+   "propositionId": "lk-d58cbd8b-f61f-4f49-8240-fd66ff6b9d29",
+   "records": {
+    "lk-d58cbd8b-f61f-4f49-8240-fd66ff6b9d29": {
+     "declaredLegalValidity": null,
+     "digest": "1b6faa2fb3309a28167e5cfba9825c597a0c0d70f65f236e1d52df749a549e81",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-d10f75546f2641921ece1ff6",
+       "quote": "PARITAIR SUBCOMITE VOOR DE BETONINDUSTRIE\nCollectieve arbeidsovereenkomst gesloten op 25/03/2022, neergelegd op 05/04/2022 en geregistreerd op 15/07/2022.\n- onderwerp : Vervoerkosten\n- geldigheidsduur : van 01/02/2022 tot 31/01/2023, met opzeggingsbeding",
+       "sourceId": "cao-deposit-notice-2022-08-05",
+       "sourceSha256": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-37d9ace0c1876636354b51a3",
+       "quote": "- registratienummer : 174156/CO/1060200.",
+       "sourceId": "cao-deposit-notice-2022-08-05",
+       "sourceSha256": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "cao-deposit-notice-2022-08-05": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba",
+    "cao-deposit-notice-2023-12-15": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+    "collective-agreements-act-1968": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30",
+    "joint-subcommittees-royal-decree-1985-03-13": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+   }
+  },
+  {
+   "assessmentId": "qa-7da0573dd320bdc9cf4d36229db76ec08262224adac70241d6f442c3a978979d",
+   "assessmentSha256": "7da0573dd320bdc9cf4d36229db76ec08262224adac70241d6f442c3a978979d",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "ae0886d17d613855a05bb6c24d5671cf5dc268a991bc4fa1d9ced87a9850ebf3",
+    "atomicity": "76eeb4bd58815fe7d4f4936383ebeaea93a04dabb38648857d45d7ac379f2d59",
+    "contextCompleteness": "4854847151e8548f61d5458c954587f7f8972367a6ae79907b52373f9d9c151b",
+    "correctness": "dd07baab2e60c951780d7f5b9e545f4274406a884a21354af580076543313f7a",
+    "evidenceCompleteness": "ffc29f84cac680664883202cb9dcad776ae9b3161f9c380d22075e09bd5c5ea6",
+    "legalForce": "05729facefdd55f1fa0c123306c5ddb3cefa6105d8a56c3d90ea32faaa6ba4de",
+    "logicalCompleteness": "0004bc95bbdab9e2c70bf818cf7e370e53ea8c95104102801f83a29054e221f9",
+    "productRelevance/cleaning": "583cd01c9f9f3356b3a9dce12ba48863385533aa0e7cf1238b7cd62e6c82583f",
+    "productRelevance/construction": "b49cccc140ed07528d69ab08bc2e6e96b5a15b6531c0a3ba36abba09d2a27875",
+    "productRelevance/employment-agencies": "583cd01c9f9f3356b3a9dce12ba48863385533aa0e7cf1238b7cd62e6c82583f",
+    "productRelevance/logistics": "583cd01c9f9f3356b3a9dce12ba48863385533aa0e7cf1238b7cd62e6c82583f",
+    "productRelevance/maintenance": "583cd01c9f9f3356b3a9dce12ba48863385533aa0e7cf1238b7cd62e6c82583f",
+    "productRelevance/manufacturing": "583cd01c9f9f3356b3a9dce12ba48863385533aa0e7cf1238b7cd62e6c82583f",
+    "uniqueness": "bc2e4411ca6af52833c1f33d17382fbd4cb5122f7ed8ee8d3d10d7eb2d8233bb"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "explanation": "Archived Article 65 §2 of the coordinated annual-holiday laws, read in full, empowers the King to determine non-application of the specified annual contribution for employers liable to the construction subsistence fund when the fund contribution finances specified holiday-pay components, and in that case requires the fund to transfer amounts actually collected to the paying institution. It excludes specified assimilated days from the described funding basis. The current CAO statement is faithful but only a cross-reference; it does not establish a current contribution rate, exemption or employer payment mechanism on its own. The specific implementing decision and current rate history remain unread.",
+     "id": "f1",
+     "missingSource": "Applicable implementing royal decision under Article 65 §2, complete current contribution provisions and authentic binding decree for 2016 CAO.",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Archived CAO of 19 March 2026, 199672/CO/124, arts 2–4 and annex, identifies the 2016 coordinated statutes and adds art 4 §1 point 16° (supplement for workers in end-of-career employment) with effect 1 January 2026. It is not a wholesale replacement and does not by itself repeal the reviewed provisions. Its text extraction was read; visual confirmation of this amendment and full subsequent amendment/binding history remain outstanding. The 2016 deposited text was independently visually checked at https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2016-009904.pdf. The original agreement's declared commencement is 1 October 2016, indefinite duration; a generally binding decree for registration 134501/CO/124 itself was not located. Do not confuse it with decrees for registrations 134503–134505 or the 1960 founding decision.",
+     "id": "f2",
+     "path": "/limitations",
+     "proposedCorrection": "Distinguish the existing statutory enabling rule from proof of the current implementation and rates.",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e4",
+      "e5"
+     ],
+     "explanation": "The immediate obligation is the fund's financing contribution, not a direct payment instruction to a construction employer. However Article 65 §2 expressly concerns employers liable to the construction fund, so there is indirect relevance to payroll and holiday-pay financing, beyond the original blanket irrelevance conclusion.",
+     "id": "f3",
+     "path": "/actor/text",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-b748051207962f862a5d7edf",
+      "p-07bbb4237d6e59c0e094eba1",
+      "p-236b7dc551bd03967a8ef356",
+      "p-2a148a430f08209c8e442607",
+      "p-e53d50018896b94ece0d9a27",
+      "p-3adbf0d6f58c941ae1175b00"
+     ],
+     "resolutionNote": "Retain as indirect, non-executable statutory context; separate any future employer-facing rule from this one.",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-276ced6f099c7999009072b4-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+   "originalResultSha256": "95e23f7ca8d57735c1bf6cb47c665eb50ed5783155e5f474f9e16d40b6c1206e",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "constructiv-statutes-cao-2016",
+     "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+    },
+    {
+     "sourceId": "constructiv-statutes-cao-2026",
+     "sourceSha256": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801"
+    },
+    {
+     "sourceId": "annual-holidays-laws-1971",
+     "sourceSha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-b748051207962f862a5d7edf"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-07bbb4237d6e59c0e094eba1"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-236b7dc551bd03967a8ef356"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-2a148a430f08209c8e442607"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e53d50018896b94ece0d9a27"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3adbf0d6f58c941ae1175b00"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-v2-20261213",
+   "originalUnreadSources": [
+    "Specific decision implementing coordinated annual-holiday laws Article 65 §2; current contribution provisions, rate changes and payment mechanics; generally binding decree for 134501 itself and subsequent amendments, authentic status and visual verification of 199672."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "8c2cf63d7a2011001206c17bdcd14e80da1af8589d1874d863d463432a179a9d",
+   "propositionId": "lk-aba498d3-c549-4a5c-9fc8-56987418936c",
+   "records": {
+    "lk-aba498d3-c549-4a5c-9fc8-56987418936c": {
+     "declaredLegalValidity": null,
+     "digest": "8c2cf63d7a2011001206c17bdcd14e80da1af8589d1874d863d463432a179a9d",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-b748051207962f862a5d7edf",
+       "quote": "Artikel 11. De tegemoetkoming van Building your",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-b748051207962f862a5d7edf",
+       "quote": "Benefits, beoogd bij artikel 4 § 3, 3°, gebeurt",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-b748051207962f862a5d7edf",
+       "quote": "conform de wettelijke bepalingen ter zake.",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-07bbb4237d6e59c0e094eba1",
+       "quote": "3° een deel van het wettelijk vakantiegeld, zoals",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-07bbb4237d6e59c0e094eba1",
+       "quote": "bepaald in artikel 65, § 2 van het koninklijk",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "annual-holidays-laws-1971": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8",
+    "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+    "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801"
+   }
+  },
+  {
+   "assessmentId": "qa-d9f8266c36cf74181ef9f63f996b7389a090784f53d023427cdd1a98b23fc8f1",
+   "assessmentSha256": "d9f8266c36cf74181ef9f63f996b7389a090784f53d023427cdd1a98b23fc8f1",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "ba00a7828a85904a2fe99a1d8877ca8dbaf3cad2e270daf7e90c5a82287befc3",
+    "atomicity": "49f3f93b89fdef8bc3843e26edd25aa870c0a13d05c83adb30f1d69563960ab0",
+    "contextCompleteness": "9ef0b07b44a2c9f9da8ffa2637def057f7b5c15c8033dc6c78eed71285fa07f3",
+    "correctness": "d13a1580bfa0263c8339b63ef8f7ecd8925e5d3f148250720a6835a7dcd1cf6f",
+    "evidenceCompleteness": "d2b4c139831be68171f3370dabf8c3b256568158f9dc1ff1c3cc15ea65087f47",
+    "legalForce": "66e48a7ed8e8223dc017aab32b5bb708ccbaf337295c8af1cc6816c56c1bfc21",
+    "logicalCompleteness": "b82f62db285a54129bb56ae0c579c4f762aeea1bd95c6638cd7b52913ee64cd2",
+    "productRelevance/cleaning": "a9a47af0a28d6e04c835e07168876fa9d6f8a480dbd8b7d4f9b5a3a8c6210642",
+    "productRelevance/construction": "b9da82b17ec8bf7bc2dc3f39017844b06e634610c8fc81e74aeb558201478b62",
+    "productRelevance/employment-agencies": "a9a47af0a28d6e04c835e07168876fa9d6f8a480dbd8b7d4f9b5a3a8c6210642",
+    "productRelevance/logistics": "a9a47af0a28d6e04c835e07168876fa9d6f8a480dbd8b7d4f9b5a3a8c6210642",
+    "productRelevance/maintenance": "a9a47af0a28d6e04c835e07168876fa9d6f8a480dbd8b7d4f9b5a3a8c6210642",
+    "productRelevance/manufacturing": "a9a47af0a28d6e04c835e07168876fa9d6f8a480dbd8b7d4f9b5a3a8c6210642",
+    "uniqueness": "654d7e5e0dbb3d53466276408ed977cb1fbcf45290477993691b1f1f1cd42524"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+     ],
+     "explanation": "The format observation is supported by both quarry entries, but CS group identifiers and individual CO registration numbers must remain distinct. The apparent absence of a suffix in the Gazette is not proof that the original agreement lacks a committee assignment. No authoritative registration schema or full individual agreements were reviewed.",
+     "id": "f1",
+     "path": "/action/text",
+     "proposedCorrection": "Treat the observed layout as source-parsing context; preserve parent notice, committee context and each individual identifier without inferring an authoritative number format.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    },
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e1",
+      "e3"
+     ],
+     "explanation": "Archived 1968 Act arts 25,26,28,32 distinguish notice, limited normative binding effect and general binding declaration. Article 26 does not automatically make every clause binding on every employer after 15 days: it concerns individual employment relations of other employers/workers than Art 19 within committee and CAO scope, subject to a conflicting written individual contract. Article 32 limits retrospective effect of general binding declaration to one year before publication. Full Art 19, hierarchy and residual individual-contract effects remain to be verified.",
+     "id": "f2",
+     "path": "/limitations",
+     "proposedCorrection": "Qualify the general binding-effect statement and separate the Article 26 route from a general binding declaration.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e3"
+     ],
+     "explanation": "These are PSC102.02 and 102.04 quarry entries. Source ingestion context can help later Belgian sectors and construction-adjacent research but is not a direct PC124 employer obligation.",
+     "id": "f3",
+     "path": "/actor/text",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-c6ac3e865a8e15f790beaacb",
+      "p-f9f8901cc7b1b4620a98716d",
+      "p-7e368a41bca44b22b1a24544",
+      "p-a697d61c3b1144682431b98f",
+      "p-b10d7b922e4e22a2a1200b1c",
+      "p-0bdd4ed71d11f396d4bbc92d"
+     ],
+     "resolutionNote": "Retain as restricted source-navigation context, not executable law.",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4d5eb633f63066815b9e551b-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+   "originalResultSha256": "a452bee4dcca532c4923b5ebc6a7e2e3790a3927cb1964b2022fdc544e721b75",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "cao-deposit-notice-2023-12-15",
+     "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484"
+    },
+    {
+     "sourceId": "cao-deposit-notice-2022-08-05",
+     "sourceSha256": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba"
+    },
+    {
+     "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+     "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+    },
+    {
+     "sourceId": "collective-agreements-act-1968",
+     "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-c6ac3e865a8e15f790beaacb"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-f9f8901cc7b1b4620a98716d"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-7e368a41bca44b22b1a24544"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a697d61c3b1144682431b98f"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b10d7b922e4e22a2a1200b1c"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0bdd4ed71d11f396d4bbc92d"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-v2-20261213",
+   "originalUnreadSources": [
+    "Authoritative CS/CO registration schema and full individual quarry CAOs; current full 1968 Act Art 19 and hierarchy, binding and version history."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "97f46d71400295ca941cf4ae2cc076240fe7d1af5be25109326dd7793a2a0d5e",
+   "propositionId": "lk-4eb3cba7-761a-4a2d-a955-ec9241decc84",
+   "records": {
+    "lk-4eb3cba7-761a-4a2d-a955-ec9241decc84": {
+     "declaredLegalValidity": null,
+     "digest": "97f46d71400295ca941cf4ae2cc076240fe7d1af5be25109326dd7793a2a0d5e",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-c6ac3e865a8e15f790beaacb",
+       "quote": "- onderwerp : Slotakte van 7 collectieve arbeidsovereenkomsten d.d. 19/09/2023\n- registratienummer : 183444/CS/1020200.",
+       "sourceId": "cao-deposit-notice-2023-12-15",
+       "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-c6ac3e865a8e15f790beaacb",
+       "quote": "- registratienummer : 183437/CO/ .",
+       "sourceId": "cao-deposit-notice-2023-12-15",
+       "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-f9f8901cc7b1b4620a98716d",
+       "quote": "- onderwerp : Slotakte van 7 cao's van 19 september 2023\n- registratienummer : 183480/CS/1020400.",
+       "sourceId": "cao-deposit-notice-2023-12-15",
+       "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-f9f8901cc7b1b4620a98716d",
+       "quote": "1 . Collectieve arbeidsovereenkomst gesloten op 19/09/2023, neergelegd op 10/10/2023 en geregistreerd op 31/10/2023.",
+       "sourceId": "cao-deposit-notice-2023-12-15",
+       "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "cao-deposit-notice-2022-08-05": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba",
+    "cao-deposit-notice-2023-12-15": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+    "collective-agreements-act-1968": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30",
+    "joint-subcommittees-royal-decree-1985-03-13": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+   }
+  },
+  {
+   "assessmentId": "qa-dc2301ee40c3fc437c55c6abca85ef7f146ce3873f2e9e55454671bb28ad0218",
+   "assessmentSha256": "dc2301ee40c3fc437c55c6abca85ef7f146ce3873f2e9e55454671bb28ad0218",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "e3dfeded6e71f8072cd03ea214d66b58b5539775ea405ff6992bda7ad8ff0bfc",
+    "atomicity": "29a0b9f6b737fcf06f1e8d234fb63eadc5730c44c43ae232400b80e214a1265e",
+    "contextCompleteness": "70a49912837f56945d46faca54c402fb1241ee9b314fd6f5cac35d511c131379",
+    "correctness": "7a798bea675e0e25021b6f2ffdc3dd9b4a53da271d0de3c4e3a9783b2be342a4",
+    "evidenceCompleteness": "82480b976cd7489a18a57ae1fce534517e1b0ddc0b5d22dddf2e4fbd1365a769",
+    "legalForce": "ff4fe45c39b80dfffdbcb1dea21380bb0ae049f8be6c92b4c019839b7dffe1cd",
+    "logicalCompleteness": "e3a56724ae6794338387516d86e9dafc049dc3a9ad92342ca3894df1b5266f2e",
+    "productRelevance/cleaning": "2bd3fb63b0cf6fc5c60e95bf7bab9bfb1d524a305bc2a86bd1a7e32a06d82a34",
+    "productRelevance/construction": "611d2f18bf3f8fcdbc9a0224551ab432a8633037feba00f3a5adc04b98e75fc2",
+    "productRelevance/employment-agencies": "2bd3fb63b0cf6fc5c60e95bf7bab9bfb1d524a305bc2a86bd1a7e32a06d82a34",
+    "productRelevance/logistics": "2bd3fb63b0cf6fc5c60e95bf7bab9bfb1d524a305bc2a86bd1a7e32a06d82a34",
+    "productRelevance/maintenance": "2bd3fb63b0cf6fc5c60e95bf7bab9bfb1d524a305bc2a86bd1a7e32a06d82a34",
+    "productRelevance/manufacturing": "2bd3fb63b0cf6fc5c60e95bf7bab9bfb1d524a305bc2a86bd1a7e32a06d82a34",
+    "uniqueness": "163e2bfabeebb2590e0e196c9319d8b54a777d77c83f539a85f05db4d190d71a"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "explanation": "Annex 1 art 1 entries 2° and 3° match the identifiers and 2014 amendment. However main CAO art 3 §§1–2 supplies the legal effect: references to BOTH the former training and safety funds in PC124 agreements must be read as references to fbz-fse Constructiv, and the annex lists concerned agreements. This is a material retrieval dependency, not merely an unimportant list. The record's limitations already mention the training-fund redirection, so the historical claim is not false. The annex does not extend expired training schemes or establish current eligibility.",
+     "id": "f1",
+     "path": "/action/text",
+     "proposedCorrection": "Keep the enumerated agreements as source-navigation context; explicitly link the separate main-agreement Article 3 identity redirection and verify each applicable scheme's later amendments.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "explanation": "Archived CAO of 19 March 2026, 199672/CO/124, arts 2–4 and annex, identifies the 2016 coordinated statutes and adds art 4 §1 point 16° (supplement for workers in end-of-career employment) with effect 1 January 2026. It is not a wholesale replacement and does not by itself repeal the reviewed provisions. Its text extraction was read; visual confirmation of this amendment and full subsequent amendment/binding history remain outstanding. The 2016 deposited text was independently visually checked at https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2016-009904.pdf. The original agreement's declared commencement is 1 October 2016, indefinite duration; a generally binding decree for registration 134501/CO/124 itself was not located. Do not confuse it with decrees for registrations 134503–134505 or the 1960 founding decision. The Gazette reproduction of RD 11 June 2018, NUMAC 2018201650, confirms subsequent amendment and extension of the framework CAO 95392/CO/124 and name changes (https://etaamb.openjustice.be/nl/koninklijk-besluit-van-11-juni-2018_n2018201650.html). That is not proof of continuation of 95393 or 95394.",
+     "id": "f2",
+     "path": "/limitations",
+     "proposedCorrection": "Verify each relevant CAO's current version and generally-binding status separately.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e3",
+      "e5"
+     ],
+     "explanation": "Annex list is contextual for resolving PC124 training/premium source identifiers, not a direct employer reporting obligation. Original rejection is justified for operational retrieval, not deletion of source knowledge.",
+     "id": "f3",
+     "path": "/actor/text",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-bf3a333f478ab3e670d1f455",
+      "p-d7fce8fa962995d157d515b6",
+      "p-de0686ceaa621cda1c48d079",
+      "p-76b3c22be7aa27aa9a3d613d",
+      "p-8c1fc1ba24df1527eab8839e",
+      "p-2a148a430f08209c8e442607",
+      "p-e53d50018896b94ece0d9a27",
+      "p-3adbf0d6f58c941ae1175b00"
+     ],
+     "resolutionNote": "Retain as restricted source-navigation context.",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-276ced6f099c7999009072b4-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+   "originalResultSha256": "95e23f7ca8d57735c1bf6cb47c665eb50ed5783155e5f474f9e16d40b6c1206e",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "constructiv-statutes-cao-2016",
+     "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+    },
+    {
+     "sourceId": "constructiv-statutes-cao-2026",
+     "sourceSha256": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801"
+    },
+    {
+     "sourceId": "annual-holidays-laws-1971",
+     "sourceSha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-bf3a333f478ab3e670d1f455"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-d7fce8fa962995d157d515b6"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-de0686ceaa621cda1c48d079"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-76b3c22be7aa27aa9a3d613d"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-8c1fc1ba24df1527eab8839e"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-2a148a430f08209c8e442607"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e53d50018896b94ece0d9a27"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3adbf0d6f58c941ae1175b00"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-v2-20261213",
+   "originalUnreadSources": [
+    "Current effective versions and successor chains of listed CAOs 95392, 95393, 95394 and 123031; generally binding declaration for 134501 itself and subsequent amendment/termination history; authentic status of 199672; visual verification of the 2026 amendment."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "2c1815f1953ad79d3bdc0099d96bdcd76e9eca99ebc5690f7b9ce713092dd08e",
+   "propositionId": "lk-2f15a43f-0660-4662-bfea-4ee397ed377e",
+   "records": {
+    "lk-2f15a43f-0660-4662-bfea-4ee397ed377e": {
+     "declaredLegalValidity": null,
+     "digest": "2c1815f1953ad79d3bdc0099d96bdcd76e9eca99ebc5690f7b9ce713092dd08e",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-bf3a333f478ab3e670d1f455",
+       "quote": "Artikel 1. De collectieve arbeidsovereenkomsten",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-d7fce8fa962995d157d515b6",
+       "quote": "20 cao van 25 juni 2009 betreffende de organisatie",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-d7fce8fa962995d157d515b6",
+       "quote": "95393/CO/124, koninklijk besluit van 19 mei",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-d7fce8fa962995d157d515b6",
+       "quote": "30 cao van 25 juni 2009 betreffende de toekenning",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-d7fce8fa962995d157d515b6",
+       "quote": "van een opleidingspremie (registratienummer:",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "annual-holidays-laws-1971": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8",
+    "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+    "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801"
+   }
+  },
+  {
+   "assessmentId": "qa-e3eee1b4a30739c74f4a72c018777be87e4ccd5f0946c569b43f8b802dbf41b6",
+   "assessmentSha256": "e3eee1b4a30739c74f4a72c018777be87e4ccd5f0946c569b43f8b802dbf41b6",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "00d5a7079fdd81d7a0506fe2d72a89719ed6b4b46e9f79e005aacc46206c1bd1",
+    "atomicity": "5dad129a0c09ca82b28b7adab70d9b4bc7220799b8516dc4eab8a0ce2f4ee502",
+    "contextCompleteness": "e863cd2c85546087588e116f679811993efe06119dbf1f5bc893312f021793f4",
+    "correctness": "d0e4ace4635e7b07979efe976f8c9d7a49a1c6d6115191ace906bf931db1b37e",
+    "evidenceCompleteness": "de2159c567e3a326326b9d5be3f6b4f7bd333f7b0d49e8922b7ddbd66c982671",
+    "legalForce": "12e391cd20078577e2760115c3260bfc54ea9e1c21aee3caff332c9f08ee1617",
+    "logicalCompleteness": "1270bf7a1cc89e6091be11a29093288cb6f399bf28e78d89c27b2e2d222a1683",
+    "productRelevance/cleaning": "702bd4a08b0f7c6a462f610e3068a29ddfdb8286497cb41ad5aacb648f4e63ca",
+    "productRelevance/construction": "ab9016ef5eeff21dd83d31f416f8d41103bca4d856ae253c1b1eed896447fb2e",
+    "productRelevance/employment-agencies": "702bd4a08b0f7c6a462f610e3068a29ddfdb8286497cb41ad5aacb648f4e63ca",
+    "productRelevance/logistics": "702bd4a08b0f7c6a462f610e3068a29ddfdb8286497cb41ad5aacb648f4e63ca",
+    "productRelevance/maintenance": "702bd4a08b0f7c6a462f610e3068a29ddfdb8286497cb41ad5aacb648f4e63ca",
+    "productRelevance/manufacturing": "702bd4a08b0f7c6a462f610e3068a29ddfdb8286497cb41ad5aacb648f4e63ca",
+    "uniqueness": "b36d004d3714b3597769659a30f1c17d82bd73c785380e75b02fe76bfdf87224"
+   },
+   "originalAsOf": "2026-12-13",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e4",
+      "e5",
+      "e6",
+      "e7"
+     ],
+     "explanation": "Old Article 26 §1 was repealed. The corresponding archived Article 30bis §3/1 retains the EUR2500 threshold but expresses the PC124 proviso without the old condition of no contributions due in the corresponding quarter of the preceding year. Do not copy the historical qualifier into the current statutory definition without reviewing Article 34bis and current implementing text. Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+     "id": "f1",
+     "path": "/exceptions/0",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-8ab81a58ecbbef32588927c8",
+      "p-08b87a9e9be09a817c70876d",
+      "p-2e81f493b150b2b7a3791242"
+     ],
+     "resolutionNote": "Historical version only; use separately reviewed successor text.",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e5",
+      "e6",
+      "e7"
+     ],
+     "explanation": "Historical exception is accurately summarized. The full historical and current Article 34bis provision-payment mechanics remain unread; not a complete current eligibility decision.",
+     "id": "f2",
+     "missingSource": "Historical and current Article 34bis of RD 28 November 1969, including its scope and calculation.",
+     "path": "/exceptions/0",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-61f74301cd85b380186d4f6d-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+   "originalResultSha256": "8395ef1b9d664396f835b9511690a64e2997e3f25d55be9e6f51864e0537244a",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "royal-decree-2007-12-27-gazette",
+     "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+     "sourceId": "royal-decree-2007-12-27",
+     "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "chamber-55-3697-010",
+     "sourceSha256": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e"
+    },
+    {
+     "sourceId": "royal-decree-38-1967",
+     "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    },
+    {
+     "sourceId": "rsvz-withholding",
+     "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796"
+    },
+    {
+     "sourceId": "rsvz-withholding-press-release-2026-09-28",
+     "sourceSha256": "64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-8ab81a58ecbbef32588927c8"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-08b87a9e9be09a817c70876d"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-2e81f493b150b2b7a3791242"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-v2-20261213",
+   "originalUnreadSources": [
+    "Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+    "Historical/current Article 34bis provision mechanics."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+   "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+   "records": {
+    "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db": {
+     "declaredLegalValidity": null,
+     "digest": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-8ab81a58ecbbef32588927c8",
+       "quote": "Art. 26. § 1. Voor de toepassing van artikel 30bis, § 3, zevende lid,",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-8ab81a58ecbbef32588927c8",
+       "quote": "- aan de genoemde Rijksdienst alle geëiste aangiften heeft toegezon-",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-8ab81a58ecbbef32588927c8",
+       "quote": "den tot en met de aangiften betreffende het voorlaatste verlopen",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-8ab81a58ecbbef32588927c8",
+       "quote": "- niet meer dan 2.500,00 EUR verschuldigd is als bijdragen, vermeer-",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-8ab81a58ecbbef32588927c8",
+       "quote": "- in afwijking van het streepje dat voorafgaat, voor de werkgever die",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-8ab81a58ecbbef32588927c8",
+       "quote": "ressorteert onder het Paritair Comité voor het bouwbedrijf en die geen",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e7",
+       "passageId": "p-8ab81a58ecbbef32588927c8",
+       "quote": "het vorig kalenderjaar, de provisies betaald hebben die voorzien zijn in",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "chamber-55-3697-010": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e",
+    "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+    "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+    "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+    "rsvz-withholding": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+    "rsvz-withholding-press-release-2026-09-28": "64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+   }
+  }
+ ],
+ "baseCommit": "1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+ "manifestSha256": "497ac1821c99711155008e7abcb97923411c73d6778f8d1baa4362163fb9eaba",
+ "packageId": "lp-4c3fd8e054fbcf4a8452fdce",
+ "passages": {
+  "p-07a31f6a647d23be01194a45": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/social-security-act-1969.jsonl",
+   "indexedRowSha256": "a9ec64cfdf3b12d6ea42503098ce1a6855678641057d490237a5fd5b72bd9d85",
+   "metadataConsistent": true,
+   "passageId": "p-07a31f6a647d23be01194a45",
+   "sourceId": "social-security-act-1969",
+   "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-07bbb4237d6e59c0e094eba1": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "eef5bc1677913439c592d7cc3731f8cded162116aa1347fc7d2d01f322a25df7",
+   "metadataConsistent": true,
+   "passageId": "p-07bbb4237d6e59c0e094eba1",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-08b87a9e9be09a817c70876d": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27.jsonl",
+   "indexedRowSha256": "7b70ec6ea207025280a8a4ea307f21d36c61685fc0d103b9d3b37aee7ef84e49",
+   "metadataConsistent": true,
+   "passageId": "p-08b87a9e9be09a817c70876d",
+   "sourceId": "royal-decree-2007-12-27",
+   "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-0bc241575d9fb22fe64f77c7": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "036c4e56667d9a2aa5dbfca8f8e7561fb4fe8971008826dd80e9ff40593d2014",
+   "metadataConsistent": true,
+   "passageId": "p-0bc241575d9fb22fe64f77c7",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-0bdd4ed71d11f396d4bbc92d": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/collective-agreements-act-1968.jsonl",
+   "indexedRowSha256": "eb932d9a714b5836e63f5859e9868fb478b53c6514f455224c6e5521ae41261c",
+   "metadataConsistent": true,
+   "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+   "sourceId": "collective-agreements-act-1968",
+   "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-1c4f02a717c577e3790389c5": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "96bd9945170b440efa076b6c44a19ef649b2a5db5985deed111a46d65c1c8d3b",
+   "metadataConsistent": true,
+   "passageId": "p-1c4f02a717c577e3790389c5",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-236b7dc551bd03967a8ef356": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/annual-holidays-laws-1971.jsonl",
+   "indexedRowSha256": "fae88663208ed712be599a3a555fa2ea431231efcf52574070486fd35bc0dbb5",
+   "metadataConsistent": true,
+   "passageId": "p-236b7dc551bd03967a8ef356",
+   "sourceId": "annual-holidays-laws-1971",
+   "sourceSha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-246b381e39651e662f3c8490": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/joint-subcommittees-royal-decree-1985-03-13.jsonl",
+   "indexedRowSha256": "b2fca7eb83c23d1b58631fb2008a27455545f85bb0ca2b102f2dcfe8309e6b7d",
+   "metadataConsistent": true,
+   "passageId": "p-246b381e39651e662f3c8490",
+   "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+   "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-2a148a430f08209c8e442607": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2026.jsonl",
+   "indexedRowSha256": "a71b9043c74c5dcb324bf9b44ac13aedbb475c627bce883cb11d6fdf3c82cc9e",
+   "metadataConsistent": true,
+   "passageId": "p-2a148a430f08209c8e442607",
+   "sourceId": "constructiv-statutes-cao-2026",
+   "sourceSha256": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-2b9f5b42008d2435eb0ce256": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/cao-deposit-notice-2023-12-15.jsonl",
+   "indexedRowSha256": "26643d419b65a752740a591d777ae8b3f00a19fd4c7ea925a8e6151fe4ddedd9",
+   "metadataConsistent": true,
+   "passageId": "p-2b9f5b42008d2435eb0ce256",
+   "sourceId": "cao-deposit-notice-2023-12-15",
+   "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-2e81f493b150b2b7a3791242": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/social-security-act-1969.jsonl",
+   "indexedRowSha256": "edc0e48087fe59a26e385f023902b2896be98b68110c2256aeba26d0f631abd1",
+   "metadataConsistent": true,
+   "passageId": "p-2e81f493b150b2b7a3791242",
+   "sourceId": "social-security-act-1969",
+   "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-37d9ace0c1876636354b51a3": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/cao-deposit-notice-2022-08-05.jsonl",
+   "indexedRowSha256": "d73ab44da750eb92529c00407c59147c6674f423b696b620988d7e60630a4f3c",
+   "metadataConsistent": true,
+   "passageId": "p-37d9ace0c1876636354b51a3",
+   "sourceId": "cao-deposit-notice-2022-08-05",
+   "sourceSha256": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-3adbf0d6f58c941ae1175b00": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2026.jsonl",
+   "indexedRowSha256": "5f9c51e31cde3ff8add03f826bc04c0ff6cdfafac744e449b0faa001f6bd6dff",
+   "metadataConsistent": true,
+   "passageId": "p-3adbf0d6f58c941ae1175b00",
+   "sourceId": "constructiv-statutes-cao-2026",
+   "sourceSha256": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-3feef190a339c9627bbaf205": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "da820e4fdbef19f4774a28b86f4c19f981f6baf5dc2936f869e05f7d17d2ff9b",
+   "metadataConsistent": true,
+   "passageId": "p-3feef190a339c9627bbaf205",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-4e760f84d31eee6fec111c8f": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "2dba472edba03c28ee5d170442de2c654562ce453adc6ebce0b7e76dafe96d82",
+   "metadataConsistent": true,
+   "passageId": "p-4e760f84d31eee6fec111c8f",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-4fe161cb23f125011cd3ef8b": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "20d9815f6a9e92eb7de703ccffd8b066157db4f2402a3c7ad29fc5878e7b6649",
+   "metadataConsistent": true,
+   "passageId": "p-4fe161cb23f125011cd3ef8b",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-562b5fb13e36a170cb07beaa": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "5710708f358a164ba458c82ab761174180401eb7f983babe39349b1ff723c4c3",
+   "metadataConsistent": true,
+   "passageId": "p-562b5fb13e36a170cb07beaa",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-5e291e932b6dd5fbb5179260": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/joint-subcommittees-royal-decree-1985-03-13.jsonl",
+   "indexedRowSha256": "afcc77b2bad5f090f11a3ebf15cf1327a4c0b8737af6428e669023f5d4134621",
+   "metadataConsistent": true,
+   "passageId": "p-5e291e932b6dd5fbb5179260",
+   "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+   "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-6ed01121a9eb340ab3b83468": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/joint-subcommittees-royal-decree-1985-03-13.jsonl",
+   "indexedRowSha256": "10312abfa666887e232878ea32efdf81e2b061f8143c5287390dca4480237cc2",
+   "metadataConsistent": true,
+   "passageId": "p-6ed01121a9eb340ab3b83468",
+   "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+   "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-6f651bd6c8bdf5b4baa2fc55": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27.jsonl",
+   "indexedRowSha256": "49dbcd5f075b772d8c30150b163f20513056dd1d9a7774d02e02e1ad5708843d",
+   "metadataConsistent": true,
+   "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+   "sourceId": "royal-decree-2007-12-27",
+   "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-76b3c22be7aa27aa9a3d613d": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "5a603be0491b2d4516b4d1bb01c53c6d81e215583b2fb84d0b6ef9d41de1e0ae",
+   "metadataConsistent": true,
+   "passageId": "p-76b3c22be7aa27aa9a3d613d",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-7e368a41bca44b22b1a24544": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/collective-agreements-act-1968.jsonl",
+   "indexedRowSha256": "05d9a6df268b2a138d192efe8445ec92a3fed71342f1791b1261a2f807b398d9",
+   "metadataConsistent": true,
+   "passageId": "p-7e368a41bca44b22b1a24544",
+   "sourceId": "collective-agreements-act-1968",
+   "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-8712b4af1e41b5d595271098": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "ab54f44b2379eb9cfa97958c38eedee0a9c84cf31fa8f3a1125a91a168432225",
+   "metadataConsistent": true,
+   "passageId": "p-8712b4af1e41b5d595271098",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-8965a4b8e62645e9a98440ca": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/joint-subcommittees-royal-decree-1985-03-13.jsonl",
+   "indexedRowSha256": "9e0d1f17389292f6f014c220bd1f45ba637df831722967124dcd35f45bb3e721",
+   "metadataConsistent": true,
+   "passageId": "p-8965a4b8e62645e9a98440ca",
+   "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+   "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-8ab81a58ecbbef32588927c8": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "9301c42c68f3e2e4730144801c6bd402a723fc9b8d0938281f0d2c76486ba0e8",
+   "metadataConsistent": true,
+   "passageId": "p-8ab81a58ecbbef32588927c8",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-8c1fc1ba24df1527eab8839e": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "5a3bebb72b913a8ca56ca01223f425aa6d6ad9e28a5583adaf8a1cab41f50252",
+   "metadataConsistent": true,
+   "passageId": "p-8c1fc1ba24df1527eab8839e",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-9972530511d59e4ff1b0966e": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/joint-subcommittees-royal-decree-1985-03-13.jsonl",
+   "indexedRowSha256": "c02ed9e08a791ef0b79fdb6167cb85da3063297c3b5d9f79ff4de5f892dd0e6d",
+   "metadataConsistent": true,
+   "passageId": "p-9972530511d59e4ff1b0966e",
+   "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+   "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-a099c09077e60a8f8d49db6b": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "0cdec761d70f962b11f64fc1da5855a8fa7362340afbcd84c33e504ac726adbe",
+   "metadataConsistent": true,
+   "passageId": "p-a099c09077e60a8f8d49db6b",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-a62d7939690b0942b74c087a": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "c37628ceb484cf090e3975b9b63d018174516e4eac2c3f27430efa7a97a2dd42",
+   "metadataConsistent": true,
+   "passageId": "p-a62d7939690b0942b74c087a",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-a697d61c3b1144682431b98f": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/collective-agreements-act-1968.jsonl",
+   "indexedRowSha256": "d6b826b07a5f5a33ff1346bd1fa59c13819d363f16102abce3a1c09432dc7d57",
+   "metadataConsistent": true,
+   "passageId": "p-a697d61c3b1144682431b98f",
+   "sourceId": "collective-agreements-act-1968",
+   "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-ae7f7f5f33cf77491354c470": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "648fec9319336c335cb6941c7e6e13c895b0fe1d200633187802325deeec9d0d",
+   "metadataConsistent": true,
+   "passageId": "p-ae7f7f5f33cf77491354c470",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b10d7b922e4e22a2a1200b1c": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/collective-agreements-act-1968.jsonl",
+   "indexedRowSha256": "617f5b943d6bf29fd013a0bad9b1a041e1c11081cb8a0ebd90bc34f1b7c3fff5",
+   "metadataConsistent": true,
+   "passageId": "p-b10d7b922e4e22a2a1200b1c",
+   "sourceId": "collective-agreements-act-1968",
+   "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b748051207962f862a5d7edf": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "8ab668faf3fc274d46a35725eafc6a111fd6297cd47d2ba5d269d0b5329de773",
+   "metadataConsistent": true,
+   "passageId": "p-b748051207962f862a5d7edf",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-bf3a333f478ab3e670d1f455": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "fd764815be662897dfbc69c3c13987902e3a6af3268c1a4b966a8e252239fd83",
+   "metadataConsistent": true,
+   "passageId": "p-bf3a333f478ab3e670d1f455",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-c6ac3e865a8e15f790beaacb": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/cao-deposit-notice-2023-12-15.jsonl",
+   "indexedRowSha256": "59a13e749ce6db7804c738a2d92eae7b8da9d21e0d7b0e75ccf2a29d03a2ae38",
+   "metadataConsistent": true,
+   "passageId": "p-c6ac3e865a8e15f790beaacb",
+   "sourceId": "cao-deposit-notice-2023-12-15",
+   "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-d10f75546f2641921ece1ff6": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/cao-deposit-notice-2022-08-05.jsonl",
+   "indexedRowSha256": "f42e2e6d6fbb79d02bc1c8159b3946688c0dad9831abbabf0198df091caab219",
+   "metadataConsistent": true,
+   "passageId": "p-d10f75546f2641921ece1ff6",
+   "sourceId": "cao-deposit-notice-2022-08-05",
+   "sourceSha256": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-d7fce8fa962995d157d515b6": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "a4d0bb160bdb0588f698e92588b7d451b502e84e380a515361840b2ee3ff9a5c",
+   "metadataConsistent": true,
+   "passageId": "p-d7fce8fa962995d157d515b6",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-de0686ceaa621cda1c48d079": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "e88df79fc8c18a5732f2b67dd6cda88894dae40df423935704573f531726ca68",
+   "metadataConsistent": true,
+   "passageId": "p-de0686ceaa621cda1c48d079",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e53d50018896b94ece0d9a27": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2026.jsonl",
+   "indexedRowSha256": "b65766519b102d76b0652d7b0ab18fb839a8beecbad269a61e41feaba84c57ef",
+   "metadataConsistent": true,
+   "passageId": "p-e53d50018896b94ece0d9a27",
+   "sourceId": "constructiv-statutes-cao-2026",
+   "sourceSha256": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-eaf5f49bd1f56fee7c7cc262": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "9e854f8d5b70694ae74e8f48029eff6fb729ede6b0e013464270e94f10373372",
+   "metadataConsistent": true,
+   "passageId": "p-eaf5f49bd1f56fee7c7cc262",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-f6a9cdac2809fbc9e2875a18": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/collective-agreements-act-1968.jsonl",
+   "indexedRowSha256": "1bf032ef1b702f3cbfd200b9f2a501c2271390f38ef6c667df4ba997f55f61e0",
+   "metadataConsistent": true,
+   "passageId": "p-f6a9cdac2809fbc9e2875a18",
+   "sourceId": "collective-agreements-act-1968",
+   "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-f9f8901cc7b1b4620a98716d": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/cao-deposit-notice-2023-12-15.jsonl",
+   "indexedRowSha256": "e38b9a2b8544f3f8098d263534f55ac70cfd6a5fbf35a0598be71215d0e15f76",
+   "metadataConsistent": true,
+   "passageId": "p-f9f8901cc7b1b4620a98716d",
+   "sourceId": "cao-deposit-notice-2023-12-15",
+   "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "annual-holidays-laws-1971": {
+   "authority": "LEGISLATION",
+   "sha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8",
+   "status": "VERIFIED"
+  },
+  "cao-deposit-notice-2022-08-05": {
+   "authority": "CAO",
+   "sha256": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba",
+   "status": "VERIFIED"
+  },
+  "cao-deposit-notice-2023-12-15": {
+   "authority": "CAO",
+   "sha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+   "status": "VERIFIED"
+  },
+  "chamber-55-3697-010": {
+   "authority": "PARLIAMENTARY",
+   "sha256": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e",
+   "status": "VERIFIED"
+  },
+  "collective-agreements-act-1968": {
+   "authority": "LEGISLATION",
+   "sha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30",
+   "status": "VERIFIED"
+  },
+  "constructiv-statutes-cao-2016": {
+   "authority": "CAO",
+   "sha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED"
+  },
+  "constructiv-statutes-cao-2026": {
+   "authority": "CAO",
+   "sha256": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+   "status": "VERIFIED"
+  },
+  "joint-subcommittees-royal-decree-1985-03-13": {
+   "authority": "LEGISLATION",
+   "sha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+   "status": "VERIFIED"
+  },
+  "royal-decree-2007-12-27": {
+   "authority": "LEGISLATION",
+   "sha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+   "status": "VERIFIED"
+  },
+  "royal-decree-2007-12-27-gazette": {
+   "authority": "LEGISLATION",
+   "sha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED"
+  },
+  "royal-decree-38-1967": {
+   "authority": "LEGISLATION",
+   "sha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+   "status": "VERIFIED"
+  },
+  "rsvz-withholding": {
+   "authority": "INSTRUCTION",
+   "sha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+   "status": "VERIFIED"
+  },
+  "rsvz-withholding-press-release-2026-09-28": {
+   "authority": "INSTRUCTION",
+   "sha256": "64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f",
+   "status": "VERIFIED"
+  },
+  "social-security-act-1969": {
+   "authority": "LEGISLATION",
+   "sha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
