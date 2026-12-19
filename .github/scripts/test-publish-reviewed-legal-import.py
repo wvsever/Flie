@@ -63,7 +63,13 @@ class PublicationTests(unittest.TestCase):
         source, *_ = self.fixture()
         changes = {"legal-sources/act-a.html": "A", "scripts/legal-sources.ts": "M",
                    "docs/legal-sources.md": "M", "docs/legal-knowledge/generated/passages/act-a.jsonl": "A"}
+        changes["docs/legal-knowledge/generated/coverage.json"] = "M"
         m.validate_paths(changes, list(changes), {"act-a": source})
+        for path in ("docs/legal-knowledge/generated/other.json",
+                     "docs/legal-knowledge/generated/nested/coverage.json"):
+            bad = dict(changes, **{path: "M"})
+            with self.assertRaisesRegex(ValueError, "UNEXPECTED_PATCH_PATH"):
+                m.validate_paths(bad, list(bad), {"act-a": source})
         bad = dict(changes, **{"legal-sources/act-a.html": "M"})
         with self.assertRaisesRegex(ValueError, "EXISTING_ARCHIVE_MUTATION"):
             m.validate_paths(bad, list(bad), {"act-a": source})
