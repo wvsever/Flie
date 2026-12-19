@@ -82,6 +82,52 @@ def response_path(request_id):
     return f"responses/{request_id}.json"
 
 
+def verified_temporal_publication(ex, path, att):
+    """Authenticate a pinned-main sidecar against the trusted write-once store.
+
+    The accepted submission binds the exact bytes, identity and reviewer. The
+    atomic publication marker and successful prepare response bind publication.
+    A staged submission or a hand-added file alone can never authorize reuse.
+    """
+    ident = path.stem
+    try:
+        if temporal_attestation.attestation_id(att) != ident:
+            return False
+        rel = path.relative_to(ex.root).as_posix()
+        if rel != f"{temporal_attestation.DIRECTORY}/{ident}.json":
+            return False
+        marker = ex.store.read(f"staged-temporal/{ident}")
+        if marker is None:
+            return False
+        rid = marker.decode()
+        if not REQUEST_ID.fullmatch(rid):
+            return False
+        publication_marker = ex.store.read(f"publications/{rid}")
+        if publication_marker is None:
+            return False
+        pubid = publication_marker.decode()
+        if not REQUEST_ID.fullmatch(pubid):
+            return False
+        response = ex.stored_response(pubid)
+        if not response or response.get("operation") != "publish.prepare" or response.get("status") != "OK":
+            return False
+        result = response["result"]
+        checks = result.get("checks", [])
+        if (rel not in result.get("changedFiles", []) or not checks
+                or any(c.get("exitCode") != 0 for c in checks + result.get("steps", []))):
+            return False
+        submitted = ex.stored_response(rid)
+        fence = (submitted or {}).get("result", {}).get("fence")
+        if type(fence) is not int or fence < 1:
+            return False
+        if "submissionRequestIds" in result and rid not in result["submissionRequestIds"]:
+            return False
+        blob = accepted_temporal(ex, rid, ident)
+        return json.loads(blob) == att
+    except (Refusal, ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
 def stored_response_files(response):
     """Canonical response plus optional bounded navigation sidecar, stored atomically."""
     request_id = response["requestId"]
@@ -2025,46 +2071,6 @@ def accepted_temporal(ex, rid, ident):
             or response["sessionId"] != att["reviewerSession"]):
         raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", f"{ident} content or reviewer mismatch")
     return blob
-
-
-def verified_temporal_publication(ex, path, att):
-    """Authenticate a pinned-main sidecar against the trusted write-once store.
-
-    The accepted submission binds the exact bytes, identity and reviewer. The
-    atomic publication marker and successful prepare response bind publication.
-    A staged submission or a hand-added file alone can never authorize reuse.
-    """
-    ident = path.stem
-    try:
-        if temporal_attestation.attestation_id(att) != ident:
-            return False
-        rel = path.relative_to(ex.root).as_posix()
-        if rel != f"{temporal_attestation.DIRECTORY}/{ident}.json":
-            return False
-        marker = ex.store.read(f"staged-temporal/{ident}")
-        if marker is None:
-            return False
-        rid = marker.decode()
-        if not REQUEST_ID.fullmatch(rid):
-            return False
-        publication_marker = ex.store.read(f"publications/{rid}")
-        if publication_marker is None:
-            return False
-        pubid = publication_marker.decode()
-        if not REQUEST_ID.fullmatch(pubid):
-            return False
-        response = ex.stored_response(pubid)
-        if not response or response.get("operation") != "publish.prepare" or response.get("status") != "OK":
-            return False
-        result = response["result"]
-        checks = result.get("checks", [])
-        if (rel not in result.get("changedFiles", []) or not checks
-                or any(c.get("exitCode") != 0 for c in checks + result.get("steps", []))):
-            return False
-        blob = accepted_temporal(ex, rid, ident)
-        return json.loads(blob) == att
-    except (Refusal, ValueError, KeyError, TypeError, AttributeError):
-        return False
 
 
 def check_temporal_publication(ex, wt, paths, publication_id):
