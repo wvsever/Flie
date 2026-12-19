@@ -2,7 +2,7 @@
 const maxBytes = 131072;
 const digestPattern = /^[0-9a-f]{64}$/;
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
-const kindPattern = /^[A-Z_]{1,40}$/;
+const kindPattern = /^[a-z_]{1,40}$/;
 const idPattern = /^lk-[0-9a-f-]{36}$/;
 
 export interface LegalKnowledgeStore {
@@ -64,7 +64,7 @@ export async function readLegalKnowledge(
   const start = performance.now();
   if (request.method !== 'GET') return error(405, 'METHOD_NOT_ALLOWED');
   const params = new URL(request.url).searchParams;
-  const allowed = new Set(['version', 'asOf', 'kind', 'page', 'id']);
+  const allowed = new Set(['version', 'asOf', 'kind', 'page', 'id', 'jurisdiction']);
   for (const key of params.keys()) {
     if (!allowed.has(key) || params.getAll(key).length !== 1) {
       return error(400, 'INVALID_QUERY');
@@ -75,6 +75,7 @@ export async function readLegalKnowledge(
   const kind = params.get('kind');
   const page = params.get('page');
   const id = params.get('id');
+  const jurisdiction = params.get('jurisdiction');
   if (
     !isDigest(version) ||
     !asOf ||
@@ -82,7 +83,9 @@ export async function readLegalKnowledge(
     (kind !== null && !kindPattern.test(kind)) ||
     (page !== null && !/^(0|[1-9][0-9]{0,2})$/.test(page)) ||
     (id !== null && !idPattern.test(id)) ||
-    (kind === null && (page !== null || id !== null)) ||
+    (jurisdiction !== null && !/^(BE|BE-VLG|BE-WAL|BE-BRU|EU)$/.test(jurisdiction)) ||
+    (kind === null && (page !== null || id !== null || jurisdiction !== null)) ||
+    (id !== null && jurisdiction !== null) ||
     (id !== null && page === null)
   ) {
     return error(400, 'INVALID_QUERY');
@@ -150,7 +153,10 @@ export async function readLegalKnowledge(
     const rows: unknown[] = entries;
     if (id === null) {
       return await respond({
-        entries: rows,
+        entries:
+          jurisdiction === null
+            ? rows
+            : rows.filter((entry) => record(entry) && entry['jurisdiction'] === jurisdiction),
         nextPage: index + 1 < pages.length ? index + 1 : null,
         applicability: 'UNKNOWN',
       });

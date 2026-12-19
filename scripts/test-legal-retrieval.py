@@ -386,7 +386,8 @@ class Distribution(unittest.TestCase):
 
     def test_digest_bound_deterministic_incremental_bundle(self):
         from legalfactory import distribution as d
-        rows = [row(), row(B, formalStatus="REJECTED"), row(C, productRelevance={"construction": "INDIRECT"})]
+        rows = [row(kind="obligation"), row(B, formalStatus="REJECTED"),
+                row(C, productRelevance={"construction": "INDIRECT"})]
         version, objects = d._bundle(self.metadata(), rows)
         self.assertEqual((version, objects), d._bundle(self.metadata(), list(reversed(rows))))
         manifest = json.loads(objects[version])

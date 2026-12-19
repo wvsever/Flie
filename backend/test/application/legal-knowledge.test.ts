@@ -15,13 +15,13 @@ async function fixture() {
     return digest;
   }
   const digest = 'a'.repeat(64);
-  const detail = await put({ id, digest, kind: 'OBLIGATION', applicability: 'UNKNOWN' });
-  const page = await put([{ id, digest, detailDigest: detail }]);
+  const detail = await put({ id, digest, kind: 'obligation', applicability: 'UNKNOWN' });
+  const page = await put([{ id, digest, jurisdiction: 'BE', detailDigest: detail }]);
   const version = await put({
     schema: 'flie-legal-distribution-v1',
     domain: 'construction',
     asOf,
-    partitions: [{ kind: 'OBLIGATION', pages: [page] }],
+    partitions: [{ kind: 'obligation', pages: [page] }],
   });
   let active = true;
   const reads: string[] = [];
@@ -44,12 +44,12 @@ async function fixture() {
 describe('versioned legal knowledge transport', () => {
   it('only reads the selected index and detail, with a digest-bound ETag', async () => {
     const f = await fixture();
-    const response = await readLegalKnowledge(f.request('&kind=OBLIGATION'), f.store);
+    const response = await readLegalKnowledge(f.request('&kind=obligation'), f.store);
     expect(response.status).toBe(200);
     expect(f.reads).toEqual([f.version, f.page]);
     expect(response.headers.get('X-Flie-Object-Reads')).toBe('2');
     f.reads.length = 0;
-    const query = '&kind=OBLIGATION&page=0&id=' + id;
+    const query = '&kind=obligation&page=0&id=' + id;
     const detail = await readLegalKnowledge(f.request(query), f.store);
     expect(detail.status).toBe(200);
     expect(f.reads).toEqual([f.version, f.page, f.detail]);
@@ -68,7 +68,7 @@ describe('versioned legal knowledge transport', () => {
       expect((await readLegalKnowledge(f.request(query), f.store)).status).toBe(400);
     }
     expect(f.reads).toEqual([]);
-    const unlisted = '&kind=OBLIGATION&page=0&id=lk-00000002-0000-4000-8000-000000000000';
+    const unlisted = '&kind=obligation&page=0&id=lk-00000002-0000-4000-8000-000000000000';
     expect((await readLegalKnowledge(f.request(unlisted), f.store)).status).toBe(404);
     expect(f.reads).toEqual([f.version, f.page]);
   });
@@ -76,7 +76,7 @@ describe('versioned legal knowledge transport', () => {
   it('fails closed on corrupt or missing bytes', async () => {
     const f = await fixture();
     f.objects.set(f.page, new TextEncoder().encode('[]').buffer);
-    expect((await readLegalKnowledge(f.request('&kind=OBLIGATION'), f.store)).status).toBe(503);
+    expect((await readLegalKnowledge(f.request('&kind=obligation'), f.store)).status).toBe(503);
     f.objects.delete(f.version);
     expect((await readLegalKnowledge(f.request(), f.store)).status).toBe(503);
   });

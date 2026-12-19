@@ -17,7 +17,7 @@ MAX_OBJECT_BYTES = 131072
 MAX_PAGES = 512
 DIGEST = re.compile(r"[0-9a-f]{64}")
 ID = re.compile(r"lk-[0-9a-f-]{36}")
-KIND = re.compile(r"[A-Z_]{1,40}")
+KIND = re.compile(r"[a-z_]{1,40}")
 
 
 def encode(value):
