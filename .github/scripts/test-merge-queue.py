@@ -318,6 +318,51 @@ class QueuePolicy(unittest.TestCase):
         finally:
             q.reset_immutable_cache()
 
+    def test_compact_ranking_ancestry_cache_is_bounded_and_exact(self):
+        a, b, c = ("a" * 40, "b" * 40, "c" * 40)
+        q.reset_immutable_cache()
+        try:
+            def comparison(method, path):
+                base = path.split("/compare/")[1].split("...")[0]
+                return {"behind_by": 1, "base_commit": {"sha": base}}
+            with patch.object(q, "api", side_effect=comparison) as api, \
+                    patch.object(q, "ANCESTRY_CACHE_LIMIT", 2):
+                self.assertEqual(q.ranking_behind_count(a, b), 1)
+                q.IMMUTABLE_CACHE.clear()
+                self.assertEqual(q.ranking_behind_count(a, b), 1)
+                self.assertEqual(api.call_count, 1)
+                self.assertEqual(q.RANKING_CACHE_STATS["ancestryHits"], 1)
+                q.ranking_behind_count(a, c)
+                q.ranking_behind_count(b, c)
+                self.assertEqual(len(q.ANCESTRY_CACHE), 2)
+                q.ranking_behind_count(a, b)
+                self.assertEqual(api.call_count, 4)
+                q.ranking_behind_count("main", b)
+                q.ranking_behind_count("main", b)
+                self.assertEqual(api.call_count, 6)
+        finally:
+            q.reset_immutable_cache()
+
+    def test_compact_ancestry_rejects_bad_counts_and_does_not_cache_partial_results(self):
+        a, b = ("a" * 40, "b" * 40)
+        q.reset_immutable_cache()
+        try:
+            with patch.object(q, "api", side_effect=[
+                    {"behind_by": True}, {"behind_by": -1},
+                    {"behind_by": 1, "base_commit": {"sha": a}, "truncated": True},
+                    {"behind_by": 2, "base_commit": {"sha": b}},
+                    {"behind_by": 3, "base_commit": {"sha": a}}]) as api:
+                for _ in range(2):
+                    with self.assertRaises(ValueError):
+                        q.ranking_behind_count(a, b)
+                self.assertEqual(q.ranking_behind_count(a, b), 1)
+                self.assertEqual(q.ranking_behind_count(a, b), 2)
+                self.assertEqual(q.ranking_behind_count(a, b), 3)
+                self.assertEqual(q.ranking_behind_count(a, b), 3)
+                self.assertEqual(api.call_count, 5)
+        finally:
+            q.reset_immutable_cache()
+
     def test_immutable_cache_has_memory_and_entry_bounds(self):
         q.reset_immutable_cache()
         try:
@@ -563,7 +608,16 @@ class FakeGitHub:
             self.refs.add(body["ref"].removeprefix("refs/"))
             return {}
         if path.startswith("/actions/workflows/"):
-            return {"total_count": 0, "workflow_runs": self.factory_runs}
+            # Routing strips query parameters from path; use the original URL
+            # to simulate GitHub's branch, event and status filters.
+            if q.FACTORY_WAKE_FILTER in path_query:
+                runs = [r for r in self.factory_runs
+                        if r.get("event") == "workflow_dispatch" and r.get("head_branch") == "main"]
+                if "&status=" in path_query:
+                    status = path_query.split("&status=", 1)[1].split("&", 1)[0]
+                    runs = [r for r in runs if r.get("status") == status]
+                return {"total_count": len(runs), "workflow_runs": runs[:1]}
+            return {"total_count": len(self.factory_runs), "workflow_runs": self.factory_runs[:1]}
         raise AssertionError(f"unexpected {method} {path}")
 
     def graphql(self, query, variables):
@@ -878,7 +932,7 @@ class QueueSimulation(unittest.TestCase):
         self.assertTrue(q.REQUEST_ID.fullmatch(filed["requestId"]))
         self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
         self.assertIn(("POST", f"/actions/workflows/{q.FACTORY_WORKFLOW}/dispatches",
-                       {"ref": "main", "inputs": {"mode": "serialized"}}),
+                       {"ref": "main", "inputs": {"mode": "publication"}}),
                       [tuple(call[:3]) for call in self.gh.calls])
         # A second sweep files nothing new while the request is pending.
         self.sweep()
@@ -1109,6 +1163,40 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
 
+    def test_permission_denied_update_does_not_reserve_queue(self):
+        first = self.gh.add(1, behind=1)
+        self.gh.add(2, behind=1)
+        self.gh.main = "m1"
+
+        def api(method, path, body=None, token=None):
+            if method == "PUT" and path == "/pulls/1/update-branch":
+                self.gh.calls.append((method, path, body, token))
+                raise q.urllib.error.HTTPError(
+                    path, 403, "forbidden", {}, io.BytesIO(b'{"message":"Resource not accessible by integration"}'))
+            return self.gh.api(method, path, body, token)
+
+        blocked = set()
+        progress = {}
+        with patch.object(q, "api", side_effect=api):
+            self.assertEqual(q.sweep(OWNER, "app", True, progress=progress, sync_blocked=blocked), 0)
+            self.assertEqual(progress["busy"], 2)
+            self.assertEqual(blocked, {(1, "h1", "m1")})
+            first["labels"].append({"name": "queue:blocked"})
+            self.assertEqual(q.consider(first, OWNER, "app", True, None, sync_blocked=blocked), "skip")
+        self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch", "/pulls/2/update-branch"])
+        self.assertTrue(any(state == "queue:blocked" and "permission denied" in reason
+                            for state, reason in self.decisions(1)))
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_branch_update_rate_limit_is_not_a_permission_blocker(self):
+        pull = self.gh.add(1, behind=1)
+        for status, headers in ((403, {"Retry-After": "60"}), (429, {})):
+            error = q.urllib.error.HTTPError(
+                "/pulls/1/update-branch", status, "rate limited", headers, io.BytesIO(b"rate limit"))
+            self.assertEqual(q.update_refused(pull, error, True), "retry")
+            self.assertEqual(self.decisions(1)[-1][0], "queue:waiting")
+        self.assertEqual(self.gh.merges(), [])
+
     def test_incomplete_factory_manifest_cannot_use_generic_branch_update(self):
         pull, _ = self.publication(1)
         self.gh.main = "m1"
@@ -1139,6 +1227,43 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=blocked), "skip")
         self.assertEqual(len(self.gh.updates()), 4)
 
+    def test_sync_permission_refusal_survives_worker_restart(self):
+        pull = self.gh.add(1, behind=1)
+        self.gh.main = "m1"
+        self.gh.refuse_update = (403, b'{"message":"Resource not accessible by integration"}')
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        pull["labels"].append({"name": "queue:blocked"})
+        self.assertTrue(q.durable_sync_refusal_exists(pull, "m1"))
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(len(self.gh.updates()), 1)
+        self.gh.main = "m2"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(len(self.gh.updates()), 2)
+        pull["labels"] = [{"name": q.READY}]
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(len(self.gh.updates()), 3)
+        self.assertEqual(len(self.gh.comments[1]), 2)
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_recover_blocked_candidate_requires_current_green_and_review_gates(self):
+        pull = self.gh.add(1, labels=(q.READY, "queue:blocked"))
+        self.gh.threads[1] = 1
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.gh.threads[1] = 0
+        self.gh.required_checks["h1"] = []
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        del self.gh.required_checks["h1"]
+        self.gh.main = "m1"
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.gh.up_to_date.add("h1")
+        q.record_durable_refusal(pull, self.gh.main, self.gh.runs["h1"][-1])
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.assertEqual(self.gh.deleted_labels(), [])
+        self.gh.comments.clear()
+        self.assertTrue(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.assertEqual(len(self.gh.deleted_labels()), 1)
+        self.assertEqual(self.gh.merges(), [])
+
     def test_erroring_pr_does_not_hold_the_queue(self):
         self.gh.add(1)
         self.gh.add(2, behind=1)
@@ -1167,10 +1292,20 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(self.gh.updates(), [])  # the publication at the head of the queue holds syncs
         # 20 minutes later, a Factory run started 5 minutes ago: no re-dispatch yet.
         q.now = lambda: NOW + datetime.timedelta(minutes=20)
-        self.gh.factory_runs = [{"created_at": "2026-12-14T12:15:00Z"}]
+        recent = {"created_at": "2026-12-14T12:15:00Z", "event": "workflow_dispatch",
+                  "head_branch": "main", "status": "completed"}
+        self.gh.factory_runs = [recent]
         self.sweep()
         self.assertEqual(len(self.gh.dispatches(q.FACTORY_WORKFLOW)), 1)
-        self.gh.factory_runs = [{"created_at": "2026-12-14T11:00:00Z"}]
+        # An older pending explicit wake must still suppress another dispatch.
+        recent.update(created_at="2026-12-14T11:00:00Z", status="pending")
+        self.sweep()
+        self.assertEqual(len(self.gh.dispatches(q.FACTORY_WORKFLOW)), 1)
+        recent["status"] = "completed"
+        # Continuous unrelated agent activity must not suppress a lost wake.
+        self.gh.factory_runs.insert(0, {"created_at": "2026-12-14T12:19:00Z",
+                                       "event": "push", "head_branch": "legal-factory/requests/agent",
+                                       "status": "in_progress"})
         self.sweep()
         self.assertEqual(len(self.gh.dispatches(q.FACTORY_WORKFLOW)), 2)
         # Never answered: blocked after the limit, and the next PR is synchronized.
@@ -1274,9 +1409,17 @@ class QueueSimulation(unittest.TestCase):
             f"/git/trees/{c}": {"sha": c, "truncated": False, "tree": [
                 {"path": rid + ".json", "type": "blob", "mode": "100644", "sha": d}]},
         }
+        q.reset_immutable_cache()
+        self.addCleanup(q.reset_immutable_cache)
         with patch.object(q, "api", side_effect=lambda method, path: routes[path]) as read:
             self.assertEqual(q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests"), {rid})
             self.assertEqual(read.call_count, 4)
+            self.assertEqual(q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests"), {rid})
+            self.assertEqual(read.call_count, 5)  # moving ref still checked
+            self.assertEqual(q.RANKING_CACHE_STATS["inventoryHits"], 1)
+            new = "e" * 40
+            routes[f"/git/ref/heads/{q.FACTORY_BRANCH}"]["object"]["sha"] = new
+            routes[f"/git/commits/{new}"] = {"sha": new, "tree": {"sha": b}}
             routes[f"/git/trees/{c}"]["truncated"] = True
             with self.assertRaises(ValueError):
                 q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests")
@@ -1284,6 +1427,10 @@ class QueueSimulation(unittest.TestCase):
             routes[f"/git/trees/{c}"]["tree"][0]["mode"] = "120000"
             with self.assertRaises(ValueError):
                 q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests")
+            routes[f"/git/trees/{c}"]["tree"] = []
+            self.assertEqual(q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests"), set())
+            self.assertEqual(q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests"), set())
+            self.assertEqual(q.RANKING_CACHE_STATS["inventoryHits"], 2)
 
     def test_pending_factory_sync_reserves_the_merge(self):
         self.publication(1)

@@ -26,6 +26,7 @@ MERGE_REFUSAL_LIMIT = 3
 # In-memory bound per worker, exact head/base and CI run. A new run or base gets its own budget.
 MERGE_REFUSALS = {}
 MERGE_REFUSAL_MARKER = "<!-- flie-merge-queue:required-check-refusal:v1 -->"
+SYNC_REFUSAL_MARKER = "<!-- flie-merge-queue:branch-sync-refusal:v1 -->"
 STATES = {"queue:waiting", "queue:stale", "queue:blocked"}
 # Every label the queue owns. A pull request outside the queue (closed, draft, or without queue:ready) carries no
 # state label, and a closed one no queue label at all, so the labels never contradict the PR's real state.
@@ -38,6 +39,8 @@ FACTORY_SESSION = "flie-merge-queue"
 FACTORY_BRANCH = "legal-factory/requests/" + FACTORY_SESSION
 FACTORY_RESPONSES = "legal-factory/responses"
 FACTORY_WORKFLOW = "legal-factory-requests.yml"
+# Recovery deduplication is scoped to explicit main dispatches, not agent pushes.
+FACTORY_WAKE_FILTER = "branch=main&event=workflow_dispatch"
 FACTORY_RETRY_MINUTES = 15
 # A priority label advances the effective creation time by two hours. An older
 # ordinary PR eventually outranks newly arriving priority work.
@@ -48,6 +51,15 @@ IMMUTABLE_CACHE = OrderedDict()
 IMMUTABLE_CACHE_BYTES = 0
 IMMUTABLE_CACHE_HITS = 0
 IMMUTABLE_CACHE_MISSES = 0
+# Ranking repeatedly needs only the ancestry scalar and the Factory IDs,
+# not the full compare response and complete Git trees.
+ANCESTRY_CACHE_LIMIT = 1024
+ANCESTRY_CACHE = OrderedDict()
+INVENTORY_CACHE_LIMIT = 4
+INVENTORY_CACHE_MAX_IDS = 20000
+INVENTORY_CACHE = OrderedDict()
+RANKING_CACHE_STATS = {"ancestryHits": 0, "ancestryMisses": 0,
+                       "inventoryHits": 0, "inventoryMisses": 0}
 TELEMETRY_API_CALLS = 0
 TELEMETRY_RATE_LIMIT_FAILURES = 0
 TELEMETRY_API_FAMILIES = {}
@@ -235,6 +247,10 @@ def reset_immutable_cache():
     global IMMUTABLE_CACHE_BYTES, IMMUTABLE_CACHE_HITS, IMMUTABLE_CACHE_MISSES
     IMMUTABLE_CACHE.clear()
     IMMUTABLE_CACHE_BYTES = IMMUTABLE_CACHE_HITS = IMMUTABLE_CACHE_MISSES = 0
+    ANCESTRY_CACHE.clear()
+    INVENTORY_CACHE.clear()
+    for key in RANKING_CACHE_STATS:
+        RANKING_CACHE_STATS[key] = 0
 
 
 _recovery_spec = importlib.util.spec_from_file_location(
@@ -404,8 +420,14 @@ def same_repo(pr):
 def update_refused(pr, error, enabled):
     """Classify a refused update-branch: a moved head is retried, a conflict or a change the workflow
     token may not push needs the owning agent."""
+    reason, _, _ = recovery.classify(error)
     detail = error.read().decode(errors="replace")[:300] if error.fp else str(error)
     lowered = detail.lower()
+    # A rate-limit refusal is transient, not a branch-specific permission
+    # blocker. No update was accepted, so do not reserve main for this PR.
+    if reason == "API_RATE_LIMIT":
+        mark(pr, "queue:waiting", "Branch synchronization rate limited; retry without reserving the queue", enabled)
+        return "retry"
     if "expected head sha" in lowered or error.code == 409:
         mark(pr, "queue:waiting", "Head moved while synchronizing with main; retry next sweep", enabled)
         return "busy"
@@ -414,6 +436,11 @@ def update_refused(pr, error, enabled):
              "into it by hand", enabled)
     elif "conflict" in lowered:
         mark(pr, "queue:blocked", "Merge conflict with main; the owning agent must merge main and resolve it", enabled)
+    elif reason in {"API_PERMISSION_DENIED", "INTEGRATION_PERMISSION_DENIED", "ACTIONS_PR_CREATION_DISABLED"}:
+        # A permission refusal cannot be cured by polling this exact head/base.
+        # Let the existing snapshot-scoped blocker cache suppress repeated writes.
+        mark(pr, "queue:blocked", f"Branch synchronization permission denied ({error.code}, {reason}); "
+             "maintainer action required", enabled)
     else:
         mark(pr, "queue:waiting", f"update-branch refused ({error.code}): {detail}; retry next sweep", enabled)
         return "busy"
@@ -876,6 +903,68 @@ def record_durable_refusal(pr, base, run):
                 durable_refusal_snapshot(pr, base, run), sort_keys=True)})
 
 
+def sync_refusal_snapshot(pr, base):
+    return {"head": pr["head"]["sha"], "branch": pr["head"]["ref"], "base": base}
+
+
+def durable_sync_refusal_exists(pr, base):
+    snapshot = sync_refusal_snapshot(pr, base)
+    prefix = SYNC_REFUSAL_MARKER + "\n"
+    for comment in pages(f"/issues/{pr['number']}/comments"):
+        if (comment.get("user") or {}).get("login") != "github-actions[bot]":
+            continue
+        raw = comment.get("body") or ""
+        if raw.startswith(prefix):
+            try:
+                if json.loads(raw[len(prefix):]) == snapshot:
+                    return True
+            except (ValueError, TypeError):
+                continue
+    return False
+
+
+def record_sync_refusal(pr, base):
+    if not durable_sync_refusal_exists(pr, base):
+        api("POST", f"/issues/{pr['number']}/comments", {
+            "body": SYNC_REFUSAL_MARKER + "\n" + json.dumps(sync_refusal_snapshot(pr, base), sort_keys=True)})
+
+
+def recover_blocked_candidate(pr, owner, base):
+    """Clear obsolete queue state only after fresh, exact current-base gates.
+
+    No publication sync or review refusal is overridden. Batch admission still
+    independently verifies eligibility, source CI, trees and combined CI.
+    """
+    if ("queue:blocked" not in labels(pr) or not candidates([pr]) or not same_repo(pr)
+            or not owner_authored(pr, owner) or publication_id(pr["head"]["ref"])):
+        return False
+    number, head, branch = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
+    fresh = api("GET", f"/pulls/{number}")
+    if (not candidates([fresh]) or "queue:blocked" not in labels(fresh) or not same_repo(fresh)
+            or not owner_authored(fresh, owner) or fresh["mergeable"] is not True
+            or (fresh["head"]["sha"], fresh["head"]["ref"]) != (head, branch)
+            or api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"] != 0):
+        return False
+    state, runs, _ = ci_approval_state(fresh, base, ci_runs(head))
+    run = latest_run(runs, head, branch)
+    if (state != "success" or not run or not required_check_ready(fresh, base)
+            or MERGE_REFUSALS.get(refusal_key(fresh, base, run), 0) >= MERGE_REFUSAL_LIMIT
+            or durable_refusal_exists(fresh, base, run) or unresolved_threads(number)
+            or not owner_merge_allowed(fresh, owner, list(pages(f"/pulls/{number}/reviews")))):
+        return False
+    confirmed = api("GET", f"/pulls/{number}")
+    if (not candidates([confirmed]) or "queue:blocked" not in labels(confirmed)
+            or not same_repo(confirmed) or not owner_authored(confirmed, owner)
+            or confirmed["mergeable"] is not True
+            or (confirmed["head"]["sha"], confirmed["head"]["ref"]) != (head, branch)
+            or confirmed.get("merge_commit_sha") != fresh.get("merge_commit_sha")
+            or main_sha() != base):
+        return False
+    clear_state(confirmed, True, {"queue:blocked"})
+    notice(f"#{number}: obsolete blocker cleared after verified current-base CI and review gates")
+    return True
+
+
 def dispatch_branch_ci(branch, head):
     """Dispatch ci.yml on a branch and wait briefly until GitHub lists the new run, so that a sweep starting right
     after this one sees it and does not dispatch a duplicate. Returns True when the run is visible."""
@@ -944,6 +1033,36 @@ def dispatch_ci(ref):
     api("POST", "/actions/workflows/ci.yml/dispatches", {"ref": ref})
 
 
+def ranking_cache_key(*parts):
+    return (os.environ.get("GITHUB_API_URL", "https://api.github.com"), ROOT, *parts)
+
+
+def ranking_behind_count(base, head):
+    """Reuse an immutable commit-pair ancestry scalar for ordering only.
+
+    No branch name, PR state, review, status check or merge authorization is
+    cached here. Final admission retains independent checks.
+    """
+    exact = all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{40}", value)
+                for value in (base, head))
+    key = ranking_cache_key(base, head) if exact else None
+    if key is not None and key in ANCESTRY_CACHE:
+        ANCESTRY_CACHE.move_to_end(key)
+        RANKING_CACHE_STATS["ancestryHits"] += 1
+        return ANCESTRY_CACHE[key]
+    RANKING_CACHE_STATS["ancestryMisses"] += 1
+    comparison = api("GET", f"/compare/{base}...{head}?per_page=1")
+    behind = comparison["behind_by"]
+    if type(behind) is not int or behind < 0:
+        raise ValueError("invalid comparison behind count")
+    if (key is not None and not comparison.get("truncated")
+            and (comparison.get("base_commit") or {}).get("sha") == base):
+        ANCESTRY_CACHE[key] = behind
+        while len(ANCESTRY_CACHE) > ANCESTRY_CACHE_LIMIT:
+            ANCESTRY_CACHE.popitem(last=False)
+    return behind
+
+
 def main_sha():
     return api("GET", "/git/ref/heads/main")["object"]["sha"]
 
@@ -993,13 +1112,16 @@ def read_file(path, ref):
 
 
 def factory_busy():
-    return any(api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?status={s}&per_page=1")["total_count"]
-               for s in ("queued", "in_progress"))
+    """An explicit main dispatch may already be sweeping durable publication requests."""
+    return any(api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?"
+                          f"{FACTORY_WAKE_FILTER}&status={s}&per_page=1")["total_count"]
+               for s in ("queued", "pending", "requested", "waiting", "in_progress"))
 
 
 def factory_recently_started():
-    """True when a Factory request run was created within FACTORY_RETRY_MINUTES (bounds re-dispatches)."""
-    runs = api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?per_page=1")["workflow_runs"]
+    """Bound retries using explicit main dispatches, even if agents continuously push requests."""
+    runs = api("GET", f"/actions/workflows/{FACTORY_WORKFLOW}/runs?"
+                      f"{FACTORY_WAKE_FILTER}&per_page=1")["workflow_runs"]
     return bool(runs) and now() - parse_time(runs[0]["created_at"]) < datetime.timedelta(minutes=FACTORY_RETRY_MINUTES)
 
 
@@ -1031,7 +1153,7 @@ def factory_sync(pr, publication, base, enabled):
                                          "content": base64.b64encode(body).decode(), "branch": FACTORY_BRANCH})
         # Pushes made with the workflow token start no workflow; dispatch the Factory sweep.
         api("POST", f"/actions/workflows/{FACTORY_WORKFLOW}/dispatches",
-            {"ref": "main", "inputs": {"mode": "serialized"}})
+            {"ref": "main", "inputs": {"mode": "publication"}})
         return True
     age = now() - parse_time(json.loads(filed)["createdAt"])
     minutes = int(age.total_seconds() // 60)
@@ -1041,12 +1163,12 @@ def factory_sync(pr, publication, base, enabled):
              f"legal-factory-requests runs, or remove queue:blocked after fixing the Factory", enabled)
         return False
     mark(pr, "queue:stale", f"Factory publish.sync {rid} pending for {minutes} min", enabled)
-    if (enabled and age > datetime.timedelta(minutes=FACTORY_RETRY_MINUTES) and not factory_busy()
-            and not factory_recently_started()):
+    if (enabled and age > datetime.timedelta(minutes=FACTORY_RETRY_MINUTES) and not factory_recently_started()
+            and not factory_busy()):
         # Recover a lost or failed Factory run, at most once per FACTORY_RETRY_MINUTES; the request is answered once.
         notice(f"#{pr['number']}: re-dispatching the Factory request workflow for {rid}")
         api("POST", f"/actions/workflows/{FACTORY_WORKFLOW}/dispatches",
-            {"ref": "main", "inputs": {"mode": "serialized"}})
+            {"ref": "main", "inputs": {"mode": "publication"}})
     return True
 
 
@@ -1097,6 +1219,11 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
             if "queue:blocked" in labels(pr):
                 return "skip"
             sync_blocked.discard(blocked_key)
+        if not publication and "queue:blocked" in labels(pr) and durable_sync_refusal_exists(pr, base):
+            if sync_blocked is not None:
+                sync_blocked.add(blocked_key)
+            notice(f"#{number}: exact head/base synchronization refusal already recorded; maintainer retry or new snapshot required")
+            return "skip"
         # Let recent exact-head CI finish before a queue-driven branch update. Held
         # runs have not started and must not delay synchronization. A bounded grace
         # allows progress even if the previous validation is stuck.
@@ -1165,8 +1292,13 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
                 api("PUT", f"/pulls/{number}/update-branch", {"expected_head_sha": head})
             except urllib.error.HTTPError as error:
                 outcome = update_refused(pr, error, enabled)
-                if outcome == "skip" and sync_blocked is not None:
-                    sync_blocked.add(blocked_key)
+                if outcome == "skip":
+                    if sync_blocked is not None:
+                        sync_blocked.add(blocked_key)
+                    try:
+                        record_sync_refusal(pr, base)
+                    except Exception as receipt_error:  # noqa: BLE001 - optional receipt must not stall other PRs
+                        notice(f"#{number}: synchronization refusal receipt unavailable ({type(receipt_error).__name__})")
                 return outcome
         mark(pr, "queue:stale", "Synchronizing with main; fresh CI (and approval for other authors) required", enabled)
         return "busy"
@@ -1387,6 +1519,7 @@ def summary(enabled):
         "apiTimings": api_timing_snapshot(),
         "gitTimings": GIT_TIMING_SNAPSHOT() if GIT_TIMING_SNAPSHOT is not None else None,
         "immutableApiCacheHits": IMMUTABLE_CACHE_HITS, "immutableApiCacheMisses": IMMUTABLE_CACHE_MISSES,
+        "rankingCache": dict(RANKING_CACHE_STATS),
         "reconcilePhases": {name: {"calls": data["calls"], "seconds": round(data["seconds"], 3),
                                    "maxSeconds": round(data["maxSeconds"], 3)}
                             for name, data in RECONCILE_PHASES.items()}}, sort_keys=True))
@@ -1395,6 +1528,8 @@ def summary(enabled):
         return
     lines = ["## Flie merge queue", "", "Writes enabled." if enabled else "Read-only dry run.", "",
              f"Immutable API reads: {IMMUTABLE_CACHE_HITS} cache hit(s), {IMMUTABLE_CACHE_MISSES} miss(es).",
+             f"Compact ranking cache: {RANKING_CACHE_STATS['ancestryHits']} ancestry hits, "
+             f"{RANKING_CACHE_STATS['inventoryHits']} inventory hits.",
              "Live head, checks, rules and reviews are never cached.", ""]
     if TELEMETRY_API_TIMINGS:
         lines += ["### API attempt timings (including response consumption)", "",
@@ -1465,22 +1600,33 @@ def factory_file_inventory(ref, directory):
     commit_sha = identity(tip["sha"])
     if tip.get("type") != "commit":
         raise ValueError("Factory ref does not identify a commit")
+    # Always read the moving ref above; reuse only a verified immutable tip.
+    key = ranking_cache_key(ref, commit_sha, directory)
+    if key in INVENTORY_CACHE:
+        INVENTORY_CACHE.move_to_end(key)
+        RANKING_CACHE_STATS["inventoryHits"] += 1
+        return INVENTORY_CACHE[key]
+    RANKING_CACHE_STATS["inventoryMisses"] += 1
     commit = api("GET", f"/git/commits/{commit_sha}")
     if commit.get("sha") != commit_sha:
         raise ValueError("Factory inventory commit mismatch")
     folder = entries(commit["tree"]["sha"]).get(directory)
-    if folder is None:
-        return frozenset()
-    if folder.get("type") != "tree" or folder.get("mode") != "040000":
-        raise ValueError("invalid Factory inventory directory")
     result = set()
-    for name, item in entries(folder["sha"]).items():
-        if name.endswith(".json") and REQUEST_ID.fullmatch(name[:-5]):
-            if item.get("type") != "blob" or item.get("mode") != "100644":
-                raise ValueError("invalid Factory request or response entry")
-            identity(item["sha"])
-            result.add(name[:-5])
-    return frozenset(result)
+    if folder is not None:
+        if folder.get("type") != "tree" or folder.get("mode") != "040000":
+            raise ValueError("invalid Factory inventory directory")
+        for name, item in entries(folder["sha"]).items():
+            if name.endswith(".json") and REQUEST_ID.fullmatch(name[:-5]):
+                if item.get("type") != "blob" or item.get("mode") != "100644":
+                    raise ValueError("invalid Factory request or response entry")
+                identity(item["sha"])
+                result.add(name[:-5])
+    frozen = frozenset(result)
+    if len(frozen) <= INVENTORY_CACHE_MAX_IDS:
+        INVENTORY_CACHE[key] = frozen
+        while len(INVENTORY_CACHE) > INVENTORY_CACHE_LIMIT:
+            INVENTORY_CACHE.popitem(last=False)
+    return frozen
 
 
 def pending_sync_inventory(stale, base):
@@ -1523,7 +1669,7 @@ def in_flight_first(pulls):
             if not same_repo(pr):
                 flight = False
             else:
-                behind = api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"]
+                behind = ranking_behind_count(base, head)
                 flight = behind == 0
                 if not flight and publication_id(branch):
                     stale.append((index, pr))

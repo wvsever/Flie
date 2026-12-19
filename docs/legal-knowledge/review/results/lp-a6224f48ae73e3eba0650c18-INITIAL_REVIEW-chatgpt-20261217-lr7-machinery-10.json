@@ -1,0 +1,484 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a6224f48ae73e3eba0650c18",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-lr7-machinery-10"
+  },
+  "baseCommit": "84cf77dfe8ae100efb9d94d78d69e666cd0df68c",
+  "startedAt": "2026-12-17T16:45:00Z",
+  "completedAt": "2026-12-17T16:47:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-18ae5e93-3887-42d7-a356-7dfb2c2eb21b",
+    "lk-2068c102-78e2-40c1-bc8f-b58d28b5dff2",
+    "lk-3d3ce188-7d39-47bb-b4b2-0b19f9188023",
+    "lk-937fd172-120a-45bf-91d1-3934395e5e38",
+    "lk-a9bf7d8b-2d13-4c34-9b1a-c72ef7102513",
+    "lk-c3c75e0a-5e1c-4c3a-a698-8a3cc2491371",
+    "lk-c8b6481f-47e3-48bd-8f83-39b6324ee498",
+    "lk-cda889da-1bfd-4bf1-952b-3b6695262713",
+    "lk-e2eb9ce3-d570-47e3-9bc5-8b2f552a6bfe",
+    "lk-ff857ea0-834f-4d4a-9c7d-d8a2c6e939d4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-18ae5e93-3887-42d7-a356-7dfb2c2eb21b",
+      "inputSha256": "205e3e1deed752c9e71982d28c9983abceb60bf77900a35a3cf2b9949ab06187",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The general instruction obligation is relevant to equipment acquisition and document administration; the duty to supply rests with the manufacturer.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Digital instructions must meet the accessibility, download, retention, paper-on-request and nonprofessional safety information conditions in Article 10(7). The narrow proposition does not enumerate those conditions.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only; no acceptance vote. Article 10(7) model-specific instructions. The manufacturer must supply Annex III information and instructions identifying the product model. Digital provision is allowed but additional access, duration, paper-on-request and nonprofessional safety information requirements qualify it."
+    },
+    {
+      "propositionId": "lk-2068c102-78e2-40c1-bc8f-b58d28b5dff2",
+      "inputSha256": "e34452fe411f138591cc6317249a91152ebb11a17a11205ac6a4b20a90cc81f6",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Construction firms importing or distributing equipment under their own brand or making conformity-affecting modifications may acquire manufacturer obligations.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1db84b8cd1d4d3f72a72c30d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bd05e5c5d9f711d8c389e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only; no acceptance vote. Article 17 importer/distributor manufacturer status. Own-name or own-brand placement and modifications that may affect conformity are alternative triggers. Article 18 separately addresses substantial modification and its own-use nonprofessional exception; do not import that exception into Article 17."
+    },
+    {
+      "propositionId": "lk-3d3ce188-7d39-47bb-b4b2-0b19f9188023",
+      "inputSha256": "86450c122b882b6879d98411d4989f6c6bba9dfcc5f0d4baaa72a9820e30718b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Useful for lifting equipment documentation and maintenance administration. The direct obligation belongs to the manufacturer.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43e020f01514d9e143ea46b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b764e56f1e9ffee04e66bd25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only; no acceptance vote. Annex III 4.4.2(b) lifting machinery log. The instruction must include the contents of the maintenance log if that log is not supplied with the lifting machinery. This is not a duty for all contractors to maintain a specific log format."
+    },
+    {
+      "propositionId": "lk-937fd172-120a-45bf-91d1-3934395e5e38",
+      "inputSha256": "6ffd193d9609333c3c54f3a048bfaa280e1e76aba64260aa6515392570bf7a5b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to firms acting as manufacturers, including own-use production; not a blanket employer retention rule.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only; no acceptance vote. Article 10(3) document retention. Both technical documentation and EU declaration of conformity must remain available for at least ten years following market placement or putting into service. The separate reasoned-request software disclosure is not an exception."
+    },
+    {
+      "propositionId": "lk-a9bf7d8b-2d13-4c34-9b1a-c72ef7102513",
+      "inputSha256": "48f985d35083a82d13ef481010ec7e5a216f50803c7a510efa325798fed26bbc",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Supports asset identification and equipment provenance; manufacturer marking duty is distinct from operator asset registration.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only; no acceptance vote. Article 10(5) product identification. The minimum identifiers and year of production completion are accurate. Packaging or accompanying documentation is an alternative only where product size or nature prevents direct marking."
+    },
+    {
+      "propositionId": "lk-c3c75e0a-5e1c-4c3a-a698-8a3cc2491371",
+      "inputSha256": "a3345c1d0bfa47d66671f4a66e5253b9c50420445b0876af36941104c5f0c5d1",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Highly relevant to contractors modifying equipment. Article 18 consequences and nonprofessional own-use exception must be evaluated separately.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4925c4bee0b782875a8f1d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3df66fcf0df5610ae4acf6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59a6ba579520b939290b93d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only; no acceptance vote. Article 3(16) substantial modification. All cumulative introductory conditions and the alternative protective-measure branches are preserved. The manufacturer must not have foreseen or planned the modification. This is a definition, not the complete Article 18 obligation."
+    },
+    {
+      "propositionId": "lk-c8b6481f-47e3-48bd-8f83-39b6324ee498",
+      "inputSha256": "1d5bae110b8e2c83d868ab46fce4416d656738dc683c35b7bc0fe6c348127214",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Construction firms manufacturing equipment for their own use may fall within manufacturer duties even without sale.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4925c4bee0b782875a8f1d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3df66fcf0df5610ae4acf6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59a6ba579520b939290b93d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only; no acceptance vote. Article 3(18)(b) own-use manufacturer. A natural or legal person manufacturing an in-scope product for own use and putting it into service is a manufacturer. Mere ownership or ordinary use does not satisfy this definition."
+    },
+    {
+      "propositionId": "lk-cda889da-1bfd-4bf1-952b-3b6695262713",
+      "inputSha256": "9c5bb63878a1836475c0d1ae5659020ca23108ec157444ebeef8a837a8231c7b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to equipment conformity-document access, with supply responsibility remaining on the manufacturer.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc0343e1d78d56eeb3976817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bb257bcd368534227ab6449",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af4c5c150d1626611860be8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only; no acceptance vote. Annex III 1.7.4.2(c) declaration access. The declaration or its internet address or machine-readable access code is identified in the instructions under Article 10(8). Digital availability must extend over expected life and at least ten years."
+    },
+    {
+      "propositionId": "lk-e2eb9ce3-d570-47e3-9bc5-8b2f552a6bfe",
+      "inputSha256": "9b76754d45b7a0627d344022c5eb847ac8ed0a6dea591108667e02b7a81feed1",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Useful for equipment provenance and manufacturer contact records, not an independent duty for every operator.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only; no acceptance vote. Article 10(6) contact information. The name or trademark, postal address and digital contact alternatives, single contact point and comprehensible language match the provision. Product marking is the default with packaging/document alternatives if impossible."
+    },
+    {
+      "propositionId": "lk-ff857ea0-834f-4d4a-9c7d-d8a2c6e939d4",
+      "inputSha256": "75698691498167a6e986d0a0cb9567b5fab073f55980ec6a302364b7ac99b23b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Strong relevance to asset maintenance scheduling, while manufacturer instruction duties remain distinct from employer inspection obligations.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c94b12455d63895e3c5dcb9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc53fb9d1039870063b36657",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-568d707fac43f00eb3ea2fca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only; no acceptance vote. Annex III 1.3.2 safety maintenance instructions. Nature and frequency of safety maintenance and inspection, plus wearing parts and replacement criteria where appropriate, are correctly represented. No universal inspection interval is established."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 84cf77dfe8ae100efb9d94d78d69e666cd0df68c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 84cf77dfe8ae100efb9d94d78d69e666cd0df68c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.1
+    }
+  ],
+  "notes": "Independent multidimensional classification of ten restricted, not originally rejected records. No promotion or remediation. Narrow statutory claims reviewed using the archived 27 July 2026 consolidation and surrounding provisions. Uniqueness remains unverified across the complete corpus. PASS withheld to avoid changing formal review status pending an explicit acceptance review."
+}
