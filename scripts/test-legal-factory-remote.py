@@ -486,6 +486,44 @@ class PublicationCheckpointTest(unittest.TestCase):
                          "PR_INVENTORY_INCOMPLETE")
         self.assertTrue(all(call[0] in ("names", "read") for call in store.method_calls))
 
+
+    def test_staged_diagnostic_binds_bytes_and_original_fence_without_authorizing_recovery(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        rid = f"fr-{uuid.uuid4()}"
+        package = "lp-" + "a" * 24
+        name = package + "-INITIAL_REVIEW-chatgpt-a1.json"
+        path = f"submissions/{rid}/result.json"
+        blob = b'{"test": true}'
+        request = json.dumps({"requestId": rid, "sessionId": SESSION_A, "operation": "submit.result",
+                              "parameters": {"fence": 3}}).encode()
+        receipt = {"requestId": rid, "sessionId": SESSION_A, "operation": "submit.result", "status": "OK",
+                   "requestSha256": hashlib.sha256(request).hexdigest(), "execution": {"requestCommit": "a" * 40},
+                   "result": {"packageId": package, "resultFile": name},
+                   "files": [{"path": path, "bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest()}]}
+        store = mock.Mock()
+        store.read.side_effect = lambda p: blob if p == path else json.dumps(receipt).encode()
+        store.list.return_value = [path]
+        ledger = [{"packageId": package, "session": SESSION_A, "fence": 3, "state": "COMPLETE", "role": "REVIEWER"},
+                  {"packageId": package, "session": SESSION_B, "fence": 4, "state": "CLAIMED", "role": "REVIEWER"}]
+        def run(main=None, history=None, complete=True, raw=request):
+            return health.staged_diagnostic(store, rid, ledger, lambda *_: raw, lambda _: main,
+                                             history or [], complete, Clock()())
+        row = run()
+        self.assertEqual(row["state"], "NO_PREPARE_REQUEST_OBSERVED")
+        self.assertEqual(row["publicationEligibility"], "NOT_EVALUATED")
+        self.assertEqual(row["fence"], 3)
+        self.assertEqual(row["laterClaimFences"], [4])
+        self.assertEqual(run(main=blob)["state"], "MAIN_PATH_OCCUPIED")
+        self.assertEqual(run(history=[{"status": "UNANSWERED"}])["state"], "PREPARE_REQUEST_UNANSWERED")
+        self.assertEqual(run(history=[{"status": "OK"}])["state"], "PREPARE_OK_WITHOUT_MARKER")
+        self.assertEqual(run(complete=False)["state"], "PREPARATION_INVENTORY_INCOMPLETE")
+        self.assertEqual(run(raw=b"{}")["state"], "ORIGINAL_REQUEST_UNAVAILABLE_OR_MISMATCH")
+        receipt["files"][0]["sha256"] = "0" * 64
+        self.assertEqual(run()["state"], "STAGED_BYTES_MISMATCH")
+
     def test_open_pr_head_mismatch_is_not_successful_reconciliation(self):
         spec = importlib.util.spec_from_file_location(
             "publication_health", HERE / "legal-factory-publication-health.py")

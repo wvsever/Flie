@@ -7,13 +7,15 @@ Never creates PRs, changes claims, dispatches CI or edits publication refs.
 """
 import argparse
 import collections
+import datetime
+import hashlib
 import json
 import os
 import pathlib
 import subprocess
 import urllib.request
 
-from legalfactory import remote
+from legalfactory import claims, remote
 from legalfactory.remotestore import Store, git_env
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -157,6 +159,215 @@ def reconcile(store, heads, pulls, pulls_complete, repository, marker_limit=MARK
                             "Snapshots can change during collection; recheck before any repair."]}
 
 
+
+def json_object(raw):
+    try:
+        value = json.loads(raw) if raw is not None else None
+        return value if isinstance(value, dict) else None
+    except (ValueError, UnicodeDecodeError, TypeError):
+        return None
+
+
+def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations, history_complete, now):
+    """Report observations only; never authorize a new preparation or claim transition."""
+    receipt = json_object(store.read(remote.response_path(rid)))
+    row = {"submissionRequestId": rid, "state": "SUBMISSION_RECEIPT_INVALID",
+           "publicationEligibility": "NOT_EVALUATED", "preparations": preparations,
+           "preparationInventoryComplete": history_complete}
+    if not receipt or receipt.get("requestId") != rid:
+        return row
+    operation = receipt.get("operation")
+    row.update(operation=operation, submissionStatus=receipt.get("status"), sessionId=receipt.get("sessionId"))
+    if receipt.get("status") != "OK":
+        row["state"] = "SUBMISSION_NOT_ACCEPTED"
+        return row
+    result = receipt.get("result")
+    if operation not in {"submit.result", "submit.temporal", "submit.reconciliation", "submit.repair"} or not isinstance(result, dict):
+        return row
+    # Compare the complete staged subtree and all receipt-declared bytes, including write-once markers.
+    prefix = f"submissions/{rid}/"
+    files = receipt.get("files")
+    if not isinstance(files, list) or not files:
+        return row
+    bound = {}
+    for entry in files:
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            return row
+        path = entry["path"]
+        if path in bound or not (path.startswith(prefix) or path.startswith(
+                ("staged-names/", "staged-temporal/", "staged-reconciliation/", "reconciliation-claims/", "staged-repair/"))):
+            return row
+        if ".." in pathlib.PurePosixPath(path).parts:
+            return row
+        blob = store.read(path)
+        if blob is None or entry.get("bytes") != len(blob) or entry.get("sha256") != hashlib.sha256(blob).hexdigest():
+            row["state"] = "STAGED_BYTES_MISMATCH"
+            row["mismatchedPath"] = path
+            return row
+        bound[path] = blob
+    payloads = {path for path in bound if path.startswith(prefix)}
+    if not payloads or payloads != set(store.list(prefix.rstrip("/"))):
+        row["state"] = "STAGED_INVENTORY_MISMATCH"
+        return row
+    row["stagedBytesVerified"] = True
+
+    # Legacy receipts may omit a fence; recover its value only from the digest-bound original request.
+    execution = receipt.get("execution") or {}
+    commit = execution.get("requestCommit")
+    raw = request_read(commit, rid)
+    original = json_object(raw)
+    if (original is None or hashlib.sha256(raw).hexdigest() != receipt.get("requestSha256")
+            or original.get("requestId") != rid or original.get("sessionId") != receipt.get("sessionId")
+            or original.get("operation") != operation or not isinstance(original.get("parameters"), dict)):
+        row["state"] = "ORIGINAL_REQUEST_UNAVAILABLE_OR_MISMATCH"
+        return row
+    row["originalRequestVerified"] = True
+    params = original["parameters"]
+    fence = params.get("fence")
+    package = result.get("packageId")
+    row.update(packageId=package, fence=fence)
+    if operation != "submit.repair":
+        if type(fence) is not int or fence < 1 or ("fence" in result and result["fence"] != fence):
+            row["state"] = "FENCE_BINDING_MISMATCH"
+            return row
+        matching = [c for c in ledger if c.get("packageId") == package and c.get("session") == receipt["sessionId"]
+                    and c.get("fence") == fence]
+        if len(matching) != 1:
+            row["state"] = "CLAIM_BINDING_NOT_FOUND"
+            return row
+        claim = matching[0]
+        row["claimState"] = claim.get("state")
+        row["claimExpiresAt"] = claim.get("expiresAt")
+        row["claimRole"] = claim.get("role")
+        try:
+            row["claimLiveNow"] = (claim.get("state") in claims.ACTIVE and claims._parse(claim["expiresAt"]) > now)
+        except (ValueError, TypeError, KeyError):
+            row["claimLiveNow"] = None
+        row["laterClaimFences"] = sorted(c["fence"] for c in ledger if c.get("packageId") == package
+                                         and type(c.get("fence")) is int and c["fence"] > fence)
+    else:
+        row["claimState"] = "REPAIR_VERIFICATION_RECEIPT_REQUIRES_PROTOCOL_CHECK"
+
+    # Check append-only publication paths on pinned main. A name collision is not proof of equivalence.
+    targets = {}
+    if operation == "submit.result":
+        name = result.get("resultFile")
+        if not isinstance(name, str) or not remote.RESULT_FILE.fullmatch(name) or prefix + "result.json" not in bound:
+            row["state"] = "RESULT_PATH_INVALID"
+            return row
+        targets[f"{remote.queue.RESULTS}/{name}"] = bound[prefix + "result.json"]
+        for path in payloads:
+            if path.startswith(prefix + "assessments/"):
+                targets["docs/legal-knowledge/review/assessments/" + pathlib.PurePosixPath(path).name] = bound[path]
+    else:
+        subdir, directory = {
+            "submit.temporal": ("temporal", remote.temporal_attestation.DIRECTORY),
+            "submit.reconciliation": ("reconciliation", remote.history_reconciliation.DIRECTORY),
+            "submit.repair": ("repair", remote.repair_publication.DIRECTORY),
+        }[operation]
+        targets = {f"{directory}/{pathlib.PurePosixPath(path).name}": bound[path]
+                   for path in payloads if path.startswith(prefix + subdir + "/")}
+    if not targets:
+        row["state"] = "RESULT_PATH_INVALID"
+        return row
+    main_paths = {}
+    for path, staged in sorted(targets.items()):
+        current = main_read(path)
+        main_paths[path] = "ABSENT" if current is None else "EXACT_BYTES" if current == staged else "NAME_OCCUPIED"
+    row["mainPaths"] = main_paths
+    if any(p["status"] == "OK" for p in preparations):
+        row["state"] = "PREPARE_OK_WITHOUT_MARKER"
+    elif any(p["status"] == "UNANSWERED" for p in preparations):
+        row["state"] = "PREPARE_REQUEST_UNANSWERED"
+    elif any(v != "ABSENT" for v in main_paths.values()):
+        row["state"] = "MAIN_PATH_OCCUPIED"
+    elif preparations:
+        row["state"] = "PREPARE_NON_OK_RECORDED"
+    elif not history_complete:
+        row["state"] = "PREPARATION_INVENTORY_INCOMPLETE"
+    else:
+        row["state"] = "NO_PREPARE_REQUEST_OBSERVED"
+    return row
+
+
+def staged_report(store, repo, remote_name, main_commit, ids):
+    """Bounded diagnostic on immutable snapshots. Git reads only, no request dispatch."""
+    def git(*args, check=True):
+        return subprocess.run(["git", *args], cwd=repo, env=git_env(), capture_output=True,
+                              check=check, timeout=120)
+
+    claim_commit, ledger = claims.GitBackend(repo, remote_name, remote.CLAIMS_BRANCH).fetch()
+    def request_read(commit, rid):
+        if not isinstance(commit, str) or len(commit) != 40 or any(c not in "0123456789abcdef" for c in commit):
+            return None
+        obj = f"{commit}:{remote.REQUEST_DIR}/{rid}.json"
+        size = git("cat-file", "-s", obj, check=False)
+        if size.returncode or not size.stdout.strip().isdigit() or int(size.stdout) > remote.MAX_REQUEST_BYTES:
+            return None
+        return git("cat-file", "blob", obj).stdout
+
+    # Pin all request refs in one transport. Include failed and pending preparations, not only successful receipts.
+    tracking = f"refs/remotes/{remote_name}/{remote.REQUEST_PREFIX}"
+    git("fetch", "--quiet", "--no-tags", "--prune", remote_name,
+        f"+refs/heads/{remote.REQUEST_PREFIX}*:{tracking}*")
+    heads = sorted(set(git("for-each-ref", "--format=%(objectname)", tracking).stdout.decode().splitlines()))
+    history = collections.defaultdict(list)
+    complete = True
+    seen = set()
+    if ids and heads:
+        # --all-match requires both expressions somewhere in the same file.
+        matches = git("grep", "-l", "-E", "--all-match", "-e", "publish[.]prepare", "-e", "|".join(ids),
+                      *heads, "--", remote.REQUEST_DIR + "/", check=False)
+        complete = matches.returncode in (0, 1)
+        if complete:
+            for line in matches.stdout.decode().splitlines():
+                commit, path = line.split(":", 1)
+                match = remote.REQUEST_FILE.fullmatch(path)
+                if not match:
+                    continue
+                rid = match.group(1)
+                body = request_read(commit, rid)
+                request = json_object(body)
+                if request is None:
+                    complete = False
+                    continue
+                identity = (rid, hashlib.sha256(body).hexdigest())
+                if identity in seen:
+                    continue
+                seen.add(identity)
+                if request.get("operation") != "publish.prepare" or request.get("requestId") != rid:
+                    continue
+                parameters = request.get("parameters")
+                submissions = parameters.get("submissionRequestIds") if isinstance(parameters, dict) else None
+                if not isinstance(submissions, list) or not all(isinstance(s, str) for s in submissions):
+                    complete = False
+                    continue
+                receipt = json_object(store.read(remote.response_path(rid)))
+                status = "UNANSWERED" if receipt is None else receipt.get("status")
+                if receipt is not None and (receipt.get("requestId") != rid or receipt.get("requestSha256") != identity[1]
+                                            or receipt.get("operation") != "publish.prepare"):
+                    status = "RECEIPT_BINDING_MISMATCH"
+                    complete = False
+                for submission in set(submissions) & set(ids):
+                    history[submission].append({"requestId": rid, "status": status,
+                                                "errors": [e.get("code") for e in (receipt or {}).get("errors", [])
+                                                           if isinstance(e, dict)]})
+    main_paths = set(git("ls-tree", "-r", "--name-only", "-z", main_commit, "--",
+                         "docs/legal-knowledge/review/").stdout.decode().split("\0"))
+    def main_read(path):
+        return git("cat-file", "blob", f"{main_commit}:{path}").stdout if path in main_paths else None
+    now = datetime.datetime.now(datetime.timezone.utc)
+    rows = [staged_diagnostic(store, rid, ledger["claims"], request_read, main_read,
+                              sorted(history[rid], key=lambda p: p["requestId"]), complete, now) for rid in ids]
+    return {"mainCommit": main_commit, "claimCommit": claim_commit, "requestTipCount": len(heads),
+            "preparationInventoryCompleteForRetainedTips": complete, "classified": len(rows),
+            "states": dict(sorted(collections.Counter(row["state"] for row in rows).items())),
+            "rows": rows, "recovered": 0,
+            "limitations": ["Retained request tips only; deleted branches and pruned records are not reconstructed.",
+                            "Claim state is current, not a reconstruction of historical lease validity.",
+                            "No semantic freshness, independence or publication eligibility is asserted."]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--remote", default="origin")
@@ -167,10 +378,17 @@ def main():
     heads = publication_heads(ROOT, args.remote)
     pulls, complete = pull_inventory(repository, os.environ["GITHUB_TOKEN"])
     report = reconcile(store, heads, pulls, complete, repository)
+    main_commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, env=git_env(),
+                                 check=True, capture_output=True, text=True).stdout.strip()
+    report["stagedReconciliation"] = staged_report(store, ROOT, args.remote, main_commit,
+                                                   report["stagedWithoutMarkerSample"])
+    report["stagedReconciliation"]["sampleComplete"] = (
+        report["stagedWithoutMarkerCount"] == report["stagedReconciliation"]["classified"])
     print(json.dumps(report, indent=2, sort_keys=True))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         # Keep the summary compact; the runner log contains the detailed rows.
-        summary = {k: v for k, v in report.items() if k != "publications"}
+        summary = {k: v for k, v in report.items() if k not in ("publications", "stagedReconciliation")}
+        summary["stagedReconciliation"] = {k: v for k, v in report["stagedReconciliation"].items() if k != "rows"}
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
             out.write("\n### Factory publication checkpoints (read-only)\n\n```json\n")
             out.write(json.dumps(summary, indent=2, sort_keys=True))
