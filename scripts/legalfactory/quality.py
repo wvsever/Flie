@@ -680,7 +680,7 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
             if target not in expected or target not in actual_dependencies or wanted != bound:
                 add("DEPENDENCY_DIGEST_CHANGED_OR_MISSING", dependencyId=target,
                     expectedDigest=wanted, actualDigest=bound)
-            if target in expected and wanted is None or target in actual_dependencies and bound is None:
+            if (target in expected and wanted is None) or (target in actual_dependencies and bound is None):
                 add("DEPENDENCY_UNKNOWN", dependencyId=target)
         if "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED" in reasons:
             review_bound = item.get("dependencyDigests", {})
@@ -701,14 +701,64 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
                 if sid not in expected_sources or sid not in actual_sources or wanted != bound:
                     add("SOURCE_DIGEST_CHANGED_OR_MISSING", sourceId=sid,
                         expectedDigest=wanted, actualDigest=bound, registryDigest=registry.get(sid, {}).get("sha256"))
-                if sid in expected_sources and wanted is None or sid in actual_sources and bound is None:
+                if (sid in expected_sources and wanted is None) or (sid in actual_sources and bound is None):
                     add("SOURCE_UNKNOWN", sourceId=sid, registryDigest=registry.get(sid, {}).get("sha256"))
         for code in sorted(set(reasons) - {b["code"] for b in blocker_details}):
             add(code)
     return reasons
 
 
-def fresh_publication_blockers(root, paths):
+def declared_result_blockers(result, raw, digests, registry, passages):
+    """Check asserted bindings, not the legal disposition or a reported source gap.
+
+    The legacy result protocol did not require these passage bindings. Preserve
+    historical compatibility while enforcing explicit snapshots in both versions.
+    """
+    blockers = []
+    snapshots = collections.defaultdict(set)
+    for row in result.get("sourceSnapshot", []):
+        snapshots[row["sourceId"]].add(row["sourceSha256"])
+    for sid, hashes in sorted(snapshots.items()):
+        current = registry.get(sid, {}).get("sha256")
+        if not current or hashes != {current}:
+            blockers.append({"code": "SOURCE_SNAPSHOT_DIGEST_CHANGED" if current else "SOURCE_NOT_REGISTERED",
+                             "sourceId": sid, "expectedDigest": current, "actualDigests": sorted(hashes)})
+    if result["protocolVersion"] == "1.0.0" or result["phase"] == "IMPROVEMENT":
+        return blockers
+    for item in result["items"]:
+        pid = item["propositionId"]
+        bound = item.get("dependencyDigests", {})
+        for target, digest in sorted(bound.items()):
+            if digests.get(target) != digest:
+                blockers.append({"code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+                                 "propositionId": pid, "dependencyId": target,
+                                 "expectedDigest": digests.get(target), "actualDigest": digest})
+        if item["disposition"] == "PASS":
+            for target in sorted({e["target"] for e in raw.get(pid, {}).get("relationships", [])
+                                  if e["type"] in protocol.DEPENDENCY_TYPES} - bound.keys()):
+                blockers.append({"code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+                                 "propositionId": pid, "dependencyId": target,
+                                 "expectedDigest": digests.get(target), "actualDigest": None})
+        evidence_sources = collections.defaultdict(set)
+        for ident in {pid, *bound}:
+            for e in raw.get(ident, {}).get("evidence", []):
+                evidence_sources[e["sourceId"]].add(e["sourceSha256"])
+        for passage_id in sorted({p["passageId"] for p in item["passages"] if p["outcome"] != "BLOCKED"}):
+            sid = passages.get(passage_id)
+            if sid is None:
+                blockers.append({"code": "PASSAGE_MISSING", "propositionId": pid, "passageId": passage_id})
+                continue
+            current = registry.get(sid, {}).get("sha256")
+            hashes = evidence_sources[sid] | snapshots[sid]
+            if not current or hashes != {current}:
+                code = ("SOURCE_NOT_REGISTERED" if not current else
+                        "SOURCE_SNAPSHOT_MISSING" if not hashes else "SOURCE_DIGEST_CHANGED_OR_MISSING")
+                blockers.append({"code": code, "propositionId": pid, "passageId": passage_id,
+                                 "sourceId": sid, "expectedDigest": current, "actualDigests": sorted(hashes)})
+    return blockers
+
+
+def fresh_publication_blockers(root, paths, result_paths=()):
     """Check only newly published assessment sidecars, against one exact tree.
 
     Historical stale sidecars are deliberately not checked here. The normal
@@ -716,12 +766,13 @@ def fresh_publication_blockers(root, paths):
     validity from a fresh structural binding.
     """
     paths = sorted(set(paths))
-    if not paths:
+    result_paths = sorted(set(result_paths))
+    if not paths and not result_paths:
         return []
     root = pathlib.Path(root)
     snap = queue.snapshot(root)
-    schema, domains = load_contract(root)
-    policies = policy.load(root / REVIEW / "policy")
+    schema, domains = load_contract(root) if paths else (None, None)
+    policies = policy.load(root / REVIEW / "policy") if paths else None
     passages = index_passages(root)
     raw = snap["raw"]
     digests = {pid: record["digest"] for pid, record in snap["records"].items()}
@@ -729,6 +780,13 @@ def fresh_publication_blockers(root, paths):
     incoming = dependency_incoming(raw)
     writers_index = protocol.writer_index(indexed.values())
     blockers = []
+    for rel in result_paths:
+        result = indexed.get(rel)
+        if result is None:
+            blockers.append({"code": "RESULT_INVALID", "resultPath": rel})
+            continue
+        blockers.extend({"resultPath": rel, **detail} for detail in
+                        declared_result_blockers(result, raw, digests, snap["sources"], passages))
     for rel in paths:
         details = []
         try:
