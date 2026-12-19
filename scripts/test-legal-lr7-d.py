@@ -371,11 +371,22 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(result()["status"], "NO_RECORDED_CHECKLIST_BLOCKERS")
         self.assertEqual(result()["formalAcceptance"], "NOT_ATTESTED")
         self.assertFalse(result()["retrievalPromotionAuthorized"])
+        self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
+        improvement["remediationClaim"] = {"fence": 1, "findingTargetsSha256": "a" * 64}
+        improvement["item"]["findingMappings"] = [{"observationId": "finding-original"}]
+        self.assertIn("NO_CURRENT_EXPLICIT_ACCEPTANCE_REVIEW", result()["independentAcceptanceBlockers"])
+        row["reviewLifecycle"] = {"stages": {"INDEPENDENT_ACCEPTANCE": {
+            "currentResultReferences": ["synthetic-final"]}}}
+        self.assertEqual(result()["independentAcceptanceStatus"], "CHECKLIST_VERIFIED")
+        row["readinessVerifiedByExistingGate"] = False
+        self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
+        row["readinessVerifiedByExistingGate"] = True
         adverse = {**review, "reference":"later-review", "completedAt":"2026-12-15T10:00:00Z",
                    "item":{**review["item"], "disposition":"NEEDS_HUMAN"}}
         row["publishedHistory"].append(adverse)
         self.assertIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
         self.assertEqual(result()["adverseFinalReviewResults"], ["later-review"])
+        self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
         adverse["item"]["disposition"] = "PASS"
         adverse["item"]["unreadSources"] = ["missing-source"]
         self.assertIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
