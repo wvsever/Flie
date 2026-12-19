@@ -1,0 +1,708 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-707c34217f8cfaf831c8ea08645c34605be24aa270b6fd46723b133973366aee",
+   "assessmentSha256": "707c34217f8cfaf831c8ea08645c34605be24aa270b6fd46723b133973366aee",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "895b4da1adf17630a468a795be31f345e75dd743bef320d1b0983ae5a9ade3b2",
+    "atomicity": "884b29153488860a1dd05586cf4cc99de58889c54d50bdc347c154d2a4029fe9",
+    "contextCompleteness": "a355d1682c72d3de01857529aab25b3bb43eca874124a89285ffbffe0e4c6a12",
+    "correctness": "ad93676381d585ebe9c775f69e63bb2aa3862dbafb761775055c3303e8acfc9e",
+    "evidenceCompleteness": "3719ef32efd0115eddfff69b7854631803d2c6f7da880d0e2c52d6fdb850bd21",
+    "legalForce": "e8f950ba510acedb483406e6fb635d11a00975682dffe854e3bd0884e905fa6e",
+    "logicalCompleteness": "e5a48037aa0f6e40129856508ad441ce7556701304fb6af7261a12a4cd8d7f1d",
+    "productRelevance/cleaning": "5ac521cd3440ce12825ae21cdd60800534d18395ed82bb3420b6b4932c799c2f",
+    "productRelevance/construction": "882159da3c959564e01a101ba444ab2696e3ff27c4cecdbdf89772224f0c559c",
+    "productRelevance/employment-agencies": "6782f072b2e1e59f07c7797dd782290c2999d1a798a0ad6b7bdcd52fa28fe985",
+    "productRelevance/logistics": "5ac521cd3440ce12825ae21cdd60800534d18395ed82bb3420b6b4932c799c2f",
+    "productRelevance/maintenance": "5ac521cd3440ce12825ae21cdd60800534d18395ed82bb3420b6b4932c799c2f",
+    "productRelevance/manufacturing": "5ac521cd3440ce12825ae21cdd60800534d18395ed82bb3420b6b4932c799c2f",
+    "uniqueness": "8e23b36b301bc91e0721ed2b9dd630d2809dc4ac06a172944cf44f33f594a6ab"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e2",
+      "e6"
+     ],
+     "explanation": "Art. 21ter §2 makes regularisation conditional on filing a detailed inventory with competent VAT office, in duplicate, identifying goods/services, invoice/import document date and number, taxable base and regularisation amount. p-efd438a3e1d9b1405cd8b5fd expressly says so. Both archived reviewers identify this defect; scope limitation does not cure it.",
+     "id": "f1",
+     "path": "/conditions",
+     "proposedCorrection": "Add binding inventory precondition and details with full primary evidence; preserve historical restriction.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "EXCEPTIONS",
+     "evidenceIds": [
+      "e2",
+      "e4",
+      "e5"
+     ],
+     "explanation": "§1 restricts other goods/services to unused/unconsumed items subsequently used for qualifying activity, and capital goods to an unexpired art. 48 §2 revision period. §3 bars refund/equivalent payment for first eleven monthly or three quarterly 2019 periods.",
+     "id": "f2",
+     "path": "/conditions",
+     "proposedCorrection": "Record eligibility and no-refund limits separately; verify referenced historical law.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "QUANTITY",
+     "evidenceIds": [
+      "e3"
+     ],
+     "explanation": "Annual 1/5 or 1/15 reduction depends on nature/use and the calculation period from statutory starting year to end of year preceding commencement of letting.",
+     "id": "f3",
+     "path": "/quantities/0",
+     "proposedCorrection": "Include formula's start/end and applicable category; retain historical scope.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "AUTHORITY",
+     "evidenceIds": [
+      "e8"
+     ],
+     "explanation": "The FisconetPlus heading gives insertion date. The reproduced enacted decree art. 6 confirms substantive §2, but official publication and operative commencement still need authentic archive; do not use explanatory report as law.",
+     "id": "f4",
+     "path": "/timing/0",
+     "proposedCorrection": "Acquire authentic Gazette and distinguish report from decree.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+   "originalResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "temporary-work-act-1987",
+     "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+     "sourceId": "labour-act-2026-05-18",
+     "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+     "sourceId": "labour-act-1971",
+     "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "vat-royal-decree-3",
+     "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+    },
+    {
+     "sourceId": "vat-code-art-53",
+     "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-392b49c77b42e956c50feb21"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-de2d5b6548d8408aeefc9434"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-bfc8a05ec8e3e1c104e6bf5f"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-efd438a3e1d9b1405cd8b5fd"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-45f75a697a916dd686ccc6e6"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-c47642cb974816a28d4d756e"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-fb248562aa689b69141f5ab2"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3580d28231d604597bce8926"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-05-20261214",
+   "originalUnreadSources": [
+    "Authentic Belgian Official Gazette 27 May 2019, NUMAC 2019012606, RD 12 May 2019 art. 6 and commencement; historical VAT Code arts. 44, 45–49 and implementing ministerial modalities; current successor/amendment check. Enacted text independently read in secondary reproduction; explanatory report not binding."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "f54bd15e3c7537d7e6af105f3f264aedd7d1043e5f8827f74d227d958386d20b",
+   "propositionId": "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+   "records": {
+    "lk-a625e791-c6c6-407b-9579-a9d77fd49399": {
+     "declaredLegalValidity": null,
+     "digest": "f54bd15e3c7537d7e6af105f3f264aedd7d1043e5f8827f74d227d958386d20b",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-de2d5b6548d8408aeefc9434",
+       "quote": "Dit artikel is enkel van toepassing op de belasting die opeisbaar is geworden vóór 1 januari 2019",
+       "sourceId": "vat-royal-decree-3",
+       "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-bfc8a05ec8e3e1c104e6bf5f",
+       "quote": "Wanneer een belastingplichtige een gebouw of een gedeelte van een gebouw verhuurt overeenkomstig artikel 44, § 3, 2°, d), van het Wetboek, kan hij zijn recht op aftrek uitoefenen bij wijze van regularisatie voor:",
+       "sourceId": "vat-royal-decree-3",
+       "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-bfc8a05ec8e3e1c104e6bf5f",
+       "quote": "verminderd met een vijfde of een vijftiende volgens het onderscheid gemaakt in artikel 9",
+       "sourceId": "vat-royal-decree-3",
+       "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-45f75a697a916dd686ccc6e6",
+       "quote": "De regularisatie wordt tot beloop van het passende bedrag verricht door toerekening op het aan de Staat verschuldigde bedrag van de belasting in vak 71 van kader VI van de periodieke aangifte",
+       "sourceId": "vat-royal-decree-3",
+       "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-45f75a697a916dd686ccc6e6",
+       "quote": "wordt integraal vermeld in de twaalfde maandaangifte of de vierde kwartaalaangifte van het jaar 2019.",
+       "sourceId": "vat-royal-decree-3",
+       "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-c47642cb974816a28d4d756e",
+       "quote": "§ 4. Dit artikel is enkel van toepassing op de belasting die opeisbaar is geworden vóór 1 januari 2019.",
+       "sourceId": "vat-royal-decree-3",
+       "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e7",
+       "passageId": "p-fb248562aa689b69141f5ab2",
+       "quote": "De Minister van Financiën bepaalt de toepassingsmodaliteiten van de regularisatie en de wijze waarop die wordt verricht.",
+       "sourceId": "vat-royal-decree-3",
+       "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e8",
+       "passageId": "p-de2d5b6548d8408aeefc9434",
+       "quote": "werd ingevoegd met ingang van 27.05.2019",
+       "sourceId": "vat-royal-decree-3",
+       "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+    "labour-act-2026-05-18": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+    "temporary-work-act-1987": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+    "vat-code-art-53": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+    "vat-royal-decree-3": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+   }
+  },
+  {
+   "assessmentId": "qa-91084016b5c0f8aca78f69553440b4a00f539ceef3d59a6ca514141031483add",
+   "assessmentSha256": "91084016b5c0f8aca78f69553440b4a00f539ceef3d59a6ca514141031483add",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "0275c287d845c010e9b5e3952a0b3003ce98d1ab7c029092e5a0618f05ec5c64",
+    "atomicity": "81ca40d16371e86d9b41ad8072dfd50e11ef4ccb9adb7a6740834df76749de27",
+    "contextCompleteness": "677f8a9aaf3b7683d07cf6e70fedab52d7fc953873b3769319bda0313eb19625",
+    "correctness": "0105af4e14772367ae839c7ce818a855740988f4ce175ae8f9b1d96efd48f1d3",
+    "evidenceCompleteness": "0fcbff41827a2fa949066dc91628255062c2568b64bcdce1a19ccf7afe3fe436",
+    "legalForce": "2a5a165073e658ba851b89a4692344ef09ec8e321292dc3d43fa8ae6576cd630",
+    "logicalCompleteness": "d6b200cd9f203e371374f9d69f2395e5de7a014c1e6e962005445b2790829edc",
+    "productRelevance/cleaning": "5a0a57e3f6e14e680c73b5708016da0efc02373202431b30fe5c5269166e5924",
+    "productRelevance/construction": "b48136b0c77cd75b37d5c296251d45ccab54a55a5567a78b6676f7dcea358926",
+    "productRelevance/employment-agencies": "23af9668604e2cd7f5acfabcbaaf8459f4ed1593a32ab85edb5b7470a0b3b8f7",
+    "productRelevance/logistics": "5a0a57e3f6e14e680c73b5708016da0efc02373202431b30fe5c5269166e5924",
+    "productRelevance/maintenance": "5a0a57e3f6e14e680c73b5708016da0efc02373202431b30fe5c5269166e5924",
+    "productRelevance/manufacturing": "5a0a57e3f6e14e680c73b5708016da0efc02373202431b30fe5c5269166e5924",
+    "uniqueness": "2ac06b8f56d408cffdd2735191e7fad636e6201f9c1f398526ba3224c29731a4"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "EVIDENCE",
+     "evidenceIds": [
+      "e4",
+      "e5"
+     ],
+     "explanation": "e4 omits the preconditions of expert valuation under art. 59 §2 and insufficient taxable base. e5 omits the next sentence that the foreign taxable supplier is jointly liable. The full archived §§2–3 confirm these distinctions.",
+     "id": "f1",
+     "path": "/conditions/0",
+     "proposedCorrection": "Acquire complete historical text, cite the supplier's liability sentence and valuation conditions.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e4",
+      "e5"
+     ],
+     "explanation": "Separate the specific art. 21 §3(7) place-of-service predicate from the recipient liability and the art. 59 §2 insufficient taxable base trigger; neither applies to every foreign service or valuation.",
+     "id": "f2",
+     "path": "/conditions/0",
+     "proposedCorrection": "Link historically applicable cross-references; split the three rules.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "AUTHORITY",
+     "evidenceIds": [
+      "e6",
+      "e8"
+     ],
+     "explanation": "e6/e8 are FisconetPlus historical headings, not promulgated amending acts or commencement provisions.",
+     "id": "f3",
+     "path": "/timing/0",
+     "proposedCorrection": "Acquire authentic cited amending acts and dates; no current-law inference.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "ATOMICITY",
+     "evidenceIds": [
+      "e1",
+      "e4",
+      "e5"
+     ],
+     "explanation": "Three distinct tax rules and actors combined.",
+     "id": "f4",
+     "path": "/title",
+     "proposedCorrection": "Separate historical propositions while preserving history.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+   "originalResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "temporary-work-act-1987",
+     "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+     "sourceId": "labour-act-2026-05-18",
+     "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+     "sourceId": "labour-act-1971",
+     "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "vat-royal-decree-3",
+     "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+    },
+    {
+     "sourceId": "vat-code-art-53",
+     "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-4b6bc511c2674667e1628ab6"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-2fb2125737c8db6ba3b6075f"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-f472cdf9aad9d7dcca40b304"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-c2ca8ad68f1afd1350e766b5"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-b37a8ae52a92b6d48ac3a7f7"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-bb38ce2692132d9bb30299fa"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-05-20261214",
+   "originalUnreadSources": [
+    "Authentic Acts 8 August 1980 art. 62, 22 December 1989 art. 117 and 28 December 1992 art. 58 and commencement clauses; then-effective VAT Code arts. 21 §3(7), 50, 52 and 59 §2; current successor art. 51bis not independently assessed."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
+   "propositionId": "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+   "records": {
+    "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849": {
+     "declaredLegalValidity": null,
+     "digest": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-2fb2125737c8db6ba3b6075f",
+       "quote": "De medecontractant van de leverancier of van de dienstverrichter is met deze tegenover de Staat hoofdelijk gehouden tot voldoening van de belasting wanneer de factuur of het als zodanig geldend stuk",
+       "sourceId": "vat-code-art-53",
+       "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-2fb2125737c8db6ba3b6075f",
+       "quote": "niet werd uitgereikt, onjuiste vermeldingen bevat ten aanzien van de naam en het adres van de bij de handeling betrokken partijen, de aard of de hoeveelheid van de geleverde goederen of verstrekte diensten, de prijs of het toebehoren ervan, of het bedrag van de op de handeling verschuldigde belasting niet of onjuist vermeldt.",
+       "sourceId": "vat-code-art-53",
+       "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-2fb2125737c8db6ba3b6075f",
+       "quote": "De medecontractant die de identiteit van zijn leverancier of dienstverrichter aantoont en bewijst hem de prijs en de bijbehorende belasting of een deel daarvan te hebben betaald, is evenwel in die mate van de hoofdelijke aansprakelijkheid ontslagen.",
+       "sourceId": "vat-code-art-53",
+       "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-f472cdf9aad9d7dcca40b304",
+       "quote": "is de aanvullende belasting verschuldigd door de persoon tegen wie de schattingsprocedure dient te worden ingesteld.",
+       "sourceId": "vat-code-art-53",
+       "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-c2ca8ad68f1afd1350e766b5",
+       "quote": "De belasting is verschuldigd door de ontvanger van de dienst indien de plaats van de dienst op basis van artikel 21, § 3, 7, geacht wordt zich in België te bevinden en indien de dienstverrichter een in het buitenland gevestigde belastingplichtige is.",
+       "sourceId": "vat-code-art-53",
+       "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-4b6bc511c2674667e1628ab6",
+       "quote": "(De tekst van art. 53, werd gewijzigd met ingang van 01.01.1990 (Art. 62, W 08.08.1980 en Art. 117, W 22.12.1989))",
+       "sourceId": "vat-code-art-53",
+       "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e7",
+       "passageId": "p-2fb2125737c8db6ba3b6075f",
+       "quote": "De bepalingen van deze paragraaf zijn niet van toepassing wanneer de medecontractant, op grond van artikel 52, laatste lid, persoonlijk gehouden is tot voldoening van de belasting.",
+       "sourceId": "vat-code-art-53",
+       "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e8",
+       "passageId": "p-b37a8ae52a92b6d48ac3a7f7",
+       "quote": "(De tekst van art. 53, werd vervangen met ingang van 01.01.1993 (Art. 58, W 28.12.1992))",
+       "sourceId": "vat-code-art-53",
+       "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+    "labour-act-2026-05-18": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+    "temporary-work-act-1987": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+    "vat-code-art-53": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+    "vat-royal-decree-3": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+   }
+  }
+ ],
+ "baseCommit": "1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+ "manifestSha256": "d1c2249c90306e7b227cc9dc4af6ec460402b823e52ca70c5200395cf33b4e2a",
+ "packageId": "lp-51a1566893c30c287dfafd98",
+ "passages": {
+  "p-2fb2125737c8db6ba3b6075f": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-code-art-53.jsonl",
+   "indexedRowSha256": "dd89c7e0785adabcf2a624c8702f8a2abc70a1240d3587950fe2a0a89eb236df",
+   "metadataConsistent": true,
+   "passageId": "p-2fb2125737c8db6ba3b6075f",
+   "sourceId": "vat-code-art-53",
+   "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-3580d28231d604597bce8926": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-royal-decree-3.jsonl",
+   "indexedRowSha256": "6fdae452807bad78c7320711e19034471b864ce07fa457d5d728be5e550b1c87",
+   "metadataConsistent": true,
+   "passageId": "p-3580d28231d604597bce8926",
+   "sourceId": "vat-royal-decree-3",
+   "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-392b49c77b42e956c50feb21": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-royal-decree-3.jsonl",
+   "indexedRowSha256": "ebef1942119b264cf1e0ba3405f520bb1097a1bfb5af97010e39c68a2d700192",
+   "metadataConsistent": true,
+   "passageId": "p-392b49c77b42e956c50feb21",
+   "sourceId": "vat-royal-decree-3",
+   "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-45f75a697a916dd686ccc6e6": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-royal-decree-3.jsonl",
+   "indexedRowSha256": "9727c76caab8309b9dd997ddeeb9da21216edc2af933e01ff9ff363b33a9c2a3",
+   "metadataConsistent": true,
+   "passageId": "p-45f75a697a916dd686ccc6e6",
+   "sourceId": "vat-royal-decree-3",
+   "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-4b6bc511c2674667e1628ab6": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-code-art-53.jsonl",
+   "indexedRowSha256": "bce4833c808c79885d15c2cf80d597d18d5b9ea06f0103a472d5b2fb8731c6e6",
+   "metadataConsistent": true,
+   "passageId": "p-4b6bc511c2674667e1628ab6",
+   "sourceId": "vat-code-art-53",
+   "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b37a8ae52a92b6d48ac3a7f7": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-code-art-53.jsonl",
+   "indexedRowSha256": "3879110aaff182d66bd87a10786da81f497a71d6cb2157a9018fe89c2e6e792d",
+   "metadataConsistent": true,
+   "passageId": "p-b37a8ae52a92b6d48ac3a7f7",
+   "sourceId": "vat-code-art-53",
+   "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-bb38ce2692132d9bb30299fa": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-code-art-53.jsonl",
+   "indexedRowSha256": "eb3e87553b54226b5e1601fc1819c505ad98cfb5a3ceab3410329bdcf3a205b4",
+   "metadataConsistent": true,
+   "passageId": "p-bb38ce2692132d9bb30299fa",
+   "sourceId": "vat-code-art-53",
+   "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-bfc8a05ec8e3e1c104e6bf5f": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-royal-decree-3.jsonl",
+   "indexedRowSha256": "cec6afb77d7c061c3c4a0e071c0c50a95c0c4d48ca859fb72f7ef6f3193f0f39",
+   "metadataConsistent": true,
+   "passageId": "p-bfc8a05ec8e3e1c104e6bf5f",
+   "sourceId": "vat-royal-decree-3",
+   "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-c2ca8ad68f1afd1350e766b5": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-code-art-53.jsonl",
+   "indexedRowSha256": "5d20ea11ddc8951ea7176a626e7f7803c35630c1f6aea759c41495e2d0b6b1d8",
+   "metadataConsistent": true,
+   "passageId": "p-c2ca8ad68f1afd1350e766b5",
+   "sourceId": "vat-code-art-53",
+   "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-c47642cb974816a28d4d756e": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-royal-decree-3.jsonl",
+   "indexedRowSha256": "32ade062ee6beb76bc318a071c5b8770b6cb93bf14f38b9bfabeb981444d2834",
+   "metadataConsistent": true,
+   "passageId": "p-c47642cb974816a28d4d756e",
+   "sourceId": "vat-royal-decree-3",
+   "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-de2d5b6548d8408aeefc9434": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-royal-decree-3.jsonl",
+   "indexedRowSha256": "1b3f335c854e17dec8c64bb87feb522b935d252694ad59b3df0ceb0ef11e9a6b",
+   "metadataConsistent": true,
+   "passageId": "p-de2d5b6548d8408aeefc9434",
+   "sourceId": "vat-royal-decree-3",
+   "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-efd438a3e1d9b1405cd8b5fd": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-royal-decree-3.jsonl",
+   "indexedRowSha256": "3031d88c41998f50335d7b633c81c8bbca6cb5b391395712df0300263b908e92",
+   "metadataConsistent": true,
+   "passageId": "p-efd438a3e1d9b1405cd8b5fd",
+   "sourceId": "vat-royal-decree-3",
+   "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-f472cdf9aad9d7dcca40b304": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-code-art-53.jsonl",
+   "indexedRowSha256": "7021e0812b1ec05e62c8b396d1d6666773db7403db86a4ed0e98abd09ff2a054",
+   "metadataConsistent": true,
+   "passageId": "p-f472cdf9aad9d7dcca40b304",
+   "sourceId": "vat-code-art-53",
+   "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-fb248562aa689b69141f5ab2": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/vat-royal-decree-3.jsonl",
+   "indexedRowSha256": "14be59e9548b7323c61711ee53f419008f1bcc530830452caaa9d1d77d987f12",
+   "metadataConsistent": true,
+   "passageId": "p-fb248562aa689b69141f5ab2",
+   "sourceId": "vat-royal-decree-3",
+   "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "labour-act-1971": {
+   "authority": "LEGISLATION",
+   "sha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED"
+  },
+  "labour-act-2026-05-18": {
+   "authority": "LEGISLATION",
+   "sha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303",
+   "status": "VERIFIED"
+  },
+  "social-security-act-1969": {
+   "authority": "LEGISLATION",
+   "sha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+   "status": "VERIFIED"
+  },
+  "temporary-work-act-1987": {
+   "authority": "LEGISLATION",
+   "sha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+   "status": "VERIFIED"
+  },
+  "vat-code-art-53": {
+   "authority": "LEGISLATION",
+   "sha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+   "status": "VERIFIED"
+  },
+  "vat-royal-decree-3": {
+   "authority": "LEGISLATION",
+   "sha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
