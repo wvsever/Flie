@@ -621,7 +621,6 @@ def cmd_sweep(args):
     started = time.monotonic()
     failed = 0
     expired = 0
-    lease_reaped = False
 
     def reap_leases():
         nonlocal expired, failed
@@ -634,8 +633,10 @@ def cmd_sweep(args):
             print(f"lease expiry not finished: {type(error).__name__}: {error}", file=sys.stderr)
 
     # Reap before fetching the corpus or enumerating requests, which may be
-    # slow or fail. Only the claim-writing lanes may mutate the ledger.
-    if args.lane not in ("read-only", "publication") and not args.lease_only:
+    # slow or fail. The sparse lease-only path holds the same exclusive writer
+    # slot and needs no corpus for expiry, even if heavy work forces fallback.
+    # Only the claim-writing lanes may mutate the ledger.
+    if args.lane not in ("read-only", "publication"):
         reap_leases()
     main_ref = fetch_main(args)
     heads = request_heads(args)
@@ -710,9 +711,6 @@ def cmd_sweep(args):
                                   if remote.lane_of(raw) == "serialized"):
                 lease_setup_result(True)
                 return 0
-            if not lease_reaped:
-                reap_leases()
-                lease_reaped = True
         if adaptive:
             count, oldest, unknown = scheduling_backlog(global_rows, args.lane, time.time())
             planned_passes, planned_seconds = adaptive_drain_budget(count, oldest, args.drain_passes)
@@ -798,12 +796,14 @@ def cmd_sweep(args):
             else:
                 collect(visit(ex, sha, branch))
         # Honor an explicit merge-queue wake-up before starting the prepare pool.
-        # Only the existing narrow, fenced, dependency-free cohort may overtake;
-        # normal sweeps and mixed or ambiguous queue branches retain their order.
-        if args.lane == "publication" and args.first == remote.REQUEST_PREFIX + "flie-merge-queue":
+        # Adaptive recovery without a trigger also has to unblock the queue when
+        # its wake-up was lost or coalesced. Never overtake an explicit agent
+        # trigger, or promote a mixed, dependent or ambiguous queue cohort.
+        queue_branch = remote.REQUEST_PREFIX + "flie-merge-queue"
+        if args.lane == "publication" and (args.first == queue_branch or (adaptive and not args.first)):
             for item in sequential:
                 sha, branch = item
-                if branch == args.first and independent_queue_syncs(
+                if branch == queue_branch and independent_queue_syncs(
                         branch, active[branch], known_pending, minimum=1):
                     sequential.remove(item)
                     priority_sync_promotions += len(active[branch])
