@@ -231,6 +231,15 @@ count correction chains, not distinct defects or claimable packages.
 These diagnostics do not dispatch work, create new review packages, grant
 claims or change existing closure, acceptance or retrieval requirements.
 
+### Material observation identity and baseline reconciliation
+
+The finding ledger retains each immutable observation. Exact work-discovery groups require the same proposition, input digest and full finding payload except the result-local ID. Different digests or payloads are not deduplicated. Groups expose member IDs, first/last observation times, member state counts and unresolved/verified members. A group is wholly verified only when every individual member has its own current verified closure; this is not a semantic distinct-defect count or a new acceptance gate. The projection independently rechecks result hashes and the exact correction/output chain; review sessions that authored an improvement of that output digest cannot verify closure.
+
+The reported 1,389-observation material baseline is not the original LR7-D rejected-proposition cohort. To reconcile its exact identities, supply the original archived finding ledger via `--material-baseline-ledger` and its independently identified checkout via `--material-baseline-commit` to `scripts/legal-lr7-d.py`. The report checks the count, checkout, immutable observation identity and finding/result digest, then lists matched, missing, conflicting, additional, newly verified and reopened observations with snapshot state transitions. Without the original ledger the status is `BASELINE_IDENTITY_UNAVAILABLE`, not zero missing or resolved. Snapshot transitions are not dated closure events. The existing independent attestation throughput remains the measured review-completion activity; distinct legal-defect throughput remains unknown. No proposition, assessment, claim or retrieval state is modified by reconciliation.
+
+### Digest-bound advisory review targets
+
+The ledger's `resolutionReviewTargets` groups independent closure-review work by exact current proposition digest, retaining a distinct target for each origin observation and correction link. It prioritizes P0/P1 and, within a priority, finding-specific verification of an existing clean final review before reverification and new final review. Every target binds the original and correction result/finding hashes; existing clean final review references carry result hashes. Missing or ambiguous bindings, superseded output digests, disputed reviews and remediation-only follow-ups are counted separately, not silently dispatched. Group hashes pin the target set; no claim or assessment is generated. Agents must still revalidate current evidence, policy, dependencies, temporal validity and exclusive claim fences through the existing Factory protocol. A clean final PASS or legacy text match cannot close an observation. Multiple observations sharing a correction never inherit each other's closure.
 
 ## Effective legal Factory throughput
 
@@ -263,13 +272,6 @@ are candidates within the reconciled population, not accepted remediation.
 Formal acceptance remains unknown until an explicit verified lifecycle
 attestation exists. The report neither changes legal records nor authorizes
 retrieval, approval, dispatch or remediation.
-
-### Material observation identity and baseline reconciliation
-
-The finding ledger retains each immutable observation. Exact work-discovery groups require the same proposition, input digest and full finding payload except the result-local ID. Different digests or payloads are not deduplicated. Groups expose member IDs, first/last observation times, member state counts and unresolved/verified members. A group is wholly verified only when every individual member has its own current verified closure; this is not a semantic distinct-defect count or a new acceptance gate. The projection independently rechecks result hashes and the exact correction/output chain; review sessions that authored an improvement of that output digest cannot verify closure.
-
-The reported 1,389-observation material baseline is not the original LR7-D rejected-proposition cohort. To reconcile its exact identities, supply the original archived finding ledger via `--material-baseline-ledger` and its independently identified checkout via `--material-baseline-commit` to `scripts/legal-lr7-d.py`. The report checks the count, checkout, immutable observation identity and finding/result digest, then lists matched, missing, conflicting, additional, newly verified and reopened observations with snapshot state transitions. Without the original ledger the status is `BASELINE_IDENTITY_UNAVAILABLE`, not zero missing or resolved. Snapshot transitions are not dated closure events. The existing independent attestation throughput remains the measured review-completion activity; distinct legal-defect throughput remains unknown. No proposition, assessment, claim or retrieval state is modified by reconciliation.
-
 
 ### Comparing pinned effective-throughput artifacts
 
