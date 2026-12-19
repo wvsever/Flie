@@ -15,6 +15,23 @@ def attestation_id(attestation):
     return "ta-" + queue.sha(attestation)
 
 
+def exact_source_bindings(assessment, result):
+    """Union of original and independent reviewed sources; conflicting hashes are invalid."""
+    bindings = dict(assessment["sourceDigests"])
+    for row in result.get("sourceSnapshot", []):
+        sid, digest = row["sourceId"], row["sourceSha256"]
+        if sid in bindings and bindings[sid] != digest:
+            raise ValueError("conflicting source digest between original and independent review")
+        bindings[sid] = digest
+    return bindings
+
+
+def require_fenced_bindings(att):
+    """New submissions must explicitly bind source and policy contents."""
+    if not {"sourceDigests", "policySha256"} <= att.keys():
+        raise ValueError("fenced temporal submission requires sourceDigests and policySha256")
+
+
 def validate(att, schema, assessment, indexed, registry, snapshots, policies, digests, as_of):
     """Validate immutable provenance and return operational blockers, not legal approval."""
     from . import quality as q
@@ -35,6 +52,8 @@ def validate(att, schema, assessment, indexed, registry, snapshots, policies, di
     for name, binding in att["dimensionDigests"].items():
         q.require(name in dimensions and binding == queue.sha(dimensions[name]), "dimension binding mismatch")
     q.require(att["dimensionDigests"], "no bound dimensions")
+    original_result = indexed[assessment["resultReference"]]
+    q.require(queue.sha(original_result) == att["originalResultSha256"], "original result digest mismatch")
     result = indexed[att["verificationResultReference"]]
     q.require(queue.sha(result) == att["verificationResultSha256"], "verification result digest mismatch")
     q.require(att["verificationResultReference"] != assessment["resultReference"], "original review is not independent temporal review")
@@ -62,6 +81,20 @@ def validate(att, schema, assessment, indexed, registry, snapshots, policies, di
     expected = {pid, *att["dependencyDigests"]}
     q.require(set(att["epochs"]) <= expected, "epoch binds unrelated proposition")
     reasons = {"TEMPORAL_ATTESTATION_PUBLICATION_PROTOCOL_REQUIRED"}
+    if "policySha256" in att or "sourceDigests" in att:
+        require_fenced_bindings(att)
+        q.require(att["sourceDigests"] == exact_source_bindings(assessment, result),
+                  "source digest inventory mismatch")
+        if att["policySha256"] != queue.sha(policies[att["policyVersion"]]):
+            reasons.add("POLICY_CHANGED")
+        for sid, source_digest in att["sourceDigests"].items():
+            if (source_digest is None or registry.get(sid, {}).get("sha256") != source_digest
+                    or registry.get(sid, {}).get("status") != "VERIFIED"):
+                reasons.add("SOURCE_DIGEST_CHANGED_OR_MISSING")
+        if set(att["dimensionDigests"]) != set(dimensions):
+            reasons.add("TEMPORAL_DIMENSION_COVERAGE_INCOMPLETE")
+    if item.get("disposition") == "CONFLICT":
+        reasons.add("TEMPORAL_SOURCE_CONFLICT")
     if q.day(as_of) < completed:
         reasons.add("TEMPORAL_ATTESTATION_AFTER_PROJECTION_DATE")
     if q.day(as_of) > through:
@@ -89,7 +122,11 @@ def validate(att, schema, assessment, indexed, registry, snapshots, policies, di
             start = q.day(epoch["from"])
             end = q.day(epoch["until"]) if epoch["until"] is not None else q.datetime.date.max
             q.require(start < end, "empty or reversed epoch")
-            supported = True
+            if record_id == pid:
+                force = assessment["dimensions"].get("legalForce", {}).get("value")
+                if force not in (None, "UNKNOWN", epoch["legalForce"]) and start <= through and original < end:
+                    reasons.add("TEMPORAL_SOURCE_CONFLICT")
+            supported = bool(epoch["evidence"])
             for binding in epoch["evidence"]:
                 passage = binding["passageId"]
                 sid, digest = binding["sourceId"], binding["sourceSha256"]
@@ -124,18 +161,68 @@ def read_sidecars(root):
     return rows, invalid
 
 
+def contradictory(left, right, assessment):
+    """Compare claims for the same exact assessment and stated scope, not unrelated scenarios."""
+    from . import quality as q
+
+    if (left["assessmentId"] != right["assessmentId"] or
+            any(left[k] != right[k] for k in ("jurisdiction", "applicabilityScope"))):
+        return False
+    start = q.day(assessment["asOf"])
+    through = min(q.day(left["verifiedThrough"]), q.day(right["verifiedThrough"]))
+    if through < start:
+        return False
+    if {left["continuity"], right["continuity"]} == {"CONFIRMED", "DISPUTED"}:
+        return True
+    for pid in left["epochs"].keys() & right["epochs"].keys():
+        for a in left["epochs"][pid]:
+            for b in right["epochs"][pid]:
+                lower = max(start, q.day(a["from"]), q.day(b["from"]))
+                upper = min(q.day(a["until"]) if a["until"] else q.datetime.date.max,
+                            q.day(b["until"]) if b["until"] else q.datetime.date.max)
+                if lower <= through and lower < upper and any(
+                        a[k] != b[k] and "UNKNOWN" not in (a[k], b[k])
+                        for k in ("legalForce", "application")):
+                    return True
+    return False
+
+
 def report(rows, invalid, schema, assessments, indexed, registry, snapshots, policies, digests, as_of):
-    entries = []
+    entries, valid = [], {}
+
     for path, att in rows:
         try:
             assessment = assessments[att["assessmentId"]]
             reasons = validate(att, schema, assessment, indexed, registry, snapshots, policies, digests, as_of)
+            valid[path.stem] = att
             entries.append({"id": path.stem, "assessmentId": att["assessmentId"],
                             "propositionId": att["propositionId"], "reasons": reasons,
                             "dimensions": sorted(att["dimensionDigests"]), "usable": False})
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as exc:
             invalid.append({"file": path.name, "error": str(exc)})
-    return {"schemaVersion": VERSION, "entries": entries, "invalid": invalid}
+    groups = {}
+    for ident, att in sorted(valid.items()):
+        groups.setdefault(att["assessmentId"], []).append(ident)
+    conflicts = []
+    for aid, ids in sorted(groups.items()):
+        for i, left in enumerate(ids):
+            for right in ids[i + 1:]:
+                if contradictory(valid[left], valid[right], assessments[aid]):
+                    conflicts.append({"assessmentId": aid, "attestationIds": [left, right]})
+    disputed = {ident for conflict in conflicts for ident in conflict["attestationIds"]}
+    for entry in entries:
+        reasons = set(entry["reasons"])
+        if entry["id"] in disputed:
+            reasons.add("TEMPORAL_ATTESTATION_CONTRADICTION")
+        if not {"sourceDigests", "policySha256"} <= valid[entry["id"]].keys():
+            reasons.add("TEMPORAL_EXACT_BINDING_REQUIRED")
+        entry["reasons"] = sorted(reasons)
+        # Main-only reports have no trusted executor acceptance receipt.
+        entry["projection"] = ("AWAITING_PUBLICATION_PROVENANCE" if reasons ==
+                               {"TEMPORAL_ATTESTATION_PUBLICATION_PROTOCOL_REQUIRED"}
+                               else "BLOCKED")
+    return {"schemaVersion": VERSION, "entries": sorted(entries, key=lambda e: e["id"]),
+            "invalid": sorted(invalid, key=lambda e: (e["file"], e["error"])), "contradictions": conflicts}
 
 
 # A temporal-only stale assessment is a lead for independent review, not
@@ -243,7 +330,7 @@ def prepare_review(root, snap, package, selected, context):
     from . import quality
     import json
 
-    _, _, indexed, registry, _, _, _, passage_sources = context
+    _, _, indexed, registry, _, policies, _, passage_sources = context
     wanted, source_ids, entries = set(), set(), []
     for a in sorted(selected, key=quality.assessment_id):
         pid = a["propositionId"]
@@ -281,6 +368,7 @@ def prepare_review(root, snap, package, selected, context):
             "dependencyDigests": a["dependencyDigests"],
             "sourceDigests": a["sourceDigests"],
             "policyVersion": a["policyVersion"],
+            "policySha256": queue.sha(policies[a["policyVersion"]]),
             "originalAsOf": a["asOf"],
             "originalReviewerSession": a["reviewerSession"],
             "originalResultReference": a["resultReference"],
