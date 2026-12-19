@@ -240,6 +240,27 @@ class StrandedPublicationRecoveryTest(unittest.TestCase):
         self.prepare["result"]["replayed"] = True
         self.assertIsNone(self.verify())
 
+    def test_legacy_marker_manifest_recovers_exact_original_preparation(self):
+        import hashlib
+        del self.prepare["result"]["submissionRequestIds"]
+        marker = self.rid.encode()
+        self.prepare["files"] = [{"path": f"publications/{self.submission}",
+                                  "bytes": len(marker), "sha256": hashlib.sha256(marker).hexdigest()}]
+        self.assertEqual(self.verify(), self.base)
+        self.assertIsNone(self.verify(marker=b"wrong"))
+        duplicate_trailer = self.commit["message"] + "\nSubmissions: " + self.submission
+        self.assertIsNone(self.verify(commit=dict(self.commit, message=duplicate_trailer)))
+        original = dict(self.prepare["files"][0])
+        for bad in (dict(original, sha256="0" * 64), dict(original, bytes=0),
+                    dict(original, path=f"publications/fr-{uuid.uuid4()}")):
+            self.prepare["files"] = [bad]
+            self.assertIsNone(self.verify())
+        self.prepare["files"] = [original, original]
+        self.assertIsNone(self.verify())
+        self.prepare["files"] = [original]
+        self.prepare["result"]["submissionRequestIds"] = None
+        self.assertIsNone(self.verify())
+
     def run_recovery(self, *, apply=True, exists=False, live=None, post=None):
         if post is None:
             post = {"number": 123, "head": {"sha": self.head}}
@@ -356,6 +377,14 @@ class RequestHealthTest(Fixture):
             self.assertEqual(report["responsePersistenceDelaySecondsByOperation"]["unknown"]["samples"], 1)
             self.assertEqual(report["sampleBindingMismatches"], 0)
             self.assertEqual(report["previousWindow"]["recentResponses"], 0)
+            self.assertEqual(len(report["queueDelayTail"]), 1)
+            tail = report["queueDelayTail"][0]
+            self.assertEqual(tail["requestId"], first["requestId"])
+            self.assertEqual(tail["requestCommit"], commit)
+            self.assertEqual(tail["operation"], "unknown")
+            self.assertEqual(tail["queueSeconds"], report["queueDelaySeconds"]["max"])
+            self.assertIsNone(tail["runId"])
+            self.assertEqual(report["claimQueueDelayTail"], [])
             self.assertEqual(report["responseCountDelta"], 1)
             self.assertIsNone(report["verifiedMaterialFindingClosure"]["count"])
             self.assertTrue(report["provenance"]["nonAtomicSnapshot"])
@@ -690,6 +719,48 @@ class LeaseOnlySchedulingTest(Fixture):
             self.assertEqual(output.read_text(), "full_setup_required=0\n")
         response = json.loads(ex.store.read(remote.response_path(renew["requestId"])))
         self.assertEqual(response["status"], "OK")
+
+    def test_legacy_setup_gate_recognizes_exact_historical_workflow(self):
+        cli = self.cli()
+        env = {"GITHUB_EVENT_NAME": "push", "GITHUB_WORKFLOW": "Legal factory requests",
+               "GITHUB_WORKFLOW_SHA": "a" * 40}
+        with mock.patch.dict(os.environ, env), mock.patch.object(cli, "git",
+                return_value="26be47c5f2a48148e445197ee38f6a0d54cf220c\n") as lookup:
+            self.assertTrue(cli.legacy_setup_gate())
+            lookup.assert_called_once_with("rev-parse", "--verify",
+                                           "a" * 40 + ":.github/workflows/legal-factory-requests.yml", check=False)
+        with mock.patch.dict(os.environ, env), mock.patch.object(cli, "git",
+                return_value="e2555210ce831c0c16e072c88ee4c0fb2a0159a2\n"):
+            self.assertFalse(cli.legacy_setup_gate())
+        with mock.patch.dict(os.environ, {**env, "GITHUB_EVENT_NAME": "schedule"}), \
+                mock.patch.object(cli, "git") as lookup:
+            self.assertFalse(cli.legacy_setup_gate())
+            lookup.assert_not_called()
+
+    def test_legacy_heavy_preflight_forces_safe_probe_and_keeps_request_unanswered(self):
+        ex = self.runner()
+        qid, candidate = self.define(ex, [1])
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        request = self.request("claims.claim", {"packageId": candidate["packageId"],
+                               "role": "REVIEWER", "queueRequestId": qid})
+        self.push(request, branch, create=True)
+        cli = self.cli()
+        output = self.base / "output"
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            argv = ["--lane", "serialized", "pending", "--any", "--lease-candidate", "--first", branch]
+            with mock.patch.object(cli, "legacy_setup_gate", return_value=False):
+                self.assertEqual(cli.main(argv), 0)
+                self.assertEqual(output.read_text(), "pending=1\nlease_candidate=0\n")
+            output.write_text("")
+            with mock.patch.object(cli, "legacy_setup_gate", return_value=True):
+                self.assertEqual(cli.main(argv), 0)
+                self.assertEqual(output.read_text(), "pending=1\nlease_candidate=1\n")
+            output.write_text("")
+            with mock.patch.object(ex, "snapshot", side_effect=AssertionError("heavy request admitted sparsely")):
+                self.assertEqual(cli.main(["--lane", "serialized", "sweep", "--lease-only"]), 0)
+            self.assertEqual(output.read_text(), "full_setup_required=1\n")
+        self.assertFalse(ex.store.exists(remote.response_path(request["requestId"])))
 
     def test_idle_core_recovery_reaps_without_corpus(self):
         ex = self.runner()
