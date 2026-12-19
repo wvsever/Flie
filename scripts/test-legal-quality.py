@@ -183,6 +183,58 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(ambiguous["ambiguousResultReferences"], [current["id"]])
         self.assertFalse(ambiguous["stages"]["REASSESSMENT"]["currentFullyAccounted"])
 
+    def test_history_candidates_preserve_stale_and_scope_differences(self):
+        def entry(ident, value, scope, digest=SHA, stale=()):
+            a = copy.deepcopy(self.a)
+            a["propositionDigest"] = digest
+            a["dimensions"]["correctness"] = dim(value)
+            a["dimensions"]["correctness"]["reviewedScope"] = scope
+            return {"id": ident, "assessment": a, "staleReasons": list(stale)}
+        stale = ("TEMPORAL_VERIFICATION_UNKNOWN",)
+        entries = [entry("a", "CORRECT", "scope A", stale=stale),
+                   entry("b", "INCORRECT", "scope A", stale=stale),
+                   entry("c", "CORRECT", "scope B", stale=stale),
+                   entry("d", "UNVERIFIED", "scope C", stale=stale),
+                   entry("e", "INCORRECT", "scope A", digest=OTHER, stale=stale)]
+        def history(ref, disposition, digest=SHA, phase="INITIAL_REVIEW"):
+            return {"phase": phase, "reference": ref, "resultSha256": SHA,
+                    "completedAt": DATE + "T10:00:00Z",
+                    "item": {"inputSha256": digest, "disposition": disposition}}
+        histories = [history("r1", "PASS"), history("r2", "REJECT"),
+                     history("r3", "PASS", OTHER), history("ignored", "IMPROVE", phase="IMPROVEMENT")]
+        out = q.assessment_history_candidates(PID, SHA, entries, histories, DATE)
+        self.assertEqual(out["resolution"], "UNVERIFIED")
+        self.assertEqual(set(out["signals"]), {"SAME_DIGEST_MIXED_DISPOSITIONS",
+                         "CROSS_DIGEST_MIXED_DISPOSITIONS", "SAME_RECORDED_SCOPE_DIFFERENT_VALUES",
+                         "DISTINCT_RECORDED_SCOPES"})
+        group = next(g for g in out["groups"] if g["matchesCurrentDigest"])
+        self.assertFalse(any(a["current"] for a in group["assessments"]))
+        self.assertEqual([o["assessmentId"] for o in group["dimensions"][0]["observations"]], ["a","b","c"])
+        self.assertEqual(len(group["results"]), 2)
+        self.assertEqual(out, q.assessment_history_candidates(PID, SHA, list(reversed(entries)),
+                                                              list(reversed(histories)), DATE))
+        self.assertIsNone(q.assessment_history_candidates(PID, SHA, [entries[0], entries[4]], [], DATE))
+        self.assertIsNone(q.assessment_history_candidates(PID, SHA, [entries[0], entries[3]], [], DATE))
+        cross = q.assessment_history_candidates(PID, SHA, [], [histories[1], histories[2]], DATE)
+        self.assertEqual(cross["signals"], ["CROSS_DIGEST_MIXED_DISPOSITIONS"])
+        self.assertEqual(self.project()["dimensions"]["correctness"], "UNVERIFIED")
+
+    def test_history_index_is_sharded_and_diagnostic(self):
+        candidates = [{"propositionId": str(i), "currentDigest": SHA, "signals": ["SAME_DIGEST_MIXED_DISPOSITIONS"],
+                       "resolution": "UNVERIFIED", "groups": [{"propositionDigest": SHA}]}
+                      for i in range(205)]
+        report = {"assessmentHistoryCandidates": candidates, "baseCommit": SHA,
+                  "asOf": DATE, "evidenceValidationPerformed": False, "ledgerProvided": False,
+                  "invalidAssessments": [], "invalidResults": []}
+        files = q.history_report_files(report)
+        index = json.loads(files["assessment-history-index.json"])
+        self.assertEqual(index["candidateCount"], 205)
+        self.assertEqual([s["count"] for s in index["shards"]], [100, 100, 5])
+        self.assertTrue(index["diagnosticOnly"])
+        self.assertFalse(index["liveClaimsChecked"])
+        self.assertEqual(sum(len(json.loads(files[s["path"]])) for s in index["shards"]), 205)
+        self.assertEqual(files, q.history_report_files(report))
+
     def test_scope_independent_of_correctness(self):
         self.assertEqual(self.validate(),[])
         p=self.project(self.a)
