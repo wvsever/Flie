@@ -11,6 +11,7 @@ import pathlib
 import re
 import sys
 from html.parser import HTMLParser
+from reviewed_legal_registry import render_registry_entry
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -70,10 +71,6 @@ class MainText(HTMLParser):
             raise ValueError("main element missing or incomplete")
         lines = [line.strip() for line in "".join(self.parts).splitlines()]
         return "\n".join(line for line in lines if line) + "\n"
-
-
-def ts_string(value):
-    return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
 
 
 REVIEW_CHECKS = {"identity", "version", "language", "completeness", "provenance",
@@ -213,16 +210,7 @@ def main():
         preflight_privacy(id_, ext, data, sha)
         path = ROOT / "legal-sources" / (id_ + "." + ext)
         copies.append((path, data))
-        lines = ["  {", "    id: " + ts_string(id_) + ",",
-                 "    title: " + ts_string(source["title"]) + ",",
-                 "    url: " + ts_string(source["url"]) + ",",
-                 "    how: " + ts_string(how) + ",",
-                 "    authority: " + ts_string(source["authority"]) + ",",
-                 "    status: " + ts_string(source["status"]) + ","]
-        if ext in {"html", "pdf"}:
-            lines.append("    ext: " + ts_string(ext) + ",")
-        lines.extend(["    sha256: '" + sha + "',", "  },"])
-        entries.append("\n".join(lines))
+        entries.append(render_registry_entry(source, sha))
         rows.append(f"| `{id_}` | [{source['title']}]({source['url']}) | {how} | "
                     f"{source['authority']} | {source['status']} | {len(data)} | `{sha}` |")
         print(id_, len(data), sha)

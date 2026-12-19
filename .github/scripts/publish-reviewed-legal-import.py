@@ -16,6 +16,7 @@ import subprocess
 import tempfile
 import urllib.parse
 import zipfile
+from reviewed_legal_registry import render_registry_entry
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 WORKFLOW = ".github/workflows/legal-source-reviewed-import.yml"
@@ -194,11 +195,6 @@ def validate_paths(changes, declared, sources):
     require(all(changes[p] == "M" for p in BASE_FILES), "REGISTRY_OR_DOCS_NOT_MODIFIED")
 
 
-def ts_string(value):
-    require(isinstance(value, str) and not re.search(r"[\x00-\x1f\x7f\u2028\u2029|]", value), "UNSAFE_REGISTRY_FIELD")
-    return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
-
-
 def verify_registry(before, after, sources, index):
     marker = b"  // Sources without a copy:"
     require(before.count(marker) == after.count(marker) == 1, "REGISTRY_MARKER_MISMATCH")
@@ -207,15 +203,7 @@ def verify_registry(before, after, sources, index):
     added = after[len(prefix):len(after) - len(marker + suffix)]
     entries = []
     for sid, source in sources.items():
-        lines = ["  {", "    id: " + ts_string(sid) + ",",
-                 "    title: " + ts_string(source["title"]) + ",",
-                 "    url: " + ts_string(source["url"]) + ",",
-                 "    how: 'browser',", "    authority: 'LEGISLATION',",
-                 "    status: " + ts_string(source["status"]) + ","]
-        if source["format"] in {"html", "pdf"}:
-            lines.append("    ext: " + ts_string(source["format"]) + ",")
-        lines.extend(["    sha256: '" + index[sid]["archiveSha256"] + "',", "  },"])
-        entries.append(("\n".join(lines) + "\n").encode())
+        entries.append((render_registry_entry(source, index[sid]["archiveSha256"]) + "\n").encode())
     # Order can differ according to preparation's acquisition grouping.
     while added:
         matches = [e for e in entries if added.startswith(e)]
