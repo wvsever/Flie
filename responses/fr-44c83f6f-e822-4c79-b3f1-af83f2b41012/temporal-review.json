@@ -1,0 +1,480 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+   "assessmentSha256": "1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "9fe31a9d2ebf160587798ed7efc6060fd0fb117a6ac8fe224939c2b299cb6cfd",
+    "atomicity": "3dec66d914c791e469ef33940c9902a949e76ec9df8a7f3effde153cff0873ff",
+    "contextCompleteness": "00b772c1938bcf0c82358678651ca6b1403e695a6c14b0290dcd29b673cbf49a",
+    "correctness": "2c8aef380ff21081be417f5f2fec39f73532a3ca0f749a4815ece39845cc8012",
+    "evidenceCompleteness": "a5ebe12e70fe15de26e2c8a06896d194d5d8dfe5e3801dbca425533dadbfa865",
+    "legalForce": "11143fa7a04a59713ded6c8d30268e2db6a83e5aa348de8079a97e5cce9e5e9b",
+    "logicalCompleteness": "c7a563f49d9ea376c1fd8c96898bcf92fbe4c76b68166ee0416cc1d399321f74",
+    "productRelevance/cleaning": "aef3b2ad57373d5c53ab36d51f5e0bd3816be9c5831f7b4532e62f12f7563e62",
+    "productRelevance/construction": "94339a32f7fb520b4362d4f0b7eb6e2bf7f390705f5bfa6c768dc6c0fb6b7fb4",
+    "productRelevance/employment-agencies": "61bb633aba14bccd5a929d520dac7cba8a1f8d717a20fa694b70cc4f4b2a03ba",
+    "productRelevance/logistics": "7f97b35824b20c75cca12164764e9f4da0686d04fab4007e1d26db44676dbbfe",
+    "productRelevance/maintenance": "bde1f25d3d499d56e3e5f56a5857e4774223fec138ee4dd6be763b6bdb413aa4",
+    "productRelevance/manufacturing": "5188d17d6c2babae96cb6c1927acf8f7fccd1824412d74dd298635fbc1b6f470",
+    "uniqueness": "9e4ad88341e804218ab22c14f76baa2085451ac33280cb970f9cd8056575a86d"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "ATOMICITY",
+     "evidenceIds": [
+      "e2",
+      "e3"
+     ],
+     "explanation": "The record combines separately testable storage, treatment and fibre-prevention duties with a distinct mini-park collection prohibition.",
+     "id": "f1",
+     "path": "/action",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "LOGIC",
+     "evidenceIds": [
+      "e1",
+      "e3"
+     ],
+     "explanation": "The mini-park collection ban is a distinct prohibition applying to a different facility subtype, rather than a permission exception to sorting.",
+     "id": "f2",
+     "path": "/exceptions/0",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "The archived version marker alone does not establish current legal force.",
+     "id": "f3",
+     "missingSource": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+     "path": "/limitations/0",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-a84b2fcca0f13496538c53fb-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json",
+   "originalResultSha256": "fbd81989511a97e5f487a4bd1df7742c9fadaa6d6f566fc71231cb6c63b75086",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-vlarem-ii-1995",
+     "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b196ea6621681caaf187ca23"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-370c3425fda3b2439ee83657"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-c3de5d26e0f3ee3198002b78"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-f7e135b5e4943923446384af"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-e7999b777417aa49f2cd29ca"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-c0f382fe074ab1453d8aeb7f"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a1197ef25655f8e47f7c9317"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-be1234e9a5ebb748a76f1e2c"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-46c429cb0dc53b5e68d82258"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7-vlarem-agent6-20261217",
+   "originalUnreadSources": [
+    "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+    "Current classification list rubric 2.2.1.b and applicable permit terms"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+   "propositionId": "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+   "records": {
+    "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d": {
+     "declaredLegalValidity": null,
+     "digest": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-370c3425fda3b2439ee83657",
+       "quote": "De bepalingen van deze subafdeling zijn van toepassing op de inrichtingen vermeld in rubriek 2.2.1.b) van de indelingslijst.",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-e7999b777417aa49f2cd29ca",
+       "quote": "§ 3. Het ingezamelde asbestcementafval of ander asbesthoudend afval waarin asbest in gebonden vorm aanwezig is, moet gescheiden van de rest van het bouw- en sloopafval worden opgeslagen. Er mag geen enkele bewerking, andere dan het sorteren, op het asbesthoudend afval worden uitgevoerd. Alle nodige maatregelen moeten genomen worden om verspreiding van asbestvezels te voorkomen.",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-be1234e9a5ebb748a76f1e2c",
+       "quote": "§2. Inzameling van asbesthoudend materiaal is niet toegestaan op het minirecyclagepark.",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+   }
+  },
+  {
+   "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+   "assessmentSha256": "62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "eac4e96f700734fbe639590844d80f645d123464bf5eb72a4a9455773f9baede",
+    "atomicity": "66ae1bac2f820ecc6864052c95d4d7f263a7e45334d22b456ab811b598f78f35",
+    "contextCompleteness": "90477df6501c5be100f31c6366250df40f33b83edff14de4158d71734fb1dfad",
+    "correctness": "5f68f47db3e5386c05d3c1298fdd9e5449aa74cc6dc8aebfddc4cbcbc3d2d619",
+    "evidenceCompleteness": "358c2709b37d5f60e3fd94d3a3a8b74c669becd7a949aab9587b6b64265f84b4",
+    "legalForce": "98b078f42695fe0ab57b64e21245f331d19a131546e4f1c55b5eab73ba2e09b6",
+    "logicalCompleteness": "089c16af6e56963a7db0cbdc9611ada8f0c092b5119e7bf20509547fd14335f0",
+    "productRelevance/cleaning": "7d850c76dab6a4785fd7aa956e6e79fb9f6741ccf5251875f39e247c3b21dead",
+    "productRelevance/construction": "af16892071b213bda75bf893a1972fa2f85c045b94db3838bb74c68cdaa5dae6",
+    "productRelevance/employment-agencies": "1f9a53eb253a5c25c653f7041a205c95053fe1d5b32ad571693f7888af4730ff",
+    "productRelevance/logistics": "ac4328302e1422e55eb05a778b6a38a0fda439b595fde1e3acbc74bda86a6309",
+    "productRelevance/maintenance": "7db97cde07020b3a69b8b5aa4b1a33791d9890e1c6cb809dfb02d515e20c726d",
+    "productRelevance/manufacturing": "0949695c370cc8587642e04d9c2870efed975d775eecdb60d2f6b1663a26dba3",
+    "uniqueness": "25a1e8e576dcbe2514065f78daf7e335efaeb6f3bc5ee83fa14306704c14ce54"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "EVIDENCE",
+     "evidenceIds": [
+      "e1",
+      "e3"
+     ],
+     "explanation": "The passage includes the end of an unrelated shooting-noise article and then the explicit Annex 2.5.1 heading. Verify and bind the actual annex independently instead of treating the mixed article locator as legal context.",
+     "id": "f1",
+     "path": "/evidence",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e4"
+     ],
+     "explanation": "The paragraph after the equivalent-method allowance requires conversion of guide and limit values where appropriate for the measurement and analysis method used; the record does not encode it.",
+     "id": "f2",
+     "path": "/exceptions/0",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "The claimed continuation of Annex 2.5.1 after the air-quality amendment is not independently established by this archived passage.",
+     "id": "f3",
+     "missingSource": "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+     "path": "/limitations/0",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-a84b2fcca0f13496538c53fb-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json",
+   "originalResultSha256": "fbd81989511a97e5f487a4bd1df7742c9fadaa6d6f566fc71231cb6c63b75086",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-vlarem-ii-1995",
+     "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-19ef6e162d7045f536785570"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-4ddf005a2d77a379d1bc69f7"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-dae815db509f94546f92b967"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7-vlarem-agent6-20261217",
+   "originalUnreadSources": [
+    "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+    "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+   "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+   "records": {
+    "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de": {
+     "declaredLegalValidity": null,
+     "digest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-4ddf005a2d77a379d1bc69f7",
+       "quote": "De volgende milieukwaliteitsnormen, waarbij het volume moet herleid worden tot op een temperatuur van 293 K en een druk van 101,3 kPa, gelden:",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-4ddf005a2d77a379d1bc69f7",
+       "quote": "parameter referentiemethode | eenheid | richtwaarde | grenswaarde | evenwaardige methode",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-4ddf005a2d77a379d1bc69f7",
+       "quote": "Asbest TEM (transmissie elektronenmicroscopie) | asbestvezels/m3 (l>5 µm, d < 3 µm) | 500 als jaarlijkse gemiddelde concentratie, te meten op 24-uurs of 48-uursbasis | 1.000 als jaarlijkse gemiddelde concentratie, te meten op 24-uurs of 48-uursbasis 5.000 als maximaal gemiddelde concentratie over 24 uur",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e4",
+       "passageId": "p-4ddf005a2d77a379d1bc69f7",
+       "quote": "In afwijking van de bepalingen van het eerste lid is elke andere meetmethode die volgens een code van goede praktijk evenwaardig is, toegelaten.",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+   }
+  }
+ ],
+ "baseCommit": "1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+ "manifestSha256": "f7cdc85738d31b854f03c1f6c6b558401480602bf72ecdb132ba284f1f75b3f4",
+ "packageId": "lp-c8b85d0bdc41c98f47a66a3b",
+ "passages": {
+  "p-19ef6e162d7045f536785570": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "001f360a2d0ba0656a1b4f8f52b2626715bc66fe71329c30b17235fbf31610a9",
+   "metadataConsistent": true,
+   "passageId": "p-19ef6e162d7045f536785570",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-370c3425fda3b2439ee83657": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "029c5ecbb8bf89e1ae343533b480aa2c957af72127b65429796c49e7ea77ac34",
+   "metadataConsistent": true,
+   "passageId": "p-370c3425fda3b2439ee83657",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-46c429cb0dc53b5e68d82258": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "e84dbc4112474d37204d35ee3f4148bbd29634875f153c11df1f3a7d9f4fe304",
+   "metadataConsistent": true,
+   "passageId": "p-46c429cb0dc53b5e68d82258",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-4ddf005a2d77a379d1bc69f7": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "987169fbb2fc154746df832fd54f338f684eefa0d154634bc8854e818576dece",
+   "metadataConsistent": true,
+   "passageId": "p-4ddf005a2d77a379d1bc69f7",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-a1197ef25655f8e47f7c9317": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "188c949eac2c8e709f70165cedb4b36e5de5b18fbf4311155bb985c2b3c59cfa",
+   "metadataConsistent": true,
+   "passageId": "p-a1197ef25655f8e47f7c9317",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b196ea6621681caaf187ca23": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "9f0704495c5e94d39099d01f48bfbfa0a3aa8cf734c1c2eebb113946fad6b055",
+   "metadataConsistent": true,
+   "passageId": "p-b196ea6621681caaf187ca23",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-be1234e9a5ebb748a76f1e2c": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "5a4d95370659c7e665f48debfc76ce2005bf583ea373d034d01bfdba0f6d480b",
+   "metadataConsistent": true,
+   "passageId": "p-be1234e9a5ebb748a76f1e2c",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-c0f382fe074ab1453d8aeb7f": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "930c1e2bec64da3ec270a6a61e8651b9845b3fc982b10ef64652fdcd14ac81e9",
+   "metadataConsistent": true,
+   "passageId": "p-c0f382fe074ab1453d8aeb7f",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-c3de5d26e0f3ee3198002b78": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "89efdd71eae6f13d3e13e421683e9dd9884355d6a043fe6325fa1a3f0e4d80c0",
+   "metadataConsistent": true,
+   "passageId": "p-c3de5d26e0f3ee3198002b78",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-dae815db509f94546f92b967": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "d30a453a906c5411b91b198ec155cf93150eae7d05374ba2fcd0d69658045e1a",
+   "metadataConsistent": true,
+   "passageId": "p-dae815db509f94546f92b967",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e7999b777417aa49f2cd29ca": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "da61ab8b7d26af34081c939b9166a59ad16e51edece8cac93352c236a1e485f3",
+   "metadataConsistent": true,
+   "passageId": "p-e7999b777417aa49f2cd29ca",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-f7e135b5e4943923446384af": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "328d0360400ff674adfb106c89a36679422bdbcfe4239a5317c348cffab0b8ab",
+   "metadataConsistent": true,
+   "passageId": "p-f7e135b5e4943923446384af",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "flemish-vlarem-ii-1995": {
+   "authority": "LEGISLATION",
+   "sha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
