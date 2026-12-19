@@ -1825,6 +1825,7 @@ def check_assessments(ex, snap, result, name, writers_index, assessments):
     registry = snap["sources"]
     raw = snap["raw"]
     out, seen = [], set()
+    stages_by_pid = {}
     for n, a in enumerate(assessments):
         where = f"assessments[{n}]"
         try:
@@ -1836,6 +1837,10 @@ def check_assessments(ex, snap, result, name, writers_index, assessments):
                        if pid in raw and isinstance(digest, str) else set())
             stale = quality.validate_assessment(a, schema, domains, raw, digests, registry, indexed, policies,
                                                 passages, writers=writers, incoming=incoming)
+            stage = a.get("lifecycleStage")
+            if stage is not None:
+                if stages_by_pid.setdefault(pid, stage) != stage:
+                    raise ValueError("conflicting lifecycle stages for the same proposition and result")
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
             raise Refusal("INVALID", "ASSESSMENT_INVALID", f"{where}: {error}"[:1500]) from None
         if stale:
@@ -2565,15 +2570,26 @@ def _assessment_cache(ex):
 
 
 def op_quality_report(ex, request, given):
-    p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
+    p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean,
+                                                         "temporalCandidatesOnly": boolean})
     from . import quality, rejection_inventory
+    if p.get("temporalCandidatesOnly") and not p.get("validateEvidence", True):
+        raise invalid("temporalCandidatesOnly requires evidence validation")
     report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None,
                            assessment_cache=_assessment_cache(ex))
-    files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
-             "quality-baseline.md": quality.markdown(report).encode()}
-    return {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
-            "invalidAssessments": len(report["invalidAssessments"]), "baseCommit": report["baseCommit"],
-            "evidenceValidationPerformed": report["evidenceValidationPerformed"]}, files
+    if p.get("temporalCandidatesOnly"):
+        from . import temporal_discovery
+        candidates = temporal_discovery.discover(report)
+        files = {"temporal-review-candidates.json": rejection_inventory.stable(candidates).encode()}
+    else:
+        files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
+                 "quality-baseline.md": quality.markdown(report).encode()}
+    result = {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
+              "invalidAssessments": len(report["invalidAssessments"]), "baseCommit": report["baseCommit"],
+              "evidenceValidationPerformed": report["evidenceValidationPerformed"]}
+    if p.get("temporalCandidatesOnly"):
+        result["temporalCandidates"] = {k: v for k, v in candidates.items() if k != "candidates"}
+    return result, files
 
 
 def op_source_coverage(ex, request, given):
