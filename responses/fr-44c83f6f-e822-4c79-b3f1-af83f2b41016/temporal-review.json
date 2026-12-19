@@ -1,0 +1,815 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-5ca95fc425cde3c459e4c9c3393983e89d7497580f3d1b0f00c04f08b1631bff",
+   "assessmentSha256": "5ca95fc425cde3c459e4c9c3393983e89d7497580f3d1b0f00c04f08b1631bff",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "b50f200dbabde47ee830fce3a027b4afbd430119914e0faedc963ecbc274396f",
+    "atomicity": "711a72bc6bf1619cf9553de19ce1736ded644f3aa0011ed03f2723fedf3c5e6a",
+    "contextCompleteness": "3fdc6b97aada51fc3eb10ac4bcd2336a65dc0bb021a94e7d6ea8b95f04d0131d",
+    "correctness": "77976c023fb959fc158272a9678d84cc42afafe78a7e5ceade931c5b2773c816",
+    "evidenceCompleteness": "dbc0e1e50edf216e61fa4ca86bc15449cca391dc169dbd10877aeae791437640",
+    "legalForce": "b9868c3bb8413095ab001c8a2ac112b1629b5c1c7a1731bceb786a8abdd0b4fe",
+    "logicalCompleteness": "dc923f41fe9c564419e33a6da94f7f0b0737fd54645c44b4c4f3077e7c5b3098",
+    "productRelevance/cleaning": "ad1702f7c452df513cfa014c37d93c7b14ae68d3ee2561f5890bbad802480e1d",
+    "productRelevance/construction": "b7369c9cea00ed8d872b67cd7476ec1bb4d9e8b090a16ed5340c769fc9c1ecc0",
+    "productRelevance/employment-agencies": "1f360d659900280ec94d13ec79f3fbb6b1b9d6c6a7d3ce23a607608a1c8e9689",
+    "productRelevance/logistics": "7adf62309efa179c32167d4d2185c5d5c689aa99d2f9bf3d4635ded6a9bfa2cb",
+    "productRelevance/maintenance": "ae91fbc809901ba28f469310ef0d5b4f81a8f63dec9e9369c74098278eb2251e",
+    "productRelevance/manufacturing": "8a5046ed7c83cbda284471f2e1a67e94cf2b689832ef5edd72049c64872d8557",
+    "uniqueness": "030436b400b87c8b84f35d0112d5b777b51209436d9fcab80391417df95e71a1"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Ordinary field-service and HR tools do not collect from active implants. Conditional relevance only for a manufacturer acting as controller of such implant data; no healthcare expansion assumed.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "EXCEPTIONS",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Art 35(10) scenario and current list need verification before treating the DPIA trigger as unconditional.",
+     "id": "f2",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json",
+   "originalResultSha256": "59f0ddb9d89e1718e8d2b747cf9c68df2c52f04c11fc1e6128a94b94bf2d430d",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "dpa-dpia-list-2019",
+     "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0"
+    },
+    {
+     "sourceId": "economic-law-code-2013",
+     "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+     "sourceId": "eu-cyber-resilience-act-2024-2847",
+     "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+     "sourceId": "gdpr-2016-679",
+     "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f"
+    },
+    {
+     "sourceId": "privacy-act-2018",
+     "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e44a31f99e795318033d2914"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-85e7f21af37880d130053f61"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-9dec58f51e4ce26b19c9112d"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-2bbc310631ed9488a643713d"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-2bd2595cbfb4a8d325c24e23"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-c89fd233f131afe18971aa5e"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b152b696e2d6fae2ea671dd5"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-4e36b8bc3e1c39037e415844"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7-agent16-20261217",
+   "originalUnreadSources": [
+    "Current DPA list and any applicable Art 35(10) national measure not independently checked; archived PDF extraction only."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "2bbefd2c53f4e432d90a927e38ebb9f374faff17b95a77a762f78eb9313c2f4b",
+   "propositionId": "lk-51fb1c50-2f4e-43bd-a840-994e2016a668",
+   "records": {
+    "lk-51fb1c50-2f4e-43bd-a840-994e2016a668": {
+     "declaredLegalValidity": null,
+     "digest": "2bbefd2c53f4e432d90a927e38ebb9f374faff17b95a77a762f78eb9313c2f4b",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-85e7f21af37880d130053f61",
+       "quote": "De verwerkingsverantwoordelijke die een van de voormelde verwerkingen overweegt is vanaf de\ninwerkingtreding van deze beslissing verplicht een GEB uit te voeren alvorens de verwerking aan\nte vatten.",
+       "sourceId": "dpa-dpia-list-2019",
+       "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-2bd2595cbfb4a8d325c24e23",
+       "quote": "wanneer gezondheidsgegevens van een betrokkene op geautomatiseerde wijze worden\ningezameld aan de hand van een actieve inplantbare medische voorziening 2 ;",
+       "sourceId": "dpa-dpia-list-2019",
+       "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "dpa-dpia-list-2019": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+    "economic-law-code-2013": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+    "eu-cyber-resilience-act-2024-2847": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+    "gdpr-2016-679": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+    "privacy-act-2018": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322"
+   }
+  },
+  {
+   "assessmentId": "qa-801ce1dd19ecc08ab0db740bcbf013fe3defb7197c93a80d260e4d9e21733e72",
+   "assessmentSha256": "801ce1dd19ecc08ab0db740bcbf013fe3defb7197c93a80d260e4d9e21733e72",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "cb9f41cccdae7d2b4d0c588320e2035f7890e7ef9ac0e31d5db34b7e0483ff86",
+    "atomicity": "6c603e8634a1c67fddf68bba49eec3ed744b61f56b54337671c1aeff4abf84b5",
+    "contextCompleteness": "75c080516694d3d5f291cc667ee720b7fbc8d3fac73843439cb20c78220383c4",
+    "correctness": "565f0c1ab4393b3cc53a1fb7b91f91a91624b9f55929437e41bcba8298cbe63f",
+    "evidenceCompleteness": "209304862d437fe1ccc0a83dff80d11f9a3a1249a524138b9253b8b0db605572",
+    "legalForce": "7471b7b45214920b5c5acc3a6d2dfc968b8013f3e012b08deed066ad3d1313ba",
+    "logicalCompleteness": "9b21390ce233543a3f81850d48d8441248c08e8ee2a79d8b02399829527798ac",
+    "productRelevance/cleaning": "8bde971b102dde7236372fd321a76474bea6d4daa9690c89606097a5806252bd",
+    "productRelevance/construction": "febbcbdd17dfb6a1559ad8043f37ff70285a2fed59a6ba2b424183a9c03cecf6",
+    "productRelevance/employment-agencies": "6e56d7f09656496904631c08b997bb473157e7d652001433e9c3aaa49bbd6c8f",
+    "productRelevance/logistics": "e82baba0bdaa02200d39f3e44430f3e4f7dfae758b24b74c284c5d61c01f79a4",
+    "productRelevance/maintenance": "72b1148c284d1c214409fa47e1a945de0046bf54044694ad699e764e41108f73",
+    "productRelevance/manufacturing": "5d70e8c7b16d98fc53596ba2e5fccbf9d6544a16ec5dabec849f80d2e0115e54",
+    "uniqueness": "6a8648c6d29f595a4fae576cd6b52cc7a2c1f182b340e3b247807dccb5ff7382"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Credit-sector rule, not evidence that a construction customer's work-order signature is valid. Not a general e-signature duty for Flie.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Movable-purpose mortgage credit subject to withdrawal has additional signature formalities in the same paragraph; the broad conclusion of contract statement does not capture them.",
+     "id": "f2",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json",
+   "originalResultSha256": "59f0ddb9d89e1718e8d2b747cf9c68df2c52f04c11fc1e6128a94b94bf2d430d",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "dpa-dpia-list-2019",
+     "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0"
+    },
+    {
+     "sourceId": "economic-law-code-2013",
+     "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+     "sourceId": "eu-cyber-resilience-act-2024-2847",
+     "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+     "sourceId": "gdpr-2016-679",
+     "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f"
+    },
+    {
+     "sourceId": "privacy-act-2018",
+     "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-d28563fbd22cdab8c909bdcd"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-4cd6bfec28816eb40214cf42"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-eecbf18074f3cb448e70b4e7"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b05c39d340e12e38068c6d59"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7-agent16-20261217",
+   "originalUnreadSources": [
+    "Authentic 2016, 2017 and 2018 amendment texts and any implementing signature criteria not independently verified; post-August 2026 consolidation not checked."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "6dbd1f4ac4e7356d2bc78c9304e66ea0ffe41316a5757b94c2abbcf82bd3aa24",
+   "propositionId": "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+   "records": {
+    "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd": {
+     "declaredLegalValidity": null,
+     "digest": "6dbd1f4ac4e7356d2bc78c9304e66ea0ffe41316a5757b94c2abbcf82bd3aa24",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-4cd6bfec28816eb40214cf42",
+       "quote": "De kredietovereenkomst wordt gesloten door de handmatige handtekening of de elektronische ondertekening, van alle contracterende partijen",
+       "sourceId": "economic-law-code-2013",
+       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-4cd6bfec28816eb40214cf42",
+       "quote": "door een gekwalificeerde elektronische handtekening of een gekwalificeerd elektronisch zegel",
+       "sourceId": "economic-law-code-2013",
+       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-4cd6bfec28816eb40214cf42",
+       "quote": "of door een andere elektronische handtekening, die de identiteit van de partijen, hun instemming met de inhoud van de kredietovereenkomst en het behoud van de integriteit van deze overeenkomst verzekert.",
+       "sourceId": "economic-law-code-2013",
+       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-4cd6bfec28816eb40214cf42",
+       "quote": "In geval van betwisting is het aan de kredietgever om aan te tonen dat deze elektronische handtekening daadwerkelijk deze functies verzekert.",
+       "sourceId": "economic-law-code-2013",
+       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-4cd6bfec28816eb40214cf42",
+       "quote": "Elke overeenkomstsluitende partij die een onderscheiden belang heeft, krijgt een exemplaar van de kredietovereenkomst.",
+       "sourceId": "economic-law-code-2013",
+       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-4cd6bfec28816eb40214cf42",
+       "quote": "De Koning kan hiertoe criteria bepalen.",
+       "sourceId": "economic-law-code-2013",
+       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e7",
+       "passageId": "p-4cd6bfec28816eb40214cf42",
+       "quote": "en wordt opgesteld op een [3 duurzame gegevensdrager]3",
+       "sourceId": "economic-law-code-2013",
+       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "dpa-dpia-list-2019": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+    "economic-law-code-2013": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+    "eu-cyber-resilience-act-2024-2847": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+    "gdpr-2016-679": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+    "privacy-act-2018": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322"
+   }
+  },
+  {
+   "assessmentId": "qa-f11c6700d9e09af3f2b938b644e7984432400be224c502d754207c90f1a0d385",
+   "assessmentSha256": "f11c6700d9e09af3f2b938b644e7984432400be224c502d754207c90f1a0d385",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "f095cf78d2529501afae6c1772174e31854dc345984789cb084127b87bd90a57",
+    "atomicity": "6d78d9ba1692793307ee432884fbd89eabd76926334b34e011fb72940f45b161",
+    "contextCompleteness": "99a3c7ab7341547cfbc3eb6ae58e3355ddbbb943d3bcb1b99ccdbb26fa7652ef",
+    "correctness": "fa1185e0af7f905f6e5596495a4b5defbe96c31f267256fcbcd442926087cc32",
+    "evidenceCompleteness": "ee4608751382227f6a56764680f0727f0d70cd23e2472c89863207685fdcde3d",
+    "legalForce": "cf5a925b67481b509322bcb2017563849a8f289d96830f0840863047acca98db",
+    "logicalCompleteness": "339d7b99af5ea783ba0c5bf7b689941ac8e6fc494f5c1fa1ac5cd57b27965bf9",
+    "productRelevance/cleaning": "ba7a632d36f89c3aae1dfafb93dfe8ff26081aa0b183e5bc99ca5b3ddb59a1fc",
+    "productRelevance/construction": "07724e6cd1fba7588356a3228b81ce2152a2c5f28ad11e11a157cc7af26efa34",
+    "productRelevance/employment-agencies": "34bb73540c7bd2c8f2509b3d72c9e0af8055969534aff88c183701c84a1d34a9",
+    "productRelevance/logistics": "399b976e6d0679bacaad53e9a6b202567ed525fa9e4ccd7c2c8525577eea59a6",
+    "productRelevance/maintenance": "901932b7422b7ae175f594d9cfced2cbf5e06af9f8d5e013ffbcbc4f42e53817",
+    "productRelevance/manufacturing": "ab33418ba0140fac525ad2a52e6aa8172c04625baec817af10714d7bb3f644d7",
+    "uniqueness": "a2085193a9a702e790abb06fec3e4e798633f5cd5b3fa322d12978fba78e0e38"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Private employers and ordinary software suppliers do not gain this exemption merely through a public-sector contract. Public-authority status is an actor-specific question.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "EXCEPTIONS",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "The auxiliary paragraph 1 claim omits the judicial-task limitation; the core paragraph 2 wording matches the archive.",
+     "id": "f2",
+     "path": "/conditions/0",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json",
+   "originalResultSha256": "59f0ddb9d89e1718e8d2b747cf9c68df2c52f04c11fc1e6128a94b94bf2d430d",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "dpa-dpia-list-2019",
+     "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0"
+    },
+    {
+     "sourceId": "economic-law-code-2013",
+     "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+     "sourceId": "eu-cyber-resilience-act-2024-2847",
+     "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+     "sourceId": "gdpr-2016-679",
+     "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f"
+    },
+    {
+     "sourceId": "privacy-act-2018",
+     "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-264ffe75aaa351d621def37b"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-5c476ae8a8995b15d860c98e"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-d69a791731925672e87d4297"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-8b8065743395230c54491edd"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b5d98621ecd749c2b646b1b0"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-08d774e8e8b3e5707d4eff58"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e3bb239faac144216c22c0ff"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3d3fa949d040e296a095c05e"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-6a8d2ca0498f7dd225075d26"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7-agent16-20261217",
+   "originalUnreadSources": [
+    "Current official Belgian amendment and case-law check for Art 5 and Art 221 not completed."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "30e82a0593283f1a84affdb1d39018bc1f1f5d8c9a6cd9dfcf4a91f6ba3b24bb",
+   "propositionId": "lk-348062cd-d180-41f7-9217-5d5bbbb6ff63",
+   "records": {
+    "lk-348062cd-d180-41f7-9217-5d5bbbb6ff63": {
+     "declaredLegalValidity": null,
+     "digest": "30e82a0593283f1a84affdb1d39018bc1f1f5d8c9a6cd9dfcf4a91f6ba3b24bb",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-5c476ae8a8995b15d860c98e",
+       "quote": "Het artikel 83 van de Verordening is niet van toepassing op de overheid en hun aangestelden of gemachtigden, tenzij het gaat om een publiekrechtelijke rechtspersoon die goederen of diensten aanbiedt op een markt.",
+       "sourceId": "privacy-act-2018",
+       "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-5c476ae8a8995b15d860c98e",
+       "quote": "De corrigerende bevoegdheden van de toezichthoudende autoriteit krachtens artikel 58.2 van de Verordening zijn tevens van toepassing op de artikelen 7 tot 10",
+       "sourceId": "privacy-act-2018",
+       "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-b5d98621ecd749c2b646b1b0",
+       "quote": "de Federale Staat, de deelstaten en lokale overheden;",
+       "sourceId": "privacy-act-2018",
+       "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-3d3fa949d040e296a095c05e",
+       "quote": "kan elke lidstaat regels vaststellen betreffende de vraag of en in hoeverre administratieve geldboeten kunnen worden opgelegd aan in die lidstaat gevestigde overheidsinstanties en overheidsorganen.",
+       "sourceId": "gdpr-2016-679",
+       "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "dpa-dpia-list-2019": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+    "economic-law-code-2013": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+    "eu-cyber-resilience-act-2024-2847": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+    "gdpr-2016-679": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+    "privacy-act-2018": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322"
+   }
+  }
+ ],
+ "baseCommit": "1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+ "manifestSha256": "08fe2c327d36421276fa3cb31e03ae68cb9dd40bb0ac6af53081aa80f995498e",
+ "packageId": "lp-800cb2838fcf576c611df8fe",
+ "passages": {
+  "p-08d774e8e8b3e5707d4eff58": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/privacy-act-2018.jsonl",
+   "indexedRowSha256": "3d69558838feddf78770f9bc634bced4f4c76bf47c084cc8a9c6fb5d8265a490",
+   "metadataConsistent": true,
+   "passageId": "p-08d774e8e8b3e5707d4eff58",
+   "sourceId": "privacy-act-2018",
+   "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-264ffe75aaa351d621def37b": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/privacy-act-2018.jsonl",
+   "indexedRowSha256": "d540b81ed4047635d77bbfc4f3f66dc600b27f4e46fc19c8a90ed47f6ceb429c",
+   "metadataConsistent": true,
+   "passageId": "p-264ffe75aaa351d621def37b",
+   "sourceId": "privacy-act-2018",
+   "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-2bbc310631ed9488a643713d": {
+   "authoritativeVerifiedCandidate": false,
+   "authority": "INSTRUCTION",
+   "indexPath": "docs/legal-knowledge/generated/passages/dpa-dpia-list-2019.jsonl",
+   "indexedRowSha256": "68ef0e6e512769c6112b65b7e5a00646243edf3351cce6be2a218b0d94078091",
+   "metadataConsistent": true,
+   "passageId": "p-2bbc310631ed9488a643713d",
+   "sourceId": "dpa-dpia-list-2019",
+   "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-2bd2595cbfb4a8d325c24e23": {
+   "authoritativeVerifiedCandidate": false,
+   "authority": "INSTRUCTION",
+   "indexPath": "docs/legal-knowledge/generated/passages/dpa-dpia-list-2019.jsonl",
+   "indexedRowSha256": "6f8adfeef9a0d0495a0a2f0c1f4ccc6ffd26fddd969007dbd5a1f53db5529229",
+   "metadataConsistent": true,
+   "passageId": "p-2bd2595cbfb4a8d325c24e23",
+   "sourceId": "dpa-dpia-list-2019",
+   "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-3d3fa949d040e296a095c05e": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/gdpr-2016-679.jsonl",
+   "indexedRowSha256": "781caf95554d6e147a4123d5533dad13331039fb83efdca54e7483f99f6c28b0",
+   "metadataConsistent": true,
+   "passageId": "p-3d3fa949d040e296a095c05e",
+   "sourceId": "gdpr-2016-679",
+   "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-4cd6bfec28816eb40214cf42": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/economic-law-code-2013.jsonl",
+   "indexedRowSha256": "d80834f4b51f6e0bba5e5b8922f24e9ca162774af4fa6f2df10b642686e3322c",
+   "metadataConsistent": true,
+   "passageId": "p-4cd6bfec28816eb40214cf42",
+   "sourceId": "economic-law-code-2013",
+   "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-4e36b8bc3e1c39037e415844": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/gdpr-2016-679.jsonl",
+   "indexedRowSha256": "74d4aabb9817d8d592e28511a1a659a190b7f2c074d5ddf439772987be514355",
+   "metadataConsistent": true,
+   "passageId": "p-4e36b8bc3e1c39037e415844",
+   "sourceId": "gdpr-2016-679",
+   "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-5c476ae8a8995b15d860c98e": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/privacy-act-2018.jsonl",
+   "indexedRowSha256": "0c7e05a948c87b445dabd753294efeed2d111679b29f930d3f285e6d5fc58b64",
+   "metadataConsistent": true,
+   "passageId": "p-5c476ae8a8995b15d860c98e",
+   "sourceId": "privacy-act-2018",
+   "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-6a8d2ca0498f7dd225075d26": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/gdpr-2016-679.jsonl",
+   "indexedRowSha256": "892a1034a3f11ef77902a88ce06d90f9e92009937541213858b88a72bea3d1af",
+   "metadataConsistent": true,
+   "passageId": "p-6a8d2ca0498f7dd225075d26",
+   "sourceId": "gdpr-2016-679",
+   "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-85e7f21af37880d130053f61": {
+   "authoritativeVerifiedCandidate": false,
+   "authority": "INSTRUCTION",
+   "indexPath": "docs/legal-knowledge/generated/passages/dpa-dpia-list-2019.jsonl",
+   "indexedRowSha256": "9a3baad1d9caf4618003656212351cdbd4ea968f999700dc234d487968a53b53",
+   "metadataConsistent": true,
+   "passageId": "p-85e7f21af37880d130053f61",
+   "sourceId": "dpa-dpia-list-2019",
+   "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-8b8065743395230c54491edd": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/privacy-act-2018.jsonl",
+   "indexedRowSha256": "d00a57bc809fd9ae7522b4ed537e53dd1c242aacdc9fa712c755084e77ffade4",
+   "metadataConsistent": true,
+   "passageId": "p-8b8065743395230c54491edd",
+   "sourceId": "privacy-act-2018",
+   "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-9dec58f51e4ce26b19c9112d": {
+   "authoritativeVerifiedCandidate": false,
+   "authority": "INSTRUCTION",
+   "indexPath": "docs/legal-knowledge/generated/passages/dpa-dpia-list-2019.jsonl",
+   "indexedRowSha256": "344f07968281960fc5cdaf8ea7e2e9c676ad426a7fa5fd923122f107576877a3",
+   "metadataConsistent": true,
+   "passageId": "p-9dec58f51e4ce26b19c9112d",
+   "sourceId": "dpa-dpia-list-2019",
+   "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b05c39d340e12e38068c6d59": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/economic-law-code-2013.jsonl",
+   "indexedRowSha256": "0c5a4074770f0809e685c8cd48e39bd08e9a1a269d45ab12beabf490fa455afd",
+   "metadataConsistent": true,
+   "passageId": "p-b05c39d340e12e38068c6d59",
+   "sourceId": "economic-law-code-2013",
+   "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b152b696e2d6fae2ea671dd5": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/gdpr-2016-679.jsonl",
+   "indexedRowSha256": "195be7cf93fa35a9e8e8c2b15dfe74b25569349f83f83b99d63839f104d92330",
+   "metadataConsistent": true,
+   "passageId": "p-b152b696e2d6fae2ea671dd5",
+   "sourceId": "gdpr-2016-679",
+   "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b5d98621ecd749c2b646b1b0": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/privacy-act-2018.jsonl",
+   "indexedRowSha256": "583c9f46de1481a95810d5735f4fe8b6c0ab7b7993380c2053ef049a59be3b4f",
+   "metadataConsistent": true,
+   "passageId": "p-b5d98621ecd749c2b646b1b0",
+   "sourceId": "privacy-act-2018",
+   "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-c89fd233f131afe18971aa5e": {
+   "authoritativeVerifiedCandidate": false,
+   "authority": "INSTRUCTION",
+   "indexPath": "docs/legal-knowledge/generated/passages/dpa-dpia-list-2019.jsonl",
+   "indexedRowSha256": "f7ae6f273ee5eb491a8b07d13adce3a21236492b28bf452608be38853ac5cf08",
+   "metadataConsistent": true,
+   "passageId": "p-c89fd233f131afe18971aa5e",
+   "sourceId": "dpa-dpia-list-2019",
+   "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-d28563fbd22cdab8c909bdcd": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/economic-law-code-2013.jsonl",
+   "indexedRowSha256": "7d2e20510c9b59c13663dbf061045ae0ea9f05143247e7fc3bb628d82684f9ad",
+   "metadataConsistent": true,
+   "passageId": "p-d28563fbd22cdab8c909bdcd",
+   "sourceId": "economic-law-code-2013",
+   "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-d69a791731925672e87d4297": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/privacy-act-2018.jsonl",
+   "indexedRowSha256": "137ac22a3b064c17c5521f7c8da9396f371995e7e5924af1e9db74ac38970d9f",
+   "metadataConsistent": true,
+   "passageId": "p-d69a791731925672e87d4297",
+   "sourceId": "privacy-act-2018",
+   "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e3bb239faac144216c22c0ff": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/gdpr-2016-679.jsonl",
+   "indexedRowSha256": "4c415a4a80ccb3ebb073182fc949466e1e21395e2cc7a97338941cc2642a0232",
+   "metadataConsistent": true,
+   "passageId": "p-e3bb239faac144216c22c0ff",
+   "sourceId": "gdpr-2016-679",
+   "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e44a31f99e795318033d2914": {
+   "authoritativeVerifiedCandidate": false,
+   "authority": "INSTRUCTION",
+   "indexPath": "docs/legal-knowledge/generated/passages/dpa-dpia-list-2019.jsonl",
+   "indexedRowSha256": "c6476afdac32d084ddb318e417242c09241e82402fce53882b3b44826fb05370",
+   "metadataConsistent": true,
+   "passageId": "p-e44a31f99e795318033d2914",
+   "sourceId": "dpa-dpia-list-2019",
+   "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-eecbf18074f3cb448e70b4e7": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/economic-law-code-2013.jsonl",
+   "indexedRowSha256": "0033aaa8c2a2d380714c28ccd536d7548aa6f3d6a28378bc7be2a80756fd8cf2",
+   "metadataConsistent": true,
+   "passageId": "p-eecbf18074f3cb448e70b4e7",
+   "sourceId": "economic-law-code-2013",
+   "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "dpa-dpia-list-2019": {
+   "authority": "INSTRUCTION",
+   "sha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+   "status": "VERIFIED"
+  },
+  "economic-law-code-2013": {
+   "authority": "LEGISLATION",
+   "sha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+   "status": "VERIFIED"
+  },
+  "eu-cyber-resilience-act-2024-2847": {
+   "authority": "LEGISLATION",
+   "sha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+   "status": "VERIFIED"
+  },
+  "gdpr-2016-679": {
+   "authority": "LEGISLATION",
+   "sha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+   "status": "VERIFIED"
+  },
+  "privacy-act-2018": {
+   "authority": "LEGISLATION",
+   "sha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
