@@ -371,11 +371,30 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(result()["status"], "NO_RECORDED_CHECKLIST_BLOCKERS")
         self.assertEqual(result()["formalAcceptance"], "NOT_ATTESTED")
         self.assertFalse(result()["retrievalPromotionAuthorized"])
+        self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
+        improvement["remediationClaim"] = {"fence": 1, "findingTargetsSha256": "a" * 64}
+        improvement["item"]["findingMappings"] = [{"observationId": "finding-original"}]
+        self.assertIn("NO_CURRENT_EXPLICIT_ACCEPTANCE_REVIEW", result()["independentAcceptanceBlockers"])
+        row["reviewLifecycle"] = {"stages": {"INDEPENDENT_ACCEPTANCE": {
+            "currentResultReferences": ["synthetic-final"]}}}
+        self.assertIn("INCOMPLETE_EXPLICIT_ACCEPTANCE_REVIEW_DIMENSIONS", result()["independentAcceptanceBlockers"])
+        coverage = {"synthetic-final": {"qualifiedDimensions": ["correctness"]}}
+        row["reviewLifecycle"]["stages"]["INDEPENDENT_ACCEPTANCE"]["currentResultDimensionCoverage"] = coverage
+        self.assertIn("atomicity", result()["explicitAcceptanceMissingDimensionsByResult"]["synthetic-final"])
+        coverage["synthetic-final"]["qualifiedDimensions"] = [*mod.quality.DIMENSIONS, "productRelevance/construction"]
+        self.assertEqual(result()["independentAcceptanceStatus"], "CHECKLIST_VERIFIED")
+        review["item"]["findings"] = [{"severity": "MAJOR", "resolution": "BOUNDED"}]
+        self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
+        review["item"]["findings"] = []
+        row["readinessVerifiedByExistingGate"] = False
+        self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
+        row["readinessVerifiedByExistingGate"] = True
         adverse = {**review, "reference":"later-review", "completedAt":"2026-12-15T10:00:00Z",
                    "item":{**review["item"], "disposition":"NEEDS_HUMAN"}}
         row["publishedHistory"].append(adverse)
         self.assertIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
         self.assertEqual(result()["adverseFinalReviewResults"], ["later-review"])
+        self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
         adverse["item"]["disposition"] = "PASS"
         adverse["item"]["unreadSources"] = ["missing-source"]
         self.assertIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
@@ -609,6 +628,54 @@ class FindingLedgerTests(unittest.TestCase):
         self.assertEqual(action(), "RECONCILE_ADVERSE_REVIEW_OR_CONFLICT")
         p["records"][0]["propositionDigest"] = "c"
         self.assertEqual(action(), "REASSESS_CHANGED_OUTPUT_DIGEST")
+
+    def test_resolution_review_targets_are_pinned_and_never_close_findings(self):
+        import copy
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        del a["findingResolutions"]
+        origin, edit, final = history["lk-test"]
+        origin["item"]["inputSha256"] = edit["item"]["inputSha256"] = "a" * 64
+        edit["item"]["outputSha256"] = final["item"]["inputSha256"] = "b" * 64
+        p["records"][0]["propositionDigest"] = "b" * 64
+        for h in (origin, edit, final):
+            h["resultSha256"] = mod.queue.sha(h["item"])
+
+        def report():
+            return mod.finding_ledger.build(p, rows, history)
+
+        ledger = report()
+        work = ledger["resolutionReviewTargets"]
+        self.assertEqual(work["reviewTargetCount"], 1)
+        self.assertEqual(work["distinctOriginObservationCount"], 1)
+        self.assertEqual(work["status"], "ADVISORY_ONLY")
+        group, = work["groups"]
+        target, = group["targets"]
+        self.assertEqual(target["nextAction"], "INDEPENDENT_FINDING_LINK_REVIEW_REQUIRED")
+        self.assertEqual(target["originResultSha256"], origin["resultSha256"])
+        self.assertEqual(target["improvementResultSha256"], edit["resultSha256"])
+        self.assertEqual(target["cleanFinalReviewBindings"][0]["resultSha256"], final["resultSha256"])
+        self.assertEqual(group["targetSetSha256"], mod.queue.sha(group["targets"]))
+        self.assertEqual(ledger["summary"]["verifiedClosures"], 0)
+        self.assertEqual(report()["resolutionReviewTargets"], work)
+        second = copy.deepcopy(origin)
+        second.update(reference="review/second.json", resultSha256="c" * 64)
+        history["lk-test"].append(second)
+        work = report()["resolutionReviewTargets"]
+        self.assertEqual(work["reviewTargetCount"], 2)
+        self.assertEqual(work["propositionDigestGroupCount"], 1)
+        self.assertEqual(work["distinctOriginObservationCount"], 2)
+        self.assertEqual(len({t["targetId"] for t in work["groups"][0]["targets"]}), 2)
+
+        final["resultSha256"] = None
+        work = report()["resolutionReviewTargets"]
+        self.assertEqual(work["reviewTargetCount"], 0)
+        self.assertEqual(work["excludedCorrectionLinksByReason"],
+                         {"MISSING_EXACT_DIGEST_BINDING": 2})
+        p["records"][0]["propositionDigest"] = "d" * 64
+        work = report()["resolutionReviewTargets"]
+        self.assertEqual(work["reviewTargetCount"], 0)
+        self.assertEqual(work["excludedCorrectionLinksByReason"],
+                         {"REASSESS_CHANGED_OUTPUT_DIGEST": 2})
 
     def test_explicit_final_resolution_and_stale_reopening(self):
         p, rows, history, a, indexed, final = self.resolution_fixture()
@@ -882,6 +949,210 @@ class SourceIdentityRecheckTests(unittest.TestCase):
             row["extraction"] = "NO_TEXT"
             (generated / "sources.jsonl").write_text(json.dumps(row)+"\n")
             self.assertEqual(source_recheck.indexed_catalog(root, {"act":{"sha256":"a"*64}}, [saved]), ({}, {}))
+
+
+class EffectiveThroughputTests(unittest.TestCase):
+    def setUp(self):
+        from legalfactory import effective_throughput as et
+        self.et = et
+
+    def fixture(self):
+        snapshot = {"baseCommit": "a" * 40, "asOf": "2026-12-19"}
+        anchor = "2026-12-19T10:00:00+00:00"
+        digest = "d" * 64
+        dims = {"correctness": "CORRECT", "contextCompleteness": "COMPLETE",
+                "evidenceCompleteness": "COMPLETE", "applicability": "VERIFIED",
+                "atomicity": "ATOMIC", "uniqueness": "UNIQUE",
+                "logicalCompleteness": "COMPLETE", "legalForce": "IN_FORCE"}
+        def assessment(i, date, stale=()):
+            return {"id": i, "asOf": date, "staleReasons": list(stale),
+                    "temporalValidity": {"status": "VALID", "evaluatedAsOf": snapshot["asOf"]},
+                    "resultReference": i, "resultSha256": i}
+        def result(i, date, disposition="PASS"):
+            return {"reference": i, "resultSha256": i,
+                    "phase": "INITIAL_REVIEW", "actor": {"role": "REVIEWER"},
+                    "completedAt": date, "item": {"inputSha256": digest, "disposition": disposition}}
+        def projected(pid, assessments, **kw):
+            return {"propositionId": pid, "propositionDigest": digest, "assessments": assessments,
+                    "dimensions": dims.copy(), "conflicts": [], "evidenceValidation": "PASS",
+                    "priority": "P1",
+                    "assessmentReferences": {k: [a["id"] for a in assessments] for k in dims},
+                    "graphValidation": "PASS", "existingFactoryReady": True, **kw}
+        rows = [projected("a", [assessment("a1", "2026-12-18"), assessment("a2", "2026-12-19")]),
+                projected("b", [assessment("b1", "2026-12-18", ["SOURCE_CHANGED"])]),
+                projected("c", [assessment("c1", "2026-12-19")])]
+        rows[2]["dimensions"]["correctness"] = "INCORRECT"
+        projection = {**snapshot, "records": rows, "evidenceValidationPerformed": True,
+                      "invalidAssessments": [], "invalidResults": [], "policyVersion": "p",
+                      "corpusDigest": "c", "sourceRegistryDigest": "s"}
+        reconciliation = {**snapshot, "records": [
+            {"propositionId": r["propositionId"], "propositionDigest": digest,
+             "baselineMember": True, "currentlyRejected": r["propositionId"] != "a",
+             "currentRevisionChangeKinds": ["SUBSTANTIVE"]} for r in rows]}
+        acceptance = {**snapshot, "records": [{"propositionId": "a", "propositionDigest": digest,
+                      "blockers": [], "status": "NO_RECORDED_CHECKLIST_BLOCKERS",
+                      "currentAssessmentLinkedFinalPassResults": ["a2"]}]}
+        resolution = {**snapshot, "anchor": anchor, "scopes": {
+            name: {"currentlyVerifiedOriginObservations": n} for name, n in
+            (("wholeCorpus", 2), ("originalLR7DBaseline", 2), ("currentlyRejected", 0))}}
+        history = {"a": [result("reject", "2026-12-18T00:00:00+00:00", "REJECT"),
+                         result("a1", "2026-12-18T10:00:00+00:00"),
+                         result("a2", "2026-12-19T09:00:00+00:00")],
+                   "c": [result("c1", "2026-12-19T08:00:00+00:00")]}
+        return projection, reconciliation, acceptance, resolution, history, anchor
+
+    def test_unique_outcomes_separate_from_activity_and_acceptance(self):
+        args = self.fixture()
+        report = self.et.build(*args)
+        s = report["scopes"]["wholeCorpus"]
+        self.assertEqual(s["validatedAssessmentFiles"], 4)
+        self.assertEqual(s["currentAssessmentFiles"], 3)
+        self.assertEqual(s["additionalCurrentAssessmentFiles"], 1)
+        self.assertEqual(s["uniqueEvidenceValidatedNonconflictedAssessedPropositions"], 2)
+        self.assertEqual(s["uniqueVerifiedCorrectPropositions"], 1)
+        self.assertEqual(s["uniqueCrossDateValidVerifiedCorrectPropositions"], 1)
+        self.assertEqual(s["independentlyResolvedMaterialObservations"], 2)
+        self.assertEqual(s["currentSubstantiveRemediationWithoutRecordedAcceptanceBlockers"], 1)
+        self.assertIsNone(s["formallyAcceptedLR7DRemediation"])
+        self.assertIsNone(s["distinctLegalDefectsResolved"])
+        self.assertEqual(s["sameDigestRejectionToCurrentAssessmentLatency"],
+                         {"population": 2, "measured": 1, "unknown": 1,
+                          "p50Hours": 10.0, "p95Hours": 10.0, "maxHours": 10.0})
+        self.assertEqual(s["windows"]["24"]["current"]["uniqueCurrentlyAssessedPropositionsByFirstQualifyingCompletion"], 1)
+        self.assertEqual(s["windows"]["24"]["previous"]["uniqueCurrentlyAssessedPropositionsByFirstQualifyingCompletion"], 1)
+
+    def test_stale_conflict_evidence_and_unusable_dates_do_not_inflate_outcomes(self):
+        args = self.fixture()
+        args[0]["records"][0]["conflicts"] = [{"dimension": "correctness"}]
+        args[0]["records"][2]["evidenceValidation"] = "FAIL"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["uniqueEvidenceValidatedNonconflictedAssessedPropositions"], 0)
+        self.assertEqual(s["uniqueCrossDateValidAssessedPropositions"], 0)
+        self.assertIsNone(s["sameDigestRejectionToCurrentAssessmentLatency"]["p95Hours"])
+        args = self.fixture()
+        args[4]["a"][1]["completedAt"] = "2026-12-20T00:00:00+00:00"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["assessedPropositionsWithoutUsableCompletion"], 1)
+        self.assertEqual(s["sameDigestRejectionToCurrentAssessmentLatency"]["measured"], 0)
+
+    def test_fail_closed_on_snapshot_digest_and_duplicate_identity(self):
+        args = self.fixture()
+        args[1]["baseCommit"] = "other"
+        with self.assertRaisesRegex(ValueError, "snapshot mismatch"):
+            self.et.build(*args)
+        args = self.fixture()
+        args[4]["a"][1]["resultSha256"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "binding mismatch"):
+            self.et.build(*args)
+        args = self.fixture()
+        args[0]["records"].append(args[0]["records"][0])
+        with self.assertRaisesRegex(ValueError, "duplicate throughput identity"):
+            self.et.build(*args)
+        args = self.fixture()
+        args[0]["evidenceValidationPerformed"] = False
+        with self.assertRaisesRegex(ValueError, "evidence-validated"):
+            self.et.build(*args)
+
+
+
+    def test_durable_correctness_requires_cross_date_support_for_every_dimension(self):
+        args = self.fixture()
+        args[0]["records"][0]["assessmentReferences"]["legalForce"] = ["a2"]
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["uniqueCrossDateValidAssessedPropositions"], 1)
+        self.assertEqual(s["uniqueCrossDateValidVerifiedCorrectPropositions"], 0)
+        self.assertEqual(s["uniqueVerifiedCorrectPropositions"], 1)
+        self.assertEqual(s["uniqueCompleteCoreAssessedPropositions"], 2)
+
+    def test_latency_uses_first_qualifying_assessment_after_rejection(self):
+        args = self.fixture()
+        args[4]["a"][0]["completedAt"] = "2026-12-18T12:00:00+00:00"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["sameDigestRejectionToCurrentAssessmentLatency"]["p50Hours"], 21)
+
+    def test_comparison_separates_publication_churn_and_revision_change(self):
+        import copy
+        previous = self.et.build(*self.fixture())
+        current = copy.deepcopy(previous)
+        current["anchor"] = "2026-12-20T10:00:00+00:00"
+        current["asOf"] = "2026-12-20"
+        current["baseCommit"] = "b" * 40
+        a, b, c = current["propositionStates"]
+        a["assessmentFiles"] += 1
+        b["assessed"] = True
+        b["assessmentFiles"] += 1
+        b["currentAssessmentFiles"] = b["currentResultBindings"] = 1
+        c["propositionDigest"] = "f" * 64
+        c["verifiedCorrect"] = True
+        comparison = self.et.compare(previous, current)
+        self.assertEqual(comparison["sameDigestOutcomeTransitions"]["assessed"]["gained"], ["b"])
+        self.assertEqual(comparison["sameDigestOutcomeTransitions"]["verifiedCorrect"]["net"], 0)
+        self.assertEqual(comparison["sameDigestAdditionalPublicationWithoutOutcomeChange"], ["a"])
+        self.assertEqual(comparison["revisedPropositions"], ["c"])
+        self.assertEqual(comparison["changedDigestOutcomesAfter"]["verifiedCorrect"], 1)
+        self.assertEqual(comparison["elapsedHours"], 24)
+        with self.assertRaisesRegex(ValueError, "chronological"):
+            self.et.compare(current, previous)
+        current["policyVersion"] = "new"
+        with self.assertRaisesRegex(ValueError, "same review policy"):
+            self.et.compare(previous, current)
+
+    def test_reconciliation_digest_cannot_be_hidden_by_acceptance_row(self):
+        args = self.fixture()
+        args[1]["records"][0]["propositionDigest"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            self.et.build(*args)
+
+
+
+    def test_temporal_evidence_candidates_count_unique_propositions_and_not_files(self):
+        import copy
+        args = self.fixture()
+        row = args[0]["records"][1]
+        a = row["assessments"][0]
+        reasons = ["TEMPORAL_COVERAGE_UNKNOWN", "TEMPORAL_VERIFICATION_UNKNOWN"]
+        a["staleReasons"] = reasons.copy()
+        a["temporalValidity"].update(status="REASSESS", reasons=reasons.copy())
+        b = copy.deepcopy(a)
+        b["id"] = "b2"
+        row["assessments"].append(b)
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]["coverageBlockers"]
+        self.assertEqual(s["temporalEvidenceOnlyCandidatePropositions"], 1)
+        self.assertEqual(s["temporalEvidenceOnlySidecars"], 2)
+        self.assertEqual(s["staleAssessmentFilesByReason"]["TEMPORAL_COVERAGE_UNKNOWN"], 2)
+        self.assertEqual(s["distinctPropositionsWithStaleAssessmentByReason"]["TEMPORAL_COVERAGE_UNKNOWN"], 1)
+        self.assertEqual(s["propositionsByPriorityAndState"]["P1"]["TEMPORAL_EVIDENCE_ONLY_CANDIDATE"], 1)
+        self.assertEqual(sum(s["propositionsByState"].values()), 3)
+        # Digest drift and an unverified temporal projection must not be hidden.
+        a["staleReasons"].append("SOURCE_DIGEST_CHANGED_OR_MISSING")
+        b["temporalValidity"]["evaluatedAsOf"] = "2026-12-18"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]["coverageBlockers"]
+        self.assertEqual(s["temporalEvidenceOnlyCandidatePropositions"], 0)
+        self.assertEqual(s["temporalEvidenceOnlySidecars"], 0)
+        self.assertEqual(s["propositionsByState"]["OTHER_OR_UNKNOWN_INVALIDATION"], 1)
+
+    def test_temporal_candidate_requires_validated_structure_and_no_current_assessment(self):
+        args = self.fixture()
+        row = args[0]["records"][1]
+        a = row["assessments"][0]
+        a["staleReasons"] = ["TEMPORAL_COVERAGE_UNKNOWN"]
+        a["temporalValidity"].update(status="REASSESS", reasons=a["staleReasons"].copy())
+        row["graphValidation"] = "FAIL"
+        report = self.et.build(*args)
+        self.assertEqual(report["propositionStates"][1]["coverageBlockerState"], "STRUCTURAL_OR_CONFLICT_BLOCKED")
+        self.assertEqual(report["scopes"]["wholeCorpus"]["coverageBlockers"]["temporalEvidenceOnlyCandidatePropositions"], 0)
+
+    def test_verified_correct_window_uses_completion_of_all_core_support(self):
+        args = self.fixture()
+        args[0]["records"][0]["assessmentReferences"]["legalForce"] = ["a2"]
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["windows"]["24"]["current"]["currentlyVerifiedCorrectPropositionsByCoreSupportCompletion"], 1)
+        self.assertEqual(s["windows"]["24"]["previous"]["currentlyVerifiedCorrectPropositionsByCoreSupportCompletion"], 0)
+        self.assertEqual(s["verifiedCorrectPropositionsWithoutUsableCoreSupportCompletion"], 0)
+        args[4]["a"][2]["completedAt"] = "2026-12-20T00:00:00+00:00"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["verifiedCorrectPropositionsWithoutUsableCoreSupportCompletion"], 1)
+        self.assertEqual(s["windows"]["24"]["current"]["currentlyVerifiedCorrectPropositionsByCoreSupportCompletion"], 0)
 
 
 if __name__ == "__main__":

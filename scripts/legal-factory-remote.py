@@ -16,6 +16,7 @@ import collections
 import concurrent.futures
 import datetime
 import heapq
+import itertools
 import json
 import os
 import pathlib
@@ -92,12 +93,34 @@ def request_entries(commit):
     return rows
 
 
-def request_rows(commit, answered=frozenset(), entries=None):
-    """Yield unanswered request blobs only; callers that only need existence may stop early."""
-    for path, blob in (request_entries(commit) if entries is None else entries):
-        if path.rsplit("/", 1)[1][:-5] in answered:
-            continue
-        size = int(git("cat-file", "-s", blob).strip())
+def batched_request_sizes(entries):
+    """Bound the metadata query; never retrieve payloads before validating the complete size inventory."""
+    entries = iter(entries)
+    while chunk := list(itertools.islice(entries, 64)):
+        names = [blob.encode("ascii") for _, blob in chunk]
+        result = subprocess.run(["git", "cat-file", "--batch-check=%(objectname) %(objecttype) %(objectsize)"],
+                                input=b"\n".join(names) + b"\n", cwd=ROOT, capture_output=True,
+                                env=git_env(), check=True)
+        rows = result.stdout.splitlines()
+        if len(rows) != len(chunk):
+            raise claims.LedgerError("incomplete request blob size inventory; retry retrieval")
+        sizes = []
+        for expected, row in zip(names, rows):
+            fields = row.split()
+            if len(fields) != 3 or fields[0] != expected or fields[1] != b"blob" or not fields[2].isdigit():
+                raise claims.LedgerError("invalid request blob size inventory; retry retrieval")
+            sizes.append(int(fields[2]))
+        for (path, blob), size in zip(chunk, sizes):
+            yield path, blob, size
+
+
+def request_rows(commit, answered=frozenset(), entries=None, *, batch_sizes=False):
+    """Yield unanswered request blobs only; existence callers keep lazy per-blob metadata reads."""
+    pending = ((path, blob) for path, blob in (request_entries(commit) if entries is None else entries)
+               if path.rsplit("/", 1)[1][:-5] not in answered)
+    sized = (batched_request_sizes(pending) if batch_sizes else
+             ((path, blob, int(git("cat-file", "-s", blob).strip())) for path, blob in pending))
+    for path, blob, size in sized:
         if size <= remote.MAX_REQUEST_BYTES:
             # Partial-clone blob retrieval can fail transiently. Do not turn
             # missing/truncated bytes into a permanent INVALID response.
@@ -330,25 +353,47 @@ def cmd_process(args):
     commit = args.commit or tip
     ex = executor(args)
     started = time.monotonic()
-    count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+    waiting = {}
+    count = process_branch(ex, args.branch, commit, main_ref, args.lane, waiting_responses=waiting)
     passes, responses = 1, count
+    readiness_rechecks = readiness_continuations = 0
     for _ in range(1, args.drain_passes):
-        if not count or time.monotonic() - started >= 120:
+        if time.monotonic() - started >= 120:
             break
+        ready = False
+        if not count:
+            # No local progress: only a newly durable dependency can justify
+            # another pass. Never poll an idle branch or retry a refusal.
+            if not waiting:
+                break
+            readiness_rechecks += 1
+            ready = bool(newly_ready_dependencies(ex, waiting))
+            if not ready:
+                break
         # The checked-out corpus stays immutable. Stop before admitting any
         # new request on a superseded main; later workflows recover it.
         if git("rev-parse", "HEAD").strip() != git("rev-parse", fetch_main(args)).strip():
             break
         tip = fetch_request_tip(args, args.branch)
-        if tip is None or tip == commit:
+        if tip is None:
             break
+        if tip == commit:
+            if not ready and waiting:
+                readiness_rechecks += 1
+                ready = bool(newly_ready_dependencies(ex, waiting))
+            if not ready:
+                break
+            readiness_continuations += 1
         commit = tip
         ex.store.refresh()
-        count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+        waiting = {}
+        count = process_branch(ex, args.branch, commit, main_ref, args.lane, waiting_responses=waiting)
         passes += 1
         responses += count
     if args.drain_passes > 1:
         step_summary("Read-only branch drain", {"passes": passes, "responsesWritten": responses,
+                                                "dependencyReadinessRechecks": readiness_rechecks,
+                                                "dependencyReadyContinuations": readiness_continuations,
                                                 "seconds": round(time.monotonic() - started, 2)})
     return 0
 
@@ -615,8 +660,8 @@ def cmd_sweep(args):
     """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
     the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
     run that replaced it. One failing branch does not stop the others; the exit status reports it."""
-    if args.lease_only and args.lane != "serialized":
-        raise SystemExit("--lease-only requires the serialized lane")
+    if args.lease_only and args.lane not in ("serialized", "core"):
+        raise SystemExit("--lease-only requires the serialized or core lane")
     ex = executor(args)
     started = time.monotonic()
     failed = 0
@@ -708,7 +753,7 @@ def cmd_sweep(args):
             # earlier workflow's hint. No heavy request or read prerequisite
             # may enter the sparse worker, even on a later warm pass.
             if scan_errors or any(not lease_only_request(raw) for _, _, raw in global_rows
-                                  if remote.lane_of(raw) == "serialized"):
+                                  if lane_matches(remote.lane_of(raw), args.lane)):
                 lease_setup_result(True)
                 return 0
         if adaptive:
@@ -906,7 +951,9 @@ def cmd_pending(args):
     counts = {"read-only": 0, "serialized": 0, "publication": 0}
     read_only_needs_evidence = False
     for sha, _ in heads:
-        for _, _, raw in requests_at(sha, answered):
+        # Exact routing needs counts, not createdAt order. Batch only size metadata;
+        # the existence gate above deliberately retains lazy single-blob reads.
+        for _, _, raw in request_rows(sha, answered, batch_sizes=True):
             lane = remote.lane_of(raw)
             counts[lane] += 1
             if lane == "read-only" and not remote.lightweight_read_only(raw):
@@ -1160,7 +1207,7 @@ def main(argv=None):
     s.add_argument("--adaptive", action="store_true",
                    help="bounded backlog-aware draining and publication worker capacity")
     s.add_argument("--lease-only", action="store_true",
-                   help="serialized sparse fast path; report full_setup_required if any heavy work exists")
+                   help="serialized/core sparse fast path; report full_setup_required if any selected work needs full setup")
     s.add_argument("--publication-workers", type=int, choices=(1, 2, 3, 4), default=1,
                    help="maximum parallel prepare workers across request branches; sync stays sequential")
     s.add_argument("--drain-passes", type=int, choices=(1, 2, 3), default=1,
