@@ -74,7 +74,10 @@
         "source.acquire.status",
         "source.candidate.read",
         "repair.prepare",
-        "repair.verify"
+        "repair.verify",
+        "reconciliation.define",
+        "reconciliation.evidence",
+        "submit.reconciliation"
       ]
     },
     "parameters": {
@@ -1891,6 +1894,125 @@
               }
             },
             "required": ["proposalRequestId", "assessmentId", "verificationSubmissionId"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "reconciliation.define"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "targets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "propositionId": {
+                      "type": "string",
+                      "pattern": "^lk-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                    },
+                    "phase": {
+                      "enum": ["INITIAL_REVIEW", "FINAL_REVIEW"]
+                    }
+                  },
+                  "required": ["propositionId", "phase"]
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              }
+            },
+            "required": ["targets"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "reconciliation.evidence"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "passages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "passageId": {
+                      "type": "string",
+                      "pattern": "^p-[a-f0-9]{24}$"
+                    },
+                    "provision": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": ["passageId", "provision"]
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              }
+            },
+            "required": ["passages"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "submit.reconciliation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "packageId": {
+                "type": "string",
+                "pattern": "^lp-[a-f0-9]{24}$"
+              },
+              "fence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "records": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true,
+                "description": "Reviewer-authored records following history-reconciliation-protocol.md; validated by the Factory"
+              }
+            },
+            "required": ["packageId", "fence", "records"]
           }
         }
       }
