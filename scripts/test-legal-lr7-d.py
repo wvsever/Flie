@@ -771,13 +771,17 @@ class FindingLedgerTests(unittest.TestCase):
         ]
         for obj, key, value in mutations:
             with self.subTest(key=key, value=value):
-                original = copy.deepcopy(obj)
+                present, original = key in obj, obj.get(key)
                 obj[key] = value
-                obs = observation()
-                self.assertFalse(obs["closureVerified"])
-                self.assertFalse(obs["resolutionHistory"][0]["projectedChainBindingVerified"])
-                obj.clear()
-                obj.update(original)
+                try:
+                    obs = observation()
+                    self.assertFalse(obs["closureVerified"])
+                    self.assertFalse(obs["resolutionHistory"][0]["projectedChainBindingVerified"])
+                finally:
+                    if present:
+                        obj[key] = original
+                    else:
+                        del obj[key]
         self.assertTrue(observation()["closureVerified"])
         entry, = observation()["resolutionHistory"]
         self.assertEqual(entry["observationId"], observation()["observationId"])
