@@ -12758,8 +12758,10 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'be-2016206136-gazette-article',
-    title: 'Act of 1 December 2016 amending the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2016206136',
-    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2016206136&pub_date=16-12-16',
+    title:
+      'Act of 1 December 2016 amending the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2016206136',
+    url:
+      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2016206136&pub_date=16-12-16',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
@@ -12768,7 +12770,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'child-labour-royal-decree-1993-03-11',
-    title: 'Royal decree of 11 March 1993 concerning child labour, NUMAC 1993012160, Dutch Justel consolidation through 15 June 1999',
+    title:
+      'Royal decree of 11 March 1993 concerning child labour, NUMAC 1993012160, Dutch Justel consolidation through 15 June 1999',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1993/03/11/1993012160/justel',
     how: 'browser',
     authority: 'LEGISLATION',
@@ -12778,8 +12781,10 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'be-2013207188-original',
-    title: 'Royal decree of 21 December 2013 amending the royal decree of 27 December 2007, NUMAC 2013207188, original Dutch Gazette article',
-    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2013207188&pub_date=2013-12-27',
+    title:
+      'Royal decree of 21 December 2013 amending the royal decree of 27 December 2007, NUMAC 2013207188, original Dutch Gazette article',
+    url:
+      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2013207188&pub_date=2013-12-27',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
@@ -12788,8 +12793,10 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'be-2017011332-gazette-article',
-    title: 'Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUMAC 2017011332',
-    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2017-03-30&numac=2017011332',
+    title:
+      'Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUMAC 2017011332',
+    url:
+      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2017-03-30&numac=2017011332',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
@@ -12798,7 +12805,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'eu-32026d0284-nl-original',
-    title: 'Commission Implementing Decision (EU) 2026/284 of 6 February 2026 amending Implementing Decision (EU) 2019/451 on harmonised construction product standards',
+    title:
+      'Commission Implementing Decision (EU) 2026/284 of 6 February 2026 amending Implementing Decision (EU) 2019/451 on harmonised construction product standards',
     url: 'https://publications.europa.eu/resource/celex/32026D0284?language=nld',
     how: 'browser',
     authority: 'LEGISLATION',
@@ -12808,7 +12816,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'eu-32009l0104-nl-original',
-    title: 'Directive 2009/104/EC of 16 September 2009 on minimum safety and health requirements for the use of work equipment by workers at work',
+    title:
+      'Directive 2009/104/EC of 16 September 2009 on minimum safety and health requirements for the use of work equipment by workers at work',
     url: 'https://publications.europa.eu/resource/celex/32009L0104?language=nld',
     how: 'browser',
     authority: 'LEGISLATION',
@@ -12818,7 +12827,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'eu-32016r0425-nl-original',
-    title: 'Regulation (EU) 2016/425 of 9 March 2016 on personal protective equipment and repealing Directive 89/686/EEC',
+    title:
+      'Regulation (EU) 2016/425 of 9 March 2016 on personal protective equipment and repealing Directive 89/686/EEC',
     url: 'https://publications.europa.eu/resource/celex/32016R0425?language=nld',
     how: 'browser',
     authority: 'LEGISLATION',
@@ -12828,7 +12838,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'eu-32019d0451-nl-original',
-    title: 'Commission Implementing Decision (EU) 2019/451 of 19 March 2019 on harmonised standards for construction products under Regulation (EU) No 305/2011',
+    title:
+      'Commission Implementing Decision (EU) 2019/451 of 19 March 2019 on harmonised standards for construction products under Regulation (EU) No 305/2011',
     url: 'https://publications.europa.eu/resource/celex/32019D0451?language=nld',
     how: 'browser',
     authority: 'LEGISLATION',
@@ -12838,7 +12849,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'eu-32026r0557-nl-original',
-    title: 'Commission Delegated Regulation (EU) 2026/557 of 16 March 2026 on fire-resistance performance classes of construction products',
+    title:
+      'Commission Delegated Regulation (EU) 2026/557 of 16 March 2026 on fire-resistance performance classes of construction products',
     url: 'https://publications.europa.eu/resource/celex/32026R0557?language=nld',
     how: 'browser',
     authority: 'LEGISLATION',
@@ -12848,7 +12860,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'eu-32026r1310-nl-original',
-    title: 'Commission Delegated Regulation (EU) 2026/1310 of 11 June 2026 on assessment and verification systems for construction product families and categories',
+    title:
+      'Commission Delegated Regulation (EU) 2026/1310 of 11 June 2026 on assessment and verification systems for construction product families and categories',
     url: 'https://publications.europa.eu/resource/celex/32026R1310?language=nld',
     how: 'browser',
     authority: 'LEGISLATION',
@@ -12858,7 +12871,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'eu-32026r0331-nl-original',
-    title: 'Commission Delegated Regulation (EU) 2026/331 of 13 February 2026 on reaction-to-fire performance classes of construction products',
+    title:
+      'Commission Delegated Regulation (EU) 2026/331 of 13 February 2026 on reaction-to-fire performance classes of construction products',
     url: 'https://publications.europa.eu/resource/celex/32026R0331?language=nld',
     how: 'browser',
     authority: 'LEGISLATION',
@@ -12868,8 +12882,10 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'be-1999012464-gazette-article',
-    title: 'Royal decree of 31 May 1999 amending the royal decree of 11 March 1993 concerning child labour, NUMAC 1999012464',
-    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=99-06-15&numac=1999012464',
+    title:
+      'Royal decree of 31 May 1999 amending the royal decree of 11 March 1993 concerning child labour, NUMAC 1999012464',
+    url:
+      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=99-06-15&numac=1999012464',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
@@ -12878,8 +12894,10 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'be-2023047706-gazette-article',
-    title: 'Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficiency and environmentally friendly energy production, NUMAC 2023047706',
-    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-12-07&numac=2023047706',
+    title:
+      'Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficiency and environmentally friendly energy production, NUMAC 2023047706',
+    url:
+      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-12-07&numac=2023047706',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
@@ -12888,8 +12906,10 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'be-2006022715-gazette-article',
-    title: 'Royal decree of 1 July 2006 implementing articles 9ter and 9quater of the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2006022715',
-    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2006022715&pub_date=06-07-28',
+    title:
+      'Royal decree of 1 July 2006 implementing articles 9ter and 9quater of the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2006022715',
+    url:
+      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2006022715&pub_date=06-07-28',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
@@ -12898,8 +12918,10 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'be-2013206335-gazette-article',
-    title: 'Act of 11 November 2013 introducing a new social and fiscal scheme for occasional workers in the hotel and catering sector, NUMAC 2013206335',
-    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2013206335&pub_date=13-11-27',
+    title:
+      'Act of 11 November 2013 introducing a new social and fiscal scheme for occasional workers in the hotel and catering sector, NUMAC 2013206335',
+    url:
+      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2013206335&pub_date=13-11-27',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
