@@ -61,9 +61,10 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
     checklist = unique_rows(acceptance["records"], "propositionId")
     if not set(checklist) <= set(reconciled) <= set(rows):
         raise ValueError("effective throughput population mismatch")
-    for pid, row in {**reconciled, **checklist}.items():
-        if row["propositionDigest"] != rows[pid]["propositionDigest"]:
-            raise ValueError("effective throughput digest mismatch")
+    for population in (reconciled, checklist):
+        for pid, row in population.items():
+            if row["propositionDigest"] != rows[pid]["propositionDigest"]:
+                raise ValueError("effective throughput digest mismatch")
     data = {}
     for pid, row in sorted(rows.items()):
         digest = row["propositionDigest"]
@@ -97,6 +98,16 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
             a["asOf"] < projection["asOf"] and
             a.get("temporalValidity", {}).get("status") == "VALID"
             for a in qualified)
+        # An older sidecar on an unrelated dimension cannot establish durable
+        # correctness of the entire proposition. Use actual dimension references.
+        older_ids = {a["id"] for a in qualified if a["asOf"] < projection["asOf"]
+                     and a.get("temporalValidity", {}).get("status") == "VALID"}
+        refs = row["assessmentReferences"]
+        durable_core = verified and all(older_ids.intersection(refs.get(k, []))
+                                        for k in quality.DIMENSIONS)
+        complete_core = assessed and all(core.get(k) in quality.DIMENSIONS[k]
+                                         and core[k] not in ("UNKNOWN", "UNVERIFIED", "DISPUTED")
+                                         and refs.get(k) for k in quality.DIMENSIONS)
         first = min(dates) if assessed and dates and all(d is not None for d in dates) else None
         # Conservative latency proxy: first earlier explicit same-digest REJECT
         # result to first currently qualifying assessment completion. Formal
@@ -106,9 +117,12 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
                    and h["actor"]["role"] == "REVIEWER"
                    and h["item"]["inputSha256"] == digest
                    and h["item"]["disposition"] == "REJECT"]
-        prior = [d for d in rejects if d is not None and first is not None and d < first]
-        latency = ((first - min(prior)).total_seconds() / 3600
-                   if prior and all(d is not None for d in rejects) else None)
+        latency = None
+        if assessed and dates and rejects and all(d is not None for d in dates + rejects):
+            first_reject = min(rejects)
+            after = [d for d in dates if d > first_reject]
+            if after:
+                latency = (min(after) - first_reject).total_seconds() / 3600
         candidate = checklist.get(pid)
         # Checklist is explicitly not formal LR7-D acceptance.
         ready = bool(assessed and candidate and not candidate["blockers"]
@@ -116,8 +130,11 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
                      and candidate["currentAssessmentLinkedFinalPassResults"]
                      and "SUBSTANTIVE" in reconciled[pid]["currentRevisionChangeKinds"]
                      and row["existingFactoryReady"] is True)
-        data[pid] = {"assessments": len(assessments), "current": len(current),
+        data[pid] = {"digest": digest, "priority": row["priority"],
+                     "assessments": len(assessments), "current": len(current),
+                     "currentResults": len({a["resultReference"] for a in current}),
                      "assessed": assessed, "verified": verified, "persistent": persistent,
+                     "durableCore": durable_core, "completeCore": complete_core,
                      "first": first, "latency": latency, "candidate": ready}
     def scope(members, closure):
         selected = [data[p] for p in sorted(members)]
@@ -142,7 +159,11 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
                 "uniqueEvidenceValidatedNonconflictedAssessedPropositions": len(assessed),
                 "uniqueVerifiedCorrectPropositions": sum(r["verified"] for r in selected),
                 "uniqueCrossDateValidAssessedPropositions": sum(r["persistent"] for r in selected),
-                "uniqueCrossDateValidVerifiedCorrectPropositions": sum(r["persistent"] and r["verified"] for r in selected),
+                "uniqueCrossDateValidVerifiedCorrectPropositions": sum(r["durableCore"] for r in selected),
+                "uniqueCompleteCoreAssessedPropositions": sum(r["completeCore"] for r in selected),
+                "uniqueCurrentAssessmentResultBindings": sum(r["currentResults"] for r in selected),
+                "additionalSidecarsForSameCurrentResult": sum(r["current"] - r["currentResults"] for r in selected),
+                "uniquePropositionsByPriority": dict(sorted(collections.Counter(r["priority"] for r in selected).items())),
                 "assessedPropositionsWithoutUsableCompletion": sum(r["first"] is None for r in assessed),
                 "independentlyResolvedMaterialObservations": closure["currentlyVerifiedOriginObservations"],
                 "distinctLegalDefectsResolved": None,
@@ -154,7 +175,16 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
     scopes = {"wholeCorpus": set(rows),
               "originalLR7DBaseline": {p for p, r in reconciled.items() if r["baselineMember"]},
               "currentlyRejected": {p for p, r in reconciled.items() if r["currentlyRejected"]}}
-    return {"schemaVersion": "1.0.0", "baseCommit": projection["baseCommit"],
+    # Compact identity-level state makes an explicit comparison of two pinned
+    # artifacts possible. No dates or claims are reconstructed from counts.
+    states = [{"propositionId": pid, "propositionDigest": r["digest"], "priority": r["priority"],
+               "assessmentFiles": r["assessments"], "currentAssessmentFiles": r["current"],
+               "currentResultBindings": r["currentResults"],
+               "assessed": r["assessed"], "verifiedCorrect": r["verified"],
+               "crossDateAssessed": r["persistent"], "crossDateVerifiedCorrect": r["durableCore"],
+               "completeCore": r["completeCore"], "remediationCandidate": r["candidate"]}
+              for pid, r in sorted(data.items())]
+    return {"schemaVersion": "1.1.0", "baseCommit": projection["baseCommit"],
             "asOf": projection["asOf"], "anchor": end.isoformat(),
             "policyVersion": projection["policyVersion"],
             "corpusDigest": projection["corpusDigest"], "sourceRegistryDigest": projection["sourceRegistryDigest"],
@@ -162,13 +192,14 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
             "limitations": [
                 "Additional assessment files are activity, not necessarily duplicate content or progress.",
                 "Correctness is independently assessed coverage, not measured legal accuracy or retrieval authorization.",
-                "Cross-date validity is evaluated by the existing predicate; no inferred future validity.",
+                "Cross-date assessed coverage requires any older current sidecar; verified-correct coverage requires older current support for every core dimension.",
                 "Windows use first currently qualifying reviewer completion, not publication or historical state transitions.",
-                "Latency is a same-digest rejection-to-assessment proxy, not claim-to-merge latency.",
+                "Latency uses the earliest qualifying current assessment after the first same-digest rejection; not claim-to-merge latency.",
                 "Resolved observations are not deduplicated semantic legal defects.",
                 "Remediation candidates are limited to the LR7-D reconciliation population, even in whole-corpus scope.",
                 "Formal LR7-D acceptance is not attested by the existing checklist; null means unknown."
             ],
+            "propositionStates": states,
             "scopes": {name: scope(members, resolution["scopes"][name]) for name, members in scopes.items()}}
 
 
