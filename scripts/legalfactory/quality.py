@@ -9,7 +9,7 @@ import json
 import pathlib
 import re
 
-from . import claims, finding_ledger, graph, policy, protocol, queue, rejection_inventory, results, source_blockers, source_recheck, temporal_attestation
+from . import claims, finding_ledger, graph, policy, protocol, queue, rejection_inventory, results, source_blockers, source_recheck, temporal_attestation, temporal_restoration
 
 REVIEW = "docs/legal-knowledge/review"
 ASSESSMENTS = REVIEW + "/assessments"
@@ -873,7 +873,8 @@ class AssessmentValidationInputs:
             return None
 
 
-def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessment_cache=None):
+def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessment_cache=None, *,
+          authenticate_temporal=None):
     root = pathlib.Path(root)
     day(as_of)
     schema, domains = load_contract(root)
@@ -980,6 +981,10 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
         json.loads((root / REVIEW / "temporal-attestation.schema.json").read_bytes()) if attestation_rows else {},
         {e["id"]: e["assessment"] for entries in by_pid.values() for e in entries}, indexed,
         source_registry, snapshot_passages, policies, digests, as_of)
+    restored_assessments, restored_propositions = temporal_restoration.restore(
+        by_pid, temporal_report, attestation_rows, indexed, raw, records, as_of,
+        authenticate=authenticate_temporal if evidence_cache is not None and not invalid and not errors
+        and not temporal_report["invalid"] else None)
     history = rejection_inventory._index_results(results_entries)
     source_catalog = source_blockers.Catalog(root)
     rows = []
@@ -1057,7 +1062,11 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
     summary["publishedTemporalAttestations"] = len(temporal_report["entries"]) + len(temporal_report["invalid"])
     summary["structurallyValidTemporalAttestations"] = len(temporal_report["entries"])
     summary["invalidTemporalAttestations"] = len(temporal_report["invalid"])
-    summary["currentlyUsableTemporalAttestations"] = 0  # Fenced publication is not implemented yet.
+    summary["currentlyUsableTemporalAttestations"] = sum(bool(e["usable"]) for e in temporal_report["entries"])
+    summary["restoredTemporalAssessments"] = len(restored_assessments)
+    summary["restoredTemporalPropositions"] = len(restored_propositions)
+    temporal_report["restoredAssessmentIds"] = sorted(restored_assessments)
+    temporal_report["restoredPropositionIds"] = sorted(restored_propositions)
     summary["temporalAttestationBlockerCounts"] = dict(collections.Counter(
         reason for entry in temporal_report["entries"] for reason in entry["reasons"]))
     # Live overlap is by proposition identity, even when a lease refers to an earlier digest.
@@ -1101,7 +1110,7 @@ def markdown(report):
     for k,v in s.items():
         if isinstance(v,int):
             lines.append(f"- {k}: {v}")
-    lines += ["", "Temporal attestations are diagnostic until fenced publication is implemented.",
+    lines += ["", "Temporal restoration requires verified fenced publication provenance and complete evidence; offline projections remain fail-closed.",
               "", "| Temporal attestation blocker | Count |", "|---|---:|"]
     for reason, count in sorted(s.get("temporalAttestationBlockerCounts", {}).items()):
         lines.append(f"| {reason} | {count} |")
