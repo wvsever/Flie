@@ -287,11 +287,103 @@ def correction_followups(obs, history):
             "proposedResolution": c["proposedResolution"],
             "independentFinalReviewReferences": sorted(h["reference"] for h in reviews),
             "cleanFinalReviewReferences": sorted(h["reference"] for h in clean),
+            "cleanFinalReviewBindings": sorted(
+                [{"resultReference": h["reference"], "resultSha256": h.get("resultSha256")}
+                 for h in clean], key=lambda h: h["resultReference"]),
             "adverseFinalReviewReferences": sorted(h["reference"] for h in adverse),
             "explicitResolutionIds": sorted(r["resolutionId"] for r in links),
             "nextAction": action,
         })
     return followups
+
+
+REVIEW_ACTIONS = {
+    "INDEPENDENT_FINDING_LINK_REVIEW_REQUIRED": 0,
+    "REVERIFY_EXISTING_RESOLUTION_LINK": 1,
+    "INDEPENDENT_FINAL_REVIEW_REQUIRED": 2,
+}
+
+
+def resolution_review_targets(observations):
+    """Expose digest-pinned advisory review targets, not claims or attestations.
+
+    Multiple observations on one corrected proposition can share review context
+    but retain separate origin-specific targets and independent closure decisions.
+    """
+    groups = collections.defaultdict(list)
+    blocked = collections.Counter()
+    seen = set()
+    for obs in observations:
+        if obs["closureVerified"]:
+            continue
+        for followup in obs["correctionFollowups"]:
+            action = followup["nextAction"]
+            if action not in REVIEW_ACTIONS:
+                blocked[action] += 1
+                continue
+            if followup["outputDigest"] != obs["currentDigest"]:
+                blocked["REASSESS_CHANGED_OUTPUT_DIGEST"] += 1
+                continue
+            candidates = [c for c in obs["correctionCandidates"]
+                          if c["resultReference"] == followup["improvementResultReference"]
+                          and c["findingId"] == followup["improvementFindingId"]
+                          and c["outputDigest"] == followup["outputDigest"]
+                          and c["resultSha256"] == followup["improvementResultSha256"]]
+            if len(candidates) != 1:
+                blocked["AMBIGUOUS_CORRECTION_BINDING"] += 1
+                continue
+            candidate = candidates[0]
+            bindings = followup["cleanFinalReviewBindings"]
+            if (not all(isinstance(digest, str) and re.fullmatch(r"[a-f0-9]{64}", digest)
+                        for digest in (obs["resultSha256"], obs["inputDigest"], obs["currentDigest"],
+                                       candidate["resultSha256"], candidate["findingSha256"]))
+                    or any(not isinstance(b["resultSha256"], str)
+                           or not re.fullmatch(r"[a-f0-9]{64}", b["resultSha256"]) for b in bindings)
+                    or (action == "INDEPENDENT_FINDING_LINK_REVIEW_REQUIRED" and not bindings)):
+                blocked["MISSING_EXACT_DIGEST_BINDING"] += 1
+                continue
+            identity = {
+                "observationId": obs["observationId"],
+                "propositionId": obs["propositionId"],
+                "inputDigest": obs["inputDigest"],
+                "outputDigest": obs["currentDigest"],
+                "originResultReference": obs["resultReference"],
+                "originResultSha256": obs["resultSha256"],
+                "originFindingId": obs["finding"]["id"],
+                "originFindingSha256": queue.sha(obs["finding"]),
+                "improvementResultReference": candidate["resultReference"],
+                "improvementResultSha256": candidate["resultSha256"],
+                "improvementFindingId": candidate["findingId"],
+                "improvementFindingSha256": candidate["findingSha256"],
+            }
+            target_id = "lft-" + queue.sha(identity)
+            if target_id in seen:
+                raise ValueError("duplicate resolution review target identity")
+            seen.add(target_id)
+            groups[(obs["priority"], obs["propositionId"], obs["currentDigest"])].append({
+                **identity, "targetId": target_id, "nextAction": action,
+                "mappingBasis": candidate["mappingBasis"],
+                "proposedResolution": candidate["proposedResolution"],
+                "cleanFinalReviewBindings": bindings,
+                "priorResolutionIds": followup["explicitResolutionIds"],
+            })
+    priority_order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3, "UNKNOWN": 4}
+    batches = []
+    for (priority, pid, digest), targets in groups.items():
+        targets.sort(key=lambda t: (REVIEW_ACTIONS[t["nextAction"]], t["targetId"]))
+        batches.append({"propositionId": pid, "propositionDigest": digest, "priority": priority,
+                        "targetSetSha256": queue.sha(targets), "targets": targets})
+    batches.sort(key=lambda b: (priority_order.get(b["priority"], 5),
+                                REVIEW_ACTIONS[b["targets"][0]["nextAction"]],
+                                b["propositionId"], b["propositionDigest"]))
+    return {"status": "ADVISORY_ONLY", "reviewTargetCount": len(seen),
+            "propositionDigestGroupCount": len(batches),
+            "distinctOriginObservationCount": len({t["observationId"] for b in batches for t in b["targets"]}),
+            "excludedCorrectionLinksByReason": dict(sorted(blocked.items())),
+            "groups": batches,
+            "notice": ("No claim, package or closure authorization. Revalidate exact current evidence, "
+                       "dependency, policy, temporal and claim fences through the existing Factory protocol. "
+                       "A clean PASS is not a finding-specific attestation; legacy mappings are leads only.")}
 
 
 def source_key(text):
@@ -583,6 +675,7 @@ def build(projection, report_rows, history, registry=None, checklist=""):
         grouped[f["semanticMatchCandidate"]].append(f["observationId"])
         overlaps[f["overlapCandidate"]].add(f["semanticMatchCandidate"])
     exact_groups = exact_observation_groups(ledger)
+    review_targets = resolution_review_targets(ledger)
     gaps = source_candidates(rows, ledger, history, as_of, registry or {}, checklist)
     validated = [f for f in ledger if f["provenance"] == "VALIDATED_ASSESSMENT_LINK"]
     return {"schemaVersion":"1.0.0","asOf":as_of,"baseCommit":projection["baseCommit"],
@@ -599,6 +692,7 @@ def build(projection, report_rows, history, registry=None, checklist=""):
                        "historicalExplicitResolutionObservations":sum(bool(f["resolutionHistory"]) for f in ledger),
                        "correctionFollowupCounts":dict(sorted(collections.Counter(
                            c["nextAction"] for f in ledger for c in f["correctionFollowups"]).items())),
+                       "resolutionReviewTargetSummary": {k: v for k, v in review_targets.items() if k != "groups"},
                        "scopeMetrics":scope_metrics(ledger, gaps, rows),
                        "sourceCandidates":len(gaps),
                        "constructionBlockingClassification":"CONSERVATIVE_CANDIDATE_NOT_VERIFIED",
@@ -606,6 +700,7 @@ def build(projection, report_rows, history, registry=None, checklist=""):
                        "indexedAwaitingIndependentReview":sum(g["acquisitionState"]=="INDEXED_NEEDS_INDEPENDENT_REVIEW" for g in gaps)},
             "observations":ledger,
             "exactDigestPayloadGroups": exact_groups,
+            "resolutionReviewTargets": review_targets,
             "exactMatchCandidates":[{"key":k,"observationIds":v} for k,v in sorted(grouped.items()) if len(v)>1],
             "overlapCandidates":[{"key":k,"semanticMatchCandidates":sorted(v)} for k,v in sorted(overlaps.items()) if len(v)>1],
             "sourceCandidates":gaps,
@@ -628,6 +723,15 @@ def markdown(report):
                   "Counts are correction links, not distinct findings or live claim eligibility.", "",
                   "| Next action | Count |", "|---|---:|"]
         lines += [f"| {k} | {v} |" for k, v in sorted(s["correctionFollowupCounts"].items())]
+    targets = s.get("resolutionReviewTargetSummary")
+    if targets:
+        lines += ["", "## Digest-bound resolution review targets", "",
+                  f"- Advisory review targets: {targets['reviewTargetCount']}",
+                  f"- Proposition/digest groups: {targets['propositionDigestGroupCount']}",
+                  f"- Distinct origin observations: {targets['distinctOriginObservationCount']}",
+                  "Excluded links: " + (", ".join(f"{k}={v}" for k, v in
+                      targets["excludedCorrectionLinksByReason"].items()) or "none"),
+                  "See resolutionReviewTargets in finding-ledger.json. No claim or closure authorization."]
     if "exactDigestPayloadGroups" in s:
         lines += ["", "## Exact digest and payload grouping", "",
                   f"- Work-discovery groups: {s['exactDigestPayloadGroups']}",
