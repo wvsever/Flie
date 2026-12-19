@@ -638,8 +638,8 @@ def cmd_sweep(args):
     """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
     the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
     run that replaced it. One failing branch does not stop the others; the exit status reports it."""
-    if args.lease_only and args.lane != "serialized":
-        raise SystemExit("--lease-only requires the serialized lane")
+    if args.lease_only and args.lane not in ("serialized", "core"):
+        raise SystemExit("--lease-only requires the serialized or core lane")
     ex = executor(args)
     started = time.monotonic()
     failed = 0
@@ -731,7 +731,7 @@ def cmd_sweep(args):
             # earlier workflow's hint. No heavy request or read prerequisite
             # may enter the sparse worker, even on a later warm pass.
             if scan_errors or any(not lease_only_request(raw) for _, _, raw in global_rows
-                                  if remote.lane_of(raw) == "serialized"):
+                                  if lane_matches(remote.lane_of(raw), args.lane)):
                 lease_setup_result(True)
                 return 0
         if adaptive:
@@ -1185,7 +1185,7 @@ def main(argv=None):
     s.add_argument("--adaptive", action="store_true",
                    help="bounded backlog-aware draining and publication worker capacity")
     s.add_argument("--lease-only", action="store_true",
-                   help="serialized sparse fast path; report full_setup_required if any heavy work exists")
+                   help="serialized/core sparse fast path; report full_setup_required if any selected work needs full setup")
     s.add_argument("--publication-workers", type=int, choices=(1, 2, 3, 4), default=1,
                    help="maximum parallel prepare workers across request branches; sync stays sequential")
     s.add_argument("--drain-passes", type=int, choices=(1, 2, 3), default=1,

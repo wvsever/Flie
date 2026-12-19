@@ -401,6 +401,56 @@ class LeaseOnlySchedulingTest(Fixture):
         response = json.loads(ex.store.read(remote.response_path(renew["requestId"])))
         self.assertEqual(response["status"], "OK")
 
+    def test_idle_core_recovery_reaps_without_corpus(self):
+        ex = self.runner()
+        _, expired_fence = self.claim(ex, [1], ttl=60)
+        _, live_fence = self.claim(ex, [2], ttl=3600)
+        self.clock.advance(61)
+        cli = self.cli()
+        output = self.base / "output"
+        git(ex.root, "sparse-checkout", "set", "scripts")
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(ex, "snapshot", side_effect=AssertionError("corpus not available")), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(["--lane", "core", "sweep", "--adaptive", "--lease-only"]), 0)
+            self.assertEqual(output.read_text(), "full_setup_required=0\n")
+        by_fence = {claim["fence"]: claim for claim in ex.ledger_factory().load()["claims"]}
+        self.assertEqual(by_fence[expired_fence]["state"], "QUEUED")
+        self.assertEqual(by_fence[live_fence]["state"], "CLAIMED")
+
+    def test_core_recovery_falls_back_for_read_work(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        renew = self.request("claims.renew", {"packageId": package["packageId"], "fence": fence})
+        read = self.request("metrics.report", {})
+        self.push(renew, branch, create=True)
+        self.push(read, branch)
+        cli = self.cli()
+        output = self.base / "output"
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch") as process, \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(["--lane", "core", "sweep", "--lease-only"]), 0)
+            self.assertEqual(output.read_text(), "full_setup_required=1\n")
+            process.assert_not_called()
+        for body in (renew, read):
+            self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
+
+    def test_core_recovery_ignores_publication_only_work(self):
+        ex = self.runner()
+        publication = self.request("publish.prepare", {})
+        self.push(publication, remote.REQUEST_PREFIX + SESSION_A, create=True)
+        cli = self.cli()
+        output = self.base / "output"
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch") as process, \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(["--lane", "core", "sweep", "--lease-only"]), 0)
+            self.assertEqual(output.read_text(), "full_setup_required=0\n")
+            process.assert_not_called()
+        self.assertFalse(ex.store.exists(remote.response_path(publication["requestId"])))
+
     def test_heavy_work_falls_back_before_sparse_execution(self):
         ex = self.runner()
         _, expired_fence = self.claim(ex, [1], ttl=60)
