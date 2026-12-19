@@ -984,7 +984,7 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
     restored_assessments, restored_propositions = temporal_restoration.restore(
         by_pid, temporal_report, attestation_rows, indexed, raw, records, as_of,
         authenticate=authenticate_temporal if evidence_cache is not None and not invalid and not errors
-        and not temporal_report["invalid"] else None)
+        and not temporal_report["invalid"] else None, policies=policies, registry=source_registry)
     history = rejection_inventory._index_results(results_entries)
     source_catalog = source_blockers.Catalog(root)
     rows = []
