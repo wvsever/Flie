@@ -84,7 +84,7 @@ def load_contract(root):
 
 
 def index_passages(root, snapshot_bindings=None):
-    """Keep the existing source lookup; retain exact rows only for requested legacy epoch evidence."""
+    """Keep the existing source lookup and exact rows for requested epoch evidence."""
     out = {}
     generated = pathlib.Path(root) / "docs/legal-knowledge/generated"
     sources = {}
@@ -106,8 +106,10 @@ def index_passages(root, snapshot_bindings=None):
                     require(row.get("source", path.stem) == path.stem, f"passage source mismatch {pid}")
                     src = sources.get(path.stem)
                     require(src is not None, f"passage source not registered {pid}")
-                    row = {**row, "source": path.stem, "sourceSha256": src.get("sha256"),
-                           "authority": src.get("authority"), "status": src.get("status")}
+                    # Restore omitted shard metadata, but never mask a conflicting
+                    # explicit value in the indexed row.
+                    row = {"source": path.stem, "sourceSha256": src.get("sha256"),
+                           "authority": src.get("authority"), "status": src.get("status"), **row}
                     prior = snapshot_bindings[pid]
                     require(prior is None or prior == row, f"ambiguous snapshot binding {pid}")
                     snapshot_bindings[pid] = row
@@ -203,12 +205,13 @@ def compile_intervals(record, registry, snapshot_passages=None):
         for ref in refs:
             e = evidence.get(ref, {})
             source = (registry or {}).get(e.get("sourceId"), {})
-            # The index deliberately has no publisher version ID for ordinary HTML/PDF
-            # snapshots. Accept that representation only when the exact immutable
-            # indexed row agrees. Snapshot identity is NOT a legal effective date.
+            # Both versioned and unversioned texts must bind the exact indexed
+            # passage; a nonempty publisher version ID alone proves nothing.
+            # Snapshot identity is NOT a legal effective date.
             row = (snapshot_passages or {}).get(e.get("passageId")) or {}
-            snapshot_bound = (
-                e.get("versionId") == "" and row.get("versionId") == ""
+            indexed_bound = (
+                isinstance(e.get("versionId"), str)
+                and row.get("versionId") == e["versionId"]
                 and bool(e.get("passageId")) and row.get("id") == e["passageId"]
                 and row.get("source") == e.get("sourceId")
                 and row.get("sourceSha256") == e.get("sourceSha256")
@@ -216,14 +219,14 @@ def compile_intervals(record, registry, snapshot_passages=None):
                 and row.get("status") == "VERIFIED"
                 and bool(protocol.SHA.fullmatch(e.get("sourceSha256") or ""))
             )
-            if (not e.get("sourceSha256") or e["sourceSha256"] != source.get("sha256")
+            if (not indexed_bound or e.get("sourceSha256") != source.get("sha256")
                     or source.get("authority") not in INTERVAL_AUTHORITIES
-                    or source.get("status") != "VERIFIED" or not e.get("passageId")
-                    or not (e.get("versionId") or snapshot_bound)):
+                    or source.get("status") != "VERIFIED"):
                 supported = False
             binding = {k: e.get(k) for k in ("id", "sourceId", "sourceSha256", "passageId", "versionId")}
-            if snapshot_bound:
-                binding["bindingKind"] = "INDEXED_ARCHIVE_SNAPSHOT"
+            if indexed_bound:
+                binding["bindingKind"] = ("INDEXED_ARCHIVE_SNAPSHOT" if e["versionId"] == ""
+                                          else "INDEXED_PUBLISHER_VERSION")
             bindings.append(binding)
         compiled.append((start, end, interval, supported, bindings))
     return compiled
@@ -269,11 +272,13 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
     applicable = day(assessment["asOf"])
     completed = protocol._instant(result["completedAt"]).date()
     reasons, boundaries, verified, intervals = set(), [], {}, {}
+    bound_records = {assessment["propositionId"], *assessment["dependencyDigests"]}
+    future_boundaries = set()
     if evaluated < applicable:
         reasons.add("AFTER_PROJECTION_DATE")
     if evaluated < completed:
         reasons.add("REVIEW_AFTER_PROJECTION_DATE")
-    for pid in sorted({assessment["propositionId"], *assessment["dependencyDigests"]}):
+    for pid in sorted(bound_records):
         record = raw.get(pid, {})
         lv = record.get("legalValidity") or {}
         verification = lv.get("verifiedOn")
@@ -287,8 +292,12 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
                 when = day(field["value"])
                 known[key] = when
                 boundaries.append({"propositionId": pid, "kind": key, "date": when.isoformat()})
+                if when > applicable:
+                    future_boundaries.add(when)
                 if applicable < when <= evaluated:
                     reasons.add("LEGAL_TRANSITION_CROSSED")
+            elif field.get("status") == "KNOWN" and (evaluated > applicable or "intervals" in lv):
+                reasons.add("TEMPORAL_EVIDENCE_UNVERIFIED")
         if "intervals" in lv:
             if interval_cache is not None:
                 if pid not in interval_cache:
@@ -300,6 +309,12 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
             reasons.update(interval_reasons)
             intervals[pid] = selected
             for start, end, interval, supported, _ in compiled:
+                # A future competing epoch must terminate the reuse window
+                # even if its own evidence cannot yet be verified.
+                if start > applicable:
+                    future_boundaries.add(start)
+                if interval["until"] is not None and end > applicable:
+                    future_boundaries.add(end)
                 if supported:
                     boundaries.append({"propositionId": pid, "kind": interval["boundaryKind"], "date": start.isoformat()})
                     if interval["until"] is not None:
@@ -339,7 +354,17 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
         # Transitional clauses are structured text, not machine-verified dates.
         if lv.get("transitional"):
             reasons.add("TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT")
+    # The window is a derived projection of persistent, independently
+    # reviewed proposition epochs, not a new attestation or a cache key.
+    # No window is advertised for legacy, incomplete or disputed coverage.
+    reuse_window = None
+    if not reasons and set(intervals) == bound_records and all(intervals.values()):
+        end = min(future_boundaries) if future_boundaries else None
+        start = max(applicable, completed)
+        if end is None or start < end:
+            reuse_window = {"from": start.isoformat(), "until": end.isoformat() if end else None}
     return {"legalApplicabilityDate": assessment["asOf"],
+            "evidenceBoundReuseInterval": reuse_window,
             "reviewCompletedOn": completed.isoformat(),
             "sourceVerificationDate": None,
             "legalValidityVerifiedOnByProposition": verified,
@@ -812,8 +837,8 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
     by_pid = collections.defaultdict(list)
     invalid = []
     paths = sorted((root / ASSESSMENTS).glob("*.json"))
-    # Retain exact indexed rows only for unversioned evidence explicitly cited
-    # by an epoch; legacy records without epochs remain conservative.
+    # Retain exact indexed rows for all evidence explicitly cited by an
+    # epoch; legacy records without epochs remain conservative.
     snapshot_passages = {}
     attestation_rows, invalid_attestations = temporal_attestation.read_sidecars(root)
     for _, att in attestation_rows:
@@ -832,7 +857,7 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
             refs = {ref for epoch in (p.get("legalValidity") or {}).get("intervals", [])
                     for ref in epoch["evidenceIds"]}
             for e in p.get("evidence", []):
-                if e["id"] in refs and e.get("versionId") == "" and e.get("passageId"):
+                if e["id"] in refs and e.get("passageId"):
                     snapshot_passages[e["passageId"]] = None
     passages = index_passages(root, snapshot_passages) if paths or attestation_rows else {}
     interval_cache = {}  # One compilation per proposition per immutable corpus snapshot.
@@ -873,6 +898,8 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
                     else:
                         assessment_cache.passes.pop(path.stem, None)
             reasons = sorted(set(reasons) | set(temporal["reasons"]))
+            if reasons:
+                temporal["evidenceBoundReuseInterval"] = None
             by_pid[a["propositionId"]].append({"id":path.stem, "assessment":a, "staleReasons":reasons,
                                               "temporalValidity":temporal})
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as e:
