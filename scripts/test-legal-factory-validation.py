@@ -661,20 +661,35 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("github.event_name != 'push' && inputs.mode != 'serialized'", fast["if"])
         self.assertIn("--lane serialized sweep --adaptive --lease-only", fast["run"])
         self.assertNotIn("--lane core", fast["run"])
-        # Recovery must skip heavy setup only after the actual sparse sweep
-        # reports that the exact selected inventory required no full setup.
+        # All expensive steps must consume one decision, made after the sparse
+        # sweep and before materialization. The decision script has separate
+        # behavioral coverage for skipped, absent and successful lease outputs.
+        gate = next(step for step in steps if step.get("id") == "full_setup")
+        self.assertEqual(gate["run"], "bash scripts/legal-factory-full-setup.sh")
+        self.assertEqual(gate["env"], {
+            "EVENT": "${{ github.event_name }}",
+            "MODE": "${{ inputs.mode }}",
+            "PENDING": "${{ steps.pending.outputs.pending }}",
+            "LEASE_OUTCOME": "${{ steps.lease_fast.outcome }}",
+            "LEASE_REQUIRED": "${{ steps.lease_fast.outputs.full_setup_required }}",
+        })
+        self.assertNotIn("if", gate)
+        self.assertLess(steps.index(fast), steps.index(gate))
+        setup_condition = "steps.full_setup.outputs.required == '1'"
         for step in steps:
             if ("git sparse-checkout disable" in step.get("run", "")
                     or step.get("name") in ("Ensure PDF text extractor is available", "Answer requests",
                                             "Restore evidence, extraction and context caches",
                                             "Drop cached extractions of other extraction code",
                                             "Fingerprint the caches", "Save the caches if their content changed")):
-                self.assertIn("&& steps.lease_fast.outputs.full_setup_required != '0'", step["if"])
+                self.assertLess(steps.index(gate), steps.index(step))
+                self.assertIn(setup_condition, step["if"])
+                self.assertNotIn("steps.lease_fast.outputs", step["if"])
         for name in ("Materialize the pinned corpus for state-changing work",
                      "Ensure PDF text extractor is available", "Answer requests"):
             step = next(s for s in steps if s.get("name") == name)
-            self.assertLess(steps.index(fast), steps.index(step))
-            self.assertIn("steps.lease_fast.outputs.full_setup_required != '0'", step["if"])
+            self.assertLess(steps.index(gate), steps.index(step))
+            self.assertEqual(step["if"], setup_condition)
         self.assertNotIn("Report durable request health", [step.get("name") for step in steps])
         report = jobs["report"]
         self.assertEqual(report["needs"], ["execute", "recover-read-only"])

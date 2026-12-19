@@ -72,7 +72,9 @@
         "validate.schema",
         "source.acquire",
         "source.acquire.status",
-        "source.candidate.read"
+        "source.candidate.read",
+        "repair.prepare",
+        "repair.verify"
       ]
     },
     "parameters": {
@@ -1827,6 +1829,68 @@
               }
             },
             "required": ["acquisitionRequestId", "sourceId"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "repair.prepare"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "assessmentIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^qa-[a-f0-9]{64}$"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              }
+            },
+            "required": ["assessmentIds"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "repair.verify"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "proposalRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "assessmentId": {
+                "type": "string",
+                "pattern": "^qa-[a-f0-9]{64}$"
+              },
+              "verificationSubmissionId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              }
+            },
+            "required": ["proposalRequestId", "assessmentId", "verificationSubmissionId"]
           }
         }
       }

@@ -1273,8 +1273,8 @@ class PendingLaneRoutingTest(Fixture):
         spec.loader.exec_module(cli)
         branch = remote.REQUEST_PREFIX + SESSION_A
         git(self.seed, "checkout", "-b", branch, "main")
-        light = self.request("packages.define", {"propositionIds": [pid(1)]})
-        heavy = self.request("bundle.review", {"propositionIds": [pid(1)]})
+        light = self.request("claims.status", {})
+        heavy = self.request("packages.define", {"propositionIds": [pid(1)]})
         def push(body):
             write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
             git(self.seed, "add", "-A")
@@ -1300,6 +1300,52 @@ class PendingLaneRoutingTest(Fixture):
             self.assertEqual(fields["read_only"], "1")
             self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch]), 0)
             self.assertTrue(ex.store.exists(remote.response_path(heavy["requestId"])))
+
+    def test_package_definition_requires_evidence_setup(self):
+        ex = self.runner()
+        body = self.request("packages.define", {"propositionIds": [pid(1)]})
+        self.assertFalse(remote.lightweight_read_only(json.dumps(body).encode()))
+        shard = ex.root / "docs/legal-knowledge/generated/passages/src-a.jsonl"
+        shard.parent.mkdir(parents=True, exist_ok=True)
+        shard.write_text(json.dumps({"id": "p-" + f"{1:024x}", "status": "VERIFIED"}) + "\n")
+        response = self.send(ex, body)
+        self.assertEqual(response["status"], "OK", response["errors"])
+        self.assertEqual(response["result"]["evidenceBindingBlockers"], [])
+        shard.unlink()
+        response = self.ok(ex, "packages.define", {"propositionIds": [pid(1)]})
+        self.assertEqual(
+            [x["code"] for x in response["result"]["evidenceBindingBlockers"]],
+            ["PASSAGE_MISSING_FROM_SOURCE"])
+
+    def test_serialized_full_setup_gate(self):
+        # A skipped lease fast path has no output. It must not suppress a
+        # detected ordinary claim. Only explicit no-work or a successful
+        # lease-only drain can suppress full setup.
+        gate = HERE / "legal-factory-full-setup.sh"
+        output = self.base / "setup-output"
+        cases = [
+            ("push", "", "1", "skipped", "", "1"),
+            ("push", "", "0", "skipped", "", "0"),
+            ("push", "", "", "skipped", "", "1"),
+            ("push", "", "1", "success", "0", "0"),
+            ("push", "", "1", "success", "1", "1"),
+            ("push", "", "1", "success", "", "1"),
+            ("push", "", "1", "failure", "0", "1"),
+            ("schedule", "", "", "success", "0", "0"),
+            ("schedule", "", "", "success", "1", "1"),
+            ("workflow_dispatch", "serialized", "1", "skipped", "", "1"),
+            ("workflow_dispatch", "serialized", "0", "skipped", "", "0"),
+            ("workflow_dispatch", "recovery", "", "skipped", "", "1"),
+        ]
+        for event, mode, pending, outcome, lease_required, expected in cases:
+            with self.subTest(event=event, mode=mode, pending=pending,
+                              outcome=outcome, lease_required=lease_required):
+                output.write_text("")
+                env = dict(os.environ, EVENT=event, MODE=mode, PENDING=pending,
+                           LEASE_OUTCOME=outcome, LEASE_REQUIRED=lease_required,
+                           GITHUB_OUTPUT=str(output))
+                subprocess.run(["bash", str(gate)], env=env, check=True, capture_output=True)
+                self.assertEqual(output.read_text(), f"required={expected}\n")
 
     def test_existence_gate_prioritizes_trigger_and_preserves_exact_pending(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
@@ -3535,6 +3581,92 @@ class ExtractionCacheTest(unittest.TestCase):
             self.assertEqual((root / remote.EXTRACTION_CACHE / "k.txt").read_text(), "extracted")
             remote.share_extraction_cache(root, wt)  # idempotent: an existing link or folder is left alone
             self.assertTrue((wt / remote.EXTRACTION_CACHE).is_symlink())
+
+
+class RemoteRepairTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = pathlib.Path(self.temp.name)
+        self.ex = mock.Mock()
+        self.ex.root = self.root
+        self.ex.head.return_value = "c" * 40
+        self.submission, self.publication = [f"fr-{uuid.uuid4()}" for _ in range(2)]
+        self.package = "lp-" + "a" * 24
+        self.name = f"{self.package}-INITIAL_REVIEW-{SESSION_B}.json"
+        self.reference = f"{queue.RESULTS}/{self.name}"
+        self.review = result(self.package, "INITIAL_REVIEW", SESSION_B, [item(1, "b" * 64)])
+        self.review["protocolVersion"] = protocol.CURRENT_PROTOCOL_VERSION
+        self.blob = remote.pretty(self.review)
+        self.subpath = f"submissions/{self.submission}/result.json"
+        self.responses = {
+            self.submission: {"requestId": self.submission, "operation": "submit.result", "status": "OK",
+                              "sessionId": SESSION_B, "result": {"resultFile": self.name, "fence": 3,
+                              "reviewerSession": SESSION_B, "packageId": self.package, "phase": "INITIAL_REVIEW"},
+                              "files": [{"path": self.subpath, "sha256": remote.sha256(self.blob),
+                                         "bytes": len(self.blob)}]},
+            self.publication: {"requestId": self.publication, "operation": "publish.prepare", "status": "OK",
+                               "result": {"submissionRequestIds": [self.submission],
+                                          "changedFiles": [self.reference], "checks": [{"exitCode": 0}]}},
+        }
+        self.store = {self.subpath: self.blob, f"staged-names/{self.name}": self.submission.encode(),
+                      f"publications/{self.submission}": self.publication.encode()}
+        self.ex.store.read.side_effect = self.store.get
+        self.ex.stored_response.side_effect = self.responses.get
+        write_json(self.root / self.reference, self.review)
+
+    def verify_publication(self):
+        return remote.accepted_repair_review(self.ex, {"sessionId": SESSION_B}, self.submission)
+
+    def test_exact_fenced_review_on_main(self):
+        reference, review, binding = self.verify_publication()
+        self.assertEqual((reference, review), (self.reference, self.review))
+        self.assertEqual(binding["fence"], 3)
+        self.assertEqual(binding["publicationRequestId"], self.publication)
+
+    def test_staged_only_or_missing_main_result_refused(self):
+        key = f"publications/{self.submission}"
+        marker = self.store.pop(key)
+        with self.assertRaises(remote.Refusal):
+            self.verify_publication()
+        self.store[key] = marker
+        (self.root / self.reference).unlink()
+        with self.assertRaises(remote.Refusal):
+            self.verify_publication()
+
+    def test_tampered_result_and_absent_fence_refused(self):
+        self.store[self.subpath] = b"{}"
+        with self.assertRaisesRegex(remote.Refusal, "submissions/"):
+            self.verify_publication()
+        self.store[self.subpath] = self.blob
+        self.responses[self.submission]["result"].pop("fence")
+        with self.assertRaises(remote.Refusal):
+            self.verify_publication()
+
+    def test_wrong_reviewer_or_failed_publication_refused(self):
+        with self.assertRaises(remote.Refusal):
+            remote.accepted_repair_review(self.ex, {"sessionId": SESSION_A}, self.submission)
+        self.responses[self.publication]["result"]["checks"][0]["exitCode"] = 1
+        with self.assertRaises(remote.Refusal):
+            self.verify_publication()
+
+    def test_changed_main_result_refused(self):
+        write_json(self.root / self.reference, dict(self.review, notes="changed"))
+        with self.assertRaises(remote.Refusal):
+            self.verify_publication()
+
+    def test_prepare_diagnostics_do_not_approve(self):
+        from legalfactory import evidence_binding_repair as repair
+        ident = "qa-" + "a" * 64
+        proposal = {"propositionId": pid(1), "technicalDefects": ["MISSING"], "evidenceBlockers": []}
+        with mock.patch.object(remote, "repair_inputs", return_value={ident: ()}), \
+                mock.patch.object(repair, "prepare", return_value=proposal):
+            response, files = remote.op_repair_prepare(self.ex, {}, {"assessmentIds": [ident]})
+        self.assertFalse(response["semanticApproval"])
+        self.assertEqual(response["items"][0]["status"], "TECHNICAL_CANDIDATE")
+        self.assertEqual(json.loads(files["repair-proposals.json"]), {ident: proposal})
+        self.assertIn("repair.prepare", remote.READ_ONLY)
+        self.assertIn("repair.verify", remote.READ_ONLY)
 
 
 if __name__ == "__main__":
