@@ -1,0 +1,175 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-19T21:31:59Z",
+  "executorCommit": "435b0772d9c60d04eea84dd3fc3a19ad3b2718a0",
+  "requestCommit": "ead07f0ef74dae27cfbd5d3d5758cb4980b89ab4",
+  "runAttempt": "1",
+  "runId": "50542062434",
+  "startedAt": "2026-12-19T21:31:57Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39675,
+   "path": "responses/fr-9ed836cb-3bb5-4fde-99c2-42d9d80c0014/repair-proposals.json",
+   "sha256": "e6207b6d8d355d79ddce8bbb8f5108315c11ce5ed476d584be3fceb637f69e4c"
+  }
+ ],
+ "operation": "repair.prepare",
+ "requestId": "fr-9ed836cb-3bb5-4fde-99c2-42d9d80c0014",
+ "requestSha256": "0cd27c7b4deef1bc7c8dc1d010671acaca4563d8f4796817d5125fe1efa5f835",
+ "result": {
+  "baseCommit": "435b0772d9c60d04eea84dd3fc3a19ad3b2718a0",
+  "counts": {
+   "INVALID_ASSESSMENT": 0,
+   "NO_REPAIR_NEEDED": 0,
+   "REASSESSMENT_REQUIRED": 8,
+   "TECHNICAL_CANDIDATE": 0
+  },
+  "items": [
+   {
+    "assessmentId": "qa-0d54b44978034f965ffb3faf13a3bca38e7f18755499c85d441bac35636844bc",
+    "evidenceBlockers": [
+     "ORIGINAL_FINDING:ATOMICITY",
+     "ORIGINAL_FINDING:COVERAGE",
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY",
+     "UNRESOLVED_HISTORICAL_SOURCE_ASSOCIATION:flemish-environmental-enforcement-government-decree-2025-05-23",
+     "UNRESOLVED_HISTORICAL_SOURCE_ASSOCIATION:flemish-vlarel-2010",
+     "UNRESOLVED_HISTORICAL_SOURCE_ASSOCIATION:flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+     "UNRESOLVED_HISTORICAL_SOURCE_ASSOCIATION:pc124-cao-2022-05-12-basic-safety",
+     "UNRESOLVED_HISTORICAL_SOURCE_ASSOCIATION:pc124-cao-2023-09-14-basic-safety",
+     "UNRESOLVED_HISTORICAL_SOURCE_ASSOCIATION:royal-decree-2001-01-25",
+     "UNRESOLVED_HISTORICAL_SOURCE_ASSOCIATION:vat-royal-decrees-fisconet-collection-2026-02",
+     "UNRESOLVED_HISTORICAL_SOURCE_ASSOCIATION:wellbeing-at-work-code-2017"
+    ],
+    "proposalId": "ebr-df012dfad2f346250f366d93ebfa4716965075d15069fde8b1f4476b622390cc",
+    "propositionId": "lk-aa113577-43b4-4cc9-a6e4-66375cd1fa71",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": []
+   },
+   {
+    "assessmentId": "qa-2db8b3634d475a1ccca5049d882eb24ab6db85fac17e15b54fae3aad737ca8ff",
+    "evidenceBlockers": [
+     "ORIGINAL_FINDING:CURRENCY",
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY"
+    ],
+    "proposalId": "ebr-a838c6bff45efbf0b70a2a8952edc4d5d8496abf6c0b6ae2453beb8bdbb28aa1",
+    "propositionId": "lk-631d9121-aeec-4d2e-9507-653e896cea07",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:flemish-vlarel-2010"
+    ]
+   },
+   {
+    "assessmentId": "qa-3139ae01158df9337ef6b809b65c019db4ae9cb06ca8330971099eb42390a48e",
+    "evidenceBlockers": [
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY"
+    ],
+    "proposalId": "ebr-28243383528b8f21c92a2c4d7069173aeeb21295e127629182d72b84057d88ec",
+    "propositionId": "lk-2865ad83-b079-4dd2-a617-bdb2add1c791",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01"
+    ]
+   },
+   {
+    "assessmentId": "qa-3aaf3a4a752ce496603228e2345bdef6e4c18f8c51725c363ea378dfba68c52a",
+    "evidenceBlockers": [
+     "DECLARED_PASSAGE_BINDING_UNVERIFIED:p-79af082e491e321ae334be26",
+     "DECLARED_PASSAGE_BINDING_UNVERIFIED:p-8b1f74bf98c2b0089274eb18",
+     "DECLARED_PASSAGE_BINDING_UNVERIFIED:p-b91bdcdd744c87fab167c66b",
+     "HISTORICAL_PASSAGE_SOURCE_UNPROVEN:p-af73e24a693b5eb3329ab0d6",
+     "HISTORICAL_PASSAGE_SOURCE_UNPROVEN:p-cd571fe52d5c5f6d690638b7",
+     "HISTORICAL_PASSAGE_SOURCE_UNPROVEN:p-eb978c2e47064ac253163d52",
+     "HISTORICAL_PASSAGE_SOURCE_UNPROVEN:p-f37b8afe4cb32f7085145de3",
+     "INDEXED_PASSAGE_UNVERIFIED:p-00cdacee434c2922e4c704be",
+     "INDEXED_PASSAGE_UNVERIFIED:p-1cf2ce81a45f4a49fec5c687",
+     "INDEXED_PASSAGE_UNVERIFIED:p-2f6139dd790f359fa7d47cfd",
+     "INDEXED_PASSAGE_UNVERIFIED:p-77820d8495111190ac66684c",
+     "INDEXED_PASSAGE_UNVERIFIED:p-79af082e491e321ae334be26",
+     "INDEXED_PASSAGE_UNVERIFIED:p-8b1f74bf98c2b0089274eb18",
+     "INDEXED_PASSAGE_UNVERIFIED:p-b5e7ddc50b35dbafd2cd0254",
+     "INDEXED_PASSAGE_UNVERIFIED:p-b91bdcdd744c87fab167c66b",
+     "INDEXED_PASSAGE_UNVERIFIED:p-efcec649cbc9f88be2a4b7d7",
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY",
+     "UNRESOLVED_HISTORICAL_SOURCE_ASSOCIATION:walloon-site-coordination-rules-decree-2015-07-16-gazette"
+    ],
+    "proposalId": "ebr-6e12869944ed8339d1c0264b331fb5761fd630af5dcf357e9bceaec352824f58",
+    "propositionId": "lk-fb36561a-db60-4f6e-a37c-6223d45f0275",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:walloon-site-coordination-rules-decree-2015-07-16-fr"
+    ]
+   },
+   {
+    "assessmentId": "qa-3b89c9dbc7f46188fda38e34665241a28cd645a316024e774a371170a43390aa",
+    "evidenceBlockers": [
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY"
+    ],
+    "proposalId": "ebr-7db05a18bb26138732f5174f40fd5aa1e97e681dcde64f80cfe7cee280221586",
+    "propositionId": "lk-4c0f421c-4df3-4003-9b3a-5d9e3db40141",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01"
+    ]
+   },
+   {
+    "assessmentId": "qa-44f8819a3ea468ee0d795ab1d95e9f5480546c86b583e455206b5f9c2ebc29ac",
+    "evidenceBlockers": [
+     "DECLARED_PASSAGE_BINDING_UNVERIFIED:p-05ba3d8551e74c232a8fca81",
+     "DECLARED_PASSAGE_BINDING_UNVERIFIED:p-2cee66137e5ca52693218e00",
+     "DECLARED_PASSAGE_BINDING_UNVERIFIED:p-d4d2c8992ed4877d3f4f1a9e",
+     "INDEXED_PASSAGE_UNVERIFIED:p-05ba3d8551e74c232a8fca81",
+     "INDEXED_PASSAGE_UNVERIFIED:p-2cee66137e5ca52693218e00",
+     "INDEXED_PASSAGE_UNVERIFIED:p-58e9e31ab3e762f51eecb8ca",
+     "INDEXED_PASSAGE_UNVERIFIED:p-5ef93b51aef24a8d32fee4c0",
+     "INDEXED_PASSAGE_UNVERIFIED:p-8cce1d4eb68be70179bd92b9",
+     "INDEXED_PASSAGE_UNVERIFIED:p-97e3a0868546138bf82bb59a",
+     "INDEXED_PASSAGE_UNVERIFIED:p-a488fd8de5a954771c438391",
+     "INDEXED_PASSAGE_UNVERIFIED:p-b445673d9feb6118b40c9452",
+     "INDEXED_PASSAGE_UNVERIFIED:p-d4d2c8992ed4877d3f4f1a9e",
+     "NO_VERIFIED_PASSAGES",
+     "ORIGINAL_FINDING:AUTHORITY",
+     "ORIGINAL_FINDING:CONDITIONS",
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY",
+     "UNRESOLVED_HISTORICAL_SOURCE_ASSOCIATION:vat-royal-decrees-fisconet-collection-2026-02"
+    ],
+    "proposalId": "ebr-14534f713c68ac4b8da1f30cd616f973cf97b4d6be0edf7457571af08c2db4d8",
+    "propositionId": "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": []
+   },
+   {
+    "assessmentId": "qa-62e038db39178a0a02bf4f1edcaf546995b7f2985ab7f63c5b3caff66acd723b",
+    "evidenceBlockers": [
+     "ORIGINAL_FINDING:COVERAGE",
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY"
+    ],
+    "proposalId": "ebr-be86136725f303eb07d60ce705cee39d3edc4e17af9d01d0ace571b4ef04ce98",
+    "propositionId": "lk-7d67a560-96d0-4bf9-847d-2d2765587650",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:flemish-vlarel-2010"
+    ]
+   },
+   {
+    "assessmentId": "qa-be6cc20b13d61d577c10085778980dd4552a64193b4197de76dfae389250f560",
+    "evidenceBlockers": [
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY"
+    ],
+    "proposalId": "ebr-09879ae6e67041abb68ad5c447c9047ab0598cbb4c9d9a95f4e3e4a2c1ff60d3",
+    "propositionId": "lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01"
+    ]
+   }
+  ],
+  "requestedAssessments": 8,
+  "semanticApproval": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261219-p1-temporal",
+ "status": "OK"
+}
