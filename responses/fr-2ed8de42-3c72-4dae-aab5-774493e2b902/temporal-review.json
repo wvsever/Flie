@@ -1,0 +1,1849 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-30bc715227317b3c16099591d647e18d4bfb52ad0740413206418e6176e2a984",
+   "assessmentSha256": "30bc715227317b3c16099591d647e18d4bfb52ad0740413206418e6176e2a984",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "96e5d188a0bb33ed778c0359b73a3315c3ed8ba90f03d55e0df241cd5002cc54",
+    "atomicity": "c00a389aee70cad4183b51ac08767c6dd5cc5ead05662ab4d57951ba8fbdfb2d",
+    "contextCompleteness": "318a754e4400a92c15e997f5034fe8a08e0beb3e520b16fdc5f7c72eda269550",
+    "correctness": "913a0ce4222f7c43201929b9b2dc7275f298607283c5738532f06e87967cccd4",
+    "evidenceCompleteness": "252b1bc83de2d605649acab89d3b0a0569c4e12c3c0fa14db034cbba0a02d689",
+    "legalForce": "63643f581551ea0a803ac801e6165d128298bd8e2ed26661c97ed8c05eed1983",
+    "logicalCompleteness": "5ec9ec60f562a5047286b800561d7c22c0f56e28c20e82747e490d151a498372",
+    "productRelevance/cleaning": "1aaeaa23a4887515180915bb738048768b34c1d5515b284caefe91cc5c99376e",
+    "productRelevance/construction": "307e86c5ccdb79e302841d1c1c9239c61367f52ab3b91832b023608d21151285",
+    "productRelevance/employment-agencies": "8533f196e1daac8ac375130c64ebd877e85063389878829742de71fedd444fa0",
+    "productRelevance/logistics": "1aaeaa23a4887515180915bb738048768b34c1d5515b284caefe91cc5c99376e",
+    "productRelevance/maintenance": "1aaeaa23a4887515180915bb738048768b34c1d5515b284caefe91cc5c99376e",
+    "productRelevance/manufacturing": "1aaeaa23a4887515180915bb738048768b34c1d5515b284caefe91cc5c99376e",
+    "uniqueness": "b7f6b03dea3bee2bdf73153bb0f009690543846283d390f5a4452c294cab74ff"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Named occasional-worker sectors, not ordinary PC 124 employment; relevant only as context or for an eligible agency.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e3"
+     ],
+     "explanation": "Article 5bis paragraph 3 also requires the agency employer to declare the hospitality user's enterprise number and joint committee; the record's broader hourly declaration description does not fully delimit that scenario.",
+     "id": "f2",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4f015687f95a10ae0c43c9ab-INITIAL_REVIEW-chatgpt-20261217-agent20-social.json",
+   "originalResultSha256": "2b4333e34b7ada5ca838020085734a73e21b40549242713539b3be55edb943d0",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-9da2fa795c9dced0061bb348"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-05e73db9aed7743d13a7601d"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-64104650f21c35c487e74712"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-agent20-social",
+   "originalUnreadSources": [
+    "Post-31 March 2022 consolidated Dimona decree and relevant implementing changes; current RSZ instructions not independently verified.",
+    "Remaining full-context reading list not exhaustively examined; judgments confined to named archived articles."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-9da2fa795c9dced0061bb348"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-05e73db9aed7743d13a7601d"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-64104650f21c35c487e74712"
+    }
+   ],
+   "propositionDigest": "7c76acae8c04c0a1708c108ac5aa26a0723423a25c690f01e07452e70851655c",
+   "propositionId": "lk-1533ed81-cab7-43d6-82eb-049ba1443ba9",
+   "records": {
+    "lk-1533ed81-cab7-43d6-82eb-049ba1443ba9": {
+     "declaredLegalValidity": null,
+     "digest": "7c76acae8c04c0a1708c108ac5aa26a0723423a25c690f01e07452e70851655c",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-05e73db9aed7743d13a7601d",
+       "quote": "voor de gelegenheidswerknemers die hij tewerkstelt, per dag en tegelijkertijd met de gegevens opgesomd in artikel 4, de volgende gegevens mee :",
+       "sourceId": "dimona-royal-decree-2002",
+       "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-05e73db9aed7743d13a7601d",
+       "quote": "1� het tijdstip van het begin van de prestatie;",
+       "sourceId": "dimona-royal-decree-2002",
+       "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-05e73db9aed7743d13a7601d",
+       "quote": "2� ofwel het tijdstip van het begin van de prestatie in het geval van een dagblok.",
+       "sourceId": "dimona-royal-decree-2002",
+       "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-05e73db9aed7743d13a7601d",
+       "quote": "Een dagblok stemt overeen met prestaties van 6 uur en meer.",
+       "sourceId": "dimona-royal-decree-2002",
+       "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-05e73db9aed7743d13a7601d",
+       "quote": "dit artikel uitbreiden of beperken tot de gelegenheidswerknemers en hun werkgevers die ressorteren onder de door Hem gespecificeerde sectoren.",
+       "sourceId": "dimona-royal-decree-2002",
+       "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "dimona-royal-decree-2002": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32"
+   }
+  },
+  {
+   "assessmentId": "qa-3f6ce2854bc36fd55d25d6725b11b5b6968a076d23f1c06022acbf8de2a0f42f",
+   "assessmentSha256": "3f6ce2854bc36fd55d25d6725b11b5b6968a076d23f1c06022acbf8de2a0f42f",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "a8a5382fa3a7fc78ed099060803184a0fdb41baa1a257d22eaf0c10972219ed9",
+    "atomicity": "b3b78e3170413a63e873c9c16f7f3bfe9fc12dddec4439022b68fd19392f64c2",
+    "contextCompleteness": "3a8a0c5f189832721a76aca0cc7128cfa6184ca86203124a55d56f3d38d68c0c",
+    "correctness": "a7ff3b738617b237cb9d6ab7e880115be8a163a9580d5ce95cf004a6d1684157",
+    "evidenceCompleteness": "5ef3f2bff2aae04f78c45e93d799dd8f5f575653432671d5c408fd09ec55b88d",
+    "legalForce": "34df77115fa3b314743211ee43cf0cd5b44400a1837e1863f0e63874add4b1f1",
+    "logicalCompleteness": "9eda73f8e488aa472b6a25aa4c10323e3492f26311d7a0f2a8eb7a522f6ddbf1",
+    "productRelevance/cleaning": "c9ca2f003076aedb3ee526c101cc1c0da1746b327150dad2050b85abee716fab",
+    "productRelevance/construction": "f31101b34a74bcf8b19dce6afbc389a17f79a3393827ec80650bed52c21ffa71",
+    "productRelevance/employment-agencies": "b2c12d999f045bce124d1bb684646b0bf9429737faf1f0c31b0f16665b54f1e0",
+    "productRelevance/logistics": "8757b4607624de400013906f3f9660be31b7a8d359d3539891c68b6907d3ec14",
+    "productRelevance/maintenance": "37f44f248866fa827a800b1fd3fb6d3cef75e4a0fab582ddfb5147da33141ec4",
+    "productRelevance/manufacturing": "4dbde8ac9c95399637ee6a606612ab100906b41e52a0197305ac120e903d75a8",
+    "uniqueness": "8395f4ec7583c690e86d1467c60e16ea8d67c0c5e513ccc71ac139dc8e094482"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "EVIDENCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Actual scope depends on the article 3 categories and operative royal decrees; this enabling power alone does not establish an employer exemption.",
+     "id": "f1",
+     "missingSource": "Article 3 worker categories and applicable implementing royal decrees including sector-specific provisions; later amendment check",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Article 4 authorizes the King to change the application of article 3 provisions on proposal and advice and specifies voting when the National Labour Council substitutes for committees. It does not itself impose a task on a company.",
+     "id": "f2",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+   "originalResultSha256": "b98ca40e242eef446e511bddcfb50a32c6e72d82b3baefa807f5a15bea0366ea",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-f1b8c62efd02123abf4c32cf"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-0a57ed0212a3f3bb5ba3e222"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-dc7862084523992b76d447dc"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+   "originalUnreadSources": [
+    "Article 3 worker categories and applicable implementing royal decrees including sector-specific provisions; later amendment check"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-f1b8c62efd02123abf4c32cf"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-0a57ed0212a3f3bb5ba3e222"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-dc7862084523992b76d447dc"
+    }
+   ],
+   "propositionDigest": "400d2a3235cd257df4bc26d5203272c8c9d32b3ee4f3ab5b326d2c86eab452ab",
+   "propositionId": "lk-7f42eb38-afa4-4582-9a31-1f08e5d7b8e8",
+   "records": {
+    "lk-7f42eb38-afa4-4582-9a31-1f08e5d7b8e8": {
+     "declaredLegalValidity": null,
+     "digest": "400d2a3235cd257df4bc26d5203272c8c9d32b3ee4f3ab5b326d2c86eab452ab",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+       "quote": "De Koning kan op voorstel van de bevoegde paritaire comit",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+       "quote": "en na advies van de Nationale Arbeidsraad, de in artikel 3 genoemde bepalingen zo nodig onder door Hem te stellen voorwaarden, geheel of gedeeltelijk toepasselijk verklaren op de in dit artikel genoemde werknemers of niet toepasselijk verklaren op de werknemers die onder die bepaling vallen.",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+       "quote": "beraadslaagt en beslist hij alleen dan geldig wanneer ten minste de helft van de leden die de werkgevers vertegenwoordigen en de helft van de leden die de werknemers vertegenwoordigen aanwezig zijn.",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+       "quote": "Het voorstel moet bovendien worden genomen met eenparigheid van stemmen.",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+   }
+  },
+  {
+   "assessmentId": "qa-40fcbefe33abcea0e63dbd3cc32f9edc0818fcdc787a1259f9a824f6a620723f",
+   "assessmentSha256": "40fcbefe33abcea0e63dbd3cc32f9edc0818fcdc787a1259f9a824f6a620723f",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "legalForce": "c3328fe67574c04c24560bb73d14913f3e16be5a2306e65c18e2f930b83ffbea"
+   },
+   "originalAsOf": "2026-12-16",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8"
+     ],
+     "explanation": "2016 Constructiv CAO states commencement 2016-10-01; neither current art 19/20 coverage nor full binding history confirmed.",
+     "id": "f1",
+     "missingSource": "Authenticate binding decree and amendments; visually verify articles 19/20 in bilingual PDF and correct index locators.",
+     "path": "/limitations",
+     "proposedCorrection": "Verify applicable source and provision timeline independently, including statutory or CAO commencement and changes; preserve UNKNOWN until established.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "ATOMICITY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8"
+     ],
+     "explanation": "Article 19 concerns directives, report within six months, competence and internal rules; proxy rule in Article 20 §5 is different. Index mislabels heading Art 18; six-month deadline belongs in operative text rather than title only. Separate governance duties, proxy and reserved powers.",
+     "id": "f2",
+     "path": "/limitations",
+     "proposedCorrection": "Reconcile previous material findings and correct or classify as bounded historical/contextual material before independent final review.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-9c9f163f1292122b42173f75-INITIAL_REVIEW-chatgpt-lr7-temporal-scale-20261216.json",
+   "originalResultSha256": "4f824d6caee13e3e390fc220bfc6ac0892112a9c58f697da350e482d76ea5f12",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Targeted check of cited extracted passage and reviewed target context; not full authoritative visual or legal verification.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a62d7939690b0942b74c087a"
+    },
+    {
+     "note": "Targeted check of cited extracted passage and reviewed target context; not full authoritative visual or legal verification.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0bc241575d9fb22fe64f77c7"
+    },
+    {
+     "note": "Targeted check of cited extracted passage and reviewed target context; not full authoritative visual or legal verification.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-ae7f7f5f33cf77491354c470"
+    },
+    {
+     "note": "Targeted check of cited extracted passage and reviewed target context; not full authoritative visual or legal verification.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-4e760f84d31eee6fec111c8f"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7-temporal-scale-20261216",
+   "originalUnreadSources": [
+    "Authenticate binding decree and amendments; visually verify articles 19/20 in bilingual PDF and correct index locators."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-a62d7939690b0942b74c087a"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-0bc241575d9fb22fe64f77c7"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-ae7f7f5f33cf77491354c470"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-4e760f84d31eee6fec111c8f"
+    }
+   ],
+   "propositionDigest": "7239b705640475c56776769c6315a72ebd00e588915fcf0e9a037d5c08fd80fc",
+   "propositionId": "lk-6f01be40-3fd2-43b2-96db-1c0e479338fe",
+   "records": {
+    "lk-6f01be40-3fd2-43b2-96db-1c0e479338fe": {
+     "declaredLegalValidity": null,
+     "digest": "7239b705640475c56776769c6315a72ebd00e588915fcf0e9a037d5c08fd80fc",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-a62d7939690b0942b74c087a",
+       "quote": "§ 1. De raad van bestuur is belast met de uitvoering",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-a62d7939690b0942b74c087a",
+       "quote": "De raad van bestuur legt ten laatste zes maanden",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-a62d7939690b0942b74c087a",
+       "quote": "na het einde van het boekjaar een jaarverslag met",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-0bc241575d9fb22fe64f77c7",
+       "quote": "§ 2. De raad van bestuur is bevoegd voor het",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-0bc241575d9fb22fe64f77c7",
+       "quote": "met uitzondering van deze die uitdrukkelijk",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-ae7f7f5f33cf77491354c470",
+       "quote": "§ 4. De raad van bestuur maakt een huishoudelijk",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e7",
+       "passageId": "p-4e760f84d31eee6fec111c8f",
+       "quote": "§ 5. Elke bestuurder mag zich voor een vergadering",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e8",
+       "passageId": "p-4e760f84d31eee6fec111c8f",
+       "quote": "per post of elektronisch gegeven worden.",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+   }
+  },
+  {
+   "assessmentId": "qa-8c31783880e79906f4412d71142d01dfce9852d80226e9b3616bb4a3f602348a",
+   "assessmentSha256": "8c31783880e79906f4412d71142d01dfce9852d80226e9b3616bb4a3f602348a",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "8f446b07a0e36b3a3d017ecbe23ea2e14cb4ecb5a0f0a062778362231d98729a",
+    "atomicity": "c50dd04506aa032f1b49c24c57916d1f9005bd52e7b10e811643cd9e44819d51",
+    "contextCompleteness": "a549bfc424a8765a8b14ff126150d0e6f93ab56f772cd20f58f2b67d6e5c0e8c",
+    "correctness": "0cd952da6daa29f38f8b00c293555314b631f8171f1f71910b067ca1a2d5be48",
+    "evidenceCompleteness": "dd47179ecb9eebcdbc5d5066a354d04c20189eb04aabba89953d9b0ef83c3de3",
+    "legalForce": "dbe81012bd58a3fdd6e0799b667d22f566b7f9ed9d0100ab578cf7bd2b96887e",
+    "logicalCompleteness": "201f896c012aa7e77caaa7e612834764029044b3d92125f79b31a6fb0e4dd106",
+    "productRelevance/cleaning": "a376497490ae4b7bd1665c7115f24e2a5e5c907c710b1317f92ece1feba55510",
+    "productRelevance/construction": "a376497490ae4b7bd1665c7115f24e2a5e5c907c710b1317f92ece1feba55510",
+    "productRelevance/employment-agencies": "a376497490ae4b7bd1665c7115f24e2a5e5c907c710b1317f92ece1feba55510",
+    "productRelevance/logistics": "a376497490ae4b7bd1665c7115f24e2a5e5c907c710b1317f92ece1feba55510",
+    "productRelevance/maintenance": "a376497490ae4b7bd1665c7115f24e2a5e5c907c710b1317f92ece1feba55510",
+    "productRelevance/manufacturing": "a376497490ae4b7bd1665c7115f24e2a5e5c907c710b1317f92ece1feba55510",
+    "uniqueness": "dec3235e82e57ac75bf897984b993739ab4784bece537aad535fff8e0170d6ef"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "Government reporting procedure, not an administrative obligation of a construction employer.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4f015687f95a10ae0c43c9ab-INITIAL_REVIEW-chatgpt-20261217-agent20-social.json",
+   "originalResultSha256": "2b4333e34b7ada5ca838020085734a73e21b40549242713539b3be55edb943d0",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-36cadf589131f2f9fab1d2ae"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-416033577be867e70ff52c00"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-df488782640fee1bf1dbb84f"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-agent20-social",
+   "originalUnreadSources": [
+    "Post-31 March 2022 consolidated Dimona decree and relevant implementing changes; current RSZ instructions not independently verified.",
+    "Remaining full-context reading list not exhaustively examined; judgments confined to named archived articles."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-36cadf589131f2f9fab1d2ae"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-416033577be867e70ff52c00"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-df488782640fee1bf1dbb84f"
+    }
+   ],
+   "propositionDigest": "b6460d05841ba632a074df75e8cff035a6b592e4a1f9445977e5439b835819fd",
+   "propositionId": "lk-31d17ac8-f21a-472d-bb0b-6c8bdc745701",
+   "records": {
+    "lk-31d17ac8-f21a-472d-bb0b-6c8bdc745701": {
+     "declaredLegalValidity": null,
+     "digest": "b6460d05841ba632a074df75e8cff035a6b592e4a1f9445977e5439b835819fd",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-416033577be867e70ff52c00",
+       "quote": "Tegen uiterlijk 15 oktober 2007 bezorgt de Rijksdienst voor Sociale Zekerheid aan de Minister van Sociale Zaken, aan de Minister van Werk alsook aan de Nationale Arbeidsraad een evaluatieverslag over dit stelsel van DIMONA voor gelegenheidswerknemers.",
+       "sourceId": "dimona-royal-decree-2002",
+       "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-416033577be867e70ff52c00",
+       "quote": "Tegen uiterlijk 1 maart 2009 bezorgt de Rijksdienst voor Sociale Zekerheid",
+       "sourceId": "dimona-royal-decree-2002",
+       "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "dimona-royal-decree-2002": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32"
+   }
+  },
+  {
+   "assessmentId": "qa-94111e01494b340495aec1d0f0b06966d3d1d971990105a25f5de90d11bf9777",
+   "assessmentSha256": "94111e01494b340495aec1d0f0b06966d3d1d971990105a25f5de90d11bf9777",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "legalForce": "8be1a52eb13dad60fa681981f4515c32f6f7a04493e6301b037fe350ab778913"
+   },
+   "originalAsOf": "2026-12-16",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "explanation": "2016 Constructiv CAO stated commencement 2016-10-01; 2026 amendment adds a separate benefit, not demonstrated repeal of Article 4 §3/11. Newly acquired binding decree requires verification.",
+     "id": "f1",
+     "missingSource": "Authenticate 2017 binding decree and subsequent amendment/binding history; implementing decision under coordinated holiday laws art 65 §2 and rates.",
+     "path": "/limitations",
+     "proposedCorrection": "Independently verify and bind applicable source/provision interval; retain UNKNOWN until complete.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "explanation": "Distinguish fund statutory financing mechanism from current employer rate; cross-reference does not establish current contribution amount or exemption.",
+     "id": "f2",
+     "path": "/limitations",
+     "proposedCorrection": "Reconcile with prior independent findings before any correction and final review.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-76d2530ffdcbd55586a18312-INITIAL_REVIEW-chatgpt-lr7-temporal-20261216.json",
+   "originalResultSha256": "5bcec8199f1c61a165c48a01c4b51ade6c015ee4ccb1636dcf9d3acd6d935671",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Archived cited passage inspected for targeted temporal check; no complete contextual approval.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b748051207962f862a5d7edf"
+    },
+    {
+     "note": "Archived cited passage inspected for targeted temporal check; no complete contextual approval.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-07bbb4237d6e59c0e094eba1"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7-temporal-20261216",
+   "originalUnreadSources": [
+    "Authenticate 2017 binding decree and subsequent amendment/binding history; implementing decision under coordinated holiday laws art 65 §2 and rates."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-b748051207962f862a5d7edf"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-07bbb4237d6e59c0e094eba1"
+    }
+   ],
+   "propositionDigest": "8c2cf63d7a2011001206c17bdcd14e80da1af8589d1874d863d463432a179a9d",
+   "propositionId": "lk-aba498d3-c549-4a5c-9fc8-56987418936c",
+   "records": {
+    "lk-aba498d3-c549-4a5c-9fc8-56987418936c": {
+     "declaredLegalValidity": null,
+     "digest": "8c2cf63d7a2011001206c17bdcd14e80da1af8589d1874d863d463432a179a9d",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-b748051207962f862a5d7edf",
+       "quote": "Artikel 11. De tegemoetkoming van Building your",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-b748051207962f862a5d7edf",
+       "quote": "Benefits, beoogd bij artikel 4 § 3, 3°, gebeurt",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-b748051207962f862a5d7edf",
+       "quote": "conform de wettelijke bepalingen ter zake.",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-07bbb4237d6e59c0e094eba1",
+       "quote": "3° een deel van het wettelijk vakantiegeld, zoals",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-07bbb4237d6e59c0e094eba1",
+       "quote": "bepaald in artikel 65, § 2 van het koninklijk",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+   }
+  },
+  {
+   "assessmentId": "qa-9c9b7a569d94ba4f1eedf1e6ee18e01f087056ab8ba8227e3f8283f02543699a",
+   "assessmentSha256": "9c9b7a569d94ba4f1eedf1e6ee18e01f087056ab8ba8227e3f8283f02543699a",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "406d30391bb65e4e46824c945aabe4a469f0d3590e039d105f0878799217b6bd",
+    "atomicity": "4c137e36a1c773f4b7f33f4c3bc619818ecc4c16b6bffd641913aaa74fd01058",
+    "contextCompleteness": "c81492f527336d48cc428ffef4c3f997b14c6af5c4d0e9dccd34eeb0e9e15fbb",
+    "correctness": "3ad6d1595f2ba1efb2fce2f638c4fea5a03f27a61fcd1c5b5f4feea58f52ec5c",
+    "evidenceCompleteness": "3b91f669b74be25b0260b10f14263aa4d129a4830a6db3abc736b1df4b9f89cf",
+    "legalForce": "ae51cf9004e6ddbcf5ea5e851758a59067ca7d177e0a978f5ca4fa23b42b278e",
+    "logicalCompleteness": "c81492f527336d48cc428ffef4c3f997b14c6af5c4d0e9dccd34eeb0e9e15fbb",
+    "productRelevance/cleaning": "4f7f8c2826108dda933ab78144e609c93ad1583bf4f0d5de84f35f781601f123",
+    "productRelevance/construction": "0b0faa2de44e54f8f33bf4b0fbab7d4b4234b399023d183fcd9d886e1e33459e",
+    "productRelevance/employment-agencies": "3c7dea13732cdc76f86483c88389aa1c004327f07402bee6ace20c08f322a6c4",
+    "productRelevance/logistics": "0d26589dacfa7125dd1b4ab3d1e3b756893c218a02d0bc2e6ee7c9a3ed7692b3",
+    "productRelevance/maintenance": "f7752cea5187b8b9a6f354ba513b21e1f76c38f17376329ad910f83156b5a6bf",
+    "productRelevance/manufacturing": "a9bec5a33e333906906ef4d763f243a1fb79f42e3b0da1d8af3e19c60988fc6c",
+    "uniqueness": "85ae21947a2276777cc9be9ab885af7552430e0e0c94a9bb105a967f577b66bb"
+   },
+   "originalAsOf": "2026-12-18",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "explanation": "Art. 7.12(1) also includes entitlements and receipt by guardian, distinguishes lawful payment from prohibited receipt, and reserves Arts. 7.13-7.14; scope of payer in no-derogation case is not established.",
+     "id": "f1",
+     "path": "/conditions/0",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "EXCEPTIONS",
+     "evidenceIds": [
+      "e6"
+     ],
+     "explanation": "Art. 7.13(3) expressly reserves the 30 April 1958 law and empowers the King to determine guardian withdrawals only in the child's interest. No automatic guardian entitlement or unrestricted withdrawal.",
+     "id": "f2",
+     "missingSource": "30 April 1958 law and applicable implementing instruments",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e3",
+      "e5"
+     ],
+     "explanation": "Original archived consolidation is dated 1 June 2026; no complete post-consolidation chain established.",
+     "id": "f3",
+     "missingSource": "Complete official amendment, repeal and implementing-instrument chain after the 1 June 2026 consolidation; 1992 amending Act and commencement history. Article 7.15 new light-work regime independently checked in Justel and FPS guidance; authentic implementing RD of 19 April 2026 NUMAC 2026201020 not retrieved from official endpoint.",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "ATOMICITY",
+     "evidenceIds": [
+      "e3",
+      "e5",
+      "e6"
+     ],
+     "explanation": "Deposit method, payment timing and withdrawal restriction have different operational effects.",
+     "id": "f4",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-bdd9cdf297d211a8b876e6f5-INITIAL_REVIEW-chatgpt-lr7c-p0p1-20261217-2317.json",
+   "originalResultSha256": "cb15c9db6cc522992254881436a650c21fd329c747cdb48e50fbfc37928a3ad4",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "labour-act-1971",
+     "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-7b7b4e6eb61a3da721b2ce49"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-3263da25f47b8d74d8508dc5"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-abb8772fdeca0eb1eabd55b5"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-9ff48c2827cfa21a54d20e86"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-9f7469cc6cb38d950e3de93f"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0e1bab590e7724cb8fa67aa9"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-p0p1-20261217-2317",
+   "originalUnreadSources": [
+    "Complete official amendment, repeal and implementing-instrument chain after the 1 June 2026 consolidation; 1992 amending Act and commencement history. Article 7.15 new light-work regime independently checked in Justel and FPS guidance; authentic implementing RD of 19 April 2026 NUMAC 2026201020 not retrieved from official endpoint.",
+    "Complete archived application of the 12 April 1965 wage-protection Act and 30 April 1958 minors' savings Act; current royal rules, if any, for withdrawals and guardian capacity.",
+    "Corpus-wide semantic duplicate and overlap comparison."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "1d06fc01a67b88b4da224075ad0a0cee8a3f43444781dc20907334565c5deddf",
+   "propositionId": "lk-5eb18683-842c-4bc0-a9fe-06a311b0a502",
+   "records": {
+    "lk-5eb18683-842c-4bc0-a9fe-06a311b0a502": {
+     "declaredLegalValidity": null,
+     "digest": "1d06fc01a67b88b4da224075ad0a0cee8a3f43444781dc20907334565c5deddf",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-7b7b4e6eb61a3da721b2ce49",
+       "quote": "Met loon wordt gelijkgesteld :",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-7b7b4e6eb61a3da721b2ce49",
+       "quote": "de wet van 12 april 1965 betreffende de bescherming van het loon der werknemers van overeenkomstige toepassing op het in 1 bedoelde loon van het kind.",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-3263da25f47b8d74d8508dc5",
+       "quote": "moet door de bij artikel 7.6 bedoelde aanvrager van de individuele afwijking, gestort worden op een ge",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-3263da25f47b8d74d8508dc5",
+       "quote": "Elke andere betalingswijze is nietig.",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-3263da25f47b8d74d8508dc5",
+       "quote": "Dit loon moet uiterlijk uitbetaald worden op de vierde werkdag van de maand volgend op de maand waarin de werkzaamheid door het kind werd uitgevoerd.",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-3263da25f47b8d74d8508dc5",
+       "quote": "mag niet worden beschikt door een ander persoon dan de titularis.",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+   }
+  },
+  {
+   "assessmentId": "qa-a7d59e26a823aa7021794ec457023e5515a5b66db65af0b640f2f07614f5d796",
+   "assessmentSha256": "a7d59e26a823aa7021794ec457023e5515a5b66db65af0b640f2f07614f5d796",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "625df94ad5b61d74c54259add60b3830b4011a856145ec66c8bcbbe985bdcd41",
+    "atomicity": "a1dd1bd219805f5dedb1a7f5d0c597e78fe7c92f04dfc967708952fe34ebf502",
+    "contextCompleteness": "5bee1fc387cf071610b7e41c1cf3eb6e261701f567e52a942aae8f9a8898ac16",
+    "correctness": "ca1e0e79e4934e31a00824934ec6c22e4685284341293bcdbf6729e6f071c9b7",
+    "evidenceCompleteness": "0dde0c74c58556fa2f95fb0d7c999438fe7211366b48ed024f2e0779adbc387d",
+    "legalForce": "7244a641b17966aa313316d537ddd35cf5ede96845c88b33b0dfa3ffacaf21e3",
+    "logicalCompleteness": "5da2307c29498c0e314e2c17916d8c80c715fa56752c2157503ee5c3cc5ee420",
+    "productRelevance/cleaning": "9d02840a04709e1c5e3ada862d581e51b8729ed1873c2ecbc27e4922f7a50108",
+    "productRelevance/construction": "8f7427f808b4b19ca9089dc4f591b2b704c6de64a61c714692122fbb9c458756",
+    "productRelevance/employment-agencies": "9d4fd3b06f2e64b256aa6ccdd2c3e97e74ff9fef47f1654992a3dcdf1dd17320",
+    "productRelevance/logistics": "06643f6be34d53949ae61531544a135b30344acfbbcd795bd9eb4474d2c3dc47",
+    "productRelevance/maintenance": "3deb05ebf43c6043b41672fd385846e1db419fb7d33363429ea3f21d1c9b662a",
+    "productRelevance/manufacturing": "5fb7c35ad378b3a4823ca2575f36985a0348c4ed8e729f267669ee0090f0d953",
+    "uniqueness": "cccff670061984167a8ebd819969345bb1a02cccd9b0b9e75a99f5cfc4397087"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "The archived article removes parent committee approval for agreements in the subcommittees established by article 1; it does not establish applicability to a particular employer or general binding force. Relevant to sectoral classification, not a company approval task.",
+     "id": "f1",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Scope distinction: The specified metal-related joint subcommittees. The archived article removes parent committee approval for agreements in the subcommittees established by article 1; it does not establish applicability to a particular employer or general binding force. Relevant to sectoral classification, not a company approval task.",
+     "id": "f2",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+   "originalResultSha256": "75fdb03b3e01e4e647b5ebcaddd247517eb226bb1275034e8872e025edd57706",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-6ed01121a9eb340ab3b83468"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-246b381e39651e662f3c8490"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-5e291e932b6dd5fbb5179260"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+   "originalUnreadSources": [
+    "Current article 1 scope, post-2012 amendments and Collective Agreements Act binding-force provisions"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-6ed01121a9eb340ab3b83468"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-246b381e39651e662f3c8490"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-5e291e932b6dd5fbb5179260"
+    }
+   ],
+   "propositionDigest": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+   "propositionId": "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+   "records": {
+    "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4": {
+     "declaredLegalValidity": null,
+     "digest": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-246b381e39651e662f3c8490",
+       "quote": "De collectieve arbeidsovereenkomsten, gesloten in de bij artikel 1 opgerichte paritaire subcomit",
+       "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+       "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-246b381e39651e662f3c8490",
+       "quote": "moeten door het Paritair Comit",
+       "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+       "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-246b381e39651e662f3c8490",
+       "quote": "voor de sectors die aan de metaal-, machine- en elektrische bouw verwant zijn, niet worden goedgekeurd.",
+       "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+       "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "joint-subcommittees-royal-decree-1985-03-13": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+   }
+  },
+  {
+   "assessmentId": "qa-d4988465060d93d7f206eb0fb8c02d4457bd4616e9653a448928ec5f9d00b6fa",
+   "assessmentSha256": "d4988465060d93d7f206eb0fb8c02d4457bd4616e9653a448928ec5f9d00b6fa",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "legalForce": "f25a77455b5c7cd448b3069980f3752bc3e9227d289874e8ec7318d1db7d2321"
+   },
+   "originalAsOf": "2026-12-16",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "explanation": "2016 Constructiv statutes stated commencement 2016-10-01; current applicability of art 41 still requires full binding and amendment history.",
+     "id": "f1",
+     "missingSource": "2017 binding decree and current 2016 statute amendment chain including 2026.",
+     "path": "/limitations",
+     "proposedCorrection": "Verify applicable source and provision timeline independently, including statutory or CAO commencement and changes; preserve UNKNOWN until established.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "SCOPE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "explanation": "Art 41 only applies in case of voluntary dissolution; it does not evidence dissolution now. Move the trigger into conditions if retained. Appointing liquidators, defining powers and distributing residual assets are fund governance acts, not contractor duties.",
+     "id": "f2",
+     "path": "/limitations",
+     "proposedCorrection": "Reconcile previous material findings and correct or classify as bounded historical/contextual material before independent final review.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-9c9f163f1292122b42173f75-INITIAL_REVIEW-chatgpt-lr7-temporal-scale-20261216.json",
+   "originalResultSha256": "4f824d6caee13e3e390fc220bfc6ac0892112a9c58f697da350e482d76ea5f12",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Targeted check of cited extracted passage and reviewed target context; not full authoritative visual or legal verification.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-9c0921929a886304fea38237"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7-temporal-scale-20261216",
+   "originalUnreadSources": [
+    "2017 binding decree and current 2016 statute amendment chain including 2026."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-9c0921929a886304fea38237"
+    }
+   ],
+   "propositionDigest": "587990fca1cb71d29499851fcdb69390ef474240cf00e5effc8bacd94117bd5d",
+   "propositionId": "lk-36f92498-94d3-444c-9f92-1e626db6be3a",
+   "records": {
+    "lk-36f92498-94d3-444c-9f92-1e626db6be3a": {
+     "declaredLegalValidity": null,
+     "digest": "587990fca1cb71d29499851fcdb69390ef474240cf00e5effc8bacd94117bd5d",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-9c0921929a886304fea38237",
+       "quote": "Artikel 41. In geval van vrijwillige ontbinding van",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-9c0921929a886304fea38237",
+       "quote": "Constructiv, stelt het Paritair Comité vereffenaars",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-9c0921929a886304fea38237",
+       "quote": "Deze bestemming zal zo nauw mogelijk aansluiten",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+   }
+  },
+  {
+   "assessmentId": "qa-d9cd008533b4fcd2baeba952cb0d733baa509cebb48e3f88bad59b73ba2221d9",
+   "assessmentSha256": "d9cd008533b4fcd2baeba952cb0d733baa509cebb48e3f88bad59b73ba2221d9",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "legalForce": "d1c226a026a535364266f2325973ed04f9151db1a3702eb37959f28e6acd2da6"
+   },
+   "originalAsOf": "2026-12-16",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "explanation": "2016 Constructiv CAO states 2016-10-01 commencement, indefinite duration; a 2017 binding decree is now archived but not authenticated here. Annex identifies earlier agreements; dates of listed schemes do not establish active benefit entitlement.",
+     "id": "f1",
+     "missingSource": "Read 2017 binding decree, art 3 redirection, referenced agreements 95393/95394 and amendment chain; authenticate 2026 amendments.",
+     "path": "/limitations",
+     "proposedCorrection": "Verify applicable source and provision timeline independently, including statutory or CAO commencement and changes; preserve UNKNOWN until established.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "AUTHORITY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "explanation": "Annex 1 is an inventory of earlier training-fund references, not a normative statement of present training premiums. Preserve the cross-reference redirection and source context, avoid claiming a current employer benefit.",
+     "id": "f2",
+     "path": "/limitations",
+     "proposedCorrection": "Reconcile previous material findings and correct or classify as bounded historical/contextual material before independent final review.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-9c9f163f1292122b42173f75-INITIAL_REVIEW-chatgpt-lr7-temporal-scale-20261216.json",
+   "originalResultSha256": "4f824d6caee13e3e390fc220bfc6ac0892112a9c58f697da350e482d76ea5f12",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Targeted check of cited extracted passage and reviewed target context; not full authoritative visual or legal verification.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-bf3a333f478ab3e670d1f455"
+    },
+    {
+     "note": "Targeted check of cited extracted passage and reviewed target context; not full authoritative visual or legal verification.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-d7fce8fa962995d157d515b6"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7-temporal-scale-20261216",
+   "originalUnreadSources": [
+    "Read 2017 binding decree, art 3 redirection, referenced agreements 95393/95394 and amendment chain; authenticate 2026 amendments."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-bf3a333f478ab3e670d1f455"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-d7fce8fa962995d157d515b6"
+    }
+   ],
+   "propositionDigest": "2c1815f1953ad79d3bdc0099d96bdcd76e9eca99ebc5690f7b9ce713092dd08e",
+   "propositionId": "lk-2f15a43f-0660-4662-bfea-4ee397ed377e",
+   "records": {
+    "lk-2f15a43f-0660-4662-bfea-4ee397ed377e": {
+     "declaredLegalValidity": null,
+     "digest": "2c1815f1953ad79d3bdc0099d96bdcd76e9eca99ebc5690f7b9ce713092dd08e",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-bf3a333f478ab3e670d1f455",
+       "quote": "Artikel 1. De collectieve arbeidsovereenkomsten",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-d7fce8fa962995d157d515b6",
+       "quote": "20 cao van 25 juni 2009 betreffende de organisatie",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-d7fce8fa962995d157d515b6",
+       "quote": "95393/CO/124, koninklijk besluit van 19 mei",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-d7fce8fa962995d157d515b6",
+       "quote": "30 cao van 25 juni 2009 betreffende de toekenning",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-d7fce8fa962995d157d515b6",
+       "quote": "van een opleidingspremie (registratienummer:",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+   }
+  },
+  {
+   "assessmentId": "qa-fcc61df4257702c2659730027774012370e61ed8aab3539e38126b16d1a42b41",
+   "assessmentSha256": "fcc61df4257702c2659730027774012370e61ed8aab3539e38126b16d1a42b41",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "e89aaa962a007b075eb4bb6e0ed2e74b5d66f566d32abe42434fc4aad206b1c2",
+    "atomicity": "7fa08ffa7c65b9c9907b07401cbb04c8186897a71db5a5faac633b1c32ab99e4",
+    "contextCompleteness": "ec32d3cfc902d77481c81431bab87add0db60161b5832a80e8a86aa1df2f40cb",
+    "correctness": "ab7a8b5298cbaf83f3a79578c01c1f4be40f64e5d9af0fb903e31da7bdea13a4",
+    "evidenceCompleteness": "8ebeed3855dd3847b77d3da8ff25905127ecbf32bdef126f95dae961d538053c",
+    "legalForce": "fc5d7667d5f836eddd5df3c6b2fba865368113262fae4a8a22423e1e674a8478",
+    "logicalCompleteness": "4bb731da49913ffc2beddebd835bcf5be15a6f5872be132c3fcdc65437b291e0",
+    "productRelevance/cleaning": "7579c9b296c4f7e3df36c2c1801218be01852d0bc6084a7a5268ab6f51a02a86",
+    "productRelevance/construction": "4a390663aeed766e69c99e314e675e8b19ce2d7213934802b7dbd2a4988fe253",
+    "productRelevance/employment-agencies": "b5b782932aef8ae711a2568c92a3cc737ee3ca0f30593ce6d24aca79abe362d5",
+    "productRelevance/logistics": "b8d5d7e45ae2989fa84709693c4e1be42d0cbdee7ba3606e2a70eaff4f0caf00",
+    "productRelevance/maintenance": "427e45fd4db63f07430751a161de9f2cd7f2714e8e01e86f6bc0e4cda0b86084",
+    "productRelevance/manufacturing": "77d4fd6cb342736e7b3c233ce622c2610753087fc75f333b3b2800fc23cada49",
+    "uniqueness": "5a6db1daa2203d37958d6dce190170f3c941ab6790cd7ab2c7f6e86b1b3e108f"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "EVIDENCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "The precise age threshold and its implementing rules are external to this article.",
+     "id": "f1",
+     "missingSource": "Act of 24 February 1978 article 6 and implementing age rules; post-archive amendment check",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "The archived article bars the paid-sportsperson contract below the cross-referenced age threshold; it does not prescribe a minimum age for construction work.",
+     "id": "f2",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+   "originalResultSha256": "b98ca40e242eef446e511bddcfb50a32c6e72d82b3baefa807f5a15bea0366ea",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-c41018141022578d322ead46"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-436105e921b38c5a30d79880"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-c7f7c64dcd1660ca97aed747"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+   "originalUnreadSources": [
+    "Act of 24 February 1978 article 6 and implementing age rules; post-archive amendment check"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-c41018141022578d322ead46"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-436105e921b38c5a30d79880"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-c7f7c64dcd1660ca97aed747"
+    }
+   ],
+   "propositionDigest": "544fa5eca3cd3d07784bec5b08ebfad3bc7631c9def708c5cd9762fd05f7c980",
+   "propositionId": "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b",
+   "records": {
+    "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b": {
+     "declaredLegalValidity": null,
+     "digest": "544fa5eca3cd3d07784bec5b08ebfad3bc7631c9def708c5cd9762fd05f7c980",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-436105e921b38c5a30d79880",
+       "quote": "mogen niet worden tewerkgesteld krachtens een arbeidsovereenkomst voor betaalde sportbeoefenaars.",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+   }
+  }
+ ],
+ "baseCommit": "d5320d882814bfe03a279066ea58cdd742edb417",
+ "manifestSha256": "e1b1c8a42ea0b42e27d4af16914382527cd7c8568ac2114177dcb2f814a3566e",
+ "packageId": "lp-4639292e165afda8763764cc",
+ "passages": {
+  "p-05e73db9aed7743d13a7601d": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/dimona-royal-decree-2002.jsonl",
+   "indexedRowSha256": "c6ba044628f1a2a29ec5474b475a7c4eaf949430ee5254c27ab98961957e4372",
+   "metadataConsistent": true,
+   "passageId": "p-05e73db9aed7743d13a7601d",
+   "sourceId": "dimona-royal-decree-2002",
+   "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-07bbb4237d6e59c0e094eba1": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "eef5bc1677913439c592d7cc3731f8cded162116aa1347fc7d2d01f322a25df7",
+   "metadataConsistent": true,
+   "passageId": "p-07bbb4237d6e59c0e094eba1",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-0a57ed0212a3f3bb5ba3e222": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "b7bcf3ecab1e3653d84420be25fe92ee9412e14348e673bd8564d2ead5420d1c",
+   "metadataConsistent": true,
+   "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-0bc241575d9fb22fe64f77c7": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "036c4e56667d9a2aa5dbfca8f8e7561fb4fe8971008826dd80e9ff40593d2014",
+   "metadataConsistent": true,
+   "passageId": "p-0bc241575d9fb22fe64f77c7",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-0e1bab590e7724cb8fa67aa9": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "c8fd43c15a11e121eaa23bfe24dcbc3e0ffb3bd84a8fe3dd95f80211221b6da5",
+   "metadataConsistent": true,
+   "passageId": "p-0e1bab590e7724cb8fa67aa9",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-1c1aa5f9cdfd7bbb7db4ce61": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "ff60d6e189ad42b7e35557ce83293266d2cf9c708f9a8cb64f345a3fe1f554f7",
+   "metadataConsistent": true,
+   "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-246b381e39651e662f3c8490": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/joint-subcommittees-royal-decree-1985-03-13.jsonl",
+   "indexedRowSha256": "b2fca7eb83c23d1b58631fb2008a27455545f85bb0ca2b102f2dcfe8309e6b7d",
+   "metadataConsistent": true,
+   "passageId": "p-246b381e39651e662f3c8490",
+   "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+   "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-3263da25f47b8d74d8508dc5": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "3cab6c2dc6908e9c343fc42eec08b09ddb235faa2bb6361a086670eb23654ca1",
+   "metadataConsistent": true,
+   "passageId": "p-3263da25f47b8d74d8508dc5",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-36cadf589131f2f9fab1d2ae": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/dimona-royal-decree-2002.jsonl",
+   "indexedRowSha256": "eb415461722150de8deac178888dec5f95e0553c694d637684109724194472da",
+   "metadataConsistent": true,
+   "passageId": "p-36cadf589131f2f9fab1d2ae",
+   "sourceId": "dimona-royal-decree-2002",
+   "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-416033577be867e70ff52c00": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/dimona-royal-decree-2002.jsonl",
+   "indexedRowSha256": "7a889289c1e4553a565c7da35886c25a5de5ab8f4988724acff23ed8b654cd14",
+   "metadataConsistent": true,
+   "passageId": "p-416033577be867e70ff52c00",
+   "sourceId": "dimona-royal-decree-2002",
+   "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-436105e921b38c5a30d79880": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "f18f2ecc203e2d484e016a8b0ab403d0fe01d31058dfadc3563461b85b76c7e0",
+   "metadataConsistent": true,
+   "passageId": "p-436105e921b38c5a30d79880",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-4e760f84d31eee6fec111c8f": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "2dba472edba03c28ee5d170442de2c654562ce453adc6ebce0b7e76dafe96d82",
+   "metadataConsistent": true,
+   "passageId": "p-4e760f84d31eee6fec111c8f",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-5e291e932b6dd5fbb5179260": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/joint-subcommittees-royal-decree-1985-03-13.jsonl",
+   "indexedRowSha256": "afcc77b2bad5f090f11a3ebf15cf1327a4c0b8737af6428e669023f5d4134621",
+   "metadataConsistent": true,
+   "passageId": "p-5e291e932b6dd5fbb5179260",
+   "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+   "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-64104650f21c35c487e74712": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/dimona-royal-decree-2002.jsonl",
+   "indexedRowSha256": "2ebd989376520192eba83431372756b73a2e86a570d303bd703cfb920349c8d8",
+   "metadataConsistent": true,
+   "passageId": "p-64104650f21c35c487e74712",
+   "sourceId": "dimona-royal-decree-2002",
+   "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-6ed01121a9eb340ab3b83468": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/joint-subcommittees-royal-decree-1985-03-13.jsonl",
+   "indexedRowSha256": "10312abfa666887e232878ea32efdf81e2b061f8143c5287390dca4480237cc2",
+   "metadataConsistent": true,
+   "passageId": "p-6ed01121a9eb340ab3b83468",
+   "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+   "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-7b7b4e6eb61a3da721b2ce49": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "38e7fec34deccb95e2c4e25f8d81b1b8783efcef8e2bdb8998f1eabb0ab16f4f",
+   "metadataConsistent": true,
+   "passageId": "p-7b7b4e6eb61a3da721b2ce49",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-9c0921929a886304fea38237": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "0f1263074ef0f8ce7cb9c4bbc5dd67a99a165a48243aab736c5c284e30b89636",
+   "metadataConsistent": true,
+   "passageId": "p-9c0921929a886304fea38237",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-9da2fa795c9dced0061bb348": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/dimona-royal-decree-2002.jsonl",
+   "indexedRowSha256": "d5d7ecccb645c604c588a5a670ae086e8241d3161e7264e829e85cd6730ea40c",
+   "metadataConsistent": true,
+   "passageId": "p-9da2fa795c9dced0061bb348",
+   "sourceId": "dimona-royal-decree-2002",
+   "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-9f7469cc6cb38d950e3de93f": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "31854dfd5ee74880893387d05e0c9785be9850bfc0ad4cc387cdc89cd9147181",
+   "metadataConsistent": true,
+   "passageId": "p-9f7469cc6cb38d950e3de93f",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-9ff48c2827cfa21a54d20e86": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "9db573791e847177a9dbd596e324a8d6fbec7df9a4504c85f03a4174bb464deb",
+   "metadataConsistent": true,
+   "passageId": "p-9ff48c2827cfa21a54d20e86",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-a62d7939690b0942b74c087a": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "c37628ceb484cf090e3975b9b63d018174516e4eac2c3f27430efa7a97a2dd42",
+   "metadataConsistent": true,
+   "passageId": "p-a62d7939690b0942b74c087a",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-abb8772fdeca0eb1eabd55b5": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "a2d67bfdead24848a06984ca329854e90f0bb2c03ddf05b8010fb7492e4005aa",
+   "metadataConsistent": true,
+   "passageId": "p-abb8772fdeca0eb1eabd55b5",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-ae7f7f5f33cf77491354c470": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "648fec9319336c335cb6941c7e6e13c895b0fe1d200633187802325deeec9d0d",
+   "metadataConsistent": true,
+   "passageId": "p-ae7f7f5f33cf77491354c470",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b748051207962f862a5d7edf": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "8ab668faf3fc274d46a35725eafc6a111fd6297cd47d2ba5d269d0b5329de773",
+   "metadataConsistent": true,
+   "passageId": "p-b748051207962f862a5d7edf",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-bf3a333f478ab3e670d1f455": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "fd764815be662897dfbc69c3c13987902e3a6af3268c1a4b966a8e252239fd83",
+   "metadataConsistent": true,
+   "passageId": "p-bf3a333f478ab3e670d1f455",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-c41018141022578d322ead46": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "2a6dda54f351d1144f3a8b5a8197a97f9824ed683dd56c7fa91771b31c698bfd",
+   "metadataConsistent": true,
+   "passageId": "p-c41018141022578d322ead46",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-c7f7c64dcd1660ca97aed747": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "d895025075a2e58c965ccb8744b1b717a9fdda5d0e5b0c4cab7273ad49ea3990",
+   "metadataConsistent": true,
+   "passageId": "p-c7f7c64dcd1660ca97aed747",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-d7fce8fa962995d157d515b6": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "a4d0bb160bdb0588f698e92588b7d451b502e84e380a515361840b2ee3ff9a5c",
+   "metadataConsistent": true,
+   "passageId": "p-d7fce8fa962995d157d515b6",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-dc7862084523992b76d447dc": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "f747c6dc073b9b11ab784426168cf3820baac79b4302fcf40d804d1b3845bdac",
+   "metadataConsistent": true,
+   "passageId": "p-dc7862084523992b76d447dc",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-df488782640fee1bf1dbb84f": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/dimona-royal-decree-2002.jsonl",
+   "indexedRowSha256": "6e302604738aeb9bef6b8fc73c33a5835f92168d93a68e1b55a1928d39ef74dd",
+   "metadataConsistent": true,
+   "passageId": "p-df488782640fee1bf1dbb84f",
+   "sourceId": "dimona-royal-decree-2002",
+   "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-f1b8c62efd02123abf4c32cf": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "749d1146f3fc3bf6ef9ee1421465cc313f3bc1bb1cd7a22900bffeae7f9d5919",
+   "metadataConsistent": true,
+   "passageId": "p-f1b8c62efd02123abf4c32cf",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "constructiv-statutes-cao-2016": {
+   "authority": "CAO",
+   "sha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED"
+  },
+  "dimona-royal-decree-2002": {
+   "authority": "LEGISLATION",
+   "sha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+   "status": "VERIFIED"
+  },
+  "joint-subcommittees-royal-decree-1985-03-13": {
+   "authority": "LEGISLATION",
+   "sha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa",
+   "status": "VERIFIED"
+  },
+  "labour-act-1971": {
+   "authority": "LEGISLATION",
+   "sha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
