@@ -240,6 +240,26 @@ class StrandedPublicationRecoveryTest(unittest.TestCase):
         self.prepare["result"]["replayed"] = True
         self.assertIsNone(self.verify())
 
+    def test_legacy_marker_manifest_recovers_exact_original_preparation(self):
+        import hashlib
+        del self.prepare["result"]["submissionRequestIds"]
+        marker = self.rid.encode()
+        self.prepare["files"] = [{"path": f"publications/{self.submission}",
+                                  "bytes": len(marker), "sha256": hashlib.sha256(marker).hexdigest()}]
+        self.assertEqual(self.verify(), self.base)
+        self.assertIsNone(self.verify(marker=b"wrong"))
+        self.assertIsNone(self.verify(commit=dict(self.commit, message=self.commit["message"] + "\\nSubmissions: " + self.submission)))
+        original = dict(self.prepare["files"][0])
+        for bad in (dict(original, sha256="0" * 64), dict(original, bytes=0),
+                    dict(original, path=f"publications/fr-{uuid.uuid4()}")):
+            self.prepare["files"] = [bad]
+            self.assertIsNone(self.verify())
+        self.prepare["files"] = [original, original]
+        self.assertIsNone(self.verify())
+        self.prepare["files"] = [original]
+        self.prepare["result"]["submissionRequestIds"] = None
+        self.assertIsNone(self.verify())
+
     def run_recovery(self, *, apply=True, exists=False, live=None, post=None):
         if post is None:
             post = {"number": 123, "head": {"sha": self.head}}
