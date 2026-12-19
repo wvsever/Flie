@@ -709,15 +709,93 @@ class QualityTests(unittest.TestCase):
             self.assertEqual(row["reviewStatus"],"FAILED")
             self.assertIsNone(row["existingFactoryReady"])
             self.assertEqual(inventory.stable(report),inventory.stable(q.build(root,DATE)))
+            cache = q.AssessmentValidationCache()
+            cold = q.build(root, DATE, assessment_cache=cache)
+            warm = q.build(root, DATE, assessment_cache=cache)
+            self.assertEqual(cold["summary"]["assessmentValidationExecuted"], 1)
+            self.assertEqual(warm["summary"]["assessmentValidationReused"], 1)
+            self.assertEqual(warm["summary"]["assessmentValidationExecuted"], 0)
+            for name in ("assessmentValidationExecuted", "assessmentValidationReused"):
+                cold["summary"].pop(name)
+                warm["summary"].pop(name)
+            self.assertEqual(cold, warm)
+            future = q.build(root, "2026-12-14", assessment_cache=cache)
+            self.assertEqual(future["summary"]["assessmentValidationReused"], 0)
+            self.assertEqual(future["summary"]["assessmentValidationExecuted"], 1)
+            self.assertEqual(future["summary"]["currentlyValidAssessments"], 0)
+            q.build(root, DATE, assessment_cache=cache)  # prime again before changing a dependency
             self.assertEqual(before,{p:p.read_bytes() for p in root.rglob("*.json")})
             self.raw[DEP]["title"]="changed"
             (root/queue.PROP_DIR/(DEP+".json")).write_text(json.dumps(self.raw[DEP]))
-            changed=q.build(root,DATE)
+            changed=q.build(root,DATE,assessment_cache=cache)
+            self.assertEqual(changed["summary"]["assessmentValidationReused"],0)
             self.assertEqual(changed["summary"]["staleAssessments"],1)
             row=next(r for r in changed["records"] if r["propositionId"]==PID)
             self.assertEqual(row["dimensions"]["correctness"],"UNVERIFIED")
             path.rename(path.with_name("bad.json"))
             self.assertEqual(q.build(root,DATE)["summary"]["invalidAssessments"],1)
+
+    def test_incremental_assessment_inputs_bind_all_validation_dependencies(self):
+        def key(writers=()):
+            incoming = q.dependency_incoming(self.raw)
+            inputs = q.AssessmentValidationInputs(self.schema, self.domains, self.raw, self.digests,
+                                                  self.registry, {REF:self.result}, self.policies, {},
+                                                  incoming)
+            return inputs.key(self.a, writers)
+
+        baseline = key()
+        self.assertIsNotNone(baseline)
+        self.assertNotEqual(baseline, key(("reviewer-1",)))
+        for target, name, value in (
+                (self.raw[PID], "review", {"decision":"REJECTED"}),
+                (self.raw[DEP], "title", "changed"),
+                (self.registry["s"], "sha256", OTHER),
+                (self.policies["2.1.0"], "qualifyingFamilies", ["Opus"]),
+                (self.result, "completedAt", "2026-12-14T10:00:00Z"),
+                (self.a, "asOf", "2026-12-12")):
+            old = target.get(name)
+            target[name] = value
+            self.assertNotEqual(baseline, key(), name)
+            if old is None:
+                del target[name]
+            else:
+                target[name] = old
+            self.assertEqual(baseline, key())
+        self.raw[DEP]["relationships"] = [{"type":"DEPENDS_ON","target":"lk-00000003-0000-4000-8000-000000000000"}]
+        self.assertIsNone(key())  # newly reachable, missing dependency
+        self.assertIsNone(key(None))  # unknown writer membership cannot authorize reuse
+
+    def test_incremental_source_and_passage_invalidation_is_selective(self):
+        passage = "p-" + "0" * 24
+        self.result["items"][0]["passages"] = [{"passageId": passage, "outcome": "CONTEXT_ONLY"}]
+        passages = {passage: "s"}
+
+        def key():
+            return q.AssessmentValidationInputs(
+                self.schema, self.domains, self.raw, self.digests, self.registry,
+                {REF: self.result}, self.policies, passages, q.dependency_incoming(self.raw)
+            ).key(self.a, set())
+
+        baseline = key()
+        self.assertIsNotNone(baseline)
+        self.registry["unrelated"] = {"sha256": OTHER}
+        passages["p-" + "1" * 24] = "unrelated"
+        self.assertEqual(key(), baseline)
+        self.registry["s"]["status"] = "CHANGED"
+        self.assertNotEqual(key(), baseline)
+        del self.registry["s"]["status"]
+        self.assertEqual(key(), baseline)
+        passages[passage] = "unrelated"
+        self.assertNotEqual(key(), baseline)
+        del passages[passage]
+        self.assertNotEqual(key(), baseline)
+        passages[passage] = "s"
+        self.assertEqual(key(), baseline)
+        self.raw[DEP]["evidence"] = [{"id": "e1", "sourceId": "unrelated", "sourceSha256": OTHER}]
+        dependent = key()
+        self.assertNotEqual(dependent, baseline)
+        self.registry["unrelated"]["sha256"] = SHA
+        self.assertNotEqual(key(), dependent)
 
     def test_schema_enums_match_runtime(self):
         for k, values in q.DIMENSIONS.items():
