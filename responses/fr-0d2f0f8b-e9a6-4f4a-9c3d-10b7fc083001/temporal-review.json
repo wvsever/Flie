@@ -1,0 +1,1632 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-3338da3440f4446516dc1b5f89db2cd1809ae02b98b4413025c8ed62891694e6",
+   "assessmentSha256": "3338da3440f4446516dc1b5f89db2cd1809ae02b98b4413025c8ed62891694e6",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "35022a817c13f044da893c618a76d7288c605d15587a934627c1aed843c3f5ad",
+    "atomicity": "074ea130a48921c65c67612736056a04e95a04118e10956b20e34591296ae09d",
+    "contextCompleteness": "7fa79e9d4a03dae742fc01a0db710e8222c7dba00cf7601147f5905aee10ae41",
+    "correctness": "77303ad2315b90ca67a53f97da53f3e0110fedf1bc14f669916a9f0dacbc8011",
+    "evidenceCompleteness": "06b53299c5e3ced27b57bef39a01a479298f960b7b8969760624d204d4b6db68",
+    "legalForce": "0f43cdb6cf6449470092e1feb0caba5a581533f41a24e0928fa1b64a9cd64d6b",
+    "logicalCompleteness": "f1a10c919a53d01e205381a6230d4ee61857e8061eb5fd02346cf5df0fe300f7",
+    "productRelevance/cleaning": "0748a2141eeef9dbf6e05537ca2c0ec204d52d7c51ba04d7bfb5c8eca50f847e",
+    "productRelevance/construction": "0748a2141eeef9dbf6e05537ca2c0ec204d52d7c51ba04d7bfb5c8eca50f847e",
+    "productRelevance/employment-agencies": "0748a2141eeef9dbf6e05537ca2c0ec204d52d7c51ba04d7bfb5c8eca50f847e",
+    "productRelevance/logistics": "0748a2141eeef9dbf6e05537ca2c0ec204d52d7c51ba04d7bfb5c8eca50f847e",
+    "productRelevance/maintenance": "0748a2141eeef9dbf6e05537ca2c0ec204d52d7c51ba04d7bfb5c8eca50f847e",
+    "productRelevance/manufacturing": "0748a2141eeef9dbf6e05537ca2c0ec204d52d7c51ba04d7bfb5c8eca50f847e",
+    "uniqueness": "8d9ed26a8ef7ae0f2c343684a104cbfc045e62842a691c54ba37fdf89e8408f4"
+   },
+   "originalAsOf": "2026-12-15",
+   "originalFindings": [
+    {
+     "code": "EXCEPTIONS",
+     "evidenceIds": [
+      "e2",
+      "e3"
+     ],
+     "explanation": "Art. 121 second paragraph expressly excludes reimbursement of healthcare from other compensation triggering the flat-rate reduction. The proposition's exceptions array is empty despite this material carve-out.",
+     "id": "f1",
+     "path": "/conditions",
+     "proposedCorrection": "Add healthcare reimbursement exception and retain same-condition and enumerated compensation requirements.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e2",
+      "e4"
+     ],
+     "explanation": "The archived implementing RD 11 May 2007 Art. 11 sets the reduction at 50% of the Art. 10(2) monthly allowance for same-condition cumulation; Art. 12 separately caps multiple-disease monthly allowances. The limitation claiming the decree is unarchived is stale.",
+     "id": "f2",
+     "path": "/quantities",
+     "proposedCorrection": "Link Art. 11 and distinguish it from Art. 12 and Act Art. 120's different reduction concept; verify current legal force and indexing.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e3",
+      "e5"
+     ],
+     "explanation": "Fedris/benefit institutions decide cumulation; the employer settlement reference is not an employer benefit-calculation obligation.",
+     "id": "f3",
+     "path": "/actor",
+     "proposedCorrection": "Keep restricted context for affected workers and potential settlement/liability links; no automated entitlement.",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+   "originalResultSha256": "108dcd806fddda3d2005860a2bdfce23acb48755aa2a23839b8c85517b7336f8",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+     "sourceSha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256"
+    },
+    {
+     "sourceId": "flemish-vlarebo-2007",
+     "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+     "sourceId": "pc124-frost-allowance-cao-binding-2026-10-22",
+     "sourceSha256": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114"
+    },
+    {
+     "sourceId": "programme-act-2006-12-27",
+     "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+     "sourceId": "unemployment-ministerial-decree-1991",
+     "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+     "sourceId": "unemployment-royal-decree-1991",
+     "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-67449a80ee99bd5ed5fc619f"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-f75d55c62e8e2b079e2777b1"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-4f3d727ac83799fa19238233"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-eadff31b9fbc53e2b2e0d518"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0c660e7e7afb3466975fd4d1"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-03-20261214",
+   "originalUnreadSources": [
+    "Authentic current versions and post-archive amendments of Act and RD, plus claim-specific compensation facts"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "cfe9045c3e1511e1a077a71b41e35441f439fc847e60f95f7b4d51011b3e28d6",
+   "propositionId": "lk-c76a76de-f1ba-43c6-a357-aa779370d306",
+   "records": {
+    "lk-c76a76de-f1ba-43c6-a357-aa779370d306": {
+     "declaredLegalValidity": null,
+     "digest": "cfe9045c3e1511e1a077a71b41e35441f439fc847e60f95f7b4d51011b3e28d6",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-67449a80ee99bd5ed5fc619f",
+       "quote": "De tegemoetkoming van het Asbestfonds ten gunste van de slachtoffers van mestohelioom is volledig cumuleerbaar met elke andere uitkering die krachtens een Belgische of buitenlandse wetgeving wordt toegekend.",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-67449a80ee99bd5ed5fc619f",
+       "quote": "maakt het voorwerp van een forfaitaire vermindering uitgedrukt in percentage van de tussenkomst van het Asbestfonds uit wanneer de slachtoffer van deze ziekte geniet van een schadeloosstelling",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-67449a80ee99bd5ed5fc619f",
+       "quote": "hetzij een schadevergoeding gestort in het kader van een gerechtelijke procedure of een dading door de onderneming verantwoordelijk voor de schade.",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-67449a80ee99bd5ed5fc619f",
+       "quote": "De Koning bepaalt de berekeningswijze van de in het tweede lid bedoelde forfaitaire vermindering.",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-f75d55c62e8e2b079e2777b1",
+       "quote": "De tegemoetkoming van het Asbestfonds wordt niet in aanmerking genomen voor de bepaling van de inkomsten waarmee rekening wordt gehouden voor de toekenning van sociale prestaties afhankelijk van het inkomen",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "asbestos-fund-royal-decree-2007-05-11": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256",
+    "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+    "pc124-frost-allowance-cao-binding-2026-10-22": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114",
+    "programme-act-2006-12-27": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+    "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+    "unemployment-royal-decree-1991": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+   }
+  },
+  {
+   "assessmentId": "qa-3dd9d1d1db78a1774f971a3a554c6abaa00374443460330711615da3245dd1cd",
+   "assessmentSha256": "3dd9d1d1db78a1774f971a3a554c6abaa00374443460330711615da3245dd1cd",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "438684504e419727a6ab7e26e7787be40c2204bc6b89ee1186122c4ecfb75859",
+    "atomicity": "286ccea741d2f15479360b0a072a927d23d636232920380b6d073b8767ff4b87",
+    "contextCompleteness": "7bb76c737b3b5a5945e91d77e02658f7eb834c1f09c067ea700bccd7e7904b6b",
+    "correctness": "b1251b28f5b6ee179eec04df06a27d1cb90671123072ea70dd20e19e6635ed1a",
+    "evidenceCompleteness": "cd9471daa77175385b91a1301d02a0b23451d052bd834696e1392305ba352a1a",
+    "legalForce": "731ffdb6156c0167dd20ddfee4469045eae9bd8e56fdd986e2ae2e3685a6f3c6",
+    "logicalCompleteness": "96273b95b2029a199d33e34f4d886479e7c2a057871ddfff27f9bfc5efa8d77f",
+    "productRelevance/cleaning": "7f1fd819fac8b6136b095892a8613b87d3557634cb86034d50e5293093e78244",
+    "productRelevance/construction": "6065489a4eeeb290868b11cb65ecaf3aa841a9442dcc2ac50dd977abf85bd620",
+    "productRelevance/employment-agencies": "7f1fd819fac8b6136b095892a8613b87d3557634cb86034d50e5293093e78244",
+    "productRelevance/logistics": "7f1fd819fac8b6136b095892a8613b87d3557634cb86034d50e5293093e78244",
+    "productRelevance/maintenance": "7f1fd819fac8b6136b095892a8613b87d3557634cb86034d50e5293093e78244",
+    "productRelevance/manufacturing": "7f1fd819fac8b6136b095892a8613b87d3557634cb86034d50e5293093e78244",
+    "uniqueness": "1c9d853ca796e928779cac933e27ac448f7d279e7185c26de2cbc6f20360f214"
+   },
+   "originalAsOf": "2026-12-16",
+   "originalFindings": [
+    {
+     "code": "EXCEPTIONS",
+     "evidenceIds": [
+      "e8",
+      "e13",
+      "e14"
+     ],
+     "explanation": "Article 119 section 2 requires exposure in Belgium and, except for mesothelioma, additional exposure/diagnostic criteria. Article 120 section 3 requires death due to the listed disease, actual payer and no equivalent funeral allowance under listed regimes. Survivor conditions are separately detailed in section 2.",
+     "id": "f1",
+     "path": "/conditions/1",
+     "proposedCorrection": "Add the respective conditions to distinct claims; avoid a generic entitlement.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "QUANTITY",
+     "evidenceIds": [
+      "e12",
+      "e13"
+     ],
+     "explanation": "Article 120 section 4 indexes benefits under sections 1-3. EUR 10000 and EUR 1000 are statutory base figures, not verified present amounts; article 121 separately distinguishes cumulation/reduction by disease.",
+     "id": "f2",
+     "path": "/quantities/0",
+     "proposedCorrection": "Separate the base figures from effective indexed amounts and link implementing and cumulation rules. Do not treat the archived limitation about a missing decree as verified without checking the archive.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "TIME",
+     "evidenceIds": [
+      "e12",
+      "e16"
+     ],
+     "explanation": "The chapter begins 1 April 2007, but archived amendment notes show the mesothelioma capital and funeral costs introduced by Act 5 May 2019 art. 4 effective 1 June 2019; ovarian cancer amendments effective 19 August 2022. The chapter commencement is not the commencement of each benefit.",
+     "id": "f3",
+     "path": "/title",
+     "proposedCorrection": "Separate legal timelines for each entitlement and verify the authentic amendments.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "ATOMICITY",
+     "evidenceIds": [
+      "e10",
+      "e12",
+      "e13",
+      "e15"
+     ],
+     "explanation": "Separate benefits, actors, application and appeal rights are bundled together.",
+     "id": "f4",
+     "path": "/action/text",
+     "proposedCorrection": "Split victim benefit, survivor capital, funeral costs and appeals; preserve contextual retrieval.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+   "originalResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Read the cited archived article/excerpts; full legal version and source chain not established.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-39379c05d5e325b280478863"
+    },
+    {
+     "note": "Read the cited archived article/excerpts; full legal version and source chain not established.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-6fdc9ccd29811a01a3e27779"
+    },
+    {
+     "note": "Read the cited archived article/excerpts; full legal version and source chain not established.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e5b33c7758c2bc53eba3362a"
+    },
+    {
+     "note": "Read the cited archived article/excerpts; full legal version and source chain not established.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-03792bb698542c5cca248282"
+    },
+    {
+     "note": "Read the cited archived article/excerpts; full legal version and source chain not established.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-dd8e00660d3be5c3fae0beae"
+    },
+    {
+     "note": "Read the cited archived article/excerpts; full legal version and source chain not established.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-ffd948d6158d0332701825ef"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-p1-20261216-0644",
+   "originalUnreadSources": [
+    "Authentic Act 5 May 2019 arts. 3-5, 14 June 2022 and subsequent amendments; full indexed amount and implementing RD 11 May 2007 binding and current consolidated version."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-39379c05d5e325b280478863"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-6fdc9ccd29811a01a3e27779"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-e5b33c7758c2bc53eba3362a"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-03792bb698542c5cca248282"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-dd8e00660d3be5c3fae0beae"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-ffd948d6158d0332701825ef"
+    }
+   ],
+   "propositionDigest": "9a478a4024d23a1e9a70cff0d9f1ad101dae0d5984cb331b0c8d192d184750d6",
+   "propositionId": "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6",
+   "records": {
+    "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6": {
+     "declaredLegalValidity": null,
+     "digest": "9a478a4024d23a1e9a70cff0d9f1ad101dae0d5984cb331b0c8d192d184750d6",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-39379c05d5e325b280478863",
+       "quote": "Het Asbestfonds heeft tot doel, onder de in dit hoofdstuk bepaalde voorwaarden, een vergoeding toe te kennen als schadeloosstelling voor de schade voortvloeiend uit een blootstelling aan asbest.",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-6fdc9ccd29811a01a3e27779",
+       "quote": "Kunnen aanspraak maken op een tegemoetkoming door het Asbestfonds",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-6fdc9ccd29811a01a3e27779",
+       "quote": "mesothelioom;",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-6fdc9ccd29811a01a3e27779",
+       "quote": "asbestose;",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-6fdc9ccd29811a01a3e27779",
+       "quote": "larynxkanker veroorzaakt door asbest;",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-6fdc9ccd29811a01a3e27779",
+       "quote": "longkanker veroorzaakt door asbest;",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e7",
+       "passageId": "p-6fdc9ccd29811a01a3e27779",
+       "quote": "eierstokkanker veroorzaakt door asbest.",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e8",
+       "passageId": "p-e5b33c7758c2bc53eba3362a",
+       "quote": "De aanvragers moeten het bewijs leveren van de blootstelling in Belgi",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e9",
+       "passageId": "p-e5b33c7758c2bc53eba3362a",
+       "quote": "Deze aanvragen worden schriftelijk of door middel van een elektronische techniek aan het Fonds gericht.",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e10",
+       "passageId": "p-03792bb698542c5cca248282",
+       "quote": "De tegemoetkoming is een maandelijkse forfaitaire rente die verschuldigd is vanaf de eerste dag van de maand waarin het bestaan van de erkende ziekte werd geobjectiveerd.",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e11",
+       "passageId": "p-03792bb698542c5cca248282",
+       "quote": "De schadeloosstelling kan evenwel niet eerder van start gaan dan de eerste dag van de vierde maand die voorafgaat aan de maand waarin de aanvraag werd ingediend.",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e12",
+       "passageId": "p-03792bb698542c5cca248282",
+       "quote": "wordt de maand volgend op de positieve beslissing een kapitaal van 10 000 euro gestort.",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e13",
+       "passageId": "p-03792bb698542c5cca248282",
+       "quote": "keert het Asbestfonds een vergoeding voor begrafeniskosten uit die overeenkomt met de werkelijke kosten, met een maximum van 1 000,00 euro",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e14",
+       "passageId": "p-03792bb698542c5cca248282",
+       "quote": "beschikken de rechthebbenden over een termijn van zes maanden te rekenen van het overlijden van het slachtoffer om een aanvraag in te dienen",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e15",
+       "passageId": "p-dd8e00660d3be5c3fae0beae",
+       "quote": "Het moet op straffe van verval binnen drie maanden na de betekening van de bestreden beslissing worden ingediend.",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e16",
+       "passageId": "p-ffd948d6158d0332701825ef",
+       "quote": "Dit hoofdstuk treedt in werking op 1 april 2007",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e17",
+       "passageId": "p-03792bb698542c5cca248282",
+       "quote": "omgekeerd evenredig met de geleden schade verminderd.",
+       "sourceId": "programme-act-2006-12-27",
+       "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "programme-act-2006-12-27": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+   }
+  },
+  {
+   "assessmentId": "qa-5391eb5ec0315c4fbed3977483bcfa69a743a2d98f389000b4d2f1d70333df81",
+   "assessmentSha256": "5391eb5ec0315c4fbed3977483bcfa69a743a2d98f389000b4d2f1d70333df81",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "09933b3c67c41627e9998769d6b71df465bfc6777ea8bb64c726691440f085b2",
+    "atomicity": "5dd6bc31d7eb24d6d3b9a611a0d5a5d1832e6f98e1ab7ddc5888e6d0110a053e",
+    "contextCompleteness": "033d694134a6665debd31c52f7f82ce34291dfba9d1c6e792f0bf8135df281d0",
+    "correctness": "5b8072c7a44654d3a758dcc9d7e49cc3e0ee5fd2b0d88dedcd1aca39a5902c0b",
+    "evidenceCompleteness": "3d9c8157d7fa4699ac6654580091ae0b69ffdbe9f15ebe5be01de186770fce04",
+    "legalForce": "327bd4afad64a78e6e0889803d61a7881c228b2d36f987e71f941c16a77ec1e1",
+    "logicalCompleteness": "5f1433089886da7c465d10e1f64f4c4bc67853de5f002f06a28da7b0aef02fe3",
+    "productRelevance/cleaning": "64672f5ecd2c6814d6e93362688a65947d6fb3a6f2eb505cc787b08bf8476c05",
+    "productRelevance/construction": "ea2458d21daa4f3a16faa807c50c9b456f32fbe6116ba03d5d0d2345e75455d2",
+    "productRelevance/employment-agencies": "64672f5ecd2c6814d6e93362688a65947d6fb3a6f2eb505cc787b08bf8476c05",
+    "productRelevance/logistics": "64672f5ecd2c6814d6e93362688a65947d6fb3a6f2eb505cc787b08bf8476c05",
+    "productRelevance/maintenance": "64672f5ecd2c6814d6e93362688a65947d6fb3a6f2eb505cc787b08bf8476c05",
+    "productRelevance/manufacturing": "64672f5ecd2c6814d6e93362688a65947d6fb3a6f2eb505cc787b08bf8476c05",
+    "uniqueness": "72b88dcc19d3ad5667ededad7c4556efb5e81469f8283ce06dba7ce91e3bc988"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "The physician must request a medical statement specifying type and date when prior vaccination is reported; the action omits this. Article VII.1-60 is conditional on recent vaccination or compulsory vaccinations against several diseases; the action generalizes its timing obligation.",
+     "id": "f1",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Scope distinction: Vaccinating physician, not the construction employer. The physician must request a medical statement specifying type and date when prior vaccination is reported; the action omits this. Article VII.1-60 is conditional on recent vaccination or compulsory vaccinations against several diseases; the action generalizes its timing obligation.",
+     "id": "f2",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+   "originalResultSha256": "75fdb03b3e01e4e647b5ebcaddd247517eb226bb1275034e8872e025edd57706",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-69e9b2cb1999c7f1260ef6d6"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-46ea56786f99c24dd80e85a9"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-cf5ef35f1200c6b1839999de"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-078125df03800fbb177ac49e"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+   "originalUnreadSources": [
+    "Current version, complete chapter and applicable occupational medical procedures"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-69e9b2cb1999c7f1260ef6d6"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-46ea56786f99c24dd80e85a9"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-cf5ef35f1200c6b1839999de"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-078125df03800fbb177ac49e"
+    }
+   ],
+   "propositionDigest": "ad1db7ef81132c59feb9a82bb2943b11cb00bb47ea0afbc9fb4c0f0da0347b4e",
+   "propositionId": "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b",
+   "records": {
+    "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b": {
+     "declaredLegalValidity": null,
+     "digest": "ad1db7ef81132c59feb9a82bb2943b11cb00bb47ea0afbc9fb4c0f0da0347b4e",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-46ea56786f99c24dd80e85a9",
+       "quote": "de betrokken werknemers vragen of zij onlangs geen inenting hebben ondergaan",
+       "sourceId": "wellbeing-at-work-code-2017",
+       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-46ea56786f99c24dd80e85a9",
+       "quote": "zich ervan vergewissen of er geen contra-indicaties zijn.",
+       "sourceId": "wellbeing-at-work-code-2017",
+       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-cf5ef35f1200c6b1839999de",
+       "quote": "voeren de artsen-inenters de inentingen of hernieuwde inentingen uit volgens het voor elk vaccin passende tijdschema",
+       "sourceId": "wellbeing-at-work-code-2017",
+       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "wellbeing-at-work-code-2017": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+   }
+  },
+  {
+   "assessmentId": "qa-b24708e72e00bc4bf03fcac018bd4b40c1cc964db3d8b424d960dde7df968bbb",
+   "assessmentSha256": "b24708e72e00bc4bf03fcac018bd4b40c1cc964db3d8b424d960dde7df968bbb",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "024417f015f5a72b80623a3573d9dc15f58324343eb99e5c079a83ef9c0dce03",
+    "atomicity": "948a94ff256e52204f226cb7920f3607ac27c4c78c2795a3c942902cd58a50a1",
+    "contextCompleteness": "82f41eb863d2e39205b5baf2426cacc33a96213d61447d87c792d1a6d83b1719",
+    "correctness": "2f015a40f475dcd661f80fbe4f9e2473d6f610b7d6c0be4537e28ddc7828bd9f",
+    "evidenceCompleteness": "08e936b47f40b55f2cc79af880e5f5ec4ac52a2b64b0cbb8bfea03285065e29b",
+    "legalForce": "6bb77acf1760fbb521d19b8453a6c141d529e1de614679e240748310eb947b5a",
+    "logicalCompleteness": "46f007bb11c1a5e576cee8ad9c3137ab0b4a311f8168695787a5e39f7e236505",
+    "productRelevance/cleaning": "73301cd73acfc56663586a432c340758f5f3769f528ff1b577d93d197106b301",
+    "productRelevance/construction": "29648cd49a6260ae3eaf3a46bccecb1f738ff8051cf03638b87076938ec6e302",
+    "productRelevance/employment-agencies": "d20a08b144e34e02f4ab22cf2fc7797f54077144b892a7b8fa4e4f99914370db",
+    "productRelevance/logistics": "17dc472fffdab04975fdec9db274ad8c02e9846d4f2ff5302b2d417e83705978",
+    "productRelevance/maintenance": "452719c63f642569fabff9740d2b308b0834428341f27082663842be8e939c7d",
+    "productRelevance/manufacturing": "11e81b229d960696fb33d4a350b13e65c567332cde61d98503749d12357df64c",
+    "uniqueness": "85bdb0424feec4d59453590b5a2b4ebb1a9186b5ab4f962fed20baaaf52e865a"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e6",
+      "e7"
+     ],
+     "explanation": "The §6 exception omits the mandatory category 3 fitting-out and closure floor and acceptance criteria; non-asbestos-cement materials require the point A assessment procedure. The archived full paragraph expressly differentiates these from asbestos cement.",
+     "id": "f1",
+     "path": "/exceptions/0",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "ATOMICITY",
+     "evidenceIds": [
+      "e4",
+      "e5",
+      "e6",
+      "e9"
+     ],
+     "explanation": "Waste admission, permit relaxation, operational coverage and post-closure restrictions are separable obligations and permissions.",
+     "id": "f2",
+     "path": "/action",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Archive version metadata does not establish legal force on the assessment date.",
+     "id": "f3",
+     "missingSource": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+     "path": "/limitations/0",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-a84b2fcca0f13496538c53fb-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json",
+   "originalResultSha256": "fbd81989511a97e5f487a4bd1df7742c9fadaa6d6f566fc71231cb6c63b75086",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-vlarem-ii-1995",
+     "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-51a84a939bb93ef0be6dd53e"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-e3e2f212336cc5af7e07b22e"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-d19519476fa43ea7b7859d92"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-14f68a05ebbfc4eda9101c12"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3242571d3cdc4d56eee8bb10"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-e69e5ce90cac69c18c5c68d3"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-6443a96caf29a84e5a5ab3f1"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7-vlarem-agent6-20261217",
+   "originalUnreadSources": [
+    "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+    "Landfill Directive 1999/31/EC art. 6(c) and VLAREM II arts. 5.2.4.1.7 §4 and 5.2.4.1.2 §1 in applicable versions"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+   "propositionId": "lk-19502389-9964-4096-aa79-87a759e5f83c",
+   "records": {
+    "lk-19502389-9964-4096-aa79-87a759e5f83c": {
+     "declaredLegalValidity": null,
+     "digest": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-e3e2f212336cc5af7e07b22e",
+       "quote": "§ 5. Bouwmateriaal dat asbest bevat en ander geschikt asbestafval mogen zonder tests op stortplaatsen voor niet gevaarlijke afvalstoffen worden gestort wanneer ze in overeenstemming zijn met de bepalingen van artikel 6, c),i ii) van de EG-richtlijn 1999/31/EG die luiden als volgt :",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-e3e2f212336cc5af7e07b22e",
+       "quote": "1° het betreft stabiele, niet-reactieve gevaarlijke afvalstoffen met een uitlooggedrag dat gelijkwaardig is aan dat van de aanvaardingscriteria op stortplaatsen voor niet gevaarlijk afval;",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-e3e2f212336cc5af7e07b22e",
+       "quote": "3° deze gevaarlijke afvalstoffen worden niet gestort in cellen die zijn bestemd voor biologisch afbreekbare niet gevaarlijke afvalstoffen.",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e4",
+       "passageId": "p-e3e2f212336cc5af7e07b22e",
+       "quote": "1° het afval bevat geen andere gevaarlijke stoffen dan gebonden asbest, met inbegrip van door een bindmiddel gebonden of in kunststof verpakte asbestvezels;\n2° de stortplaats aanvaardt uitsluitend asbest bevattend bouwmateriaal en ander geschikt asbestafval; dat afval mag ook in een afzonderlijke cel van een stortplaats voor niet gevaarlijke afvalstoffen worden gestort, als die cel voldoende geïsoleerd is;\n3° om verspreiding van vezels te voorkomen, wordt het stortgebied dagelijks en voorafgaand aan elke verdichtingsbewerking met daartoe geëigend materiaal afgedekt en wordt het, als het afval niet is verpakt, regelmatig besprenkeld;",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e5",
+       "passageId": "p-e3e2f212336cc5af7e07b22e",
+       "quote": "5° op de stortplaats/cel worden geen werkzaamheden uitgevoerd die het vrijkomen van vezels tot gevolg kunnen hebben (bv - het boren van gaten);\n6° na sluiting van de stortplaats/cel wordt een plattegrond van de locatie bewaard, waarop is aangegeven dat er asbestafval is gestort;",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e6",
+       "passageId": "p-d19519476fa43ea7b7859d92",
+       "quote": "§ 6. Afvalstoffen bestaande uit asbesthoudende bouwmaterialen waarbij asbestvezels in gebonden vorm aanwezig zijn, kunnen worden gestort op stortplaatsen of delen van stortplaatsen die beantwoorden aan de bepalingen voor categorie 1-stortplaatsen",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e7",
+       "passageId": "p-d19519476fa43ea7b7859d92",
+       "quote": "in het geval van afvalstoffen bestaande uit asbestcement zijn de afvalstoffen aanvaardbaar zonder tests zoals bedoeld in artikel 5.2.4.1.7, § 3",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e8",
+       "passageId": "p-d19519476fa43ea7b7859d92",
+       "quote": "mag het afval zowel in geval van afvalstoffen bestaande uit asbestcement, als in geval van andere asbesthoudende bouwmaterialen, worden aanvaard in een verpakking bestaande uit kunststof; de verpakking moet een vlotte controle van de inhoud ervan toelaten;",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e9",
+       "passageId": "p-e3e2f212336cc5af7e07b22e",
+       "quote": "7° er worden passende maatregelen genomen om de mogelijkheden tot gebruik van de locatie na sluiting van de stortplaats te beperken teneinde te voorkomen dat mensen in contact met het afval komen.",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e10",
+       "passageId": "p-e3e2f212336cc5af7e07b22e",
+       "quote": "4° uiteindelijk wordt de stortplaats/cel geheel afgedekt om verspreiding van vezels te voorkomen;",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e11",
+       "passageId": "p-e3e2f212336cc5af7e07b22e",
+       "quote": "2° ze moeten voldoen aan de relevante aanvaardingscriteria;",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      },
+      {
+       "id": "e12",
+       "passageId": "p-e69e5ce90cac69c18c5c68d3",
+       "quote": "§ 1. Onverminderd de bepalingen van artikel 5.2.4.1.2, § 1, kunnen, voorzover uitdrukkelijk bepaald in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit, op een stortplaats van categorie 2, bedoeld in subrubriek 2.3.6, b).6), van de indelingslijst, ook gevaarlijke afvalstoffen worden gestort die beantwoorden aan de voorwaarden bepaald in dit artikel.",
+       "sourceId": "flemish-vlarem-ii-1995",
+       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": "2019-10-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+   }
+  },
+  {
+   "assessmentId": "qa-fe4d19e344c4745ae580d44c0d92d0735f5a48471e8bf6473cee948c7ef1e7be",
+   "assessmentSha256": "fe4d19e344c4745ae580d44c0d92d0735f5a48471e8bf6473cee948c7ef1e7be",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "36da0f009f19260a53e1a790cb7f3a90bef5bc696eec597732aac8349684366b",
+    "atomicity": "988670cb3604142b343c9f0442386a33370763e7a90c1a35902a03b6552e522b",
+    "contextCompleteness": "ca7275d2a93dca9b1bbf69fa92f7b74b45347ec59c504e4118f356efb4b9cb31",
+    "correctness": "0dde4c4ffc27c9bdcce8cbedc5dc94ba4541c0d2dc257274da6dd47cec465797",
+    "evidenceCompleteness": "d3cd4d2363cc0baaab70e4510a50549e6aae8e4c6f956f5e6987a2c51f2cf43f",
+    "legalForce": "233bd37ad3c6203e0d2358f7386689ec28aff3a97bc70a756801ffbf2b490d74",
+    "logicalCompleteness": "ca7275d2a93dca9b1bbf69fa92f7b74b45347ec59c504e4118f356efb4b9cb31",
+    "productRelevance/construction": "c325600411f36f322830cfd49cabbaa7bfd8e36adbbc32a92ec214b7d4c516e8",
+    "uniqueness": "20d47b7b963e95464c9ccbe8044fb29fb071635172dcab51e18485e5126a3301"
+   },
+   "originalAsOf": "2026-12-15",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e8",
+      "e12",
+      "e13",
+      "e14"
+     ],
+     "explanation": "Title describes 2023 wording as in force, but 20 December 2024 amendment replaced 2025 with 2026 effective 31 December 2024, and subsequent amended version is applicable from 1 January 2026. Intermediate wording never applied independently; the record itself acknowledges this.",
+     "id": "f1",
+     "path": "/title",
+     "proposedCorrection": "Retain historical provenance, explicitly label never independently operative and verify canonical successor; do not reopen settled start-date question.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "SCOPE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e5",
+      "e6"
+     ],
+     "explanation": "Archived §1 also addresses unauthorised independent activity without qualifying residence/settlement permission. Declaration and due-diligence summary is narrower than source; own statutory penalty is not punishment as if committed offence itself.",
+     "id": "f2",
+     "path": "/action/text",
+     "proposedCorrection": "Separate covered actors and offences, include self-employed residence predicate and exact consequence, preserve historical version.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+   "originalResultSha256": "f8dd6183ab555c5bfff54e3f6e317a027b88ff6d3fc2a154f28b57e66c92d05b",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "unemployment-ministerial-decree-1991",
+     "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+     "sourceId": "wellbeing-at-work-code-2017",
+     "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    },
+    {
+     "sourceId": "foreign-workers-act-1999",
+     "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189"
+    },
+    {
+     "sourceId": "flemish-foreign-workers-amendment-2024-04-26-gazette",
+     "sourceSha256": "3bb2fe0dc4f9bfd9d3b8316abf53c3cd7da64d30931f04a3913ab2da09ee8dd7"
+    },
+    {
+     "sourceId": "flemish-foreign-workers-amendment-2024-12-20",
+     "sourceSha256": "68a778f7b05522f9fdeae701f692aca1aac11aa1206be9686007642efc115f51"
+    },
+    {
+     "sourceId": "programme-act-2006-limosa",
+     "sourceSha256": "d5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378"
+    },
+    {
+     "sourceId": "programme-act-2006-12-27",
+     "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+     "sourceId": "public-procurement-act-2016",
+     "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48"
+    },
+    {
+     "sourceId": "civil-code-book-7-act-2026",
+     "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-ac4635f9c9cf11d58d29efa7"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-8c702c801b37e52b62548619"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-17de30dafa592b7fe1c5fd10"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-dfcdc5f09b1e6b0f24f24440"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-84d487f67eab8f1fb546a962"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-2c7a94324071413467302c5e"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-05-20261214",
+   "originalUnreadSources": [
+    "Authenticate complete 27 June 2025 amending decree and current implementing modalities, successor proposition and current penalty framework. Archived 20 December 2024 commencement amendment read."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "SOURCE_NOT_VERIFIED",
+     "sourceId": "programme-act-2006-limosa"
+    }
+   ],
+   "propositionDigest": "d2bed541d1367c0e4423a71c4447046e1c2718e28ccbdc559d08986c01642531",
+   "propositionId": "lk-261193a7-00e0-47cc-a040-54a927cfaccc",
+   "records": {
+    "lk-261193a7-00e0-47cc-a040-54a927cfaccc": {
+     "declaredLegalValidity": null,
+     "digest": "d2bed541d1367c0e4423a71c4447046e1c2718e28ccbdc559d08986c01642531",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-ac4635f9c9cf11d58d29efa7",
+       "quote": "wordt een aannemer, buiten het kader van een keten van onderaannemers, of een intermediaire aannemer, in het kader van een dergelijke keten, gestraft met een gevangenisstraf van zes maanden tot drie jaar en een strafrechtelijke geldboete van 600 tot 6000 euro, of met een van die straffen alleen, als zijn rechtstreekse onderaannemer een inbreuk als vermeld in",
+       "sourceId": "foreign-workers-act-1999",
+       "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-ac4635f9c9cf11d58d29efa7",
+       "quote": "1� de aannemer en de intermediaire aannemer hebben een schriftelijke verklaring waarin hun rechtstreekse onderaannemer bevestigt dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt en zal tewerkstellen",
+       "sourceId": "foreign-workers-act-1999",
+       "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-ac4635f9c9cf11d58d29efa7",
+       "quote": "2� de aannemer en de intermediaire aannemer betrachten bij de aanstelling van hun rechtstreekse onderaannemer de gepaste zorgvuldigheid",
+       "sourceId": "foreign-workers-act-1999",
+       "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-ac4635f9c9cf11d58d29efa7",
+       "quote": "1� de identificatie- en de contactgegevens van de rechtstreekse onderaannemer;",
+       "sourceId": "foreign-workers-act-1999",
+       "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-ac4635f9c9cf11d58d29efa7",
+       "quote": "Als de rechtstreekse onderaannemer niet ingaat op het verzoek om de informatiegegevens aan te brengen, brengen de aannemer en de intermediaire aannemer de sociaalrechtelijk inspecteurs daarvan onmiddellijk op de hoogte.",
+       "sourceId": "foreign-workers-act-1999",
+       "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-ac4635f9c9cf11d58d29efa7",
+       "quote": "worden toch bestraft als ze voorafgaand aan de inbreuk, vermeld in het eerste lid, op de hoogte zijn van het feit dat hun rechtstreekse onderaannemer een of meer illegaal verblijvende onderdanen van derde landen tewerkstelt",
+       "sourceId": "foreign-workers-act-1999",
+       "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e7",
+       "passageId": "p-ac4635f9c9cf11d58d29efa7",
+       "quote": "De geldboete wordt vermenigvuldigd met het aantal buitenlandse onderdanen op wie de inbreuk betrekking heeft. De vermenigvuldigde geldboete mag evenwel niet meer dan het honderdvoud van de maximumgeldboete bedragen.",
+       "sourceId": "foreign-workers-act-1999",
+       "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e8",
+       "passageId": "p-8c702c801b37e52b62548619",
+       "quote": "(3)<DVR 2023-10-27/17, art. 6, 017; Inwerkingtreding : 01-01-2025>",
+       "sourceId": "foreign-workers-act-1999",
+       "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e9",
+       "passageId": "p-8c702c801b37e52b62548619",
+       "quote": "worden een hoofdaannemer en een intermediaire aannemer, in het kader van een keten van onderaannemers, gestraft met een gevangenisstraf van zes maanden tot drie jaar en een strafrechtelijke geldboete van 600 tot 6000 euro, of met een van die straffen alleen, als hun onrechtstreekse onderaannemer",
+       "sourceId": "foreign-workers-act-1999",
+       "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e10",
+       "passageId": "p-8c702c801b37e52b62548619",
+       "quote": "als ze, voorafgaand aan de door hen gepleegde inbreuk, op de hoogte zijn van het feit dat hun onrechtstreekse onderaannemer een of meer illegaal verblijvende onderdanen van derde landen tewerkstelt.",
+       "sourceId": "foreign-workers-act-1999",
+       "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e11",
+       "passageId": "p-8c702c801b37e52b62548619",
+       "quote": "1� de opdrachtgever, buiten het kader van een onderaanneming, als zijn aannemer een van de inbreuken, vermeld in",
+       "sourceId": "foreign-workers-act-1999",
+       "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e12",
+       "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+       "quote": "De volgende regelgevende teksten treden in werking op 1 januari 2025",
+       "sourceId": "flemish-foreign-workers-amendment-2024-04-26-gazette",
+       "sourceSha256": "3bb2fe0dc4f9bfd9d3b8316abf53c3cd7da64d30931f04a3913ab2da09ee8dd7",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e13",
+       "passageId": "p-84d487f67eab8f1fb546a962",
+       "quote": "wordt het jaartal “2025” vervangen door het jaartal “2026”",
+       "sourceId": "flemish-foreign-workers-amendment-2024-12-20",
+       "sourceSha256": "68a778f7b05522f9fdeae701f692aca1aac11aa1206be9686007642efc115f51",
+       "versionEnd": "",
+       "versionId": "1521432",
+       "versionStart": "2024-12-31"
+      },
+      {
+       "id": "e14",
+       "passageId": "p-2c7a94324071413467302c5e",
+       "quote": "Dit besluit treedt in werking op 31 december 2024.",
+       "sourceId": "flemish-foreign-workers-amendment-2024-12-20",
+       "sourceSha256": "68a778f7b05522f9fdeae701f692aca1aac11aa1206be9686007642efc115f51",
+       "versionEnd": "",
+       "versionId": "1521433",
+       "versionStart": "2024-12-31"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "civil-code-book-7-act-2026": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+    "flemish-foreign-workers-amendment-2024-04-26-gazette": "3bb2fe0dc4f9bfd9d3b8316abf53c3cd7da64d30931f04a3913ab2da09ee8dd7",
+    "flemish-foreign-workers-amendment-2024-12-20": "68a778f7b05522f9fdeae701f692aca1aac11aa1206be9686007642efc115f51",
+    "foreign-workers-act-1999": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+    "programme-act-2006-12-27": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+    "programme-act-2006-limosa": "d5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378",
+    "public-procurement-act-2016": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+    "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+    "wellbeing-at-work-code-2017": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+   }
+  }
+ ],
+ "baseCommit": "5a618562c1b68e8a9bbec998e10592009d07d251",
+ "manifestSha256": "2d9cb99fd2b2a836f82314ba633ebb696b94e38b99cd2981fd57273107080173",
+ "packageId": "lp-a44af948700fdc8157b0a328",
+ "passages": {
+  "p-03792bb698542c5cca248282": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/programme-act-2006-12-27.jsonl",
+   "indexedRowSha256": "98e3c925b2787bae1f8cf7e9cefc90bb9f861bac9bba981f82ba408247d732de",
+   "metadataConsistent": true,
+   "passageId": "p-03792bb698542c5cca248282",
+   "sourceId": "programme-act-2006-12-27",
+   "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-078125df03800fbb177ac49e": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/wellbeing-at-work-code-2017.jsonl",
+   "indexedRowSha256": "263c6f11e35a089de68a79c0fb322d33a4b06cc24f2865ce631aacdd5d62b5eb",
+   "metadataConsistent": true,
+   "passageId": "p-078125df03800fbb177ac49e",
+   "sourceId": "wellbeing-at-work-code-2017",
+   "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-0c660e7e7afb3466975fd4d1": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/asbestos-fund-royal-decree-2007-05-11.jsonl",
+   "indexedRowSha256": "5746d1ba06c638199014e78b54ef756438847da7983ab2ce6d24e0d0768b700c",
+   "metadataConsistent": true,
+   "passageId": "p-0c660e7e7afb3466975fd4d1",
+   "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+   "sourceSha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-14f68a05ebbfc4eda9101c12": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "80aded020f251c14c1d5443f75fd0d7fb0e9ef0b862f8408f7ec1d63e1c9e8d9",
+   "metadataConsistent": true,
+   "passageId": "p-14f68a05ebbfc4eda9101c12",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-17de30dafa592b7fe1c5fd10": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/foreign-workers-act-1999.jsonl",
+   "indexedRowSha256": "987a0bba3d397222df3df1bffaa28d2850ab3ff9e212d09583ea6e4c875df6ae",
+   "metadataConsistent": true,
+   "passageId": "p-17de30dafa592b7fe1c5fd10",
+   "sourceId": "foreign-workers-act-1999",
+   "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-2c7a94324071413467302c5e": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-foreign-workers-amendment-2024-12-20.jsonl",
+   "indexedRowSha256": "4b4abc03d9c2b9d2067960b4f7cdf2ecbe1fe93f9f6e7a98cecde3a34f88a1a0",
+   "metadataConsistent": true,
+   "passageId": "p-2c7a94324071413467302c5e",
+   "sourceId": "flemish-foreign-workers-amendment-2024-12-20",
+   "sourceSha256": "68a778f7b05522f9fdeae701f692aca1aac11aa1206be9686007642efc115f51",
+   "status": "VERIFIED",
+   "versionId": "1521433"
+  },
+  "p-3242571d3cdc4d56eee8bb10": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "8e9a5beb5ca2cdbe22ddcc508b3b7d6ca6fbe7eb4f11c2301511dac6a4ab45fa",
+   "metadataConsistent": true,
+   "passageId": "p-3242571d3cdc4d56eee8bb10",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-39379c05d5e325b280478863": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/programme-act-2006-12-27.jsonl",
+   "indexedRowSha256": "f8258cec8d25d2202365bcc6ae643d0a42909b278942887d6729383e8ef41681",
+   "metadataConsistent": true,
+   "passageId": "p-39379c05d5e325b280478863",
+   "sourceId": "programme-act-2006-12-27",
+   "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-46ea56786f99c24dd80e85a9": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/wellbeing-at-work-code-2017.jsonl",
+   "indexedRowSha256": "9354ccfcf0e094a48a3e65a4916a2d6f5708ffdd72554861061109a248451c18",
+   "metadataConsistent": true,
+   "passageId": "p-46ea56786f99c24dd80e85a9",
+   "sourceId": "wellbeing-at-work-code-2017",
+   "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-4f3d727ac83799fa19238233": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/asbestos-fund-royal-decree-2007-05-11.jsonl",
+   "indexedRowSha256": "633caee7c7f9a4ed126257065f397cb66c9984957f38246e946d266aae9b9061",
+   "metadataConsistent": true,
+   "passageId": "p-4f3d727ac83799fa19238233",
+   "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+   "sourceSha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-51a84a939bb93ef0be6dd53e": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "ed3a69a16a211ddb972b2aaffd2a145e9a860e624baf0e181d844c997f95bd9e",
+   "metadataConsistent": true,
+   "passageId": "p-51a84a939bb93ef0be6dd53e",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-6443a96caf29a84e5a5ab3f1": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "b4e9d8a6cf0e6a317e014ecb31519eefb4ff8a38f71fa9e61cebbb99698ff92c",
+   "metadataConsistent": true,
+   "passageId": "p-6443a96caf29a84e5a5ab3f1",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-67449a80ee99bd5ed5fc619f": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/programme-act-2006-12-27.jsonl",
+   "indexedRowSha256": "628cb2e08a0fc5d03edf89e7d052665d53f7a83c1db0f0937142d301f7b78b8d",
+   "metadataConsistent": true,
+   "passageId": "p-67449a80ee99bd5ed5fc619f",
+   "sourceId": "programme-act-2006-12-27",
+   "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-69e9b2cb1999c7f1260ef6d6": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/wellbeing-at-work-code-2017.jsonl",
+   "indexedRowSha256": "4aa58dc340c3d64df85f9e21cba2fb1a45704d014da5d2c5aee62fe2de79720a",
+   "metadataConsistent": true,
+   "passageId": "p-69e9b2cb1999c7f1260ef6d6",
+   "sourceId": "wellbeing-at-work-code-2017",
+   "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-6fdc9ccd29811a01a3e27779": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/programme-act-2006-12-27.jsonl",
+   "indexedRowSha256": "a27360a35b368dae49c267a81cc7fb62b9b2102f99f313b7116102f863f71edc",
+   "metadataConsistent": true,
+   "passageId": "p-6fdc9ccd29811a01a3e27779",
+   "sourceId": "programme-act-2006-12-27",
+   "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-84d487f67eab8f1fb546a962": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-foreign-workers-amendment-2024-12-20.jsonl",
+   "indexedRowSha256": "128442cf0b6e057cba085f8f0a5cac3a6ebe049d828c91d9370ac5c0ca4d4e9a",
+   "metadataConsistent": true,
+   "passageId": "p-84d487f67eab8f1fb546a962",
+   "sourceId": "flemish-foreign-workers-amendment-2024-12-20",
+   "sourceSha256": "68a778f7b05522f9fdeae701f692aca1aac11aa1206be9686007642efc115f51",
+   "status": "VERIFIED",
+   "versionId": "1521432"
+  },
+  "p-8c702c801b37e52b62548619": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/foreign-workers-act-1999.jsonl",
+   "indexedRowSha256": "b92d956da90b1a055660620a1d280a9ca131f0dded5156cce1fc8bc44023927e",
+   "metadataConsistent": true,
+   "passageId": "p-8c702c801b37e52b62548619",
+   "sourceId": "foreign-workers-act-1999",
+   "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-ac4635f9c9cf11d58d29efa7": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/foreign-workers-act-1999.jsonl",
+   "indexedRowSha256": "8212cbbc785322eb1c849c5f1e7601890121088b95c25cf488b9e07f01bd2cfe",
+   "metadataConsistent": true,
+   "passageId": "p-ac4635f9c9cf11d58d29efa7",
+   "sourceId": "foreign-workers-act-1999",
+   "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-cf5ef35f1200c6b1839999de": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/wellbeing-at-work-code-2017.jsonl",
+   "indexedRowSha256": "7093c51e4b92a6598ae953387a1e9f0ff75d3140d84566f6485e2de8fac3339e",
+   "metadataConsistent": true,
+   "passageId": "p-cf5ef35f1200c6b1839999de",
+   "sourceId": "wellbeing-at-work-code-2017",
+   "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-d19519476fa43ea7b7859d92": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "c33e3bdd7d1d6b71eb88599d87ca390b3fbc6be7f1fdbb8f74ed8569bee363c5",
+   "metadataConsistent": true,
+   "passageId": "p-d19519476fa43ea7b7859d92",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-dd8e00660d3be5c3fae0beae": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/programme-act-2006-12-27.jsonl",
+   "indexedRowSha256": "5fe9fa9297abd24978c41190545db32df1b09f78c1ccfff9afb0ee7f384bd1e1",
+   "metadataConsistent": true,
+   "passageId": "p-dd8e00660d3be5c3fae0beae",
+   "sourceId": "programme-act-2006-12-27",
+   "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-dfcdc5f09b1e6b0f24f24440": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-foreign-workers-amendment-2024-04-26-gazette.jsonl",
+   "indexedRowSha256": "530d21d34a02b32f89afc4eecb2a4415d346a606113afb4c2cc44ddcc21e01e1",
+   "metadataConsistent": true,
+   "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+   "sourceId": "flemish-foreign-workers-amendment-2024-04-26-gazette",
+   "sourceSha256": "3bb2fe0dc4f9bfd9d3b8316abf53c3cd7da64d30931f04a3913ab2da09ee8dd7",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e3e2f212336cc5af7e07b22e": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "64f0e1c01766bb7f1f9d20f705d3d834b47bcaec7a00c3cd1e0ce714b4ae9fa5",
+   "metadataConsistent": true,
+   "passageId": "p-e3e2f212336cc5af7e07b22e",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e5b33c7758c2bc53eba3362a": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/programme-act-2006-12-27.jsonl",
+   "indexedRowSha256": "845b66819bdb652a4433e6816d6ce2784b3d576c36a6d463ed239154523013fd",
+   "metadataConsistent": true,
+   "passageId": "p-e5b33c7758c2bc53eba3362a",
+   "sourceId": "programme-act-2006-12-27",
+   "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e69e5ce90cac69c18c5c68d3": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-vlarem-ii-1995.jsonl",
+   "indexedRowSha256": "d1b4f015d50e902fbcb9ac20e996730d2af60af8477e58d7796dd540f3b2bfd2",
+   "metadataConsistent": true,
+   "passageId": "p-e69e5ce90cac69c18c5c68d3",
+   "sourceId": "flemish-vlarem-ii-1995",
+   "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-eadff31b9fbc53e2b2e0d518": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/asbestos-fund-royal-decree-2007-05-11.jsonl",
+   "indexedRowSha256": "8411b2c627c23756031af18ca8f64761630e4d51d7fd712c5a893d6a6127fec6",
+   "metadataConsistent": true,
+   "passageId": "p-eadff31b9fbc53e2b2e0d518",
+   "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+   "sourceSha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-f75d55c62e8e2b079e2777b1": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/programme-act-2006-12-27.jsonl",
+   "indexedRowSha256": "b93bd2e2a941ebb1431f97a63c2913e4de57a859623f5a2f9dc1df8287f4bd16",
+   "metadataConsistent": true,
+   "passageId": "p-f75d55c62e8e2b079e2777b1",
+   "sourceId": "programme-act-2006-12-27",
+   "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-ffd948d6158d0332701825ef": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/programme-act-2006-12-27.jsonl",
+   "indexedRowSha256": "3538d7b379b985fc96aeaf3c6b683f04ea09057320731a558b66f24cd213934a",
+   "metadataConsistent": true,
+   "passageId": "p-ffd948d6158d0332701825ef",
+   "sourceId": "programme-act-2006-12-27",
+   "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "asbestos-fund-royal-decree-2007-05-11": {
+   "authority": "LEGISLATION",
+   "sha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256",
+   "status": "VERIFIED"
+  },
+  "civil-code-book-7-act-2026": {
+   "authority": "LEGISLATION",
+   "sha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+   "status": "VERIFIED"
+  },
+  "flemish-foreign-workers-amendment-2024-04-26-gazette": {
+   "authority": "LEGISLATION",
+   "sha256": "3bb2fe0dc4f9bfd9d3b8316abf53c3cd7da64d30931f04a3913ab2da09ee8dd7",
+   "status": "VERIFIED"
+  },
+  "flemish-foreign-workers-amendment-2024-12-20": {
+   "authority": "LEGISLATION",
+   "sha256": "68a778f7b05522f9fdeae701f692aca1aac11aa1206be9686007642efc115f51",
+   "status": "VERIFIED"
+  },
+  "flemish-vlarebo-2007": {
+   "authority": "LEGISLATION",
+   "sha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+   "status": "VERIFIED"
+  },
+  "flemish-vlarem-ii-1995": {
+   "authority": "LEGISLATION",
+   "sha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+   "status": "VERIFIED"
+  },
+  "foreign-workers-act-1999": {
+   "authority": "LEGISLATION",
+   "sha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+   "status": "VERIFIED"
+  },
+  "pc124-frost-allowance-cao-binding-2026-10-22": {
+   "authority": "LEGISLATION",
+   "sha256": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114",
+   "status": "VERIFIED"
+  },
+  "programme-act-2006-12-27": {
+   "authority": "LEGISLATION",
+   "sha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+   "status": "VERIFIED"
+  },
+  "programme-act-2006-limosa": {
+   "authority": "LEGISLATION",
+   "sha256": "d5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378",
+   "status": "SUPERSEDED"
+  },
+  "public-procurement-act-2016": {
+   "authority": "LEGISLATION",
+   "sha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+   "status": "VERIFIED"
+  },
+  "unemployment-ministerial-decree-1991": {
+   "authority": "LEGISLATION",
+   "sha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+   "status": "VERIFIED"
+  },
+  "unemployment-royal-decree-1991": {
+   "authority": "LEGISLATION",
+   "sha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+   "status": "VERIFIED"
+  },
+  "wellbeing-at-work-code-2017": {
+   "authority": "LEGISLATION",
+   "sha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
