@@ -444,6 +444,35 @@ jobs:
             .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ steps.fingerprint.outputs.hash }}
 
+
+  recover-publication-prs:
+    name: Recover stranded prepared publication PRs
+    # Explicit owner opt-in. Never run on an agent request branch or reserve a
+    # Factory mutation writer. A recovered PR still requires normal review.
+    if: >-
+      vars.FLIE_FACTORY_RECOVER_STRANDED_PRS == 'true' &&
+      github.ref_name == github.event.repository.default_branch &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'recovery'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: legal-factory-recover-publication-prs
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Check out trusted recovery script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Recover missing unqueued publication PRs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/recover-publication-prs.py --apply
+
   start-publication-ci:
     # Pull-request runs triggered by this workflow's pushes wait for approval, so the required check never reaches a
     # publication branch. Start CI on unqueued publications; an enabled queue owns CI for eligible ready PRs.
