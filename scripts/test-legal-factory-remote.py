@@ -291,6 +291,85 @@ class RequestHealthTest(Fixture):
             self.assertEqual(len(cli.request_heads(args)), 1)
 
 
+class ReadFailureIsolationTest(Fixture):
+    def execute_rows(self, ex, bodies, lane="read-only"):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        rows = [(body["createdAt"], f"{remote.REQUEST_DIR}/{body['requestId']}.json",
+                 json.dumps(body).encode()) for body in bodies]
+        with mock.patch.object(cli, "branch_problem", return_value=None):
+            return cli.process_branch(ex, remote.REQUEST_PREFIX + SESSION_A, git(ex.root, "rev-parse", "HEAD"),
+                                      "origin/main", lane=lane, pending_rows=rows)
+
+    def test_interrupted_read_does_not_block_independent_read_or_answer_dependency(self):
+        ex = self.runner()
+        first = self.request("validate.digests", {"propositionIds": [pid(1)]})
+        dependent = self.request("validate.digests", {"propositionIds": [pid(2)],
+                                                       "queueRequestId": first["requestId"]})
+        independent = self.request("validate.digests", {"propositionIds": [pid(3)]})
+        original = ex.answer
+        attempts = []
+
+        def interrupted(raw, name, *args, **kwargs):
+            attempts.append(name[:-5])
+            if name == first["requestId"] + ".json":
+                raise claims.LedgerError("injected infrastructure failure")
+            return original(raw, name, *args, **kwargs)
+
+        with mock.patch.object(ex, "answer", side_effect=interrupted):
+            with self.assertRaisesRegex(claims.LedgerError, "1 interrupted read"):
+                self.execute_rows(ex, [first, dependent, independent])
+        self.assertEqual(attempts, [first["requestId"], independent["requestId"]])
+        self.assertFalse(ex.store.exists(remote.response_path(first["requestId"])))
+        self.assertFalse(ex.store.exists(remote.response_path(dependent["requestId"])))
+        durable = ex.store.read(remote.response_path(independent["requestId"]))
+        self.assertEqual(json.loads(durable)["status"], "OK")
+
+        recovered = self.runner()
+        self.assertEqual(self.execute_rows(recovered, [first, dependent]), 2)
+        self.assertEqual(json.loads(recovered.store.read(remote.response_path(first["requestId"])))["status"], "OK")
+        self.assertEqual(json.loads(recovered.store.read(remote.response_path(dependent["requestId"])))["status"],
+                         "INVALID")
+        self.assertEqual(recovered.store.read(remote.response_path(independent["requestId"])), durable)
+
+    def test_lost_acknowledgement_uses_durable_response_for_dependency(self):
+        ex = self.runner()
+        first = self.request("validate.digests", {"propositionIds": [pid(1)]})
+        dependent = self.request("validate.digests", {"propositionIds": [pid(2)],
+                                                       "queueRequestId": first["requestId"]})
+        original = ex.answer
+
+        def lost_ack(raw, name, *args, **kwargs):
+            response = original(raw, name, *args, **kwargs)
+            if name == first["requestId"] + ".json":
+                raise OSError("injected interruption after persistence")
+            return response
+
+        with mock.patch.object(ex, "answer", side_effect=lost_ack):
+            with self.assertRaisesRegex(claims.LedgerError, "1 interrupted read"):
+                self.execute_rows(ex, [first, dependent])
+        self.assertEqual(json.loads(ex.store.read(remote.response_path(first["requestId"])))["status"], "OK")
+        self.assertEqual(json.loads(ex.store.read(remote.response_path(dependent["requestId"])))["status"],
+                         "INVALID")
+        self.assertEqual(self.execute_rows(self.runner(), [first, dependent]), 0)
+
+    def test_read_failure_budget_and_mutation_barrier(self):
+        ex = self.runner()
+        reads = [self.request("validate.digests", {"propositionIds": [pid(1)]}) for _ in range(5)]
+        with mock.patch.object(ex, "answer", side_effect=claims.LedgerError("injected")) as answer:
+            with self.assertRaises(claims.LedgerError):
+                self.execute_rows(ex, reads)
+            self.assertEqual(answer.call_count, 3)
+        mutations = [self.request("claims.expire", {}) for _ in range(2)]
+        with mock.patch.object(ex, "answer", side_effect=claims.LedgerError("injected")) as answer:
+            with self.assertRaises(claims.LedgerError):
+                self.execute_rows(ex, mutations, lane="serialized")
+            self.assertEqual(answer.call_count, 1)
+        for body in reads + mutations:
+            self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
+
+
 class ClaimSchedulingTest(Fixture):
     def schedule(self, ex, rows_by_session):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
