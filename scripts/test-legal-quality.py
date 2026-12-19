@@ -333,13 +333,78 @@ class QualityTests(unittest.TestCase):
                 "temporalValidity":temporal}
 
     def set_known_interval(self):
+        self.registry["s"].update(authority="LEGISLATION", status="VERIFIED")
         for p in self.raw.values():
-            p["evidence"] = [{"id":"e1","sourceId":"s","sourceSha256":SHA}]
+            p["evidence"] = [{"id":"e1","sourceId":"s","sourceSha256":SHA,
+                              "passageId":"p-"+"a"*24,"versionId":"v1"}]
             p["legalValidity"] = {
                 "verifiedOn":DATE,
                 "entryIntoForce":{"status":"KNOWN","value":"2020-01-01","evidenceIds":["e1"]},
                 "applicationUntil":{"status":"OPEN_ENDED"},
                 "repeal":{"status":"OPEN_ENDED"}}
+
+    def test_legacy_boundary_requires_exact_indexed_evidence(self):
+        self.set_known_interval()
+        self.raw[DEP]["evidence"][0]["passageId"] = "p-"+"b"*24
+        snapshots = self.epoch_snapshots()
+        passage = "p-"+"b"*24
+
+        def project(rows, date="2026-12-14"):
+            return q.temporal_validity(self.a, self.result, self.raw, date,
+                                       self.registry, snapshot_passages=rows)
+
+        self.assertEqual(project(snapshots)["status"], "VALID")
+        self.assertEqual(project(snapshots)["temporalBlockersByProposition"], {})
+        self.assertEqual(project(snapshots, "2026-12-19")["status"], "VALID")
+        for key, wrong in (("id", "p-"+"c"*24), ("source", "other"),
+                           ("sourceSha256", OTHER), ("versionId", "v2"),
+                           ("authority", "SECONDARY"), ("status", "UNKNOWN")):
+            with self.subTest(key=key):
+                rows = {**snapshots, passage: {**snapshots[passage], key: wrong}}
+                blocked = project(rows)
+                self.assertEqual(blocked["status"], "REASSESS")
+                self.assertEqual(blocked["temporalBlockersByProposition"], {
+                    DEP: {"reasons": ["TEMPORAL_EVIDENCE_UNVERIFIED"],
+                          "fields": ["entryIntoForce:indexedEvidence"]}})
+        missing = dict(snapshots)
+        del missing[passage]
+        self.assertEqual(project(missing)["status"], "REASSESS")
+        # Historical exact-date semantics remain unchanged.
+        self.assertEqual(project(missing, DATE)["status"], "VALID")
+
+    def test_temporal_blockers_identify_missing_dependency_fields(self):
+        self.set_known_interval()
+        del self.raw[DEP]["legalValidity"]
+        projected = self.temporal_entry("2026-12-14")["temporalValidity"]
+        self.assertEqual(projected["temporalBlockersByProposition"], {
+            DEP: {"reasons": ["TEMPORAL_COVERAGE_UNKNOWN", "TEMPORAL_VERIFICATION_UNKNOWN"],
+                  "fields": ["applicationFrom|entryIntoForce", "applicationUntil", "repeal", "verifiedOn"]}})
+        self.assertEqual(projected["reasons"], projected["temporalBlockersByProposition"][DEP]["reasons"])
+        self.assertIsNone(projected["evidenceBoundReuseInterval"])
+        self.assertEqual(projected, self.temporal_entry("2026-12-14")["temporalValidity"])
+
+    def test_mixed_legacy_boundary_cannot_extend_explicit_epoch(self):
+        self.set_epochs(PID, self.epoch("2026-01-01", None))
+        self.set_epochs(DEP, self.epoch("2026-01-01", None))
+        self.raw[DEP]["evidence"].append({"id": "boundary", "sourceId": "s",
+                                         "sourceSha256": SHA, "passageId": "p-"+"b"*24,
+                                         "versionId": "v1"})
+        self.raw[DEP]["legalValidity"]["applicationUntil"] = {
+            "status": "KNOWN", "value": "2026-12-20", "evidenceIds": ["boundary"]}
+        snapshots = self.epoch_snapshots()
+        def project(rows, date):
+            return q.temporal_validity(self.a, self.result, self.raw, date, self.registry,
+                                       snapshot_passages=rows)
+        before = project(snapshots, "2026-12-19")
+        self.assertEqual(before["evidenceBoundReuseInterval"], {"from": DATE, "until": "2026-12-20"})
+        after = project(snapshots, "2026-12-20")
+        self.assertIn("LEGAL_TRANSITION_CROSSED", after["reasons"])
+        self.assertIn(DEP, after["temporalBlockersByProposition"])
+        self.assertIsNone(after["evidenceBoundReuseInterval"])
+        del snapshots["p-"+"b"*24]
+        unbound = project(snapshots, "2026-12-19")
+        self.assertIn("TEMPORAL_EVIDENCE_UNVERIFIED", unbound["reasons"])
+        self.assertIsNone(unbound["evidenceBoundReuseInterval"])
 
     def test_old_legacy_report_without_temporal_projection_not_reused(self):
         self.a["asOf"]="2026-12-12"
