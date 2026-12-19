@@ -3236,6 +3236,36 @@ class SubmissionTest(Fixture):
         self.assertEqual(replay["result"]["pullRequest"]["base"], "main")
         self.assertEqual(ex.ledger_factory().load()["claims"][0]["fence"], fence)
 
+    def test_legacy_recovery_requires_accepted_result_inventory_and_content(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.ok(ex, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])})
+        for alteration in ("changed", "omitted", "extra"):
+            with self.subTest(alteration=alteration):
+                runner = self.runner()
+                body = self.request("publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+                prepared, _ = runner.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+                self.assertEqual(prepared["status"], "OK", prepared["errors"])
+                publication = prepared["result"]
+                with remote.Worktree(runner, publication["commit"]) as wt:
+                    path = wt / queue.RESULTS / review["result"]["resultFile"]
+                    if alteration == "changed":
+                        value = json.loads(path.read_bytes())
+                        value["completedAt"] = "2026-12-12T08:31:00Z"
+                        write_json(path, value)
+                    elif alteration == "omitted":
+                        path.unlink()
+                    else:
+                        write_json(wt / queue.RESULTS / "unexpected.json", {})
+                    git(wt, "add", "-A")
+                    git(wt, "commit", "--quiet", "--amend", "--no-edit", "--allow-empty")
+                    git(wt, "push", "origin", f"HEAD:refs/heads/{publication['branch']}")
+                rejected = self.send(self.runner(), body)
+                self.assertEqual((rejected["status"], rejected["errors"][0]["code"]),
+                                 ("CONFLICT", "RESULT_SUBMISSION_NOT_BOUND"))
+                self.assertFalse(self.runner().store.exists("publications/" + review["requestId"]))
+
     def test_orphan_publication_does_not_replay_for_different_submission(self):
         ex = self.runner()
         package, fence = self.claim(ex, [2])
