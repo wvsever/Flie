@@ -828,5 +828,106 @@ class SourceIdentityRecheckTests(unittest.TestCase):
             self.assertEqual(source_recheck.indexed_catalog(root, {"act":{"sha256":"a"*64}}, [saved]), ({}, {}))
 
 
+
+
+class EffectiveThroughputTests(unittest.TestCase):
+    def fixture(self):
+        from legalfactory import effective_throughput as et
+        self.et = et
+        snapshot = {"baseCommit": "a" * 40, "asOf": "2026-12-19"}
+        anchor = "2026-12-19T10:00:00+00:00"
+        digest = "d" * 64
+        dims = {"correctness": "CORRECT", "contextCompleteness": "COMPLETE",
+                "evidenceCompleteness": "COMPLETE", "applicability": "VERIFIED",
+                "atomicity": "ATOMIC", "uniqueness": "UNIQUE",
+                "logicalCompleteness": "COMPLETE", "legalForce": "IN_FORCE"}
+        def assessment(i, date, stale=()):
+            return {"id": i, "asOf": date, "staleReasons": list(stale),
+                    "temporalValidity": {"status": "VALID", "evaluatedAsOf": snapshot["asOf"]},
+                    "resultReference": i, "resultSha256": i}
+        def result(i, date, disposition="PASS"):
+            return {"reference": i, "resultSha256": i,
+                    "phase": "INITIAL_REVIEW", "actor": {"role": "REVIEWER"},
+                    "completedAt": date, "item": {"inputSha256": digest, "disposition": disposition}}
+        def projected(pid, assessments, **kw):
+            return {"propositionId": pid, "propositionDigest": digest, "assessments": assessments,
+                    "dimensions": dims.copy(), "conflicts": [], "evidenceValidation": "PASS",
+                    "graphValidation": "PASS", "existingFactoryReady": True, **kw}
+        rows = [projected("a", [assessment("a1", "2026-12-18"), assessment("a2", "2026-12-19")]),
+                projected("b", [assessment("b1", "2026-12-18", ["SOURCE_CHANGED"])]),
+                projected("c", [assessment("c1", "2026-12-19")])]
+        rows[2]["dimensions"]["correctness"] = "INCORRECT"
+        projection = {**snapshot, "records": rows, "evidenceValidationPerformed": True,
+                      "invalidAssessments": [], "invalidResults": [], "policyVersion": "p",
+                      "corpusDigest": "c", "sourceRegistryDigest": "s"}
+        reconciliation = {**snapshot, "records": [
+            {"propositionId": r["propositionId"], "propositionDigest": digest,
+             "baselineMember": True, "currentlyRejected": r["propositionId"] != "a",
+             "currentRevisionChangeKinds": ["SUBSTANTIVE"]} for r in rows]}
+        acceptance = {**snapshot, "records": [{"propositionId": "a", "propositionDigest": digest,
+                      "blockers": [], "status": "NO_RECORDED_CHECKLIST_BLOCKERS",
+                      "currentAssessmentLinkedFinalPassResults": ["a2"]}]}
+        resolution = {**snapshot, "anchor": anchor, "scopes": {
+            name: {"currentlyVerifiedOriginObservations": n} for name, n in
+            (("wholeCorpus", 2), ("originalLR7DBaseline", 2), ("currentlyRejected", 0))}}
+        history = {"a": [result("reject", "2026-12-18T00:00:00+00:00", "REJECT"),
+                         result("a1", "2026-12-18T10:00:00+00:00"),
+                         result("a2", "2026-12-19T09:00:00+00:00")],
+                   "c": [result("c1", "2026-12-19T08:00:00+00:00")]}
+        return projection, reconciliation, acceptance, resolution, history, anchor
+
+    def test_unique_outcomes_separate_from_activity_and_acceptance(self):
+        args = self.fixture()
+        report = self.et.build(*args)
+        s = report["scopes"]["wholeCorpus"]
+        self.assertEqual(s["validatedAssessmentFiles"], 4)
+        self.assertEqual(s["currentAssessmentFiles"], 3)
+        self.assertEqual(s["additionalCurrentAssessmentFiles"], 1)
+        self.assertEqual(s["uniqueEvidenceValidatedNonconflictedAssessedPropositions"], 2)
+        self.assertEqual(s["uniqueVerifiedCorrectPropositions"], 1)
+        self.assertEqual(s["uniqueCrossDateValidVerifiedCorrectPropositions"], 1)
+        self.assertEqual(s["independentlyResolvedMaterialObservations"], 2)
+        self.assertEqual(s["currentSubstantiveRemediationWithoutRecordedAcceptanceBlockers"], 1)
+        self.assertIsNone(s["formallyAcceptedLR7DRemediation"])
+        self.assertIsNone(s["distinctLegalDefectsResolved"])
+        self.assertEqual(s["sameDigestRejectionToCurrentAssessmentLatency"],
+                         {"population": 2, "measured": 1, "unknown": 1,
+                          "p50Hours": 10.0, "p95Hours": 10.0, "maxHours": 10.0})
+        self.assertEqual(s["windows"]["24"]["current"]["uniqueCurrentlyAssessedPropositionsByFirstQualifyingCompletion"], 1)
+        self.assertEqual(s["windows"]["24"]["previous"]["uniqueCurrentlyAssessedPropositionsByFirstQualifyingCompletion"], 1)
+
+    def test_stale_conflict_evidence_and_unusable_dates_do_not_inflate_outcomes(self):
+        args = self.fixture()
+        args[0]["records"][0]["conflicts"] = [{"dimension": "correctness"}]
+        args[0]["records"][2]["evidenceValidation"] = "FAIL"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["uniqueEvidenceValidatedNonconflictedAssessedPropositions"], 0)
+        self.assertEqual(s["uniqueCrossDateValidAssessedPropositions"], 0)
+        self.assertIsNone(s["sameDigestRejectionToCurrentAssessmentLatency"]["p95Hours"])
+        args = self.fixture()
+        args[4]["a"][1]["completedAt"] = "2026-12-20T00:00:00+00:00"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["assessedPropositionsWithoutUsableCompletion"], 1)
+        self.assertEqual(s["sameDigestRejectionToCurrentAssessmentLatency"]["measured"], 0)
+
+    def test_fail_closed_on_snapshot_digest_and_duplicate_identity(self):
+        args = self.fixture()
+        args[1]["baseCommit"] = "other"
+        with self.assertRaisesRegex(ValueError, "snapshot mismatch"):
+            self.et.build(*args)
+        args = self.fixture()
+        args[4]["a"][1]["resultSha256"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "binding mismatch"):
+            self.et.build(*args)
+        args = self.fixture()
+        args[0]["records"].append(args[0]["records"][0])
+        with self.assertRaisesRegex(ValueError, "duplicate throughput identity"):
+            self.et.build(*args)
+        args = self.fixture()
+        args[0]["evidenceValidationPerformed"] = False
+        with self.assertRaisesRegex(ValueError, "evidence-validated"):
+            self.et.build(*args)
+
+
 if __name__ == "__main__":
     unittest.main()
