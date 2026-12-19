@@ -230,3 +230,34 @@ and later adverse reviews remain visible. The Markdown and JSON summaries
 count correction chains, not distinct defects or claimable packages.
 These diagnostics do not dispatch work, create new review packages, grant
 claims or change existing closure, acceptance or retrieval requirements.
+
+
+## Effective legal Factory throughput
+
+The unified LR7-D artifact includes `effective-throughput.json`, with a compact
+summary in reconciliation JSON and Markdown. It reuses the evidence-validated
+quality projection, independently verified finding-resolution throughput and
+the existing acceptance checklist from the same commit/date. Whole-corpus,
+original baseline and currently rejected scopes are separate. Counts are by
+unique proposition identity at its current digest; multiple current sidecars
+are activity rather than additional propositions. Positive correctness requires
+complete positive core dimensions, known legal force, verified evidence and
+graph checks, and no assessment conflict. Cross-date validity uses the existing
+validated temporal predicate, not an extension of legal applicability.
+
+Adjacent 1h, 6h, 24h, 7d and 30d UTC windows use the pinned commit timestamp
+and the earliest currently qualifying review completion per proposition. These
+are snapshot-conditioned completion observations, not reconstructed historical
+state transitions, publication dates or net progress. A repeated same-digest
+review can change the earliest currently qualifying timestamp when an earlier
+assessment becomes stale; the report does not imply a new legal discovery.
+Latency uses the earliest preceding explicit same-digest REJECT result and
+first qualifying current assessment completion, with measured/unknown counts
+and nearest-rank P50/P95/max. Claim-to-publication latency is not established.
+
+Verified finding closures are origin observations, not distinct semantic legal
+defects. Current substantive corrections with no recorded checklist blockers
+are candidates within the reconciled population, not accepted remediation.
+Formal acceptance remains unknown until an explicit verified lifecycle
+attestation exists. The report neither changes legal records nor authorizes
+retrieval, approval, dispatch or remediation.
