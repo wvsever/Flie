@@ -1,0 +1,102 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-19T17:59:00Z",
+  "executorCommit": "5a618562c1b68e8a9bbec998e10592009d07d251",
+  "requestCommit": "febea42522ad743b51576124e2c72449dc45b4a9",
+  "runAttempt": "1",
+  "runId": "50520405498",
+  "startedAt": "2026-12-19T17:58:44Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 1056157,
+   "path": "responses/fr-0d2f0f8b-e9a6-4f4a-9c3d-10b7fc083008/temporal-review-candidates.json",
+   "sha256": "c16b420fc86f45b7ca613ce6e83b9d05cf5be323f570f88c59a5654cf2efbf43"
+  }
+ ],
+ "operation": "quality.report",
+ "requestId": "fr-0d2f0f8b-e9a6-4f4a-9c3d-10b7fc083008",
+ "requestSha256": "f30d0e7c8ecf012d57331eaaac42aa67a03ceb4e0c422b614b279c4c51958b92",
+ "result": {
+  "baseCommit": "5a618562c1b68e8a9bbec998e10592009d07d251",
+  "evidenceValidationPerformed": true,
+  "invalidAssessments": 0,
+  "summary": {
+   "adversarialDiscoveryClaimConflicts": 0,
+   "adversarialDiscoveryEligible": 0,
+   "adversarialDiscoveryPopulation": 3600,
+   "adversarialDiscoveryReadinessUnverified": 0,
+   "adversarialDiscoveryScopeUnknown": 3600,
+   "ambiguousLifecyclePropositions": 0,
+   "assessmentFiles": 1720,
+   "assessmentHistoryCandidatePropositions": 1446,
+   "assessmentValidationExecuted": 1720,
+   "assessmentValidationKeyAttempts": 30,
+   "assessmentValidationKeySkipped": 1690,
+   "assessmentValidationReused": 0,
+   "conflictingPropositions": 0,
+   "crossDateValidAdversarialAssessments": 0,
+   "crossDateValidAssessments": 0,
+   "currentAdversarialAssessments": 0,
+   "currentOpenMaterialFindings": 20,
+   "currentStructuredFindings": 37,
+   "currentlyUsableTemporalAttestations": 0,
+   "currentlyValidAssessments": 30,
+   "existingFactoryReadyWithProvidedChecks": 4548,
+   "existingReadinessNotValidated": 0,
+   "invalidAssessments": 0,
+   "invalidResultFiles": 0,
+   "invalidTemporalAttestations": 0,
+   "legacyAssessmentPropositions": 1322,
+   "persistentTemporalAssessments": 0,
+   "persistentTemporalPropositions": 0,
+   "propositions": 8502,
+   "propositionsWithHistoricalSourceBlockerObservations": 1157,
+   "propositionsWithSourceBlockers": 30,
+   "publishedAdversarialAssessments": 0,
+   "publishedTemporalAttestations": 0,
+   "rejected": 1187,
+   "restoredTemporalAssessments": 0,
+   "restoredTemporalPropositions": 0,
+   "resultFiles": 2520,
+   "staleAssessments": 1690,
+   "structurallyValidTemporalAttestations": 0,
+   "temporalBlockedBoundRecords": 1325,
+   "temporalOnlyRecoveryAssessments": 1689,
+   "temporalOnlyRecoveryPropositions": 1322,
+   "validAssessments": 1720
+  },
+  "temporalCandidates": {
+   "asOf": "2026-12-19",
+   "baseCommit": "5a618562c1b68e8a9bbec998e10592009d07d251",
+   "candidateAssessments": 1689,
+   "candidatePropositions": 1322,
+   "candidatePropositionsByPriority": {
+    "P0": 48,
+    "P1": 48,
+    "P2": 489,
+    "P3": 737,
+    "UNKNOWN": 0
+   },
+   "corpusDigest": "501fac5a656ce1a06484daf74dc0f424cae64b62fc43b64c1dbf846737f269b3",
+   "evidenceValidationPerformed": true,
+   "excludedAssessments": {
+    "NOT_HISTORICAL_STALE": 30,
+    "OTHER_OR_INCONSISTENT_BLOCKERS": 1
+   },
+   "invalidAssessments": 0,
+   "liveClaimsChecked": false,
+   "openPrsChecked": false,
+   "policyVersion": "2.1.0",
+   "purpose": "TEMPORAL_REVIEW_DISCOVERY_ONLY",
+   "schemaVersion": "1.0.0",
+   "semanticApproval": false,
+   "sourceRegistryDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261219-p1-temporal",
+ "status": "OK"
+}
