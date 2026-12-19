@@ -1,0 +1,65 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-19T17:56:55Z",
+  "executorCommit": "5a618562c1b68e8a9bbec998e10592009d07d251",
+  "requestCommit": "2f4ab17b7b1de55c73738af42c94479e4a6313be",
+  "runAttempt": "1",
+  "runId": "50520258014",
+  "startedAt": "2026-12-19T17:56:47Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 8703,
+   "path": "responses/fr-438ced3c-7bd2-49e1-84e6-0d5f12190001/repair-proposals.json",
+   "sha256": "6e5ca722a70fe6cae08838e9d45f5497645489ed9dd7b9df3f3c34b3308915cd"
+  }
+ ],
+ "operation": "repair.prepare",
+ "requestId": "fr-438ced3c-7bd2-49e1-84e6-0d5f12190001",
+ "requestSha256": "6e359bbddb85b441abee393c9c3add7add5ae6428ad7ed1f1a19f88cde4e72f3",
+ "result": {
+  "baseCommit": "5a618562c1b68e8a9bbec998e10592009d07d251",
+  "items": [
+   {
+    "assessmentId": "qa-33098216e0627f2d693b587397125fe6f194cdb3dbfc495f5fe89d475d8a63b7",
+    "evidenceBlockers": [],
+    "proposalId": "ebr-28cd3349bb6ae8169c386bfcdd8e2d1ef9c01254dc640ddf273946b5cb64762a",
+    "propositionId": "lk-ca1577ba-0308-4d5c-8674-02d506ae263e",
+    "status": "TECHNICAL_CANDIDATE",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:flemish-vlarema-2012"
+    ]
+   },
+   {
+    "assessmentId": "qa-514445b33a101ce99c2dea529198511526aea73b2762c17a74bbf55e69f78865",
+    "evidenceBlockers": [],
+    "proposalId": "ebr-636fd68854874eb46741098e92981a791d814aab5565f4e39dfa4b0be0642718",
+    "propositionId": "lk-873c04e0-309e-46eb-b0a1-36c541135238",
+    "status": "TECHNICAL_CANDIDATE",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:flemish-vlarema-2012"
+    ]
+   },
+   {
+    "assessmentId": "qa-be1ce8c432e542a76ae18c18f3c95374db2924296260bbf79d5e343485c16152",
+    "evidenceBlockers": [
+     "ASSESSMENT_DEPENDENCY_BINDING_CHANGED_OR_UNKNOWN",
+     "ORIGINAL_FINDING:EXCEPTIONS",
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY"
+    ],
+    "proposalId": "ebr-f8e2a547e6fe1a09ab22e5c7d4b2165fefa46bc67d34fceb9634d307cee69cfc",
+    "propositionId": "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": [
+     "REVIEW_DEPENDENCY_BINDING_INCOMPLETE"
+    ]
+   }
+  ],
+  "semanticApproval": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-evidence-repair-20261219-b",
+ "status": "OK"
+}
