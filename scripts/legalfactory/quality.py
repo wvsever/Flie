@@ -619,7 +619,7 @@ def assessment_history_candidates(pid, digest, entries, history, as_of):
                 continue
             scope = {k: d[k] for k in ("reviewedScope", "scenario", "canonicalId") if k in d}
             values[a["propositionDigest"]][name].append({
-                "assessmentId": entry["id"], "value": d["value"], "scope": scope,
+                "assessmentId": entry["id"], "asOf": a["asOf"], "value": d["value"], "scope": scope,
             })
     for h in history:
         if h["phase"] not in ("INITIAL_REVIEW", "FINAL_REVIEW") or "item" not in h:
@@ -649,6 +649,8 @@ def assessment_history_candidates(pid, digest, entries, history, as_of):
                 reasons.append("SAME_RECORDED_SCOPE_DIFFERENT_VALUES")
             if len(scopes) > 1:
                 reasons.append("DISTINCT_RECORDED_SCOPES")
+            if len({o["asOf"] for o in observations}) > 1:
+                reasons.append("DIFFERENT_AS_OF_DATES")
             signals.update(reasons)
             group["dimensions"].append({"dimension": name, "signals": reasons,
                                         "observations": observations})
@@ -663,20 +665,39 @@ def assessment_history_candidates(pid, digest, entries, history, as_of):
 
 
 def history_report_files(report):
-    """Compact bounded discovery index; exact observations stay in canonical sidecars/results."""
+    """Bounded discovery shards containing exact observations, not legal verdicts."""
     rows = report["assessmentHistoryCandidates"]
-    # One line per candidate is deliberately small; shard even very large corpora.
-    files = {}
-    shards = []
-    for start in range(0, len(rows), 100):
-        batch = rows[start:start + 100]
-        name = f"assessment-history-{start // 100 + 1:04d}.json"
-        data = [{"propositionId": row["propositionId"], "currentDigest": row["currentDigest"],
-                 "signals": row["signals"], "resolution": row["resolution"],
-                 "digests": [g["propositionDigest"] for g in row["groups"]]}
-                for row in batch]
-        files[name] = rejection_inventory.stable(data).encode()
-        shards.append({"path": name, "count": len(data)})
+    files, shards = {}, []
+    batch, size = [], 2
+    byte_budget = 256 * 1024
+
+    def flush():
+        if not batch:
+            return
+        name = f"assessment-history-{len(shards) + 1:04d}.json"
+        data = b"[\n" + b",\n".join(batch) + b"\n]\n"
+        files[name] = data
+        shards.append({"path": name, "count": len(batch), "bytes": len(data)})
+        batch.clear()
+
+    for row in rows:
+        encoded = json.dumps(row, ensure_ascii=False, sort_keys=True,
+                             separators=(",", ":"), allow_nan=False).encode()
+        # Exceptionally large histories remain retrievable by their canonical
+        # records. Do not lose the candidate or silently truncate its observations.
+        if len(encoded) + 5 > byte_budget:
+            encoded = json.dumps({
+                "propositionId": row["propositionId"], "currentDigest": row["currentDigest"],
+                "signals": row["signals"], "resolution": row["resolution"],
+                "requiresCanonicalRetrieval": True,
+                "digests": [g["propositionDigest"] for g in row["groups"]],
+            }, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        if batch and (len(batch) == 100 or size + len(encoded) + 4 > byte_budget):
+            flush()
+            size = 2
+        batch.append(encoded)
+        size += len(encoded) + 2
+    flush()
     files["assessment-history-index.json"] = rejection_inventory.stable({
         "schemaVersion": "1.0.0", "baseCommit": report["baseCommit"], "asOf": report["asOf"],
         "evidenceValidationPerformed": report["evidenceValidationPerformed"],
