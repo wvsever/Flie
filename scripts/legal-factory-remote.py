@@ -548,6 +548,49 @@ def lease_setup_result(required):
             out.write(f"full_setup_required={int(required)}\n")
 
 
+ADAPTIVE_MAX_PASSES = 6
+ADAPTIVE_MAX_SECONDS = 180
+ADAPTIVE_BACKLOG_THRESHOLD = 4
+ADAPTIVE_AGE_THRESHOLD = 60
+
+
+def scheduling_backlog(rows, lane, now):
+    """Count unique durable IDs in this lane, with bounded advisory age.
+    Agent timestamps never authorize work or override request ordering."""
+    ids, ages = set(), {}
+    for created, path, raw in rows:
+        if not lane_matches(remote.lane_of(raw), lane):
+            continue
+        rid = path.rsplit("/", 1)[1][:-5]
+        ids.add(rid)
+        at = timestamp(created)
+        if at is not None and at <= now:
+            ages[rid] = min(ages.get(rid, float("inf")), max(0, now - at))
+    return len(ids), max(ages.values(), default=None), len(ids - ages.keys())
+
+
+def adaptive_drain_budget(count, oldest, configured_passes):
+    """Expand only a busy worker's next-pass budget; never poll an idle queue."""
+    busy = count >= ADAPTIVE_BACKLOG_THRESHOLD or (
+        count >= 2 and oldest is not None and oldest >= ADAPTIVE_AGE_THRESHOLD)
+    return ((max(configured_passes, ADAPTIVE_MAX_PASSES), ADAPTIVE_MAX_SECONDS)
+            if busy else (configured_passes, 120))
+
+
+def available_cpus():
+    try:
+        count = len(os.sched_getaffinity(0))
+    except (AttributeError, OSError):
+        count = os.cpu_count()
+    return max(1, count or 1)
+
+
+def publication_capacity(configured, jobs, cpus):
+    """Bound existing independent cohorts, leaving capacity for validation subprocesses.
+    Never increase beyond configured concurrency or admit additional kinds of work."""
+    return min(configured, max(1, jobs), max(1, cpus - 1))
+
+
 def cmd_sweep(args):
     """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
     the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
@@ -585,12 +628,23 @@ def cmd_sweep(args):
     tree_reads = inactive_skips = other_lane_skips = visited = 0
     lightweight_promotions = expensive_bypasses = priority_sync_promotions = 0
     scheduling_seconds = inventory_seconds = processing_seconds = 0.0
-    for pass_number in range(args.drain_passes):
+    adaptive = args.adaptive and args.lane in ("serialized", "publication")
+    planned_passes, planned_seconds = args.drain_passes, 120
+    scheduling_history = []
+    peak_workers = 0
+    cpus = available_cpus() if adaptive else None
+    def worker_count(jobs):
+        nonlocal peak_workers
+        workers = (publication_capacity(args.publication_workers, jobs, cpus) if adaptive
+                   else min(args.publication_workers, max(1, jobs)))
+        peak_workers = max(peak_workers, workers)
+        return workers
+    for pass_number in range(ADAPTIVE_MAX_PASSES if adaptive else args.drain_passes):
         if pass_number:
             # Never keep a warm executor working against a known superseded corpus. Check the current
             # main before admitting another pass. A new workflow/recovery will pick up the remainder.
-            if time.monotonic() - started >= 120 or git("rev-parse", "HEAD").strip() != git(
-                    "rev-parse", fetch_main(args)).strip():
+            if (pass_number >= planned_passes or time.monotonic() - started >= planned_seconds
+                    or git("rev-parse", "HEAD").strip() != git("rev-parse", fetch_main(args)).strip()):
                 break
             heads = request_heads(args)
         changed = [(sha, branch) for sha, branch in heads if seen.get(branch) != sha or branch in deferred]
@@ -638,6 +692,13 @@ def cmd_sweep(args):
             if not lease_reaped:
                 reap_leases()
                 lease_reaped = True
+        if adaptive:
+            count, oldest, unknown = scheduling_backlog(global_rows, args.lane, time.time())
+            planned_passes, planned_seconds = adaptive_drain_budget(count, oldest, args.drain_passes)
+            scheduling_history.append({"pass": pass_number + 1, "pendingIds": count,
+                                       "oldestAgeSeconds": round(oldest, 2) if oldest is not None else None,
+                                       "unknownAgeIds": unknown, "passLimit": planned_passes,
+                                       "secondsLimit": planned_seconds})
         known_pending = {path.rsplit("/", 1)[1][:-5] for _, path, _ in global_rows}
         _, cycles = dependency_order(global_rows)
         inventory_seconds += time.monotonic() - inventory_started
@@ -696,10 +757,15 @@ def cmd_sweep(args):
                 # Separate executors and private response-store refs; the
                 # shared response ref arbitrates each atomic push via CAS.
                 # No other publication branch visit overlaps this cohort.
+                workers = worker_count(len(rows))
                 print(f"Parallel fenced queue syncs: {len(rows)} requests, "
-                      f"{args.publication_workers} workers", flush=True)
-                with concurrent.futures.ThreadPoolExecutor(max_workers=args.publication_workers) as pool:
-                    futures = [pool.submit(visit, executor(args), sha, branch, [row]) for row in rows]
+                      f"{workers} workers", flush=True)
+                with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                    # Construct private executors inside the bounded worker pool, not for
+                    # the entire backlog before any response has been persisted.
+                    def sync_row(row):
+                        return visit(executor(args), sha, branch, [row])
+                    futures = [pool.submit(sync_row, row) for row in rows]
                     for future in futures:
                         collect(future.result())
                 ex.store.refresh()
@@ -720,8 +786,11 @@ def cmd_sweep(args):
         if parallel:
             # Each worker has its own response store and pinned publication worktree.
             # Atomic branch+response commits arbitrate overlapping submission sets.
-            with concurrent.futures.ThreadPoolExecutor(max_workers=args.publication_workers) as pool:
-                futures = [pool.submit(visit, executor(args), sha, branch) for sha, branch in parallel]
+            with concurrent.futures.ThreadPoolExecutor(max_workers=worker_count(len(parallel))) as pool:
+                def prepare_branch(item):
+                    sha, branch = item
+                    return visit(executor(args), sha, branch)
+                futures = [pool.submit(prepare_branch, item) for item in parallel]
                 for future in futures:
                     collect(future.result())
             ex.store.refresh()
@@ -746,6 +815,10 @@ def cmd_sweep(args):
                    "claimSchedulingSeconds": round(scheduling_seconds, 2),
                    "inventorySeconds": round(inventory_seconds, 2),
                    "processingSeconds": round(processing_seconds, 2)}
+    if adaptive:
+        diagnostics.update({"adaptiveScheduling": True, "availableCpus": cpus,
+                            "peakPublicationWorkers": peak_workers,
+                            "backlogAdmission": scheduling_history})
     print("Factory sweep diagnostics: " + json.dumps(diagnostics, sort_keys=True))
     if args.lane in ("read-only", "publication"):
         print(f"{len(heads)} request branch(es) swept in the {args.lane} lane")
@@ -1046,6 +1119,8 @@ def main(argv=None):
     s.set_defaults(fn=cmd_process)
     s = sub.add_parser("sweep")
     s.add_argument("--first", help="request branch to answer before the others (the branch that was pushed)")
+    s.add_argument("--adaptive", action="store_true",
+                   help="bounded backlog-aware draining and publication worker capacity")
     s.add_argument("--lease-only", action="store_true",
                    help="serialized sparse fast path; report full_setup_required if any heavy work exists")
     s.add_argument("--publication-workers", type=int, choices=(1, 2, 3, 4), default=1,
