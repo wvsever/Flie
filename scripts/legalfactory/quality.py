@@ -386,6 +386,41 @@ def assessment_current(entry, as_of):
     return a["asOf"] == as_of
 
 
+LIFECYCLE_STAGES = ("CLASSIFICATION", "REASSESSMENT", "INDEPENDENT_ACCEPTANCE")
+
+
+def lifecycle_coverage(assessments, as_of, required, conflicts=()):
+    """Track review purpose without changing quality gates or inferring session intent."""
+    by_result = collections.defaultdict(set)
+    for a in assessments:
+        if a.get("lifecycleStage") in LIFECYCLE_STAGES:
+            by_result[a["resultReference"]].add(a["lifecycleStage"])
+    ambiguous = {ref for ref, stages in by_result.items() if len(stages) > 1}
+    out = {"legacyAssessmentIds": sorted(a["id"] for a in assessments if not a.get("lifecycleStage")),
+           "ambiguousResultReferences": sorted(ambiguous), "stages": {}}
+    for stage in LIFECYCLE_STAGES:
+        history = [a for a in assessments if a.get("lifecycleStage") == stage]
+        current = [a for a in history if a["resultReference"] not in ambiguous and assessment_current(a, as_of)]
+        dimensions = {d for a in current for d in a.get("assessedDimensions", [])}
+        missing = sorted(set(required) - dimensions)
+        out["stages"][stage] = {
+            "historicalAssessmentIds": sorted({a["id"] for a in history}),
+            "currentAssessmentIds": sorted({a["id"] for a in current}),
+            "currentResultReferences": sorted({a["resultReference"] for a in current}),
+            "missingDimensions": missing,
+            "currentFullyAccounted": bool(current) and not missing and not conflicts,
+        }
+    return out
+
+
+def lifecycle_summary(rows):
+    return {stage: {
+        "historicalPropositions": sum(bool(r["reviewLifecycle"]["stages"][stage]["historicalAssessmentIds"]) for r in rows),
+        "currentPropositions": sum(bool(r["reviewLifecycle"]["stages"][stage]["currentAssessmentIds"]) for r in rows),
+        "currentFullyAccounted": sum(r["reviewLifecycle"]["stages"][stage]["currentFullyAccounted"] for r in rows),
+    } for stage in LIFECYCLE_STAGES}
+
+
 def validate_assessment(a, schema, domains, raw, digests, registry, indexed_results, policies, passages,
                         writers=None, *, incoming=None):
     """Return freshness reasons. Invalid records raise; stale history remains readable.
@@ -407,6 +442,12 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
     relevant = [i for i in result["items"] if i["propositionId"] == pid and i["inputSha256"] == digest]
     require(len(relevant) == 1, "result does not review this proposition digest")
     item = relevant[0]
+    if a.get("lifecycleStage") == "INDEPENDENT_ACCEPTANCE":
+        require(result["phase"] == "FINAL_REVIEW" and item["disposition"] == "PASS",
+                "independent acceptance requires a final PASS")
+        require(not item.get("unreadSources") and not any(
+            f["severity"] in protocol.BLOCKING and f["resolution"] in ("OPEN", "BOUNDED")
+            for f in item["findings"]), "independent acceptance requires a clean final review")
     require(actor["sessionId"] not in (writers if writers is not None else
                                        protocol.writers(indexed_results.values(), pid, digest)),
             "self-review cannot establish semantic assessment")
@@ -937,6 +978,10 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
                                     "temporalValidity":e["temporalValidity"],
                                     "resultReference":e["assessment"]["resultReference"],
                                     "resultSha256":e["assessment"]["resultSha256"],
+                                    "propositionDigest":e["assessment"]["propositionDigest"],
+                                    "lifecycleStage":e["assessment"].get("lifecycleStage"),
+                                    "assessedDimensions":sorted([*e["assessment"]["dimensions"],
+                                        *("productRelevance/" + d for d in e["assessment"]["productRelevance"])]),
                                     "sourceDigests":e["assessment"]["sourceDigests"],
                                     "dependencyDigests":e["assessment"]["dependencyDigests"],
                                     "policyVersion":e["assessment"]["policyVersion"],
@@ -944,6 +989,8 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
                                     "adversarialReview":{k:v["outcome"] for k,v in
                                                          e["assessment"].get("adversarialReview", {}).items()},
                                     "findingSubcodes":e["assessment"]["findingSubcodes"]} for e in by_pid[pid]]})
+        row["reviewLifecycle"] = lifecycle_coverage(row["assessments"], as_of,
+            [*DIMENSIONS, *("productRelevance/" + d for d in domains)], row["conflicts"])
         row["sourceBlockerDiagnostics"] = source_blockers.project(
             pid, raw, source_catalog, [e for e in by_pid[pid] if assessment_current(e, as_of)], indexed)
         row["historicalSourceBlockerObservations"] = source_blockers.historical_project(
@@ -984,6 +1031,9 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
                "dimensions":{k:dict(collections.Counter(r["dimensions"][k] for r in rows)) for k in DIMENSIONS},
                "productRelevance":{d:dict(collections.Counter(r["productRelevance"][d] for r in rows)) for d in domains},
                "reviewStatus":dict(collections.Counter(r["reviewStatus"] for r in rows))}
+    summary["reviewLifecycle"] = lifecycle_summary(rows)
+    summary["legacyAssessmentPropositions"] = sum(bool(r["reviewLifecycle"]["legacyAssessmentIds"]) for r in rows)
+    summary["ambiguousLifecyclePropositions"] = sum(bool(r["reviewLifecycle"]["ambiguousResultReferences"]) for r in rows)
     summary.update(assessment_work)
     summary["publishedTemporalAttestations"] = len(temporal_report["entries"]) + len(temporal_report["invalid"])
     summary["structurallyValidTemporalAttestations"] = len(temporal_report["entries"])

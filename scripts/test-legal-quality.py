@@ -141,6 +141,48 @@ class QualityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cannot support PASS"):
             self.validate()
 
+    def test_explicit_lifecycle_stage_is_validated_without_reinterpreting_history(self):
+        self.assertEqual(self.validate(), [])
+        original_id = q.assessment_id(self.a)
+        self.a["lifecycleStage"] = "CLASSIFICATION"
+        self.assertEqual(self.validate(), [])
+        self.assertNotEqual(q.assessment_id(self.a), original_id)
+        self.a["lifecycleStage"] = "REASSESSMENT"
+        self.assertEqual(self.validate(), [])
+        self.a["lifecycleStage"] = "INDEPENDENT_ACCEPTANCE"
+        with self.assertRaisesRegex(ValueError, "final PASS"):
+            self.validate()
+        self.result["items"][0]["disposition"] = "PASS"
+        with self.assertRaisesRegex(ValueError, "clean final review"):
+            self.validate()
+        self.result["phase"] = "INITIAL_REVIEW"
+        with self.assertRaisesRegex(ValueError, "final PASS"):
+            self.validate()
+
+    def test_lifecycle_coverage_is_explicit_not_session_naming(self):
+        def a(identifier, stage=None, stale=(), ref=None, dimensions=("correctness",)):
+            return {"id": identifier, "resultReference": ref or identifier,
+                    "lifecycleStage": stage, "asOf": DATE, "staleReasons": list(stale),
+                    "assessedDimensions": list(dimensions)}
+        legacy = a("lr7c-complete-session")
+        current = a("ordinary-session", "REASSESSMENT")
+        stale = a("old", "CLASSIFICATION", ("PROPOSITION_DIGEST_CHANGED",))
+        records = [legacy, current, stale]
+        out = q.lifecycle_coverage(records, DATE, ["correctness"])
+        self.assertEqual(out["legacyAssessmentIds"], [legacy["id"]])
+        self.assertEqual(out["stages"]["CLASSIFICATION"]["historicalAssessmentIds"], ["old"])
+        self.assertFalse(out["stages"]["CLASSIFICATION"]["currentFullyAccounted"])
+        self.assertTrue(out["stages"]["REASSESSMENT"]["currentFullyAccounted"])
+        self.assertEqual(out, q.lifecycle_coverage(list(reversed(records)), DATE, ["correctness"]))
+        self.assertFalse(q.lifecycle_coverage(records, DATE, ["correctness", "atomicity"])
+                         ["stages"]["REASSESSMENT"]["currentFullyAccounted"])
+        self.assertFalse(q.lifecycle_coverage(records, DATE, ["correctness"], ["conflict"])
+                         ["stages"]["REASSESSMENT"]["currentFullyAccounted"])
+        ambiguous = q.lifecycle_coverage(records + [a("other", "CLASSIFICATION", ref=current["id"])],
+                                         DATE, ["correctness"])
+        self.assertEqual(ambiguous["ambiguousResultReferences"], [current["id"]])
+        self.assertFalse(ambiguous["stages"]["REASSESSMENT"]["currentFullyAccounted"])
+
     def test_scope_independent_of_correctness(self):
         self.assertEqual(self.validate(),[])
         p=self.project(self.a)

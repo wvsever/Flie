@@ -239,7 +239,7 @@ class FreshProjectionCounts(unittest.TestCase):
 class Remote(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
-        self.ex = types.SimpleNamespace(root=pathlib.Path(self.dir.name))
+        self.ex = types.SimpleNamespace(root=pathlib.Path(self.dir.name), _assessment_validation_cache=None)
         meta = {"asOf": AS_OF, "domains": {"construction": "CURRENT", "cleaning": "CANDIDATE"}, "baseCommit": "a" * 40}
         rows = Queries().rows()
         self.patch = mock.patch.object(retrieval, "build", return_value=(meta, rows))
@@ -282,6 +282,8 @@ class Remote(unittest.TestCase):
                 mock.patch.object(quality, "markdown", return_value="# report\n"):
             summary, files = remote.op_quality_report(self.ex, {}, {"asOf": AS_OF, "validateEvidence": False})
         self.assertIsNone(build.call_args.kwargs["evidence_cache"])
+        self.assertIsInstance(self.ex._assessment_validation_cache, quality.AssessmentValidationCache)
+        self.assertIs(build.call_args.kwargs["assessment_cache"], self.ex._assessment_validation_cache)
         self.assertEqual(summary["summary"], {"propositions": 3})
         self.assertEqual(set(files), {"quality-projection.json", "quality-baseline.md"})
         with self.assertRaises(remote.Refusal):

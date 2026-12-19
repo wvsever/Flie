@@ -168,6 +168,15 @@ def reconcile(inventory, projection, cohort, history, read_record):
         for disposition in row["currentRevisionImprovementDispositions"]:
             dispositions[disposition] += 1
         row["currentDigestFinalReviewResults"] = final
+        explicit = [h for h in finding_ledger.visible(row["publishedHistory"], projection["asOf"])
+                    if h["phase"] == "IMPROVEMENT" and h.get("remediationClaim")
+                    and h.get("item", {}).get("findingMappings")]
+        row["remediationLifecycle"] = {
+            "historicalResultReferences": sorted({h["reference"] for h in explicit}),
+            "currentChangedResultReferences": sorted({h["reference"] for h in explicit
+                if h["item"].get("outputSha256") == q["propositionDigest"]
+                and h["item"].get("inputSha256") != q["propositionDigest"]}),
+        }
         for kind in row["currentRevisionChangeKinds"]:
             changes[kind] += 1
         # A final-review result is not necessarily a qualifying pass.
@@ -205,6 +214,12 @@ def reconcile(inventory, projection, cohort, history, read_record):
     # Remove LR7-C's broad suggestion list; only this report's restricted routing is offered.
     report.pop("candidateRemediationPackages")
     s["auditMetrics"] = audit_metrics(report["records"])
+    s["remediationLifecycle"] = {p: {
+        "historicalPropositions": sum(bool(r["remediationLifecycle"]["historicalResultReferences"])
+                                      for r in report["records"] if r["priority"] == p),
+        "currentChangedPropositions": sum(bool(r["remediationLifecycle"]["currentChangedResultReferences"])
+                                          for r in report["records"] if r["priority"] == p),
+    } for p in PRIORITIES}
     report["completion"] = "NOT_ATTESTED"
     return report
 
@@ -286,7 +301,23 @@ def acceptance_diagnostics(report, ledger):
             reasons.append("FORMAL_REJECTION_RETAINED")
         if row["lifecycle"] != "ACTIVE":
             reasons.append("NON_ACTIVE_LIFECYCLE")
+        explicit_changes = [h for h in changes if h.get("remediationClaim") and h["item"].get("findingMappings")]
+        tagged = set(row.get("reviewLifecycle", {}).get("stages", {}).get(
+            "INDEPENDENT_ACCEPTANCE", {}).get("currentResultReferences", []))
+        explicit_passes = [h for h in passing if h["reference"] in tagged and h["reference"] in current_refs]
+        explicit_latest = max((protocol._instant(h["completedAt"]) for h in explicit_passes), default=None)
+        explicit_blockers = list(reasons)
+        if not explicit_changes:
+            explicit_blockers.append("NO_EXPLICIT_REMEDIATION_RESULT")
+        if not explicit_passes:
+            explicit_blockers.append("NO_CURRENT_EXPLICIT_ACCEPTANCE_REVIEW")
+        elif any(h not in passing and protocol._instant(h["completedAt"]) >= explicit_latest for h in reviews):
+            explicit_blockers.append("ADVERSE_REVIEW_AFTER_EXPLICIT_ACCEPTANCE")
         diagnostics.append({"propositionId": pid, "propositionDigest": digest, "priority": row["priority"],
+                            "explicitRemediationResults": sorted(h["reference"] for h in explicit_changes),
+                            "explicitIndependentAcceptanceResults": sorted(h["reference"] for h in explicit_passes),
+                            "independentAcceptanceBlockers": sorted(set(explicit_blockers)),
+                            "independentAcceptanceStatus": "CHECKLIST_VERIFIED" if not explicit_blockers else "NOT_VERIFIED",
                             "improvementResults": sorted(h["reference"] for h in changes),
                             "independentFinalReviewResults": sorted(h["reference"] for h in reviews),
                             "cleanFinalPassResults": sorted(h["reference"] for h in passing),
@@ -303,6 +334,7 @@ def acceptance_diagnostics(report, ledger):
             "summary": {"population": len(diagnostics),
                         "withRecordedBlockers": sum(bool(r["blockers"]) for r in diagnostics),
                         "withoutRecordedChecklistBlockers": sum(not r["blockers"] for r in diagnostics),
+                        "explicitIndependentAcceptanceVerified": sum(r["independentAcceptanceStatus"] == "CHECKLIST_VERIFIED" for r in diagnostics),
                         "blockerCounts": dict(sorted(collections.Counter(
                             b for r in diagnostics for b in r["blockers"]).items()))},
             "records": diagnostics}
@@ -429,6 +461,7 @@ def markdown(report):
                   f"- Current changed revisions checked: {a['population']}",
                   f"- With recorded blockers: {a['withRecordedBlockers']}",
                   f"- Without recorded checklist blockers: {a['withoutRecordedChecklistBlockers']}",
+                  f"- Explicit independent acceptance checklist verified: {a['explicitIndependentAcceptanceVerified']}",
                   "", "| Recorded blocker | Revisions |", "|---|---:|"]
         lines += [f"| {k} | {v} |" for k,v in a["blockerCounts"].items()]
         lines += ["", "See acceptance-checklist.json for exact review and finding observation references. "
