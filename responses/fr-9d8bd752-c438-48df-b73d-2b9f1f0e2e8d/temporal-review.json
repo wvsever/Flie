@@ -1,0 +1,155 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-052f86b894d83cd85983634f81b43757ed1040eefe12c994a627e6d48d6c3bbe",
+   "assessmentSha256": "052f86b894d83cd85983634f81b43757ed1040eefe12c994a627e6d48d6c3bbe",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "e76d61c01a9c339050a072f6a777b54c03a3e430140ed939396c713a20631e15",
+    "atomicity": "649d21be3baca231aefd93f840cdbdbea55c4fed4c797db18e35dc6490983c69",
+    "contextCompleteness": "570df1893bce242845e18a92d268ca98c59b7a43018da84da95c9236795a0ee7",
+    "correctness": "ff7e2707d621bf7f8e21e7f0af171556fe4fc72fd07ec4fa77fe4c4380782842",
+    "evidenceCompleteness": "4e7caecabad5a66d0174fe603a61a304cf5dc867ee041c791d82e93649faae3d",
+    "legalForce": "397d55f48d2904a267205fe69e781f946db22b8d21cadc172047c49bbd3a4e33",
+    "logicalCompleteness": "983b951f674b94b4b5015880d96d3cdfa024fd718cef71d6aec2558c02c40dba",
+    "productRelevance/cleaning": "ed14f9732fb5c109bcd9ad3873300e1acedb88e6983992d52f177118ad913a09",
+    "productRelevance/construction": "3f836457d220b0851c560dbfdd1f7dff94da50043748597b3b4dcf384debdd24",
+    "productRelevance/employment-agencies": "70dee2518126091d60175323cb97c8df4dfcef499eb13872d430f1e7c958de58",
+    "productRelevance/logistics": "dd249832ba9f23557a7991d3aed067f5d25e48f8e72ecf331db05b2638474cce",
+    "productRelevance/maintenance": "2e44c984a07ba8018140c11a565edcc22e7db5775f1570ca108dff9ed5ec29cb",
+    "productRelevance/manufacturing": "02396cecd66e4fe2544e6917f03c83d79416de60d481440977467976b25703bc",
+    "uniqueness": "02c1ba413da1b5aa5035dff57cbd4689133f65c25e9e442838e9983e85751402"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "LOGIC",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "Self-reference leaves the qualifying-work calculation unresolved. Do not silently substitute art. 5 or infer current eligibility.",
+     "id": "f1",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "rootCause": "MISSING_CONTEXT",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json",
+   "originalResultSha256": "206935a97c6d3374a0dfdc534e30cf69d0d07bb10a7395e6506ecd0981214b4e",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-d254c4433ceb01432c4aa148"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-c2291de8d7b8b7e663483410"
+    }
+   ],
+   "originalReviewerSession": "gpt-lr7-energy-13-20261217",
+   "originalUnreadSources": [
+    "Authentic Belgian Official Gazette text, correction if any, VCRO art. 4.2.4 complete conditions, current housing premium and transition rules"
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-d254c4433ceb01432c4aa148"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-c2291de8d7b8b7e663483410"
+    }
+   ],
+   "propositionDigest": "adc32ddbb09ffc313fcf6929dc06018bcdba27fad84d3e67b2b601c28ff72279",
+   "propositionId": "lk-34697d72-1185-4770-b41e-efe8c92e208a",
+   "records": {
+    "lk-34697d72-1185-4770-b41e-efe8c92e208a": {
+     "declaredLegalValidity": null,
+     "digest": "adc32ddbb09ffc313fcf6929dc06018bcdba27fad84d3e67b2b601c28ff72279",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-d254c4433ceb01432c4aa148",
+       "quote": "Als de aanvraag betrekking heeft op een bestaande of een nieuwe zorgwoning met toepassing van artikel 4.2.4 van de Vlaamse Codex Ruimtelijke Ordening van 15 mei 2009",
+       "sourceId": "adaptation-premium-ministerial-decree-2019",
+       "sourceSha256": "d12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec",
+       "versionEnd": "",
+       "versionId": "1367041",
+       "versionStart": "2019-06-01"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-d254c4433ceb01432c4aa148",
+       "quote": "wordt de tegemoetkoming voor de zorgwoning berekend op de kostprijs van de werkzaamheden, vermeld in artikel 6 van dit besluit, ongeacht of de werkzaamheden betrekking hebben op de hoofdwooneenheid of op de ondergeschikte wooneenheid, of op beide samen.",
+       "sourceId": "adaptation-premium-ministerial-decree-2019",
+       "sourceSha256": "d12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec",
+       "versionEnd": "",
+       "versionId": "1367041",
+       "versionStart": "2019-06-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "adaptation-premium-ministerial-decree-2019": "d12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec"
+   }
+  }
+ ],
+ "baseCommit": "28450e21dab1aeb0252886b83266041d1f1cd6ba",
+ "manifestSha256": "c9fbf7de5b1c7f0ed1f6da8487356edd7034ddd573794d2ddd5fd6e7d0c7f8b7",
+ "packageId": "lp-255ef762f0a78e8d3988c7c0",
+ "passages": {
+  "p-c2291de8d7b8b7e663483410": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/adaptation-premium-ministerial-decree-2019.jsonl",
+   "indexedRowSha256": "b52620299433d5cd77e750e1dd889b8422cc2946e89cbb7eb832086746dfe8f1",
+   "metadataConsistent": true,
+   "passageId": "p-c2291de8d7b8b7e663483410",
+   "sourceId": "adaptation-premium-ministerial-decree-2019",
+   "sourceSha256": "d12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec",
+   "status": "VERIFIED",
+   "versionId": "1367043"
+  },
+  "p-d254c4433ceb01432c4aa148": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/adaptation-premium-ministerial-decree-2019.jsonl",
+   "indexedRowSha256": "be372d24de78b2b287af7af87b63bbcfec4a6a816ce40a2fe8ec628f4e1b18bd",
+   "metadataConsistent": true,
+   "passageId": "p-d254c4433ceb01432c4aa148",
+   "sourceId": "adaptation-premium-ministerial-decree-2019",
+   "sourceSha256": "d12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec",
+   "status": "VERIFIED",
+   "versionId": "1367041"
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "adaptation-premium-ministerial-decree-2019": {
+   "authority": "LEGISLATION",
+   "sha256": "d12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
