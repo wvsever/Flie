@@ -589,7 +589,12 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn('process --branch "$REQUEST_BRANCH"', process["run"])
         self.assertNotIn("sweep", json.dumps(read_only))
         self.assertIn("--lane serialized", json.dumps(serialized))
-        self.assertIn("sweep --first", json.dumps(serialized))
+        # Verify the actual state-changing sweep, including adaptive scheduling and priority routing.
+        answer = next(step for step in serialized["steps"] if step.get("name") == "Answer requests")
+        self.assertIn('sweep --adaptive --first "$REQUEST_BRANCH" --drain-passes 3', answer["run"])
+        self.assertIn("sweep --adaptive --first legal-factory/requests/flie-merge-queue --drain-passes 3",
+                      answer["run"])
+        self.assertIn("--lane core sweep", answer["run"])
 
     def test_publication_dispatch_does_not_enter_claim_writer(self):
         wf = self.load("legal-factory-requests.yml")
