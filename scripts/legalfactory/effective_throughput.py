@@ -111,7 +111,7 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
                    if prior and all(d is not None for d in rejects) else None)
         candidate = checklist.get(pid)
         # Checklist is explicitly not formal LR7-D acceptance.
-        ready = bool(candidate and not candidate["blockers"]
+        ready = bool(assessed and candidate and not candidate["blockers"]
                      and candidate["status"] == "NO_RECORDED_CHECKLIST_BLOCKERS"
                      and candidate["currentAssessmentLinkedFinalPassResults"]
                      and "SUBSTANTIVE" in reconciled[pid]["currentRevisionChangeKinds"]
@@ -125,8 +125,11 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
         windows = {}
         def window(start, stop, hours):
             count = sum(r["first"] is not None and start < r["first"] <= stop for r in assessed)
+            verified = sum(r["verified"] and r["first"] is not None and start < r["first"] <= stop for r in assessed)
             return {"uniqueCurrentlyAssessedPropositionsByFirstQualifyingCompletion": count,
-                    "perHour": round(count / hours, 6)}
+                    "perHour": round(count / hours, 6),
+                    "currentlyVerifiedCorrectPropositionsByFirstQualifyingAssessmentCompletion": verified,
+                    "currentlyVerifiedCorrectPropositionsPerHour": round(verified / hours, 6)}
         for hours in HOURS:
             middle = end - datetime.timedelta(hours=hours)
             windows[str(hours)] = {"current": window(middle, end, hours),
@@ -163,6 +166,7 @@ def build(projection, reconciliation, acceptance, resolution, history, anchor):
                 "Windows use first currently qualifying reviewer completion, not publication or historical state transitions.",
                 "Latency is a same-digest rejection-to-assessment proxy, not claim-to-merge latency.",
                 "Resolved observations are not deduplicated semantic legal defects.",
+                "Remediation candidates are limited to the LR7-D reconciliation population, even in whole-corpus scope.",
                 "Formal LR7-D acceptance is not attested by the existing checklist; null means unknown."
             ],
             "scopes": {name: scope(members, resolution["scopes"][name]) for name, members in scopes.items()}}
