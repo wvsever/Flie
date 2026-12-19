@@ -275,7 +275,7 @@ def resolution_history(obs, q, history, as_of):
                 "improvementFindingSha256": queue.sha(g) if g is not None else None,
                 "finalFindingSha256": queue.sha(f),
                 "projectedChainBindingVerified": bool(bound),
-                "currentEvidenceValid": fresh, "disputed": bool(q.get("conflicts")) or later_dispute,
+                "currentEvidenceValid": bool(fresh), "disputed": bool(q.get("conflicts")) or later_dispute,
             })
     return sorted(records, key=lambda x: (protocol._instant(x["completedAt"]), x["resolutionId"]))
 
