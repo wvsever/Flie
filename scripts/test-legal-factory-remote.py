@@ -520,6 +520,30 @@ class PublicationCheckpointTest(unittest.TestCase):
                          "PR_INVENTORY_INCOMPLETE")
         self.assertTrue(all(call[0] in ("names", "read") for call in store.method_calls))
 
+    def test_prefetch_deduplicates_and_fetches_only_missing_tree_blobs(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        a, b = "a" * 40, "b" * 40
+        store = mock.Mock()
+        store.repo = HERE
+        store.remote = "origin"
+        before = mock.Mock(stdout=f"{a} blob\n{b} missing\n".encode())
+        after = mock.Mock(stdout=f"{a} blob\n{b} blob\n".encode())
+        with mock.patch.object(health.subprocess, "run", side_effect=[before, mock.Mock(), after]) as run:
+            self.assertEqual(health.prefetch_blobs(store, [b, a, b]), 1)
+            self.assertEqual(run.call_count, 3)
+            self.assertEqual(run.call_args_list[0].kwargs["input"], f"{a}\n{b}\n".encode())
+            self.assertEqual(run.call_args_list[0].kwargs["env"]["GIT_NO_LAZY_FETCH"], "1")
+            self.assertEqual(run.call_args_list[1].kwargs["input"], f"{b}\n".encode())
+            self.assertIn("--stdin", run.call_args_list[1].args[0])
+        with mock.patch.object(health.subprocess, "run", side_effect=[before, mock.Mock(), before]):
+            with self.assertRaisesRegex(ValueError, "remain unavailable"):
+                health.prefetch_blobs(store, [a, b])
+        with self.assertRaisesRegex(ValueError, "invalid blob identity"):
+            health.prefetch_blobs(store, ["--upload-pack=invalid"])
+
     def test_legacy_inventory_requires_manifest_markers_and_exact_prepared_tree(self):
         import hashlib
         spec = importlib.util.spec_from_file_location(
