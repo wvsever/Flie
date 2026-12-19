@@ -1889,6 +1889,87 @@ class AssessmentTest(Fixture):
         self.assertIn(f"docs/legal-knowledge/review/assessments/{qa}.json", files)
         self.assertTrue(remote.publishable(f"docs/legal-knowledge/review/assessments/{qa}.json"))
 
+    def change_source_digest(self):
+        path = self.seed / queue.SOURCES
+        row = json.loads(path.read_text())
+        row["sha256"] = "d" * 64
+        path.write_text(json.dumps(row) + "\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "concurrent source update")
+        git(self.seed, "push", "--quiet", "origin", "main")
+
+    def stage_review(self, ex):
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(package)
+        return self.ok(ex, "submit.result", {"fence": fence, "result": review,
+                                              "assessments": [self.assessment(review)]}, SESSION_B)
+
+    def test_prepare_refuses_source_drift_after_submission(self):
+        ex = self.runner()
+        submitted = self.stage_review(ex)
+        self.change_source_digest()
+        response = self.send(ex, self.request("publish.prepare", {
+            "submissionRequestIds": [submitted["requestId"]]}, SESSION_B))
+        self.assertEqual(response["status"], "STALE", response)
+        self.assertEqual(response["errors"][0]["code"], "PUBLICATION_EVIDENCE_BINDING_INVALID")
+        self.assertEqual(response["result"]["stage"], "publish.prepare")
+        self.assertTrue(any(b.get("sourceId") == "src-a" for b in response["result"]["blockers"]))
+        branch = remote.PUBLISH_PREFIX + response["requestId"]
+        self.assertEqual(git(self.origin, "branch", "--list", branch), "")
+
+    def test_sync_refuses_source_drift_after_preparation(self):
+        ex = self.runner()
+        submitted = self.stage_review(ex)
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [submitted["requestId"]]}, SESSION_B)
+        branch = published["result"]["branch"]
+        before = git(self.origin, "rev-parse", branch)
+        self.change_source_digest()
+        response = self.send(self.runner(), self.request("publish.sync", {
+            "publicationRequestId": published["requestId"]}, SESSION_B))
+        self.assertEqual(response["status"], "STALE", response)
+        self.assertEqual(response["result"]["stage"], "publish.sync")
+        self.assertEqual(git(self.origin, "rev-parse", branch), before)
+
+    def test_admission_reports_source_defect_without_refusing_review_claim(self):
+        self.change_source_digest()
+        ex = self.runner()
+        defined = self.ok(ex, "packages.define", {"propositionIds": [pid(1)]}, SESSION_B)
+        blockers = defined["result"]["evidenceBindingBlockers"]
+        self.assertIn("SOURCE_DIGEST_CHANGED_OR_MISSING", {b["code"] for b in blockers})
+        self.assertEqual(blockers[0]["sourceId"], "src-a")
+        self.claim(ex, [1], session=SESSION_B)
+
+    def test_asserted_missing_passage_refused_but_blocked_passage_allowed(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(package)
+        missing = "p-" + "f" * 24
+        review["items"][0]["passages"] = [{"passageId": missing, "outcome": "YIELDED_CLAIMS"}]
+        refused = self.send(ex, self.request("submit.result", {"fence": fence, "result": review}, SESSION_B))
+        self.assertEqual(refused["status"], "STALE", refused)
+        self.assertEqual(refused["result"]["blockers"], [
+            {"code": "PASSAGE_MISSING", "propositionId": pid(1), "passageId": missing}])
+        review["items"][0]["passages"][0]["outcome"] = "BLOCKED"
+        self.ok(ex, "submit.result", {"fence": fence, "result": review,
+                                      "assessments": [self.assessment(review)]}, SESSION_B)
+
+    def test_explicit_snapshot_mismatch_reports_source_and_digests(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(package)
+        review["sourceSnapshot"] = [{"sourceId": "src-a", "sourceSha256": "d" * 64}]
+        response = self.send(ex, self.request("submit.result", {"fence": fence, "result": review}, SESSION_B))
+        self.assertEqual(response["status"], "STALE", response)
+        self.assertIn({"code": "SOURCE_SNAPSHOT_DIGEST_CHANGED", "sourceId": "src-a",
+                       "expectedDigest": HEX, "actualDigests": ["d" * 64]}, response["result"]["blockers"])
+
+    def test_new_assessment_gate_does_not_inspect_unrelated_historical_sidecars(self):
+        historical = self.seed / quality.ASSESSMENTS / "qa-historical.json"
+        write_json(historical, {"synthetic": "invalid legacy history"})
+        self.assertEqual(quality.fresh_publication_blockers(self.seed, []), [])
+        blockers = quality.fresh_publication_blockers(self.seed, [str(historical.relative_to(self.seed))])
+        self.assertEqual(blockers[0]["code"], "ASSESSMENT_INVALID")
+
     def test_compact_temporal_candidates_only(self):
         from legalfactory import temporal_discovery
 
