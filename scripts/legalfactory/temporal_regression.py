@@ -18,7 +18,8 @@ HORIZONS = (1, 7, 30, 90)
 DRIFT = frozenset({
     "PROPOSITION_DIGEST_CHANGED", "DEPENDENCY_DIGEST_CHANGED_OR_MISSING",
     "SOURCE_DIGEST_CHANGED_OR_MISSING", "POLICY_CHANGED",
-    "SOURCE_OR_DEPENDENCY_BINDING_UNKNOWN",
+    "SOURCE_OR_DEPENDENCY_BINDING_UNKNOWN", "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "DEPENDENCY_UNKNOWN", "PASSAGE_MISSING", "SOURCE_UNKNOWN",
 })
 BOUNDARY = "LEGAL_TRANSITION_CROSSED"
 EXPIRY = "TEMPORAL_ATTESTATION_EXPIRED"
@@ -27,8 +28,7 @@ METADATA = frozenset({
     "TEMPORAL_EVIDENCE_UNVERIFIED", "TEMPORAL_SOURCE_CONFLICT",
     "TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT", "MISSING_TEMPORAL_METADATA",
 })
-CORPUS_PATHS = ("docs/legal-knowledge", "legal-sources", "contracts",
-                ":(glob)docs/regulations*.md")
+CORPUS_PATHS = ("docs", "legal-sources", "contracts")
 ENGINE_PATHS = ("scripts",)
 
 
@@ -86,7 +86,8 @@ def snapshot(report, corpus, engine, captured_on, attestation_dates):
                 raise ValueError("duplicate assessment ID")
             temporal = assessment.get("temporalValidity") or {}
             reasons = set(assessment["staleReasons"]) | set(temporal.get("reasons", []))
-            if (temporal.get("evaluatedAsOf") != as_of
+            if (not {"reasons", "boundaries", "evidenceBoundReuseInterval"} <= temporal.keys()
+                    or temporal.get("evaluatedAsOf") != as_of
                     or temporal.get("status") not in ("VALID", "REASSESS")):
                 reasons.add("MISSING_TEMPORAL_METADATA")
             if temporal.get("status") == "REASSESS" and not reasons:
@@ -176,6 +177,17 @@ def compare(before, after, mass_count=10, mass_fraction=0.2):
     baseline, target = current_ids(before), current_ids(after)
     losses = baseline - target
     changes = []
+    expired = set()
+    expired_assessments = set()
+    for ident, att in after["attestationRows"].items():
+        previous = before["attestationRows"].get(ident)
+        if (previous and previous["assessmentId"] == att["assessmentId"]
+                and previous["verifiedThrough"] == att["verifiedThrough"]
+                and att["verifiedThrough"] is not None
+                and day(before["asOf"]) <= day(att["verifiedThrough"]) < day(after["asOf"])
+                and EXPIRY not in previous["reasons"] and EXPIRY in att["reasons"]):
+            expired.add(ident)
+            expired_assessments.add(att["assessmentId"])
     for ident in sorted(losses):
         a, b = old[ident], new.get(ident)
         reasons = set(b["reasons"]) if b else set()
@@ -188,11 +200,14 @@ def compare(before, after, mass_count=10, mass_fraction=0.2):
             day(before["asOf"]) < day(window["until"]) <= day(after["asOf"]))
         if b is None:
             category = "ASSESSMENT_MISSING"
-        elif not same_corpus or a["bindingDigest"] != b["bindingDigest"] or reasons & DRIFT:
-            category = "EVIDENCE_OR_CORPUS_DRIFT"
-        elif EXPIRY in reasons and reasons <= {EXPIRY}:
+        elif a["bindingDigest"] != b["bindingDigest"] or reasons & DRIFT:
+            category = "EVIDENCE_OR_BINDING_DRIFT_REPORTED"
+        elif not same_corpus:
+            category = "CORPUS_CHANGED_CAUSE_UNDETERMINED"
+        elif same_engine and ident in expired_assessments and reasons == {EXPIRY}:
             category = "ATTESTATION_EXPIRY_REPORTED"
-        elif same_engine and bounded and crossed and BOUNDARY in reasons and reasons <= {BOUNDARY}:
+        elif (same_engine and bounded and any(x["date"] == window["until"] for x in crossed)
+              and reasons == {BOUNDARY}):
             category = "EXPECTED_RECORDED_LEGAL_BOUNDARY"
         elif reasons & METADATA:
             category = "MISSING_OR_UNVERIFIED_METADATA"
@@ -230,7 +245,8 @@ def compare(before, after, mass_count=10, mass_fraction=0.2):
         "thresholds": {"minimumAssessments": mass_count, "minimumFraction": mass_fraction},
         "missingMetadataAssessments": sorted(k for k, v in new.items()
                                              if set(v["reasons"]) & METADATA),
-        "newlyExpiredAttestationIds": sorted(
+        "newlyExpiredAttestationIds": sorted(expired),
+        "attestationExpiryReasonChanges": sorted(
             k for k, v in after["attestationRows"].items()
             if EXPIRY in v["reasons"] and k in before["attestationRows"]
             and EXPIRY not in before["attestationRows"][k]["reasons"]),
@@ -271,9 +287,9 @@ def persistence(baseline, comparisons):
         rows.append({
             "days": days, "asOf": date_text, "baselineAssessments": len(valid),
             "baselinePropositions": len(propositions(baseline, valid)),
-            "conditionalWindowCandidates": len(candidates),
-            "conditionalWindowPropositions": len(propositions(baseline, candidates)),
-            "windowCandidateFraction": len(candidates) / len(valid) if valid else None,
+            "conditionalWindowCandidates": len(candidates) if not invalid(baseline) else None,
+            "conditionalWindowPropositions": len(propositions(baseline, candidates)) if not invalid(baseline) else None,
+            "windowCandidateFraction": len(candidates) / len(valid) if valid and not invalid(baseline) else None,
             "baselineAttestationsExpiringBeforeDate": sorted(
                 k for k, v in baseline["attestationRows"].items()
                 if v["verifiedThrough"] is not None
@@ -285,6 +301,8 @@ def persistence(baseline, comparisons):
 
 def capture(root, as_of):
     root = pathlib.Path(root).resolve()
+    sys.dont_write_bytecode = True
+    captured_on = dt.datetime.now(dt.timezone.utc).date().isoformat()
     clean(root)
     commit = git(root, "rev-parse", "HEAD").decode().strip()
     corpus = manifest(root, CORPUS_PATHS)
@@ -308,7 +326,9 @@ def capture(root, as_of):
     clean(root)
     if git(root, "rev-parse", "HEAD").decode().strip() != commit:
         raise ValueError("checkout changed during capture")
-    return snapshot(report, corpus, engine, dt.datetime.now(dt.timezone.utc).date().isoformat(), dates)
+    if dt.datetime.now(dt.timezone.utc).date().isoformat() != captured_on:
+        raise ValueError("capture crossed UTC midnight; repeat on one observation date")
+    return snapshot(report, corpus, engine, captured_on, dates)
 
 
 def main(argv=None):
