@@ -138,6 +138,91 @@ def report(rows, invalid, schema, assessments, indexed, registry, snapshots, pol
     return {"schemaVersion": VERSION, "entries": entries, "invalid": invalid}
 
 
+# A temporal-only stale assessment is a lead for independent review, not
+# a finding closure, a claimable package, or an authorization to reuse it.
+RECOVERY_REASONS = frozenset({
+    "TEMPORAL_COVERAGE_UNKNOWN", "TEMPORAL_VERIFICATION_UNKNOWN",
+    "TEMPORAL_EVIDENCE_UNVERIFIED", "TEMPORAL_SOURCE_CONFLICT",
+    "LEGAL_TRANSITION_CROSSED", "TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT",
+})
+RECOVERY_PRIORITIES = ("P0", "P1", "P2", "P3", "UNKNOWN")
+
+
+def recovery_backlog(rows, as_of):
+    """Distinguish temporal-only work from structural drift on the same snapshot.
+
+    Preserve every candidate assessment ID: a newer review does not supersede
+    earlier conflicting or distinct-scope assessments. Source groups overlap.
+    """
+    from . import quality as q
+
+    evaluated = q.day(as_of)
+    candidates, source_groups = [], {}
+    counts = dict.fromkeys(("persistentAssessments", "persistentPropositions",
+                            "openEndedPersistentAssessments", "temporalOnlyAssessments",
+                            "temporalOnlyPropositions", "mixedBlockerAssessments",
+                            "otherStaleAssessments", "missingProjectionAssessments"), 0)
+    priority_counts = dict.fromkeys(RECOVERY_PRIORITIES, 0)
+    for row in sorted(rows, key=lambda x: x["propositionId"]):
+        persistent = False
+        leads = []
+        for a in sorted(row["assessments"], key=lambda x: x["id"]):
+            temporal = a.get("temporalValidity")
+            if not temporal or temporal.get("evaluatedAsOf") != as_of:
+                counts["missingProjectionAssessments"] += 1
+                continue
+            reasons = set(a["staleReasons"]) | set(temporal["reasons"])
+            window = temporal.get("evidenceBoundReuseInterval")
+            if not reasons and q.assessment_current(a, as_of):
+                if window and q.day(window["from"]) <= evaluated and (
+                        window["until"] is None or evaluated < q.day(window["until"])):
+                    persistent = True
+                    counts["persistentAssessments"] += 1
+                    counts["openEndedPersistentAssessments"] += window["until"] is None
+                continue
+            temporal_reasons = reasons & RECOVERY_REASONS
+            if (not temporal_reasons or q.day(a["asOf"]) >= evaluated
+                    or "REVIEW_AFTER_PROJECTION_DATE" in reasons):
+                counts["otherStaleAssessments"] += 1
+                continue
+            # Recheck the exact proposition digest even if a malformed or
+            # legacy report failed to include a structural staleness reason.
+            structural = reasons - RECOVERY_REASONS
+            if a.get("propositionDigest") != row["propositionDigest"]:
+                structural.add("PROPOSITION_DIGEST_CHANGED")
+            if (not a.get("sourceDigests") or any(not h for h in a["sourceDigests"].values())
+                    or any(not h for h in a.get("dependencyDigests", {}).values())):
+                structural.add("SOURCE_OR_DEPENDENCY_BINDING_UNKNOWN")
+            if structural:
+                counts["mixedBlockerAssessments"] += 1
+                continue
+            leads.append({"assessmentId": a["id"], "asOf": a["asOf"],
+                          "resultReference": a["resultReference"],
+                          "sourceIds": sorted(a["sourceDigests"]),
+                          "reasons": sorted(temporal_reasons)})
+        counts["persistentPropositions"] += persistent
+        if not leads:
+            continue
+        priority = row["priority"] if row["priority"] in priority_counts else "UNKNOWN"
+        priority_counts[priority] += 1
+        counts["temporalOnlyAssessments"] += len(leads)
+        counts["temporalOnlyPropositions"] += 1
+        pid = row["propositionId"]
+        source_ids = sorted({sid for lead in leads for sid in lead["sourceIds"]})
+        candidates.append({"propositionId": pid, "propositionDigest": row["propositionDigest"],
+                           "priority": priority, "assessments": leads, "sourceIds": source_ids,
+                           "reviewStatus": row.get("reviewStatus")})
+        for sid in source_ids:
+            source_groups.setdefault(sid, []).append(pid)
+    candidates.sort(key=lambda x: (RECOVERY_PRIORITIES.index(x["priority"]), x["propositionId"]))
+    return {"schemaVersion": VERSION, "asOf": as_of, "purpose": "TEMPORAL_REVIEW_DISCOVERY_ONLY",
+            "semanticApproval": False, "claimEligibility": "NOT_EVALUATED",
+            "counts": counts, "propositionsByPriority": priority_counts,
+            "sourceGroups": [{"sourceId": sid, "propositionIds": sorted(pids)}
+                             for sid, pids in sorted(source_groups.items())],
+            "candidates": candidates}
+
+
 REVIEW_PACKAGE_VERSION = "1.0.0"
 REVIEW_QUESTIONS = (
     "publication and authentic text/version",
