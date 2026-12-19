@@ -1,0 +1,78 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-19T17:04:29Z",
+  "executorCommit": "d5320d882814bfe03a279066ea58cdd742edb417",
+  "requestCommit": "6479b2e3dfe0d7d429d6c429d3290e807f5e8887",
+  "runAttempt": "1",
+  "runId": "50514774697",
+  "startedAt": "2026-12-19T17:04:21Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 940,
+   "path": "responses/fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b905/package.json",
+   "sha256": "7efb1b78872601b5341079f3953463460573505678a2e1f77ad97e03e88affd7"
+  },
+  {
+   "bytes": 24834,
+   "path": "responses/fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b905/temporal-review.json",
+   "sha256": "678e49c930108d252c66131ee0da4515f9ea76aa7e784a5d8818ee0f7c0e26bf"
+  },
+  {
+   "bytes": 682586,
+   "path": "responses/fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b905/temporal-source-leads.json",
+   "sha256": "b7be1aa0b1eaba7227559164d443820035c5a4b381fccdf6e43ab61c86b3d36b"
+  }
+ ],
+ "operation": "temporal.define",
+ "requestId": "fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b905",
+ "requestSha256": "6dacf3831a1cecf107cba00f311b70e3ed469ad8d6def25d2f170e10d4d534d6",
+ "result": {
+  "package": {
+   "asOf": "2026-12-19",
+   "assessmentIds": [
+    "qa-181f50205b9d1dd22ac56aaf040c00c8e5e6e2a96c20a979c32c793e67c89cc0",
+    "qa-1a64931c3630223c8e3c51a84bc3321708c73c6ce4e4fff91667d3b38b2291e8",
+    "qa-ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058"
+   ],
+   "baseCommit": "d5320d882814bfe03a279066ea58cdd742edb417",
+   "members": [
+    {
+     "digest": "a19aec49ea2b8c36c92d66ecb504286e656fbce07e1b42b0ab4af0ed27f4ba31",
+     "id": "lk-0ef33276-41d0-40ab-91b7-fd31debe5504"
+    },
+    {
+     "digest": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+     "id": "lk-40607c35-6cd6-4774-9450-860dff434c8e"
+    },
+    {
+     "digest": "bbca5dcb00d2f3d2dc7b95db8df696a3f6712214993f72150b094adf9b5e173d",
+     "id": "lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e"
+    }
+   ],
+   "packageId": "lp-6c8ad5134d97f9fdcb7444d7",
+   "protocolVersion": "1.1.0",
+   "scope": "temporal:d353c946c5edd9039c250c62377999530a11af091d81499feaca1ee6315973c6",
+   "size": 3
+  },
+  "temporalReview": {
+   "artifact": "temporal-review.json",
+   "assessmentCount": 3,
+   "manifestSha256": "737e183bebb4a423d8923a88700eca37fee038d6a3b61dd20cd4929b84a9e3f0",
+   "preparationBlockerCount": 10,
+   "semanticApproval": false
+  },
+  "temporalSourceLeads": {
+   "artifact": "temporal-source-leads.json",
+   "leadSha256": "1565c0512f90a14e2a1909d0a47c5f78292a59ee537e27311d746aca9cf48a72",
+   "scannedSourceCount": 1,
+   "semanticApproval": false,
+   "skippedSourceCount": 0
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt-temporal-p2-20261219-b",
+ "status": "OK"
+}
