@@ -304,6 +304,12 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(batch.supported_paths(["scripts/legal-personal-data.py",
                                                 "docs/legal-knowledge/review/results/x.json"]))
         self.assertFalse(batch.supported_paths(["scripts/legal-factory.py"]))
+        runner = batch.REMOTE_RUNNER_BATCH_CODE
+        test = batch.REMOTE_RUNNER_BATCH_TEST
+        self.assertTrue(batch.supported_paths([runner, test, "scripts/legalfactory/scheduling.py"]))
+        self.assertFalse(batch.supported_paths([runner, test, "docs/legal-knowledge/review/results/x.json"]))
+        self.assertFalse(batch.supported_paths([runner, test, ".github/workflows/legal-factory-requests.yml"]))
+        self.assertFalse(batch.supported_paths([runner, test, "backend/src/a.ts"]))
         for path in (".github/workflows/ci.yml", ".github/scripts/ci-scope.py",
                      "scripts/legalfactory/remote.py", "scripts/e2e-server.ts",
                      "scripts/legalfactory/policy.py", "package.json",
@@ -526,6 +532,15 @@ class BatchTests(unittest.TestCase):
             q.pages.assert_not_called()
         # The contract is classified as legal tooling for CI, not as batch-safe content.
         self.assertFalse(batch.supported_paths(["docs/legal-knowledge/review/temporal-attestation.schema.json"]))
+
+    @patch.object(batch, "eligible", return_value=True)
+    def test_remote_runner_requires_same_source_regression_fixture(self, eligible):
+        for preparing in (False, True):
+            q, pr = self.fixture(path=batch.REMOTE_RUNNER_BATCH_CODE)
+            with self.assertRaisesRegex(batch.Ineligible, "same-source regression fixture"):
+                batch.member_changes(q, pr, "owner", BASE, {}, preparing=preparing)
+            q.ci_runs.assert_not_called()
+            q.unresolved_threads.assert_not_called()
 
     @patch.object(batch, "eligible", return_value=True)
     def test_immutable_unsupported_changes_skip_mutable_gate_reads(self, eligible):
