@@ -237,7 +237,7 @@ jobs:
           elif [ "$MODE" = serialized ]; then
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane core sweep
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane core sweep --adaptive --drain-passes 3
           fi
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
@@ -374,7 +374,7 @@ jobs:
           elif [ "$MODE" = serialized ] || [ "$MODE" = publication ]; then
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4 --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --adaptive --publication-workers 4 --drain-passes 3
           fi
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
