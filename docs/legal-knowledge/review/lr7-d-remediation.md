@@ -242,8 +242,10 @@ original baseline and currently rejected scopes are separate. Counts are by
 unique proposition identity at its current digest; multiple current sidecars
 are activity rather than additional propositions. Positive correctness requires
 complete positive core dimensions, known legal force, verified evidence and
-graph checks, and no assessment conflict. Cross-date validity uses the existing
-validated temporal predicate, not an extension of legal applicability.
+graph checks, and no assessment conflict. Cross-date assessed coverage uses the
+existing validated temporal predicate. Cross-date verified correctness requires
+older, still-current support in every projected core dimension; an unrelated
+older sidecar cannot establish persistence for a newer dimension.
 
 Adjacent 1h, 6h, 24h, 7d and 30d UTC windows use the pinned commit timestamp
 and the earliest currently qualifying review completion per proposition. These
@@ -251,8 +253,8 @@ are snapshot-conditioned completion observations, not reconstructed historical
 state transitions, publication dates or net progress. A repeated same-digest
 review can change the earliest currently qualifying timestamp when an earlier
 assessment becomes stale; the report does not imply a new legal discovery.
-Latency uses the earliest preceding explicit same-digest REJECT result and
-first qualifying current assessment completion, with measured/unknown counts
+Latency uses the earliest explicit same-digest REJECT result and first
+qualifying current assessment completion strictly after it, with measured/unknown counts
 and nearest-rank P50/P95/max. Claim-to-publication latency is not established.
 
 Verified finding closures are origin observations, not distinct semantic legal
@@ -267,3 +269,25 @@ retrieval, approval, dispatch or remediation.
 The finding ledger retains each immutable observation. Exact work-discovery groups require the same proposition, input digest and full finding payload except the result-local ID. Different digests or payloads are not deduplicated. Groups expose member IDs, first/last observation times, member state counts and unresolved/verified members. A group is wholly verified only when every individual member has its own current verified closure; this is not a semantic distinct-defect count or a new acceptance gate. The projection independently rechecks result hashes and the exact correction/output chain; review sessions that authored an improvement of that output digest cannot verify closure.
 
 The reported 1,389-observation material baseline is not the original LR7-D rejected-proposition cohort. To reconcile its exact identities, supply the original archived finding ledger via `--material-baseline-ledger` and its independently identified checkout via `--material-baseline-commit` to `scripts/legal-lr7-d.py`. The report checks the count, checkout, immutable observation identity and finding/result digest, then lists matched, missing, conflicting, additional, newly verified and reopened observations with snapshot state transitions. Without the original ledger the status is `BASELINE_IDENTITY_UNAVAILABLE`, not zero missing or resolved. Snapshot transitions are not dated closure events. The existing independent attestation throughput remains the measured review-completion activity; distinct legal-defect throughput remains unknown. No proposition, assessment, claim or retrieval state is modified by reconciliation.
+
+
+### Comparing pinned effective-throughput artifacts
+
+Version 1.1.0 adds current result-binding counts, complete core assessment
+coverage and compact proposition states keyed by proposition ID and current
+digest. Compare two chronological artifacts produced under the same review
+policy (download the LR7-D reconciliation artifacts from their respective runs):
+
+```sh
+PYTHONPATH=scripts python3 -m legalfactory.effective_throughput previous/effective-throughput.json current/effective-throughput.json
+```
+
+The comparison distinguishes same-digest gains, losses and retained coverage
+from changed revisions, added and removed propositions. Additional assessment
+files on unchanged digests with no outcome transition are reported separately.
+A changed source registry is disclosed; policy changes and mismatched or
+duplicate populations are refused. This is a comparison of observed snapshots,
+not proof of ancestry, legal causation, intermediate events or historical
+closure transitions. The previous version cannot support an identity-level
+comparison; use two version 1.1.0 artifacts. No additional corpus scan or
+Factory write is required.
