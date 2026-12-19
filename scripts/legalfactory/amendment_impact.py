@@ -7,6 +7,7 @@ import argparse
 import collections
 import json
 import pathlib
+import re
 
 from . import quality, queue, source_dependencies as sd
 
@@ -28,7 +29,7 @@ def registry(root):
 def source_signature(row):
     if row is None:
         return None
-    return tuple(row.get(k) for k in ("sha256", "authority", "status", "file",
+    return tuple(row.get(k) for k in ("sha256", "authority", "status", "file", "title",
                                       "extraction", "passages"))
 
 
@@ -40,7 +41,7 @@ def changed_sources(before, after):
 def verified_digest(row):
     return (row is not None and row.get("status") == "VERIFIED"
             and row.get("authority") in sd.AUTHORITIES
-            and bool(sd.re.fullmatch(r"[a-f0-9]{64}", row.get("sha256") or "")))
+            and bool(re.fullmatch(r"[a-f0-9]{64}", row.get("sha256") or "")))
 
 
 def archive_catalog(root, source):
@@ -113,6 +114,16 @@ def dependency_impact(reports, changed):
     reverse = collections.defaultdict(set)
     signals = collections.defaultdict(set)
     unscoped = set()
+    # Re-resolution of a reference (e.g. acquisition of an alternate version)
+    # can change its target without changing the source bytes.
+    signatures = collections.defaultdict(set)
+    appearances = collections.Counter()
+    for report in reports:
+        for edge in report["edges"]:
+            appearances[edge["id"]] += 1
+            signatures[edge["id"]].add(sd.encode(edge["target"]))
+    revised = {key for key, values in signatures.items()
+               if len(values) > 1 or appearances[key] != len(reports)}
     for report in reports:
         for diagnostic in report["diagnostics"]:
             if diagnostic.get("sourceId") in changed and diagnostic["code"] in {
@@ -127,7 +138,7 @@ def dependency_impact(reports, changed):
                 targets.add(target["sourceId"])
             for sid in targets - {origin}:
                 reverse[sid].add(origin)
-            if origin not in changed or edge["relationship"] not in MUTATIONS:
+            if (origin not in changed and edge["id"] not in revised) or edge["relationship"] not in MUTATIONS:
                 continue
             if not targets and edge.get("targetKey") != "self":
                 unscoped.add(origin)
@@ -200,6 +211,8 @@ def classify(assessment, current_digest, current_dependencies, before, after,
         old, new = before.get(sid), after.get(sid)
         if not digest or not old or old.get("sha256") != digest:
             reasons.add("BASELINE_SOURCE_BINDING_MISMATCH")
+            if not digest or not new or new.get("sha256") != digest or sid in changed:
+                reasons.add("SOURCE_VERSION_CHANGED_OR_MISSING")
             continue
         if not new or new.get("sha256") != digest or sid in changed:
             reasons.add("SOURCE_VERSION_CHANGED_OR_MISSING")
@@ -265,6 +278,13 @@ def build(before_root, after_root, as_of):
             cache[key] = archive_catalog(root, sources.get(sid))
         return cache[key]
 
+    # Keep both versions of candidate relationships, including the precise
+    # target locator and the authoritative passage identity, for review.
+    edges_by_id = collections.defaultdict(dict)
+    for report in reports:
+        for edge in report["edges"]:
+            if edge["relationship"] in MUTATIONS:
+                edges_by_id[edge["id"]][sd.encode(edge)] = edge
     entries = []
     for row in baseline["records"]:
         pid = row["propositionId"]
@@ -272,10 +292,21 @@ def build(before_root, after_root, as_of):
             assessment = dict(a, propositionId=pid)
             result = original_results.get(a["resultReference"], {})
             passages, missing = bound_passages(assessment, old["raw"], result, old_passages)
-            current = quality.dependencies(new["raw"], digests, pid, a["dependencyDigests"],
-                                           incoming=incoming)
-            entries.append(classify(assessment, digests.get(pid), current, before, after,
-                                    changed, reached, signals, unscoped, passages, catalog, missing))
+            original = json.loads((before_root / quality.ASSESSMENTS / (a["id"] + ".json")).read_bytes())
+            item = next(i for i in result["items"] if i["propositionId"] == pid
+                        and i["inputSha256"] == a["propositionDigest"])
+            canonical = original["dimensions"].get("uniqueness", {}).get("canonicalId")
+            extra = ([canonical] if canonical else []) + list(item.get("dependencyDigests", {}))
+            current = quality.dependencies(new["raw"], digests, pid, extra, incoming=incoming)
+            entry = classify(assessment, digests.get(pid), current, before, after,
+                             changed, reached, signals, unscoped, passages, catalog, missing)
+            entry["candidateRelationships"] = [
+                {"edgeId": edge_id, "relationship": edge["relationship"],
+                 "from": edge["from"], "target": edge["target"],
+                 "mentionedDates": edge["mentionedDates"]}
+                for edge_id in entry["candidateEdgeIds"]
+                for _, edge in sorted(edges_by_id[edge_id].items())]
+            entries.append(entry)
     entries.sort(key=lambda e: (e["propositionId"], e["assessmentId"]))
     return {"schemaVersion": "1.0.0", "purpose": "AMENDMENT_IMPACT_DIAGNOSTICS_ONLY",
             "asOf": as_of, "beforeCommit": queue.base_commit(before_root),
