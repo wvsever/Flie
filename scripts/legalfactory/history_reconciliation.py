@@ -67,7 +67,12 @@ def targets(root, snap, selected, session=None):
     selected_refs = {(pid, ref) for (pid, _), group in by_key.items() for ref, _, _ in group}
     sidecars = {}
     for path in sorted((root / quality.ASSESSMENTS).glob("*.json")):
-        a = json.loads(path.read_bytes())
+        try:
+            a = json.loads(path.read_bytes())
+        except (ValueError, OSError):
+            continue  # invalid unrelated history remains visible in quality diagnostics
+        if not isinstance(a, dict):
+            continue
         key = (a.get("propositionId"), a.get("resultReference"))
         if key not in selected_refs:
             continue
@@ -109,6 +114,7 @@ def targets(root, snap, selected, session=None):
             "dependencyDigests": deps, "sourceDigests": sources,
             "results": [{"reference": ref, "resultSha256": queue.sha(r), "itemSha256": queue.sha(item),
                          "reviewerSession": r["actor"]["sessionId"], "disposition": item["disposition"],
+                         "completedAt": r["completedAt"],
                          "policySha256": queue.sha(policies[protocol.result_policy(r)])}
                         for ref, r, item in group],
             "assessments": sorted([a for ref, _, _ in group for a in sidecars.get((pid, ref), [])],
@@ -137,7 +143,7 @@ def validate_shape(record):
             "invalid proposition or phase binding")
     require(isinstance(t["results"], list) and len(t["results"]) >= 2
             and all(isinstance(r, dict) and set(r) == {"reference", "resultSha256", "itemSha256",
-                    "reviewerSession", "disposition", "policySha256"} for r in t["results"]),
+                    "reviewerSession", "disposition", "policySha256", "completedAt"} for r in t["results"]),
             "invalid original result bindings")
     refs = {r["reference"] for r in t["results"]}
     require(len(refs) == len(t["results"]) and len({r["disposition"] for r in t["results"]}) > 1,
@@ -149,7 +155,9 @@ def validate_shape(record):
             and nonblank(record["reviewerSession"]) and nonblank(record["reviewerFamily"]), "invalid reviewer fence")
     require(isinstance(record["reviewedOn"], str), "missing review date")
     from . import quality
-    quality.day(record["reviewedOn"])
+    reviewed = quality.day(record["reviewedOn"])
+    require(all(reviewed >= protocol._instant(r["completedAt"]).date() for r in t["results"]),
+            "reconciliation predates an original review")
     require(record["outcome"] in OUTCOMES and nonblank(record["scope"]) and nonblank(record["conclusion"]),
             "invalid outcome or missing legal reasoning")
     dims = record["differenceDimensions"]
@@ -184,16 +192,9 @@ def validate_records(root, snap, records, as_of):
     expected = {(t["propositionId"], t["phase"]): t for t in targets(root, snap, selected)}
     current = policy.current(policy.load(root / quality.REVIEW / "policy"))
     indexed = [r for _, r in snap["results"]]
-    passages = {e["passageId"]: None for r in records for e in r["evidence"]}
-    registry = queue.read_sources(root)
-    sources = {}
-    if passages:
-        quality.index_passages(root, passages)
-        for line in (root / queue.SOURCES).read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                row = json.loads(line)
-                sources[row["id"]] = row
-    archive_hashes = {}
+    evidence = [e for r in records for e in r["evidence"]]
+    bindings = evidence_bindings(root, [dict(passageId=e["passageId"], provision=e["provision"])
+                                       for e in evidence]) if evidence else {}
     for r in records:
         t = r["target"]
         pid, digest = t["propositionId"], t["propositionDigest"]
@@ -205,23 +206,55 @@ def validate_records(root, snap, records, as_of):
         require(quality.day(r["reviewedOn"]) <= quality.day(as_of), "review date in the future")
         relevant = False
         for e in r["evidence"]:
-            sid = e["sourceId"]
-            require(quality.exact_temporal_evidence(e, registry, passages)
-                    and queue.sha(passages[e["passageId"]]) == e["passageSha256"],
-                    "authoritative passage, version or digest not verified")
-            source = sources[sid]
-            name = source.get("file")
-            require(isinstance(name, str) and pathlib.PurePosixPath(name).name == name,
-                    "invalid archive file identity")
-            path = root / "legal-sources" / name
-            require(path.is_file() and not path.is_symlink(), "source archive missing")
-            if sid not in archive_hashes:
-                with path.open("rb") as stream:
-                    archive_hashes[sid] = hashlib.file_digest(stream, "sha256").hexdigest()
-            require(archive_hashes[sid] == e["sourceSha256"], "source archive digest mismatch")
-            relevant |= sid in t["sourceDigests"]
+            expected_evidence = dict(bindings[e["passageId"]], provision=e["provision"])
+            require(e == expected_evidence, "authoritative passage, version or digest not verified")
+            relevant |= e["sourceId"] in t["sourceDigests"]
         if r["outcome"] != "UNRESOLVED":
             require(relevant, "verified reconciliation must cite at least one bound proposition/dependency source")
+
+
+def evidence_bindings(root, requested):
+    """Prepare exact authoritative passage/byte bindings, not a legal conclusion.
+
+    A caller still reads the actual passage/context and independently reasons
+    about applicability. The same binding calculation is used at submission.
+    """
+    from . import quality
+    root = pathlib.Path(root)
+    passages = {e["passageId"]: None for e in requested}
+    if not passages:
+        return {}
+    registry = queue.read_sources(root)
+    quality.index_passages(root, passages)
+    sources = {}
+    for line in (root / queue.SOURCES).read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            row = json.loads(line)
+            sources[row["id"]] = row
+    archive_hashes, bindings = {}, {}
+    for e in requested:
+        pid = e["passageId"]
+        if pid in bindings:
+            continue
+        row = passages[pid]
+        require(isinstance(row, dict), f"{pid}: passage missing")
+        sid = row.get("source")
+        binding = {"passageId": pid, "sourceId": sid, "sourceSha256": row.get("sourceSha256"),
+                   "versionId": row.get("versionId"), "provision": e["provision"],
+                   "passageSha256": queue.sha(row)}
+        require(quality.exact_temporal_evidence(binding, registry, passages),
+                f"{pid}: authoritative passage or version unverified")
+        name = sources[sid].get("file")
+        require(isinstance(name, str) and pathlib.PurePosixPath(name).name == name,
+                f"{sid}: invalid archive file identity")
+        path = root / "legal-sources" / name
+        require(path.is_file() and not path.is_symlink(), f"{sid}: source archive missing")
+        if sid not in archive_hashes:
+            with path.open("rb") as stream:
+                archive_hashes[sid] = hashlib.file_digest(stream, "sha256").hexdigest()
+        require(archive_hashes[sid] == binding["sourceSha256"], f"{sid}: source archive digest mismatch")
+        bindings[pid] = binding
+    return bindings
 
 
 def report(root, snap, as_of, authenticate=None):

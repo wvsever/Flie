@@ -2168,9 +2168,9 @@ def check_temporal_publication(ex, wt, paths, publication_id, submission_ids=Non
 
 
 def op_reconciliation_define(ex, request, given):
-    p = params(given, required={"targets": history_reconciliation.selectors})
-    snap = ex.snapshot(False)
     try:
+        p = params(given, required={"targets": history_reconciliation.selectors})
+        snap = ex.snapshot(False)
         targets = history_reconciliation.targets(ex.root, snap, p["targets"], request["sessionId"])
     except (ValueError, KeyError, TypeError, OSError) as error:
         raise invalid(str(error)) from None
@@ -2185,6 +2185,22 @@ def op_reconciliation_define(ex, request, given):
                 "packageId": package["packageId"], "targets": targets}
     return {"package": package, "manifestSha256": queue.sha(manifest)}, {
         "package.json": dumps(package), "reconciliation-review.json": dumps(manifest)}
+
+
+def op_reconciliation_evidence(ex, request, given):
+    p = params(given, required={"passages": reconciliation_list})
+    selected = p["passages"]
+    if (any(set(e) != {"passageId", "provision"} or not isinstance(e["passageId"], str)
+            or not protocol.PASSAGE.fullmatch(e["passageId"])
+            or not history_reconciliation.nonblank(e["provision"]) for e in selected)
+            or len({e["passageId"] for e in selected}) != len(selected)):
+        raise invalid("select distinct passage IDs and explicit provision names")
+    try:
+        bindings = history_reconciliation.evidence_bindings(ex.root, selected)
+    except (ValueError, KeyError, TypeError, OSError) as error:
+        raise Refusal("INVALID", "RECONCILIATION_EVIDENCE_INVALID", str(error)[:1500]) from None
+    result = {"evidence": [bindings[e["passageId"]] for e in selected], "semanticApproval": False}
+    return result, {"reconciliation-evidence.json": dumps(result)}
 
 
 def reconciliation_list(value, name):
@@ -2206,6 +2222,9 @@ def op_submit_reconciliation(ex, request, given):
     if not claim.get("reconciliationTargetDigests"):
         raise invalid("submit.reconciliation requires an exclusive reconciliation claim")
     records = p["records"]
+    lease_marker = f"reconciliation-claims/{p['packageId']}/{p['fence']}"
+    if ex.store.exists(lease_marker):
+        raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", "this reconciliation fence already has an accepted submission")
     try:
         for record in records:
             history_reconciliation.validate_shape(record)
@@ -2229,6 +2248,7 @@ def op_submit_reconciliation(ex, request, given):
         files[f"/submissions/{request['requestId']}/reconciliation/{ident}.json"] = pretty(record)
         files[f"/staged-reconciliation/{ident}"] = request["requestId"].encode()
     ex.require_live_claim(request, p["packageId"], p["fence"], "REVIEWER")
+    files[f"/{lease_marker}"] = request["requestId"].encode()
     return {"packageId": p["packageId"], "fence": p["fence"], "reviewerSession": request["sessionId"],
             "reconciliations": sorted(ids), "next": "publish.prepare with submissionRequestIds"}, files
 
@@ -2248,7 +2268,8 @@ def accepted_reconciliation(ex, rid, ident):
     result = response["result"]
     if (history_reconciliation.record_id(record) != ident
             or record["reviewerSession"] != result["reviewerSession"] or response["sessionId"] != record["reviewerSession"]
-            or record["packageId"] != result["packageId"] or record["fence"] != result["fence"]):
+            or record["packageId"] != result["packageId"] or record["fence"] != result["fence"]
+            or ex.store.read(f"reconciliation-claims/{record['packageId']}/{record['fence']}") != rid.encode()):
         raise Refusal("CONFLICT", "RECONCILIATION_SUBMISSION_NOT_BOUND", ident)
     return blob
 
@@ -2259,6 +2280,9 @@ def check_reconciliation_publication(ex, wt, paths, publication_id, submission_i
         response = ex.stored_response(publication_id)
         if response and response.get("operation") == "publish.prepare" and response.get("status") == "OK":
             submission_ids = response["result"].get("submissionRequestIds")
+            if submission_ids is None and not paths and "changedFiles" in response["result"] and not any(
+                    p.startswith(history_reconciliation.DIRECTORY + "/") for p in response["result"]["changedFiles"]):
+                return
         if submission_ids is None:
             submission_ids = [p.rsplit("/", 1)[-1] for p in ex.store.list("publications")
                               if ex.store.read(p) == publication_id.encode()]
@@ -2943,6 +2967,7 @@ OPERATIONS = {
     "remediation.discover": (op_remediation_discover, "source-specific LR7-D reassessment discovery"),
     "submit.result": (op_submit_result, "validate and stage a review result or an improvement with corrections"),
     "reconciliation.define": (op_reconciliation_define, "pin exact current same-phase disagreement histories"),
+    "reconciliation.evidence": (op_reconciliation_evidence, "prepare exact authoritative archive and passage bindings"),
     "submit.reconciliation": (op_submit_reconciliation, "stage independent fenced history reconciliation records"),
     "temporal.define": (op_temporal_define, "pin up to ten historical assessments for exclusive temporal verification"),
     "submit.temporal": (op_submit_temporal, "validate and stage exact independent temporal attestation payloads"),

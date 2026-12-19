@@ -1563,6 +1563,14 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
     reconciliation_report = history_reconciliation.report(
         root, {"raw": raw, "records": records, "results": results_entries}, as_of, authenticate_reconciliation)
     summary.update(reconciliation_report["counts"])
+    same_phase_targets = sum(
+        len({r["phase"] for r in group["results"]
+             if len({other["disposition"] for other in group["results"]
+                     if other["phase"] == r["phase"]}) > 1})
+        for candidate in historical_candidates for group in candidate["groups"] if group["matchesCurrentDigest"])
+    summary["currentSamePhaseDisagreementTargets"] = same_phase_targets
+    summary["remainingUnreconciledSamePhaseTargets"] = max(
+        0, same_phase_targets - summary["justifiedHistoryDifferences"] - summary["verifiedHistoryReconciliations"])
     return {"assessmentHistoryCandidates": historical_candidates,
             "historyReconciliations": reconciliation_report,
             "schemaVersion":VERSION, "sourceBlockerSchemaVersion":source_blockers.VERSION, "geographicalScope":"BE", "domains":domains,

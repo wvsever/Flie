@@ -2713,6 +2713,8 @@ class AssessmentTest(Fixture):
         ident = hr.record_id(rec)
         self.assertEqual(staged["result"]["reconciliations"], [ident])
         self.assertEqual(submit(params)["errors"][0]["code"], "DUPLICATE_SUBMISSION")
+        alternative = dict(rec, conclusion="A second answer on the same fence")
+        self.assertEqual(submit(dict(params, records=[alternative]))["errors"][0]["code"], "DUPLICATE_SUBMISSION")
         published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [staged["requestId"]]})
         path = f"{hr.DIRECTORY}/{ident}.json"
         branch = published["result"]["branch"]
@@ -2732,6 +2734,77 @@ class AssessmentTest(Fixture):
             (exact / path).unlink()
             with self.assertRaises(remote.Refusal):
                 remote.check_reconciliation_publication(ex, exact, [], published["requestId"])
+
+    def test_history_reconciliation_authoritative_evidence_binding(self):
+        from legalfactory import history_reconciliation as hr
+        archive = self.seed / "legal-sources" / "src-a.txt"
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        archive.write_text("Synthetic authoritative text", encoding="utf-8")
+        sha = hashlib.sha256(archive.read_bytes()).hexdigest()
+        source = {"id": "src-a", "sha256": sha, "authority": "LEGISLATION",
+                  "status": "VERIFIED", "file": "src-a.txt"}
+        (self.seed / queue.SOURCES).write_text(json.dumps(source) + "\n")
+        passage_id = "p-" + f"{1:024x}"
+        row = {"id": passage_id, "versionId": "synthetic-version", "article": "1"}
+        passage_path = self.seed / "docs/legal-knowledge/generated/passages/src-a.jsonl"
+        passage_path.write_text(json.dumps(row) + "\n")
+        # Use the actual archive digest in the synthetic proposition and results.
+        p = self.prop(1)
+        p["evidence"][0]["sourceSha256"] = sha
+        write_json(self.seed / queue.PROP_DIR / f"{pid(1)}.json", p)
+        first = self.review({"packageId": "lp-" + "1" * 24})
+        first["items"][0]["inputSha256"] = DIGEST(p)
+        second = copy.deepcopy(first)
+        second["packageId"] = "lp-" + "2" * 24
+        second["actor"]["sessionId"] = "claude-other"
+        second["items"][0]["disposition"] = "INCOMPLETE"
+        for review in (first, second):
+            ref = f"{queue.RESULTS}/" + remote.results_mod.RESULT_NAME.format(
+                package=review["packageId"], phase=review["phase"], session=review["actor"]["sessionId"])
+            write_json(self.seed / ref, review)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-qm", "exact synthetic authoritative evidence")
+        git(self.seed, "push", "-q", "origin", "main")
+        ex = self.runner()
+        wanted = {"targets": [{"propositionId": pid(1), "phase": "FINAL_REVIEW"}]}
+        defined = self.ok(ex, "reconciliation.define", wanted)
+        package = defined["result"]["package"]
+        target = ex.stored_json(defined["requestId"], "reconciliation-review.json")["targets"][0]
+        self.assertEqual(target["sourceDigests"], {"src-a": sha})
+        binding = self.ok(ex, "reconciliation.evidence", {
+            "passages": [{"passageId": passage_id, "provision": "Article 1"}]})["result"]["evidence"][0]
+        self.assertEqual(binding["sourceSha256"], sha)
+        self.assertEqual(binding["versionId"], "synthetic-version")
+        fence = self.ok(ex, "claims.claim", {"packageId": package["packageId"], "role": "REVIEWER",
+                                             "queueRequestId": defined["requestId"]})["result"]["fence"]
+        rec = {"schemaVersion": "1.0.0", "target": target, "packageId": package["packageId"], "fence": fence,
+               "reviewerSession": SESSION_A, "reviewerFamily": "GPT-6.2", "reviewedOn": "2026-12-12",
+               "outcome": "JUSTIFIED_DIFFERENCE", "differenceDimensions": ["SCOPE"],
+               "scope": "Synthetic scope", "conclusion": "The original scopes differ",
+               "comparisons": {r["reference"]: "Synthetic scope comparison" for r in target["results"]},
+               "evidence": [binding], "blockers": []}
+        def submit(r):
+            return self.send(ex, self.request("submit.reconciliation", {"packageId": package["packageId"],
+                             "fence": fence, "records": [r]}, actor={"family": "GPT-6.2"}))
+        bad = copy.deepcopy(rec)
+        bad["evidence"][0]["passageSha256"] = "0" * 64
+        self.assertEqual(submit(bad)["status"], "INVALID")
+        (ex.root / "legal-sources" / "src-a.txt").write_text("tampered", encoding="utf-8")
+        self.assertEqual(submit(rec)["status"], "INVALID")
+        (ex.root / "legal-sources" / "src-a.txt").write_bytes(archive.read_bytes())
+        staged = submit(rec)
+        self.assertEqual(staged["status"], "OK", staged["errors"])
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [staged["requestId"]]})
+        with remote.Worktree(ex, published["result"]["commit"]) as exact:
+            report = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            self.assertEqual(report["counts"]["justifiedHistoryDifferences"], 1)
+            # Conflicting independently authenticated conclusions remain disputed, never voted on.
+            conflicting = dict(rec, reviewerSession="claude-third", fence=fence+1,
+                               outcome="UNRESOLVED", conclusion="Still disputed", blockers=["Scope uncertainty"])
+            write_json(exact / hr.DIRECTORY / f"{hr.record_id(conflicting)}.json", conflicting)
+            report = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            self.assertEqual(report["counts"]["justifiedHistoryDifferences"], 0)
+            self.assertEqual(report["counts"]["disputedHistoryReconciliations"], 1)
 
     def test_improvement_carries_no_assessment(self):
         ex = self.runner()
