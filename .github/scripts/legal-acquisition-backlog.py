@@ -270,7 +270,8 @@ def failure_state(previous, key, day):
     return None
 
 
-def build(root, registry, candidates, indexed, reviewed, findings, critical, previous, day, limit, impact=None):
+def build(root, registry, candidates, indexed, reviewed, findings, critical, previous, day, limit, impact=None,
+          requested=()):
     impact = impact or {}
     groups = collections.defaultdict(list)
     by_id = collections.defaultdict(list)
@@ -342,7 +343,9 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
                                                for sid, state, r in other_manifestations],
                        "criticalDependency": bool(set(ids) & critical), "status": status,
                        "candidates": alternatives or fetches})
-    report.sort(key=lambda r: (-r["historicalP0P1ConstructionLeadCount"], -r["constructionFindingCount"],
+    requested = set(requested)
+    report.sort(key=lambda r: (not bool(requested & set(r["sourceIds"])),
+                               -r["historicalP0P1ConstructionLeadCount"], -r["constructionFindingCount"],
                                -len(r["historicalAffectedPropositionIds"]), -r["criticalDependency"], r["key"]))
     selected, used = [], set()
     publisher_counts = collections.Counter()
@@ -361,7 +364,8 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
         if not permitted:
             row["status"] = "PUBLISHER_BUDGET_DEFERRED"
             continue
-        candidate = sorted(permitted, key=lambda r: ("publications.europa.eu" not in r["url"], r["url"]))[0]
+        candidate = sorted(permitted, key=lambda r: (r["id"] not in requested,
+                                                     "publications.europa.eu" not in r["url"], r["url"]))[0]
         used.add(candidate["id"])
         publisher_counts[publisher_key(candidate["url"])] += 1
         selected.append(dict(candidate, backlogKey=row["key"]))
@@ -375,6 +379,7 @@ def main():
     parser.add_argument("--dependencies", type=pathlib.Path)
     parser.add_argument("--coverage", type=pathlib.Path)
     parser.add_argument("--previous", type=pathlib.Path)
+    parser.add_argument("--request-plan", type=pathlib.Path, help="trusted worker acquisition-intent plan")
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--day", default=dt.date.today().isoformat())
     args = parser.parse_args()
@@ -397,7 +402,9 @@ def main():
     # Explicit, structured manifest references are ranking hints, never legal conclusions.
     critical |= {s["id"] for s in candidates if re.search(r"\bamend(?:ment|ing|s)?\b|\brepeal\b|\bcommencement\b|\bimplementing\b|\btransitional\b", s.get("title", ""), re.I)}
     previous = json.loads(args.previous.read_text()) if args.previous and args.previous.exists() else {}
-    rows, selected = build(ROOT, registry, candidates, indexed, reviewed, findings, critical, previous, args.day, args.limit, impact)
+    requested = json.loads(args.request_plan.read_text())["approvedSourceIds"] if args.request_plan else []
+    rows, selected = build(ROOT, registry, candidates, indexed, reviewed, findings, critical, previous, args.day,
+                           args.limit, impact, requested=requested)
     # Markdown is authoritative for its owner checklist; preserve unresolved prose without guessing identities.
     checklist = [{"line": n, "text": line[6:]} for n, line in enumerate(
         (ROOT / "docs/texts-to-download.md").read_text().splitlines(), 1) if line.startswith("- [ ] ")]

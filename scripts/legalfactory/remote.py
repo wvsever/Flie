@@ -21,7 +21,7 @@ import tempfile
 import threading
 import time
 
-from . import claims, contextview, guard, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
+from . import acquisition, claims, contextview, guard, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
 from .remotestore import AlreadyExists, git_env
 
 SCHEMA_VERSION = "1.0.0"
@@ -1111,6 +1111,50 @@ def op_source_dependencies(ex, request, given):
     report = source_dependencies.discover(ex.root, p["sourceIds"], p.get("propositionIds"))
     return {"file": "dependencies.json", "edges": len(report["edges"]),
             "diagnostics": len(report["diagnostics"])}, {"dependencies.json": dumps(report)}
+
+
+def op_source_acquire(ex, request, given):
+    p = params(given, required={"sourceIds": id_list(acquisition.SOURCE_ID, "approved acquisition IDs",
+                                                    high=acquisition.MAX_SOURCES)})
+    missing = sorted(set(p["sourceIds"]) - acquisition.approved_ids(ex.root))
+    if missing:
+        raise Refusal("INVALID", "SOURCE_NOT_FETCH_APPROVED",
+                      "No unambiguous fetch-approved dated manifest for: " + ", ".join(missing))
+    intent = {"schemaVersion": SCHEMA_VERSION, "requestId": request["requestId"],
+              "sessionId": request["sessionId"], "createdAt": stamp(ex.now()),
+              "executorCommit": ex.head(), "sourceIds": p["sourceIds"]}
+    return {"state": "QUEUED", "sourceIds": p["sourceIds"],
+            "receiptPath": acquisition.receipt_path(request["requestId"]),
+            "notice": "Intent accepted; no download or archive approval yet."}, {
+                "/" + acquisition.intent_path(request["requestId"]): acquisition.encode(intent)}
+
+
+def acquisition_status(ex, request_id):
+    intent = ex.store.read(acquisition.intent_path(request_id))
+    if intent is None:
+        raise Refusal("NOT_FOUND", "ACQUISITION_NOT_FOUND", "no accepted acquisition intent")
+    intent = acquisition.check_intent(json.loads(intent), request_id)
+    receipt = ex.store.read(acquisition.receipt_path(request_id))
+    if receipt is None:
+        return {"requestId": request_id, "state": "QUEUED", "sourceIds": intent["sourceIds"]}
+    return json.loads(receipt)
+
+
+def op_source_acquire_status(ex, request, given):
+    p = params(given, required={"acquisitionRequestId": REQUEST_REF})
+    return acquisition_status(ex, p["acquisitionRequestId"]), {}
+
+
+def op_source_candidate_read(ex, request, given):
+    p = params(given, required={"acquisitionRequestId": REQUEST_REF,
+                                "sourceId": pattern(acquisition.SOURCE_ID, "an acquisition source ID")})
+    status = acquisition_status(ex, p["acquisitionRequestId"])
+    row = next((r for r in status.get("sources", []) if r["sourceId"] == p["sourceId"]), None)
+    if row is None:
+        raise Refusal("NOT_FOUND", "CANDIDATE_NOT_AVAILABLE", "no recorded candidate attempt for source")
+    return {"requestId": p["acquisitionRequestId"], **row,
+            "notice": "Use the recorded Actions run and artifact name to retrieve original bytes; "
+                      "availability and independent review are not implied."}, {}
 
 
 def op_source_search(ex, request, given):
@@ -2549,6 +2593,9 @@ OPERATIONS = {
     "source.context": (op_source_context, "surrounding provisions, definitions, amendments and cross-references"),
     "source.dependencies": (op_source_dependencies, "discover candidate legal source dependencies"),
     "source.search": (op_source_search, "search the archived legal sources"),
+    "source.acquire": (op_source_acquire, "queue approved legal source acquisition"),
+    "source.acquire.status": (op_source_acquire_status, "read durable acquisition attempt status"),
+    "source.candidate.read": (op_source_candidate_read, "locate original candidate artifact and digest"),
     "improvement.plan": (op_improvement_plan, "findings-only improvement routing for a package"),
     "remediation.plan": (op_remediation_plan, "explicit LR7-D rejected-record remediation routing"),
     "remediation.discover": (op_remediation_discover, "source-specific LR7-D reassessment discovery"),
@@ -2587,7 +2634,8 @@ READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
 
 # Only explicitly audited handlers that never need PDF extraction or evidence caches.
-LIGHTWEIGHT_READ_ONLY = frozenset({"packages.define", "claims.status", "validate.digests"})
+LIGHTWEIGHT_READ_ONLY = frozenset({"packages.define", "claims.status", "validate.digests",
+                                   "source.acquire.status", "source.candidate.read"})
 
 
 def lightweight_read_only(raw):
