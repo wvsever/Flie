@@ -1,0 +1,159 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-19T19:44:17Z",
+  "executorCommit": "9c5eeb2fc16835a112bca3ba1969434f16098deb",
+  "requestCommit": "7970a1359acd45e068c964433dff689911436230",
+  "runAttempt": "1",
+  "runId": "50531372305",
+  "startedAt": "2026-12-19T19:44:17Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-92ed6b71-9fa0-47af-bb2c-3405de871a60",
+ "requestSha256": "579424282ff4f5460f99598a1ac070e1672871b18659bf67e474233a97445d82",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-19T21:57:26Z",
+     "fence": 535,
+     "packageId": "lp-ec9d7eba3140310800164d21",
+     "role": "REVIEWER",
+     "session": "chatgpt-20261219-temporal-p3-unknown-7b62",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T22:16:07Z",
+     "fence": 544,
+     "packageId": "lp-b482768ab480dd8e86fb6714",
+     "role": "REVIEWER",
+     "session": "chatgpt-temporal-p0-20261219-a",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T20:18:20Z",
+     "fence": 545,
+     "packageId": "lp-7f2195da4dc6ba8270c8c58e",
+     "role": "REVIEWER",
+     "session": "gpt62-history-reconcile-20261219-c",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T23:18:28Z",
+     "fence": 546,
+     "packageId": "lp-477b053904f00244b0ff3a6f",
+     "role": "REVIEWER",
+     "session": "chatgpt-20261219-p1-temporal",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T23:18:34Z",
+     "fence": 547,
+     "packageId": "lp-59b71f5c4e65daa772d49fe9",
+     "role": "REVIEWER",
+     "session": "chatgpt-20261219-p1-temporal",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T23:18:38Z",
+     "fence": 548,
+     "packageId": "lp-ceee7299e19e0eec0cc37861",
+     "role": "REVIEWER",
+     "session": "chatgpt-20261219-p1-temporal",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T23:18:46Z",
+     "fence": 549,
+     "packageId": "lp-50b42a65e6b0af2d41b8c849",
+     "role": "REVIEWER",
+     "session": "chatgpt-20261219-p1-temporal",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T23:18:51Z",
+     "fence": 550,
+     "packageId": "lp-2795fa84b3230246c5eb4d4a",
+     "role": "REVIEWER",
+     "session": "chatgpt-20261219-p1-temporal",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T23:18:57Z",
+     "fence": 551,
+     "packageId": "lp-eea95779ed890fba0c869ede",
+     "role": "REVIEWER",
+     "session": "chatgpt-20261219-p1-temporal",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T23:19:10Z",
+     "fence": 552,
+     "packageId": "lp-97aaa0b0ff8ad0e681c6ae29",
+     "role": "REVIEWER",
+     "session": "chatgpt-material-20261219-1756",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-19T23:19:14Z",
+     "fence": 553,
+     "packageId": "lp-3e7e3df4701dca5fbb4d4a59",
+     "role": "REVIEWER",
+     "session": "gpt-temporal-p2-20261219-b",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 442,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 112,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 11,
+     "COMPLETE": 173,
+     "IMPROVING": 0,
+     "QUEUED": 257,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 554
+   },
+   "membersBlocked": 31,
+   "membersCompleted": 1776,
+   "revision": 792,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 11,
+    "COMPLETE": 173,
+    "IMPROVING": 0,
+    "QUEUED": 369,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261219-temporal-e2e",
+ "status": "OK"
+}
