@@ -124,6 +124,19 @@ class BatchTests(unittest.TestCase):
             q.main_sha.assert_not_called()
             q.api.assert_not_called()
 
+    def test_recovered_blocker_is_relisted_before_batch_admission(self):
+        blocked = dict(source(1, A), labels=["queue:blocked"])
+        ready = source(2, B)
+        repaired = dict(blocked, labels=[])
+        q = SimpleNamespace(pages=Mock(side_effect=[[blocked, ready], [repaired, ready]]),
+                            candidates=lambda p: p, labels=lambda p: set(p.get("labels", [])),
+                            main_sha=lambda: BASE, recover_blocked_candidate=Mock(return_value=True), notice=Mock())
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=None) as choose:
+            self.assertEqual(batch.step(q, "owner", "token", 4, allow_prepare=False), "fallback")
+            q.recover_blocked_candidate.assert_called_once_with(blocked, "owner", BASE)
+            self.assertEqual(choose.call_args.args[1], [repaired, ready])
+
     def test_optional_preparation_can_yield_without_disabling_group_admission(self):
         prs = [source(1, A), source(2, B)]
         q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
@@ -276,6 +289,80 @@ class BatchTests(unittest.TestCase):
             q.factory_file_inventory.assert_not_called()
             self.assertIsNone(q._batch_sync_poll_hint)
 
+    def pending_ci_poll_fixture(self):
+        prs = [source(1, A, "research/a"), source(2, B, "research/b")]
+        clock = datetime.datetime(2026, 12, 19, 12, tzinfo=datetime.timezone.utc)
+        run = {"id": 123, "status": "in_progress", "created_at": clock.isoformat()}
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(p.get("labels", [])), main_sha=lambda: BASE,
+                            notice=Mock(), now=Mock(return_value=clock), datetime=datetime,
+                            parse_time=datetime.datetime.fromisoformat,
+                            CI_QUEUE_WAIT_MINUTES=10, CI_STUCK_MINUTES=120,
+                            api=Mock(return_value={"workflow_runs": [run], "total_count": 1}),
+                            ci_state=Mock(return_value="pending"), latest_run=Mock(return_value=run))
+        q._batch_ci_poll_hint = (BASE, batch.preparation_queue_signature(q, prs),
+                                 ((A, "research/a", 123, "in_progress"),), clock, 0)
+        return q, prs, clock, run
+
+    def test_pending_ci_wait_skips_two_scans_then_rechecks_admission(self):
+        q, prs, clock, run = self.pending_ci_poll_fixture()
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=None) as choose, \
+                patch.object(batch, "prepare", return_value="busy") as prepare:
+            for i in range(batch.SYNC_POLL_MAX_SKIPS):
+                q.now.return_value = clock + datetime.timedelta(seconds=20 * (i + 1))
+                self.assertEqual(batch.step(q, "owner", "token", 6), "preparing")
+            choose.assert_not_called()
+            prepare.assert_not_called()
+            self.assertEqual(q.api.call_count, batch.SYNC_POLL_MAX_SKIPS)
+            self.assertTrue(all(call.args[0] == "GET" for call in q.api.call_args_list))
+            self.assertEqual(batch.step(q, "owner", "token", 6), "preparing")
+            choose.assert_called_once()
+            prepare.assert_called_once()
+
+    def test_pending_ci_hint_invalidates_on_state_identity_or_queue_change(self):
+        for reason in ("success", "failed", "held", "missing", "new_run", "status",
+                       "head", "new", "priority", "base", "age", "run_age", "incomplete", "error"):
+            with self.subTest(reason=reason):
+                q, prs, clock, run = self.pending_ci_poll_fixture()
+                base = BASE
+                if reason in ("success", "failed", "held", "missing"):
+                    q.ci_state.return_value = reason
+                elif reason == "new_run":
+                    run["id"] += 1
+                elif reason == "status":
+                    run["status"] = "queued"
+                elif reason == "head":
+                    prs[0]["head"]["sha"] = OLD
+                elif reason == "new":
+                    prs.append(source(3))
+                elif reason == "priority":
+                    prs[0]["labels"] = ["queue:priority"]
+                elif reason == "base":
+                    base = OLD
+                elif reason == "age":
+                    q.now.return_value = clock + datetime.timedelta(seconds=batch.SYNC_POLL_MAX_SECONDS)
+                elif reason == "run_age":
+                    run["created_at"] = (clock - datetime.timedelta(hours=3)).isoformat()
+                elif reason == "incomplete":
+                    q.api.return_value["total_count"] = 2
+                else:
+                    q.api.side_effect = ValueError("unavailable")
+                self.assertFalse(batch.pending_ci_poll(q, prs, base))
+                self.assertIsNone(q._batch_ci_poll_hint)
+
+    def test_pending_ci_hint_never_overrides_reservation_or_admitted_group(self):
+        for kwargs in ({"allow_prepare": False}, {"reserved": (1, A, BASE)}):
+            q, prs, clock, run = self.pending_ci_poll_fixture()
+            with patch.object(batch, "group_pr", return_value=False), \
+                    patch.object(batch, "choose", return_value=None) as choose, \
+                    patch.object(batch, "prepare") as prepare:
+                self.assertEqual(batch.step(q, "owner", "token", 6, **kwargs), "fallback")
+            choose.assert_called_once()
+            prepare.assert_not_called()
+            q.api.assert_not_called()
+            self.assertIsNone(q._batch_ci_poll_hint)
+
     def test_reserved_attempt_never_prepares_or_uses_a_different_base(self):
         prs = [source(1, A), source(2, B)]
         q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
@@ -304,6 +391,12 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(batch.supported_paths(["scripts/legal-personal-data.py",
                                                 "docs/legal-knowledge/review/results/x.json"]))
         self.assertFalse(batch.supported_paths(["scripts/legal-factory.py"]))
+        runner = batch.REMOTE_RUNNER_BATCH_CODE
+        test = batch.REMOTE_RUNNER_BATCH_TEST
+        self.assertTrue(batch.supported_paths([runner, test, "scripts/legalfactory/scheduling.py"]))
+        self.assertFalse(batch.supported_paths([runner, test, "docs/legal-knowledge/review/results/x.json"]))
+        self.assertFalse(batch.supported_paths([runner, test, ".github/workflows/legal-factory-requests.yml"]))
+        self.assertFalse(batch.supported_paths([runner, test, "backend/src/a.ts"]))
         for path in (".github/workflows/ci.yml", ".github/scripts/ci-scope.py",
                      "scripts/legalfactory/remote.py", "scripts/e2e-server.ts",
                      "scripts/legalfactory/policy.py", "package.json",
@@ -526,6 +619,15 @@ class BatchTests(unittest.TestCase):
             q.pages.assert_not_called()
         # The contract is classified as legal tooling for CI, not as batch-safe content.
         self.assertFalse(batch.supported_paths(["docs/legal-knowledge/review/temporal-attestation.schema.json"]))
+
+    @patch.object(batch, "eligible", return_value=True)
+    def test_remote_runner_requires_same_source_regression_fixture(self, eligible):
+        for preparing in (False, True):
+            q, pr = self.fixture(path=batch.REMOTE_RUNNER_BATCH_CODE)
+            with self.assertRaisesRegex(batch.Ineligible, "same-source regression fixture"):
+                batch.member_changes(q, pr, "owner", BASE, {}, preparing=preparing)
+            q.ci_runs.assert_not_called()
+            q.unresolved_threads.assert_not_called()
 
     @patch.object(batch, "eligible", return_value=True)
     def test_immutable_unsupported_changes_skip_mutable_gate_reads(self, eligible):
