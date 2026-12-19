@@ -513,7 +513,7 @@ def lifecycle_markdown(summary):
 
 
 def validate_assessment(a, schema, domains, raw, digests, registry, indexed_results, policies, passages,
-                        writers=None, *, incoming=None):
+                        writers=None, *, incoming=None, blocker_details=None):
     """Return freshness reasons. Invalid records raise; stale history remains readable.
     A linked result establishes provenance, not truth. Positive dimensions need their own evidence and scope.
     """
@@ -664,7 +664,83 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
         if any(v is None for v in expected_sources.values()) or any(v is None for v in a["sourceDigests"].values()):
             stale.append("SOURCE_UNKNOWN")
     stale.extend(source_recheck.validate_links(a, result, item, indexed_results, passages, raw))
-    return sorted(set(stale))
+    reasons = sorted(set(stale))
+    if blocker_details is not None:
+        def add(code, **fields):
+            blocker_details.append({"code": code, "propositionId": pid, **fields})
+
+        if not fresh_prop:
+            add("PROPOSITION_DIGEST_CHANGED", expectedDigest=digests[pid], actualDigest=digest)
+        if "POLICY_CHANGED" in reasons:
+            add("POLICY_CHANGED", expectedPolicy=policy.current(policies)["policyVersion"],
+                actualPolicy=a["policyVersion"])
+        actual_dependencies = a["dependencyDigests"]
+        for target in sorted(set(expected) | set(actual_dependencies)):
+            wanted, bound = expected.get(target), actual_dependencies.get(target)
+            if target not in expected or target not in actual_dependencies or wanted != bound:
+                add("DEPENDENCY_DIGEST_CHANGED_OR_MISSING", dependencyId=target,
+                    expectedDigest=wanted, actualDigest=bound)
+            if target in expected and wanted is None or target in actual_dependencies and bound is None:
+                add("DEPENDENCY_UNKNOWN", dependencyId=target)
+        if "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED" in reasons:
+            review_bound = item.get("dependencyDigests", {})
+            targets = set(review_bound)
+            if fresh_prop:
+                targets.update(e["target"] for e in raw[pid].get("relationships", [])
+                               if e["type"] in protocol.DEPENDENCY_TYPES)
+            for target in sorted(targets):
+                if target not in review_bound or review_bound[target] != actual_dependencies.get(target):
+                    add("REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED", dependencyId=target,
+                        expectedDigest=actual_dependencies.get(target), actualDigest=review_bound.get(target))
+        for passage_id in sorted(referenced_passages - passages.keys()):
+            add("PASSAGE_MISSING", passageId=passage_id)
+        if not referenced_passages - passages.keys():
+            actual_sources = a["sourceDigests"]
+            for sid in sorted(set(expected_sources) | set(actual_sources)):
+                wanted, bound = expected_sources.get(sid), actual_sources.get(sid)
+                if sid not in expected_sources or sid not in actual_sources or wanted != bound:
+                    add("SOURCE_DIGEST_CHANGED_OR_MISSING", sourceId=sid,
+                        expectedDigest=wanted, actualDigest=bound, registryDigest=registry.get(sid, {}).get("sha256"))
+                if sid in expected_sources and wanted is None or sid in actual_sources and bound is None:
+                    add("SOURCE_UNKNOWN", sourceId=sid, registryDigest=registry.get(sid, {}).get("sha256"))
+        for code in sorted(set(reasons) - {b["code"] for b in blocker_details}):
+            add(code)
+    return reasons
+
+
+def fresh_publication_blockers(root, paths):
+    """Check only newly published assessment sidecars, against one exact tree.
+
+    Historical stale sidecars are deliberately not checked here. The normal
+    projection still validates history and does not infer legal truth or temporal
+    validity from a fresh structural binding.
+    """
+    paths = sorted(set(paths))
+    if not paths:
+        return []
+    root = pathlib.Path(root)
+    snap = queue.snapshot(root)
+    schema, domains = load_contract(root)
+    policies = policy.load(root / REVIEW / "policy")
+    passages = index_passages(root)
+    raw = snap["raw"]
+    digests = {pid: record["digest"] for pid, record in snap["records"].items()}
+    indexed = {f"{queue.RESULTS}/{name}": result for name, result in snap["results"]}
+    incoming = dependency_incoming(raw)
+    writers_index = protocol.writer_index(indexed.values())
+    blockers = []
+    for rel in paths:
+        details = []
+        try:
+            a = json.loads((root / rel).read_bytes())
+            require(pathlib.Path(rel).stem == assessment_id(a), "filename must be content-addressed assessment ID")
+            writers = protocol.indexed_writers(writers_index, a["propositionId"], a["propositionDigest"])
+            validate_assessment(a, schema, domains, raw, digests, snap["sources"], indexed, policies,
+                                passages, writers=writers, incoming=incoming, blocker_details=details)
+        except (OSError, ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
+            details.append({"code": "ASSESSMENT_INVALID", "message": str(error)})
+        blockers.extend({"assessmentPath": rel, **detail} for detail in details)
+    return blockers
 
 
 def review_status(record, observations, live=False, blocked=False):
