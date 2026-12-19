@@ -28,7 +28,7 @@ import time
 import uuid
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from legalfactory import claims, remote  # noqa: E402
+from legalfactory import claims, remote, scheduling  # noqa: E402
 from legalfactory.remotestore import Store, git_env  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -240,6 +240,8 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                if pending_rows is None else pending_rows)
     pending, cycles = dependency_order(pending)
     cycles |= global_cycles or set()
+    if lane == "read-only" and not cycles:
+        pending = scheduling.prioritize_pinned_reads(pending, request_dependencies)
     rows_by_id = {path.rsplit("/", 1)[1][:-5]: raw for _, path, raw in pending}
     pending_ids = set(rows_by_id) | (known_pending or set())
     # Pull in only explicit local read prerequisites for the claim writer, not unrelated expensive reads.
@@ -698,6 +700,8 @@ def cmd_sweep(args):
     dependency_rechecks = dependency_continuations = 0
     planned_passes, planned_seconds = args.drain_passes, 120
     scheduling_history = []
+    publication_admissions = []
+    publication_history = {}
     peak_workers = 0
     cpus = available_cpus() if adaptive else None
     def worker_count(jobs):
@@ -857,13 +861,27 @@ def cmd_sweep(args):
         if parallel:
             # Each worker has its own response store and pinned publication worktree.
             # Atomic branch+response commits arbitrate overlapping submission sets.
-            with concurrent.futures.ThreadPoolExecutor(max_workers=worker_count(len(parallel))) as pool:
-                def prepare_branch(item):
-                    sha, branch = item
-                    return visit(executor(args), sha, branch)
-                futures = [pool.submit(prepare_branch, item) for item in parallel]
-                for future in futures:
-                    collect(future.result())
+            def prepare_branch(item):
+                sha, branch = item
+                return visit(executor(args), sha, branch)
+            workers = worker_count(len(parallel))
+            if adaptive:
+                workloads = [scheduling.classify(
+                    [row for row in active[branch] if remote.lane_of(row[2]) == "publication"],
+                    request_dependencies) for _, branch in parallel]
+                ids = [path.rsplit("/", 1)[1][:-5] for _, path, _ in global_rows]
+                # Dependency and duplicate-ID ambiguity is an ordering barrier.
+                reorder = len(ids) == len(set(ids)) and not any(
+                    request_dependencies(raw) & known_pending for _, _, raw in global_rows)
+                preferred = next((i for i, (_, branch) in enumerate(parallel) if branch == args.first), None)
+                publication_admissions.append(scheduling.run_publications(
+                    parallel, workloads, workers, prepare_branch, collect, reorder=reorder,
+                    preferred=preferred, history=publication_history))
+            else:
+                with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                    futures = [pool.submit(prepare_branch, item) for item in parallel]
+                    for future in futures:
+                        collect(future.result())
             ex.store.refresh()
         if args.lane == "serialized":
             scheduling_started = time.monotonic()
@@ -901,7 +919,8 @@ def cmd_sweep(args):
     if adaptive:
         diagnostics.update({"adaptiveScheduling": True, "availableCpus": cpus,
                             "peakPublicationWorkers": peak_workers,
-                            "backlogAdmission": scheduling_history})
+                            "backlogAdmission": scheduling_history,
+                            "publicationAdmission": publication_admissions})
     print("Factory sweep diagnostics: " + json.dumps(diagnostics, sort_keys=True))
     if args.lane in ("read-only", "publication"):
         print(f"{len(heads)} request branch(es) swept in the {args.lane} lane")
