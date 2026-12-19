@@ -370,7 +370,7 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
         # required; an omitted date is not equivalent to OPEN_ENDED.
         if not ("applicationFrom" in known or "entryIntoForce" in known):
             record_reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
-            gaps.add("applicationFrom|entryIntoForce")
+            gaps.add("applicationFromOrEntryIntoForce")
         for key in ("applicationUntil", "repeal"):
             if key not in known and (lv.get(key) or {}).get("status") != "OPEN_ENDED":
                 record_reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
