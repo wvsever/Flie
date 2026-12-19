@@ -14,6 +14,7 @@ import re
 import stat
 import subprocess
 import tempfile
+import urllib.parse
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -275,7 +276,8 @@ def stage_and_verify(report, patch, base, folder):
 
 
 def previous_pr(repo, branch):
-    rows = api("repos/" + repo + "/pulls?state=all&per_page=1&head=" + repo.split("/")[0] + ":" + branch.replace("/", "%2F"))
+    query = urllib.parse.urlencode({"state": "all", "per_page": 1, "head": repo.split("/")[0] + ":" + branch})
+    rows = api("repos/" + repo + "/pulls?" + query)
     require(isinstance(rows, list), "INVALID_PR_LOOKUP")
     return bool(rows)
 
@@ -350,7 +352,9 @@ def publish(repo, base, tree, report, sources, run_id, artifact_id, apply):
             (pull.get("base") or {}).get("sha") == base, "PR_CREATED_BUT_BINDING_CHANGED_MANUAL_REVIEW")
     number = pull["number"]
     require(type(number) is int and number > 0, "INVALID_CREATED_PR_NUMBER")
-    gh("api", "--method", "POST", f"repos/{repo}/issues/{number}/labels", "-f", "labels[]=queue:ready")
+    labels = json.loads(gh("api", "--method", "POST", f"repos/{repo}/issues/{number}/labels", "-f", "labels[]=queue:ready"))
+    require(isinstance(labels, list) and any(label.get("name") == "queue:ready" for label in labels),
+            "PR_CREATED_BUT_QUEUE_LABEL_UNCONFIRMED")
     print(f"Published queue:ready PR #{number}; approval and CI remain mandatory.")
 
 
