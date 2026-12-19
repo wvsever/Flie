@@ -442,6 +442,65 @@ class LeaseOnlySchedulingTest(Fixture):
         self.assertFalse(ex.store.exists(remote.response_path(heavy["requestId"])))
 
 
+class AdaptiveSchedulingTest(Fixture):
+    def cli(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        return cli
+
+    def test_budget_is_bounded_and_idle_work_is_not_extended(self):
+        cli = self.cli()
+        self.assertEqual(cli.adaptive_drain_budget(0, None, 3), (3, 120))
+        self.assertEqual(cli.adaptive_drain_budget(1, 9999, 3), (3, 120))
+        self.assertEqual(cli.adaptive_drain_budget(3, 59, 3), (3, 120))
+        self.assertEqual(cli.adaptive_drain_budget(2, 60, 3), (6, 180))
+        self.assertEqual(cli.adaptive_drain_budget(4, None, 3), (6, 180))
+        self.assertEqual(cli.adaptive_drain_budget(10000, 100000, 1), (6, 180))
+
+    def test_backlog_counts_unique_ids_in_lane_and_reports_unknown_age(self):
+        cli = self.cli()
+        now = cli.timestamp("2026-12-12T09:05:00Z")
+        a = self.request("claims.renew", {})
+        b = self.request("claims.release", {})
+        c = self.request("publish.prepare", {})
+        def row(body, created):
+            return created, f"{remote.REQUEST_DIR}/{body['requestId']}.json", json.dumps(body).encode()
+        rows = [row(a, a["createdAt"]), row(a, a["createdAt"]), row(b, "2099-01-01T00:00:00Z"),
+                row(c, c["createdAt"])]
+        self.assertEqual(cli.scheduling_backlog(rows, "serialized", now), (2, 300, 1))
+        self.assertEqual(cli.scheduling_backlog(rows, "publication", now), (1, 300, 0))
+
+    def test_publication_capacity_respects_cohort_cpu_and_configuration(self):
+        cli = self.cli()
+        self.assertEqual(cli.publication_capacity(4, 20, 2), 1)
+        self.assertEqual(cli.publication_capacity(4, 20, 4), 3)
+        self.assertEqual(cli.publication_capacity(4, 20, 8), 4)
+        self.assertEqual(cli.publication_capacity(4, 2, 8), 2)
+        self.assertEqual(cli.publication_capacity(1, 20, 8), 1)
+
+    def test_adaptive_no_progress_does_not_poll_or_repeat_requests(self):
+        cli = self.cli()
+        ex = self.runner()
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        for _ in range(4):
+            body = self.request("claims.renew", {})
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "requests")
+        git(self.seed, "push", "origin", branch)
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch") as process, \
+                mock.patch.object(cli, "request_heads", wraps=cli.request_heads) as scans, \
+                mock.patch.object(cli, "step_summary") as summary:
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep", "--adaptive", "--drain-passes", "3"]), 0)
+            self.assertEqual(process.call_count, 1)
+            self.assertEqual(scans.call_count, 1)
+            self.assertEqual(summary.call_args.args[1]["backlogAdmission"][0]["passLimit"], 6)
+            self.assertEqual(summary.call_args.args[1]["responsesWritten"], 0)
+
+
 class WarmSweepTest(Fixture):
     def test_dependency_order_parses_once_and_preserves_duplicate_and_cycle_order(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
@@ -2416,6 +2475,43 @@ class ReadOperationsTest(Fixture):
                 "packageId": pin["packageId"], "queueRequestId": discovered["requestId"], "role": role}))
             self.assertEqual(refused["status"], "NOT_FOUND")
         self.assertEqual(ex.ledger_factory().load()["claims"], [])
+
+    def test_current_proposition_batch_reuses_exact_graph_without_skipping_validation(self):
+        from legalfactory import graph
+        ex = self.runner()
+        snap = ex.snapshot(False)
+        ids = [pid(1), pid(2), pid(3)]
+        errors = [{"id": pid(2), "code": "TEST", "message": "relationship error"},
+                  {"id": pid(2), "code": "OTHER", "message": "another relationship error"}]
+        with mock.patch.object(graph, "check_graph", return_value={"errors": errors}) as checks:
+            expected = []
+            for i in ids:
+                digest, problems = remote.check_proposition(ex, snap["raw"][i], snap["raw"])
+                expected.append({"id": i, "digest": digest, "currentDigest": snap["records"][i]["digest"],
+                                 "valid": not problems, "problems": problems})
+            self.assertEqual(checks.call_count, 3)
+            checks.reset_mock()
+            actual = self.ok(ex, "validate.propositions", {"propositionIds": ids})["result"]
+            self.assertEqual(actual["propositions"], expected)
+            self.assertFalse(actual["allValid"])
+            checks.assert_called_once_with(snap["raw"])
+            checks.reset_mock()
+            replacements = {pid(1): prop(1, "BAD text"), pid(2): prop(2)}
+            supplied = self.ok(ex, "validate.propositions", {"propositions": replacements})["result"]
+            self.assertFalse(supplied["allValid"])
+            self.assertEqual(checks.call_count, 2)
+            self.assertTrue(any("validator:" in p for p in supplied["propositions"][0]["problems"]))
+
+    def test_explicit_bundles_do_not_require_full_snapshot(self):
+        ex = self.runner()
+        # Real workers use canonical member files; injected snapshots remain supported.
+        ex._snapshot_fn = None
+        with mock.patch.object(ex, "snapshot", side_effect=AssertionError("unexpected full projection")):
+            for operation in ("bundle.context", "bundle.review"):
+                result = self.ok(ex, operation, {"propositionIds": [pid(1), pid(2)]})["result"]
+                members = result["bundles"] if operation == "bundle.context" else result["members"]
+                self.assertEqual({m["id"]: m["digest"] for m in members},
+                                 {pid(1): self.digest(1), pid(2): self.digest(2)})
 
     def test_validation_operations(self):
         ex = self.runner()
