@@ -486,6 +486,76 @@ class PublicationCheckpointTest(unittest.TestCase):
                          "PR_INVENTORY_INCOMPLETE")
         self.assertTrue(all(call[0] in ("names", "read") for call in store.method_calls))
 
+    def test_legacy_inventory_requires_manifest_markers_and_exact_prepared_tree(self):
+        import hashlib
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        rid, sid, extra = [f"fr-{uuid.uuid4()}" for _ in range(3)]
+        sha, parent, tree = "a" * 40, "b" * 40, "c" * 40
+        stage = f"submissions/{sid}/result.json"
+        target = "docs/legal-knowledge/review/results/result.json"
+        raw = b'{"items": []}'
+
+        def binding(path, data):
+            return {"path": path, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+        receipt = {"schemaVersion": "1.0.0", "requestId": rid, "operation": "publish.prepare",
+                   "status": "OK", "files": [binding(f"publications/{sid}", rid.encode())],
+                   "result": {"branch": remote.PUBLISH_PREFIX + rid, "commit": sha, "baseCommit": parent}}
+        records = {remote.response_path(rid): json.dumps(receipt).encode(),
+                   f"publications/{sid}": rid.encode(), stage: raw,
+                   remote.response_path(sid): json.dumps({
+                       "requestId": sid, "operation": "submit.result", "status": "OK",
+                       "result": {"resultFile": "result.json"}, "files": [binding(stage, raw)]}).encode()}
+        store = mock.Mock()
+        store.tip = sha
+        store.names.side_effect = lambda name: {sid} if name == "submissions" else {
+            path.split("/")[1] for path in records if path.startswith("publications/")}
+        store.read.side_effect = records.get
+        message = (f"{sha}\\n{parent}\\n{tree}\\nTitle\\n\\n"
+                   f"Published by the remote factory executor for request {rid}.\\nSubmissions: {sid}\\n").encode()
+
+        def run(commit_metadata=message, payload=b'{ "items" : [] }'):
+            def read(_store, *args):
+                if args == ("show", "-s", "--format=%H%n%P%n%T%n%B", sha):
+                    return commit_metadata
+                if args == ("show", f"{tree}:{target}"):
+                    return payload
+                return None
+            with mock.patch.object(health, "exact_git_read", side_effect=read):
+                report = health.reconcile(store, {rid: "d" * 40}, [], True, "example/flie")
+            return report["publications"][0]
+
+        complete = run()
+        self.assertEqual(complete["submissionInventory"]["status"], "VERIFIED_RECONSTRUCTED")
+        self.assertEqual(complete["submissionRequestIds"], [sid])
+        self.assertEqual(complete["state"], "PREPARED_WITHOUT_PR")
+        self.assertEqual(complete["submissionInventory"]["preparedTree"], tree)
+        # A synchronized live head never substitutes for the original tree.
+        self.assertEqual(run(commit_metadata=None)["submissionInventory"]["status"], "PARTIAL")
+        self.assertEqual(run(payload=None)["submissionInventory"]["status"], "PARTIAL")
+        self.assertEqual(run(payload=b'{"items": [1]}')["submissionInventory"]["status"], "CONTRADICTORY")
+        wrong = message.replace(f"Submissions: {sid}".encode(), f"Submissions: {extra}".encode())
+        self.assertEqual(run(commit_metadata=wrong)["submissionInventory"]["status"], "CONTRADICTORY")
+        del records[f"publications/{sid}"]
+        missing = run()
+        self.assertEqual(missing["submissionInventory"]["status"], "PARTIAL")
+        self.assertIsNone(missing["submissionRequestIds"])
+        self.assertEqual(missing["state"], "PREPARE_SUBMISSION_INVENTORY_UNKNOWN")
+        records[f"publications/{sid}"] = rid.encode()
+        records[f"publications/{extra}"] = rid.encode()
+        self.assertEqual(run()["submissionInventory"]["status"], "CONTRADICTORY")
+        del records[f"publications/{extra}"]
+        receipt["result"]["submissionRequestIds"] = []
+        records[remote.response_path(rid)] = json.dumps(receipt).encode()
+        self.assertEqual(run()["submissionInventory"]["status"], "CONTRADICTORY")
+        del receipt["result"]["submissionRequestIds"]
+        del receipt["files"]
+        records[remote.response_path(rid)] = json.dumps(receipt).encode()
+        self.assertEqual(run()["submissionInventory"]["status"], "PARTIAL")
+
     def test_open_pr_head_mismatch_is_not_successful_reconciliation(self):
         spec = importlib.util.spec_from_file_location(
             "publication_health", HERE / "legal-factory-publication-health.py")
