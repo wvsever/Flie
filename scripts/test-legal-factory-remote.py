@@ -23,7 +23,7 @@ from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from legalfactory import claims, contextview, guard, protocol, quality, queue, remote  # noqa: E402
+from legalfactory import claims, contextview, guard, protocol, quality, queue, remote, scheduling  # noqa: E402
 from legalfactory.remotestore import Store  # noqa: E402
 
 REG0 = "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"  # P0
@@ -289,6 +289,85 @@ class RequestHealthTest(Fixture):
             self.assertTrue(report["provenance"]["nonAtomicSnapshot"])
             git(self.seed, "push", "origin", "--delete", remote.REQUEST_PREFIX + SESSION_B)
             self.assertEqual(len(cli.request_heads(args)), 1)
+
+
+class ReadFailureIsolationTest(Fixture):
+    def execute_rows(self, ex, bodies, lane="read-only"):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        rows = [(body["createdAt"], f"{remote.REQUEST_DIR}/{body['requestId']}.json",
+                 json.dumps(body).encode()) for body in bodies]
+        with mock.patch.object(cli, "branch_problem", return_value=None):
+            return cli.process_branch(ex, remote.REQUEST_PREFIX + SESSION_A, git(ex.root, "rev-parse", "HEAD"),
+                                      "origin/main", lane=lane, pending_rows=rows)
+
+    def test_interrupted_read_does_not_block_independent_read_or_answer_dependency(self):
+        ex = self.runner()
+        first = self.request("validate.digests", {"propositionIds": [pid(1)]})
+        dependent = self.request("validate.digests", {"propositionIds": [pid(2)],
+                                                       "queueRequestId": first["requestId"]})
+        independent = self.request("validate.digests", {"propositionIds": [pid(3)]})
+        original = ex.answer
+        attempts = []
+
+        def interrupted(raw, name, *args, **kwargs):
+            attempts.append(name[:-5])
+            if name == first["requestId"] + ".json":
+                raise claims.LedgerError("injected infrastructure failure")
+            return original(raw, name, *args, **kwargs)
+
+        with mock.patch.object(ex, "answer", side_effect=interrupted):
+            with self.assertRaisesRegex(claims.LedgerError, "1 interrupted read"):
+                self.execute_rows(ex, [first, dependent, independent])
+        self.assertEqual(attempts, [first["requestId"], independent["requestId"]])
+        self.assertFalse(ex.store.exists(remote.response_path(first["requestId"])))
+        self.assertFalse(ex.store.exists(remote.response_path(dependent["requestId"])))
+        durable = ex.store.read(remote.response_path(independent["requestId"]))
+        self.assertEqual(json.loads(durable)["status"], "OK")
+
+        recovered = self.runner()
+        self.assertEqual(self.execute_rows(recovered, [first, dependent]), 2)
+        self.assertEqual(json.loads(recovered.store.read(remote.response_path(first["requestId"])))["status"], "OK")
+        self.assertEqual(json.loads(recovered.store.read(remote.response_path(dependent["requestId"])))["status"],
+                         "INVALID")
+        self.assertEqual(recovered.store.read(remote.response_path(independent["requestId"])), durable)
+
+    def test_lost_acknowledgement_uses_durable_response_for_dependency(self):
+        ex = self.runner()
+        first = self.request("validate.digests", {"propositionIds": [pid(1)]})
+        dependent = self.request("validate.digests", {"propositionIds": [pid(2)],
+                                                       "queueRequestId": first["requestId"]})
+        original = ex.answer
+
+        def lost_ack(raw, name, *args, **kwargs):
+            response = original(raw, name, *args, **kwargs)
+            if name == first["requestId"] + ".json":
+                raise OSError("injected interruption after persistence")
+            return response
+
+        with mock.patch.object(ex, "answer", side_effect=lost_ack):
+            with self.assertRaisesRegex(claims.LedgerError, "1 interrupted read"):
+                self.execute_rows(ex, [first, dependent])
+        self.assertEqual(json.loads(ex.store.read(remote.response_path(first["requestId"])))["status"], "OK")
+        self.assertEqual(json.loads(ex.store.read(remote.response_path(dependent["requestId"])))["status"],
+                         "INVALID")
+        self.assertEqual(self.execute_rows(self.runner(), [first, dependent]), 0)
+
+    def test_read_failure_budget_and_mutation_barrier(self):
+        ex = self.runner()
+        reads = [self.request("validate.digests", {"propositionIds": [pid(1)]}) for _ in range(5)]
+        with mock.patch.object(ex, "answer", side_effect=claims.LedgerError("injected")) as answer:
+            with self.assertRaises(claims.LedgerError):
+                self.execute_rows(ex, reads)
+            self.assertEqual(answer.call_count, 3)
+        mutations = [self.request("claims.expire", {}) for _ in range(2)]
+        with mock.patch.object(ex, "answer", side_effect=claims.LedgerError("injected")) as answer:
+            with self.assertRaises(claims.LedgerError):
+                self.execute_rows(ex, mutations, lane="serialized")
+            self.assertEqual(answer.call_count, 1)
+        for body in reads + mutations:
+            self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
 
 
 class ClaimSchedulingTest(Fixture):
@@ -570,6 +649,93 @@ class AdaptiveSchedulingTest(Fixture):
             self.assertEqual(scans.call_count, 1)
             self.assertEqual(summary.call_args.args[1]["backlogAdmission"][0]["passLimit"], 6)
             self.assertEqual(summary.call_args.args[1]["responsesWritten"], 0)
+
+
+class WorkloadAdmissionTest(unittest.TestCase):
+    def workload(self, weight, seconds):
+        return scheduling.Workload("publish.prepare", weight, 0, "publication", weight, seconds)
+
+    def test_capacity_fairness_and_priority_simulation(self):
+        jobs = [self.workload(3, 100)] + [self.workload(1, 1)] * 8
+        admission = scheduling.Admission(jobs, 4)
+        self.assertEqual(admission.pick(2), 1)
+        self.assertEqual(admission.pick(2), 2)
+        # Starvation prevention: reserve capacity rather than bypass again.
+        self.assertIsNone(admission.pick(2))
+        self.assertEqual(admission.pick(0), 0)
+        self.assertEqual(admission.pick(3), 3)
+        self.assertEqual(admission.bypasses[0], scheduling.MAX_BYPASSES)
+        priority = scheduling.Admission(jobs, 4, preferred=0)
+        self.assertIsNone(priority.pick(2))
+        self.assertEqual(priority.pick(0), 0)
+        ordered = scheduling.Admission(jobs, 4, reorder=False)
+        self.assertEqual(ordered.pick(0), 0)
+
+    def test_duration_history_changes_admission_without_changing_weights(self):
+        jobs = [self.workload(3, 100), self.workload(1, 1)]
+        history = {}
+        admission = scheduling.Admission(jobs, 4, history=history)
+        admission.observe(0, 0.1)
+        self.assertEqual(admission.pick(0), 0)
+        self.assertEqual(admission.weight(0), 3)
+        admission.observe(0, 4.1)
+        self.assertAlmostEqual(history[jobs[0].key], 1.1)
+
+    def test_classification_and_dependency_barriers(self):
+        def row(op, params=None, rid=None):
+            return ("", "factory-requests/" + (rid or str(uuid.uuid4())) + ".json",
+                    json.dumps({"operation": op, "parameters": params or {}}).encode())
+        def deps(raw):
+            return set(json.loads(raw).get("parameters", {}).get("submissionRequestIds", []))
+        heavy = row("validate.proposition")
+        cheap = row("validate.digests")
+        self.assertEqual(scheduling.prioritize_pinned_reads([heavy, cheap], deps), [cheap, heavy])
+        mutation = row("source.acquire")
+        self.assertEqual(scheduling.prioritize_pinned_reads([heavy, mutation, cheap], deps),
+                         [heavy, mutation, cheap])
+        dependent = row("validate.digests", {"submissionRequestIds": ["pending"]})
+        self.assertEqual(scheduling.prioritize_pinned_reads([heavy, dependent], deps), [heavy, dependent])
+        duplicate = ("", heavy[1], cheap[2])
+        self.assertEqual(scheduling.prioritize_pinned_reads([heavy, duplicate], deps), [heavy, duplicate])
+        publish = row("publish.prepare", {"submissionRequestIds": list(map(str, range(10)))})
+        estimate = scheduling.classify([publish], deps)
+        self.assertEqual((estimate.weight, estimate.dependencies, estimate.contention), (3, 10, "publication"))
+        self.assertEqual(scheduling.classify([row("unrecognized")], deps).contention, "unknown")
+
+    def test_bounded_pool_reports_all_completions(self):
+        workloads = [self.workload(3, 100), self.workload(1, 1), self.workload(3, 100)]
+        collected = []
+        report = scheduling.run_publications(list(range(3)), workloads, 2, lambda i: i,
+                                             collected.append, reorder=True)
+        self.assertEqual(sorted(collected), [0, 1, 2])
+        self.assertEqual(report["completedJobs"], 3)
+        self.assertLessEqual(report["peakWorkers"], 2)
+        self.assertLessEqual(report["peakCostWeight"], 4)
+        self.assertGreaterEqual(report["maxQueueSeconds"], report["meanQueueSeconds"])
+
+    def test_deterministic_mixed_cost_simulation(self):
+        # Same arrival snapshot and simulated service times, capacity 4.
+        jobs = [self.workload(3, 20)] + [self.workload(1, 1)] * 6
+        def simulate(reorder):
+            admission = scheduling.Admission(jobs, 4, reorder=reorder)
+            now = 0
+            active = []
+            starts = {}
+            while admission.pending or active:
+                while len(active) < 2:
+                    i = admission.pick(sum(admission.weight(j) for _, j in active))
+                    if i is None:
+                        break
+                    starts[i] = now
+                    active.append((now + jobs[i].seconds, i))
+                now = min(end for end, _ in active)
+                active = [(end, i) for end, i in active if end > now]
+            return starts, now
+        fifo, _ = simulate(False)
+        adaptive, total = simulate(True)
+        self.assertLess(sum(adaptive[i] for i in range(1, 7)), sum(fifo[i] for i in range(1, 7)))
+        self.assertLessEqual(adaptive[0], 2)
+        self.assertGreaterEqual(total, 20)
 
 
 class WarmSweepTest(Fixture):
@@ -861,6 +1027,44 @@ class WarmSweepTest(Fixture):
 
 
 class PendingLaneRoutingTest(Fixture):
+    def test_isolated_shallow_router_matches_full_counts_without_writing(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        ex = self.runner()
+        answered = self.request("claims.status", {})
+        self.send(ex, answered)
+        self.send(ex, self.request("claims.status", {}))
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        for body in (answered, self.request("claims.renew", {}), self.request("publish.prepare", {}),
+                     self.request("validate.digests", {"propositionIds": [pid(1)]})):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request")
+        git(self.seed, "push", "origin", branch)
+        checkout = self.base / "router"
+        git(self.base, "clone", "--quiet", "--depth=1", "--branch", "main", self.origin.as_uri(), str(checkout))
+        output = self.base / "routing-output"
+        args = ["pending", "--branch", branch]
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(args), 0)
+        expected = output.read_text()
+        output.unlink()
+        with mock.patch.object(cli, "ROOT", checkout), mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(args + ["--shallow-route"]), 0)
+            for extra in (["--any"], ["--capabilities"]):
+                with self.assertRaisesRegex(SystemExit, "isolated router"):
+                    cli.main(args + ["--shallow-route", *extra])
+        self.assertEqual(output.read_text(), expected)
+        self.assertEqual(expected, "pending=3\nread_only=1\nserialized=1\npublication=1\n")
+        shallow = Store(checkout, "origin", remote.RESPONSE_BRANCH, shallow_read_only=True)
+        self.assertEqual(len(shallow.names("responses")), 2)
+        with self.assertRaisesRegex(claims.LedgerError, "cannot write"):
+            shallow.write({"responses/new.json": b"{}"}, "must not write")
+        self.assertEqual(git(checkout, "rev-parse", "--is-shallow-repository"), "true")
+        self.assertEqual(len(ex.store.names("responses")), 2)
+
     def test_preflight_fetches_no_main_and_missing_ref_is_not_transport_failure(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -1758,6 +1962,70 @@ class ClaimTest(Fixture):
         self.assertEqual(self.send(self.runner(), body)["status"], "OK")
 
 
+    def test_response_blob_transport_failure_is_not_missing_dependency(self):
+        ex = self.runner()
+        qid, package = self.define(ex, [1])
+        request = self.request("claims.claim", {
+            "packageId": package["packageId"], "role": "REVIEWER", "queueRequestId": qid})
+        target = remote.response_path(qid)
+        original = ex.store.git
+
+        def unavailable(*args, **kwargs):
+            if args[0] == "show" and args[1].endswith(":" + target):
+                if kwargs.get("check", True):
+                    raise claims.LedgerError("injected partial-clone blob fetch failure")
+                return subprocess.CompletedProcess(args, 1, b"", b"transport failed")
+            return original(*args, **kwargs)
+
+        with mock.patch.object(ex.store, "git", side_effect=unavailable):
+            with self.assertRaises(claims.LedgerError):
+                self.send(ex, request)
+        self.assertFalse(ex.store.exists(remote.response_path(request["requestId"])))
+        recovered = self.send(self.runner(), request)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
+
+    def test_store_retries_immutable_blob_once_and_preserves_absence(self):
+        ex = self.runner()
+        target = "responses/synthetic.json"
+        ex.store.write({target: b"{}"}, "synthetic response")
+        original = ex.store.git
+        attempts = []
+
+        def once(*args, **kwargs):
+            if args[0] == "show" and args[1].endswith(":" + target):
+                attempts.append(args)
+                if len(attempts) == 1:
+                    return subprocess.CompletedProcess(args, 1, b"", b"temporary failure")
+            return original(*args, **kwargs)
+
+        with mock.patch.object(ex.store, "git", side_effect=once):
+            self.assertEqual(ex.store.read(target), b"{}")
+        self.assertEqual(len(attempts), 2)
+        self.assertIsNone(ex.store.read("responses/absent.json"))
+
+    def test_response_tree_failure_prevents_execution_until_recovery(self):
+        ex = self.runner()
+        ex.store.write({"responses/synthetic.json": b"{}"}, "synthetic response")
+        request = self.request("claims.status", {})
+        original = ex.store.git
+
+        def unavailable(*args, **kwargs):
+            if args[0] == "ls-tree":
+                if kwargs.get("check", True):
+                    raise claims.LedgerError("injected tree retrieval failure")
+                return subprocess.CompletedProcess(args, 1, b"", b"tree unavailable")
+            return original(*args, **kwargs)
+
+        with mock.patch.object(ex.store, "git", side_effect=unavailable):
+            with mock.patch.object(ex, "process", wraps=ex.process) as process:
+                with self.assertRaises(claims.LedgerError):
+                    self.send(ex, request)
+                process.assert_not_called()
+        self.assertFalse(ex.store.exists(remote.response_path(request["requestId"])))
+        recovered = self.send(self.runner(), request)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
+
+
 HEX = "c" * 64
 
 
@@ -2067,6 +2335,18 @@ class AssessmentTest(Fixture):
                    "versionId": "", "passageId": "p-" + f"{1:024x}", "provision": "synthetic article"}]}]},
                "continuity": "CONFIRMED", "methodology": "Synthetic only", "rationale": "Synthetic only", "blockers": []}
         params = {"packageId": package["packageId"], "fence": fence, "attestations": [att]}
+        missing_binding = self.send(ex, self.request("submit.temporal", params))
+        self.assertEqual(missing_binding["status"], "INVALID")
+        att["sourceDigests"] = t.exact_source_bindings(assessment, verification)
+        att["policySha256"] = entry["policySha256"]
+        tampered = copy.deepcopy(att)
+        tampered["sourceDigests"]["src-a"] = "0" * 64
+        refused = self.send(ex, self.request("submit.temporal", dict(params, attestations=[tampered])))
+        self.assertEqual(refused["status"], "INVALID")
+        tampered = copy.deepcopy(att)
+        tampered["policySha256"] = "0" * 64
+        refused = self.send(ex, self.request("submit.temporal", dict(params, attestations=[tampered])))
+        self.assertEqual(refused["status"], "STALE")
         wrong = self.send(ex, self.request("submit.temporal", dict(params, fence=fence+1)))
         self.assertEqual(wrong["errors"][0]["code"], "STALE_FENCE")
         submitted = self.ok(ex, "submit.temporal", params)
@@ -2080,6 +2360,16 @@ class AssessmentTest(Fixture):
         self.assertEqual(json.loads(git(self.origin, "show", f"{branch}:{path}")), att)
         self.assertEqual(git(self.origin, "diff", "--name-only", "main", branch), path)
         self.ok(ex, "publish.sync", {"publicationRequestId": published["requestId"]})
+        self.ok(ex, "publish.sync", {"publicationRequestId": published["requestId"]})
+        # Complete set checks must catch omissions even if the diff has no temporal path.
+        with remote.Worktree(ex, published["result"]["baseCommit"]) as omitted:
+            with self.assertRaises(remote.Refusal):
+                remote.check_temporal_publication(ex, omitted, [], published["requestId"])
+        with remote.Worktree(ex, published["result"]["commit"]) as exact:
+            remote.check_temporal_publication(ex, exact, [], published["requestId"])
+            (exact / path).unlink()
+            with self.assertRaises(remote.Refusal):
+                remote.check_temporal_publication(ex, exact, [], published["requestId"])
 
     def test_improvement_carries_no_assessment(self):
         ex = self.runner()

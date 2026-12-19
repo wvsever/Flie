@@ -9,7 +9,7 @@ import json
 import pathlib
 import re
 
-from . import claims, finding_ledger, graph, policy, protocol, queue, rejection_inventory, results, source_blockers, source_recheck, temporal_attestation
+from . import claims, finding_ledger, graph, policy, protocol, queue, rejection_inventory, results, source_blockers, source_recheck, temporal_attestation, temporal_restoration
 
 REVIEW = "docs/legal-knowledge/review"
 ASSESSMENTS = REVIEW + "/assessments"
@@ -690,6 +690,117 @@ def review_status(record, observations, live=False, blocked=False):
     return "PENDING"
 
 
+def assessment_history_candidates(pid, digest, entries, history, as_of):
+    """Diagnostic leads only; never infer legal disagreement or resolution from labels."""
+    groups = collections.defaultdict(lambda: {"assessments": [], "results": [], "dimensions": []})
+    values = collections.defaultdict(lambda: collections.defaultdict(list))
+    for entry in sorted(entries, key=lambda e: e["id"]):
+        a = entry["assessment"]
+        group = groups[a["propositionDigest"]]
+        group["assessments"].append({
+            "id": entry["id"], "asOf": a["asOf"],
+            "current": assessment_current(entry, as_of),
+            "staleReasons": sorted(entry["staleReasons"]),
+            "resultReference": a["resultReference"], "resultSha256": a["resultSha256"],
+        })
+        dimensions = {**a["dimensions"], **{"productRelevance/" + k: v
+                                             for k, v in a["productRelevance"].items()}}
+        for name, d in dimensions.items():
+            if d["value"] == UNKNOWN.get(name, "UNKNOWN"):
+                continue
+            scope = {k: d[k] for k in ("reviewedScope", "scenario", "canonicalId") if k in d}
+            values[a["propositionDigest"]][name].append({
+                "assessmentId": entry["id"], "asOf": a["asOf"], "value": d["value"], "scope": scope,
+            })
+    for h in history:
+        if h["phase"] not in ("INITIAL_REVIEW", "FINAL_REVIEW") or "item" not in h:
+            continue
+        item = h["item"]
+        groups[item["inputSha256"]]["results"].append({
+            "reference": h["reference"], "resultSha256": h["resultSha256"],
+            "completedAt": h["completedAt"], "phase": h["phase"],
+            "disposition": item["disposition"],
+        })
+    signals = set()
+    all_dispositions = set()
+    for sha, group in sorted(groups.items()):
+        group["results"].sort(key=lambda r: (r["reference"], r["resultSha256"]))
+        dispositions = {r["disposition"] for r in group["results"]}
+        all_dispositions.update(dispositions)
+        if len(dispositions) > 1:
+            signals.add("SAME_DIGEST_MIXED_DISPOSITIONS")
+        for name, observations in sorted(values[sha].items()):
+            if len({o["value"] for o in observations}) < 2:
+                continue
+            scopes = collections.defaultdict(set)
+            for o in observations:
+                scopes[rejection_inventory.stable(o["scope"])].add(o["value"])
+            reasons = []
+            if any(len(v) > 1 for v in scopes.values()):
+                reasons.append("SAME_RECORDED_SCOPE_DIFFERENT_VALUES")
+            if len(scopes) > 1:
+                reasons.append("DISTINCT_RECORDED_SCOPES")
+            if len({o["asOf"] for o in observations}) > 1:
+                reasons.append("DIFFERENT_AS_OF_DATES")
+            signals.update(reasons)
+            group["dimensions"].append({"dimension": name, "signals": reasons,
+                                        "observations": observations})
+    if len(all_dispositions) > 1 and len([g for g in groups.values() if g["results"]]) > 1:
+        signals.add("CROSS_DIGEST_MIXED_DISPOSITIONS")
+    if not signals:
+        return None
+    return {"propositionId": pid, "currentDigest": digest, "signals": sorted(signals),
+            "resolution": "UNVERIFIED", "groups": [
+                {"propositionDigest": sha, "matchesCurrentDigest": sha == digest, **group}
+                for sha, group in sorted(groups.items())]}
+
+
+def history_report_files(report):
+    """Bounded discovery shards containing exact observations, not legal verdicts."""
+    rows = report["assessmentHistoryCandidates"]
+    files, shards = {}, []
+    batch, size = [], 2
+    byte_budget = 256 * 1024
+
+    def flush():
+        if not batch:
+            return
+        name = f"assessment-history-{len(shards) + 1:04d}.json"
+        data = b"[\n" + b",\n".join(batch) + b"\n]\n"
+        files[name] = data
+        shards.append({"path": name, "count": len(batch), "bytes": len(data)})
+        batch.clear()
+
+    for row in rows:
+        encoded = json.dumps(row, ensure_ascii=False, sort_keys=True,
+                             separators=(",", ":"), allow_nan=False).encode()
+        # Exceptionally large histories remain retrievable by their canonical
+        # records. Do not lose the candidate or silently truncate its observations.
+        if len(encoded) + 5 > byte_budget:
+            encoded = json.dumps({
+                "propositionId": row["propositionId"], "currentDigest": row["currentDigest"],
+                "signals": row["signals"], "resolution": row["resolution"],
+                "requiresCanonicalRetrieval": True,
+                "digests": [g["propositionDigest"] for g in row["groups"]],
+            }, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        if batch and (len(batch) == 100 or size + len(encoded) + 4 > byte_budget):
+            flush()
+            size = 2
+        batch.append(encoded)
+        size += len(encoded) + 2
+    flush()
+    files["assessment-history-index.json"] = rejection_inventory.stable({
+        "schemaVersion": "1.0.0", "baseCommit": report["baseCommit"], "asOf": report["asOf"],
+        "evidenceValidationPerformed": report["evidenceValidationPerformed"],
+        "diagnosticOnly": True, "liveClaimsChecked": report["ledgerProvided"],
+        "invalidAssessments": len(report["invalidAssessments"]),
+        "invalidResults": len(report["invalidResults"]),
+        "candidateCount": len(rows), "shards": shards,
+        "signalCounts": dict(collections.Counter(s for row in rows for s in row["signals"])),
+    }).encode()
+    return files
+
+
 def project(pid, entries, domains, as_of):
     """No latest-writer wins. Different scopes are not conflated into a global conclusion."""
     out, conflicts, references, scope_by_dimension = {}, [], {}, {}
@@ -961,7 +1072,8 @@ class AssessmentValidationInputs:
             return None
 
 
-def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessment_cache=None):
+def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessment_cache=None, *,
+          authenticate_temporal=None):
     root = pathlib.Path(root)
     day(as_of)
     schema, domains = load_contract(root)
@@ -1013,10 +1125,20 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
     interval_cache = {}  # One compilation per proposition per immutable corpus snapshot.
     incoming = dependency_incoming(raw) if paths else None
     writers_index = protocol.writer_index(indexed.values()) if paths else None
-    assessment_inputs = (AssessmentValidationInputs(schema, domains, raw, digests, source_registry,
-                                                   indexed, policies, passages, incoming)
-                         if assessment_cache is not None and paths else None)
-    assessment_work = {"assessmentValidationReused": 0, "assessmentValidationExecuted": 0}
+    # Do not fingerprint the contract or walk the dependency graph for receipts
+    # that cannot be used. Most historical assessments may be temporally stale.
+    assessment_inputs = None
+    assessment_work = {"assessmentValidationReused": 0, "assessmentValidationExecuted": 0,
+                       "assessmentValidationKeyAttempts": 0, "assessmentValidationKeySkipped": 0}
+
+    def receipt_key(a, writers):
+        nonlocal assessment_inputs
+        if assessment_inputs is None:
+            assessment_inputs = AssessmentValidationInputs(schema, domains, raw, digests, source_registry,
+                                                           indexed, policies, passages, incoming)
+        assessment_work["assessmentValidationKeyAttempts"] += 1
+        return assessment_inputs.key(a, writers)
+
     for path in paths:
         try:
             a = json.loads(path.read_bytes())
@@ -1025,13 +1147,19 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
             digest = a.get("propositionDigest") if isinstance(a, dict) else None
             writers = (protocol.indexed_writers(writers_index, pid, digest)
                        if isinstance(pid, str) and isinstance(digest, str) else None)
-            key = assessment_inputs.key(a, writers) if assessment_inputs is not None else None
+            key = None
+            attempted_key = False
             temporal = None
             reused = False
-            if key is not None and assessment_cache.passes.get(path.stem) == key:
-                temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
-                                             interval_cache, snapshot_passages)
-                reused = temporal["status"] == "VALID" and not temporal["reasons"]
+            if assessment_cache is not None and path.stem in assessment_cache.passes:
+                # A warm candidate must still establish exact equivalence before
+                # any validator work can be avoided.
+                attempted_key = True
+                key = receipt_key(a, writers)
+                if key is not None and assessment_cache.passes.get(path.stem) == key:
+                    temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
+                                                 interval_cache, snapshot_passages)
+                    reused = temporal["status"] == "VALID" and not temporal["reasons"]
             if reused:
                 assessment_work["assessmentValidationReused"] += 1
                 reasons = []
@@ -1043,10 +1171,18 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
                     temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
                                                  interval_cache, snapshot_passages)
                 if assessment_cache is not None:
-                    if key is not None and not reasons and temporal["status"] == "VALID" and not temporal["reasons"]:
-                        assessment_cache.remember(path.stem, key)
+                    if not reasons and temporal["status"] == "VALID" and not temporal["reasons"]:
+                        if not attempted_key:
+                            attempted_key = True
+                            key = receipt_key(a, writers)
+                        if key is not None:
+                            assessment_cache.remember(path.stem, key)
+                        else:
+                            assessment_cache.passes.pop(path.stem, None)
                     else:
                         assessment_cache.passes.pop(path.stem, None)
+            if assessment_cache is not None and not attempted_key:
+                assessment_work["assessmentValidationKeySkipped"] += 1
             reasons = sorted(set(reasons) | set(temporal["reasons"]))
             if reasons:
                 temporal["evidenceBoundReuseInterval"] = None
@@ -1070,6 +1206,10 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
         json.loads((root / REVIEW / "temporal-attestation.schema.json").read_bytes()) if attestation_rows else {},
         {e["id"]: e["assessment"] for entries in by_pid.values() for e in entries}, indexed,
         source_registry, snapshot_passages, policies, digests, as_of)
+    restored_assessments, restored_propositions = temporal_restoration.restore(
+        by_pid, temporal_report, attestation_rows, indexed, raw, records, as_of,
+        authenticate=authenticate_temporal if evidence_cache is not None and not invalid and not errors
+        and not temporal_report["invalid"] else None, policies=policies, registry=source_registry)
     history = rejection_inventory._index_results(results_entries)
     source_catalog = source_blockers.Catalog(root)
     rows = []
@@ -1151,7 +1291,11 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
     summary["publishedTemporalAttestations"] = len(temporal_report["entries"]) + len(temporal_report["invalid"])
     summary["structurallyValidTemporalAttestations"] = len(temporal_report["entries"])
     summary["invalidTemporalAttestations"] = len(temporal_report["invalid"])
-    summary["currentlyUsableTemporalAttestations"] = 0  # Fenced publication is not implemented yet.
+    summary["currentlyUsableTemporalAttestations"] = sum(bool(e["usable"]) for e in temporal_report["entries"])
+    summary["restoredTemporalAssessments"] = len(restored_assessments)
+    summary["restoredTemporalPropositions"] = len(restored_propositions)
+    temporal_report["restoredAssessmentIds"] = sorted(restored_assessments)
+    temporal_report["restoredPropositionIds"] = sorted(restored_propositions)
     summary["temporalAttestationBlockerCounts"] = dict(collections.Counter(
         reason for entry in temporal_report["entries"] for reason in entry["reasons"]))
     # Live overlap is by proposition identity, even when a lease refers to an earlier digest.
@@ -1176,7 +1320,12 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
     summary["persistentTemporalPropositions"] = temporal_recovery["counts"]["persistentPropositions"]
     summary["temporalOnlyRecoveryPropositions"] = temporal_recovery["counts"]["temporalOnlyPropositions"]
     summary["temporalOnlyRecoveryAssessments"] = temporal_recovery["counts"]["temporalOnlyAssessments"]
-    return {"schemaVersion":VERSION, "sourceBlockerSchemaVersion":source_blockers.VERSION, "geographicalScope":"BE", "domains":domains,
+    historical_candidates = [candidate for pid in sorted(raw)
+                             if (candidate := assessment_history_candidates(pid, digests[pid], by_pid[pid],
+                                                                           history[pid], as_of)) is not None]
+    summary["assessmentHistoryCandidatePropositions"] = len(historical_candidates)
+    return {"assessmentHistoryCandidates": historical_candidates,
+            "schemaVersion":VERSION, "sourceBlockerSchemaVersion":source_blockers.VERSION, "geographicalScope":"BE", "domains":domains,
             "baseCommit":queue.base_commit(root), "asOf":as_of, "policyVersion":policy.current(policies)["policyVersion"],
             "ledgerProvided":ledger is not None, "ledgerAt":ledger_at, "ledgerDigest":queue.sha(ledger) if ledger is not None else None,
             "sourceRegistryDigest":queue.sha(sorted([k,v["sha256"]] for k,v in source_registry.items())),
@@ -1196,7 +1345,7 @@ def markdown(report):
         if isinstance(v,int):
             lines.append(f"- {k}: {v}")
     lines += lifecycle_markdown(s)
-    lines += ["", "Temporal attestations are diagnostic until fenced publication is implemented.",
+    lines += ["", "Temporal restoration requires verified fenced publication provenance and complete evidence; offline projections remain fail-closed.",
               "", "| Temporal attestation blocker | Count |", "|---|---:|"]
     for reason, count in sorted(s.get("temporalAttestationBlockerCounts", {}).items()):
         lines.append(f"| {reason} | {count} |")
@@ -1247,6 +1396,8 @@ def run(root, output, as_of, ledger=None, ledger_at=None, validate_evidence=Fals
     report = build(root, as_of, data, ledger_at, output / "evidence-cache.json" if validate_evidence else None)
     (output / "quality-projection.json").write_text(rejection_inventory.stable(report), encoding="utf-8")
     (output / "quality-baseline.md").write_text(markdown(report), encoding="utf-8")
+    for name, content in history_report_files(report).items():
+        (output / name).write_bytes(content)
     print(markdown(report))
     invalid = report["invalidAssessments"] or report["invalidResults"] or report["temporalAttestations"]["invalid"]
     if invalid:
