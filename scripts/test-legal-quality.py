@@ -213,6 +213,11 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(len(group["results"]), 2)
         self.assertEqual(out, q.assessment_history_candidates(PID, SHA, list(reversed(entries)),
                                                               list(reversed(histories)), DATE))
+        changed_date = copy.deepcopy(entries[1])
+        changed_date["assessment"]["asOf"] = "2026-12-12"
+        temporal = q.assessment_history_candidates(PID, SHA, [entries[0], changed_date], [], DATE)
+        self.assertIn("DIFFERENT_AS_OF_DATES", temporal["signals"])
+        self.assertEqual(temporal["resolution"], "UNVERIFIED")
         self.assertIsNone(q.assessment_history_candidates(PID, SHA, [entries[0], entries[4]], [], DATE))
         self.assertIsNone(q.assessment_history_candidates(PID, SHA, [entries[0], entries[3]], [], DATE))
         cross = q.assessment_history_candidates(PID, SHA, [], [histories[1], histories[2]], DATE)
@@ -234,6 +239,19 @@ class QualityTests(unittest.TestCase):
         self.assertFalse(index["liveClaimsChecked"])
         self.assertEqual(sum(len(json.loads(files[s["path"]])) for s in index["shards"]), 205)
         self.assertEqual(files, q.history_report_files(report))
+        rows = [r for shard in index["shards"] for r in json.loads(files[shard["path"]])]
+        self.assertEqual(rows, candidates)
+        for shard in index["shards"]:
+            self.assertEqual(shard["bytes"], len(files[shard["path"]]))
+            self.assertLessEqual(shard["bytes"], 256 * 1024)
+        large = copy.deepcopy(candidates[0])
+        large["groups"][0]["detail"] = "x" * (300 * 1024)
+        report["assessmentHistoryCandidates"] = [large]
+        bounded = q.history_report_files(report)
+        row = json.loads(bounded["assessment-history-0001.json"])[0]
+        self.assertTrue(row["requiresCanonicalRetrieval"])
+        self.assertEqual(row["propositionId"], large["propositionId"])
+        self.assertEqual(row["resolution"], "UNVERIFIED")
 
     def test_scope_independent_of_correctness(self):
         self.assertEqual(self.validate(),[])
