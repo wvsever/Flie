@@ -116,6 +116,33 @@ jobs:
           python3 scripts/test-legal-lr7-c.py
           python3 scripts/test-legal-lr7-d.py
 
+      - name: Corpus-wide semantic discovery regression tests
+        if: steps.scope.outputs.tests == 'true'
+        run: python3 scripts/test-legal-lr7-semantic-discovery.py
+
+      - name: Discover corpus-wide semantic candidates
+        if: steps.scope.outputs.reconcile == 'true'
+        env:
+          REPEAT: ${{ steps.scope.outputs.repeat }}
+          PYTHONPATH: scripts
+        run: |
+          set -euo pipefail
+          python3 -m legalfactory.semantic_discovery --output "$RUNNER_TEMP/semantic-discovery"
+          if [ "$REPEAT" = true ]; then
+            python3 -m legalfactory.semantic_discovery --output "$RUNNER_TEMP/semantic-discovery-repeat"
+            diff -r "$RUNNER_TEMP/semantic-discovery" "$RUNNER_TEMP/semantic-discovery-repeat"
+          fi
+          git diff --exit-code
+          { echo '### Corpus-wide semantic discovery (advisory)'; echo ' ```json'; cat "$RUNNER_TEMP/semantic-discovery/coverage.json"; echo ' ```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.scope.outputs.reconcile == 'true'
+        with:
+          name: lr7-semantic-discovery
+          path: ${{ runner.temp }}/semantic-discovery/
+          retention-days: 30
+          if-no-files-found: error
+
       - name: Ensure PDF text extractor is available
         if: steps.scope.outputs.reconcile == 'true'
         id: pdftotext
