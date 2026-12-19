@@ -1,0 +1,785 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+   "assessmentSha256": "2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "ac03f3d3449704e7a8213f065d4ce178afd1868c831da10221a149c99cefde2f",
+    "atomicity": "dcf462df8e64306f89ed48da11c8cd75222bd7152f27cc9e68343520734afefc",
+    "contextCompleteness": "a8cf74565f14f84ad4468fa0812540746edbca5708366f39f0f760cb3b9b93ec",
+    "correctness": "81c929da8fd51effc0cecdaa12e374e65168290b21ea2301e55ea5118db5c9c5",
+    "evidenceCompleteness": "0eb6e2ed8e36ebb4c8841968e72ce3859f3ee7e8b7f0d6c719e54e9abc8b8567",
+    "legalForce": "a5644b803e7f175c5110e1429c7b0ff2a6404b91c392db2004c38b47b188f0c5",
+    "logicalCompleteness": "7577775b0fde0363adff73ac42b7e918541feeb0c48e4c1f18b83826ac4fb2d6",
+    "productRelevance/cleaning": "991cdfe08b9bd2e4233f7511c0f45165db7150078408114c337a63a6d5af90c6",
+    "productRelevance/construction": "1fa83a79c4b09a6347872a5a17765c1fb9ab064fd2fbf07ff028c7b45f669656",
+    "productRelevance/employment-agencies": "991cdfe08b9bd2e4233f7511c0f45165db7150078408114c337a63a6d5af90c6",
+    "productRelevance/logistics": "991cdfe08b9bd2e4233f7511c0f45165db7150078408114c337a63a6d5af90c6",
+    "productRelevance/maintenance": "991cdfe08b9bd2e4233f7511c0f45165db7150078408114c337a63a6d5af90c6",
+    "productRelevance/manufacturing": "991cdfe08b9bd2e4233f7511c0f45165db7150078408114c337a63a6d5af90c6",
+    "uniqueness": "ed1e582af0f4aacb4feeba13bc70a3aad2dffbde7acf3785bc99e135d513e0b8"
+   },
+   "originalAsOf": "2026-12-15",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e2",
+      "e4"
+     ],
+     "explanation": "RD Art. 99 defines Q by average contractual weekly hours including specified paid compensatory rest and S by the reference worker's average weekly hours including that rest; Art. 67 formulas need these definitions and their exact applicable cross-reference. The proposition merely says Q/S are typically weekly hours.",
+     "id": "f1",
+     "path": "/quantities",
+     "proposedCorrection": "Bind applicable definitions including paid compensatory rest, learner treatment if applicable, and reference-worker scope. Do not equate to raw clocked hours.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "EVIDENCE",
+     "evidenceIds": [
+      "e3",
+      "e4"
+     ],
+     "explanation": "Archived Art. 67 §1 full text supports the variable-wage formula but e3 stops before excluding overtime hours and multiplying by Q/6; §2 includes an analogous average-hourly-wage calculation. The action contains more than the cited quotation proves alone.",
+     "id": "f2",
+     "path": "/action",
+     "proposedCorrection": "Extend or split evidence to include the full numerator, denominator and multiplier; add §2 calculation and distinguish other special categories if needed.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "Calculation is the benefit authority's responsibility, not an ordinary construction employer duty; payroll exports can support it.",
+     "id": "f3",
+     "path": "/actor",
+     "proposedCorrection": "Retain restricted context for payroll inputs, not an executable benefits calculator.",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+   "originalResultSha256": "108dcd806fddda3d2005860a2bdfce23acb48755aa2a23839b8c85517b7336f8",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+     "sourceSha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256"
+    },
+    {
+     "sourceId": "flemish-vlarebo-2007",
+     "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+     "sourceId": "pc124-frost-allowance-cao-binding-2026-10-22",
+     "sourceSha256": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114"
+    },
+    {
+     "sourceId": "programme-act-2006-12-27",
+     "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+     "sourceId": "unemployment-ministerial-decree-1991",
+     "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+     "sourceId": "unemployment-royal-decree-1991",
+     "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-873a4c4b5be6bfdd6850d57d"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-09073563713e41f1113ce950"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-03-20261214",
+   "originalUnreadSources": [
+    "Authenticated current MD Art. 67 and governing definition/cross-reference for Q/S including amendments and sector scenarios",
+    "Applicable reference wage rules under MD Arts. 65–66 and any special calculation case"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+   "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+   "records": {
+    "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4": {
+     "declaredLegalValidity": null,
+     "digest": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-873a4c4b5be6bfdd6850d57d",
+       "quote": "Het gemiddeld dagloon van de werknemer die recht heeft op een vast maandloon is gelijk aan 1/26e van dit maandloon.",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-873a4c4b5be6bfdd6850d57d",
+       "quote": "Het gemiddeld dagloon van de werknemer die recht heeft op een vast uurloon wordt bekomen door dit uurloon te vermenigvuldigen met Q/6.",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-873a4c4b5be6bfdd6850d57d",
+       "quote": "Het gemiddeld dagloon van de werknemer die geen recht heeft op een vast loon is gelijk aan het loon dat de werknemer ontvangen heeft voor de arbeidscyclus, (met uitsluiting van het loon dat betrekking heeft op overwerk zoals bepaald in artikel 29 van de arbeidswet van 16 maart 1971,) gedeeld door het aantal betaalde uren",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-873a4c4b5be6bfdd6850d57d",
+       "quote": "is het gemiddeld dagloon van de vrijwillig deeltijdse werknemer gelijk aan het gemiddeld uurloon vermenigvuldigd met S/6.",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "asbestos-fund-royal-decree-2007-05-11": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256",
+    "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+    "pc124-frost-allowance-cao-binding-2026-10-22": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114",
+    "programme-act-2006-12-27": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+    "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+    "unemployment-royal-decree-1991": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+   }
+  },
+  {
+   "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+   "assessmentSha256": "85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "668ed6eb33192551ad05ebc451f9acb8b471981fa05410b794fd46bf174f06a0",
+    "atomicity": "b309e62cf40aed4671a07606cc5c0691f0ca05a0abf6255eb20dfc56b5028630",
+    "contextCompleteness": "a9b925152184ae0dae80302adaf530321ea957f4c015bed2ae514cf2eadb8eff",
+    "correctness": "d291c416e21b52813a8aad23203bd42e83598f680bb02b91ca136de061b960bc",
+    "evidenceCompleteness": "46381ecdda3c5bc04f4f7ee407471f455ccbb2bac5bda5dbba515422b11da18e",
+    "legalForce": "de7083c3e8a0e3f43a8e0f6f46eaad0ee3e3020151c7f4f419a9105c1f65a0c8",
+    "logicalCompleteness": "863f15f0139d180e79f710d4a049176c04c0be1459dfd9673cbabf5452fd2287",
+    "productRelevance/cleaning": "6ffd1b64548c3f8578cb43ea91d93ef556bd7fb320a2085284af94a8d9d63bcd",
+    "productRelevance/construction": "275e61d0357eb0ec76608b004c11346905f11faf34dcaab45a8e0444c2a7ede2",
+    "productRelevance/employment-agencies": "6ffd1b64548c3f8578cb43ea91d93ef556bd7fb320a2085284af94a8d9d63bcd",
+    "productRelevance/logistics": "6ffd1b64548c3f8578cb43ea91d93ef556bd7fb320a2085284af94a8d9d63bcd",
+    "productRelevance/maintenance": "6ffd1b64548c3f8578cb43ea91d93ef556bd7fb320a2085284af94a8d9d63bcd",
+    "productRelevance/manufacturing": "6ffd1b64548c3f8578cb43ea91d93ef556bd7fb320a2085284af94a8d9d63bcd",
+    "uniqueness": "deea1a93253fc897f0e9b7ed3609bcb592d4cfec4c6542e755ec2ef6681c1de4"
+   },
+   "originalAsOf": "2026-12-15",
+   "originalFindings": [
+    {
+     "code": "SCOPE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e5"
+     ],
+     "explanation": "Art. 70 §2(7) counts qualifying compensated frost days for RD Art. 114 §2 second paragraph, the sufficient-career test; it is not the ordinary 104-day extension in Art. 114 §1. The broad benefit-duration title obscures this distinction. The latter paragraph uses MD Art. 70 §1, not §2.",
+     "id": "f1",
+     "path": "/action",
+     "proposedCorrection": "Clarify the 55-year-old sufficient-career scenario and separate the §1 calculation. Bind Art. 114 §2, Art. 119(3), and 2025 transition rules.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "explanation": "Art. 70 §3 computes §2 years by division by 312, rounding a remainder of 156 or more upward; §4 treats half days as whole days for eligible voluntary part-time workers, capped at 312/year. RD Art. 114 §2 threshold is 31 career years for 2026 and increases through 35 in 2030; these are not employer-side benefit calculations.",
+     "id": "f2",
+     "path": "/conditions",
+     "proposedCorrection": "Record the statutory actor and arithmetic context separately; preserve exact thresholds and distinguish the 104-day/52 remainder computation of §1.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "EVIDENCE",
+     "evidenceIds": [
+      "e2",
+      "e5"
+     ],
+     "explanation": "The archived binding RD 22 October 2026, annex CAO 199118/CO/124, Art. 1 identifies Constructiv as the fund and Art. 2 limits the special supplementary allowance to specified weather-unemployment periods and days for which frost allowances were received. It corroborates fund identity but does not prove that the special supplementary payment is itself the Art. 70 qualifying payment.",
+     "id": "f3",
+     "path": "/limitations",
+     "proposedCorrection": "Verify authentic legislation and the actual compensation category; retain no automatic eligibility inference.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e2",
+      "e4"
+     ],
+     "explanation": "The benefit determination belongs to RVA; actual payroll or frost-day records can be indirect supporting context only.",
+     "id": "f4",
+     "path": "/actor",
+     "proposedCorrection": "Retain restricted contextual information for construction and do not compute official benefits.",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+   "originalResultSha256": "108dcd806fddda3d2005860a2bdfce23acb48755aa2a23839b8c85517b7336f8",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+     "sourceSha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256"
+    },
+    {
+     "sourceId": "flemish-vlarebo-2007",
+     "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+     "sourceId": "pc124-frost-allowance-cao-binding-2026-10-22",
+     "sourceSha256": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114"
+    },
+    {
+     "sourceId": "programme-act-2006-12-27",
+     "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+     "sourceId": "unemployment-ministerial-decree-1991",
+     "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+     "sourceId": "unemployment-royal-decree-1991",
+     "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-dae12658753ef3822b16ec9b"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-3dab4a68efc9e4d5fc654a94"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-305e02c08e7859900753da55"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-03dbadce8be447883e897db5"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0b9d784ee296c1515f31e12b"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3ecf8d6fe3b0810663b0d6d6"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e73d117a57c5097c33e3e34c"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-03-20261214",
+   "originalUnreadSources": [
+    "Authentic Law 18 July 2025 art. 203 and related Art. 114 amendment; post-archive changes and transition rules",
+    "Legal verification that the particular Constructiv payment counts under Art. 70 §2(7); no automatic equation with every weather-stoppage day"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+   "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+   "records": {
+    "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa": {
+     "declaredLegalValidity": null,
+     "digest": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-dae12658753ef3822b16ec9b",
+       "quote": "wordt verstaan onder beroepsverleden:",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-dae12658753ef3822b16ec9b",
+       "quote": "de dagen waarop niet werd gewerkt wegens vorst, die door het Fonds voor bestaanszekerheid van de werklieden uit het bouwbedrijf werden vergoed;",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-dae12658753ef3822b16ec9b",
+       "quote": "worden in dezelfde mate in aanmerking genomen en op dezelfde wijze berekend als de arbeidsdagen die eraan voorafgaan.",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-dae12658753ef3822b16ec9b",
+       "quote": "worden met alle rechtsmiddelen bewezen.",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-3dab4a68efc9e4d5fc654a94",
+       "quote": "<W 2025-07-18/06, art. 203, 134; Inwerkingtreding : 01-03-2026>",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "asbestos-fund-royal-decree-2007-05-11": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256",
+    "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+    "pc124-frost-allowance-cao-binding-2026-10-22": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114",
+    "programme-act-2006-12-27": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+    "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+    "unemployment-royal-decree-1991": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+   }
+  },
+  {
+   "assessmentId": "qa-892f53cb69339649260e583e5e6b5126b43aca90fe2c75ce176b8f8f039b7f23",
+   "assessmentSha256": "892f53cb69339649260e583e5e6b5126b43aca90fe2c75ce176b8f8f039b7f23",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "eeceef63a93dbc65a56cc7e2060cb775b965ca5158e45600aa587ff50107218e",
+    "atomicity": "0fa47f141aaa4082743309c1dfc4cddef2ccffcd1e88b0c16b4d81fa11c3b610",
+    "contextCompleteness": "dc6694c3b51d27dabb2a1c81db40860b9810cfa7782689be93095b2b66dc4f32",
+    "correctness": "de239510447815d6f1c2f6f7a680a6327b3f0aaf9639310670d71afa9ed53a0f",
+    "evidenceCompleteness": "5b750fa6e5587ca3c3a34e8ad6f27cdea8a2f9b5592fa3f86415bfe369c7cd46",
+    "legalForce": "1757b7a0dec07f147fcbf523b7849c1cbde1f9c9e7eef048a058766aac9e077b",
+    "logicalCompleteness": "cbff6078e16cbfcd717b4ff3928f443c14fd0d9378bd72e4b6a863ef5d6842e5",
+    "productRelevance/cleaning": "1178167f3c84c8f1872837f360b1825c045f2e86abb5c1e8fe6ca3c2d03a8af4",
+    "productRelevance/construction": "eb91fb9088497131e2f7ac01da4797751a14e4efd6892e7d7e0233fcd136d7a0",
+    "productRelevance/employment-agencies": "1178167f3c84c8f1872837f360b1825c045f2e86abb5c1e8fe6ca3c2d03a8af4",
+    "productRelevance/logistics": "1178167f3c84c8f1872837f360b1825c045f2e86abb5c1e8fe6ca3c2d03a8af4",
+    "productRelevance/maintenance": "1178167f3c84c8f1872837f360b1825c045f2e86abb5c1e8fe6ca3c2d03a8af4",
+    "productRelevance/manufacturing": "1178167f3c84c8f1872837f360b1825c045f2e86abb5c1e8fe6ca3c2d03a8af4",
+    "uniqueness": "cc0ec60fed4cc4a2a19fd6e4291a8ecb98f5f599d306ac55af194d38dc59c113"
+   },
+   "originalAsOf": "2026-12-15",
+   "originalFindings": [
+    {
+     "code": "LOGIC",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "explanation": "Art. 95 lists cases without an explicit conjunction; previous second-reader note correctly leaves AND/OR unresolved. The action's otherwise wording is overly categorical in light of both incomplete-dossier derogations.",
+     "id": "f1",
+     "path": "/conditions",
+     "proposedCorrection": "Model the three dated outcomes without inventing Boolean connective; seek binding interpretation or retain ambiguity.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e2",
+      "e3",
+      "e4"
+     ],
+     "explanation": "Art. 92 §2 starts the two-month period on different dates for full and temporary unemployment and specifies longer three-year and six-month exceptions. Art. 93 §2 normally gives one month after return of C51, never earlier than the Art. 92 deadline; temporary impossibility may give an additional two months. These are payment institution and director processes.",
+     "id": "f2",
+     "path": "/timing",
+     "proposedCorrection": "Bind Art. 92–93 exact current provisions, actors and event dates; verify Art. 133 cross-reference before applying exceptions.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "EVIDENCE",
+     "evidenceIds": [
+      "e5",
+      "e6"
+     ],
+     "explanation": "e6 ends before the two conditions of the third paragraph; e5 is drawn from the preceding paragraph. Full Art. 95 supports the additional outcome but requires direct evidence for its own conditions.",
+     "id": "f3",
+     "path": "/exceptions",
+     "proposedCorrection": "Quote the third paragraph's complete conditions and separate each exception from the main outcome.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+   "originalResultSha256": "108dcd806fddda3d2005860a2bdfce23acb48755aa2a23839b8c85517b7336f8",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+     "sourceSha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256"
+    },
+    {
+     "sourceId": "flemish-vlarebo-2007",
+     "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+     "sourceId": "pc124-frost-allowance-cao-binding-2026-10-22",
+     "sourceSha256": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114"
+    },
+    {
+     "sourceId": "programme-act-2006-12-27",
+     "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+     "sourceId": "unemployment-ministerial-decree-1991",
+     "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+     "sourceId": "unemployment-royal-decree-1991",
+     "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-0ac04d47e12198612b14d4dc"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-4433ffbb6664d45953b28a42"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-5ef66dabc9e8818e18945b72"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-03-20261214",
+   "originalUnreadSources": [
+    "Authentic current Arts. 92–95 and legal authority resolving the listed-case connective; subsequent amendments and applicable transitional rules"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "ebe9fe4b1837cd546c2b69ad46b03a7432cbda70d7146834bde3576f858ae472",
+   "propositionId": "lk-830a6449-8678-4c52-84fc-25b64953de63",
+   "records": {
+    "lk-830a6449-8678-4c52-84fc-25b64953de63": {
+     "declaredLegalValidity": null,
+     "digest": "ebe9fe4b1837cd546c2b69ad46b03a7432cbda70d7146834bde3576f858ae472",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-0ac04d47e12198612b14d4dc",
+       "quote": "Het recht op uitkeringen wordt toegekend vanaf de datum van de uitkeringsaanvraag wanneer :",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-0ac04d47e12198612b14d4dc",
+       "quote": "het volledig dossier toekomt op het werkloosheidsbureau binnen de termijnen bepaald in artikel 92, ",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-0ac04d47e12198612b14d4dc",
+       "quote": "Het recht op uitkeringen wordt toegekend vanaf de datum waarop het volledig dossier toekomt op het werkloosheidsbureau wanneer :",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-0ac04d47e12198612b14d4dc",
+       "quote": "de directeur niet erkent dat het tijdelijk of blijvend onmogelijk is het dossier te vervolledigen.",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-0ac04d47e12198612b14d4dc",
+       "quote": "de directeur erkent dat het blijvend onmogelijk is het te vervolledigen.",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-0ac04d47e12198612b14d4dc",
+       "quote": "In afwijking van het tweede lid wordt het recht op uitkeringen toegekend vanaf de datum waarop het onvolledig dossier toegekomen is op het werkloosheidsbureau buiten de termijn bedoeld in artikel 92,",
+       "sourceId": "unemployment-ministerial-decree-1991",
+       "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "asbestos-fund-royal-decree-2007-05-11": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256",
+    "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+    "pc124-frost-allowance-cao-binding-2026-10-22": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114",
+    "programme-act-2006-12-27": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+    "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+    "unemployment-royal-decree-1991": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+   }
+  }
+ ],
+ "baseCommit": "f889d276da52d4805c5c80cb0f18ccfe965c4cf9",
+ "manifestSha256": "346da24044eb5e1c2b76dec758209f3b3711ea4c0dad82e5fcee8fb5abd4ff0f",
+ "packageId": "lp-62d3987794ecc1fa06014be4",
+ "passages": {
+  "p-03dbadce8be447883e897db5": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/unemployment-royal-decree-1991.jsonl",
+   "indexedRowSha256": "c24a2cdc0563b117bac87a476dd0f493f11675248823aa5b58dab2ab846bd1e4",
+   "metadataConsistent": true,
+   "passageId": "p-03dbadce8be447883e897db5",
+   "sourceId": "unemployment-royal-decree-1991",
+   "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-09073563713e41f1113ce950": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/unemployment-royal-decree-1991.jsonl",
+   "indexedRowSha256": "ac70d94cd66c3c57482fb16053d1810f6c61f9595d9d405490abdecb4b1dbcb1",
+   "metadataConsistent": true,
+   "passageId": "p-09073563713e41f1113ce950",
+   "sourceId": "unemployment-royal-decree-1991",
+   "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-0ac04d47e12198612b14d4dc": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/unemployment-ministerial-decree-1991.jsonl",
+   "indexedRowSha256": "b2bcee3de4e454ca0712729512eb4094badbd252f6a681f7390c55382390e429",
+   "metadataConsistent": true,
+   "passageId": "p-0ac04d47e12198612b14d4dc",
+   "sourceId": "unemployment-ministerial-decree-1991",
+   "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-0b9d784ee296c1515f31e12b": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/pc124-frost-allowance-cao-binding-2026-10-22.jsonl",
+   "indexedRowSha256": "43052628e25bbf455a3415f38ee9b4e3eed198a5f423633e7291d14f63a78a46",
+   "metadataConsistent": true,
+   "passageId": "p-0b9d784ee296c1515f31e12b",
+   "sourceId": "pc124-frost-allowance-cao-binding-2026-10-22",
+   "sourceSha256": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-305e02c08e7859900753da55": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/unemployment-royal-decree-1991.jsonl",
+   "indexedRowSha256": "f6c384501383b2f7ff6a7410d0821fd28a44e2ce2cc12b14b64e91c2a2b7ae8d",
+   "metadataConsistent": true,
+   "passageId": "p-305e02c08e7859900753da55",
+   "sourceId": "unemployment-royal-decree-1991",
+   "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-3dab4a68efc9e4d5fc654a94": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/unemployment-ministerial-decree-1991.jsonl",
+   "indexedRowSha256": "8fdae1db90eb9ae5cff59cfd9fc70edaf5451c685bae1a09bcc010cb3e9e5ae3",
+   "metadataConsistent": true,
+   "passageId": "p-3dab4a68efc9e4d5fc654a94",
+   "sourceId": "unemployment-ministerial-decree-1991",
+   "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-3ecf8d6fe3b0810663b0d6d6": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/pc124-frost-allowance-cao-binding-2026-10-22.jsonl",
+   "indexedRowSha256": "e4089c9e3e719743fae06412826fcafdc01f6e0c915b34292e271b5fe6f82e84",
+   "metadataConsistent": true,
+   "passageId": "p-3ecf8d6fe3b0810663b0d6d6",
+   "sourceId": "pc124-frost-allowance-cao-binding-2026-10-22",
+   "sourceSha256": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-4433ffbb6664d45953b28a42": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/unemployment-ministerial-decree-1991.jsonl",
+   "indexedRowSha256": "29b3198938891620fb1de13443fa4f38d8acd245e4004a7460ae663fa83aaf75",
+   "metadataConsistent": true,
+   "passageId": "p-4433ffbb6664d45953b28a42",
+   "sourceId": "unemployment-ministerial-decree-1991",
+   "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-5ef66dabc9e8818e18945b72": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/unemployment-ministerial-decree-1991.jsonl",
+   "indexedRowSha256": "787350c1699749aaa59ff3de1bb909ffcb38230a99182ae2cfbe6f27cf7439dc",
+   "metadataConsistent": true,
+   "passageId": "p-5ef66dabc9e8818e18945b72",
+   "sourceId": "unemployment-ministerial-decree-1991",
+   "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-873a4c4b5be6bfdd6850d57d": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/unemployment-ministerial-decree-1991.jsonl",
+   "indexedRowSha256": "342bfb5b7ee169ed8d6a9d842cc4ffab371a16c0bcb0e0e6b3b78a8c70d9485a",
+   "metadataConsistent": true,
+   "passageId": "p-873a4c4b5be6bfdd6850d57d",
+   "sourceId": "unemployment-ministerial-decree-1991",
+   "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-dae12658753ef3822b16ec9b": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/unemployment-ministerial-decree-1991.jsonl",
+   "indexedRowSha256": "0fd73d8aff7f7f53f299adbe03666b3a6e1b50b9742ad666e219b3aad941cb4d",
+   "metadataConsistent": true,
+   "passageId": "p-dae12658753ef3822b16ec9b",
+   "sourceId": "unemployment-ministerial-decree-1991",
+   "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e73d117a57c5097c33e3e34c": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/pc124-frost-allowance-cao-binding-2026-10-22.jsonl",
+   "indexedRowSha256": "150c73823717ce7e88a2c68552cff198cf9374eb3f1c86ddb38f10b7fe65d3d9",
+   "metadataConsistent": true,
+   "passageId": "p-e73d117a57c5097c33e3e34c",
+   "sourceId": "pc124-frost-allowance-cao-binding-2026-10-22",
+   "sourceSha256": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "asbestos-fund-royal-decree-2007-05-11": {
+   "authority": "LEGISLATION",
+   "sha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256",
+   "status": "VERIFIED"
+  },
+  "flemish-vlarebo-2007": {
+   "authority": "LEGISLATION",
+   "sha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+   "status": "VERIFIED"
+  },
+  "pc124-frost-allowance-cao-binding-2026-10-22": {
+   "authority": "LEGISLATION",
+   "sha256": "45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114",
+   "status": "VERIFIED"
+  },
+  "programme-act-2006-12-27": {
+   "authority": "LEGISLATION",
+   "sha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+   "status": "VERIFIED"
+  },
+  "unemployment-ministerial-decree-1991": {
+   "authority": "LEGISLATION",
+   "sha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+   "status": "VERIFIED"
+  },
+  "unemployment-royal-decree-1991": {
+   "authority": "LEGISLATION",
+   "sha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
