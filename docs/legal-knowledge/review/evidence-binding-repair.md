@@ -52,9 +52,8 @@ and history guards. No new retrieval eligibility or automatic finding closure
 is introduced.
 
 Remote receipt verification binds the proposal to the accepted fenced review and
-its successful publication on pinned main. A later main-tree repair sidecar and
-validity projection would require a separately designed guarded publication mechanism;
-this receipt does not authorize historical assessment reuse. Do not treat this diagnostic
+its successful publication on pinned main. Main-tree repair sidecars use the guarded publication mechanism below;
+no receipt or sidecar authorizes historical assessment reuse. Do not treat this diagnostic
 protocol as a replacement for the fenced temporal attestation work.
 
 ## Remote workflow
@@ -79,6 +78,25 @@ protocol as a replacement for the fenced temporal attestation work.
    or changed evidence cannot authorize a receipt. Repeating verification after
    unchanged inputs produces the same repair ID; count unique IDs, not requests.
 
-The remote workflow publishes no main-tree repair sidecar and never modifies a
-historical assessment, promotes retrieval, closes findings or grants assessment reuse.
+The remote verification operation does not itself publish a main-tree sidecar or modify a
+historical assessment, promote retrieval, close findings or grant assessment reuse.
 Fresh legal review and temporal safeguards still apply.
+
+## Guarded sidecar publication
+
+After successful `repair.verify`, the same independent reviewer submits
+`submit.repair` with `verificationRequestId`. This uses the already accepted fenced
+review, not a new semantic claim. The writer authenticates the exact receipt,
+recomputes its evidence bindings and stages a unique `er-...` record. Pass the
+submission ID to `publish.prepare` and use normal PR CI and queue admission.
+Preparation, recovery and sync reject missing, modified, unexpected or newly stale
+sidecars. Already merged immutable records remain history. The guard checks
+content-addressed identity and append-only history; structural checks alone are
+not publication authentication.
+
+`repair.report` inventories main-tree sidecars, checks the immutable accepted
+submission and publication receipts and separately revalidates current evidence
+bindings within `freshnessLimit` (default 10, maximum 100). Unchecked, invalid or
+unauthenticated records are not counted as current. Report distinct assessments
+and propositions as well as receipt counts. These counts do not measure restored
+assessments or closed findings; the repair protocol authorizes neither.

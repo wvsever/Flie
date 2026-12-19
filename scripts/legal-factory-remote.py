@@ -157,7 +157,8 @@ def request_dependencies(raw):
         p = json.loads(raw).get("parameters", {})
         if not isinstance(p, dict):
             return set()
-        values = [p.get("queueRequestId"), p.get("publicationRequestId")]
+        values = [p.get("queueRequestId"), p.get("publicationRequestId"), p.get("proposalRequestId"),
+                  p.get("verificationSubmissionId"), p.get("verificationRequestId")]
         if isinstance(p.get("submissionRequestIds"), list):
             values.extend(p["submissionRequestIds"])
         return {v for v in values if isinstance(v, str) and remote.REQUEST_ID.fullmatch(v)}

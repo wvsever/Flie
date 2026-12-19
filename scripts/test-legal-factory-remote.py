@@ -3807,6 +3807,95 @@ class RemoteRepairTests(unittest.TestCase):
         with self.assertRaises(remote.Refusal):
             self.verify_publication()
 
+    def test_repair_staging_and_authenticated_coverage(self):
+        from legalfactory import evidence_binding_repair as repair, repair_publication
+        verification, proposal_request, stage, pubid = [f"fr-{uuid.uuid4()}" for _ in range(4)]
+        _, _, binding = self.verify_publication()
+        proposal = {"schemaVersion": repair.VERSION, "assessmentId": "qa-" + "a" * 64,
+                    "propositionId": pid(1), "propositionDigest": "b" * 64,
+                    "technicalDefects": ["MISSING"], "evidenceBlockers": []}
+        receipt = {"schemaVersion": repair.VERSION, "proposalId": repair.proposal_id(proposal),
+                   "proposal": proposal, "verificationResultReference": self.reference,
+                   "verificationResultSha256": queue.sha(self.review),
+                   "verificationReviewerSession": SESSION_B, "verificationCompletedAt": self.review["completedAt"],
+                   "status": "INDEPENDENT_EQUIVALENCE_ATTESTED", "assessmentReuseAuthorized": False,
+                   "findingClosureAuthorized": False}
+        ident = "er-" + queue.sha(receipt)
+        receipt["repairId"] = ident
+        raw = remote.dumps(receipt)
+        path = remote.response_file(verification, "repair-receipt.json")
+        self.store[path] = raw
+        self.responses[verification] = {
+            "requestId": verification, "operation": "repair.verify", "status": "OK", "sessionId": SESSION_B,
+            "result": {"repairId": ident, "proposalId": receipt["proposalId"], "assessmentId": proposal["assessmentId"],
+                       "publicationBinding": binding, "proposalRequestId": proposal_request,
+                       "assessmentReuseAuthorized": False, "findingClosureAuthorized": False},
+            "files": [{"path": path, "sha256": remote.sha256(raw), "bytes": len(raw)}]}
+        self.ex.store.exists.side_effect = lambda name: name in self.store
+        params = {"verificationRequestId": verification}
+        request = {"sessionId": SESSION_B, "requestId": stage}
+        with mock.patch.object(remote, "check_repair_records") as recheck:
+            with self.assertRaises(remote.Refusal):
+                remote.op_submit_repair(self.ex, dict(request, sessionId=SESSION_A), params)
+            meta, files = remote.op_submit_repair(self.ex, request, params)
+            recheck.assert_called_once()
+            self.assertEqual(meta["repairs"], [ident])
+            self.store.update({name.lstrip("/"): blob for name, blob in files.items()})
+            staged = f"submissions/{stage}/repair/{ident}.json"
+            self.responses[stage] = {
+                "requestId": stage, "operation": "submit.repair", "status": "OK", "sessionId": SESSION_B,
+                "result": meta, "files": [{"path": staged, "sha256": remote.sha256(self.store[staged]),
+                                           "bytes": len(self.store[staged])}]}
+            with self.assertRaises(remote.Refusal):
+                remote.op_submit_repair(self.ex, request, params)
+            self.assertEqual(remote.accepted_repair(self.ex, stage, ident), self.store[staged])
+            record = json.loads(self.store[staged])
+            rel = repair_publication.path_for(record)
+            write_json(self.root / rel, record)
+            self.assertFalse(remote.authenticated_repair(self.ex, self.root / rel, record))
+            self.store[f"publications/{stage}"] = pubid.encode()
+            self.responses[pubid] = {"operation": "publish.prepare", "status": "OK",
+                "result": {"submissionRequestIds": [stage], "changedFiles": [rel], "checks": [{"exitCode": 0}]}}
+            self.assertTrue(remote.authenticated_repair(self.ex, self.root / rel, record))
+            summary, _ = remote.op_repair_report(self.ex, {}, {"freshnessLimit": 0})
+            self.assertEqual(summary["counts"]["authenticatedRepairRecords"], 1)
+            self.assertEqual(summary["counts"]["authenticatedCurrentRepairRecords"], 0)
+            summary, _ = remote.op_repair_report(self.ex, {}, {})
+            self.assertEqual(summary["counts"]["affectedCurrentAssessments"], 1)
+            self.assertEqual(summary["counts"]["restorationAuthorizedByRepairs"], 0)
+            self.store[staged] = b"{}"
+            self.assertFalse(remote.authenticated_repair(self.ex, self.root / rel, record))
+
+    def test_repair_publication_refuses_unknown_and_modified_paths(self):
+        from legalfactory import repair_publication
+        rid, pubid = [f"fr-{uuid.uuid4()}" for _ in range(2)]
+        ident = "er-" + "a" * 64
+        rel = f"{repair_publication.DIRECTORY}/{ident}.json"
+        self.responses[rid] = {"operation": "submit.repair", "status": "OK",
+                               "result": {"repairs": [ident]}}
+        self.responses[pubid] = {"operation": "publish.prepare", "status": "OK",
+                                 "result": {"submissionRequestIds": [rid]}}
+        self.store[f"publications/{rid}"] = pubid.encode()
+        blob = remote.dumps({"synthetic": "receipt"})
+        with mock.patch.object(remote, "accepted_repair", return_value=blob), \
+                mock.patch.object(remote, "check_repair_records") as recheck:
+            with self.assertRaises(remote.Refusal):
+                remote.check_repair_publication(self.ex, self.root, [rel], pubid)
+            write_json(self.root / rel, {"synthetic": "receipt"})
+            with self.assertRaises(remote.Refusal):
+                remote.check_repair_publication(self.ex, self.root, [rel + ".bad"], pubid)
+            remote.check_repair_publication(self.ex, self.root, [rel], pubid)
+            recheck.assert_called_once()
+            recheck.reset_mock()
+            remote.check_repair_publication(self.ex, self.root, [], pubid)
+            recheck.assert_not_called()
+            write_json(self.root / rel, {"synthetic": "modified"})
+            with self.assertRaises(remote.Refusal):
+                remote.check_repair_publication(self.ex, self.root, [rel], pubid)
+        self.assertTrue(remote.publishable(rel))
+        self.assertFalse(remote.publishable(rel + ".bad"))
+        self.assertIn("submit.repair", remote.SERIALIZED)
+
     def test_prepare_diagnostics_do_not_approve(self):
         from legalfactory import evidence_binding_repair as repair
         ident = "qa-" + "a" * 64
