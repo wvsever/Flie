@@ -273,6 +273,12 @@ Formal acceptance remains unknown until an explicit verified lifecycle
 attestation exists. The report neither changes legal records nor authorizes
 retrieval, approval, dispatch or remediation.
 
+### Temporal coverage bottleneck diagnostics
+
+The effective throughput report partitions unique propositions by current coverage state, with a priority breakdown. Stale reason frequencies are reported separately for assessment files and distinct propositions; overlapping reasons must not be summed as unique records. A temporal-evidence-only candidate has no current assessment, passing evidence and graph checks, no projection conflict, and at least one validated historical sidecar whose entire recorded invalidation reason set is limited to TEMPORAL_COVERAGE_UNKNOWN and TEMPORAL_VERIFICATION_UNKNOWN and agrees with the temporal projection for the report date. Other invalidation reasons are retained. The candidate count is a diagnostic upper-bound opportunity for restoring some assessment coverage, not verified legal restoration, independent approval or permission to write an attestation.
+
+Verified-correct completion windows now use the latest of the earliest known completion timestamps of the current projected support for each core dimension. An early partial assessment is not attributed as completion of all dimensions; missing, invalid or future support timestamps prevent window attribution. This remains a snapshot-conditioned observation, not historical reconstruction.
+
 ### Comparing pinned effective-throughput artifacts
 
 Version 1.1.0 adds current result-binding counts, complete core assessment
