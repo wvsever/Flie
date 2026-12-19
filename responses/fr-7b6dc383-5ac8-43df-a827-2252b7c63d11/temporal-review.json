@@ -1,0 +1,1231 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-238965dac579eed4e54455997cb06c709bb1a7a2bc778c9a332cadf86e10326b",
+   "assessmentSha256": "238965dac579eed4e54455997cb06c709bb1a7a2bc778c9a332cadf86e10326b",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "3ecf9102688b11f0861863c188fe6a0fe6b5b24f1e18b5f3986ecdc0b76de936",
+    "atomicity": "a1fcf2345584aaa45ac7df94af44e172979ea78683d61422552777790abc05c0",
+    "contextCompleteness": "792ed08f65b337f9706287c168569bcaca665432071365031cf2cc8823acb008",
+    "correctness": "0a474e753768547ea3a0a704b0e95285f26a2c08b6e3b84662165f234c3211cd",
+    "evidenceCompleteness": "585ae2e93c2ab0d5f85e11e6c6904658a5679c997fa21483d6d9bee9f2ce5dfa",
+    "legalForce": "b0e1a1046a645e118f574e2afc0f7140aa884a9723282e1c2cfb315209051b57",
+    "logicalCompleteness": "d8a557c51302fff104f53280076dbf2e145e3a6dc2c8bb114cf845f6afe655fc",
+    "productRelevance/cleaning": "9b0d4b51f6377316883ffecc5cf6b4b6c71cf489f9da3999c28c7d7bf86d0716",
+    "productRelevance/construction": "8bc0d7f21847bb26f9b3e42e0dc2872acdfd3085c7b7efa008ca44133cde0d9d",
+    "productRelevance/employment-agencies": "84e209346b74782311bbe753b3547d061ea17cf56d1c7b700ecbc6f076570640",
+    "productRelevance/logistics": "03b1d440655f912ce5e2ae5b15174949f800644516f92d0d67e5b9d281e22e1c",
+    "productRelevance/maintenance": "9b0d4b51f6377316883ffecc5cf6b4b6c71cf489f9da3999c28c7d7bf86d0716",
+    "productRelevance/manufacturing": "ebe979a313b52d125bd75e96e9ea2af3e759eb6667c5020dbee4f8fb5d75d544",
+    "uniqueness": "e90c99a1caab1fa8f14593985d5158a51af3299449d31e04e59d7aaeffbc6479"
+   },
+   "originalAsOf": "2026-12-18",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "explanation": "Role-specific chemical safety documentation, not a universal obligation of Belgian construction employers. Conditional relevance if the company actually assumes a regulated role; preserve contextual research.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "CURRENCY",
+     "explanation": "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+     "id": "f2",
+     "missingSource": "Authentic REACH provision-level OJ amendment chain through 2026-12-18",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4e6eeb01e7cc2a45ff81a13e-INITIAL_REVIEW-chatgpt-20261217-lr7c-reach-a.json",
+   "originalResultSha256": "16ef5d3a0ed99401761159ff1be1be14985e0be29ab7bb2b87813b6099fb7877",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "eu-reach-regulation-1907-2006",
+     "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3c336f76d9f425152dc4d20b"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-c1a584ed9b53ed62571869c0"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-840b099488d048cd20f0b759"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-lr7c-reach-a",
+   "originalUnreadSources": [
+    "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+    "Full Article 14(2)-(5), Article 37(4) exemptions and Annex XII application context; indexed search excerpts were checked but complete cross-referenced provisions not independently verified."
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "6b6272ac6999954e7d2b05898bc4fef82eafff618f4247615b4c77e8852d0576",
+   "propositionId": "lk-d62c79b0-24b6-445d-a5fc-c5dc29f37983",
+   "records": {
+    "lk-d62c79b0-24b6-445d-a5fc-c5dc29f37983": {
+     "declaredLegalValidity": null,
+     "digest": "6b6272ac6999954e7d2b05898bc4fef82eafff618f4247615b4c77e8852d0576",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-c1a584ed9b53ed62571869c0",
+       "quote": "Voor effecten waarover geen relevante informatie beschikbaar is, wordt in de desbetreffende rubriek de zin „Deze informatie is niet beschikbaar.” vermeld.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-c1a584ed9b53ed62571869c0",
+       "quote": "De motivering, met een verwijzing naar eventueel verricht literatuuronderzoek, wordt opgenomen in het technisch dossier.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+   }
+  },
+  {
+   "assessmentId": "qa-43518a02ec112ae813bcd6e2dbd2c7854040d62f2d9daa1f6feb786653d1d547",
+   "assessmentSha256": "43518a02ec112ae813bcd6e2dbd2c7854040d62f2d9daa1f6feb786653d1d547",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "3f6238ee814dcacc0f8d20a84abe31578d380adb14ccd3564f1dc7d4e8e02cf0",
+    "atomicity": "ca340f1aed8e79656525bd370ede0f1fdddfacef80b8fbd4e06f71aec747e7e1",
+    "contextCompleteness": "648a058321a6f4c6076d7d79bb60b911f1264c8cb9277ea7b3c24cd954f8f21a",
+    "correctness": "47296bfa611821e95ced59b332b6628781147702548cdd9c66cf9e78f11df1fe",
+    "evidenceCompleteness": "029edef4bde94432b5763da4c09695d12fc3c32a5936119b9816b3978c3aff2b",
+    "legalForce": "d5ffd24582cfc01898865e8f1cbd0702be1e801b963a168753ba106a89dbce0f",
+    "logicalCompleteness": "e47344ec09a0b70feb84039859a0bdcb46acf7b1e4bc7e53f3e8c3e50d3cabc1",
+    "productRelevance/cleaning": "f472f1e47e20c3d646e9b683bef9758ddbc3bd0d47fae155bb0f7d151d1abbed",
+    "productRelevance/construction": "d64b78717a3883031b8015a18363caba3972603f82ecdbe4ab12c2b010dd990f",
+    "productRelevance/employment-agencies": "7ed65cd73fc5fa914d3b99572dffe9fb9c7a235222bcd2e799cd4e54f5786a23",
+    "productRelevance/logistics": "20d690c5330cae33f834e8aa02dfedd4392c358f3d8b54abea5bdd84f1b5169d",
+    "productRelevance/maintenance": "f472f1e47e20c3d646e9b683bef9758ddbc3bd0d47fae155bb0f7d151d1abbed",
+    "productRelevance/manufacturing": "a376b333b5e69f9360d80b6614b3dd2129c237c64bdb2691e0ce7bbce84e7b0a",
+    "uniqueness": "d51c33152987e25899af047580cfc8e8750d31b4d2f67bffcaec13dba7369240"
+   },
+   "originalAsOf": "2026-12-18",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "explanation": "Role-specific chemical safety documentation, not a universal obligation of Belgian construction employers. Conditional relevance if the company actually assumes a regulated role; preserve contextual research.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "CURRENCY",
+     "explanation": "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+     "id": "f2",
+     "missingSource": "Authentic REACH provision-level OJ amendment chain through 2026-12-18",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4e6eeb01e7cc2a45ff81a13e-INITIAL_REVIEW-chatgpt-20261217-lr7c-reach-a.json",
+   "originalResultSha256": "16ef5d3a0ed99401761159ff1be1be14985e0be29ab7bb2b87813b6099fb7877",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "eu-reach-regulation-1907-2006",
+     "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3c336f76d9f425152dc4d20b"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-b21c28c8e75ebf0f37dcfc9d"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-lr7c-reach-a",
+   "originalUnreadSources": [
+    "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+    "Full Article 14(2)-(5), Article 37(4) exemptions and Annex XII application context; indexed search excerpts were checked but complete cross-referenced provisions not independently verified.",
+    "Full applicable Annex XI adaptation conditions, including 3.2(c) where relevant."
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "323d737de80d06031812cc70dd5d14b300c209de3ef34719c07c537dbf566972",
+   "propositionId": "lk-989a166e-9b18-49b6-9a9d-b0749b9fe442",
+   "records": {
+    "lk-989a166e-9b18-49b6-9a9d-b0749b9fe442": {
+     "declaredLegalValidity": null,
+     "digest": "323d737de80d06031812cc70dd5d14b300c209de3ef34719c07c537dbf566972",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-b21c28c8e75ebf0f37dcfc9d",
+       "quote": "Wanneer informatie overeenkomstig bijlage XI niet noodzakelijk is, wordt dit feit in de desbetreffende rubriek van het chemischeveiligheidsrapport vermeld en wordt daarbij verwezen naar de motivering in het technisch dossier.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-b21c28c8e75ebf0f37dcfc9d",
+       "quote": "Het feit dat geen informatie vereist is, wordt ook in het veiligheidsinformatieblad vermeld.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+   }
+  },
+  {
+   "assessmentId": "qa-6f86e3f22f7f4e188f6d339052770fbecd06570f5f1ead5530945e6b0c618a44",
+   "assessmentSha256": "6f86e3f22f7f4e188f6d339052770fbecd06570f5f1ead5530945e6b0c618a44",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "531e3e674c91635dbd9bf333b9b7582ce2c8d83d464d7c217cb9fa624c5cdb7e",
+    "atomicity": "4ff3382e97961040912902555317c45ff2e41976d63d3cfb360a87cc23be55f4",
+    "contextCompleteness": "f15726d68d51b581215d050896ebfa4aadee20a5cda3036b5e51c280aa7cdab5",
+    "correctness": "14983dc08c2440ecdc2e897a9c9dd8eadfed38438d0884c83bfbbcf849ba1e15",
+    "evidenceCompleteness": "9ec9d7f187da5b7da4e84bace3cdf5293408025bfe8421e459e6bceaaf1522a6",
+    "legalForce": "d86f860bd78cbb486d70fa4eb54a5a33e84b4d0c0099a702edfd208086a6c9f2",
+    "logicalCompleteness": "69dd366b6b83aa6761d5a755d549eea2dbedcaebbea0f4e12f4c5b6152be2e09",
+    "productRelevance/cleaning": "c3b45601268e7f25978da4739c65940ad68f174be8222cd77a3cec149023439a",
+    "productRelevance/construction": "9ea2d2fca2642250648d75c09e30970f932c5937fc1429a580f96c56cd5093c9",
+    "productRelevance/employment-agencies": "d53203a50914903eb358bca74727fe9233d0441619f68961774de8d0a0a79cd6",
+    "productRelevance/logistics": "a709bed0062bf3db4c5fbcb487809d180206781e4178bebd74305b2fc9731a80",
+    "productRelevance/maintenance": "c3b45601268e7f25978da4739c65940ad68f174be8222cd77a3cec149023439a",
+    "productRelevance/manufacturing": "92d38d78f90b78c15a4ae0307b83c087840e20a716c427676bcfae8a90f3162c",
+    "uniqueness": "69415b3717af5119f55d31851adfa9528eb98eb0cf8a30d1d00a9ad32ac108c8"
+   },
+   "originalAsOf": "2026-12-18",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "explanation": "Role-specific chemical safety documentation, not a universal obligation of Belgian construction employers. Conditional relevance if the company actually assumes a regulated role; preserve contextual research.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "CURRENCY",
+     "explanation": "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+     "id": "f2",
+     "missingSource": "Authentic REACH provision-level OJ amendment chain through 2026-12-18",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4e6eeb01e7cc2a45ff81a13e-INITIAL_REVIEW-chatgpt-20261217-lr7c-reach-a.json",
+   "originalResultSha256": "16ef5d3a0ed99401761159ff1be1be14985e0be29ab7bb2b87813b6099fb7877",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "eu-reach-regulation-1907-2006",
+     "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-3c336f76d9f425152dc4d20b"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-lr7c-reach-a",
+   "originalUnreadSources": [
+    "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+    "Full Article 14(2)-(5), Article 37(4) exemptions and Annex XII application context; indexed search excerpts were checked but complete cross-referenced provisions not independently verified."
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "2f25c2e04aa2ca7eb60330f0610ee8f1ff4f3572b564fbfce5b6b8026f075725",
+   "propositionId": "lk-42fef245-bc74-4d86-b9b0-24148f6e7831",
+   "records": {
+    "lk-42fef245-bc74-4d86-b9b0-24148f6e7831": {
+     "declaredLegalValidity": null,
+     "digest": "2f25c2e04aa2ca7eb60330f0610ee8f1ff4f3572b564fbfce5b6b8026f075725",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-3c336f76d9f425152dc4d20b",
+       "quote": "De chemischeveiligheidsbeoordeling wordt opgesteld door een of meerdere bevoegde personen die over de nodige ervaring beschikken en de juiste opleiding, waaronder opfriscursussen, hebben genoten.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+   }
+  },
+  {
+   "assessmentId": "qa-7780cddbe57787c686d4f908fd3fc8bc50fb1c71e21cf7850200b4ca8bc20ce2",
+   "assessmentSha256": "7780cddbe57787c686d4f908fd3fc8bc50fb1c71e21cf7850200b4ca8bc20ce2",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "aec6c2b8314a4861a44dfbdca52e5b73ea63b86d729efd75aa03bcc099850e69",
+    "atomicity": "fbe9d963334a32b12611b25f0bc55d7272fc964e8e66cb7aaac1ca9bf488d2d8",
+    "contextCompleteness": "36ad974845403a89070b06cbc51130a29b23a8191bb47a1b8fa96120f5becce7",
+    "correctness": "f29078e949cc54d19cbef809499fdc7802829f702e841df2e5751c9a2175d2d6",
+    "evidenceCompleteness": "7807a892bf8f5265b6ff2987eeb310f603ef51ee006d0f86c7534c06d1c4c52e",
+    "legalForce": "9e7dca6920567cf617c91c282d99323637d28463687c0d5cad26cec2913feba9",
+    "logicalCompleteness": "b2b93d4e5f6ca566afe28971072792c5b7d7ef8713c4987366f1e0952bab669c",
+    "productRelevance/cleaning": "14aacf6cdd557884012e9ae768ca544c04cae8b056743f8981d42f305cfec15d",
+    "productRelevance/construction": "9f2e72dd95d6a3cad8935bb7eca66a2f9fe9e24675b843bed83013964e7eb1ea",
+    "productRelevance/employment-agencies": "187e2e11d5978343249b42871bea04c8fa1279b978a1afff956c676708c8ddc2",
+    "productRelevance/logistics": "e6aaad8dad4dbc8f2a183e2b76f9860b3e67286d30373cf94f7b4059dc3d4226",
+    "productRelevance/maintenance": "14aacf6cdd557884012e9ae768ca544c04cae8b056743f8981d42f305cfec15d",
+    "productRelevance/manufacturing": "d50cc91fa69931d3801e11bf1ccd9316e2488f5e6f7200122c6a498dcc6422bf",
+    "uniqueness": "7c17eb13557051b4e5a4466b4a86e4fe169f5bd502279e221e37efb6708f615e"
+   },
+   "originalAsOf": "2026-12-18",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "explanation": "Role-specific chemical safety documentation, not a universal obligation of Belgian construction employers. Conditional relevance if the company actually assumes a regulated role; preserve contextual research.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "CURRENCY",
+     "explanation": "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+     "id": "f2",
+     "missingSource": "Authentic REACH provision-level OJ amendment chain through 2026-12-18",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Manufacture plus all identified uses for manufacturers, identified uses for importers and lifecycle coverage are supported. The broad scope omits substances as such, mixtures and articles, all registered nanoforms and relevant reasoning, and leaves Article 14(5) end-use exclusions unspecified.",
+     "id": "f3",
+     "path": "/action/text",
+     "proposedCorrection": "Capture the express substance/mixture/article and registered-nanoform scope and reasoning; verify and state the relevant Article 14(5) exclusions before any full-scope claim.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4e6eeb01e7cc2a45ff81a13e-INITIAL_REVIEW-chatgpt-20261217-lr7c-reach-a.json",
+   "originalResultSha256": "16ef5d3a0ed99401761159ff1be1be14985e0be29ab7bb2b87813b6099fb7877",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "eu-reach-regulation-1907-2006",
+     "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-3c336f76d9f425152dc4d20b"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-fbb004fdc46020524e617224"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b21c28c8e75ebf0f37dcfc9d"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-lr7c-reach-a",
+   "originalUnreadSources": [
+    "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+    "Full Article 14(2)-(5), Article 37(4) exemptions and Annex XII application context; indexed search excerpts were checked but complete cross-referenced provisions not independently verified."
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "1b84210e6bb6f07c9391c3e274a49abc9ed1840644b6da91799a5cbba76ee9e8",
+   "propositionId": "lk-99eb75a8-c2e5-4b67-8fb4-c9bbfb8ec423",
+   "records": {
+    "lk-99eb75a8-c2e5-4b67-8fb4-c9bbfb8ec423": {
+     "declaredLegalValidity": null,
+     "digest": "1b84210e6bb6f07c9391c3e274a49abc9ed1840644b6da91799a5cbba76ee9e8",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-3c336f76d9f425152dc4d20b",
+       "quote": "De chemischeveiligheidsbeoordeling van een fabrikant moet betrekking hebben op de vervaardiging van een stof en elk geïdentificeerd gebruik.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-3c336f76d9f425152dc4d20b",
+       "quote": "De chemischeveiligheidsbeoordeling van een importeur moet betrekking hebben op elk geïdentificeerd gebruik.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-3c336f76d9f425152dc4d20b",
+       "quote": "Bij de beoordeling moeten alle fasen van de levenscyclus van de stof die voortvloeien uit de vervaardiging en het geïdentificeerde gebruik, aan de orde komen.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+   }
+  },
+  {
+   "assessmentId": "qa-add4fe2d1dc00d779ad65bd39ef82ed9ad22caccea9de090f3f029ad85102460",
+   "assessmentSha256": "add4fe2d1dc00d779ad65bd39ef82ed9ad22caccea9de090f3f029ad85102460",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "03b6da36680abdc4ff1c32e0c26da86ff3cdfe8cf0431fe87db0362374a5a543",
+    "atomicity": "41ee5178da98592f137f9a2d363c579d5a3439e49933c0f6cdb9929a04ac65b9",
+    "contextCompleteness": "825476e48c00e9f7d5f84b8dfc661542248ea026801c20287542cc67a2fe2708",
+    "correctness": "32d23a2a53b962fbc345c14230c8a5c5eb3f3cf8c1c529a6551426bc45ae57ab",
+    "evidenceCompleteness": "a4437499a4d1c9aaa02c20d595692caace4287215945574742289983a5a51267",
+    "legalForce": "6254f453efde6ce429d6325d969c12d7cb06b850791544415e065efdffc97d36",
+    "logicalCompleteness": "f7cedd3af21140c62c7cb04e1430a8e9c07adbb6dc65b19577dedffeb8a607b6",
+    "productRelevance/cleaning": "c25729ff8fa8607e341d2f97a12b29b75c65c53e46ad6bbcc0011b7b0b4c6fb4",
+    "productRelevance/construction": "2d8861c89c17fada4df12191392c01a237b74b83242c0c98be17b94e1cec09b0",
+    "productRelevance/employment-agencies": "fe8e00a3307fe0243a0123302de5c54556d2c96503af43f09b816ff580a302df",
+    "productRelevance/logistics": "aa0399696a8df07051480c20188565622088330ee0a5dbf2b444aeaa2af34c0b",
+    "productRelevance/maintenance": "c25729ff8fa8607e341d2f97a12b29b75c65c53e46ad6bbcc0011b7b0b4c6fb4",
+    "productRelevance/manufacturing": "eedea829a4bb1ff828ea24e71e03f9e3f6b9da9a477dbf16d20f58be0466c7e8",
+    "uniqueness": "cbd0fc3222a848bb5df9395ad3bdcc9be2cd7a25b460ab15b40c6709e9ab6ce4"
+   },
+   "originalAsOf": "2026-12-18",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "explanation": "Role-specific chemical safety documentation, not a universal obligation of Belgian construction employers. Conditional relevance if the company actually assumes a regulated role; preserve contextual research.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "CURRENCY",
+     "explanation": "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+     "id": "f2",
+     "missingSource": "Authentic REACH provision-level OJ amendment chain through 2026-12-18",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    },
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "CSR Part B section 8 and SDS section 12 reporting are supported. Section 4.2 requires actual emissions characterisation only when criteria are met or the dossier treats the substance as PBT/vPvB. All registered nanoforms must be covered; a limitation pointing to 4.2 does not state its condition.",
+     "id": "f3",
+     "path": "/conditions",
+     "proposedCorrection": "Make the section 4.2 trigger explicit, preserve the reporting distinction and cover all registered nanoforms.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4e6eeb01e7cc2a45ff81a13e-INITIAL_REVIEW-chatgpt-20261217-lr7c-reach-a.json",
+   "originalResultSha256": "16ef5d3a0ed99401761159ff1be1be14985e0be29ab7bb2b87813b6099fb7877",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "eu-reach-regulation-1907-2006",
+     "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3c336f76d9f425152dc4d20b"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-0dcbd6b4cfd57498f8e06081"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-14ad7ac1a1c34e22d10431d7"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-lr7c-reach-a",
+   "originalUnreadSources": [
+    "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+    "Full Article 14(2)-(5), Article 37(4) exemptions and Annex XII application context; indexed search excerpts were checked but complete cross-referenced provisions not independently verified."
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "f061f806d68007cd695f8749c3ae825fcc6a7c9494184688c0faa6c8575c8587",
+   "propositionId": "lk-bf901166-bfe3-48e5-9a30-694353c8a615",
+   "records": {
+    "lk-bf901166-bfe3-48e5-9a30-694353c8a615": {
+     "declaredLegalValidity": null,
+     "digest": "f061f806d68007cd695f8749c3ae825fcc6a7c9494184688c0faa6c8575c8587",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-0dcbd6b4cfd57498f8e06081",
+       "quote": "De PBT- en zPzB-beoordeling omvat de volgende twee stappen, die duidelijk als zodanig in deel B, punt 8, van het chemischeveiligheidsrapport worden vermeld.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-0dcbd6b4cfd57498f8e06081",
+       "quote": "vergelijking met de criteria;",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-0dcbd6b4cfd57498f8e06081",
+       "quote": "karakterisering van de emissie.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-0dcbd6b4cfd57498f8e06081",
+       "quote": "De beoordeling wordt tevens samengevat in rubriek 12 van het veiligheidsinformatieblad.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+   }
+  },
+  {
+   "assessmentId": "qa-af37d79787eb364792a5d1e9dbce25eabddb8891cad1918e413d364aade82e99",
+   "assessmentSha256": "af37d79787eb364792a5d1e9dbce25eabddb8891cad1918e413d364aade82e99",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "d318498b4be94ba8c101ce7f8be9dfb74972f74cbea9f2acca9f7b3bfefdb04b",
+    "atomicity": "50b1e7de39ffe76f2b10a7c0625a5f3d6e06f5001516135f1a25f999057a7bda",
+    "contextCompleteness": "6c371f13010966a9ac0cff14d35163d760f90f5dc1d27a2899a9af0c92738602",
+    "correctness": "bafa2966f73e56d277360b460af1d829b511bbd0b9996932c7a9c88b772b9b47",
+    "evidenceCompleteness": "b852d414e429f895eda3f57f406b58e25392344ec90cd4fa607db0c2c12f922b",
+    "legalForce": "a1bd5a942d1320446607b4250d4b5ddff30c6d976204d13efe785cfea6793d57",
+    "logicalCompleteness": "077d178b177113a982e4585ebdf9af085fccef7dd9cd14ac1ec17ce5cd2fe6ae",
+    "productRelevance/cleaning": "ce5b9500100f81bcec8a3aeeef6778c5a55f1ae4ad21000cc1e40e2a878c67f9",
+    "productRelevance/construction": "e2ee1274da334069e6c17fe07b4a937453530ac23f07ee0d8020fc04a9a293fc",
+    "productRelevance/employment-agencies": "5d3fec0bd6d913df4024a3032fb02a1cdf7c72224fe55312921823318d17dfb1",
+    "productRelevance/logistics": "681b4f331db1a6d4445d1f0d1234059a3401319aa4c8b258615199971ff17e76",
+    "productRelevance/maintenance": "ce5b9500100f81bcec8a3aeeef6778c5a55f1ae4ad21000cc1e40e2a878c67f9",
+    "productRelevance/manufacturing": "105acf05f96eabb6ac0cdbb77c94c572f5df1105a0bfa83082909e42c088cd26",
+    "uniqueness": "d949cb8b0e7bb91b52981492d092263b2e4b737fb4d195878c8ae7db3d17b52f"
+   },
+   "originalAsOf": "2026-12-18",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "explanation": "Role-specific chemical safety documentation, not a universal obligation of Belgian construction employers. Conditional relevance if the company actually assumes a regulated role; preserve contextual research.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "CURRENCY",
+     "explanation": "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+     "id": "f2",
+     "missingSource": "Authentic REACH provision-level OJ amendment chain through 2026-12-18",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4e6eeb01e7cc2a45ff81a13e-INITIAL_REVIEW-chatgpt-20261217-lr7c-reach-a.json",
+   "originalResultSha256": "16ef5d3a0ed99401761159ff1be1be14985e0be29ab7bb2b87813b6099fb7877",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "eu-reach-regulation-1907-2006",
+     "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3c336f76d9f425152dc4d20b"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-fbb004fdc46020524e617224"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b21c28c8e75ebf0f37dcfc9d"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-14ad7ac1a1c34e22d10431d7"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-30dfeea3a813cb363dafde9a"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-lr7c-reach-a",
+   "originalUnreadSources": [
+    "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+    "Full Article 14(2)-(5), Article 37(4) exemptions and Annex XII application context; indexed search excerpts were checked but complete cross-referenced provisions not independently verified."
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "654aa455dc9d64bc47ccb19dcd8dbb41a6f4a886e741432e0f183ad2a86ef3ef",
+   "propositionId": "lk-31f0c897-ff58-454a-a29a-9b26da1d0f73",
+   "records": {
+    "lk-31f0c897-ff58-454a-a29a-9b26da1d0f73": {
+     "declaredLegalValidity": null,
+     "digest": "654aa455dc9d64bc47ccb19dcd8dbb41a6f4a886e741432e0f183ad2a86ef3ef",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-14ad7ac1a1c34e22d10431d7",
+       "quote": "Indien de eerste veronderstellingen aanleiding geven tot een risicokarakterisering waaruit blijkt dat de gezondheid van de mens en het milieu onvoldoende beschermd zijn, dient een iteratief proces te worden uitgevoerd met een of meerdere gewijzigde factoren in de beoordeling van de gevaren of de blootstelling, opdat een voldoende beheersing kan worden aangetoond.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-14ad7ac1a1c34e22d10431d7",
+       "quote": "Het uit de laatste herhaling voortgekomen blootstellingsscenario (een definitief blootstellingsscenario) wordt in het chemischeveiligheidsrapport opgenomen en overeenkomstig artikel 31 aan het veiligheidsinformatieblad gehecht.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+   }
+  },
+  {
+   "assessmentId": "qa-ceb6594c53c6b16fbaa1f704cb5dcbbb31512e1110614703dbfe4610e007ba43",
+   "assessmentSha256": "ceb6594c53c6b16fbaa1f704cb5dcbbb31512e1110614703dbfe4610e007ba43",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "bba238b723fb01c0e6eb2f532bcc2dbb372bea16993604c99bb0fc50ee23d173",
+    "atomicity": "32760e9cf18f5a32c49d057caeba47f391a20f05501453f14817d1fa204b57f5",
+    "contextCompleteness": "b08b68fa60c382d8f254c8785b625befd2834a2bbb801a8ba33447426144dabf",
+    "correctness": "2d521564a647e89ea9264123b3e0c6d08a86d7fc1a9b8ac6ec9d13796840bc26",
+    "evidenceCompleteness": "b49751185c5341715d8c04f521decdb85fae81c8cd68aed3e04f6363f8732731",
+    "legalForce": "b5a0c87c193e6b7dba54807ad5d69ecacd9ccbcebad14c9299edc9a4424d59b2",
+    "logicalCompleteness": "b0d72108de014a631f0941111f55fd6d775025026379006b866a45d5fc8e3aea",
+    "productRelevance/cleaning": "a1691b69c9a444ddd9f06dee3c629f1333c7312ba82332126ef97c3d468baad0",
+    "productRelevance/construction": "bf576576e68e5d638b4e9247cd123c9d92f0a13f71315b037a04c8b95af7cf1b",
+    "productRelevance/employment-agencies": "42170e043052111ffe810b336aebb5e43a1d5d566c77ef64f8fd894c37f71221",
+    "productRelevance/logistics": "3145218347713e994ccd90f469735280ca2da583052c48e54a6735304adce6a6",
+    "productRelevance/maintenance": "a1691b69c9a444ddd9f06dee3c629f1333c7312ba82332126ef97c3d468baad0",
+    "productRelevance/manufacturing": "9403b39b4515beb6bf650a700a330188b315e112c1529261417d52f8a5692841",
+    "uniqueness": "49ab457ab494ce489cd52b1413074aa50962148c966661f706b23db7e99e3295"
+   },
+   "originalAsOf": "2026-12-18",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "explanation": "Role-specific chemical safety documentation, not a universal obligation of Belgian construction employers. Conditional relevance if the company actually assumes a regulated role; preserve contextual research.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "CURRENCY",
+     "explanation": "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+     "id": "f2",
+     "missingSource": "Authentic REACH provision-level OJ amendment chain through 2026-12-18",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4e6eeb01e7cc2a45ff81a13e-INITIAL_REVIEW-chatgpt-20261217-lr7c-reach-a.json",
+   "originalResultSha256": "16ef5d3a0ed99401761159ff1be1be14985e0be29ab7bb2b87813b6099fb7877",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "eu-reach-regulation-1907-2006",
+     "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3c336f76d9f425152dc4d20b"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-fbb004fdc46020524e617224"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b21c28c8e75ebf0f37dcfc9d"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-14ad7ac1a1c34e22d10431d7"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-30dfeea3a813cb363dafde9a"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-lr7c-reach-a",
+   "originalUnreadSources": [
+    "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+    "Full Article 14(2)-(5), Article 37(4) exemptions and Annex XII application context; indexed search excerpts were checked but complete cross-referenced provisions not independently verified."
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "6273745ee0ea98de356da6d5e649e891492ab6eb5f95ec06d79cf4e06ebfd0c0",
+   "propositionId": "lk-a7dc89ef-026d-48d0-8a53-11e318b41cb2",
+   "records": {
+    "lk-a7dc89ef-026d-48d0-8a53-11e318b41cb2": {
+     "declaredLegalValidity": null,
+     "digest": "6273745ee0ea98de356da6d5e649e891492ab6eb5f95ec06d79cf4e06ebfd0c0",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-30dfeea3a813cb363dafde9a",
+       "quote": "De blootstelling wordt voor elk ontwikkeld blootstellingsscenario geraamd en in de desbetreffende rubriek van het chemischeveiligheidsrapport vermeld, en wordt indien vereist in een bijlage bij het veiligheidsinformatieblad samengevat overeenkomstig artikel 31.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+   }
+  },
+  {
+   "assessmentId": "qa-ded76b984062222585a00a10870f04e2ddce789957b6f1677827f645b1c6a2b9",
+   "assessmentSha256": "ded76b984062222585a00a10870f04e2ddce789957b6f1677827f645b1c6a2b9",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "764c28eb7997c4326a549f4ea1c9333ebd16690ed7f9d03a9ec664e4e9c00605",
+    "atomicity": "b666e51738ed90ffe53265d95bf1260b874d62562e37ba1bb0e5f7b4b28dd939",
+    "contextCompleteness": "e31585f6c401918d97ebfbce7b79179094edbff964bf9c46fa194c200180549d",
+    "correctness": "41480d462167b5fe931c819dcb14a327463a849ca79f6a0f9fd3437154b5de5d",
+    "evidenceCompleteness": "d5a0f1b6a8f1f090fecc5460e438f6a3df236db81f3ca9f67307434e7bd7f66a",
+    "legalForce": "2eff723827f8cfab84db5ebaa4d84be708f051e115af0917a091fd1a7a035a22",
+    "logicalCompleteness": "c7b499dea958e254a45648d1494a38b4e79f5d3b1f8f0c48256cfde0d77c92fd",
+    "productRelevance/cleaning": "64db26f5d182c0e6181e1d626efd51a73491f4ca821b33abe52d4cf1c20ab165",
+    "productRelevance/construction": "0361af0a85728b6d615f2d7ed78ba24f4f630f7f1dee3f3ade3cfff6f15cb2f0",
+    "productRelevance/employment-agencies": "07a6aee6760dd46931ea9627817ec3d6fb8a0ef7f85a1e9cd7766ee1c03cfa95",
+    "productRelevance/logistics": "5905ca1710bd859e4cd2aa5515e54ad57e3056fef1af53048a555bfca3a0de9f",
+    "productRelevance/maintenance": "64db26f5d182c0e6181e1d626efd51a73491f4ca821b33abe52d4cf1c20ab165",
+    "productRelevance/manufacturing": "e9316aa17dd06750d9710268d2ca7d49ff7ec707d6785ff12eb3a7cce0d1e9af",
+    "uniqueness": "0d61a2b3bded17fcc73e55d4289c853048638420d0711343a324076d5044b978"
+   },
+   "originalAsOf": "2026-12-18",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "explanation": "Role-specific chemical safety documentation, not a universal obligation of Belgian construction employers. Conditional relevance if the company actually assumes a regulated role; preserve contextual research.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "CURRENCY",
+     "explanation": "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+     "id": "f2",
+     "missingSource": "Authentic REACH provision-level OJ amendment chain through 2026-12-18",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4e6eeb01e7cc2a45ff81a13e-INITIAL_REVIEW-chatgpt-20261217-lr7c-reach-a.json",
+   "originalResultSha256": "16ef5d3a0ed99401761159ff1be1be14985e0be29ab7bb2b87813b6099fb7877",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "eu-reach-regulation-1907-2006",
+     "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3c336f76d9f425152dc4d20b"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-b21c28c8e75ebf0f37dcfc9d"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-lr7c-reach-a",
+   "originalUnreadSources": [
+    "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+    "Full Article 14(2)-(5), Article 37(4) exemptions and Annex XII application context; indexed search excerpts were checked but complete cross-referenced provisions not independently verified."
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "1244335cff1940c92bd838a287646bb46dcce0c30e8088df585315f4d5d9eb1d",
+   "propositionId": "lk-2d3e61bf-926e-43b0-a6b8-cce3560a635f",
+   "records": {
+    "lk-2d3e61bf-926e-43b0-a6b8-cce3560a635f": {
+     "declaredLegalValidity": null,
+     "digest": "1244335cff1940c92bd838a287646bb46dcce0c30e8088df585315f4d5d9eb1d",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-b21c28c8e75ebf0f37dcfc9d",
+       "quote": "Wanneer de in deze bijlage beschreven methoden niet geschikt zijn, worden in het chemischeveiligheidsrapport de gebruikte alternatieve methoden gedetailleerd beschreven en gemotiveerd.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+   }
+  },
+  {
+   "assessmentId": "qa-efc612b30c2792e5831861e4ed2107b0b6f2ba309036a0333d3c744c5163dcd4",
+   "assessmentSha256": "efc612b30c2792e5831861e4ed2107b0b6f2ba309036a0333d3c744c5163dcd4",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "020b63b5dfa2f327a8bf79692976a4648d71d660664991f542e3aa1ca7127381",
+    "atomicity": "08b80cc1863fc751da5a070e9f8640e7cfa4c5b8c06f357a4c1153db34958ea2",
+    "contextCompleteness": "9c3b63ea1c83adbf38b1ea02cdcfccfddb9c5dd8b4231a911526142bb83c02dd",
+    "correctness": "3354d147cfcba70b8748aabf05d9e5f349fecf664ab4338b726f464d26e6c07f",
+    "evidenceCompleteness": "b85de95b4928225f532d79bbe5c63656fef8de414fe300b989e9b4195f190a2b",
+    "legalForce": "e411cf635d46feb531bf909ccb375cfdb980d891ffc12ef7c749d738f0bdc17a",
+    "logicalCompleteness": "b58bcd45ee2fc7ba7b88f89e614af15d45ee0a18c940d98478c8552c928c12d7",
+    "productRelevance/cleaning": "42a625be675eac4d0746f5a0e78178cfa531a55e79560d9252644f3e272ba21a",
+    "productRelevance/construction": "b2287d3821ed1db8d07a16e5d498649cc4fed10e3eb4b4e56fe27a109591170d",
+    "productRelevance/employment-agencies": "1a1706faa34d3fe9bcc57129cc5eb7a594d08666e2e9a64e04b44286b6fae77e",
+    "productRelevance/logistics": "cb13a796a586e7b98ae951164655fe864bc3906d0c037efcf8ac2cc2a3399ac2",
+    "productRelevance/maintenance": "42a625be675eac4d0746f5a0e78178cfa531a55e79560d9252644f3e272ba21a",
+    "productRelevance/manufacturing": "936faea61f5639a1f77cfc3fccae2682acb477c8af50533596abd472289eb00c",
+    "uniqueness": "408f59967ef469ceba7243c8f3da3ff2b5dcc2a27a238e402fea02ea4bb47bf8"
+   },
+   "originalAsOf": "2026-12-18",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "explanation": "Role-specific chemical safety documentation, not a universal obligation of Belgian construction employers. Conditional relevance if the company actually assumes a regulated role; preserve contextual research.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "CURRENCY",
+     "explanation": "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+     "id": "f2",
+     "missingSource": "Authentic REACH provision-level OJ amendment chain through 2026-12-18",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4e6eeb01e7cc2a45ff81a13e-INITIAL_REVIEW-chatgpt-20261217-lr7c-reach-a.json",
+   "originalResultSha256": "16ef5d3a0ed99401761159ff1be1be14985e0be29ab7bb2b87813b6099fb7877",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "eu-reach-regulation-1907-2006",
+     "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3c336f76d9f425152dc4d20b"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-c1a584ed9b53ed62571869c0"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-840b099488d048cd20f0b759"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-lr7c-reach-a",
+   "originalUnreadSources": [
+    "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+    "Full Article 14(2)-(5), Article 37(4) exemptions and Annex XII application context; indexed search excerpts were checked but complete cross-referenced provisions not independently verified."
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "0a1890c1992e0fe4d245965e8c99cab6529fb5eaf002b28664a51d292c0a2a73",
+   "propositionId": "lk-a9d74e8c-c177-4566-aeaf-6b3530f52519",
+   "records": {
+    "lk-a9d74e8c-c177-4566-aeaf-6b3530f52519": {
+     "declaredLegalValidity": null,
+     "digest": "0a1890c1992e0fe4d245965e8c99cab6529fb5eaf002b28664a51d292c0a2a73",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-840b099488d048cd20f0b759",
+       "quote": "Wanneer het niet mogelijk is de kwantitatieve relatie tussen dosis (concentratie) en respons (effect) te bepalen, moet dit worden gemotiveerd en moet een semi-kwantitatieve of kwalitatieve analyse worden opgenomen.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+   }
+  },
+  {
+   "assessmentId": "qa-fa07d685de89dcb3e244ad20ccaee96924b12d04b88bfd8a4f62a30772b8e7ad",
+   "assessmentSha256": "fa07d685de89dcb3e244ad20ccaee96924b12d04b88bfd8a4f62a30772b8e7ad",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "debdd4b27d75390cc5cafc31dc405c1ed08f199127421cfe785a159a4e6797d5",
+    "atomicity": "5ae3b8ea11251166f44a44673d98d24be57835464e40d4116a8df981ea76eb02",
+    "contextCompleteness": "91935fa4eea0339b095d3a39d8844d0057841097a9a7d376b5e21fbca271e093",
+    "correctness": "b8b3c6171606f26e1df3164819cb471ade1abb03490c5afd83241ef938e75f0c",
+    "evidenceCompleteness": "60adf000a96c3ae9be04c394067eb7d1fc66f0afdeb9764ab24ec7dd85880782",
+    "legalForce": "47066ea7e60cce143512513c6bfb2f3ded46c02eab7ba73695b625d6971cb724",
+    "logicalCompleteness": "d5788321e371f2bd4cb33fe06150be2da5d5b1f78970075e7a5e1ed62f41c189",
+    "productRelevance/cleaning": "2f4e89a0706f7440564e5fa4b8722c3c825c5d50d715a63317d900b0710e53dd",
+    "productRelevance/construction": "bac69986658b2db57fb76f36d4e058071d9245be45ad47fbbbbca11664437350",
+    "productRelevance/employment-agencies": "78ce61e9ff19a3340ed072ef86e7089e7a192e2a2ef88d2623b0503bb9961613",
+    "productRelevance/logistics": "f3b8fd9713954082d48e5625f2bf1c117a5e33e74f48de9dfd8b5b7ba2a14bef",
+    "productRelevance/maintenance": "2f4e89a0706f7440564e5fa4b8722c3c825c5d50d715a63317d900b0710e53dd",
+    "productRelevance/manufacturing": "87f6dfe5a7904dacbd2456097f92e35ed3a2851128c41fbed6305b30aa9a1474",
+    "uniqueness": "0c64afd46fe0d111e09353109d88052ca10b067a6f4ebeb0d29d57b71b5ab625"
+   },
+   "originalAsOf": "2026-12-18",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "explanation": "Role-specific chemical safety documentation, not a universal obligation of Belgian construction employers. Conditional relevance if the company actually assumes a regulated role; preserve contextual research.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "CURRENCY",
+     "explanation": "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+     "id": "f2",
+     "missingSource": "Authentic REACH provision-level OJ amendment chain through 2026-12-18",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Manufacture and identified-use emissions and assumed risk measures are supported; relevant waste and article service life and the nanoform-specific Annex XI 3.2(c) condition are express requirements, not optional checks. Specific-use authorisation scope must remain bounded.",
+     "id": "f3",
+     "path": "/action/text",
+     "proposedCorrection": "State relevant manufacture waste phases, identified-use article service life and waste phases, and the applicable registered-nanoform Annex XI 3.2(c) consideration; retain the 5.1.2 authorisation boundary.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-4e6eeb01e7cc2a45ff81a13e-INITIAL_REVIEW-chatgpt-20261217-lr7c-reach-a.json",
+   "originalResultSha256": "16ef5d3a0ed99401761159ff1be1be14985e0be29ab7bb2b87813b6099fb7877",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "eu-reach-regulation-1907-2006",
+     "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3c336f76d9f425152dc4d20b"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-fbb004fdc46020524e617224"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b21c28c8e75ebf0f37dcfc9d"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-14ad7ac1a1c34e22d10431d7"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-30dfeea3a813cb363dafde9a"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-lr7c-reach-a",
+   "originalUnreadSources": [
+    "Authentic OJ provision-level amendment and transition chain through 2026-12-18; the archived 2026-06-22 consolidation has no indexed version interval. Regulation (EU) 2018/1881 Articles 2-3 and Annex checked externally; nanoform amendment applies from 2020-01-01. Later changes not exhaustively reconciled.",
+    "Full Article 14(2)-(5), Article 37(4) exemptions and Annex XII application context; indexed search excerpts were checked but complete cross-referenced provisions not independently verified.",
+    "Full applicable Annex XI adaptation conditions, including 3.2(c) where relevant."
+   ],
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "9a91ec56d63cfba0ee1de0f25281aaf5808a8982ac31459a927f6ae16f53df8a",
+   "propositionId": "lk-5d14c9ec-04f7-4e16-904a-a7f5e2a53a01",
+   "records": {
+    "lk-5d14c9ec-04f7-4e16-904a-a7f5e2a53a01": {
+     "declaredLegalValidity": null,
+     "digest": "9a91ec56d63cfba0ee1de0f25281aaf5808a8982ac31459a927f6ae16f53df8a",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-30dfeea3a813cb363dafde9a",
+       "quote": "Voor het ramen van de emissie worden alle emissies meegerekend die tijdens alle relevante onderdelen van de levenscyclus van de stof voortkomen uit de vervaardiging en alle vormen van geïdentificeerd gebruik.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-30dfeea3a813cb363dafde9a",
+       "quote": "Bij de schatting van de emissie wordt ervan uitgegaan dat de in het blootstellingsscenario beschreven risicobeheersmaatregelen en operationele omstandigheden zijn toegepast.",
+       "sourceId": "eu-reach-regulation-1907-2006",
+       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+   }
+  }
+ ],
+ "baseCommit": "5903ab46e39c3525a36e51c2aeb2434a19d3eefb",
+ "manifestSha256": "107587737220d7a3de9f2991c59c52af13dfc6822918708b9f898cc2f8efa7ed",
+ "packageId": "lp-43a76d7ac5de0b086b2d39a0",
+ "passages": {
+  "p-0dcbd6b4cfd57498f8e06081": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-reach-regulation-1907-2006.jsonl",
+   "indexedRowSha256": "eca74faa8967b76272c56fb1d46bff12a7f1c3e3e2d14d4d395ec36488b58b1f",
+   "metadataConsistent": true,
+   "passageId": "p-0dcbd6b4cfd57498f8e06081",
+   "sourceId": "eu-reach-regulation-1907-2006",
+   "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-14ad7ac1a1c34e22d10431d7": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-reach-regulation-1907-2006.jsonl",
+   "indexedRowSha256": "0d1cf8dc1ec3807178cc8f37598ef5266ab18201d36812f00e90aeaa859b573f",
+   "metadataConsistent": true,
+   "passageId": "p-14ad7ac1a1c34e22d10431d7",
+   "sourceId": "eu-reach-regulation-1907-2006",
+   "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-30dfeea3a813cb363dafde9a": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-reach-regulation-1907-2006.jsonl",
+   "indexedRowSha256": "f2ddfd3d274d52fb699d012e8ba8c4a763c87ee72d667a021a72325371e28b78",
+   "metadataConsistent": true,
+   "passageId": "p-30dfeea3a813cb363dafde9a",
+   "sourceId": "eu-reach-regulation-1907-2006",
+   "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-3c336f76d9f425152dc4d20b": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-reach-regulation-1907-2006.jsonl",
+   "indexedRowSha256": "52ed0ee35bf107afaff5d2adbfe3bfbc86176dfb5c832f19895f8151538d443d",
+   "metadataConsistent": true,
+   "passageId": "p-3c336f76d9f425152dc4d20b",
+   "sourceId": "eu-reach-regulation-1907-2006",
+   "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-840b099488d048cd20f0b759": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-reach-regulation-1907-2006.jsonl",
+   "indexedRowSha256": "d82fa014fbdeef30d3e9f244edab0a967d4b045d326850419c8fe02fdb2f8e35",
+   "metadataConsistent": true,
+   "passageId": "p-840b099488d048cd20f0b759",
+   "sourceId": "eu-reach-regulation-1907-2006",
+   "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b21c28c8e75ebf0f37dcfc9d": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-reach-regulation-1907-2006.jsonl",
+   "indexedRowSha256": "d4dfcfca49fe95158458958432f8448d8c0268e79903c4bce44dc1421a63e30d",
+   "metadataConsistent": true,
+   "passageId": "p-b21c28c8e75ebf0f37dcfc9d",
+   "sourceId": "eu-reach-regulation-1907-2006",
+   "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-c1a584ed9b53ed62571869c0": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-reach-regulation-1907-2006.jsonl",
+   "indexedRowSha256": "16088e709921e7cbfaf86952b77c371e4c45ec358099cd061b307544b5c176d3",
+   "metadataConsistent": true,
+   "passageId": "p-c1a584ed9b53ed62571869c0",
+   "sourceId": "eu-reach-regulation-1907-2006",
+   "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-fbb004fdc46020524e617224": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-reach-regulation-1907-2006.jsonl",
+   "indexedRowSha256": "acef5f1862abca0c8221cfc48ad2a44b3ff55288fffe54f1363229209eaa4ead",
+   "metadataConsistent": true,
+   "passageId": "p-fbb004fdc46020524e617224",
+   "sourceId": "eu-reach-regulation-1907-2006",
+   "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "eu-reach-regulation-1907-2006": {
+   "authority": "LEGISLATION",
+   "sha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
