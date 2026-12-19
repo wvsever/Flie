@@ -377,7 +377,15 @@ class RoutingTests(unittest.TestCase):
         self.assertIn("NO_CURRENT_EXPLICIT_ACCEPTANCE_REVIEW", result()["independentAcceptanceBlockers"])
         row["reviewLifecycle"] = {"stages": {"INDEPENDENT_ACCEPTANCE": {
             "currentResultReferences": ["synthetic-final"]}}}
+        self.assertIn("INCOMPLETE_EXPLICIT_ACCEPTANCE_REVIEW_DIMENSIONS", result()["independentAcceptanceBlockers"])
+        coverage = {"synthetic-final": {"qualifiedDimensions": ["correctness"]}}
+        row["reviewLifecycle"]["stages"]["INDEPENDENT_ACCEPTANCE"]["currentResultDimensionCoverage"] = coverage
+        self.assertIn("atomicity", result()["explicitAcceptanceMissingDimensionsByResult"]["synthetic-final"])
+        coverage["synthetic-final"]["qualifiedDimensions"] = [*mod.quality.DIMENSIONS, "productRelevance/construction"]
         self.assertEqual(result()["independentAcceptanceStatus"], "CHECKLIST_VERIFIED")
+        review["item"]["findings"] = [{"severity": "MAJOR", "resolution": "BOUNDED"}]
+        self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
+        review["item"]["findings"] = []
         row["readinessVerifiedByExistingGate"] = False
         self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
         row["readinessVerifiedByExistingGate"] = True

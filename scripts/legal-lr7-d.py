@@ -254,7 +254,7 @@ def acceptance_diagnostics(report, ledger):
                    and h["actor"]["sessionId"] not in writers]
         passing = [h for h in reviews if h["item"]["disposition"] == "PASS"
                    and not h["item"].get("unreadSources")
-                   and not any(f["severity"] in protocol.BLOCKING and f["resolution"] == "OPEN"
+                   and not any(f["severity"] in protocol.BLOCKING and f["resolution"] in ("OPEN", "BOUNDED")
                                for f in h["item"].get("findings", []))]
         current_refs = {a["resultReference"] for a in row["currentAssessments"]}
         assessed_passes = [h["reference"] for h in passing if h["reference"] in current_refs]
@@ -302,20 +302,29 @@ def acceptance_diagnostics(report, ledger):
         if row["lifecycle"] != "ACTIVE":
             reasons.append("NON_ACTIVE_LIFECYCLE")
         explicit_changes = [h for h in changes if h.get("remediationClaim") and h["item"].get("findingMappings")]
-        tagged = set(row.get("reviewLifecycle", {}).get("stages", {}).get(
-            "INDEPENDENT_ACCEPTANCE", {}).get("currentResultReferences", []))
-        explicit_passes = [h for h in passing if h["reference"] in tagged and h["reference"] in current_refs]
+        acceptance_stage = row.get("reviewLifecycle", {}).get("stages", {}).get("INDEPENDENT_ACCEPTANCE", {})
+        tagged = set(acceptance_stage.get("currentResultReferences", []))
+        required_dimensions = {*quality.DIMENSIONS, "productRelevance/construction"}
+        coverage = acceptance_stage.get("currentResultDimensionCoverage", {})
+        tagged_passes = [h for h in passing if h["reference"] in tagged and h["reference"] in current_refs]
+        missing_by_result = {h["reference"]: sorted(required_dimensions -
+            set(coverage.get(h["reference"], {}).get("qualifiedDimensions", [])))
+            for h in tagged_passes}
+        explicit_passes = [h for h in tagged_passes if not missing_by_result[h["reference"]]]
         explicit_latest = max((protocol._instant(h["completedAt"]) for h in explicit_passes), default=None)
         explicit_blockers = list(reasons)
         if not explicit_changes:
             explicit_blockers.append("NO_EXPLICIT_REMEDIATION_RESULT")
-        if not explicit_passes:
+        if not tagged_passes:
             explicit_blockers.append("NO_CURRENT_EXPLICIT_ACCEPTANCE_REVIEW")
+        elif not explicit_passes:
+            explicit_blockers.append("INCOMPLETE_EXPLICIT_ACCEPTANCE_REVIEW_DIMENSIONS")
         elif any(h not in passing and protocol._instant(h["completedAt"]) >= explicit_latest for h in reviews):
             explicit_blockers.append("ADVERSE_REVIEW_AFTER_EXPLICIT_ACCEPTANCE")
         diagnostics.append({"propositionId": pid, "propositionDigest": digest, "priority": row["priority"],
                             "explicitRemediationResults": sorted(h["reference"] for h in explicit_changes),
                             "explicitIndependentAcceptanceResults": sorted(h["reference"] for h in explicit_passes),
+                            "explicitAcceptanceMissingDimensionsByResult": missing_by_result,
                             "independentAcceptanceBlockers": sorted(set(explicit_blockers)),
                             "independentAcceptanceStatus": "CHECKLIST_VERIFIED" if not explicit_blockers else "NOT_VERIFIED",
                             "improvementResults": sorted(h["reference"] for h in changes),
@@ -448,6 +457,12 @@ def markdown(report):
              f"- Stale assessments: {s['staleAssessments']}", "", "## Routing (not claims)", "",
              "| Route | Count |", "|---|---:|"]
     lines += [f"| {k} | {v} |" for k,v in s["routes"].items()]
+    lines += quality.lifecycle_markdown(s)
+    if "remediationLifecycle" in s:
+        lines += ["", "## Finding-bound remediation lifecycle", "",
+                  "| Priority | Historical propositions | Current changed propositions |", "|---|---:|---:|"]
+        for p, counts in s["remediationLifecycle"].items():
+            lines.append(f"| {p} | {counts['historicalPropositions']} | {counts['currentChangedPropositions']} |")
     if "auditMetrics" in s:
         lines += ["", "## Audit metrics (observations, not formal acceptance)", "",
                   "| Priority | Rejected | Historical coverage (rejected) | Current coverage | Complete current dimensions | Improved | Awaiting final review | Existing gate ready (improved) |",
