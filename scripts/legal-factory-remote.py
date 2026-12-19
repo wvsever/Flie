@@ -309,15 +309,16 @@ def request_heads(args):
             for sha, ref in (row.split(" ", 1) for row in rows) if ref.startswith(prefix)]
 
 
-def fetch_request_tip(args, branch):
+def fetch_request_tip(args, branch, *, shallow=False):
     """Fetch one exact branch in one remote round trip. A genuinely absent ref
     is empty; transport/permission failures must never masquerade as no work."""
     if not branch.startswith(remote.REQUEST_PREFIX) or not remote.SESSION.fullmatch(branch[len(remote.REQUEST_PREFIX):]):
         raise SystemExit("bad request branch")
     ref = f"refs/heads/{branch}"
     tracking = f"refs/remotes/{args.remote}/{branch}"
+    depth = ["--depth=1"] if shallow else []
     done = subprocess.run(["git", "fetch", "--quiet", "--no-tags", "--no-write-fetch-head",
-                           args.remote, f"+{ref}:{tracking}"], cwd=ROOT, capture_output=True, env=git_env())
+                           *depth, args.remote, f"+{ref}:{tracking}"], cwd=ROOT, capture_output=True, env=git_env())
     if done.returncode:
         err = done.stderr.decode(errors="replace")
         if f"couldn't find remote ref {ref}" in err:
@@ -329,7 +330,7 @@ def fetch_request_tip(args, branch):
 def selected_heads(args):
     if not args.branch:
         return request_heads(args)
-    tip = fetch_request_tip(args, args.branch)
+    tip = fetch_request_tip(args, args.branch, shallow=True) if getattr(args, "shallow_route", False) else fetch_request_tip(args, args.branch)
     return [(tip, args.branch)] if tip else []
 
 
@@ -353,25 +354,47 @@ def cmd_process(args):
     commit = args.commit or tip
     ex = executor(args)
     started = time.monotonic()
-    count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+    waiting = {}
+    count = process_branch(ex, args.branch, commit, main_ref, args.lane, waiting_responses=waiting)
     passes, responses = 1, count
+    readiness_rechecks = readiness_continuations = 0
     for _ in range(1, args.drain_passes):
-        if not count or time.monotonic() - started >= 120:
+        if time.monotonic() - started >= 120:
             break
+        ready = False
+        if not count:
+            # No local progress: only a newly durable dependency can justify
+            # another pass. Never poll an idle branch or retry a refusal.
+            if not waiting:
+                break
+            readiness_rechecks += 1
+            ready = bool(newly_ready_dependencies(ex, waiting))
+            if not ready:
+                break
         # The checked-out corpus stays immutable. Stop before admitting any
         # new request on a superseded main; later workflows recover it.
         if git("rev-parse", "HEAD").strip() != git("rev-parse", fetch_main(args)).strip():
             break
         tip = fetch_request_tip(args, args.branch)
-        if tip is None or tip == commit:
+        if tip is None:
             break
+        if tip == commit:
+            if not ready and waiting:
+                readiness_rechecks += 1
+                ready = bool(newly_ready_dependencies(ex, waiting))
+            if not ready:
+                break
+            readiness_continuations += 1
         commit = tip
         ex.store.refresh()
-        count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+        waiting = {}
+        count = process_branch(ex, args.branch, commit, main_ref, args.lane, waiting_responses=waiting)
         passes += 1
         responses += count
     if args.drain_passes > 1:
         step_summary("Read-only branch drain", {"passes": passes, "responsesWritten": responses,
+                                                "dependencyReadinessRechecks": readiness_rechecks,
+                                                "dependencyReadyContinuations": readiness_continuations,
                                                 "seconds": round(time.monotonic() - started, 2)})
     return 0
 
@@ -903,13 +926,15 @@ def cmd_pending(args):
     """Print the number of unanswered requests of a lane over every request branch (or one), from tree reads and
     the new requests' blobs only; write pending=<n> and both lane counts to $GITHUB_OUTPUT when it is set.
     A push router can classify its branch in one scan, before either execution lane is queued."""
+    if args.shallow_route and (not args.branch or args.any or args.capabilities or args.lane != "all"):
+        raise SystemExit("--shallow-route requires exact all-lane counts on one branch in an isolated router")
     if args.capabilities and (not args.branch or args.any):
         raise SystemExit("--capabilities requires --branch and exact counts")
     if args.lease_candidate and (not args.any or args.lane != "serialized"):
         raise SystemExit("--lease-candidate requires --any and the serialized lane")
     # Classification uses request and response refs only. The actual executor
     # independently fetches main and checks branch cleanliness before execution.
-    store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
+    store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH, shallow_read_only=args.shallow_route)
     answered = {name[:-5] for name in store.names("responses") if name.endswith(".json")}
     heads = selected_heads(args)
     if args.any:
@@ -1195,6 +1220,8 @@ def main(argv=None):
     s.add_argument("--branch", help="one request branch (default: all)")
     s.add_argument("--any", action="store_true", help="existence only: pending=0 or 1, no exact lane counts")
     s.add_argument("--lease-candidate", action="store_true", help="hint whether first serialized work is lease-only")
+    s.add_argument("--shallow-route", action="store_true",
+                   help="isolated read-only router: fetch current request and response trees without history")
     s.add_argument("--capabilities", action="store_true", help="include setup requirements and pinned branch tip")
     s.add_argument("--first", help="prefer this branch for the existence check")
     s.set_defaults(fn=cmd_pending)

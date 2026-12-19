@@ -167,5 +167,94 @@ class Discovery(unittest.TestCase):
             {"id": "misleading", "authority": "LEGISLATION", "title": "CELEX:32004R0883 amending another act"}
         ]))
 
+
+class AmendmentImpact(unittest.TestCase):
+    def setUp(self):
+        from legalfactory import amendment_impact as impact
+        self.impact = impact
+        self.old = {"law": {"sha256": "a"*64, "status": "VERIFIED",
+                            "authority": "LEGISLATION", "extraction": "EXTRACTED"}}
+        self.new = {"law": dict(self.old["law"], sha256="b"*64)}
+        self.assessment = {"id": "assessment-1", "propositionId": "p",
+                           "propositionDigest": "d", "dependencyDigests": {"dep": "e"},
+                           "sourceDigests": {"law": "a"*64}}
+        self.catalogs = {"before": {"passages": {"pass": "Art. 4"},
+                                    "articles": {"Art. 4": "old"}},
+                         "after": {"passages": {"new-pass": "Art. 4"},
+                                   "articles": {"Art. 4": "new"}}}
+
+    def classify(self, before=None, after=None, reached=(), signals=None, unscoped=(),
+                 deps=None, missing=False):
+        before = self.old if before is None else before
+        after = self.new if after is None else after
+        return self.impact.classify(
+            self.assessment, "d", {"dep": "e"} if deps is None else deps,
+            before, after, self.impact.changed_sources(before, after), set(reached),
+            signals or {}, set(unscoped), {"law": {"pass"}},
+            lambda side, sid: self.catalogs[side], missing)
+
+    def test_exact_article_changed(self):
+        row = self.classify()
+        self.assertEqual(row["status"], "BOUND_PROVISION_CHANGED")
+        self.assertEqual(row["provisionComparisons"][0]["article"], "Art. 4")
+        self.assertTrue(row["requiresImpactReview"])
+        self.assertFalse(row["authorizesReuse"])
+
+    def test_identical_article_is_not_semantic_equivalence(self):
+        self.catalogs["after"]["articles"]["Art. 4"] = "old"
+        row = self.classify()
+        self.assertEqual(row["status"], "IMPACT_UNCERTAIN")
+        self.assertEqual(row["provisionComparisons"][0]["status"], "IDENTICAL_INDEXED_ARTICLE")
+        self.assertFalse(row["semanticEquivalenceEstablished"])
+
+    def test_removed_or_unverified_provision(self):
+        self.catalogs["after"]["articles"].clear()
+        self.assertIn("PROVISION_REMOVED_OR_RENUMBERED", self.classify()["reasons"])
+        self.catalogs["after"] = None
+        self.assertIn("ARCHIVE_OR_INDEX_UNVERIFIED", self.classify()["reasons"])
+
+    def test_no_drift_and_dependency_drift(self):
+        row = self.classify(after=self.old)
+        self.assertEqual(row["status"], "UNCHANGED_BOUND_INPUTS")
+        self.assertFalse(row["requiresImpactReview"])
+        self.assertFalse(row["authorizesReuse"])
+        row = self.classify(after=self.old, deps={"dep": "different"})
+        self.assertEqual(row["status"], "IMPACT_UNCERTAIN")
+        self.assertIn("DEPENDENCY_DIGEST_CHANGED_OR_MISSING", row["reasons"])
+        self.assertTrue(self.classify(after=self.old, missing=True)["requiresImpactReview"])
+
+    def test_inbound_and_transitive_amendment_with_ambiguous_targets(self):
+        def edge(id_, origin, targets, relation):
+            return {"id": id_, "from": {"sourceId": origin}, "relationship": relation,
+                    "target": {"candidateSourceIds": targets, "sourceId": None},
+                    "targetKey": "example"}
+        report = {"diagnostics": [], "edges": [
+            edge("amend", "new-act", ["law", "other-version"], "TRANSITIONAL"),
+            edge("ref", "dependent", ["law"], "DEFINITION"),
+            edge("cycle", "law", ["dependent"], "EXCEPTION"),
+            edge("next", "indirect", ["dependent"], "ARTICLE_REFERENCE")]}
+        reached, signals, unknown = self.impact.dependency_impact([report], {"new-act"})
+        self.assertEqual(reached, {"new-act", "law", "other-version", "dependent", "indirect"})
+        self.assertEqual(signals["law"], {"amend"})
+        self.assertFalse(unknown)
+        row = self.classify(after=self.old, reached=reached, signals=signals)
+        self.assertEqual(row["status"], "IMPACT_UNCERTAIN")
+        self.assertEqual(row["candidateEdgeIds"], ["amend"])
+        self.assertEqual(self.impact.dependency_impact(
+            [dict(report, edges=list(reversed(report["edges"])))], {"new-act"}),
+            (reached, signals, unknown))
+
+    def test_unscoped_and_counts(self):
+        report = {"edges": [], "diagnostics": [{"sourceId": "new-act", "code": "SOURCE_SCAN_FAILED"}]}
+        _, _, unknown = self.impact.dependency_impact([report], {"new-act"})
+        row = self.classify(after=self.old, unscoped=unknown)
+        self.assertIn("UNSCOPED_CHANGED_LEGISLATIVE_SOURCE", row["reasons"])
+        counts = self.impact.summarize([row, self.classify()])
+        self.assertEqual(counts["distinctPropositions"], 1)
+        self.assertEqual(counts["requiresImpactReviewAssessments"], 2)
+        self.assertEqual(counts["sourceDriftWithDetectedProvisionChange"], 1)
+        self.assertEqual(counts["semanticReuseAuthorizedAssessments"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

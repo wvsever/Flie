@@ -729,6 +729,9 @@ jobs:
 
       - name: Test source dependency discovery
         run: python3 scripts/test-legal-source-dependencies.py
+
+      - name: Test provision timeline candidates and review attachments
+        run: python3 scripts/test-legal-provision-timeline.py
       - name: Test legal context bundle
         run: python3 scripts/test-legal-context.py
 
