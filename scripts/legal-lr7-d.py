@@ -460,6 +460,8 @@ def main():
     for name in ("inventory", "projection", "baseline-dir", "output"):
         parser.add_argument("--" + name, required=True, type=pathlib.Path)
     parser.add_argument("--baseline-commit", required=True)
+    parser.add_argument("--material-baseline-ledger", type=pathlib.Path)
+    parser.add_argument("--material-baseline-commit")
     args = parser.parse_args()
     root = pathlib.Path(__file__).resolve().parents[1]
     output = args.output.resolve()
@@ -479,6 +481,13 @@ def main():
                        baseline(args.baseline_dir, args.baseline_commit), history, read_record)
     ledger = finding_ledger.build(projection, report["records"], history, queue.read_sources(root),
                                   (root / "docs/texts-to-download.md").read_text(encoding="utf-8"))
+    material_baseline = (json.loads(args.material_baseline_ledger.read_bytes())
+                         if args.material_baseline_ledger else None)
+    ledger["materialBaselineReconciliation"] = finding_ledger.compare_material_baseline(
+        ledger, material_baseline, args.material_baseline_commit)
+    report["summary"]["materialBaselineReconciliation"] = {
+        k: v for k, v in ledger["materialBaselineReconciliation"].items()
+        if not k.endswith("Ids") and k != "stateTransitions"}
     report["summary"]["materialFindingLedger"] = ledger["summary"]
     report["materialFindingLedgerFile"] = "finding-ledger.json"
     anchor = subprocess.check_output(["git", "show", "-s", "--format=%cI", report["baseCommit"]],
