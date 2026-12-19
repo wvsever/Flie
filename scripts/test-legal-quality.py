@@ -183,6 +183,29 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(ambiguous["ambiguousResultReferences"], [current["id"]])
         self.assertFalse(ambiguous["stages"]["REASSESSMENT"]["currentFullyAccounted"])
 
+    def test_lifecycle_dimension_coverage_is_result_bound_and_fails_closed(self):
+        def entry(ident, ref, dimensions, qualified, stale=()):
+            return {"id": ident, "resultReference": ref, "lifecycleStage": "INDEPENDENT_ACCEPTANCE",
+                    "asOf": DATE, "staleReasons": list(stale), "assessedDimensions": dimensions,
+                    "qualifiedDimensions": qualified}
+        records = [entry("one", "first", ["correctness"], ["correctness"]),
+                   entry("two", "second", ["atomicity"], ["atomicity"]),
+                   entry("old", "first", ["atomicity"], ["atomicity"], ["SOURCE_UNKNOWN"])]
+        def coverage(items):
+            return q.lifecycle_coverage(items, DATE, ["correctness", "atomicity"])["stages"]["INDEPENDENT_ACCEPTANCE"]
+        stage = coverage(records)
+        self.assertTrue(stage["currentFullyAccounted"])
+        self.assertEqual(stage["currentResultDimensionCoverage"]["first"]["qualifiedDimensions"], ["correctness"])
+        self.assertEqual(stage["currentResultDimensionCoverage"]["second"]["qualifiedDimensions"], ["atomicity"])
+        records.append(entry("third", "first", ["atomicity"], []))
+        self.assertEqual(coverage(records)["currentResultDimensionCoverage"]["first"]["qualifiedDimensions"], ["correctness"])
+        records.append(entry("fourth", "first", ["atomicity"], ["atomicity"]))
+        self.assertEqual(coverage(records)["currentResultDimensionCoverage"]["first"]["qualifiedDimensions"], ["correctness"])
+        self.assertEqual(coverage(records), coverage(list(reversed(records))))
+        self.assertEqual(q.qualified_dimensions(self.a), ["correctness", "productRelevance/construction"])
+        self.a["dimensions"]["correctness"] = dim("UNVERIFIED", refs=[], missing=["unread source"])
+        self.assertEqual(q.qualified_dimensions(self.a), ["productRelevance/construction"])
+
     def test_history_candidates_preserve_stale_and_scope_differences(self):
         def entry(ident, value, scope, digest=SHA, stale=()):
             a = copy.deepcopy(self.a)
@@ -403,13 +426,85 @@ class QualityTests(unittest.TestCase):
                 "temporalValidity":temporal}
 
     def set_known_interval(self):
+        self.registry["s"].update(authority="LEGISLATION", status="VERIFIED")
         for p in self.raw.values():
-            p["evidence"] = [{"id":"e1","sourceId":"s","sourceSha256":SHA}]
+            p["evidence"] = [{"id":"e1","sourceId":"s","sourceSha256":SHA,
+                              "passageId":"p-"+"a"*24,"versionId":"v1"}]
             p["legalValidity"] = {
                 "verifiedOn":DATE,
                 "entryIntoForce":{"status":"KNOWN","value":"2020-01-01","evidenceIds":["e1"]},
                 "applicationUntil":{"status":"OPEN_ENDED"},
                 "repeal":{"status":"OPEN_ENDED"}}
+
+    def test_legacy_boundary_requires_exact_indexed_evidence(self):
+        self.set_known_interval()
+        self.raw[DEP]["evidence"][0]["passageId"] = "p-"+"b"*24
+        snapshots = self.epoch_snapshots()
+        passage = "p-"+"b"*24
+
+        def project(rows, date="2026-12-14"):
+            return q.temporal_validity(self.a, self.result, self.raw, date,
+                                       self.registry, snapshot_passages=rows)
+
+        self.assertEqual(project(snapshots)["status"], "VALID")
+        self.assertEqual(project(snapshots)["temporalBlockersByProposition"], {})
+        self.assertEqual(project(snapshots, "2026-12-19")["status"], "VALID")
+        for key, wrong in (("id", "p-"+"c"*24), ("source", "other"),
+                           ("sourceSha256", OTHER), ("versionId", "v2"),
+                           ("authority", "SECONDARY"), ("status", "UNKNOWN")):
+            with self.subTest(key=key):
+                rows = {**snapshots, passage: {**snapshots[passage], key: wrong}}
+                blocked = project(rows)
+                self.assertEqual(blocked["status"], "REASSESS")
+                self.assertEqual(blocked["temporalBlockersByProposition"], {
+                    DEP: {"reasons": ["TEMPORAL_EVIDENCE_UNVERIFIED"],
+                          "fields": ["entryIntoForce:indexedEvidence"]}})
+        missing = dict(snapshots)
+        del missing[passage]
+        self.assertEqual(project(missing)["status"], "REASSESS")
+        # Historical exact-date semantics remain unchanged.
+        self.assertEqual(project(missing, DATE)["status"], "VALID")
+
+    def test_temporal_blockers_identify_missing_dependency_fields(self):
+        self.set_known_interval()
+        del self.raw[DEP]["legalValidity"]
+        projected = self.temporal_entry("2026-12-14")["temporalValidity"]
+        self.assertEqual(projected["temporalBlockersByProposition"], {
+            DEP: {"reasons": ["TEMPORAL_COVERAGE_UNKNOWN", "TEMPORAL_VERIFICATION_UNKNOWN"],
+                  "fields": ["applicationFromOrEntryIntoForce", "applicationUntil", "repeal", "verifiedOn"]}})
+        self.assertEqual(projected["reasons"], projected["temporalBlockersByProposition"][DEP]["reasons"])
+        self.assertIsNone(projected["evidenceBoundReuseInterval"])
+        self.assertEqual(projected, self.temporal_entry("2026-12-14")["temporalValidity"])
+        entry = {"temporalValidity": projected}
+        counts = q.bound_record_blocker_counts([entry, entry])
+        self.assertEqual(counts["temporalBlockedBoundRecords"], 1)
+        self.assertEqual(counts["temporalBoundRecordReasonCounts"], {
+            "TEMPORAL_COVERAGE_UNKNOWN": 1, "TEMPORAL_VERIFICATION_UNKNOWN": 1})
+        self.assertEqual(counts["temporalBoundRecordFieldCounts"]["verifiedOn"], 1)
+        self.assertEqual(counts, q.bound_record_blocker_counts(iter([entry])))
+
+    def test_mixed_legacy_boundary_cannot_extend_explicit_epoch(self):
+        self.set_epochs(PID, self.epoch("2026-01-01", None))
+        self.set_epochs(DEP, self.epoch("2026-01-01", None))
+        self.raw[DEP]["evidence"].append({"id": "boundary", "sourceId": "s",
+                                         "sourceSha256": SHA, "passageId": "p-"+"b"*24,
+                                         "versionId": "v1"})
+        self.raw[DEP]["legalValidity"]["applicationUntil"] = {
+            "status": "KNOWN", "value": "2026-12-20", "evidenceIds": ["boundary"]}
+        snapshots = self.epoch_snapshots()
+        def project(rows, date):
+            return q.temporal_validity(self.a, self.result, self.raw, date, self.registry,
+                                       snapshot_passages=rows)
+        before = project(snapshots, "2026-12-19")
+        self.assertEqual(before["evidenceBoundReuseInterval"], {"from": DATE, "until": "2026-12-20"})
+        after = project(snapshots, "2026-12-20")
+        self.assertIn("LEGAL_TRANSITION_CROSSED", after["reasons"])
+        self.assertIn(DEP, after["temporalBlockersByProposition"])
+        self.assertIsNone(after["evidenceBoundReuseInterval"])
+        del snapshots["p-"+"b"*24]
+        unbound = project(snapshots, "2026-12-19")
+        self.assertIn("TEMPORAL_EVIDENCE_UNVERIFIED", unbound["reasons"])
+        self.assertIsNone(unbound["evidenceBoundReuseInterval"])
 
     def test_old_legacy_report_without_temporal_projection_not_reused(self):
         self.a["asOf"]="2026-12-12"
@@ -508,6 +603,7 @@ class QualityTests(unittest.TestCase):
         self.set_epochs(PID, self.epoch("2026-01-01", "2026-12-17"))
         evidence = self.raw[PID]["evidence"][0]
         evidence["versionId"] = ""
+        self.raw[DEP]["evidence"][0]["versionId"] = ""
         row = {"id": evidence["passageId"], "source": "s", "sourceSha256": SHA,
                "authority": "LEGISLATION", "status": "VERIFIED", "versionId": ""}
         snapshot = {row["id"]: row}
