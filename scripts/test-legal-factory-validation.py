@@ -540,7 +540,8 @@ class CrossLaneOrderTest(rt.Fixture):
         self.assertFalse(ex.store.exists(remote.response_path(unrelated["requestId"])))
         self.assertEqual(cli.process_branch(ex, branch, commit, "origin/main", lane="read-only"), 1)
         self.assertTrue(ex.store.exists(remote.response_path(unrelated["requestId"])))
-        self.assertEqual(len(ex.store.names("responses")), 3)
+        # Count response envelopes, not attachment directories under responses/.
+        self.assertEqual(cli.answered_ids(ex), {define["requestId"], claim["requestId"], unrelated["requestId"]})
         # a branch with only read-only requests is left to the read-only lane
         other = self.request("validate.digests", {"propositionIds": [rt.pid(1)]})
         rt.write_json(work / remote.REQUEST_DIR / f"{other['requestId']}.json", other)
