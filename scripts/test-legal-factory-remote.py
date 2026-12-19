@@ -403,6 +403,9 @@ class LeaseOnlySchedulingTest(Fixture):
 
     def test_heavy_work_falls_back_before_sparse_execution(self):
         ex = self.runner()
+        _, expired_fence = self.claim(ex, [1], ttl=60)
+        _, live_fence = self.claim(ex, [2], ttl=3600)
+        self.clock.advance(61)
         branch = remote.REQUEST_PREFIX + SESSION_A
         heavy = self.request("claims.claim", {})
         self.push(heavy, branch, create=True)
@@ -415,6 +418,24 @@ class LeaseOnlySchedulingTest(Fixture):
             process.assert_not_called()
             self.assertEqual(output.read_text(), "full_setup_required=1\n")
         self.assertFalse(ex.store.exists(remote.response_path(heavy["requestId"])))
+        by_fence = {claim["fence"]: claim for claim in ex.ledger_factory().load()["claims"]}
+        self.assertEqual(by_fence[expired_fence]["state"], "QUEUED")
+        self.assertIsNone(by_fence[expired_fence]["expiresAt"])
+        self.assertEqual(by_fence[live_fence]["state"], "CLAIMED")
+
+    def test_sparse_expiry_survives_failed_request_inventory(self):
+        ex = self.runner()
+        _, fence = self.claim(ex, [1], ttl=60)
+        self.clock.advance(61)
+        cli = self.cli()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "request_heads", side_effect=RuntimeError("remote unavailable")), \
+                mock.patch.object(ex, "snapshot", side_effect=AssertionError("corpus not available")):
+            with self.assertRaisesRegex(RuntimeError, "remote unavailable"):
+                cli.main(["--lane", "serialized", "sweep", "--lease-only"])
+        by_fence = {claim["fence"]: claim for claim in ex.ledger_factory().load()["claims"]}
+        self.assertEqual(by_fence[fence]["state"], "QUEUED")
+        self.assertIsNone(by_fence[fence]["expiresAt"])
 
     def test_heavy_arrival_on_later_pass_falls_back_without_repeating_lease(self):
         ex = self.runner()
@@ -913,6 +934,16 @@ class PublicationLaneTest(Fixture):
             self.assertEqual(cli.main(args + ["--first", queue_branch]), 0)
             self.assertEqual([call.args[1] for call in visits.call_args_list], [queue_branch, prepare_branch])
             self.assertEqual(summary.call_args.args[1]["priorityQueueSyncPromotions"], 1)
+            visits.reset_mock()
+            # A scheduled/manual adaptive recovery repairs a lost queue wake-up.
+            self.assertEqual(cli.main(args + ["--adaptive"]), 0)
+            self.assertEqual([call.args[1] for call in visits.call_args_list], [queue_branch, prepare_branch])
+            self.assertEqual(summary.call_args.args[1]["priorityQueueSyncPromotions"], 1)
+            visits.reset_mock()
+            # An explicit agent trigger is not displaced by recovery priority.
+            self.assertEqual(cli.main(args + ["--adaptive", "--first", prepare_branch]), 0)
+            self.assertEqual([call.args[1] for call in visits.call_args_list], [prepare_branch, queue_branch])
+            self.assertEqual(summary.call_args.args[1]["priorityQueueSyncPromotions"], 0)
 
     def test_independent_claim_completes_while_publication_is_validating(self):
         from concurrent.futures import ThreadPoolExecutor
@@ -990,6 +1021,65 @@ class PublicationLaneTest(Fixture):
             self.assertEqual(cli.main(["--lane", "publication", "sweep"]), 0)
             self.assertEqual(json.loads(ex.store.read(remote.response_path(publish["requestId"])))["status"],
                              "NOT_FOUND")
+
+    def test_deferred_publication_continues_when_other_lane_answers_during_pass(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        submit = self.request("submit.result", {}, SESSION_A)
+        publish = self.request("publish.prepare", {"submissionRequestIds": [submit["requestId"]]}, SESSION_B)
+        for body in (submit, publish):
+            branch = remote.REQUEST_PREFIX + body["sessionId"]
+            git(self.seed, "checkout", "-b", branch, "main")
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "dependent publication")
+            git(self.seed, "push", "origin", branch)
+        ex, other = self.runner(), self.runner()
+        original = cli.process_branch
+        visits = []
+        def arriving(*args, **kwargs):
+            count = original(*args, **kwargs)
+            visits.append(args[2])
+            if len(visits) == 1:
+                self.assertEqual(count, 0)
+                self.send(other, submit)
+            return count
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", side_effect=arriving), \
+                mock.patch.object(cli, "step_summary") as summary:
+            self.assertEqual(cli.main(["--lane", "publication", "sweep", "--drain-passes", "3"]), 0)
+            report = summary.call_args.args[1]
+            self.assertEqual(report["dependencyReadinessRechecks"], 1)
+            self.assertEqual(report["dependencyReadyContinuations"], 1)
+            self.assertEqual(report["responsesWritten"], 1)
+        self.assertEqual(visits[0], visits[1])
+        self.assertEqual(len(visits), 2)
+        self.assertEqual(json.loads(ex.store.read(remote.response_path(publish["requestId"])))["status"],
+                         "NOT_FOUND")  # failed prerequisite is not authorization
+
+    def test_deferred_publication_does_not_poll_when_dependency_stays_missing(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        submit = self.request("submit.result", {}, SESSION_A)
+        publish = self.request("publish.prepare", {"submissionRequestIds": [submit["requestId"]]}, SESSION_B)
+        for body in (submit, publish):
+            branch = remote.REQUEST_PREFIX + body["sessionId"]
+            git(self.seed, "checkout", "-b", branch, "main")
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "dependent publication")
+            git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "request_heads", wraps=cli.request_heads) as scans, \
+                mock.patch.object(cli, "step_summary") as summary:
+            self.assertEqual(cli.main(["--lane", "publication", "sweep", "--drain-passes", "3"]), 0)
+            self.assertEqual(scans.call_count, 1)
+            self.assertEqual(summary.call_args.args[1]["dependencyReadinessRechecks"], 1)
+            self.assertEqual(summary.call_args.args[1]["dependencyReadyContinuations"], 0)
+        self.assertFalse(ex.store.exists(remote.response_path(publish["requestId"])))
 
     def test_publication_waits_for_durable_submission_response(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")

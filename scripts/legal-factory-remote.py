@@ -206,7 +206,8 @@ def profiled_answer(ex, raw, name, session, commit, problem, lane):
 
 
 def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, statuses=None,
-                   pending_rows=None, known_pending=None, global_cycles=None, deferred=None):
+                   pending_rows=None, known_pending=None, global_cycles=None, deferred=None,
+                   waiting_responses=None):
     if not branch.startswith(remote.REQUEST_PREFIX):
         raise SystemExit(f"{branch} is not a request branch ({remote.REQUEST_PREFIX}<session>)")
     session = branch[len(remote.REQUEST_PREFIX):]
@@ -253,6 +254,8 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                 print(f"{name[:-5]}: deferred until its pending request dependencies are answered")
                 if deferred is not None:
                     deferred.add(branch)
+                if waiting_responses is not None:
+                    waiting_responses[name[:-5]] = paths - present
                 continue
         response = profiled_answer(ex, raw, name, session, commit, problem, lane)
         if response is None:
@@ -591,6 +594,23 @@ def publication_capacity(configured, jobs, cpus):
     return min(configured, max(1, jobs), max(1, cpus - 1))
 
 
+def newly_ready_dependencies(ex, waiting_responses):
+    """One fresh, batched readiness observation, not an idle polling loop.
+
+    Only previously deferred requests whose entire missing response set is
+    now durable and which have not themselves been answered can reopen a
+    no-progress pass. This does not certify the dependency's success.
+    """
+    if not waiting_responses:
+        return set()
+    own = {rid: remote.response_path(rid) for rid in waiting_responses}
+    paths = set(own.values()).union(*waiting_responses.values())
+    ex.store.refresh()
+    present = ex.store.existing_paths(paths)
+    return {rid for rid, missing in waiting_responses.items()
+            if own[rid] not in present and missing <= present}
+
+
 def cmd_sweep(args):
     """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
     the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
@@ -601,7 +621,6 @@ def cmd_sweep(args):
     started = time.monotonic()
     failed = 0
     expired = 0
-    lease_reaped = False
 
     def reap_leases():
         nonlocal expired, failed
@@ -614,8 +633,10 @@ def cmd_sweep(args):
             print(f"lease expiry not finished: {type(error).__name__}: {error}", file=sys.stderr)
 
     # Reap before fetching the corpus or enumerating requests, which may be
-    # slow or fail. Only the claim-writing lanes may mutate the ledger.
-    if args.lane not in ("read-only", "publication") and not args.lease_only:
+    # slow or fail. The sparse lease-only path holds the same exclusive writer
+    # slot and needs no corpus for expiry, even if heavy work forces fallback.
+    # Only the claim-writing lanes may mutate the ledger.
+    if args.lane not in ("read-only", "publication"):
         reap_leases()
     main_ref = fetch_main(args)
     heads = request_heads(args)
@@ -628,7 +649,8 @@ def cmd_sweep(args):
     tree_reads = inactive_skips = other_lane_skips = visited = 0
     lightweight_promotions = expensive_bypasses = priority_sync_promotions = 0
     scheduling_seconds = inventory_seconds = processing_seconds = 0.0
-    adaptive = args.adaptive and args.lane in ("serialized", "publication")
+    adaptive = args.adaptive and args.lane in ("serialized", "publication", "core")
+    dependency_rechecks = dependency_continuations = 0
     planned_passes, planned_seconds = args.drain_passes, 120
     scheduling_history = []
     peak_workers = 0
@@ -689,9 +711,6 @@ def cmd_sweep(args):
                                   if remote.lane_of(raw) == "serialized"):
                 lease_setup_result(True)
                 return 0
-            if not lease_reaped:
-                reap_leases()
-                lease_reaped = True
         if adaptive:
             count, oldest, unknown = scheduling_backlog(global_rows, args.lane, time.time())
             planned_passes, planned_seconds = adaptive_drain_budget(count, oldest, args.drain_passes)
@@ -706,25 +725,30 @@ def cmd_sweep(args):
         passes += 1
         before = sum(statuses.values())
         deferred = set()
+        waiting_responses = {}
         def visit(worker, sha, branch, rows=None):
             local_statuses = collections.Counter()
             local_deferred = set()
+            local_waiting = {}
             try:
                 process_branch(worker, branch, sha, main_ref, args.lane, answered, local_statuses,
-                               active[branch] if rows is None else rows, known_pending, cycles, local_deferred)
-                return local_statuses, local_deferred, 0, 0
+                               active[branch] if rows is None else rows, known_pending, cycles, local_deferred,
+                               local_waiting)
+                return local_statuses, local_deferred, local_waiting, 0, 0
             except SystemExit as error:
                 print(f"{branch}: skipped: {error}", file=sys.stderr)
-                return local_statuses, local_deferred, 1, 0
+                return local_statuses, local_deferred, local_waiting, 1, 0
             except Exception as error:
                 print(f"{branch}: not finished, retried by the next run: {type(error).__name__}: {error}", file=sys.stderr)
-                return local_statuses, local_deferred, 0, 1
+                return local_statuses, local_deferred, local_waiting, 0, 1
 
         def collect(outcome):
             nonlocal skipped, failed
-            counts, waiting, skip_count, fail_count = outcome
+            counts, waiting, missing, skip_count, fail_count = outcome
             statuses.update(counts)
             deferred.update(waiting)
+            for rid, paths in missing.items():
+                waiting_responses.setdefault(rid, set()).update(paths)
             skipped += skip_count
             failed += fail_count
 
@@ -772,12 +796,14 @@ def cmd_sweep(args):
             else:
                 collect(visit(ex, sha, branch))
         # Honor an explicit merge-queue wake-up before starting the prepare pool.
-        # Only the existing narrow, fenced, dependency-free cohort may overtake;
-        # normal sweeps and mixed or ambiguous queue branches retain their order.
-        if args.lane == "publication" and args.first == remote.REQUEST_PREFIX + "flie-merge-queue":
+        # Adaptive recovery without a trigger also has to unblock the queue when
+        # its wake-up was lost or coalesced. Never overtake an explicit agent
+        # trigger, or promote a mixed, dependent or ambiguous queue cohort.
+        queue_branch = remote.REQUEST_PREFIX + "flie-merge-queue"
+        if args.lane == "publication" and (args.first == queue_branch or (adaptive and not args.first)):
             for item in sequential:
                 sha, branch = item
-                if branch == args.first and independent_queue_syncs(
+                if branch == queue_branch and independent_queue_syncs(
                         branch, active[branch], known_pending, minimum=1):
                     sequential.remove(item)
                     priority_sync_promotions += len(active[branch])
@@ -804,9 +830,19 @@ def cmd_sweep(args):
         for sha, branch in sequential:
             visit_sequential(sha, branch)
         processing_seconds += time.monotonic() - processing_started
-        # A no-work pass exits immediately; no idle polling, and no retry loop on a failing branch.
-        if failed or skipped or sum(statuses.values()) == before:
+        # No retry loop on failure. A pass with no local responses may still
+        # have made progress in another lane: check only actual deferred
+        # dependencies, once, and only if a further pass can be admitted.
+        if failed or skipped:
             break
+        if sum(statuses.values()) == before:
+            if (not waiting_responses or pass_number + 1 >= planned_passes
+                    or time.monotonic() - started >= planned_seconds):
+                break
+            dependency_rechecks += 1
+            if not newly_ready_dependencies(ex, waiting_responses):
+                break
+            dependency_continuations += 1
     diagnostics = {"requestTreeReads": tree_reads, "inactiveBranchSkips": inactive_skips,
                    "otherLaneBranchSkips": other_lane_skips, "branchVisits": visited,
                    "lightweightClaimPromotions": lightweight_promotions,
@@ -814,7 +850,9 @@ def cmd_sweep(args):
                    "expensiveBranchBypasses": expensive_bypasses,
                    "claimSchedulingSeconds": round(scheduling_seconds, 2),
                    "inventorySeconds": round(inventory_seconds, 2),
-                   "processingSeconds": round(processing_seconds, 2)}
+                   "processingSeconds": round(processing_seconds, 2),
+                   "dependencyReadinessRechecks": dependency_rechecks,
+                   "dependencyReadyContinuations": dependency_continuations}
     if adaptive:
         diagnostics.update({"adaptiveScheduling": True, "availableCpus": cpus,
                             "peakPublicationWorkers": peak_workers,
