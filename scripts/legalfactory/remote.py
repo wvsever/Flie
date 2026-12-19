@@ -300,6 +300,7 @@ class Executor:
         self._remediation_reports = improvement.RunReports()
         self._staged_cache = {}
         self._assessment_context = None
+        self._assessment_validation_cache = None
         self._validator = validator
         self.digest_fn = digest_fn or queue.review_module().proposition_digest
         self.tools = tools or Tools(self.root)
@@ -2520,7 +2521,10 @@ def _quality_cache(ex):
 def op_quality_report(ex, request, given):
     p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
     from . import quality, rejection_inventory
-    report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None)
+    if ex._assessment_validation_cache is None:
+        ex._assessment_validation_cache = quality.AssessmentValidationCache()
+    report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None,
+                           assessment_cache=ex._assessment_validation_cache)
     files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
              "quality-baseline.md": quality.markdown(report).encode()}
     return {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},

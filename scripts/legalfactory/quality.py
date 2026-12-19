@@ -722,7 +722,73 @@ def require_adversarial_sidecars(result, assessments):
         raise ValueError("targeted review requires exactly one eight-dimensional assessment per reviewed item")
 
 
-def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
+class AssessmentValidationCache:
+    """Process-local positive receipts. Never deserialize receipts from branches or disk.
+
+    Only the diagnostic projection may reuse these; submission and required CI
+    continue to call validate_assessment directly. A changed input is a miss.
+    Temporal validity is always recomputed, even for an equivalent receipt.
+    """
+    LIMIT = 20000
+
+    def __init__(self):
+        self.passes = {}
+
+    def remember(self, ident, key):
+        if len(self.passes) >= self.LIMIT and ident not in self.passes:
+            self.passes.pop(next(iter(self.passes)))
+        self.passes[ident] = key
+
+
+class AssessmentValidationInputs:
+    """Exact inputs of the structural validator, scoped to one projection.
+
+    Registry and passage map fingerprints conservatively cover the entire index.
+    Result references and reviewer-writer membership are bound individually so
+    unrelated new reviews do not invalidate otherwise equivalent receipts.
+    """
+
+    def __init__(self, schema, domains, raw, digests, registry, indexed, policies, passages, incoming):
+        self.raw, self.digests, self.indexed, self.incoming = raw, digests, indexed, incoming
+        self.contract = queue.sha([schema, domains, policies, registry, passages])
+        self.records, self.results = {}, {}
+
+    def record(self, pid):
+        if pid not in self.records:
+            self.records[pid] = queue.sha(self.raw[pid]) if pid in self.raw else None
+        return [self.digests.get(pid), self.records[pid]]
+
+    def result(self, ref):
+        if ref not in self.results:
+            self.results[ref] = queue.sha(self.indexed[ref])
+        return self.results[ref]
+
+    def key(self, a, writers):
+        try:
+            pid = a["propositionId"]
+            ref = a["resultReference"]
+            result = self.indexed[ref]
+            item, = [i for i in result["items"] if i["propositionId"] == pid
+                     and i["inputSha256"] == a["propositionDigest"]]
+            canonical = a["dimensions"].get("uniqueness", {}).get("canonicalId")
+            expected = dependencies(self.raw, self.digests, pid,
+                                    ([canonical] if canonical else []) + list(item.get("dependencyDigests", {})),
+                                    incoming=self.incoming)
+            if writers is None or any(v is None for v in expected.values()):
+                return None
+            references = {ref}
+            for link in a.get("findingResolutions", []):
+                references.update((link["originResultReference"], link["improvementResultReference"]))
+            references.update(link["resultReference"] for link in a.get("sourceRechecks", []))
+            return queue.sha({"assessment": assessment_id(a), "contract": self.contract,
+                              "records": {i: self.record(i) for i in sorted({pid, *expected})},
+                              "dependencies": expected, "results": {r: self.result(r) for r in sorted(references)},
+                              "writers": sorted(writers)})
+        except (ValueError, KeyError, TypeError, AttributeError, protocol.ProtocolError):
+            return None
+
+
+def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessment_cache=None):
     root = pathlib.Path(root)
     day(as_of)
     schema, domains = load_contract(root)
@@ -772,6 +838,10 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
     interval_cache = {}  # One compilation per proposition per immutable corpus snapshot.
     incoming = dependency_incoming(raw) if paths else None
     writers_index = protocol.writer_index(indexed.values()) if paths else None
+    assessment_inputs = (AssessmentValidationInputs(schema, domains, raw, digests, source_registry,
+                                                   indexed, policies, passages, incoming)
+                         if assessment_cache is not None and paths else None)
+    assessment_work = {"assessmentValidationReused": 0, "assessmentValidationExecuted": 0}
     for path in paths:
         try:
             a = json.loads(path.read_bytes())
@@ -780,14 +850,34 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
             digest = a.get("propositionDigest") if isinstance(a, dict) else None
             writers = (protocol.indexed_writers(writers_index, pid, digest)
                        if isinstance(pid, str) and isinstance(digest, str) else None)
-            reasons = validate_assessment(a, schema, domains, raw, digests, source_registry, indexed, policies,
-                                          passages, writers=writers, incoming=incoming)
-            temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
-                                         interval_cache, snapshot_passages)
+            key = assessment_inputs.key(a, writers) if assessment_inputs is not None else None
+            temporal = None
+            reused = False
+            if key is not None and assessment_cache.passes.get(path.stem) == key:
+                temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
+                                             interval_cache, snapshot_passages)
+                reused = temporal["status"] == "VALID" and not temporal["reasons"]
+            if reused:
+                assessment_work["assessmentValidationReused"] += 1
+                reasons = []
+            else:
+                assessment_work["assessmentValidationExecuted"] += 1
+                reasons = validate_assessment(a, schema, domains, raw, digests, source_registry, indexed, policies,
+                                              passages, writers=writers, incoming=incoming)
+                if temporal is None:
+                    temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
+                                                 interval_cache, snapshot_passages)
+                if key is not None:
+                    if not reasons and temporal["status"] == "VALID" and not temporal["reasons"]:
+                        assessment_cache.remember(path.stem, key)
+                    else:
+                        assessment_cache.passes.pop(path.stem, None)
             reasons = sorted(set(reasons) | set(temporal["reasons"]))
             by_pid[a["propositionId"]].append({"id":path.stem, "assessment":a, "staleReasons":reasons,
                                               "temporalValidity":temporal})
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as e:
+            if assessment_cache is not None:
+                assessment_cache.passes.pop(path.stem, None)
             invalid.append({"file":path.name, "error":str(e)})
     # Catch direct publication that omits the sidecars, as well as remote staging omissions.
     for reference, result in indexed.items():
@@ -867,6 +957,7 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                "dimensions":{k:dict(collections.Counter(r["dimensions"][k] for r in rows)) for k in DIMENSIONS},
                "productRelevance":{d:dict(collections.Counter(r["productRelevance"][d] for r in rows)) for d in domains},
                "reviewStatus":dict(collections.Counter(r["reviewStatus"] for r in rows))}
+    summary.update(assessment_work)
     summary["publishedTemporalAttestations"] = len(temporal_report["entries"]) + len(temporal_report["invalid"])
     summary["structurallyValidTemporalAttestations"] = len(temporal_report["entries"])
     summary["invalidTemporalAttestations"] = len(temporal_report["invalid"])
