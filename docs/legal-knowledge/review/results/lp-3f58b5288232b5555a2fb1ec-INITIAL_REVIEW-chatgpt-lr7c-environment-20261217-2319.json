@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3f58b5288232b5555a2fb1ec",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-environment-20261217-2319"
+  },
+  "baseCommit": "c5226be124e2d313d41eae77212cab8979682891",
+  "startedAt": "2026-12-19T09:19:21Z",
+  "completedAt": "2026-12-19T09:42:32Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    }
+  ],
+  "assigned": [
+    "lk-7636de61-099b-4f52-96fb-3b1e24fe21b0",
+    "lk-873c04e0-309e-46eb-b0a1-36c541135238",
+    "lk-ca1577ba-0308-4d5c-8674-02d506ae263e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7636de61-099b-4f52-96fb-3b1e24fe21b0",
+      "inputSha256": "1c9ca9f264bb523a795d469525b9435e5754665e706a92f7f07ca62c44c4eee9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 5.2.16.2 separately imposes individual demonstrable information, retention of evidence for at least five years, and prohibitions on misinformation or encouraging incorrect disposal. These are independently testable duties and should be split with actor and trigger preserved.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 5.2.16.1 excludes collection, trading and brokering of qualifying private household-like construction waste via municipal channels with all four conditions satisfied, and excludes waste subject to a different management route under other law or competent-authority order. The incorporated Article 4.3.2(5) exception requires all cumulative conditions including a qualifying active site and dry nonhazardous fractions, with alternative space at most 40 square metres, total volume strictly below 40 cubic metres, or motivated safety-coordinator statement. The 2027 list adds glass wool, rock wool and bituminous roofing or sealing material; its effect is prospective, not a December 2026 duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-129b68193179cc210cde146f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ae0901ea2ed391ada0963e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02cf5a0514e5295d6c906d16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34cef835fc8f57119ac4066a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d71eaf0e6fc2536612fa8da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e2de0c4f4ada9c52ea3ef6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae7f9c6ec1bad7edd3393630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-171eac31bf5a12470a1c798d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a75c8e164a124d9a0140ff2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e7e1a3efaa1d73af59f0fbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic publication and amendment-chain verification; exhaustive applicable implementing and linked legal provisions and semantic uniqueness not established."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1c9ca9f264bb523a795d469525b9435e5754665e706a92f7f07ca62c44c4eee9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Potential LR7-D split and scope correction; relevant to construction waste administration and conditionally to operators acting in collection or processing roles. Not a blanket contractor duty. No remediation or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-873c04e0-309e-46eb-b0a1-36c541135238",
+      "inputSha256": "9dd3991d492d2520b7b997445b8d4ebdd363036bb32d3e85606756f78c9d8884",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The less-than-100-tonne restriction concerns rubble obtained from selective works performed by private persons without company or contractor involvement; it does not expressly identify the private person as the exclusive subsequent user of that rubble. Article 2.2.3 is empty in its version from 27 August 2021, so the still-printed derogation cannot establish a live exemption from other raw-material conditions. Article 5.3.3.1 retains construction-material conditions. Preserve the strict less-than boundary and origin trigger and verify the historical cross-reference and current applicable raw-material regime.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51e8e7a33a2704ef807559d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-954b0eb453424996242df635",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1db50ba7883f675d626fc35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3be10d6cb087cf87e7b1fed6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic publication and amendment-chain verification; exhaustive applicable implementing and linked legal provisions and semantic uniqueness not established."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9dd3991d492d2520b7b997445b8d4ebdd363036bb32d3e85606756f78c9d8884",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Potential LR7-D context and actor correction; preserve as narrowly scoped private-origin rule, not a professional rubble exemption. No retrieval promotion. No remediation or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-ca1577ba-0308-4d5c-8674-02d506ae263e",
+      "inputSha256": "dc04ab70b803d7d74d58b36217791b23312d8b8c04ee6b117e8f46cc17b96059",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 5.3.8.2 combines a priority hierarchy of management options, best available techniques and hazardous-property consideration, communication to the public-domain manager, and a 36-month limit specifically for removal under options 3 and 5 unless the public-domain manager requests an extension. These are distinct compliance checks. Article 5.3.8.3 additionally requires inventory under the KLIP decree and continuing manager responsibility for option 4 (left in place); leaving a cable in place does not end responsibility. Exclusions in Article 5.3.8.1 and other applicable legal duties must remain attached to each relevant successor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a48d98cd438f1abcfb22ec30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36282197b9cda7561fcdf662",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45f7203ee3d5593e383bc1b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic publication and amendment-chain verification; exhaustive applicable implementing and linked legal provisions and semantic uniqueness not established."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "dc04ab70b803d7d74d58b36217791b23312d8b8c04ee6b117e8f46cc17b96059",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Potential LR7-D split with explicit Article 5.3.8.3 dependency; direct relevance for utility managers, conditional for construction and maintenance firms in that role, contextual for contracted excavation. No remediation or retrieval promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.7,
+      "detail": "run by the remote factory executor at c5226be124e2d313d41eae77212cab8979682891"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run by the remote factory executor at c5226be124e2d313d41eae77212cab8979682891"
+    }
+  ],
+  "notes": "Independent LR7-C review, original bundle digest reconciled against fresh exclusive reviewer claim. Authoritative archived VLAREMA and official Codex consolidated text https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1021756 and OVAM guidance https://ovam.vlaanderen.be/bouw-en-sloopafval-voor-professionelen considered. Non-blind conservative attestation due to history reconciliation. No approval."
+}
