@@ -894,9 +894,12 @@ class QualityTests(unittest.TestCase):
             cold = q.build(root, DATE, assessment_cache=cache)
             warm = q.build(root, DATE, assessment_cache=cache)
             self.assertEqual(cold["summary"]["assessmentValidationExecuted"], 1)
+            self.assertEqual(cold["summary"]["assessmentValidationKeyAttempts"], 1)
+            self.assertEqual(warm["summary"]["assessmentValidationKeyAttempts"], 1)
             self.assertEqual(warm["summary"]["assessmentValidationReused"], 1)
             self.assertEqual(warm["summary"]["assessmentValidationExecuted"], 0)
-            for name in ("assessmentValidationExecuted", "assessmentValidationReused"):
+            for name in ("assessmentValidationExecuted", "assessmentValidationReused",
+                         "assessmentValidationKeyAttempts", "assessmentValidationKeySkipped"):
                 cold["summary"].pop(name)
                 warm["summary"].pop(name)
             self.assertEqual(cold, warm)
@@ -904,6 +907,15 @@ class QualityTests(unittest.TestCase):
             self.assertEqual(future["summary"]["assessmentValidationReused"], 0)
             self.assertEqual(future["summary"]["assessmentValidationExecuted"], 1)
             self.assertEqual(future["summary"]["currentlyValidAssessments"], 0)
+            self.assertEqual(cache.passes, {})  # a failed temporal gate removes the receipt
+            from unittest import mock
+            with mock.patch.object(q.AssessmentValidationInputs, "key",
+                                   side_effect=AssertionError("cold stale record must not compute receipt key")):
+                stale = q.build(root, "2026-12-14", assessment_cache=cache)
+                self.assertEqual(stale["summary"]["assessmentValidationExecuted"], 1)
+                self.assertEqual(stale["summary"]["assessmentValidationKeyAttempts"], 0)
+                self.assertEqual(stale["summary"]["assessmentValidationKeySkipped"], 1)
+                self.assertEqual(stale["summary"]["currentlyValidAssessments"], 0)
             q.build(root, DATE, assessment_cache=cache)  # prime again before changing a dependency
             self.assertEqual(before,{p:p.read_bytes() for p in root.rglob("*.json")})
             self.raw[DEP]["title"]="changed"
@@ -911,6 +923,13 @@ class QualityTests(unittest.TestCase):
             changed=q.build(root,DATE,assessment_cache=cache)
             self.assertEqual(changed["summary"]["assessmentValidationReused"],0)
             self.assertEqual(changed["summary"]["staleAssessments"],1)
+            self.assertEqual(cache.passes, {})
+            with mock.patch.object(q.AssessmentValidationInputs, "key",
+                                   side_effect=AssertionError("cold structurally stale record must not compute receipt key")):
+                stale = q.build(root, DATE, assessment_cache=cache)
+                self.assertEqual(stale["summary"]["assessmentValidationKeySkipped"], 1)
+                self.assertEqual(stale["summary"]["assessmentValidationKeyAttempts"], 0)
+                self.assertEqual(stale["summary"]["staleAssessments"], 1)
             row=next(r for r in changed["records"] if r["propositionId"]==PID)
             self.assertEqual(row["dimensions"]["correctness"],"UNVERIFIED")
             path.rename(path.with_name("bad.json"))
