@@ -370,6 +370,75 @@ class ReadFailureIsolationTest(Fixture):
             self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
 
 
+class PublicationCheckpointTest(unittest.TestCase):
+    def test_reconciles_checkpoints_without_mutating_the_store(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        ids = [f"fr-{uuid.uuid4()}" for _ in range(10)]
+        staged, prepared, merged, broken, orphan, s1, s2, s3, missing, s4 = ids
+        sha = "a" * 40
+        receipts = {}
+        for rid, submission in ((prepared, s1), (merged, s2), (broken, s3), (orphan, s4)):
+            receipts[remote.response_path(rid)] = json.dumps({
+                "requestId": rid, "operation": "publish.prepare", "status": "OK",
+                "result": {"branch": remote.PUBLISH_PREFIX + rid, "commit": sha,
+                           "submissionRequestIds": [submission]}}).encode()
+        receipts.update({f"publications/{s1}": prepared.encode(),
+                         f"publications/{s2}": merged.encode(),
+                         f"publications/{s3}": broken.encode(),
+                         f"publications/{s4}": orphan.encode()})
+        store = mock.Mock()
+        store.tip = sha
+        store.names.side_effect = lambda name: (
+            {staged, s1, s2, s4} if name == "submissions" else {s1, s2, s3, s4})
+        store.read.side_effect = receipts.get
+        pulls = [{"number": 12, "state": "closed", "merged_at": "2026-12-19T14:00:00Z",
+                  "head": {"ref": remote.PUBLISH_PREFIX + merged, "sha": sha,
+                           "repo": {"full_name": "example/flie"}}}]
+        heads = {prepared: sha, broken: sha, missing: sha}
+        result = health.reconcile(store, heads, pulls, True, "example/flie")
+        states = {row["publicationRequestId"]: row["state"] for row in result["publications"]}
+        self.assertEqual(states, {prepared: "PREPARED_WITHOUT_PR", merged: "MERGED_PR_RECORDED",
+                                  broken: "SUBMISSION_CHECKPOINT_MISMATCH",
+                                  missing: "PREPARE_RECEIPT_MISSING_OR_INVALID",
+                                  orphan: "PREPARED_BRANCH_MISSING"})
+        self.assertEqual(result["stagedWithoutMarkerCount"], 1)
+        self.assertEqual(result["stagedWithoutMarkerSample"], [staged])
+        self.assertEqual(result["markerWithoutSubmissionCount"], 1)
+        self.assertTrue(result["markerOwnerSampleComplete"])
+        incomplete = health.reconcile(store, heads, [], False, "example/flie", marker_limit=0)
+        self.assertFalse(incomplete["markerOwnerSampleComplete"])
+        self.assertEqual({row["publicationRequestId"]: row["state"] for row in incomplete["publications"]}[prepared],
+                         "PR_INVENTORY_INCOMPLETE")
+        self.assertTrue(all(call[0] in ("names", "read") for call in store.method_calls))
+
+    def test_open_pr_head_mismatch_is_not_successful_reconciliation(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        rid, submission = [f"fr-{uuid.uuid4()}" for _ in range(2)]
+        sha = "a" * 40
+        store = mock.Mock()
+        store.tip = sha
+        store.names.return_value = {submission}
+        store.read.side_effect = {
+            f"publications/{submission}": rid.encode(),
+            remote.response_path(rid): json.dumps({
+                "requestId": rid, "operation": "publish.prepare", "status": "OK",
+                "result": {"branch": remote.PUBLISH_PREFIX + rid, "commit": sha,
+                           "submissionRequestIds": [submission]}}).encode()}.get
+        pull = {"number": 42, "state": "open", "head": {
+            "ref": remote.PUBLISH_PREFIX + rid, "sha": "b" * 40, "repo": {"full_name": "example/flie"}}}
+        report = health.reconcile(store, {rid: sha}, [pull], True, "example/flie")
+        self.assertEqual(report["publications"][0]["state"], "OPEN_PR_HEAD_MISMATCH")
+        pull["head"]["sha"] = sha
+        report = health.reconcile(store, {rid: sha}, [pull], True, "example/flie")
+        self.assertEqual(report["publications"][0]["state"], "OPEN_PR_AT_OBSERVED_HEAD")
+
+
 class ClaimSchedulingTest(Fixture):
     def schedule(self, ex, rows_by_session):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
