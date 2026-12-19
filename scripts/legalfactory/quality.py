@@ -830,7 +830,11 @@ def declared_result_blockers(result, raw, digests, registry, passages):
                 blockers.append({"code": "PASSAGE_MISSING", "propositionId": pid, "passageId": passage_id})
                 continue
             current = registry.get(sid, {}).get("sha256")
-            hashes = evidence_sources[sid] | snapshots[sid]
+            # A reviewer may explicitly read a newer source to document a
+            # stale proposition. The result's asserted current snapshot then
+            # binds that read; the assessment remains subject to stricter
+            # proposition/dependency freshness checks.
+            hashes = snapshots[sid] or evidence_sources[sid]
             if not current or hashes != {current}:
                 code = ("SOURCE_NOT_REGISTERED" if not current else
                         "SOURCE_SNAPSHOT_MISSING" if not hashes else "SOURCE_DIGEST_CHANGED_OR_MISSING")
