@@ -43509,8 +43509,17 @@
    "attempt": 1,
    "baseCommit": "69dffb9bbc8639afccfd07d410e591b47c1ca407",
    "claimedAt": "2026-12-19T19:19:14Z",
-   "completion": null,
-   "expiresAt": "2026-12-19T23:19:14Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-7016b71a-2f4a-42a2-af92-000000000111",
+     "lk-7016b71a-2f4a-42a2-af92-000000000112",
+     "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+     "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+     "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3"
+    ]
+   },
+   "expiresAt": null,
    "fence": 553,
    "heartbeatAt": "2026-12-19T19:19:14Z",
    "history": [
@@ -43523,6 +43532,36 @@
      "requestDigest": "508b9c6e58d016e86babef3f961a81bca8641ca23318ae0187789ece2765779f",
      "requestId": "fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b913",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "gpt-temporal-p2-20261219-b",
+     "at": "2026-12-19T22:03:21Z",
+     "baseCommit": "69dffb9bbc8639afccfd07d410e591b47c1ca407",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "2ae2c0a1826e6eaedf5abf09ea1f0a769c562ce26d3f6bab3c3fa0dd0ea9c88c",
+     "requestId": "fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b917",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "gpt-temporal-p2-20261219-b",
+     "at": "2026-12-19T22:03:21Z",
+     "baseCommit": "69dffb9bbc8639afccfd07d410e591b47c1ca407",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "2ae2c0a1826e6eaedf5abf09ea1f0a769c562ce26d3f6bab3c3fa0dd0ea9c88c",
+     "requestId": "fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b917",
+     "to": "READY"
+    },
+    {
+     "actor": "gpt-temporal-p2-20261219-b",
+     "at": "2026-12-19T22:03:21Z",
+     "baseCommit": "69dffb9bbc8639afccfd07d410e591b47c1ca407",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "2ae2c0a1826e6eaedf5abf09ea1f0a769c562ce26d3f6bab3c3fa0dd0ea9c88c",
+     "requestId": "fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b917",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -43550,7 +43589,7 @@
    "packageId": "lp-3e7e3df4701dca5fbb4d4a59",
    "role": "REVIEWER",
    "session": "gpt-temporal-p2-20261219-b",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -44081,5 +44120,5 @@
  },
  "fence": 563,
  "ledgerVersion": "1.0.0",
- "revision": 803
+ "revision": 804
 }
