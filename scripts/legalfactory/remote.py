@@ -1347,12 +1347,24 @@ def op_validate_results(ex, request, given):
     entries, errors = results_mod.load_results(ex.root / queue.RESULTS)
     problems = [f"{e['file']}: {e['error']}" for e in errors] + results_mod.reconcile(entries)["errors"]
     stale = []
+    blockers = []
     if "packageId" in p:
         rec = results_mod.reconcile(entries, ex.find_package(request, p))
         problems += [e for e in rec["errors"] if e not in problems]
         stale = rec["stale"]
+        selected = [(name, result) for name, result in entries if result["packageId"] == p["packageId"]
+                    and (result["protocolVersion"] != "1.0.0" or result.get("sourceSnapshot"))]
+        if selected:
+            from . import quality
+            snap = ex.snapshot(False)
+            digests = {pid: row["digest"] for pid, row in snap["records"].items()}
+            passages = quality.index_passages(ex.root)
+            for name, result in selected:
+                blockers.extend({"resultFile": name, **detail} for detail in
+                                quality.declared_result_blockers(result, snap["raw"], digests, snap["sources"], passages))
     return {"validFiles": len(entries), "invalidFiles": len(errors), "problems": problems[:500], "stale": stale[:500],
-            "ok": not problems}, {}
+            "ok": not problems, "bindingBlockers": blockers[:500], "bindingBlockerCount": len(blockers),
+            "bindingCheckScope": "package" if "packageId" in p else "not-requested"}, {}
 
 
 def op_validate_graph(ex, request, given):
