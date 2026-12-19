@@ -28,7 +28,7 @@ import time
 import uuid
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from legalfactory import claims, remote  # noqa: E402
+from legalfactory import claims, remote, scheduling  # noqa: E402
 from legalfactory.remotestore import Store, git_env  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -240,6 +240,8 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                if pending_rows is None else pending_rows)
     pending, cycles = dependency_order(pending)
     cycles |= global_cycles or set()
+    if lane == "read-only" and not cycles:
+        pending = scheduling.prioritize_pinned_reads(pending, request_dependencies)
     rows_by_id = {path.rsplit("/", 1)[1][:-5]: raw for _, path, raw in pending}
     pending_ids = set(rows_by_id) | (known_pending or set())
     # Pull in only explicit local read prerequisites for the claim writer, not unrelated expensive reads.
@@ -253,6 +255,7 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                     frontier.append(dep)
     problem = branch_problem(commit, main_ref) if pending else None
     count = 0
+    isolated_failures = 0
     for _, path, raw in pending:
         name = path.rsplit("/", 1)[1]
         kind = remote.lane_of(raw)
@@ -280,7 +283,23 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                 if waiting_responses is not None:
                     waiting_responses[name[:-5]] = paths - present
                 continue
-        response = profiled_answer(ex, raw, name, session, commit, problem, lane)
+        try:
+            response = profiled_answer(ex, raw, name, session, commit, problem, lane)
+        except (claims.LedgerError, OSError, subprocess.SubprocessError):
+            # Only the dedicated read lane may continue after an uncertain
+            # attempt. Mutations and their local prerequisites retain their
+            # original ordering. Cyclic inventories are not independent.
+            if lane != "read-only" or kind != "read-only" or cycles:
+                raise
+            isolated_failures += 1
+            print(f"{name[:-5]}: interrupted read; original ID retained for recovery", file=sys.stderr)
+            # A broad outage must not cause an unbounded series of failed
+            # attempts. Re-establish the durable response view before any
+            # further admission, including checks of explicit dependencies.
+            if isolated_failures >= 3:
+                raise
+            ex.store.refresh()
+            continue
         if response is None:
             continue
         count += 1
@@ -289,6 +308,11 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
         print(f"{response['requestId']} {response['operation']} -> {response['status']}"
               + (f" ({response['errors'][0]['code']})" if response["errors"] else ""))
     print(f"{branch}: {count} request(s) answered" + (f" in the {lane} lane" if lane != "all" else ""))
+    if isolated_failures:
+        # Keep the workflow visibly failed and stop warm draining. The
+        # next scheduled sweep observes immutable successful responses and
+        # resumes only the original unanswered IDs.
+        raise claims.LedgerError(f"{isolated_failures} interrupted read request(s); recovery required")
     return count
 
 
@@ -699,6 +723,8 @@ def cmd_sweep(args):
     dependency_rechecks = dependency_continuations = 0
     planned_passes, planned_seconds = args.drain_passes, 120
     scheduling_history = []
+    publication_admissions = []
+    publication_history = {}
     peak_workers = 0
     cpus = available_cpus() if adaptive else None
     def worker_count(jobs):
@@ -858,13 +884,27 @@ def cmd_sweep(args):
         if parallel:
             # Each worker has its own response store and pinned publication worktree.
             # Atomic branch+response commits arbitrate overlapping submission sets.
-            with concurrent.futures.ThreadPoolExecutor(max_workers=worker_count(len(parallel))) as pool:
-                def prepare_branch(item):
-                    sha, branch = item
-                    return visit(executor(args), sha, branch)
-                futures = [pool.submit(prepare_branch, item) for item in parallel]
-                for future in futures:
-                    collect(future.result())
+            def prepare_branch(item):
+                sha, branch = item
+                return visit(executor(args), sha, branch)
+            workers = worker_count(len(parallel))
+            if adaptive:
+                workloads = [scheduling.classify(
+                    [row for row in active[branch] if remote.lane_of(row[2]) == "publication"],
+                    request_dependencies) for _, branch in parallel]
+                ids = [path.rsplit("/", 1)[1][:-5] for _, path, _ in global_rows]
+                # Dependency and duplicate-ID ambiguity is an ordering barrier.
+                reorder = len(ids) == len(set(ids)) and not any(
+                    request_dependencies(raw) & known_pending for _, _, raw in global_rows)
+                preferred = next((i for i, (_, branch) in enumerate(parallel) if branch == args.first), None)
+                publication_admissions.append(scheduling.run_publications(
+                    parallel, workloads, workers, prepare_branch, collect, reorder=reorder,
+                    preferred=preferred, history=publication_history))
+            else:
+                with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                    futures = [pool.submit(prepare_branch, item) for item in parallel]
+                    for future in futures:
+                        collect(future.result())
             ex.store.refresh()
         if args.lane == "serialized":
             scheduling_started = time.monotonic()
@@ -902,7 +942,8 @@ def cmd_sweep(args):
     if adaptive:
         diagnostics.update({"adaptiveScheduling": True, "availableCpus": cpus,
                             "peakPublicationWorkers": peak_workers,
-                            "backlogAdmission": scheduling_history})
+                            "backlogAdmission": scheduling_history,
+                            "publicationAdmission": publication_admissions})
     print("Factory sweep diagnostics: " + json.dumps(diagnostics, sort_keys=True))
     if args.lane in ("read-only", "publication"):
         print(f"{len(heads)} request branch(es) swept in the {args.lane} lane")
