@@ -1761,6 +1761,11 @@ class AssessmentTest(Fixture):
         wrong = self.send(ex, self.request("submit.result", {"fence": fence, "result": review, "assessments": [
             dict(good, resultSha256="0" * 64)]}, SESSION_B), SESSION_B)
         self.assertEqual(wrong["errors"][0]["code"], "ASSESSMENT_INVALID")
+        good["lifecycleStage"] = "CLASSIFICATION"
+        mixed = self.send(ex, self.request("submit.result", {"fence": fence, "result": review, "assessments": [
+            good, dict(good, lifecycleStage="REASSESSMENT")]}, SESSION_B), SESSION_B)
+        self.assertEqual(mixed["status"], "INVALID", mixed["errors"])
+        self.assertEqual(mixed["errors"][0]["code"], "ASSESSMENT_INVALID")
         submitted = self.send(ex, self.request("submit.result", {"fence": fence, "result": review,
                                                                  "assessments": [good]}, SESSION_B), SESSION_B)
         self.assertEqual(submitted["status"], "OK", submitted["errors"])
