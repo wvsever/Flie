@@ -1880,6 +1880,7 @@ def op_submit_result(ex, request, given):
     files[f"/submissions/{request['requestId']}/result.json"] = data  # staged in the response's write-once commit
     files[f"/staged-names/{name}"] = request["requestId"].encode()  # a concurrent duplicate collides here
     return {"resultFile": name, "phase": phase, "packageId": result["packageId"],
+            "fence": p["fence"], "reviewerSession": request["sessionId"] if role == "REVIEWER" else None,
             "corrections": sorted(p.get("propositions") or {}),
             "assessments": sorted(pathlib.PurePosixPath(f).stem for f in files if "/assessments/" in f),
             "staged": sorted(f[1:] for f in files),
@@ -2336,6 +2337,125 @@ def verified_reconciliation_publication(ex, path, record):
                     and json.loads(accepted_reconciliation(ex, rid, ident)) == record)
     except (Refusal, ValueError, KeyError, TypeError, AttributeError):
         return False
+
+
+# ---- controlled evidence binding repair (no historical assessment reuse) -------------------------------------------
+
+REPAIR_ASSESSMENT = pattern(re.compile(r"qa-[a-f0-9]{64}\Z"), "quality assessment ID")
+REPAIR_REQUEST = pattern(REQUEST_ID, "Factory request ID")
+
+
+def repair_inputs(ex, ids):
+    from . import evidence_binding_repair as repair
+    try:
+        return repair.load_inputs_many(ex.root, ids, snap=ex.snapshot(False))
+    except (ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
+        raise Refusal("INVALID", "REPAIR_INPUT_INVALID", str(error)[:1500]) from None
+
+
+def op_repair_prepare(ex, request, given):
+    """Read-only diagnostic proposals; a candidate is never an approval."""
+    from . import evidence_binding_repair as repair
+    p = params(given, required={"assessmentIds": TEMPORAL_ASSESSMENT_IDS})
+    proposals, rows = {}, []
+    for ident, inputs in repair_inputs(ex, p["assessmentIds"]).items():
+        try:
+            proposal = repair.prepare(*inputs)
+        except (ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
+            rows.append({"assessmentId": ident, "status": "INVALID_ASSESSMENT", "message": str(error)[:1500]})
+            continue
+        proposals[ident] = proposal
+        status = ("REASSESSMENT_REQUIRED" if proposal["evidenceBlockers"] else
+                  "TECHNICAL_CANDIDATE" if proposal["technicalDefects"] else "NO_REPAIR_NEEDED")
+        rows.append({"assessmentId": ident, "propositionId": proposal["propositionId"],
+                     "proposalId": repair.proposal_id(proposal), "status": status,
+                     "technicalDefects": proposal["technicalDefects"], "evidenceBlockers": proposal["evidenceBlockers"]})
+    return ({"baseCommit": ex.head(), "items": rows, "semanticApproval": False},
+            {"repair-proposals.json": dumps(proposals)})
+
+
+def repair_bound_file(ex, response, path):
+    """Read only bytes authenticated by a successful immutable response."""
+    raw = ex.store.read(path)
+    matches = [f for f in response.get("files", []) if f.get("path") == path]
+    if (raw is None or len(matches) != 1 or matches[0].get("sha256") != sha256(raw)
+            or matches[0].get("bytes") != len(raw)):
+        raise Refusal("CONFLICT", "REPAIR_ARTIFACT_NOT_BOUND", path)
+    return raw
+
+
+def accepted_repair_review(ex, request, rid):
+    """Require a modern, fenced review accepted by the executor and published in pinned main."""
+    response = ex.stored_response(rid)
+    def refuse(message):
+        return Refusal("CONFLICT", "REPAIR_REVIEW_NOT_PUBLISHED", message)
+    if not response or response.get("requestId") != rid or response.get("operation") != "submit.result" or response.get("status") != "OK":
+        raise refuse("no successful review submission")
+    meta = response.get("result", {})
+    name, fence = meta.get("resultFile"), meta.get("fence")
+    if (not isinstance(name, str) or not RESULT_FILE.fullmatch(name)
+            or meta.get("phase") not in REVIEW_PHASES or type(fence) is not int or fence < 1
+            or response.get("sessionId") != request["sessionId"] or meta.get("reviewerSession") != request["sessionId"]):
+        raise refuse("review submission lacks the independent reviewer's explicit accepted fence")
+    if ex.store.read(f"staged-names/{name}") != rid.encode():
+        raise refuse("missing or mismatched immutable result marker")
+    blob = repair_bound_file(ex, response, f"submissions/{rid}/result.json")
+    result = json.loads(blob)
+    actor = result.get("actor", {})
+    if (result.get("phase") != meta["phase"] or result.get("packageId") != meta.get("packageId")
+            or actor.get("role") != "REVIEWER" or actor.get("sessionId") != request["sessionId"]
+            or result.get("protocolVersion") != protocol.CURRENT_PROTOCOL_VERSION):
+        raise refuse("staged result identity or protocol mismatch")
+    publication = ex.store.read(f"publications/{rid}")
+    pubid = publication.decode() if publication else ""
+    if not REQUEST_ID.fullmatch(pubid):
+        raise refuse("review is staged but has no accepted publication")
+    published = ex.stored_response(pubid)
+    if (not published or published.get("requestId") != pubid
+            or published.get("operation") != "publish.prepare" or published.get("status") != "OK"):
+        raise refuse("missing successful publication response")
+    pub = published.get("result", {})
+    reference = f"{queue.RESULTS}/{name}"
+    checks = pub.get("checks", [])
+    if (rid not in pub.get("submissionRequestIds", []) or reference not in pub.get("changedFiles", [])
+            or not checks or any(c.get("exitCode") != 0 for c in checks + pub.get("steps", []))):
+        raise refuse("publication lacks exact submission, file or successful checks")
+    path = ex.root / reference
+    if path.is_symlink() or not path.is_file() or json.loads(path.read_bytes()) != result:
+        raise refuse("exact published review is not present in the pinned main tree")
+    return reference, result, {"submissionRequestId": rid, "publicationRequestId": pubid, "fence": fence,
+                               "reviewerSession": request["sessionId"], "verificationCommit": ex.head()}
+
+
+def op_repair_verify(ex, request, given):
+    """Revalidate a stored proposal and publish a receipt in the immutable response store."""
+    from . import evidence_binding_repair as repair
+    p = params(given, required={"proposalRequestId": REPAIR_REQUEST, "assessmentId": REPAIR_ASSESSMENT,
+                               "verificationSubmissionId": REPAIR_REQUEST})
+    rid, ident = p["proposalRequestId"], p["assessmentId"]
+    response = ex.stored_response(rid)
+    if (not response or response.get("requestId") != rid or response.get("operation") != "repair.prepare"
+            or response.get("status") != "OK"):
+        raise Refusal("NOT_FOUND", "REPAIR_PROPOSAL_NOT_FOUND", rid)
+    proposals = json.loads(repair_bound_file(ex, response, response_file(rid, "repair-proposals.json")))
+    proposal = proposals.get(ident)
+    if not proposal:
+        raise Refusal("NOT_FOUND", "REPAIR_PROPOSAL_NOT_FOUND", ident)
+    reference, result, binding = accepted_repair_review(ex, request, p["verificationSubmissionId"])
+    inputs = repair_inputs(ex, [ident])[ident]
+    try:
+        # The main-tree result must be the same object indexed by the repair validator.
+        repair.require(inputs[1].get(reference) == result, "verification result is not indexed in main")
+        item = repair.review_item(result, proposal["propositionId"], proposal["propositionDigest"])
+        attestation = item.get("attestation", {})
+        repair.require(attestation.get("evidenceRead") is True and attestation.get("contextRead") is True,
+                       "repair reviewer must explicitly attest reading evidence and context")
+        receipt = repair.verify(proposal, *inputs, reference)
+    except (ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
+        raise Refusal("STALE", "REPAIR_EQUIVALENCE_NOT_VERIFIED", str(error)[:1500]) from None
+    return {"repairId": receipt["repairId"], "proposalId": receipt["proposalId"], "assessmentId": ident,
+            "publicationBinding": binding, "proposalRequestId": rid, "assessmentReuseAuthorized": False,
+            "findingClosureAuthorized": False}, {"repair-receipt.json": dumps(receipt)}
 
 
 # ---- operations: publication --------------------------------------------------------------------------------------
@@ -2969,6 +3089,8 @@ OPERATIONS = {
     "reconciliation.define": (op_reconciliation_define, "pin exact current same-phase disagreement histories"),
     "reconciliation.evidence": (op_reconciliation_evidence, "prepare exact authoritative archive and passage bindings"),
     "submit.reconciliation": (op_submit_reconciliation, "stage independent fenced history reconciliation records"),
+    "repair.prepare": (op_repair_prepare, "prepare up to ten immutable evidence binding repair proposals"),
+    "repair.verify": (op_repair_verify, "validate and retain a receipt bound to a fenced published review"),
     "temporal.define": (op_temporal_define, "pin up to ten historical assessments for exclusive temporal verification"),
     "submit.temporal": (op_submit_temporal, "validate and stage exact independent temporal attestation payloads"),
     "validate.propositions": (op_validate_propositions, "schema, exact quotation, evidence and graph checks"),
@@ -3003,7 +3125,9 @@ READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
 
 # Only explicitly audited handlers that never need PDF extraction or evidence caches.
-LIGHTWEIGHT_READ_ONLY = frozenset({"packages.define", "claims.status", "validate.digests",
+# Package definition performs advisory source/passage binding checks, so it
+# requires the checked-out generated source registry and passage shards.
+LIGHTWEIGHT_READ_ONLY = frozenset({"claims.status", "validate.digests",
                                    "source.acquire.status", "source.candidate.read"})
 
 
