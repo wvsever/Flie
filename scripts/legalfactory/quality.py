@@ -708,6 +708,63 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
     return reasons
 
 
+def package_binding_blockers(root, members):
+    """Advisory preflight, limited to package evidence and its source shards.
+
+    Missing legal evidence is a reason to investigate a record, not a reason to
+    prevent a reviewer from claiming it. Never grant validity from this check.
+    """
+    root = pathlib.Path(root)
+    registry = queue.read_sources(root)
+    evidence = []
+    for member in sorted(members, key=lambda m: m["id"]):
+        pid = member["id"]
+        path = root / queue.PROP_DIR / f"{pid}.json"
+        if path.is_file():
+            for e in json.loads(path.read_bytes()).get("evidence", []):
+                evidence.append((pid, e))
+    wanted = collections.defaultdict(set)
+    for _, e in evidence:
+        if e.get("passageId"):
+            wanted[e["sourceId"]].add(e["passageId"])
+    rows = {}
+    for sid, ids in sorted(wanted.items()):
+        # Source IDs are used as shard names by the generator. Never follow
+        # an unexpected path supplied by a malformed proposition.
+        if pathlib.PurePath(sid).name != sid or sid in (".", ".."):
+            continue
+        path = root / "docs/legal-knowledge/generated/passages" / f"{sid}.jsonl"
+        if path.is_file():
+            with path.open(encoding="utf-8") as source:
+                for line in source:
+                    if line.strip():
+                        row = json.loads(line)
+                        if row["id"] in ids:
+                            rows[(sid, row["id"])] = row
+    blockers = []
+    for pid, e in evidence:
+        sid, passage_id = e["sourceId"], e.get("passageId")
+        common = {"propositionId": pid, "evidenceId": e["id"], "sourceId": sid}
+        src = registry.get(sid, {})
+        digest = src.get("sha256")
+        if not digest:
+            blockers.append({"code": "SOURCE_NOT_REGISTERED", **common})
+        elif digest != e["sourceSha256"]:
+            blockers.append({"code": "SOURCE_DIGEST_CHANGED_OR_MISSING", **common,
+                             "expectedDigest": digest, "actualDigest": e["sourceSha256"]})
+        if passage_id:
+            row = rows.get((sid, passage_id))
+            if row is None:
+                blockers.append({"code": "PASSAGE_MISSING_FROM_SOURCE", **common, "passageId": passage_id})
+            elif row.get("source", sid) != sid or row.get("sourceSha256", digest) != digest:
+                blockers.append({"code": "PASSAGE_SOURCE_BINDING_CHANGED", **common, "passageId": passage_id,
+                                 "actualSourceId": row.get("source", sid),
+                                 "actualDigest": row.get("sourceSha256", digest), "expectedDigest": digest})
+            elif row.get("status", src.get("status")) not in (None, "VERIFIED"):
+                blockers.append({"code": "PASSAGE_UNVERIFIED", **common, "passageId": passage_id})
+    return blockers
+
+
 def declared_result_blockers(result, raw, digests, registry, passages):
     """Check asserted bindings, not the legal disposition or a reported source gap.
 
@@ -758,6 +815,14 @@ def declared_result_blockers(result, raw, digests, registry, passages):
     return blockers
 
 
+def _needs_result_binding_check(path):
+    try:
+        result = json.loads(path.read_bytes())
+        return (result.get("protocolVersion") != "1.0.0" or bool(result.get("sourceSnapshot")))
+    except (OSError, ValueError, AttributeError):
+        return True
+
+
 def fresh_publication_blockers(root, paths, result_paths=()):
     """Check only newly published assessment sidecars, against one exact tree.
 
@@ -770,6 +835,11 @@ def fresh_publication_blockers(root, paths, result_paths=()):
     if not paths and not result_paths:
         return []
     root = pathlib.Path(root)
+    # Legacy results without an asserted snapshot introduce no new binding
+    # requirement. Their protocol/filename checks remain in the existing guard.
+    result_paths = [rel for rel in result_paths if _needs_result_binding_check(root / rel)]
+    if not paths and not result_paths:
+        return []
     snap = queue.snapshot(root)
     schema, domains = load_contract(root) if paths else (None, None)
     policies = policy.load(root / REVIEW / "policy") if paths else None
