@@ -1362,6 +1362,15 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
             mark(pr, "queue:waiting", f"CI run {run['html_url']} has been {run['status']} for "
                  f"{int(age.total_seconds() // 60)} min; no longer holding the queue", enabled)
             return "skip"
+        # A non-owner head cannot merge without independent approval, even
+        # when this CI finishes. Do not reserve main for that missing gate.
+        # CI continues, and a review event wakes the queue to recheck the
+        # exact head. Approved heads retain the normal reservation.
+        if not owner_authored(pr, owner) and not owner_approved(
+                list(pages(f"/pulls/{number}/reviews")), owner, head):
+            mark(pr, "queue:waiting", f"CI {run['status']} ({run['html_url']}); "
+                 "independent owner approval of this exact head required; not holding the queue", enabled)
+            return "skip"
         mark(pr, "queue:waiting", f"CI {run['status']} ({run['html_url']})", enabled)
         return "busy"
     if state == "failed":

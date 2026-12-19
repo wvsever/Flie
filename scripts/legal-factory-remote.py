@@ -286,14 +286,18 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                 continue
         try:
             response = profiled_answer(ex, raw, name, session, commit, problem, lane)
-        except (claims.LedgerError, OSError, subprocess.SubprocessError):
+        except (claims.PushRejected, claims.LedgerError, OSError, subprocess.SubprocessError) as error:
+            # Response-store CAS exhaustion escapes Executor.answer directly,
+            # as PushRejected (a ConflictError, not a LedgerError). It is an
+            # interrupted write, not a durable semantic conflict.
             # Only the dedicated read lane may continue after an uncertain
             # attempt. Mutations and their local prerequisites retain their
             # original ordering. Cyclic inventories are not independent.
             if lane != "read-only" or kind != "read-only" or cycles:
                 raise
             isolated_failures += 1
-            print(f"{name[:-5]}: interrupted read; original ID retained for recovery", file=sys.stderr)
+            reason = "response CAS contention" if isinstance(error, claims.PushRejected) else "infrastructure"
+            print(f"{name[:-5]}: interrupted read ({reason}); original ID retained for recovery", file=sys.stderr)
             # A broad outage must not cause an unbounded series of failed
             # attempts. Re-establish the durable response view before any
             # further admission, including checks of explicit dependencies.
@@ -1081,12 +1085,13 @@ def timestamp(value):
 def percentiles(values):
     """Nearest-rank quantiles; None rather than a fictitious zero for an empty sample."""
     if not values:
-        return {"samples": 0, "min": None, "mean": None, "p50": None, "p90": None, "p95": None, "max": None}
+        return {"samples": 0, "min": None, "mean": None, "p50": None, "p90": None, "p95": None, "p99": None, "max": None}
     values = sorted(values)
     return {"samples": len(values), "min": round(values[0], 2), "mean": round(sum(values) / len(values), 2),
             "p50": round(values[(len(values) * 50 + 99) // 100 - 1], 2),
             "p90": round(values[(len(values) * 90 + 99) // 100 - 1], 2),
-            "p95": round(values[(len(values) * 95 + 99) // 100 - 1], 2), "max": round(values[-1], 2)}
+            "p95": round(values[(len(values) * 95 + 99) // 100 - 1], 2),
+            "p99": round(values[(len(values) * 99 + 99) // 100 - 1], 2), "max": round(values[-1], 2)}
 
 
 def response_windows(log, answered, now, hours, statuses):
@@ -1114,6 +1119,121 @@ def response_windows(log, answered, now, hours, statuses):
     current = {key: value for key, value in observed.items() if value[0] > boundary}
     previous = {key: value for key, value in observed.items() if value[0] <= boundary}
     return current, previous, duplicates
+
+
+def sample_response_window(args, store, responses):
+    """Apply identical bounded sampling to each response publication cohort."""
+    durations, delays, queue_delays = [], [], []
+    timelines = []
+
+    def utc(epoch):
+        return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).isoformat()
+
+    def safe_run_field(value):
+        return str(value) if re.fullmatch(r"[0-9]{1,20}", str(value)) else None
+    by_operation = collections.defaultdict(list)
+    queue_by_operation = collections.defaultdict(list)
+    persistence_by_operation = collections.defaultdict(list)
+    operation_statuses = collections.defaultdict(collections.Counter)
+    verified_outcomes = {}
+    run_intervals = collections.defaultdict(list)
+    unavailable = 0
+    mismatches = 0
+    sample = sorted(responses.items(), key=lambda row: (-row[1][0], row[0]))[:args.sample_limit]
+    for request_id, (published, status) in sample:
+        try:
+            response = json.loads(store.read(remote.response_path(request_id)) or b"null")
+            if response["requestId"] != request_id or response["status"] != status:
+                mismatches += 1
+                continue
+            operation = response.get("operation")
+            operation = operation if isinstance(operation, str) and operation in remote.OPERATIONS else "unknown"
+            operation_statuses[operation][status] += 1
+            execution = response["execution"]
+            started, completed = timestamp(execution["startedAt"]), timestamp(execution["completedAt"])
+            if started is not None and completed is not None and started <= completed:
+                durations.append(completed - started)
+                by_operation[operation].append(completed - started)
+                run_id, attempt = execution.get("runId"), execution.get("runAttempt")
+                if isinstance(run_id, str) and run_id.isdigit() and isinstance(attempt, str) and attempt.isdigit():
+                    run_intervals[(run_id, attempt)].append((started, completed))
+            commit = execution.get("requestCommit")
+            if not isinstance(commit, str) or not re.fullmatch(r"[a-f0-9]{40}", commit):
+                unavailable += 1
+                continue
+            obj = f"{commit}:{remote.REQUEST_DIR}/{request_id}.json"
+            size = git("cat-file", "-s", obj, check=False).strip()
+            if not size.isdigit() or int(size) > remote.MAX_REQUEST_BYTES:
+                unavailable += 1
+                continue
+            done = subprocess.run(["git", "cat-file", "blob", obj], cwd=ROOT, capture_output=True, env=git_env())
+            if done.returncode:
+                unavailable += 1
+                continue
+            if remote.sha256(done.stdout) != response["requestSha256"]:
+                mismatches += 1
+                continue
+            # Only digest-bound successful hosted reports may contribute legal snapshot counts.
+            result = response.get("result")
+            if status == "OK" and isinstance(result, dict) and operation not in verified_outcomes:
+                if operation == "quality.report" and result.get("evidenceValidationPerformed") is True:
+                    fields = ("currentlyUsableTemporalAttestations", "restoredTemporalAssessments",
+                              "verifiedHistoryReconciliations", "justifiedHistoryDifferences")
+                    values = result.get("summary", {})
+                    if isinstance(values, dict):
+                        verified_outcomes[operation] = {"requestId": request_id, "baseCommit": result.get("baseCommit"),
+                            "responsePublishedAtEpoch": published, "counts": {k: values.get(k) for k in fields}}
+                elif operation == "repair.report":
+                    values = result.get("counts", {})
+                    if isinstance(values, dict):
+                        verified_outcomes[operation] = {"requestId": request_id, "baseCommit": result.get("baseCommit"),
+                            "responsePublishedAtEpoch": published, "counts": {k: values.get(k) for k in
+                            ("authenticatedCurrentRepairRecords", "authenticatedNotFreshnessChecked", "affectedCurrentAssessments")}}
+            created = timestamp(json.loads(done.stdout).get("createdAt"))
+            if created is None or started is None or not created <= started <= published:
+                unavailable += 1
+                continue
+            delays.append(published - created)
+            queue_delays.append(started - created)
+            queue_by_operation[operation].append(started - created)
+            complete = completed is not None and started <= completed <= published
+            if complete:
+                persistence_by_operation[operation].append(published - completed)
+            executor_commit = execution.get("executorCommit")
+            timelines.append({
+                "requestId": request_id, "operation": operation, "status": status,
+                "requestCommit": commit,
+                "executorCommit": executor_commit if isinstance(executor_commit, str)
+                and re.fullmatch(r"[a-f0-9]{40}", executor_commit) else None,
+                "runId": safe_run_field(execution.get("runId")),
+                "runAttempt": safe_run_field(execution.get("runAttempt")),
+                "createdAt": utc(created), "startedAt": utc(started),
+                "completedAt": utc(completed) if complete else None,
+                "publishedAt": utc(published),
+                "queueSeconds": round(started - created, 2),
+                "executionSeconds": round(completed - started, 2) if complete else None,
+                "persistenceSeconds": round(published - completed, 2) if complete else None,
+            })
+        except (ValueError, TypeError, KeyError, AttributeError):
+            unavailable += 1
+    timelines.sort(key=lambda row: (-row["queueSeconds"], row["requestId"]))
+    return {"latencySampleLimit": args.sample_limit, "latencySampleSize": len(sample),
+            "latencyUnavailable": unavailable, "sampleBindingMismatches": mismatches,
+            "executionSeconds": percentiles(durations), "responseSeconds": percentiles(delays),
+            "queueDelaySeconds": percentiles(queue_delays),
+            "executionSecondsByOperation": {op: percentiles(times) for op, times in sorted(by_operation.items())},
+            "queueDelaySecondsByOperation": {op: percentiles(times) for op, times in sorted(queue_by_operation.items())},
+            "responsePersistenceDelaySecondsByOperation": {op: percentiles(times) for op, times in sorted(persistence_by_operation.items())},
+            "sampleResponseStatusesByOperation": {op: dict(sorted(counts.items())) for op, counts in sorted(operation_statuses.items())},
+            "claimConflictResponsesInSample": operation_statuses.get("claims.claim", {}).get("CONFLICT", 0),
+            "claimConflictInterpretation": "Semantic claim refusals; not CAS retries or measured contention time.",
+            "workerOccupancyProxy": {"sampledExecutionSeconds": round(sum(sum(b - a for a, b in spans)
+                for spans in run_intervals.values()), 2), "distinctRunAttempts": len(run_intervals),
+                "measurement": "SUM_OF_SAMPLED_HANDLER_WALL_SECONDS_NOT_CPU_OR_RUNNER_UTILIZATION"},
+            "legalOutcomeSnapshots": verified_outcomes,
+            "queueDelayTail": timelines[:20],
+            "claimQueueDelayTail": [row for row in timelines if row["operation"] == "claims.claim"][:20],
+            "queueDelayTailBasis": "digest-bound agent createdAt to executor start; correlate runId and requestCommit with Actions; not isolated runner wait"}
 
 
 def health_report(args, now=None):
@@ -1155,93 +1275,26 @@ def health_report(args, now=None):
     responses, previous, duplicate_observations = response_windows(log, answered, now, args.hours, statuses)
     previous_outcomes = collections.Counter(status for _, status in previous.values())
     outcomes = collections.Counter(status for _, status in responses.values())
-    durations, delays, queue_delays = [], [], []
-    timelines = []
-
+    current_sample = sample_response_window(args, store, responses)
+    previous_sample = sample_response_window(args, store, previous)
     def utc(epoch):
         return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).isoformat()
 
-    def safe_run_field(value):
-        return str(value) if re.fullmatch(r"[0-9]{1,20}", str(value)) else None
-    by_operation = collections.defaultdict(list)
-    queue_by_operation = collections.defaultdict(list)
-    persistence_by_operation = collections.defaultdict(list)
-    unavailable = 0
-    mismatches = 0
-    sample = sorted(responses.items(), key=lambda row: (-row[1][0], row[0]))[:args.sample_limit]
-    for request_id, (published, status) in sample:
-        try:
-            response = json.loads(store.read(remote.response_path(request_id)) or b"null")
-            if response["requestId"] != request_id or response["status"] != status:
-                mismatches += 1
-                continue
-            execution = response["execution"]
-            started, completed = timestamp(execution["startedAt"]), timestamp(execution["completedAt"])
-            if started is not None and completed is not None and started <= completed:
-                durations.append(completed - started)
-                by_operation[response.get("operation") or "invalid"].append(completed - started)
-            commit = execution.get("requestCommit")
-            if not isinstance(commit, str) or not re.fullmatch(r"[a-f0-9]{40}", commit):
-                unavailable += 1
-                continue
-            obj = f"{commit}:{remote.REQUEST_DIR}/{request_id}.json"
-            size = git("cat-file", "-s", obj, check=False).strip()
-            if not size.isdigit() or int(size) > remote.MAX_REQUEST_BYTES:
-                unavailable += 1
-                continue
-            done = subprocess.run(["git", "cat-file", "blob", obj], cwd=ROOT, capture_output=True, env=git_env())
-            if done.returncode:
-                unavailable += 1
-                continue
-            if remote.sha256(done.stdout) != response["requestSha256"]:
-                mismatches += 1
-                continue
-            created = timestamp(json.loads(done.stdout).get("createdAt"))
-            if created is None or started is None or not created <= started <= published:
-                unavailable += 1
-                continue
-            delays.append(published - created)
-            queue_delays.append(started - created)
-            operation = response.get("operation")
-            operation = operation if isinstance(operation, str) and operation in remote.OPERATIONS else "unknown"
-            queue_by_operation[operation].append(started - created)
-            complete = completed is not None and started <= completed <= published
-            if complete:
-                persistence_by_operation[operation].append(published - completed)
-            executor_commit = execution.get("executorCommit")
-            timelines.append({
-                "requestId": request_id, "operation": operation, "status": status,
-                "requestCommit": commit,
-                "executorCommit": executor_commit if isinstance(executor_commit, str)
-                and re.fullmatch(r"[a-f0-9]{40}", executor_commit) else None,
-                "runId": safe_run_field(execution.get("runId")),
-                "runAttempt": safe_run_field(execution.get("runAttempt")),
-                "createdAt": utc(created), "startedAt": utc(started),
-                "completedAt": utc(completed) if complete else None,
-                "publishedAt": utc(published),
-                "queueSeconds": round(started - created, 2),
-                "executionSeconds": round(completed - started, 2) if complete else None,
-                "persistenceSeconds": round(published - completed, 2) if complete else None,
-            })
-        except (ValueError, TypeError, KeyError, AttributeError):
-            unavailable += 1
-    # The report's existing bounded digest-verified sample is the universe.
-    # Do not present agent creation time as a runner queue timestamp.
-    timelines.sort(key=lambda row: (-row["queueSeconds"], row["requestId"]))
-    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.3.0",
+    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.4.0",
             "window": {"startExclusive": utc(since), "endInclusive": utc(now)},
             "previousWindow": {"startExclusive": utc(previous_start), "endInclusive": utc(since),
                                "recentResponses": len(previous) if store.tip else None,
                                "responsesPerHour": round(len(previous) / args.hours, 2) if store.tip else None,
                                "responseStatuses": {status: previous_outcomes[status] for status in sorted(statuses)}
-                               if store.tip else None},
+                               if store.tip else None,
+                               **previous_sample},
             "responseCountDelta": len(responses) - len(previous) if store.tip else None,
             "duplicateResponseObservationsInWindows": duplicate_observations,
             "provenance": {"responseCommit": store.tip, "requestBranchCount": len(heads),
                            "repositoryCommit": git("rev-parse", "HEAD").strip(),
                            "timestampSource": "response Git committer timestamp", "nonAtomicSnapshot": True,
                            "latencyTimestampSource": "executor timestamps and digest-bound agent createdAt",
-                           "coverage": "retained durable response history; request latency is a bounded current-window sample"},
+                           "coverage": "retained durable response history; request latency uses equally bounded most-recent samples from each publication window"},
             "verifiedMaterialFindingClosure": {"count": None, "perHour": None,
                                                "reason": "NOT_MEASURED_BY_EXECUTOR_REPORT"},
             "windowHours": args.hours, "requestBranches": len(heads), "currentRequestIds": len(occurrences),
@@ -1254,19 +1307,14 @@ def health_report(args, now=None):
             "oldestUnanswered": aged[:20], "recentResponses": len(responses),
             "responsesPerHour": round(len(responses) / args.hours, 2),
             "responsesPerMinute": round(len(responses) / (args.hours * 60), 3),
-            "executionSecondsByOperation": {op: percentiles(times) for op, times in sorted(by_operation.items())},
-            "queueDelaySecondsByOperation": {op: percentiles(times) for op, times in sorted(queue_by_operation.items())},
-            "responsePersistenceDelaySecondsByOperation": {op: percentiles(times) for op, times in sorted(persistence_by_operation.items())},
             "responseStatuses": {status: outcomes[status] for status in sorted(statuses)},
             "executorErrorRate": round(outcomes["ERROR"] / len(responses), 6) if responses else None,
             "nonOkResponseRate": round((len(responses) - outcomes["OK"]) / len(responses), 6) if responses else None,
-            "latencySampleLimit": args.sample_limit, "latencySampleSize": len(sample),
-            "latencyUnavailable": unavailable, "sampleBindingMismatches": mismatches,
-            "executionSeconds": percentiles(durations), "responseSeconds": percentiles(delays),
-            "queueDelaySeconds": percentiles(queue_delays),
-            "queueDelayTail": timelines[:20],
-            "claimQueueDelayTail": [row for row in timelines if row["operation"] == "claims.claim"][:20],
-            "queueDelayTailBasis": "digest-bound agent createdAt to executor start; correlate runId and requestCommit with Actions; not isolated runner wait"}
+            "runnerSchedulingDelaySeconds": None,
+            "actualResourceUtilization": None,
+            "recoverySuccess": None,
+            "unavailableMetricReason": "No runner/job resource or recovery-attempt identity in durable response records.",
+            **current_sample}
 
 
 def cmd_report(args):
