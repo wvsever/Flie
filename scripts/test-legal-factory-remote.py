@@ -588,6 +588,51 @@ class LeaseOnlySchedulingTest(Fixture):
         for body in (renew, read):
             self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
 
+    def test_split_recovery_renews_lease_while_read_executor_is_blocked(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        writer = self.runner()
+        package, fence = self.claim(writer, [1])
+        reader = self.runner()
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        renew = self.request("claims.renew", {"packageId": package["packageId"], "fence": fence})
+        read = self.request("validate.digests", {"propositionIds": [pid(1)]})
+        self.push(renew, branch, create=True)
+        self.push(read, branch)
+        writer_cli, reader_cli = self.cli(), self.cli()
+        entered, release = threading.Event(), threading.Event()
+        original_process = reader.process
+
+        def blocked_read(*args, **kwargs):
+            entered.set()
+            if not release.wait(20):
+                raise AssertionError("independent read held up the claim writer")
+            return original_process(*args, **kwargs)
+
+        with mock.patch.object(reader_cli, "ROOT", reader.root), \
+                mock.patch.object(reader_cli, "executor", return_value=reader), \
+                mock.patch.object(reader, "process", side_effect=blocked_read), \
+                mock.patch.object(reader_cli, "step_summary"), \
+                mock.patch.object(writer_cli, "ROOT", writer.root), \
+                mock.patch.object(writer_cli, "executor", return_value=writer), \
+                mock.patch.object(writer_cli, "step_summary"), \
+                mock.patch.object(writer, "snapshot", side_effect=AssertionError("unnecessary corpus load")), \
+                ThreadPoolExecutor(max_workers=1) as pool:
+            future = pool.submit(reader_cli.main, ["--lane", "read-only", "sweep"])
+            try:
+                self.assertTrue(entered.wait(20), "read never entered execution")
+                self.assertEqual(writer_cli.main(["--lane", "serialized", "sweep", "--lease-only"]), 0)
+                response = json.loads(writer.store.read(remote.response_path(renew["requestId"])))
+                self.assertEqual(response["status"], "OK")
+                self.assertFalse(writer.store.exists(remote.response_path(read["requestId"])))
+                self.assertFalse(future.done())
+            finally:
+                release.set()
+            self.assertEqual(future.result(timeout=20), 0)
+        writer.store.refresh()
+        self.assertEqual(json.loads(writer.store.read(remote.response_path(read["requestId"])))["status"], "OK")
+        self.assertEqual(json.loads(writer.store.read(remote.response_path(renew["requestId"])))["status"], "OK")
+
     def test_core_recovery_ignores_publication_only_work(self):
         ex = self.runner()
         publication = self.request("publish.prepare", {})
