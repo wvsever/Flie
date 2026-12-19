@@ -442,6 +442,75 @@ class ReadFailureIsolationTest(Fixture):
             self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
 
 
+class PublicationCheckpointTest(unittest.TestCase):
+    def test_reconciles_checkpoints_without_mutating_the_store(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        ids = [f"fr-{uuid.uuid4()}" for _ in range(10)]
+        staged, prepared, merged, broken, orphan, s1, s2, s3, missing, s4 = ids
+        sha = "a" * 40
+        receipts = {}
+        for rid, submission in ((prepared, s1), (merged, s2), (broken, s3), (orphan, s4)):
+            receipts[remote.response_path(rid)] = json.dumps({
+                "requestId": rid, "operation": "publish.prepare", "status": "OK",
+                "result": {"branch": remote.PUBLISH_PREFIX + rid, "commit": sha,
+                           "submissionRequestIds": [submission]}}).encode()
+        receipts.update({f"publications/{s1}": prepared.encode(),
+                         f"publications/{s2}": merged.encode(),
+                         f"publications/{s3}": broken.encode(),
+                         f"publications/{s4}": orphan.encode()})
+        store = mock.Mock()
+        store.tip = sha
+        store.names.side_effect = lambda name: (
+            {staged, s1, s2, s4} if name == "submissions" else {s1, s2, s3, s4})
+        store.read.side_effect = receipts.get
+        pulls = [{"number": 12, "state": "closed", "merged_at": "2026-12-19T14:00:00Z",
+                  "head": {"ref": remote.PUBLISH_PREFIX + merged, "sha": sha,
+                           "repo": {"full_name": "example/flie"}}}]
+        heads = {prepared: sha, broken: sha, missing: sha}
+        result = health.reconcile(store, heads, pulls, True, "example/flie")
+        states = {row["publicationRequestId"]: row["state"] for row in result["publications"]}
+        self.assertEqual(states, {prepared: "PREPARED_WITHOUT_PR", merged: "MERGED_PR_RECORDED",
+                                  broken: "SUBMISSION_CHECKPOINT_MISMATCH",
+                                  missing: "PREPARE_RECEIPT_MISSING_OR_INVALID",
+                                  orphan: "PREPARED_BRANCH_MISSING"})
+        self.assertEqual(result["stagedWithoutMarkerCount"], 1)
+        self.assertEqual(result["stagedWithoutMarkerSample"], [staged])
+        self.assertEqual(result["markerWithoutSubmissionCount"], 1)
+        self.assertTrue(result["markerOwnerSampleComplete"])
+        incomplete = health.reconcile(store, heads, [], False, "example/flie", marker_limit=0)
+        self.assertFalse(incomplete["markerOwnerSampleComplete"])
+        self.assertEqual({row["publicationRequestId"]: row["state"] for row in incomplete["publications"]}[prepared],
+                         "PR_INVENTORY_INCOMPLETE")
+        self.assertTrue(all(call[0] in ("names", "read") for call in store.method_calls))
+
+    def test_open_pr_head_mismatch_is_not_successful_reconciliation(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        rid, submission = [f"fr-{uuid.uuid4()}" for _ in range(2)]
+        sha = "a" * 40
+        store = mock.Mock()
+        store.tip = sha
+        store.names.return_value = {submission}
+        store.read.side_effect = {
+            f"publications/{submission}": rid.encode(),
+            remote.response_path(rid): json.dumps({
+                "requestId": rid, "operation": "publish.prepare", "status": "OK",
+                "result": {"branch": remote.PUBLISH_PREFIX + rid, "commit": sha,
+                           "submissionRequestIds": [submission]}}).encode()}.get
+        pull = {"number": 42, "state": "open", "head": {
+            "ref": remote.PUBLISH_PREFIX + rid, "sha": "b" * 40, "repo": {"full_name": "example/flie"}}}
+        report = health.reconcile(store, {rid: sha}, [pull], True, "example/flie")
+        self.assertEqual(report["publications"][0]["state"], "OPEN_PR_HEAD_MISMATCH")
+        pull["head"]["sha"] = sha
+        report = health.reconcile(store, {rid: sha}, [pull], True, "example/flie")
+        self.assertEqual(report["publications"][0]["state"], "OPEN_PR_AT_OBSERVED_HEAD")
+
+
 class ClaimSchedulingTest(Fixture):
     def schedule(self, ex, rows_by_session):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
@@ -2273,6 +2342,103 @@ class AssessmentTest(Fixture):
         files = git(self.origin, "ls-tree", "-r", "--name-only", published["result"]["branch"]).splitlines()
         self.assertIn(f"docs/legal-knowledge/review/assessments/{qa}.json", files)
         self.assertTrue(remote.publishable(f"docs/legal-knowledge/review/assessments/{qa}.json"))
+
+    def change_source_digest(self):
+        path = self.seed / queue.SOURCES
+        row = json.loads(path.read_text())
+        row["sha256"] = "d" * 64
+        path.write_text(json.dumps(row) + "\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "concurrent source update")
+        git(self.seed, "push", "--quiet", "origin", "main")
+
+    def stage_review(self, ex):
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(package)
+        return self.ok(ex, "submit.result", {"fence": fence, "result": review,
+                                              "assessments": [self.assessment(review)]}, SESSION_B)
+
+    def test_prepare_refuses_source_drift_after_submission(self):
+        ex = self.runner()
+        submitted = self.stage_review(ex)
+        self.change_source_digest()
+        response = self.send(ex, self.request("publish.prepare", {
+            "submissionRequestIds": [submitted["requestId"]]}, SESSION_B))
+        self.assertEqual(response["status"], "STALE", response)
+        self.assertEqual(response["errors"][0]["code"], "PUBLICATION_EVIDENCE_BINDING_INVALID")
+        self.assertEqual(response["result"]["stage"], "publish.prepare")
+        self.assertTrue(any(b.get("sourceId") == "src-a" for b in response["result"]["blockers"]))
+        branch = remote.PUBLISH_PREFIX + response["requestId"]
+        self.assertEqual(git(self.origin, "branch", "--list", branch), "")
+
+    def test_sync_refuses_source_drift_after_preparation(self):
+        ex = self.runner()
+        submitted = self.stage_review(ex)
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [submitted["requestId"]]}, SESSION_B)
+        branch = published["result"]["branch"]
+        before = git(self.origin, "rev-parse", branch)
+        self.change_source_digest()
+        response = self.send(self.runner(), self.request("publish.sync", {
+            "publicationRequestId": published["requestId"]}, SESSION_B))
+        self.assertEqual(response["status"], "STALE", response)
+        self.assertEqual(response["result"]["stage"], "publish.sync")
+        self.assertEqual(git(self.origin, "rev-parse", branch), before)
+
+    def test_admission_reports_source_defect_without_refusing_review_claim(self):
+        self.change_source_digest()
+        ex = self.runner()
+        defined = self.ok(ex, "packages.define", {"propositionIds": [pid(1)]}, SESSION_B)
+        blockers = defined["result"]["evidenceBindingBlockers"]
+        self.assertIn("SOURCE_DIGEST_CHANGED_OR_MISSING", {b["code"] for b in blockers})
+        self.assertEqual(blockers[0]["sourceId"], "src-a")
+        self.claim(ex, [1], session=SESSION_B)
+
+    def test_asserted_missing_passage_refused_but_blocked_passage_allowed(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(package)
+        missing = "p-" + "f" * 24
+        review["items"][0]["passages"] = [{"passageId": missing, "outcome": "YIELDED_CLAIMS"}]
+        refused = self.send(ex, self.request("submit.result", {"fence": fence, "result": review}, SESSION_B))
+        self.assertEqual(refused["status"], "STALE", refused)
+        self.assertEqual(refused["result"]["blockers"], [
+            {"code": "PASSAGE_MISSING", "propositionId": pid(1), "passageId": missing}])
+        review["items"][0]["passages"][0]["outcome"] = "BLOCKED"
+        self.ok(ex, "submit.result", {"fence": fence, "result": review,
+                                      "assessments": [self.assessment(review)]}, SESSION_B)
+
+    def test_explicit_snapshot_mismatch_reports_source_and_digests(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(package)
+        review["sourceSnapshot"] = [{"sourceId": "src-a", "sourceSha256": "d" * 64}]
+        response = self.send(ex, self.request("submit.result", {"fence": fence, "result": review}, SESSION_B))
+        self.assertEqual(response["status"], "STALE", response)
+        self.assertIn({"code": "SOURCE_SNAPSHOT_DIGEST_CHANGED", "sourceId": "src-a",
+                       "expectedDigest": HEX, "actualDigests": ["d" * 64]}, response["result"]["blockers"])
+
+    def test_passage_shard_source_mismatch_refused(self):
+        path = self.seed / "docs/legal-knowledge/generated/passages/src-a.jsonl"
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        rows[0]["source"] = "incorrect-source"
+        path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "contradictory passage metadata")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(package)
+        response = self.send(ex, self.request("submit.result", {"fence": fence, "result": review}, SESSION_B))
+        self.assertEqual(response["status"], "STALE", response)
+        self.assertEqual(response["result"]["blockers"][0]["code"], "PASSAGE_SOURCE_BINDING_CHANGED")
+        self.assertEqual(response["result"]["blockers"][0]["actualSourceId"], "incorrect-source")
+
+    def test_new_assessment_gate_does_not_inspect_unrelated_historical_sidecars(self):
+        historical = self.seed / quality.ASSESSMENTS / "qa-historical.json"
+        write_json(historical, {"synthetic": "invalid legacy history"})
+        self.assertEqual(quality.fresh_publication_blockers(self.seed, []), [])
+        blockers = quality.fresh_publication_blockers(self.seed, [str(historical.relative_to(self.seed))])
+        self.assertEqual(blockers[0]["code"], "ASSESSMENT_INVALID")
 
     def test_compact_temporal_candidates_only(self):
         from legalfactory import temporal_discovery

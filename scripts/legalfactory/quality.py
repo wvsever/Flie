@@ -83,9 +83,17 @@ def load_contract(root):
     return schema, domains
 
 
+class PassageIndex(dict):
+    """Source lookup with separately recorded contradictory shard metadata."""
+    def __init__(self):
+        super().__init__()
+        self.binding_defects = {}
+
+
 def index_passages(root, snapshot_bindings=None):
     """Keep the existing source lookup and exact rows for requested epoch evidence."""
-    out = {}
+    out = PassageIndex()
+    registry = queue.read_sources(root)
     generated = pathlib.Path(root) / "docs/legal-knowledge/generated"
     sources = {}
     if snapshot_bindings:
@@ -102,6 +110,14 @@ def index_passages(root, snapshot_bindings=None):
                 pid = row["id"]
                 require(pid not in out or out[pid] == path.stem, f"ambiguous passage {pid}")
                 out[pid] = path.stem
+                registered_digest = registry.get(path.stem, {}).get("sha256")
+                if (row.get("source", path.stem) != path.stem or
+                        (registered_digest and row.get("sourceSha256", registered_digest) != registered_digest)):
+                    out.binding_defects[pid] = {
+                        "code": "PASSAGE_SOURCE_BINDING_CHANGED", "passageId": pid,
+                        "sourceId": path.stem, "actualSourceId": row.get("source", path.stem),
+                        "expectedDigest": registered_digest,
+                        "actualDigest": row.get("sourceSha256", registered_digest)}
                 if snapshot_bindings is not None and pid in snapshot_bindings:
                     require(row.get("source", path.stem) == path.stem, f"passage source mismatch {pid}")
                     src = sources.get(path.stem)
@@ -513,7 +529,7 @@ def lifecycle_markdown(summary):
 
 
 def validate_assessment(a, schema, domains, raw, digests, registry, indexed_results, policies, passages,
-                        writers=None, *, incoming=None):
+                        writers=None, *, incoming=None, blocker_details=None):
     """Return freshness reasons. Invalid records raise; stale history remains readable.
     A linked result establishes provenance, not truth. Positive dimensions need their own evidence and scope.
     """
@@ -664,7 +680,223 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
         if any(v is None for v in expected_sources.values()) or any(v is None for v in a["sourceDigests"].values()):
             stale.append("SOURCE_UNKNOWN")
     stale.extend(source_recheck.validate_links(a, result, item, indexed_results, passages, raw))
-    return sorted(set(stale))
+    passage_defects = getattr(passages, "binding_defects", {})
+    if referenced_passages & passage_defects.keys():
+        stale.append("PASSAGE_SOURCE_BINDING_CHANGED")
+    reasons = sorted(set(stale))
+    if blocker_details is not None:
+        def add(code, **fields):
+            blocker_details.append({"code": code, "propositionId": pid, **fields})
+
+        if not fresh_prop:
+            add("PROPOSITION_DIGEST_CHANGED", expectedDigest=digests[pid], actualDigest=digest)
+        if "POLICY_CHANGED" in reasons:
+            add("POLICY_CHANGED", expectedPolicy=policy.current(policies)["policyVersion"],
+                actualPolicy=a["policyVersion"])
+        actual_dependencies = a["dependencyDigests"]
+        for target in sorted(set(expected) | set(actual_dependencies)):
+            wanted, bound = expected.get(target), actual_dependencies.get(target)
+            if target not in expected or target not in actual_dependencies or wanted != bound:
+                add("DEPENDENCY_DIGEST_CHANGED_OR_MISSING", dependencyId=target,
+                    expectedDigest=wanted, actualDigest=bound)
+            if (target in expected and wanted is None) or (target in actual_dependencies and bound is None):
+                add("DEPENDENCY_UNKNOWN", dependencyId=target)
+        if "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED" in reasons:
+            review_bound = item.get("dependencyDigests", {})
+            targets = set(review_bound)
+            if fresh_prop:
+                targets.update(e["target"] for e in raw[pid].get("relationships", [])
+                               if e["type"] in protocol.DEPENDENCY_TYPES)
+            for target in sorted(targets):
+                if target not in review_bound or review_bound[target] != actual_dependencies.get(target):
+                    add("REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED", dependencyId=target,
+                        expectedDigest=actual_dependencies.get(target), actualDigest=review_bound.get(target))
+        for passage_id in sorted(referenced_passages - passages.keys()):
+            add("PASSAGE_MISSING", passageId=passage_id)
+        for passage_id in sorted(referenced_passages & passage_defects.keys()):
+            blocker_details.append({"propositionId": pid, **passage_defects[passage_id]})
+        if not referenced_passages - passages.keys():
+            actual_sources = a["sourceDigests"]
+            for sid in sorted(set(expected_sources) | set(actual_sources)):
+                wanted, bound = expected_sources.get(sid), actual_sources.get(sid)
+                if sid not in expected_sources or sid not in actual_sources or wanted != bound:
+                    add("SOURCE_DIGEST_CHANGED_OR_MISSING", sourceId=sid,
+                        expectedDigest=wanted, actualDigest=bound, registryDigest=registry.get(sid, {}).get("sha256"))
+                if (sid in expected_sources and wanted is None) or (sid in actual_sources and bound is None):
+                    add("SOURCE_UNKNOWN", sourceId=sid, registryDigest=registry.get(sid, {}).get("sha256"))
+        for code in sorted(set(reasons) - {b["code"] for b in blocker_details}):
+            add(code)
+    return reasons
+
+
+def package_binding_blockers(root, members):
+    """Advisory preflight, limited to package evidence and its source shards.
+
+    Missing legal evidence is a reason to investigate a record, not a reason to
+    prevent a reviewer from claiming it. Never grant validity from this check.
+    """
+    root = pathlib.Path(root)
+    registry = queue.read_sources(root)
+    evidence = []
+    for member in sorted(members, key=lambda m: m["id"]):
+        pid = member["id"]
+        path = root / queue.PROP_DIR / f"{pid}.json"
+        if path.is_file():
+            for e in json.loads(path.read_bytes()).get("evidence", []):
+                evidence.append((pid, e))
+    wanted = collections.defaultdict(set)
+    for _, e in evidence:
+        if e.get("passageId"):
+            wanted[e["sourceId"]].add(e["passageId"])
+    rows = {}
+    for sid, ids in sorted(wanted.items()):
+        # Source IDs are used as shard names by the generator. Never follow
+        # an unexpected path supplied by a malformed proposition.
+        if pathlib.PurePath(sid).name != sid or sid in (".", ".."):
+            continue
+        path = root / "docs/legal-knowledge/generated/passages" / f"{sid}.jsonl"
+        if path.is_file():
+            with path.open(encoding="utf-8") as source:
+                for line in source:
+                    if line.strip():
+                        row = json.loads(line)
+                        if row["id"] in ids:
+                            rows[(sid, row["id"])] = row
+    blockers = []
+    for pid, e in evidence:
+        sid, passage_id = e["sourceId"], e.get("passageId")
+        common = {"propositionId": pid, "evidenceId": e["id"], "sourceId": sid}
+        src = registry.get(sid, {})
+        digest = src.get("sha256")
+        if not digest:
+            blockers.append({"code": "SOURCE_NOT_REGISTERED", **common})
+        elif digest != e["sourceSha256"]:
+            blockers.append({"code": "SOURCE_DIGEST_CHANGED_OR_MISSING", **common,
+                             "expectedDigest": digest, "actualDigest": e["sourceSha256"]})
+        if passage_id:
+            row = rows.get((sid, passage_id))
+            if row is None:
+                blockers.append({"code": "PASSAGE_MISSING_FROM_SOURCE", **common, "passageId": passage_id})
+            elif row.get("source", sid) != sid or row.get("sourceSha256", digest) != digest:
+                blockers.append({"code": "PASSAGE_SOURCE_BINDING_CHANGED", **common, "passageId": passage_id,
+                                 "actualSourceId": row.get("source", sid),
+                                 "actualDigest": row.get("sourceSha256", digest), "expectedDigest": digest})
+            elif row.get("status", src.get("status")) not in (None, "VERIFIED"):
+                blockers.append({"code": "PASSAGE_UNVERIFIED", **common, "passageId": passage_id})
+    return blockers
+
+
+def declared_result_blockers(result, raw, digests, registry, passages):
+    """Check asserted bindings, not the legal disposition or a reported source gap.
+
+    The legacy result protocol did not require these passage bindings. Preserve
+    historical compatibility while enforcing explicit snapshots in both versions.
+    """
+    blockers = []
+    snapshots = collections.defaultdict(set)
+    for row in result.get("sourceSnapshot", []):
+        snapshots[row["sourceId"]].add(row["sourceSha256"])
+    for sid, hashes in sorted(snapshots.items()):
+        current = registry.get(sid, {}).get("sha256")
+        if not current or hashes != {current}:
+            blockers.append({"code": "SOURCE_SNAPSHOT_DIGEST_CHANGED" if current else "SOURCE_NOT_REGISTERED",
+                             "sourceId": sid, "expectedDigest": current, "actualDigests": sorted(hashes)})
+    if result["protocolVersion"] == "1.0.0" or result["phase"] == "IMPROVEMENT":
+        return blockers
+    for item in result["items"]:
+        pid = item["propositionId"]
+        bound = item.get("dependencyDigests", {})
+        for target, digest in sorted(bound.items()):
+            if digests.get(target) != digest:
+                blockers.append({"code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+                                 "propositionId": pid, "dependencyId": target,
+                                 "expectedDigest": digests.get(target), "actualDigest": digest})
+        if item["disposition"] == "PASS":
+            for target in sorted({e["target"] for e in raw.get(pid, {}).get("relationships", [])
+                                  if e["type"] in protocol.DEPENDENCY_TYPES} - bound.keys()):
+                blockers.append({"code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+                                 "propositionId": pid, "dependencyId": target,
+                                 "expectedDigest": digests.get(target), "actualDigest": None})
+        evidence_sources = collections.defaultdict(set)
+        for ident in {pid, *bound}:
+            for e in raw.get(ident, {}).get("evidence", []):
+                evidence_sources[e["sourceId"]].add(e["sourceSha256"])
+        for passage_id in sorted({p["passageId"] for p in item["passages"] if p["outcome"] != "BLOCKED"}):
+            sid = passages.get(passage_id)
+            defect = getattr(passages, "binding_defects", {}).get(passage_id)
+            if defect:
+                blockers.append({"propositionId": pid, **defect})
+            if sid is None:
+                blockers.append({"code": "PASSAGE_MISSING", "propositionId": pid, "passageId": passage_id})
+                continue
+            current = registry.get(sid, {}).get("sha256")
+            # A reviewer may explicitly read a newer source to document a
+            # stale proposition. The result's asserted current snapshot then
+            # binds that read; the assessment remains subject to stricter
+            # proposition/dependency freshness checks.
+            hashes = snapshots[sid] or evidence_sources[sid]
+            if not current or hashes != {current}:
+                code = ("SOURCE_NOT_REGISTERED" if not current else
+                        "SOURCE_SNAPSHOT_MISSING" if not hashes else "SOURCE_DIGEST_CHANGED_OR_MISSING")
+                blockers.append({"code": code, "propositionId": pid, "passageId": passage_id,
+                                 "sourceId": sid, "expectedDigest": current, "actualDigests": sorted(hashes)})
+    return blockers
+
+
+def _needs_result_binding_check(path):
+    try:
+        result = json.loads(path.read_bytes())
+        return (result.get("protocolVersion") != "1.0.0" or bool(result.get("sourceSnapshot")))
+    except (OSError, ValueError, AttributeError):
+        return True
+
+
+def fresh_publication_blockers(root, paths, result_paths=()):
+    """Check only newly published assessment sidecars, against one exact tree.
+
+    Historical stale sidecars are deliberately not checked here. The normal
+    projection still validates history and does not infer legal truth or temporal
+    validity from a fresh structural binding.
+    """
+    paths = sorted(set(paths))
+    result_paths = sorted(set(result_paths))
+    if not paths and not result_paths:
+        return []
+    root = pathlib.Path(root)
+    # Legacy results without an asserted snapshot introduce no new binding
+    # requirement. Their protocol/filename checks remain in the existing guard.
+    result_paths = [rel for rel in result_paths if _needs_result_binding_check(root / rel)]
+    if not paths and not result_paths:
+        return []
+    snap = queue.snapshot(root)
+    schema, domains = load_contract(root) if paths else (None, None)
+    policies = policy.load(root / REVIEW / "policy") if paths else None
+    passages = index_passages(root)
+    raw = snap["raw"]
+    digests = {pid: record["digest"] for pid, record in snap["records"].items()}
+    indexed = {f"{queue.RESULTS}/{name}": result for name, result in snap["results"]}
+    incoming = dependency_incoming(raw)
+    writers_index = protocol.writer_index(indexed.values())
+    blockers = []
+    for rel in result_paths:
+        result = indexed.get(rel)
+        if result is None:
+            blockers.append({"code": "RESULT_INVALID", "resultPath": rel})
+            continue
+        blockers.extend({"resultPath": rel, **detail} for detail in
+                        declared_result_blockers(result, raw, digests, snap["sources"], passages))
+    for rel in paths:
+        details = []
+        try:
+            a = json.loads((root / rel).read_bytes())
+            require(pathlib.Path(rel).stem == assessment_id(a), "filename must be content-addressed assessment ID")
+            writers = protocol.indexed_writers(writers_index, a["propositionId"], a["propositionDigest"])
+            validate_assessment(a, schema, domains, raw, digests, snap["sources"], indexed, policies,
+                                passages, writers=writers, incoming=incoming, blocker_details=details)
+        except (OSError, ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
+            details.append({"code": "ASSESSMENT_INVALID", "message": str(error)})
+        blockers.extend({"assessmentPath": rel, **detail} for detail in details)
+    return blockers
 
 
 def review_status(record, observations, live=False, blocked=False):
@@ -1058,6 +1290,8 @@ class AssessmentValidationInputs:
             # is read by this item. Include blocked passages and missing mappings too.
             passage_ids = {p["passageId"] for p in item["passages"]}
             passage_bindings = {p: self.passages.get(p) for p in sorted(passage_ids)}
+            passage_defects = {p: getattr(self.passages, "binding_defects", {}).get(p)
+                               for p in sorted(passage_ids)}
             source_ids = set(a["sourceDigests"])
             source_ids.update(s["sourceId"] for s in result.get("sourceSnapshot", []))
             source_ids.update(s for s in passage_bindings.values() if s is not None)
@@ -1067,7 +1301,8 @@ class AssessmentValidationInputs:
                               "records": {i: self.record(i) for i in sorted({pid, *expected})},
                               "dependencies": expected, "results": {r: self.result(r) for r in sorted(references)},
                               "sources": {s: self.source(s) for s in sorted(source_ids)},
-                              "passages": passage_bindings, "writers": sorted(writers)})
+                              "passages": passage_bindings, "passageDefects": passage_defects,
+                              "writers": sorted(writers)})
         except (ValueError, KeyError, TypeError, AttributeError, protocol.ProtocolError):
             return None
 

@@ -406,6 +406,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: read
+      pull-requests: read
     steps:
       - name: Check out trusted reporting scripts
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -417,6 +418,11 @@ jobs:
         env:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
         run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" report
+      - name: Reconcile durable publication checkpoints
+        if: always() && !cancelled()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/legal-factory-publication-health.py
 
   publish:
     name: Prepare and synchronize legal publications

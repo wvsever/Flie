@@ -657,7 +657,9 @@ def op_packages_define(ex, request, given):
     package = {"packageId": pilot.package_id(package_scope, [(m["id"], m["digest"]) for m in members], version),
                "scope": package_scope, "protocolVersion": version, "members": members, "size": len(members),
                "baseCommit": ex.member_base_commit()}
-    return {"package": package}, {"package.json": dumps(package)}
+    from . import quality
+    return {"package": package, "evidenceBindingBlockers": quality.package_binding_blockers(ex.root, members)}, {
+        "package.json": dumps(package)}
 
 
 def research_batch_ids(root, batch, raw):
@@ -897,11 +899,13 @@ def op_claim(ex, request, given):
                 package.get("findingTargets") != improvement.finding_targets(recheck["items"])):
             raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records and finding scope",
                           {"items": recheck["items"]})
+    from . import quality
+    evidence_blockers = quality.package_binding_blockers(ex.root, package["members"])
     base = ex.member_base_commit() if ordinary else ex.snapshot(False)["baseCommit"]
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
     view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
     return {"revision": revision, "fence": led.last_fence, "claim": view,
-            "leaseUsable": view is not None, "replayed": False}, {}
+            "leaseUsable": view is not None, "replayed": False, "evidenceBindingBlockers": evidence_blockers}, {}
 
 
 def op_renew(ex, request, given):
@@ -1389,12 +1393,24 @@ def op_validate_results(ex, request, given):
     entries, errors = results_mod.load_results(ex.root / queue.RESULTS)
     problems = [f"{e['file']}: {e['error']}" for e in errors] + results_mod.reconcile(entries)["errors"]
     stale = []
+    blockers = []
     if "packageId" in p:
         rec = results_mod.reconcile(entries, ex.find_package(request, p))
         problems += [e for e in rec["errors"] if e not in problems]
         stale = rec["stale"]
+        selected = [(name, result) for name, result in entries if result["packageId"] == p["packageId"]
+                    and (result["protocolVersion"] != "1.0.0" or result.get("sourceSnapshot"))]
+        if selected:
+            from . import quality
+            snap = ex.snapshot(False)
+            digests = {pid: row["digest"] for pid, row in snap["records"].items()}
+            passages = quality.index_passages(ex.root)
+            for name, result in selected:
+                blockers.extend({"resultFile": name, **detail} for detail in
+                                quality.declared_result_blockers(result, snap["raw"], digests, snap["sources"], passages))
     return {"validFiles": len(entries), "invalidFiles": len(errors), "problems": problems[:500], "stale": stale[:500],
-            "ok": not problems}, {}
+            "ok": not problems, "bindingBlockers": blockers[:500], "bindingBlockerCount": len(blockers),
+            "bindingCheckScope": "package" if "packageId" in p else "not-requested"}, {}
 
 
 def op_validate_graph(ex, request, given):
@@ -1802,6 +1818,15 @@ def op_submit_result(ex, request, given):
     if stale:
         raise Refusal("STALE", "DIGEST_CHANGED", f"{len(stale)} record(s) were read at a digest that is not current",
                       {"stale": stale})
+    if result["protocolVersion"] != "1.0.0" or result.get("sourceSnapshot"):
+        from . import quality
+        passages = (ex.assessment_context(snap)[3] if p.get("assessments")
+                    else quality.index_passages(ex.root) if phase in REVIEW_PHASES and
+                    result["protocolVersion"] != "1.0.0" else {})
+        blockers = quality.declared_result_blockers(result, snap["raw"], current, snap["sources"], passages)
+        if blockers:
+            raise Refusal("STALE", "RESULT_EVIDENCE_BINDING_INVALID", "asserted result bindings are not current",
+                          {"blockers": blockers})
     files = {}
     known = results_mod.plain(snap["results"]) + [r for _, r in staged_results]
     if phase in REVIEW_PHASES:
@@ -1881,8 +1906,9 @@ def check_assessments(ex, snap, result, name, writers_index, assessments):
             digest = a.get("propositionDigest")
             writers = (protocol.indexed_writers(writers_index, pid, digest)
                        if pid in raw and isinstance(digest, str) else set())
+            blockers = []
             stale = quality.validate_assessment(a, schema, domains, raw, digests, registry, indexed, policies,
-                                                passages, writers=writers, incoming=incoming)
+                                                passages, writers=writers, incoming=incoming, blocker_details=blockers)
             stage = a.get("lifecycleStage")
             if stage is not None:
                 if stages_by_pid.setdefault(pid, stage) != stage:
@@ -1900,7 +1926,7 @@ def check_assessments(ex, snap, result, name, writers_index, assessments):
                        if refs <= passages.keys() else None)
             raise Refusal("STALE", "ASSESSMENT_NOT_FRESH", f"{where}: {', '.join(stale)}",
                           {"propositionId": pid, "reasons": stale, "expectedDependencyDigests": expected,
-                           "expectedSourceDigests": sources})
+                           "expectedSourceDigests": sources, "blockers": blockers})
         qa_id = quality.assessment_id(a)
         if qa_id in seen or (ex.root / quality.ASSESSMENTS / f"{qa_id}.json").exists():
             raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{where}: {qa_id} is already submitted")
@@ -2174,6 +2200,18 @@ def default_publish_checks(ex, worktree, base_ref):
         _PUBLICATION_CHECK_SLOT.release()
 
 
+def check_fresh_publication(root, paths, stage):
+    """Refuse newly stale sidecars without rejecting unrelated historical evidence gaps."""
+    from . import quality
+    assessments = [path for path in paths if path.startswith(quality.ASSESSMENTS + "/") and path.endswith(".json")]
+    result_paths = [path for path in paths if path.startswith(queue.RESULTS + "/") and path.endswith(".json")]
+    blockers = quality.fresh_publication_blockers(root, assessments, result_paths)
+    if blockers:
+        raise Refusal("STALE", "PUBLICATION_EVIDENCE_BINDING_INVALID",
+                      f"{stage}: {len(blockers)} evidence binding blocker(s); nothing was pushed",
+                      {"stage": stage, "blockers": blockers})
+
+
 def assessment_check(ex, worktree):
     """Every committed LR7 assessment must stay valid with the published results (exit 1 on an invalid one)."""
     with tempfile.TemporaryDirectory() as out:
@@ -2332,9 +2370,11 @@ def op_publish_prepare(ex, request, given):
                 earlier = ex.store.read(f"publications/{rid}")
                 if earlier is not None:
                     raise Refusal("CONFLICT", "ALREADY_PUBLISHED", f"{rid} already has a publication marker")
-            temporal_paths = [path for path in ex.git("diff", "--name-only", "--no-renames", "-z",
-                              parents[0], tip).split("\0") if path.startswith(temporal_attestation.DIRECTORY + "/")]
+            recovered_paths = ex.git("diff", "--name-only", "--no-renames", "-z",
+                                     parents[0], tip).split("\0")
+            temporal_paths = [path for path in recovered_paths if path.startswith(temporal_attestation.DIRECTORY + "/")]
             with Worktree(ex, tip) as recovered:
+                check_fresh_publication(recovered, recovered_paths, "publish.prepare.recovery")
                 check_temporal_publication(ex, recovered, temporal_paths, request["requestId"], p["submissionRequestIds"])
             title = message[0]
             body = (f"Recovered legacy Factory publication {request['requestId']} on {parents[0][:12]}.\n\n"
@@ -2414,6 +2454,7 @@ def op_publish_prepare(ex, request, given):
                 path.write_bytes(blob)
                 written.append(str(path.relative_to(wt)))
         format_files(ex, wt, written)
+        check_fresh_publication(wt, written, "publish.prepare")
         steps = []
         if any(props for _, _, _, props in staged):
             steps.append(run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex"))
@@ -2521,9 +2562,10 @@ def op_publish_sync(ex, request, given):
             raise Refusal("CONFLICT", "BRANCH_NOT_PUBLISHABLE", f"{branch} changes {len(foreign)} file(s) a publication "
                                                                 f"may not change (first: {foreign[0]}); nothing was run",
                           {"paths": foreign[:50]})
-        temporal_paths = [path for path in ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
-                                                   cwd=wt).split("\0")
-                          if path.startswith(temporal_attestation.DIRECTORY + "/")]
+        changed_paths = ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
+                               cwd=wt).split("\0")
+        check_fresh_publication(wt, changed_paths, "publish.sync")
+        temporal_paths = [path for path in changed_paths if path.startswith(temporal_attestation.DIRECTORY + "/")]
         check_temporal_publication(ex, wt, temporal_paths, p["publicationRequestId"])
         steps = [run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex")]
         regenerated = status_paths(ex, wt)
