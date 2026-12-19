@@ -2021,6 +2021,21 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
                 return close(q, fresh, f"infrastructure: bounded recovery exhausted ({reason})")
             raise
     # Still reconcile active groups above, even with no source candidates.
+    # A previous queue failure is not permanent after the exact source has
+    # been repaired and checked on current main. Recover a bounded number
+    # before the blocked-label filter hides otherwise compatible candidates.
+    queued = q.candidates(listed)
+    blocked = [p for p in queued if "queue:blocked" in q.labels(p)]
+    if reserved is None and len(queued) >= 2 and blocked:
+        recovery_base = q.main_sha()
+        recovered = False
+        for candidate in blocked[:4]:
+            try:
+                recovered = q.recover_blocked_candidate(candidate, owner, recovery_base) or recovered
+            except Exception as error:  # noqa: BLE001 - never admit on uncertain recovery
+                q.notice(f"#{candidate['number']}: blocker recovery deferred ({type(error).__name__})")
+        if recovered:
+            listed = list(q.pages("/pulls?state=open&base=main"))
     if len(q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])) < 2:
         q._batch_sync_poll_hint = None
         q._batch_prepared_cohort = None
