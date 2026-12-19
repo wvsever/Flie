@@ -57,8 +57,8 @@ def fixtures(m):
     }
     assessment = {
         "id": m["assessmentId"], "propositionDigest": m["propositionDigest"],
-        "asOf": DATE, "staleReasons": [], "temporalValidity": {"status": "VALID"},
-        "qualifiedDimensions": sorted(app.POSITIVE), "dependencyDigests": m["dependencyDigests"],
+        "asOf": DATE, "staleReasons": [], "temporalValidity": {"status": "VALID", "evaluatedAsOf": DATE},
+        "qualifiedDimensions": sorted([*app.POSITIVE, "productRelevance/construction"]), "dependencyDigests": m["dependencyDigests"],
         "sourceDigests": m["sourceDigests"], "resultSha256": "d" * 64,
     }
     dep = dict(row, id=DEP, digest="b" * 64)
