@@ -651,6 +651,17 @@ class WorkflowTest(unittest.TestCase):
         fast = next(step for step in steps if step.get("id") == "lease_fast")
         self.assertIn("--lease-only", fast["run"])
         self.assertIn("steps.pending.outputs.lease_candidate == '1'", fast["if"])
+        self.assertIn("github.event_name != 'push' && inputs.mode != 'serialized'", fast["if"])
+        self.assertIn("--lane core sweep --adaptive --lease-only", fast["run"])
+        # Recovery must skip heavy setup only after the actual sparse sweep
+        # reports that the exact selected inventory required no full setup.
+        for step in steps:
+            if ("git sparse-checkout disable" in step.get("run", "")
+                    or step.get("name") in ("Ensure PDF text extractor is available", "Answer requests",
+                                            "Restore evidence, extraction and context caches",
+                                            "Drop cached extractions of other extraction code",
+                                            "Fingerprint the caches", "Save the caches if their content changed")):
+                self.assertIn("&& steps.lease_fast.outputs.full_setup_required != '0'", step["if"])
         for name in ("Materialize the pinned corpus for state-changing work",
                      "Ensure PDF text extractor is available", "Answer requests"):
             step = next(s for s in steps if s.get("name") == name)
