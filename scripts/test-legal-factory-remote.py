@@ -1796,6 +1796,70 @@ class ClaimTest(Fixture):
         self.assertEqual(self.send(self.runner(), body)["status"], "OK")
 
 
+    def test_response_blob_transport_failure_is_not_missing_dependency(self):
+        ex = self.runner()
+        qid, package = self.define(ex, [1])
+        request = self.request("claims.claim", {
+            "packageId": package["packageId"], "role": "REVIEWER", "queueRequestId": qid})
+        target = remote.response_path(qid)
+        original = ex.store.git
+
+        def unavailable(*args, **kwargs):
+            if args[0] == "show" and args[1].endswith(":" + target):
+                if kwargs.get("check", True):
+                    raise claims.LedgerError("injected partial-clone blob fetch failure")
+                return subprocess.CompletedProcess(args, 1, b"", b"transport failed")
+            return original(*args, **kwargs)
+
+        with mock.patch.object(ex.store, "git", side_effect=unavailable):
+            with self.assertRaises(claims.LedgerError):
+                self.send(ex, request)
+        self.assertFalse(ex.store.exists(remote.response_path(request["requestId"])))
+        recovered = self.send(self.runner(), request)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
+
+    def test_store_retries_immutable_blob_once_and_preserves_absence(self):
+        ex = self.runner()
+        target = "responses/synthetic.json"
+        ex.store.write({target: b"{}"}, "synthetic response")
+        original = ex.store.git
+        attempts = []
+
+        def once(*args, **kwargs):
+            if args[0] == "show" and args[1].endswith(":" + target):
+                attempts.append(args)
+                if len(attempts) == 1:
+                    return subprocess.CompletedProcess(args, 1, b"", b"temporary failure")
+            return original(*args, **kwargs)
+
+        with mock.patch.object(ex.store, "git", side_effect=once):
+            self.assertEqual(ex.store.read(target), b"{}")
+        self.assertEqual(len(attempts), 2)
+        self.assertIsNone(ex.store.read("responses/absent.json"))
+
+    def test_response_tree_failure_prevents_execution_until_recovery(self):
+        ex = self.runner()
+        ex.store.write({"responses/synthetic.json": b"{}"}, "synthetic response")
+        request = self.request("claims.status", {})
+        original = ex.store.git
+
+        def unavailable(*args, **kwargs):
+            if args[0] == "ls-tree":
+                if kwargs.get("check", True):
+                    raise claims.LedgerError("injected tree retrieval failure")
+                return subprocess.CompletedProcess(args, 1, b"", b"tree unavailable")
+            return original(*args, **kwargs)
+
+        with mock.patch.object(ex.store, "git", side_effect=unavailable):
+            with mock.patch.object(ex, "process", wraps=ex.process) as process:
+                with self.assertRaises(claims.LedgerError):
+                    self.send(ex, request)
+                process.assert_not_called()
+        self.assertFalse(ex.store.exists(remote.response_path(request["requestId"])))
+        recovered = self.send(self.runner(), request)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
+
+
 HEX = "c" * 64
 
 
@@ -2105,6 +2169,18 @@ class AssessmentTest(Fixture):
                    "versionId": "", "passageId": "p-" + f"{1:024x}", "provision": "synthetic article"}]}]},
                "continuity": "CONFIRMED", "methodology": "Synthetic only", "rationale": "Synthetic only", "blockers": []}
         params = {"packageId": package["packageId"], "fence": fence, "attestations": [att]}
+        missing_binding = self.send(ex, self.request("submit.temporal", params))
+        self.assertEqual(missing_binding["status"], "INVALID")
+        att["sourceDigests"] = t.exact_source_bindings(assessment, verification)
+        att["policySha256"] = entry["policySha256"]
+        tampered = copy.deepcopy(att)
+        tampered["sourceDigests"]["src-a"] = "0" * 64
+        refused = self.send(ex, self.request("submit.temporal", dict(params, attestations=[tampered])))
+        self.assertEqual(refused["status"], "INVALID")
+        tampered = copy.deepcopy(att)
+        tampered["policySha256"] = "0" * 64
+        refused = self.send(ex, self.request("submit.temporal", dict(params, attestations=[tampered])))
+        self.assertEqual(refused["status"], "STALE")
         wrong = self.send(ex, self.request("submit.temporal", dict(params, fence=fence+1)))
         self.assertEqual(wrong["errors"][0]["code"], "STALE_FENCE")
         submitted = self.ok(ex, "submit.temporal", params)
@@ -2118,6 +2194,16 @@ class AssessmentTest(Fixture):
         self.assertEqual(json.loads(git(self.origin, "show", f"{branch}:{path}")), att)
         self.assertEqual(git(self.origin, "diff", "--name-only", "main", branch), path)
         self.ok(ex, "publish.sync", {"publicationRequestId": published["requestId"]})
+        self.ok(ex, "publish.sync", {"publicationRequestId": published["requestId"]})
+        # Complete set checks must catch omissions even if the diff has no temporal path.
+        with remote.Worktree(ex, published["result"]["baseCommit"]) as omitted:
+            with self.assertRaises(remote.Refusal):
+                remote.check_temporal_publication(ex, omitted, [], published["requestId"])
+        with remote.Worktree(ex, published["result"]["commit"]) as exact:
+            remote.check_temporal_publication(ex, exact, [], published["requestId"])
+            (exact / path).unlink()
+            with self.assertRaises(remote.Refusal):
+                remote.check_temporal_publication(ex, exact, [], published["requestId"])
 
     def test_improvement_carries_no_assessment(self):
         ex = self.runner()
