@@ -253,6 +253,9 @@ def interval_projection(compiled, applicable, evaluated):
     if any(x[2].get("condition") or x[2]["legalForce"] in ("UNKNOWN", "SUSPENDED")
            or x[2]["application"] == "UNKNOWN" for x in intersecting):
         reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+    if any(x[2]["application"] == "APPLICABLE" and x[2]["legalForce"] != "IN_FORCE"
+           for x in intersecting):
+        reasons.add("TEMPORAL_SOURCE_CONFLICT")
     selected = None
     if len(active) == 1 and not reasons:
         x = active[0]
@@ -1074,6 +1077,11 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
     summary["historicalSourceBlockerObservationCounts"] = source_blockers.counts(rows, "historicalSourceBlockerObservations")
     summary["propositionsWithHistoricalSourceBlockerObservations"] = sum(
         bool(r["historicalSourceBlockerObservations"]) for r in rows)
+    temporal_recovery = temporal_attestation.recovery_backlog(rows, as_of)
+    summary["persistentTemporalAssessments"] = temporal_recovery["counts"]["persistentAssessments"]
+    summary["persistentTemporalPropositions"] = temporal_recovery["counts"]["persistentPropositions"]
+    summary["temporalOnlyRecoveryPropositions"] = temporal_recovery["counts"]["temporalOnlyPropositions"]
+    summary["temporalOnlyRecoveryAssessments"] = temporal_recovery["counts"]["temporalOnlyAssessments"]
     return {"schemaVersion":VERSION, "sourceBlockerSchemaVersion":source_blockers.VERSION, "geographicalScope":"BE", "domains":domains,
             "baseCommit":queue.base_commit(root), "asOf":as_of, "policyVersion":policy.current(policies)["policyVersion"],
             "ledgerProvided":ledger is not None, "ledgerAt":ledger_at, "ledgerDigest":queue.sha(ledger) if ledger is not None else None,
@@ -1082,6 +1090,7 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
             "evidenceValidationPerformed":evidence_cache is not None,
             "summary":summary, "invalidAssessments":invalid, "invalidResults":errors, "records":rows,
             "temporalAttestations":temporal_report,
+            "temporalRecovery":temporal_recovery,
             "adversarialDiscovery":targeted}
 
 
@@ -1096,6 +1105,10 @@ def markdown(report):
               "", "| Temporal attestation blocker | Count |", "|---|---:|"]
     for reason, count in sorted(s.get("temporalAttestationBlockerCounts", {}).items()):
         lines.append(f"| {reason} | {count} |")
+    lines += ["", "Temporal-only recovery is diagnostic discovery, not a claim or a validity extension.",
+              "", "| Priority | Distinct temporal-only recovery propositions |", "|---|---:|"]
+    for priority, count in report.get("temporalRecovery", {}).get("propositionsByPriority", {}).items():
+        lines.append(f"| {priority} | {count} |")
     lines += ["", "| Assessment invalidation reason | Count |", "|---|---:|"]
     for reason, count in sorted(s["assessmentInvalidationReasons"].items()):
         lines.append(f"| {reason} | {count} |")

@@ -240,3 +240,62 @@ The reported 1,389-observation material baseline is not the original LR7-D rejec
 ### Digest-bound advisory review targets
 
 The ledger's `resolutionReviewTargets` groups independent closure-review work by exact current proposition digest, retaining a distinct target for each origin observation and correction link. It prioritizes P0/P1 and, within a priority, finding-specific verification of an existing clean final review before reverification and new final review. Every target binds the original and correction result/finding hashes; existing clean final review references carry result hashes. Missing or ambiguous bindings, superseded output digests, disputed reviews and remediation-only follow-ups are counted separately, not silently dispatched. Group hashes pin the target set; no claim or assessment is generated. Agents must still revalidate current evidence, policy, dependencies, temporal validity and exclusive claim fences through the existing Factory protocol. A clean final PASS or legacy text match cannot close an observation. Multiple observations sharing a correction never inherit each other's closure.
+
+## Effective legal Factory throughput
+
+The unified LR7-D artifact includes `effective-throughput.json`, with a compact
+summary in reconciliation JSON and Markdown. It reuses the evidence-validated
+quality projection, independently verified finding-resolution throughput and
+the existing acceptance checklist from the same commit/date. Whole-corpus,
+original baseline and currently rejected scopes are separate. Counts are by
+unique proposition identity at its current digest; multiple current sidecars
+are activity rather than additional propositions. Positive correctness requires
+complete positive core dimensions, known legal force, verified evidence and
+graph checks, and no assessment conflict. Cross-date assessed coverage uses the
+existing validated temporal predicate. Cross-date verified correctness requires
+older, still-current support in every projected core dimension; an unrelated
+older sidecar cannot establish persistence for a newer dimension.
+
+Adjacent 1h, 6h, 24h, 7d and 30d UTC windows use the pinned commit timestamp
+and the earliest currently qualifying review completion per proposition. These
+are snapshot-conditioned completion observations, not reconstructed historical
+state transitions, publication dates or net progress. A repeated same-digest
+review can change the earliest currently qualifying timestamp when an earlier
+assessment becomes stale; the report does not imply a new legal discovery.
+Latency uses the earliest explicit same-digest REJECT result and first
+qualifying current assessment completion strictly after it, with measured/unknown counts
+and nearest-rank P50/P95/max. Claim-to-publication latency is not established.
+
+Verified finding closures are origin observations, not distinct semantic legal
+defects. Current substantive corrections with no recorded checklist blockers
+are candidates within the reconciled population, not accepted remediation.
+Formal acceptance remains unknown until an explicit verified lifecycle
+attestation exists. The report neither changes legal records nor authorizes
+retrieval, approval, dispatch or remediation.
+
+### Temporal coverage bottleneck diagnostics
+
+The effective throughput report partitions unique propositions by current coverage state, with a priority breakdown. Stale reason frequencies are reported separately for assessment files and distinct propositions; overlapping reasons must not be summed as unique records. A temporal-evidence-only candidate has no current assessment, passing evidence and graph checks, no projection conflict, and at least one validated historical sidecar whose entire recorded invalidation reason set is limited to TEMPORAL_COVERAGE_UNKNOWN and TEMPORAL_VERIFICATION_UNKNOWN and agrees with the temporal projection for the report date. Other invalidation reasons are retained. The candidate count is a diagnostic upper-bound opportunity for restoring some assessment coverage, not verified legal restoration, independent approval or permission to write an attestation.
+
+Verified-correct completion windows now use the latest of the earliest known completion timestamps of the current projected support for each core dimension. An early partial assessment is not attributed as completion of all dimensions; missing, invalid or future support timestamps prevent window attribution. This remains a snapshot-conditioned observation, not historical reconstruction.
+
+### Comparing pinned effective-throughput artifacts
+
+Version 1.1.0 adds current result-binding counts, complete core assessment
+coverage and compact proposition states keyed by proposition ID and current
+digest. Compare two chronological artifacts produced under the same review
+policy (download the LR7-D reconciliation artifacts from their respective runs):
+
+```sh
+PYTHONPATH=scripts python3 -m legalfactory.effective_throughput previous/effective-throughput.json current/effective-throughput.json
+```
+
+The comparison distinguishes same-digest gains, losses and retained coverage
+from changed revisions, added and removed propositions. Additional assessment
+files on unchanged digests with no outcome transition are reported separately.
+A changed source registry is disclosed; policy changes and mismatched or
+duplicate populations are refused. This is a comparison of observed snapshots,
+not proof of ancestry, legal causation, intermediate events or historical
+closure transitions. The previous version cannot support an identity-level
+comparison; use two version 1.1.0 artifacts. No additional corpus scan or
+Factory write is required.
