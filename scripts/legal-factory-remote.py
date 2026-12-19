@@ -253,6 +253,7 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                     frontier.append(dep)
     problem = branch_problem(commit, main_ref) if pending else None
     count = 0
+    isolated_failures = 0
     for _, path, raw in pending:
         name = path.rsplit("/", 1)[1]
         kind = remote.lane_of(raw)
@@ -280,7 +281,23 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                 if waiting_responses is not None:
                     waiting_responses[name[:-5]] = paths - present
                 continue
-        response = profiled_answer(ex, raw, name, session, commit, problem, lane)
+        try:
+            response = profiled_answer(ex, raw, name, session, commit, problem, lane)
+        except (claims.LedgerError, OSError, subprocess.SubprocessError):
+            # Only the dedicated read lane may continue after an uncertain
+            # attempt. Mutations and their local prerequisites retain their
+            # original ordering. Cyclic inventories are not independent.
+            if lane != "read-only" or kind != "read-only" or cycles:
+                raise
+            isolated_failures += 1
+            print(f"{name[:-5]}: interrupted read; original ID retained for recovery", file=sys.stderr)
+            # A broad outage must not cause an unbounded series of failed
+            # attempts. Re-establish the durable response view before any
+            # further admission, including checks of explicit dependencies.
+            if isolated_failures >= 3:
+                raise
+            ex.store.refresh()
+            continue
         if response is None:
             continue
         count += 1
@@ -289,6 +306,11 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
         print(f"{response['requestId']} {response['operation']} -> {response['status']}"
               + (f" ({response['errors'][0]['code']})" if response["errors"] else ""))
     print(f"{branch}: {count} request(s) answered" + (f" in the {lane} lane" if lane != "all" else ""))
+    if isolated_failures:
+        # Keep the workflow visibly failed and stop warm draining. The
+        # next scheduled sweep observes immutable successful responses and
+        # resumes only the original unanswered IDs.
+        raise claims.LedgerError(f"{isolated_failures} interrupted read request(s); recovery required")
     return count
 
 
