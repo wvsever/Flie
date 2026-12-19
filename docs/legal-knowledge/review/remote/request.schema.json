@@ -77,7 +77,9 @@
         "repair.verify",
         "reconciliation.define",
         "reconciliation.evidence",
-        "submit.reconciliation"
+        "submit.reconciliation",
+        "submit.repair",
+        "repair.report"
       ]
     },
     "parameters": {
@@ -2013,6 +2015,54 @@
               }
             },
             "required": ["packageId", "fence", "records"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "submit.repair"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "verificationRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              }
+            },
+            "required": ["verificationRequestId"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "repair.report"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "freshnessLimit": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
           }
         }
       }
