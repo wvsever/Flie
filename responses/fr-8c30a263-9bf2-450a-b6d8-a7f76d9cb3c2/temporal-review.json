@@ -1,0 +1,2430 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-091326400bad49372a71dfb3fdf3e543c814e07aec3d4d907db06fd393b4b432",
+   "assessmentSha256": "091326400bad49372a71dfb3fdf3e543c814e07aec3d4d907db06fd393b4b432",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "d7f9dfbd54c75997be24fa1c54887a8de3fefb4e7b67a4cafcccc5f44d90b018",
+    "atomicity": "fc9a1e36ec57dfb268b67d933f49fac237987ceb1a5f6153e4722d6a06275f14",
+    "contextCompleteness": "c0c973ed0d5c8255080484901bd9e78761f8058d3e427ee16a26a2c776cba57d",
+    "correctness": "1f5f4ff3442d816f6676e7e6a31306679be9fd0891d8d266a23fce6e26b7dadd",
+    "evidenceCompleteness": "5facc4b0d1dc4977c4b832cd822ffd137a2f8501e0b6fd76d7391ef55892bdb8",
+    "legalForce": "4d3428ed69dc6f72ca0842e5ba9f465c922df994a4a593584de1851f4daaa86c",
+    "logicalCompleteness": "780fa7f00df20a1312dbc7ef162a0d5e941bf2003834ecfaea3a283ce6320e27",
+    "productRelevance/cleaning": "ffb4cd8914bcb192c013aecb928a064d1b47306a8270ef6a16c6c2d737ab6b03",
+    "productRelevance/construction": "026c3be63d6b7f3f540565c391621e59e560e1c212228a81369b5c824c408fce",
+    "productRelevance/employment-agencies": "ffb4cd8914bcb192c013aecb928a064d1b47306a8270ef6a16c6c2d737ab6b03",
+    "productRelevance/logistics": "ffb4cd8914bcb192c013aecb928a064d1b47306a8270ef6a16c6c2d737ab6b03",
+    "productRelevance/maintenance": "ffb4cd8914bcb192c013aecb928a064d1b47306a8270ef6a16c6c2d737ab6b03",
+    "productRelevance/manufacturing": "ffb4cd8914bcb192c013aecb928a064d1b47306a8270ef6a16c6c2d737ab6b03",
+    "uniqueness": "b096161d93c12aa2b289ffb0b3a804055ab23de66b79f0920b18edf2988ccc75"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "AUTHORITY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+     ],
+     "explanation": "Report to the King is explanatory, not an operative current withholding rule. The later archived social-security Article 30bis §4 and Recovery Code Article 55 §§1–3 specify 35% and 15% respectively, excluding VAT, limited where applicable to debts at payment. The title combines several rules.",
+     "id": "f1",
+     "path": "/action/text",
+     "proposedCorrection": "Keep original report as contextual history and link separately reviewed binding provisions.",
+     "resolution": "OPEN",
+     "rootCause": "GUIDANCE_AS_LAW",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e5",
+      "e6",
+      "e7"
+     ],
+     "explanation": "The report's statement that chain joint liability is abandoned is historical. Archived Article 30bis §3/2 and Recovery Code Article 54 §8 provide stepped joint liability for unpaid amounts claimed from subcontractors, subject to their own conditions and distinct notice mechanisms. Do not retain chain abandonment as a current exception.",
+     "id": "f2",
+     "path": "/exceptions/0",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-95b9dd2baf6dec2ae331e522",
+      "p-01fb4e9221323c1c0ea5c5c8",
+      "p-07a31f6a647d23be01194a45",
+      "p-db38d9a6a5ee242177fc6071",
+      "p-0092b24d6492a5a0f04cfbbd",
+      "p-0efd8e5d3aecc5d521db4e14",
+      "p-ca666b97bb201a4a20e8cb9b",
+      "p-bb3b7b39b51fa15c5cb201df",
+      "p-2bba2ae34f1f7d38f95a79c2"
+     ],
+     "resolutionNote": "Historical statement only; current chain liability separately assessed.",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e7"
+     ],
+     "explanation": "The report does not establish a complete current payment decision: Article 55 §5 and Article 30bis §4 provide database and certificate requirements for invoices of at least EUR7143, with full statutory percentage if debt is confirmed greater than the withholding or the certificate is not supplied within a month. Social Article 30bis §4 also includes a non-Belgian employer exception subject to no Belgian social debts and valid posting certificates. No new rule proposed from this partial reading.",
+     "id": "f3",
+     "path": "/conditions/0",
+     "proposedCorrection": "Separate scope, debt-check, amount, certificate, posting exception and joint-liability rules; independently review applicable current versions and implementation.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "ATOMICITY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7"
+     ],
+     "explanation": "Combines social and fiscal payment withholding, debt caps, contract-conclusion liability, and chain liability. Preserve historical evidence but do not use as a single compliance decision.",
+     "id": "f4",
+     "path": "/title",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-cfa9bda8e0675df2e96ec456-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+   "originalResultSha256": "cdea894633d6711e2d69ae7beb556ef6d471ca476ac2ef2638b2eb5dadf12023",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "royal-decree-2007-12-27-gazette",
+     "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+     "sourceId": "royal-decree-2007-12-27",
+     "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "fod-withholding-construction",
+     "sourceSha256": "a9d6f86a1565b1a7491ff5622ba9bb0541d3ccb1c953f88844295ca28d134549"
+    },
+    {
+     "sourceId": "recovery-code-art-54",
+     "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+    },
+    {
+     "sourceId": "recovery-code-art-55",
+     "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-95b9dd2baf6dec2ae331e522"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-01fb4e9221323c1c0ea5c5c8"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-07a31f6a647d23be01194a45"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-db38d9a6a5ee242177fc6071"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0092b24d6492a5a0f04cfbbd"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0efd8e5d3aecc5d521db4e14"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-ca666b97bb201a4a20e8cb9b"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-bb3b7b39b51fa15c5cb201df"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-2bba2ae34f1f7d38f95a79c2"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-v2-20261213",
+   "originalUnreadSources": [
+    "Full current statutory chain including current Article 53 scope, Article 54 §§1–7, historical CIR92 402–403 and amendment instruments, all implementing provisions and subsequent effective versions."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+   "propositionId": "lk-808a60a3-1118-45db-b903-5757fb793623",
+   "records": {
+    "lk-808a60a3-1118-45db-b903-5757fb793623": {
+     "declaredLegalValidity": null,
+     "digest": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-95b9dd2baf6dec2ae331e522",
+       "quote": "Le critère de l’enregistrement n’intervient plus dans l’appréciation de",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-95b9dd2baf6dec2ae331e522",
+       "quote": "retenue uniquement en cas d’existence de dettes sociales et/ou fiscales",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-95b9dd2baf6dec2ae331e522",
+       "quote": "retenue étant limitée au montant de la dette avec un maximum de 35 %",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-95b9dd2baf6dec2ae331e522",
+       "quote": "(en matière de dettes sociales) ou de 15 % (en matière de dettes fiscales)",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+       "quote": "n’ont pas été effectuées correctement. La responsabilité solidaire en",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+       "quote": "chaîne est donc purement et simplement abandonnée.",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e7",
+       "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+       "quote": "du contrat et pour lequel malgré les dettes au moment du paiement des",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "fod-withholding-construction": "a9d6f86a1565b1a7491ff5622ba9bb0541d3ccb1c953f88844295ca28d134549",
+    "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+    "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+    "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+    "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+   }
+  },
+  {
+   "assessmentId": "qa-23c345dd6c49aab1e5604515c235acb5252637428340a47951a32234e9e3bd19",
+   "assessmentSha256": "23c345dd6c49aab1e5604515c235acb5252637428340a47951a32234e9e3bd19",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "5ef4b79fb4c8174cfaf0a3435795bd1edbd7f39afeda0484acf58e328b8adbab",
+    "atomicity": "79d4e1f1ff92c216a9b1aaca2f48089018af82b1a4e3c364422ea5f58573b48e",
+    "contextCompleteness": "2a47feeac965130caafa7399ca46f1800562fb2100f66c9754379e9008242cb9",
+    "correctness": "6d3d888b402b63a8cfa6851278e4bc5b7893a79bc2bc97d1b34875049c4bbe58",
+    "evidenceCompleteness": "8722ffc48f37b61714a3bc6c6f241073b708f0d9819c172a02e27caa9a23533b",
+    "legalForce": "b3ba775dc5e4982bd04c8a566f7eb2e977761757d74f132d77a55b531d864d70",
+    "logicalCompleteness": "a3b9e048406774852a728207e4acfa07ed224d2fca556e675b5443360ee97477",
+    "productRelevance/construction": "a378da1272c614e92c84d0a5cbb541221e729877776f36ec73bc61b50f66a87b",
+    "uniqueness": "5cd9da9baef2c1246062d77ccc17c394bf33a24d0960d5c470418715e7e0d1af"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "AUTHORITY",
+     "explanation": "The report is explanatory and cannot determine the operative deadline. Article 12 uses filing through the central platform, while Article 33 uses receipt for transitional direct filing.",
+     "id": "f1",
+     "path": "/action",
+     "proposedCorrection": "Separate report from operative Articles 12-14 and 32-33.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CONDITIONS",
+     "explanation": "The debt-based radiation procedure is discontinued only if the entrepreneur actually regularises within the specified period, not merely when that period expires.",
+     "id": "f2",
+     "path": "/conditions/0",
+     "proposedCorrection": "State actual timely regularisation as the condition.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "TIME",
+     "explanation": "The report's planned 2009 platform date is not evidence of actual activation; the operative transitional rule uses the quarter of activation.",
+     "id": "f3",
+     "path": "/timing/0",
+     "proposedCorrection": "Record planned versus actual date separately; actual activation remains unknown.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CURRENCY",
+     "explanation": "Article 12 registration procedure was repealed effective 2012-09-01.",
+     "id": "f4",
+     "path": "/action",
+     "proposedCorrection": "Keep only historical context.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "ATOMICITY",
+     "explanation": "Registration decision, radiation decision, hearing and publication/platform transition are distinct propositions.",
+     "id": "f5",
+     "path": "/action",
+     "proposedCorrection": "Separate historical duties and actors.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-2ff6a0cfa1870c69567d666b-INITIAL_REVIEW-gpt62-lr7c02-20261214.json",
+   "originalResultSha256": "7f3c396a2b9949d88b3fa0810ad2dbef78bb8d59b347c41913d8cd113f35bf84",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "royal-decree-2007-12-27-gazette",
+     "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+     "sourceId": "royal-decree-2007-12-27",
+     "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "recovery-code-art-54",
+     "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+    },
+    {
+     "sourceId": "rsz-royal-decree-1969",
+     "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-85bfd24048374c8d682b2f56"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e43ff4a625d220bc8c8acab7"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-54d052ca5422b4329d96b204"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-49959e7566ca8f49d9bbd226"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-95b9dd2baf6dec2ae331e522"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-f7fc5fdb7213aefb75d6d304"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0a36e495a0a96c690df0e6ff"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-630755c4783a8d3868fec2d9"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-7c945e4f62eed0315ba621c9"
+    }
+   ],
+   "originalReviewerSession": "gpt62-lr7c02-20261214",
+   "originalUnreadSources": [
+    "Authentic 2012 repealing instrument in corpus",
+    "Actual central platform activation record",
+    "Complete historical operative radiation provisions and applicable versions"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+   "propositionId": "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+   "records": {
+    "lk-cead0189-3e18-4ae5-ab52-d993d91b6655": {
+     "declaredLegalValidity": null,
+     "digest": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-85bfd24048374c8d682b2f56",
+       "quote": "n’interviendront que lorsque la Banque-Carrefour des Entreprises",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-85bfd24048374c8d682b2f56",
+       "quote": "développés, soit à partir 1er janvier 2009.",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-e43ff4a625d220bc8c8acab7",
+       "quote": "- La CEP prend une décision dans un délai de deux mois. Ce délai",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-e43ff4a625d220bc8c8acab7",
+       "quote": "être prolongé d’un mois à condition que la CEP en donne une",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-54d052ca5422b4329d96b204",
+       "quote": "Actuellement et en 2008 les décisions d’enregistrement ainsi que les",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-49959e7566ca8f49d9bbd226",
+       "quote": "la possibilité de régulariser dans un bref délai déterminé (ex. : une",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e7",
+       "passageId": "p-95b9dd2baf6dec2ae331e522",
+       "quote": "- Au plus tard un mois après que l’entrepreneur a reçu la proposition",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+    "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+    "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+    "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+   }
+  },
+  {
+   "assessmentId": "qa-8533ced9b8f75016bae98d8b3a6469d49ea444c894c4a689af26e88cac199754",
+   "assessmentSha256": "8533ced9b8f75016bae98d8b3a6469d49ea444c894c4a689af26e88cac199754",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "30c081d1eee3bf170702f2797c377157fd872fc1afe39f6efe6b55fe5347bc40",
+    "atomicity": "4b5574d0a241acdf9d257363b46ce48a9f2022a9cfdfcb85c5ca355c8e804d5a",
+    "contextCompleteness": "55a24ed00724da003733efc120c07f48ab2065da0a90b66b1bf5c1743703ca9b",
+    "correctness": "bf0e2d4d36d9ff791143be0395c5aaf612148929599b862204c64c0868785dcf",
+    "evidenceCompleteness": "894ea0dab8bed1ea4b562a12cdd1ffcbcea5f2c2e1a35d8371837301d88ab290",
+    "legalForce": "82ed74a5934a11dd52f045a05634c05827f2a97b2cc635b2cfa0014f90cf2f35",
+    "logicalCompleteness": "1927eb495d3ffc886ffd09f8186e4f9808e51587c155737265a338349bd1485e",
+    "productRelevance/cleaning": "bbb34d5578decceab6fe7d6625a1283a48636aac4d61abbb0704065befb4358e",
+    "productRelevance/construction": "a9ba1dec50446b1a3b7630de8560cbeff439b718064e979b867659e9e55d6147",
+    "productRelevance/employment-agencies": "b6f6816ede4b0acef7951f940aa130f485bd58952a7e55ec6a319d5759c30fd0",
+    "productRelevance/logistics": "bbb34d5578decceab6fe7d6625a1283a48636aac4d61abbb0704065befb4358e",
+    "productRelevance/maintenance": "bbb34d5578decceab6fe7d6625a1283a48636aac4d61abbb0704065befb4358e",
+    "productRelevance/manufacturing": "bbb34d5578decceab6fe7d6625a1283a48636aac4d61abbb0704065befb4358e",
+    "uniqueness": "a9c028819b3175fce5435b8d1bc150da3d07bd572baa9ece0a750d7f2f1daad4"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e2"
+     ],
+     "explanation": "The King may apply/disapply the provisions wholly or partly, if necessary subject to conditions set by him. The action omits the conditional power expressly contained in e2.",
+     "id": "f1",
+     "path": "/action/text",
+     "proposedCorrection": "Include conditional nature and verify actual implementing decrees before deriving worker obligations.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "EVIDENCE",
+     "evidenceIds": [
+      "e1",
+      "e3",
+      "e4"
+     ],
+     "explanation": "Quorum and unanimity are quoted, but the decisive-vote-only rule is omitted from e3/e4. e1 ends mid-word because of extraction.",
+     "id": "f2",
+     "path": "/conditions/0",
+     "proposedCorrection": "Acquire legible text and cite complete council voting requirement.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "Institutional power, not a direct company obligation. Possible indirect legal effect requires specific implementing decree.",
+     "id": "f3",
+     "path": "/actor/text",
+     "proposedCorrection": "Retain as legal context without inferring sector exemption.",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+   "originalResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "temporary-work-act-1987",
+     "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+     "sourceId": "labour-act-2026-05-18",
+     "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+     "sourceId": "labour-act-1971",
+     "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "vat-royal-decree-3",
+     "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+    },
+    {
+     "sourceId": "vat-code-art-53",
+     "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-f1b8c62efd02123abf4c32cf"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-0a57ed0212a3f3bb5ba3e222"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-dc7862084523992b76d447dc"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-05-20261214",
+   "originalUnreadSources": [
+    "Complete current Labour Act art. 3 scope and applicable implementing royal decrees; authentic versions and subsequent amendments of art. 4."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "400d2a3235cd257df4bc26d5203272c8c9d32b3ee4f3ab5b326d2c86eab452ab",
+   "propositionId": "lk-7f42eb38-afa4-4582-9a31-1f08e5d7b8e8",
+   "records": {
+    "lk-7f42eb38-afa4-4582-9a31-1f08e5d7b8e8": {
+     "declaredLegalValidity": null,
+     "digest": "400d2a3235cd257df4bc26d5203272c8c9d32b3ee4f3ab5b326d2c86eab452ab",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+       "quote": "De Koning kan op voorstel van de bevoegde paritaire comit",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+       "quote": "en na advies van de Nationale Arbeidsraad, de in artikel 3 genoemde bepalingen zo nodig onder door Hem te stellen voorwaarden, geheel of gedeeltelijk toepasselijk verklaren op de in dit artikel genoemde werknemers of niet toepasselijk verklaren op de werknemers die onder die bepaling vallen.",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+       "quote": "beraadslaagt en beslist hij alleen dan geldig wanneer ten minste de helft van de leden die de werkgevers vertegenwoordigen en de helft van de leden die de werknemers vertegenwoordigen aanwezig zijn.",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+       "quote": "Het voorstel moet bovendien worden genomen met eenparigheid van stemmen.",
+       "sourceId": "labour-act-1971",
+       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+    "labour-act-2026-05-18": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+    "temporary-work-act-1987": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+    "vat-code-art-53": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+    "vat-royal-decree-3": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+   }
+  },
+  {
+   "assessmentId": "qa-879c3c3a3958abe5c34a8c2c4f0f530a94613ac3e7a530a09c24480febd8139c",
+   "assessmentSha256": "879c3c3a3958abe5c34a8c2c4f0f530a94613ac3e7a530a09c24480febd8139c",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "c4c96fb2ba32451b8f85269b7d9569b6d7fc3ac83ae15211b2b13b3fbd69848c",
+    "atomicity": "0174f9e67db59215bd63ca270ec51609a1c5c5e0fe4ea450de26e0be9ca32846",
+    "contextCompleteness": "2457dc03729618fce2838807ed4a15ea274e3327e45ec553e885065e753cee64",
+    "correctness": "697ca62a4638415c623e9e391254f2e26888dbfbb426c3bd90fa5b850112a0d0",
+    "evidenceCompleteness": "d1126a3bc4e6eb903f31df15b5c7e83db6eb86912987cf41a76fab6ad7c91227",
+    "legalForce": "905a513816fb3be8c6ddb4c989aab229288f53b1d7cd59b4190ec1ffe39911fb",
+    "logicalCompleteness": "a0f9e85e1e392aec93a4db500a5279995b3401255979a2c609b53511eb51f390",
+    "productRelevance/construction": "5b5b7cac8c5e3748bbda9d0ee573e6b8410c4a2064bfb413ed726dfbedd12822",
+    "uniqueness": "5cd9da9baef2c1246062d77ccc17c394bf33a24d0960d5c470418715e7e0d1af"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "explanation": "Article 12 was repealed effective 2012-09-01.",
+     "id": "f1",
+     "path": "/action",
+     "proposedCorrection": "Keep historical only.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "COVERAGE",
+     "explanation": "Article 12 section 1 refers to eligibility under Article 2 and requests under Article 10 section 2. Article 33 also provides a historical transitional receipt-based clock.",
+     "id": "f2",
+     "path": "/conditions",
+     "proposedCorrection": "Bind the cross-references, eligibility/request scope and transitional trigger; preserve registered-letter notice and objective reasons.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "ATOMICITY",
+     "explanation": "Decision timing and a separate ground for rejecting an application are distinct legal consequences.",
+     "id": "f3",
+     "path": "/action",
+     "proposedCorrection": "Separate deadline, extension procedure and rejection ground.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-2ff6a0cfa1870c69567d666b-INITIAL_REVIEW-gpt62-lr7c02-20261214.json",
+   "originalResultSha256": "7f3c396a2b9949d88b3fa0810ad2dbef78bb8d59b347c41913d8cd113f35bf84",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "royal-decree-2007-12-27-gazette",
+     "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+     "sourceId": "royal-decree-2007-12-27",
+     "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "recovery-code-art-54",
+     "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+    },
+    {
+     "sourceId": "rsz-royal-decree-1969",
+     "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-f7fc5fdb7213aefb75d6d304"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-3eba52dbdd6acbe6f65bf92f"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-72c8ecc0be6b61f69504ce7f"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0a36e495a0a96c690df0e6ff"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-7c945e4f62eed0315ba621c9"
+    }
+   ],
+   "originalReviewerSession": "gpt62-lr7c02-20261214",
+   "originalUnreadSources": [
+    "Authentic 2012 repealing instrument in corpus",
+    "Actual platform activation date"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+   "propositionId": "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+   "records": {
+    "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1": {
+     "declaredLegalValidity": null,
+     "digest": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-f7fc5fdb7213aefb75d6d304",
+       "quote": "aanvraag binnen een termijn van twee maanden te rekenen vanaf de",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-f7fc5fdb7213aefb75d6d304",
+       "quote": "Die termijn kan met een maand worden verlengd op voorwaarde dat",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-f7fc5fdb7213aefb75d6d304",
+       "quote": "vermelde termijn in kennis stelt bij een ter post aangetekend schrijven.",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-f7fc5fdb7213aefb75d6d304",
+       "quote": "artikel 2 vormt het feit dat de aannemer nalaat gevolg te geven aan de",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-f7fc5fdb7213aefb75d6d304",
+       "quote": "Art. 12. § 1. Na onderzoek naar het vervuld zijn van de in artikel 2",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+    "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+    "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+    "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+   }
+  },
+  {
+   "assessmentId": "qa-9c8f447fbde281319b0ccd374379f603881feaae438dd13e37f9093fc97e1e3f",
+   "assessmentSha256": "9c8f447fbde281319b0ccd374379f603881feaae438dd13e37f9093fc97e1e3f",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "4c64047a2449977dc8d8027e9c38ed2d3ecf4163eb8556fdf8522dff485c811d",
+    "atomicity": "dadb5e0342f460399b3555c777d166450371a3de2a275308699eb4f519b7913b",
+    "contextCompleteness": "9d8d747a3884daed2d95b71bb3cd29d93062d5ce1f73a8e0b81188f637a493e5",
+    "correctness": "77e9064cca376e7d95a51f8daf28e4fa92ae68000b45c0a5601cd35b177d6ebc",
+    "evidenceCompleteness": "eb9bdb5a77bc4742bda86bf7a6aca2efa81c78b9bdaa665a045c1d2f3aae431d",
+    "legalForce": "e414e24fccface6f64b01bfee84aafa600f3528bf1311e17a22968939a4f53e7",
+    "logicalCompleteness": "c5627a8d32b290b050d01e32033cb424ca47f391d58ed6a78377cd64d2aef76d",
+    "productRelevance/cleaning": "611feadd49a51f578563b3f9c78ee9463771c5188fc8cfee29a646eabee28fee",
+    "productRelevance/construction": "f9ebdb64c61439c73f6c32087db3d1944454d812836d964f43c10635dd1c80d4",
+    "productRelevance/employment-agencies": "611feadd49a51f578563b3f9c78ee9463771c5188fc8cfee29a646eabee28fee",
+    "productRelevance/logistics": "611feadd49a51f578563b3f9c78ee9463771c5188fc8cfee29a646eabee28fee",
+    "productRelevance/maintenance": "611feadd49a51f578563b3f9c78ee9463771c5188fc8cfee29a646eabee28fee",
+    "productRelevance/manufacturing": "611feadd49a51f578563b3f9c78ee9463771c5188fc8cfee29a646eabee28fee",
+    "uniqueness": "1884b78a6021d255dfb2956a264fa0917dba6dd3846b25ea2783237f02f8157b"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1",
+      "e4"
+     ],
+     "explanation": "The Belgian Gazette reproduction of RD 3 August 2012 NUMAC 2012003237 explicitly repeals Articles 1–18 from 1 September 2012 (https://etaamb.openjustice.be/nl/koninklijk-besluit-van-03-augustus-2012_n2012003237.html). The authentic amending instrument remains unarchived; consolidated Article 6 gives the explicit repeal marker. The consolidated Article 3 is a distinct meat-sector rule restored from 22 December 2015. The old commission routing cannot establish current registration duties.",
+     "id": "f1",
+     "path": "/limitations",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-b4b412cdf72881d38420fedd",
+      "p-5e7b6fdc69fb80c7804dd495",
+      "p-f9936ac6c2a6ecebe4cc5d1d"
+     ],
+     "resolutionNote": "Retain historical routing only. Current business registration/other obligations must not be inferred.",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+     ],
+     "explanation": "Original Article 3 §2 correctly distinguishes natural persons, legal persons, temporary or silent partnerships, maatschap, and the Article 2 §5 applicant. Complete former Article 2 §5 qualifications and transitional filing procedure have not been independently reviewed for this item.",
+     "id": "f2",
+     "missingSource": "Full historical Articles 2 §5, 3 §1 and 32–33 procedural context, authentic repeal instrument.",
+     "path": "/conditions/0",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-cfa9bda8e0675df2e96ec456-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+   "originalResultSha256": "cdea894633d6711e2d69ae7beb556ef6d471ca476ac2ef2638b2eb5dadf12023",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "royal-decree-2007-12-27-gazette",
+     "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+     "sourceId": "royal-decree-2007-12-27",
+     "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "fod-withholding-construction",
+     "sourceSha256": "a9d6f86a1565b1a7491ff5622ba9bb0541d3ccb1c953f88844295ca28d134549"
+    },
+    {
+     "sourceId": "recovery-code-art-54",
+     "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+    },
+    {
+     "sourceId": "recovery-code-art-55",
+     "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-b4b412cdf72881d38420fedd"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-5e7b6fdc69fb80c7804dd495"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-f9936ac6c2a6ecebe4cc5d1d"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-v2-20261213",
+   "originalUnreadSources": [
+    "Authentic RD 3 August 2012 NUMAC 2012003237 not archived; public Gazette reproduction read. Full historical Article 2 §5 and Article 3 §1 / Article 32 transitional applicability."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+   "propositionId": "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+   "records": {
+    "lk-7abe16ad-12d3-4320-8957-8c57b8fde550": {
+     "declaredLegalValidity": null,
+     "digest": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-b4b412cdf72881d38420fedd",
+       "quote": "§ 2. De aanvraag tot registratie wordt gericht tot de voorzitter van de",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-b4b412cdf72881d38420fedd",
+       "quote": "de aanvrager zijn woonplaats heeft, wanneer het een natuurlijk",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-b4b412cdf72881d38420fedd",
+       "quote": "de aanvrager zijn maatschappelijke zetel heeft, wanneer het een",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-b4b412cdf72881d38420fedd",
+       "quote": "worden gericht tot de voorzitter van de centrale registratiecommissie.",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "fod-withholding-construction": "a9d6f86a1565b1a7491ff5622ba9bb0541d3ccb1c953f88844295ca28d134549",
+    "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+    "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+    "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+    "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+   }
+  },
+  {
+   "assessmentId": "qa-a9cee4eb094c820d4b4d1cac6d3d34ae9455f80b04a182a14e3c4bf100656d33",
+   "assessmentSha256": "a9cee4eb094c820d4b4d1cac6d3d34ae9455f80b04a182a14e3c4bf100656d33",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "aca3e3f9690d040118b62bb65d1c4c5392f96ffdeda387030b8c92f0d90746fa",
+    "atomicity": "f722f9ad2126329753c386769fc832b9eafb15db20022d78ce3af922b29bc1e1",
+    "contextCompleteness": "022b3463660b44a523fb42571498141f625c2c9da8e43cbe4a9289abc995ac67",
+    "correctness": "71995ef50c122f6ac04438b87297fb46dac41fd2c0826856933cc686c106e06d",
+    "evidenceCompleteness": "329e5449ba27b1bcca2825f35a047060458f64cda459e1abaac9263c7ef78a80",
+    "legalForce": "39d9aedf8f13f57d798e0d6ef13713dc156301d2f0ed3802900de3fdf54895f3",
+    "logicalCompleteness": "7258710fe7e0f981bbf08222b0797a4560b3d4f6b798634d52987061d7a7ee77",
+    "productRelevance/cleaning": "f7ccf8f4e4a898a68c0b512cd26c547918bbe844439d2bb4568f5a14db66e53d",
+    "productRelevance/construction": "c9f67936470be0cde26e2732233d78a656b3b759f4d5d584b0e4c8b7d86a7412",
+    "productRelevance/employment-agencies": "d4eff857873b30aeb6be1dfc37b6f9f3cded2ece5d3e1875a6d2825e985aa1c7",
+    "productRelevance/logistics": "f7ccf8f4e4a898a68c0b512cd26c547918bbe844439d2bb4568f5a14db66e53d",
+    "productRelevance/maintenance": "f7ccf8f4e4a898a68c0b512cd26c547918bbe844439d2bb4568f5a14db66e53d",
+    "productRelevance/manufacturing": "f7ccf8f4e4a898a68c0b512cd26c547918bbe844439d2bb4568f5a14db66e53d",
+    "uniqueness": "6fa1ad13ae15be17d05bc81a85c06c2ccf4c4ac11d8125457a10c0e7da21243a"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "explanation": "Art. 9bis adds the user-provided previous agency-worker count for the insertion motive in art. 1 §1bis; the agency inserts it in the contract. Art. 8ter addresses corresponding mission-letter particulars but its regime depends on binding CAOs (§5). The art. 9 text itself is supported; these are distinct conditional contexts, not additional universal particulars.",
+     "id": "f1",
+     "path": "/conditions",
+     "proposedCorrection": "Link the conditional context and separately establish the effective CAOs and user agreement under art. 17.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "AUTHORITY",
+     "evidenceIds": [
+      "e4"
+     ],
+     "explanation": "e4 is a Justel amending note, not the operative commencement clause of the Act 7 October 2022.",
+     "id": "f2",
+     "path": "/timing/0",
+     "proposedCorrection": "Acquire authentic amending act and applicable commencement.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Correct agency contract particulars may matter to construction users indirectly/contextually; original actor-scope rejection should not erase valid agency-sector knowledge.",
+     "id": "f3",
+     "path": "/limitations",
+     "proposedCorrection": "Keep agency actor and contextual classification.",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-38770912433921d485766f09-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+   "originalResultSha256": "e980a67c9ed91fd17af1144f6c7aa35c10400724523d53d75aed844e1132019b",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "temporary-work-act-1987",
+     "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+     "sourceId": "labour-act-2026-05-18",
+     "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+     "sourceId": "labour-act-1971",
+     "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "vat-royal-decree-3",
+     "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+    },
+    {
+     "sourceId": "vat-code-art-53",
+     "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-1be59d853ac438320f9e79d5"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-136acb4e7fc0f1e45e27952e"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-7a9fc93e6cefcc431efdb4f3"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-05-20261214",
+   "originalUnreadSources": [
+    "Authentic Act 7 October 2022 art. 12 and commencement clause, later amendments; Act 24 July 1987 art. 17 and applicable binding CAOs for arts. 8ter and 9bis. Official FOD guidance is corroborative, not binding law."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "207a783dd8a3e4c9f85f4d90de1ec5570aaf0dea3fabc929c3c65934c0d13b6f",
+   "propositionId": "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+   "records": {
+    "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2": {
+     "declaredLegalValidity": null,
+     "digest": "207a783dd8a3e4c9f85f4d90de1ec5570aaf0dea3fabc929c3c65934c0d13b6f",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-136acb4e7fc0f1e45e27952e",
+       "quote": "De arbeidsovereenkomst voor uitzendarbeid moet melding maken van de naam van de gebruiker, de reden, alsmede in voorkomend geval, de duur van de overeenkomst en de reden van de vervanging",
+       "sourceId": "temporary-work-act-1987",
+       "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-136acb4e7fc0f1e45e27952e",
+       "quote": "de beroepskwalificatie van de uitzendkracht, de plaats van tewerkstelling en de arbeidstijdregeling, het bedongen loon en de vergoedingen waarop de uitzendkracht recht heeft.",
+       "sourceId": "temporary-work-act-1987",
+       "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-136acb4e7fc0f1e45e27952e",
+       "quote": "Deze overeenkomst vermeldt ook de duur en de nadere regels betreffende de proeftijd.",
+       "sourceId": "temporary-work-act-1987",
+       "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-136acb4e7fc0f1e45e27952e",
+       "quote": "(1)<W 2022-10-07/09, art. 12, 032; Inwerkingtreding : 10-11-2022>",
+       "sourceId": "temporary-work-act-1987",
+       "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+    "labour-act-2026-05-18": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+    "temporary-work-act-1987": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+    "vat-code-art-53": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+    "vat-royal-decree-3": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+   }
+  },
+  {
+   "assessmentId": "qa-c31d313ab2d953bdee5703c65f5ad01614b38248f0aff18fdf0f247e4d264162",
+   "assessmentSha256": "c31d313ab2d953bdee5703c65f5ad01614b38248f0aff18fdf0f247e4d264162",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "e8d3b6e6b8acdb383b9669fdccd9bcbf856b5bbb816095fd9fb1189b94ab0243",
+    "atomicity": "7026c098136b5531e5601ef4bc4404c8d85b5e78416d6118110083c98570a95a",
+    "contextCompleteness": "14ba7ac7dcaa8216983f0c6ab716a2e9742ccaf3af591d31e68387cd87b5f0bd",
+    "correctness": "108ceeb254340feeb46cc267a8eecca8ca5fab02329a219eaf78fc9d75140df0",
+    "evidenceCompleteness": "2686e38f201d2555fd92d6f6d7e6d4862b8c81c7e0779e01cdd8766d0f0dd9c8",
+    "legalForce": "0d70e9d0693b8b3f9362b2715f7226ed8d904dea6eb410a34e9110b5682ea733",
+    "logicalCompleteness": "d883b5d906571873f80f13b579182694f470f9ef6981d70a43a113b6edb42757",
+    "productRelevance/cleaning": "47b839fbd88f89329cf0cafd5327f92700f957bd3af40f24d74d7b47f756d249",
+    "productRelevance/construction": "f3fd0b1718592190e71f423b47d4e4889cbdc3214d1ae9cbb96daefe2a922f5a",
+    "productRelevance/employment-agencies": "47b839fbd88f89329cf0cafd5327f92700f957bd3af40f24d74d7b47f756d249",
+    "productRelevance/logistics": "47b839fbd88f89329cf0cafd5327f92700f957bd3af40f24d74d7b47f756d249",
+    "productRelevance/maintenance": "47b839fbd88f89329cf0cafd5327f92700f957bd3af40f24d74d7b47f756d249",
+    "productRelevance/manufacturing": "47b839fbd88f89329cf0cafd5327f92700f957bd3af40f24d74d7b47f756d249",
+    "uniqueness": "0b8f8e723bf09e4887d8dc971b7dfe0d81ae72fe34bcfc9be18f7215e800a498"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e4",
+      "e5"
+     ],
+     "explanation": "The Belgian Gazette reproduction of RD 3 August 2012 NUMAC 2012003237 explicitly repeals Articles 1–18 from 1 September 2012 (https://etaamb.openjustice.be/nl/koninklijk-besluit-van-03-augustus-2012_n2012003237.html). The authentic amending instrument remains unarchived; consolidated Article 6 gives the explicit repeal marker. Original Article 6 §2 is historical and cannot establish a current successor notification duty.",
+     "id": "f1",
+     "path": "/limitations",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-dcae1563bd84283be0609ac2",
+      "p-f9936ac6c2a6ecebe4cc5d1d"
+     ],
+     "resolutionNote": "Historical context only; no current registration requirement inferred.",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "explanation": "The 15-day notice is triggered by continuation of activities after cessation; the notice counts as an application under Article 3, with original registration deemed valid for the continuer pending decision. Main claim is accurate as historical text, but the actor wording should preserve spouse or one or more heirs/successibles in direct line exactly, and the Article 3 procedural context remains incomplete.",
+     "id": "f2",
+     "missingSource": "Full historical Article 3 application procedure, succession scope and authentic repeal instrument.",
+     "path": "/timing/0",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-cfa9bda8e0675df2e96ec456-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+   "originalResultSha256": "cdea894633d6711e2d69ae7beb556ef6d471ca476ac2ef2638b2eb5dadf12023",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "royal-decree-2007-12-27-gazette",
+     "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+     "sourceId": "royal-decree-2007-12-27",
+     "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "fod-withholding-construction",
+     "sourceSha256": "a9d6f86a1565b1a7491ff5622ba9bb0541d3ccb1c953f88844295ca28d134549"
+    },
+    {
+     "sourceId": "recovery-code-art-54",
+     "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+    },
+    {
+     "sourceId": "recovery-code-art-55",
+     "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-dcae1563bd84283be0609ac2"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-f9936ac6c2a6ecebe4cc5d1d"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-v2-20261213",
+   "originalUnreadSources": [
+    "Authentic RD 3 August 2012 NUMAC 2012003237 not archived; public Gazette reproduction read and archive repeal marker corroborates it. Full historical Article 3 procedure and succession context."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+   "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+   "records": {
+    "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb": {
+     "declaredLegalValidity": null,
+     "digest": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-dcae1563bd84283be0609ac2",
+       "quote": "§ 2. Wanneer een geregistreerde aannemer zijn werkzaamheden",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-dcae1563bd84283be0609ac2",
+       "quote": "binnen vijftien dagen kennis geven aan de bevoegde registratie-",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-dcae1563bd84283be0609ac2",
+       "quote": "stopzet en die werkzaamheden worden voortgezet door de echtgenoot",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-dcae1563bd84283be0609ac2",
+       "quote": "commissie. Die kennisgeving geldt als een aanvraag tot registratie",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-dcae1563bd84283be0609ac2",
+       "quote": "commissie wordt de oorspronkelijke registratie geacht geldig te blijven",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "fod-withholding-construction": "a9d6f86a1565b1a7491ff5622ba9bb0541d3ccb1c953f88844295ca28d134549",
+    "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+    "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+    "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+    "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+   }
+  },
+  {
+   "assessmentId": "qa-cdac0cfe682092f04c645f6624e9494146c75c6edc704d04fbf790f7e5c872d6",
+   "assessmentSha256": "cdac0cfe682092f04c645f6624e9494146c75c6edc704d04fbf790f7e5c872d6",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "a5f78b5ae4d1a35ce5552dad31233a08f2d9d7e4c589ec22c9dcf87f4a21b644",
+    "atomicity": "394ed56792f21b154b18a8b1846ac30157f0827379cd79a0ba7404c2d395fb4b",
+    "contextCompleteness": "ac8d3ff681b3630183dd7bc5f1dfdda7e8665782f36c4d964e309cf236be2e34",
+    "correctness": "3a0bba8b332b68e62a2f0c5e2d4e9c1267807297806a4e3217fa588c8f2a5730",
+    "evidenceCompleteness": "bd6c61dc1aaf09d3c06b3ecf76672a7e06d8bba3e87e369f20731c91416a635b",
+    "legalForce": "761a168fa6c43fb50e234054d308feacc5770b8762ad61e1158d819b5a088ae3",
+    "logicalCompleteness": "7ca5a21921d594dc8c1a3b66b2e693d74db7d014013d364f7a977254dfc72cc6",
+    "productRelevance/cleaning": "bf68589f17363d8e78f13702f36ea34ed50a107cf986c3a76a16a24e57e9362f",
+    "productRelevance/construction": "1625cd892c8e24328df4a106c04fbdc61fb35cebf12aef509de412ff9b82228e",
+    "productRelevance/employment-agencies": "12d6498295e4d604476817400be20d0590e4379d9bd7b42357bd4e0835f63cea",
+    "productRelevance/logistics": "2e4f7807d90c4ca3e3f18fc1cdc7c62eb2b6f525042d26c8963d5b645b3a9209",
+    "productRelevance/maintenance": "b81695e16e9eddc9808063d1db98ab3d931804d318193e5eb14dd61fdf61200f",
+    "productRelevance/manufacturing": "dfdb778658c972b9d8457fe6de003b31953c6546684e2ef36a2d3794b2e7ae34",
+    "uniqueness": "53657ac1b63d4402a7c9d0293c97317c4b28631c7b7a9a65f770f5398da761e1"
+   },
+   "originalAsOf": "2026-12-13",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e2"
+     ],
+     "explanation": "Article 38 expressly limited the relevant activities to those falling within the scope of the construction joint committee from 1 January 2008 through 31 May 2009, by derogation from Article 1. Original and consolidated texts agree. The time-limited provision is spent, not the current definition of covered works.",
+     "id": "f1",
+     "path": "/timing/0",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-5389eafb9fed0852c2824c93",
+      "p-e7c80fe78423304a83701d7e"
+     ],
+     "resolutionNote": "Confirm original rejection for current actionable retrieval; preserve as historical context, do not classify the historic wording as false.",
+     "severity": "INFO"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "explanation": "The scope turns on activities falling within PC 124, not merely an employer's registration in that committee. The historical parent statute and complete PC 124 activity boundaries have not been independently reconstructed; avoid any claim of exhaustive historical scenario applicability.",
+     "id": "f2",
+     "missingSource": "Contemporaneous Article 30bis §7, Article 1 and complete PC 124 scope as applicable in 2008–2009.",
+     "path": "/actor/text",
+     "resolution": "BOUNDED",
+     "resolutionEvidence": [
+      "p-5389eafb9fed0852c2824c93",
+      "p-e7c80fe78423304a83701d7e",
+      "p-78f66be892dbd91170cfacaf"
+     ],
+     "resolutionNote": "Retain as a bounded historical proposition; full historical applicability remains unknown.",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-8fa5443bf6cbd936698eac74-INITIAL_REVIEW-chatgpt-lr7c-20261213.json",
+   "originalResultSha256": "cca747047995447ce60541e5a6a6ddeca6d85791e009b3d753e0db29e2100a5c",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "royal-decree-2007-12-27-gazette",
+     "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+     "sourceId": "royal-decree-2007-12-27",
+     "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-5389eafb9fed0852c2824c93"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e7c80fe78423304a83701d7e"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-78f66be892dbd91170cfacaf"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b10b1b65eda8deb8a7c67144"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-20261213",
+   "originalUnreadSources": [
+    "Complete contemporaneous Article 30bis §7, Article 1 and PC 124 activity boundaries."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+   "propositionId": "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+   "records": {
+    "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c": {
+     "declaredLegalValidity": null,
+     "digest": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-5389eafb9fed0852c2824c93",
+       "quote": "Art. 38. In afwijking van artikel 1, zijn, voor de periode van",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-5389eafb9fed0852c2824c93",
+       "quote": "1 januari 2008 tot 31 mei 2009, de werkzaamheden bedoeld in",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-5389eafb9fed0852c2824c93",
+       "quote": "sfeer van het Paritair Comité voor het bouwbedrijf vallen.",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+    "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+   }
+  },
+  {
+   "assessmentId": "qa-d5c8750ac8b30076bc5246a9fb1c2c0afb665c437d1f9a694a4c334f23d456e7",
+   "assessmentSha256": "d5c8750ac8b30076bc5246a9fb1c2c0afb665c437d1f9a694a4c334f23d456e7",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "eb38ff70d92261ad9249f4a271644f8ed89a5cbc297c78564c4efa867a645e77",
+    "atomicity": "b7035e65b33b7e2fffecd99e3140d1a7c7beb418171e45ed54690a063086141c",
+    "contextCompleteness": "660847dbe6ecec75149ee76f0b5a7d26b26e911ce98211f2a90737ec03aca396",
+    "correctness": "69fac7c226c3a810e1faf1f9bab85b7ee9403b57193027cc2fd3dd27d3ae4d8e",
+    "evidenceCompleteness": "ba2d608729c862570272e2bf9f321329c7b28ef55bdd30a009856fac5b84bcf3",
+    "legalForce": "44e4eded3ee7063523425339f0fcf865df34f136d1b1829b2066dadbd588fa4c",
+    "logicalCompleteness": "65e4d30de37f832395b9ac3bf2f1dd8d3ddae9f265bfacdc9615a72b81384a7d",
+    "productRelevance/construction": "3e0dfa7105605a010370c0b1c05a5bf73b8252d14970d4d85f95e549c86eecee",
+    "uniqueness": "5cd9da9baef2c1246062d77ccc17c394bf33a24d0960d5c470418715e7e0d1af"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "explanation": "Article 5 was repealed on 2012-09-01.",
+     "id": "f1",
+     "path": "/action",
+     "proposedCorrection": "Retain historical-only; no active registration requirement.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "COVERAGE",
+     "explanation": "The attachment list is not exhaustive and omits the inadmissibility consequence stated in evidence e1; distinct applicant categories and document requirements need separate treatment.",
+     "id": "f2",
+     "path": "/action",
+     "proposedCorrection": "Preserve inadmissibility and enumerate applicant-specific requirements.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "EXCEPTIONS",
+     "explanation": "Article 5 section 2 allows sworn or solemn declarations for specified documents not issued by the relevant state. The database exception also requires enterprise-counter confirmation, not mere presence of data.",
+     "id": "f3",
+     "path": "/exceptions",
+     "proposedCorrection": "Add the precise section 2 substitute, its conditions and authorized recipients; consolidate duplicate database wording.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "ATOMICITY",
+     "explanation": "The record combines multiple documentary duties by applicant class and separate substitution rules.",
+     "id": "f4",
+     "path": "/action",
+     "proposedCorrection": "Split if retained as historical legal propositions.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-2ff6a0cfa1870c69567d666b-INITIAL_REVIEW-gpt62-lr7c02-20261214.json",
+   "originalResultSha256": "7f3c396a2b9949d88b3fa0810ad2dbef78bb8d59b347c41913d8cd113f35bf84",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "royal-decree-2007-12-27-gazette",
+     "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+     "sourceId": "royal-decree-2007-12-27",
+     "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "recovery-code-art-54",
+     "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+    },
+    {
+     "sourceId": "rsz-royal-decree-1969",
+     "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-af73a8d18ab29068a106cf27"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-33c13974912b7010baa8df60"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-6dbd796f4e58768db2d5db8b"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b04df1aafecf56af98f92134"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a2c384e0d588b4b090f12f96"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-81f50f6e86ef4be7f3769694"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-8eac12a61656e65e57edb4c5"
+    }
+   ],
+   "originalReviewerSession": "gpt62-lr7c02-20261214",
+   "originalUnreadSources": [
+    "Authentic 2012 repealing instrument in corpus"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+   "propositionId": "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+   "records": {
+    "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97": {
+     "declaredLegalValidity": null,
+     "digest": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-af73a8d18ab29068a106cf27",
+       "quote": "op straffe van niet-",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-af73a8d18ab29068a106cf27",
+       "quote": "b) een uittreksel uit het strafregister of, bij ontstentenis, een gelijk-",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-33c13974912b7010baa8df60",
+       "quote": "c) een lijst met de namen van de bestuurders, de zaakvoerders en de",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-6dbd796f4e58768db2d5db8b",
+       "quote": "b) een bewijs van aansluiting bij een verzekeringsorganisme voor de",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-6dbd796f4e58768db2d5db8b",
+       "quote": "waaruit blijkt dat hij in die lidstaat geen achterstallige belastingen of",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e6",
+       "passageId": "p-b04df1aafecf56af98f92134",
+       "quote": "8° door de uitzendkantoren erkend voor activiteiten in de bouwsec-",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e7",
+       "passageId": "p-af73a8d18ab29068a106cf27",
+       "quote": "Met uitzondering van de stukken die gegevens bevatten",
+       "sourceId": "royal-decree-2007-12-27-gazette",
+       "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+    "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+    "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+    "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+   }
+  },
+  {
+   "assessmentId": "qa-f2238f49d140c20bc0ef3993443bb0f4e8d8d05f959f2fbe7f8724549a3187bc",
+   "assessmentSha256": "f2238f49d140c20bc0ef3993443bb0f4e8d8d05f959f2fbe7f8724549a3187bc",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "25569e57278dc736a6ea1a589cb2a12f0bab7dbea672586df52646099a6ecd2f",
+    "atomicity": "7ca4c58a5552a37b8471dcea36e3f933bed2a9d524e9ddf06cde93d10f172642",
+    "contextCompleteness": "52848ee3b86bfa0d762674f74a92425ac1250dfa7b6cd1a14ff9f8970bde2e1e",
+    "correctness": "4a3da2e8f27b03cd79c379407e93c558c209199d28ab3e59a2cec64bbc788a35",
+    "evidenceCompleteness": "5173f893de795bf5289849d880832e6d914a367e8754538e0ca26b153ca8e085",
+    "legalForce": "449a68100cb3dde1d3e5ee512f283a8178c351f0c059bb448f43388490855bb2",
+    "logicalCompleteness": "62285d40988e9caf2cd36460e3f248c984a6277ec01fc4aad7393d916be6cfaf",
+    "productRelevance/construction": "464ba8ded0e303914f0254eb6fab3c62de1ddcbcbc45707c6f5cefafe42e00df",
+    "uniqueness": "9bc3329110fff5ed222b84f84979139423c04d4486449ed1e7a634130ea523b1"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "ATOMICITY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "explanation": "The standing board size of fourteen under §1 is distinct from transitional appointment duration under §7. Ordinary appointment periods in §§3,5,6 differ. General binding decree identified NUMAC 2017200915, current status not established.",
+     "id": "f1",
+     "path": "/quantities/0",
+     "proposedCorrection": "Keep one-time historical provision separate from standing board composition; preserve historical restriction.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "explanation": "One-time sector fund appointment in 2016, not ordinary employer action.",
+     "id": "f2",
+     "path": "/actor/text",
+     "proposedCorrection": "Keep original rejection; contextual or historical retrieval only when appropriate.",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-14e2792dc693e558c48c1036-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+   "originalResultSha256": "e3e9c21dbf714a36de8866db62aa77e1fdb85201081a9e00c8ffe014161e6aeb",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "labour-act-1971",
+     "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+     "sourceId": "dimona-royal-decree-2002",
+     "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32"
+    },
+    {
+     "sourceId": "constructiv-statutes-cao-2016",
+     "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-2999446db74927468ba49ef2"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0ea974cb5eb3b2662720c497"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c04-20261214",
+   "originalUnreadSources": [
+    "Authentic RD 2017200915, later amendments and current governance rules."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "80a67ad1da6fedeebbbb828d61b7332a3cadc9f5b2909be592bd792324f89bcb",
+   "propositionId": "lk-efebddf2-3795-4da6-b062-6448ca7171e1",
+   "records": {
+    "lk-efebddf2-3795-4da6-b062-6448ca7171e1": {
+     "declaredLegalValidity": null,
+     "digest": "80a67ad1da6fedeebbbb828d61b7332a3cadc9f5b2909be592bd792324f89bcb",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-2999446db74927468ba49ef2",
+       "quote": "§ 7. In afwijking van artikel 18 § 3, § 5 en § 6 gaat",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-2999446db74927468ba49ef2",
+       "quote": "aanduiding voor 3 jaar en 3 maanden van de",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-0ea974cb5eb3b2662720c497",
+       "quote": "§ 1. Constructiv wordt bestuurd door een raad van",
+       "sourceId": "constructiv-statutes-cao-2016",
+       "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+    "dimona-royal-decree-2002": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+    "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+   }
+  }
+ ],
+ "baseCommit": "1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+ "manifestSha256": "16fdfe7f24d8053c094544b212cf3ef34a0b73f10dac5090d970c0f2472159d7",
+ "packageId": "lp-6d981455801e96ea9e288bd7",
+ "passages": {
+  "p-0092b24d6492a5a0f04cfbbd": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/recovery-code-art-55.jsonl",
+   "indexedRowSha256": "b1d1f09a811bd042e6467f4fceedec0c2ff956960ab869b5a12e5c5fb1046700",
+   "metadataConsistent": true,
+   "passageId": "p-0092b24d6492a5a0f04cfbbd",
+   "sourceId": "recovery-code-art-55",
+   "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-01fb4e9221323c1c0ea5c5c8": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "bc6d1245ca5209abf829831d072f5cdaab10e0903305baae07e338d8f2a64d2b",
+   "metadataConsistent": true,
+   "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-07a31f6a647d23be01194a45": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/social-security-act-1969.jsonl",
+   "indexedRowSha256": "a9ec64cfdf3b12d6ea42503098ce1a6855678641057d490237a5fd5b72bd9d85",
+   "metadataConsistent": true,
+   "passageId": "p-07a31f6a647d23be01194a45",
+   "sourceId": "social-security-act-1969",
+   "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-0a36e495a0a96c690df0e6ff": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27.jsonl",
+   "indexedRowSha256": "b8d96c720069a23979e34586cc7e819ca879e44025a342a0a7456d3e0fca7e2d",
+   "metadataConsistent": true,
+   "passageId": "p-0a36e495a0a96c690df0e6ff",
+   "sourceId": "royal-decree-2007-12-27",
+   "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-0a57ed0212a3f3bb5ba3e222": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "b7bcf3ecab1e3653d84420be25fe92ee9412e14348e673bd8564d2ead5420d1c",
+   "metadataConsistent": true,
+   "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-0ea974cb5eb3b2662720c497": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "355af169cd2b55d09c957d2f5a0468d18a4b2b4d0114c56e6bf6102b911d7ad4",
+   "metadataConsistent": true,
+   "passageId": "p-0ea974cb5eb3b2662720c497",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-0efd8e5d3aecc5d521db4e14": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/recovery-code-art-55.jsonl",
+   "indexedRowSha256": "6993f00abf48c330e4de0277e1c4fc7778ee63ffff5ea5f63d3f88dff1584f52",
+   "metadataConsistent": true,
+   "passageId": "p-0efd8e5d3aecc5d521db4e14",
+   "sourceId": "recovery-code-art-55",
+   "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-136acb4e7fc0f1e45e27952e": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/temporary-work-act-1987.jsonl",
+   "indexedRowSha256": "5b360cac45c574748c8f951104299539d35bdbc8030ee7d62aa015eb7056503b",
+   "metadataConsistent": true,
+   "passageId": "p-136acb4e7fc0f1e45e27952e",
+   "sourceId": "temporary-work-act-1987",
+   "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-1be59d853ac438320f9e79d5": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/temporary-work-act-1987.jsonl",
+   "indexedRowSha256": "6c5c0413600fe50b8a921ef74693e9e61cdc74679d5f69433479af64a27e9ecb",
+   "metadataConsistent": true,
+   "passageId": "p-1be59d853ac438320f9e79d5",
+   "sourceId": "temporary-work-act-1987",
+   "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-2999446db74927468ba49ef2": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "CAO",
+   "indexPath": "docs/legal-knowledge/generated/passages/constructiv-statutes-cao-2016.jsonl",
+   "indexedRowSha256": "06df42689bfe36b05520b34e13078a6b227c7f86c6d83f5deb5ee1dffa9bc453",
+   "metadataConsistent": true,
+   "passageId": "p-2999446db74927468ba49ef2",
+   "sourceId": "constructiv-statutes-cao-2016",
+   "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-2bba2ae34f1f7d38f95a79c2": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/recovery-code-art-55.jsonl",
+   "indexedRowSha256": "191e6a11c22fda25ca579799ec622bd6bfa962b7eab9bc285f410288d686dc45",
+   "metadataConsistent": true,
+   "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+   "sourceId": "recovery-code-art-55",
+   "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-33c13974912b7010baa8df60": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "ee5ecf851e618c92fc3285efa876bbca5b44dcbf8b56ca3a58d15d0a4b82f08d",
+   "metadataConsistent": true,
+   "passageId": "p-33c13974912b7010baa8df60",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-3eba52dbdd6acbe6f65bf92f": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "c53fcaf1620d1d32c2fb05b774fd690ac5d156fba9ad6cbd3f51f32bb1991dbe",
+   "metadataConsistent": true,
+   "passageId": "p-3eba52dbdd6acbe6f65bf92f",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-49959e7566ca8f49d9bbd226": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "7b39175438eb4ebff43147c53c5ef5ec1186d632fe97b53abf83eba11dbb0bef",
+   "metadataConsistent": true,
+   "passageId": "p-49959e7566ca8f49d9bbd226",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-5389eafb9fed0852c2824c93": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "8264e34716268cccd070a8e1b265f5818a62e78ca80e66b62c07031b8f95497a",
+   "metadataConsistent": true,
+   "passageId": "p-5389eafb9fed0852c2824c93",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-54d052ca5422b4329d96b204": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "83f5e7c16f810ff4e279f8ea735bcb8f6d24081fb9577b138a0241ecca35d974",
+   "metadataConsistent": true,
+   "passageId": "p-54d052ca5422b4329d96b204",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-5e7b6fdc69fb80c7804dd495": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27.jsonl",
+   "indexedRowSha256": "ffb0c95f1805208bde6bd9306e4203a0e5b84ad8918fe740b60ea9d77695b185",
+   "metadataConsistent": true,
+   "passageId": "p-5e7b6fdc69fb80c7804dd495",
+   "sourceId": "royal-decree-2007-12-27",
+   "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-630755c4783a8d3868fec2d9": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "258834eb5281188a5f795d39085707fa48fde639f90f506fdd92f85e73cc0a20",
+   "metadataConsistent": true,
+   "passageId": "p-630755c4783a8d3868fec2d9",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-6dbd796f4e58768db2d5db8b": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "ea20f814fbb282506ade055e412d9716261a87bb84072a29ae754ae77852d6db",
+   "metadataConsistent": true,
+   "passageId": "p-6dbd796f4e58768db2d5db8b",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-72c8ecc0be6b61f69504ce7f": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "12f85aa632711329ceb7f0de40c720d686520dabf0a9deeb75a3567ffe357975",
+   "metadataConsistent": true,
+   "passageId": "p-72c8ecc0be6b61f69504ce7f",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-78f66be892dbd91170cfacaf": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "8cb8b4e353a4f6cead65ba12dde7fde504a7930d39dad25af220abb375c560e5",
+   "metadataConsistent": true,
+   "passageId": "p-78f66be892dbd91170cfacaf",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-7a9fc93e6cefcc431efdb4f3": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/temporary-work-act-1987.jsonl",
+   "indexedRowSha256": "f38b474dc42945c96c57b18c0334a46bb56dfedcf31fd81d5eb28c3802b0fc17",
+   "metadataConsistent": true,
+   "passageId": "p-7a9fc93e6cefcc431efdb4f3",
+   "sourceId": "temporary-work-act-1987",
+   "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-7c945e4f62eed0315ba621c9": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "1ba301701a55fca16e6b9629ac19810740e3659ab54666ac77734dcd08f2294e",
+   "metadataConsistent": true,
+   "passageId": "p-7c945e4f62eed0315ba621c9",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-81f50f6e86ef4be7f3769694": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27.jsonl",
+   "indexedRowSha256": "4f4772864f22f2a11a3b2f562c9578fddf66e3e7e9158fe7bd0438889689e26d",
+   "metadataConsistent": true,
+   "passageId": "p-81f50f6e86ef4be7f3769694",
+   "sourceId": "royal-decree-2007-12-27",
+   "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-85bfd24048374c8d682b2f56": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "7ed0c245c4c5b827a7bfdcd9619b3ab000bec64072cad8148abae2fe878b85ed",
+   "metadataConsistent": true,
+   "passageId": "p-85bfd24048374c8d682b2f56",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-8eac12a61656e65e57edb4c5": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "b4b2e9ed2c9b5894c0aba3f291efa058117960bfe9cd4d58828205f02ad8b1e3",
+   "metadataConsistent": true,
+   "passageId": "p-8eac12a61656e65e57edb4c5",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-95b9dd2baf6dec2ae331e522": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "4989e30a3e0a5f595d0475f8c289c8cbc0de27e5ef9237b5d01311915a7db584",
+   "metadataConsistent": true,
+   "passageId": "p-95b9dd2baf6dec2ae331e522",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-a2c384e0d588b4b090f12f96": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "129af0582a05ddc09ea8c5c4671e329c27bf4365fb33463eb15185ec0be875bd",
+   "metadataConsistent": true,
+   "passageId": "p-a2c384e0d588b4b090f12f96",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-af73a8d18ab29068a106cf27": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "58fe361ea387563084c72ef6b47870f50d65758546a28998a25487e3e22d3faa",
+   "metadataConsistent": true,
+   "passageId": "p-af73a8d18ab29068a106cf27",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b04df1aafecf56af98f92134": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "cf03178bc83301ed6799ad95143b320f426aa64f3ba74a137578366396100e9e",
+   "metadataConsistent": true,
+   "passageId": "p-b04df1aafecf56af98f92134",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b10b1b65eda8deb8a7c67144": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27.jsonl",
+   "indexedRowSha256": "3e2159c7370d2e3a8a78300070a07a74741f0af3baae46bf6e1ef2360410b0db",
+   "metadataConsistent": true,
+   "passageId": "p-b10b1b65eda8deb8a7c67144",
+   "sourceId": "royal-decree-2007-12-27",
+   "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b4b412cdf72881d38420fedd": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "3f1fa8674716722416be64b758cf278b9a67e4dfa19576dee10790f70faf37f0",
+   "metadataConsistent": true,
+   "passageId": "p-b4b412cdf72881d38420fedd",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-bb3b7b39b51fa15c5cb201df": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/recovery-code-art-55.jsonl",
+   "indexedRowSha256": "b84b5ffcce2de9f2cd131eba1af782957d678d187c17736262fe43b9549381a5",
+   "metadataConsistent": true,
+   "passageId": "p-bb3b7b39b51fa15c5cb201df",
+   "sourceId": "recovery-code-art-55",
+   "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-ca666b97bb201a4a20e8cb9b": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/recovery-code-art-55.jsonl",
+   "indexedRowSha256": "2f73ef8ba269589245d76377cd808c1e6af51db6ea8442dc4322b72ff6cb7a63",
+   "metadataConsistent": true,
+   "passageId": "p-ca666b97bb201a4a20e8cb9b",
+   "sourceId": "recovery-code-art-55",
+   "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-db38d9a6a5ee242177fc6071": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/recovery-code-art-54.jsonl",
+   "indexedRowSha256": "60f26d00a079795800e7e55e5f366b57e8d81bebe17e35d1ae4086e4c73d8bee",
+   "metadataConsistent": true,
+   "passageId": "p-db38d9a6a5ee242177fc6071",
+   "sourceId": "recovery-code-art-54",
+   "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-dc7862084523992b76d447dc": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "f747c6dc073b9b11ab784426168cf3820baac79b4302fcf40d804d1b3845bdac",
+   "metadataConsistent": true,
+   "passageId": "p-dc7862084523992b76d447dc",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-dcae1563bd84283be0609ac2": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "4e8ea14846da6744ac6e614edabad0771fd82319b99999b7e5b94a6150b6dd77",
+   "metadataConsistent": true,
+   "passageId": "p-dcae1563bd84283be0609ac2",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e43ff4a625d220bc8c8acab7": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "9bdd8bb1912ee98cfa730e4c64b18cea5fb6d4e420bb32c3c52689e917cda79b",
+   "metadataConsistent": true,
+   "passageId": "p-e43ff4a625d220bc8c8acab7",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e7c80fe78423304a83701d7e": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27.jsonl",
+   "indexedRowSha256": "07ec7d4785898421e11a94b7f3bc0c3f1814c26fffcf456470d38bc90d818e50",
+   "metadataConsistent": true,
+   "passageId": "p-e7c80fe78423304a83701d7e",
+   "sourceId": "royal-decree-2007-12-27",
+   "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-f1b8c62efd02123abf4c32cf": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/labour-act-1971.jsonl",
+   "indexedRowSha256": "749d1146f3fc3bf6ef9ee1421465cc313f3bc1bb1cd7a22900bffeae7f9d5919",
+   "metadataConsistent": true,
+   "passageId": "p-f1b8c62efd02123abf4c32cf",
+   "sourceId": "labour-act-1971",
+   "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-f7fc5fdb7213aefb75d6d304": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27-gazette.jsonl",
+   "indexedRowSha256": "6d2b6a67490c0d9fdc50f4137af53df871b30a3568d5771c2a59553259a7156a",
+   "metadataConsistent": true,
+   "passageId": "p-f7fc5fdb7213aefb75d6d304",
+   "sourceId": "royal-decree-2007-12-27-gazette",
+   "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-f9936ac6c2a6ecebe4cc5d1d": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/royal-decree-2007-12-27.jsonl",
+   "indexedRowSha256": "1c3c7e99ed50d94a112fe4d2a2700e22f7d4209f2076e10e8f3bba3f49cec395",
+   "metadataConsistent": true,
+   "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+   "sourceId": "royal-decree-2007-12-27",
+   "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "constructiv-statutes-cao-2016": {
+   "authority": "CAO",
+   "sha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+   "status": "VERIFIED"
+  },
+  "dimona-royal-decree-2002": {
+   "authority": "LEGISLATION",
+   "sha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+   "status": "VERIFIED"
+  },
+  "fod-withholding-construction": {
+   "authority": "INSTRUCTION",
+   "sha256": "a9d6f86a1565b1a7491ff5622ba9bb0541d3ccb1c953f88844295ca28d134549",
+   "status": "VERIFIED"
+  },
+  "labour-act-1971": {
+   "authority": "LEGISLATION",
+   "sha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+   "status": "VERIFIED"
+  },
+  "labour-act-2026-05-18": {
+   "authority": "LEGISLATION",
+   "sha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303",
+   "status": "VERIFIED"
+  },
+  "recovery-code-art-54": {
+   "authority": "LEGISLATION",
+   "sha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+   "status": "VERIFIED"
+  },
+  "recovery-code-art-55": {
+   "authority": "LEGISLATION",
+   "sha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+   "status": "VERIFIED"
+  },
+  "royal-decree-2007-12-27": {
+   "authority": "LEGISLATION",
+   "sha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+   "status": "VERIFIED"
+  },
+  "royal-decree-2007-12-27-gazette": {
+   "authority": "LEGISLATION",
+   "sha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+   "status": "VERIFIED"
+  },
+  "rsz-royal-decree-1969": {
+   "authority": "LEGISLATION",
+   "sha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+   "status": "VERIFIED"
+  },
+  "social-security-act-1969": {
+   "authority": "LEGISLATION",
+   "sha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+   "status": "VERIFIED"
+  },
+  "temporary-work-act-1987": {
+   "authority": "LEGISLATION",
+   "sha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+   "status": "VERIFIED"
+  },
+  "vat-code-art-53": {
+   "authority": "LEGISLATION",
+   "sha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+   "status": "VERIFIED"
+  },
+  "vat-royal-decree-3": {
+   "authority": "LEGISLATION",
+   "sha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
