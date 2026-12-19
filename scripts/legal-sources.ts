@@ -12760,8 +12760,7 @@ const SOURCES: readonly LegalSource[] = [
     id: 'be-2016206136-gazette-article',
     title:
       'Act of 1 December 2016 amending the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2016206136',
-    url:
-      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2016206136&pub_date=16-12-16',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2016206136&pub_date=16-12-16',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
@@ -12783,8 +12782,7 @@ const SOURCES: readonly LegalSource[] = [
     id: 'be-2013207188-original',
     title:
       'Royal decree of 21 December 2013 amending the royal decree of 27 December 2007, NUMAC 2013207188, original Dutch Gazette article',
-    url:
-      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2013207188&pub_date=2013-12-27',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2013207188&pub_date=2013-12-27',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
@@ -12795,8 +12793,7 @@ const SOURCES: readonly LegalSource[] = [
     id: 'be-2017011332-gazette-article',
     title:
       'Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUMAC 2017011332',
-    url:
-      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2017-03-30&numac=2017011332',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2017-03-30&numac=2017011332',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
@@ -12884,8 +12881,7 @@ const SOURCES: readonly LegalSource[] = [
     id: 'be-1999012464-gazette-article',
     title:
       'Royal decree of 31 May 1999 amending the royal decree of 11 March 1993 concerning child labour, NUMAC 1999012464',
-    url:
-      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=99-06-15&numac=1999012464',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=99-06-15&numac=1999012464',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
@@ -12896,8 +12892,7 @@ const SOURCES: readonly LegalSource[] = [
     id: 'be-2023047706-gazette-article',
     title:
       'Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficiency and environmentally friendly energy production, NUMAC 2023047706',
-    url:
-      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-12-07&numac=2023047706',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-12-07&numac=2023047706',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
@@ -12908,8 +12903,7 @@ const SOURCES: readonly LegalSource[] = [
     id: 'be-2006022715-gazette-article',
     title:
       'Royal decree of 1 July 2006 implementing articles 9ter and 9quater of the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2006022715',
-    url:
-      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2006022715&pub_date=06-07-28',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2006022715&pub_date=06-07-28',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
@@ -12920,8 +12914,7 @@ const SOURCES: readonly LegalSource[] = [
     id: 'be-2013206335-gazette-article',
     title:
       'Act of 11 November 2013 introducing a new social and fiscal scheme for occasional workers in the hotel and catering sector, NUMAC 2013206335',
-    url:
-      'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2013206335&pub_date=13-11-27',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2013206335&pub_date=13-11-27',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
