@@ -523,14 +523,42 @@ def prioritize_independent_claims(ex, visits, active, known_pending, global_rows
     return ordered, promotions, bypassed
 
 
+LEASE_ONLY_OPERATIONS = frozenset({"claims.renew", "claims.release", "claims.expire"})
+
+
+def lease_only_request(raw):
+    """Setup capability only: these handlers require no checked-out corpus.
+    Unknown, oversized, malformed or explicitly dependent work needs the full
+    worker. Authoritative request validation and the ledger still run normally."""
+    try:
+        if len(raw) > remote.MAX_REQUEST_BYTES:
+            return False
+        body = json.loads(raw)
+        operation = body.get("operation")
+        return (isinstance(operation, str) and operation in LEASE_ONLY_OPERATIONS
+                and isinstance(body.get("parameters"), dict) and not request_dependencies(raw))
+    except (ValueError, AttributeError, TypeError):
+        return False
+
+
+def lease_setup_result(required):
+    print(f"Lease-only worker: full setup required={int(required)}", flush=True)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            out.write(f"full_setup_required={int(required)}\n")
+
+
 def cmd_sweep(args):
     """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
     the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
     run that replaced it. One failing branch does not stop the others; the exit status reports it."""
+    if args.lease_only and args.lane != "serialized":
+        raise SystemExit("--lease-only requires the serialized lane")
     ex = executor(args)
     started = time.monotonic()
     failed = 0
     expired = 0
+    lease_reaped = False
 
     def reap_leases():
         nonlocal expired, failed
@@ -544,7 +572,7 @@ def cmd_sweep(args):
 
     # Reap before fetching the corpus or enumerating requests, which may be
     # slow or fail. Only the claim-writing lanes may mutate the ledger.
-    if args.lane not in ("read-only", "publication"):
+    if args.lane not in ("read-only", "publication") and not args.lease_only:
         reap_leases()
     main_ref = fetch_main(args)
     heads = request_heads(args)
@@ -599,6 +627,17 @@ def cmd_sweep(args):
                 failed += 1
                 print(f"{branch}: request scan failed: {error}", file=sys.stderr)
         global_rows = sorted(row for rows in active.values() for row in rows)
+        if args.lease_only:
+            # Decide on the exact inventory that will be executed, not the
+            # earlier workflow's hint. No heavy request or read prerequisite
+            # may enter the sparse worker, even on a later warm pass.
+            if scan_errors or any(not lease_only_request(raw) for _, _, raw in global_rows
+                                  if remote.lane_of(raw) == "serialized"):
+                lease_setup_result(True)
+                return 0
+            if not lease_reaped:
+                reap_leases()
+                lease_reaped = True
         known_pending = {path.rsplit("/", 1)[1][:-5] for _, path, _ in global_rows}
         _, cycles = dependency_order(global_rows)
         inventory_seconds += time.monotonic() - inventory_started
@@ -716,6 +755,8 @@ def cmd_sweep(args):
         return 1 if failed else 0
     # A long sweep may have seen additional leases expire since its start.
     reap_leases()
+    if args.lease_only and not failed and not skipped:
+        lease_setup_result(False)
     print(f"{len(heads)} request branch(es) swept; {expired} expired lease(s) requeued")
     step_summary("Factory sweep", {"lane": args.lane, "branches": len(seen), "passes": passes, "skippedBranches": skipped,
                                   **diagnostics, "failures": failed, "responsesWritten": sum(statuses.values()),
@@ -730,6 +771,8 @@ def cmd_pending(args):
     A push router can classify its branch in one scan, before either execution lane is queued."""
     if args.capabilities and (not args.branch or args.any):
         raise SystemExit("--capabilities requires --branch and exact counts")
+    if args.lease_candidate and (not args.any or args.lane != "serialized"):
+        raise SystemExit("--lease-candidate requires --any and the serialized lane")
     # Classification uses request and response refs only. The actual executor
     # independently fetches main and checks branch cleanliness before execution.
     store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
@@ -739,13 +782,15 @@ def cmd_pending(args):
         # A workflow gate only needs existence, not exact counts. A negative result still
         # requires scanning every head; the writer independently rechecks a fresh snapshot.
         heads.sort(key=lambda row: (row[1] != args.first, row[1]))
-        found = any(lane_matches(remote.lane_of(raw), args.lane)
-                    for sha, _ in heads for _, _, raw in request_rows(sha, answered))
-        pending = int(found)
+        found = next((raw for sha, _ in heads for _, _, raw in request_rows(sha, answered)
+                      if lane_matches(remote.lane_of(raw), args.lane)), None)
+        pending = int(found is not None)
         print(f"Unanswered {args.lane} work present: {bool(pending)}")
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
                 out.write(f"pending={pending}\n")
+                if args.lease_candidate:
+                    out.write(f"lease_candidate={int(found is not None and lease_only_request(found))}\n")
         return 0
     counts = {"read-only": 0, "serialized": 0, "publication": 0}
     read_only_needs_evidence = False
@@ -1001,6 +1046,8 @@ def main(argv=None):
     s.set_defaults(fn=cmd_process)
     s = sub.add_parser("sweep")
     s.add_argument("--first", help="request branch to answer before the others (the branch that was pushed)")
+    s.add_argument("--lease-only", action="store_true",
+                   help="serialized sparse fast path; report full_setup_required if any heavy work exists")
     s.add_argument("--publication-workers", type=int, choices=(1, 2, 3, 4), default=1,
                    help="maximum parallel prepare workers across request branches; sync stays sequential")
     s.add_argument("--drain-passes", type=int, choices=(1, 2, 3), default=1,
@@ -1009,6 +1056,7 @@ def main(argv=None):
     s = sub.add_parser("pending")
     s.add_argument("--branch", help="one request branch (default: all)")
     s.add_argument("--any", action="store_true", help="existence only: pending=0 or 1, no exact lane counts")
+    s.add_argument("--lease-candidate", action="store_true", help="hint whether first serialized work is lease-only")
     s.add_argument("--capabilities", action="store_true", help="include setup requirements and pinned branch tip")
     s.add_argument("--first", help="prefer this branch for the existence check")
     s.set_defaults(fn=cmd_pending)
