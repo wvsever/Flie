@@ -2654,6 +2654,85 @@ class AssessmentTest(Fixture):
             with self.assertRaises(remote.Refusal):
                 remote.check_temporal_publication(ex, exact, [], published["requestId"])
 
+    def test_history_reconciliation_fenced_publication_and_conflict(self):
+        from legalfactory import history_reconciliation as hr
+        original = self.review({"packageId": "lp-" + "1" * 24})
+        other = copy.deepcopy(original)
+        other["packageId"] = "lp-" + "2" * 24
+        other["actor"]["sessionId"] = "claude-other"
+        other["items"][0]["disposition"] = "INCOMPLETE"
+        for review in (original, other):
+            ref = f"{queue.RESULTS}/" + remote.results_mod.RESULT_NAME.format(
+                package=review["packageId"], phase=review["phase"], session=review["actor"]["sessionId"])
+            write_json(self.seed / ref, review)
+        a = self.assessment(original)
+        write_json(self.seed / quality.ASSESSMENTS / f"{quality.assessment_id(a)}.json", a)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-qm", "synthetic history disagreement")
+        git(self.seed, "push", "-q", "origin", "main")
+        ex = self.runner()
+        wanted = {"targets": [{"propositionId": pid(1), "phase": "FINAL_REVIEW"}]}
+        self_review = self.send(ex, self.request("reconciliation.define", wanted, SESSION_B))
+        self.assertEqual(self_review["status"], "INVALID")
+        defined = self.ok(ex, "reconciliation.define", wanted)
+        package = defined["result"]["package"]
+        target = ex.stored_json(defined["requestId"], "reconciliation-review.json")["targets"][0]
+        self.assertEqual(len(target["results"]), 2)
+        self.assertEqual(len(target["assessments"]), 1)
+        ordinary, ordinary_fence = self.claim(ex, [1], session=SESSION_B)
+        request = {"packageId": package["packageId"], "role": "REVIEWER",
+                   "queueRequestId": defined["requestId"]}
+        self.assertEqual(self.send(ex, self.request("claims.claim", request))["status"], "CONFLICT")
+        self.ok(ex, "claims.release", {"packageId": ordinary["packageId"], "fence": ordinary_fence}, SESSION_B)
+        fence = self.ok(ex, "claims.claim", request)["result"]["fence"]
+        qid, overlap = self.define(ex, [1], SESSION_B)
+        self.assertEqual(self.send(ex, self.request("claims.claim", {"packageId": overlap["packageId"],
+                            "role": "REVIEWER", "queueRequestId": qid}, SESSION_B))["status"], "CONFLICT")
+        rec = {"schemaVersion": "1.0.0", "target": target, "packageId": package["packageId"], "fence": fence,
+               "reviewerSession": SESSION_A, "reviewerFamily": "GPT-6.2", "reviewedOn": "2026-12-12",
+               "outcome": "UNRESOLVED", "differenceDimensions": ["EVIDENCE_AVAILABILITY"],
+               "scope": "Synthetic scope", "conclusion": "Evidence still missing",
+               "comparisons": {r["reference"]: "Preserve original observation" for r in target["results"]},
+               "evidence": [], "blockers": ["Missing source"]}
+        params = {"packageId": package["packageId"], "fence": fence, "records": [rec]}
+        def submit(p):
+            return self.send(ex, self.request("submit.reconciliation", p, actor={"family": "GPT-6.2"}))
+        self.assertEqual(submit(dict(params, fence=fence+1))["errors"][0]["code"], "STALE_FENCE")
+        changed = copy.deepcopy(rec)
+        changed["target"]["results"][0]["resultSha256"] = "0" * 64
+        self.assertEqual(submit(dict(params, records=[changed]))["status"], "INVALID")
+        changed = dict(rec, outcome="VERIFIED_RECONCILIATION", blockers=[])
+        self.assertEqual(submit(dict(params, records=[changed]))["status"], "INVALID")
+        # No ordinary result may use this claim.
+        ordinary_result = self.review(package)
+        ordinary_result["actor"]["sessionId"] = SESSION_A
+        self.assertEqual(self.send(ex, self.request("submit.result", {"fence": fence,
+                         "result": ordinary_result}))["status"], "INVALID")
+        staged = submit(params)
+        self.assertEqual(staged["status"], "OK", staged["errors"])
+        ident = hr.record_id(rec)
+        self.assertEqual(staged["result"]["reconciliations"], [ident])
+        self.assertEqual(submit(params)["errors"][0]["code"], "DUPLICATE_SUBMISSION")
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [staged["requestId"]]})
+        path = f"{hr.DIRECTORY}/{ident}.json"
+        branch = published["result"]["branch"]
+        self.assertEqual(json.loads(git(self.origin, "show", f"{branch}:{path}")), rec)
+        self.assertEqual(git(self.origin, "diff", "--name-only", "main", branch), path)
+        self.ok(ex, "publish.sync", {"publicationRequestId": published["requestId"]})
+        with remote.Worktree(ex, published["result"]["baseCommit"]) as omitted:
+            with self.assertRaises(remote.Refusal):
+                remote.check_reconciliation_publication(ex, omitted, [], published["requestId"])
+        with remote.Worktree(ex, published["result"]["commit"]) as exact:
+            remote.check_reconciliation_publication(ex, exact, [], published["requestId"])
+            self.assertEqual(hr.report(exact, queue.snapshot(exact), "2026-12-12")["counts"]
+                             ["unresolvedHistoryReconciliations"], 0)
+            report = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            self.assertEqual(report["counts"]["unresolvedHistoryReconciliations"], 1)
+            self.assertEqual(report["counts"]["verifiedHistoryReconciliations"], 0)
+            (exact / path).unlink()
+            with self.assertRaises(remote.Refusal):
+                remote.check_reconciliation_publication(ex, exact, [], published["requestId"])
+
     def test_improvement_carries_no_assessment(self):
         ex = self.runner()
         package, fence = self.claim(ex, [1], "IMPROVER", SESSION_A)

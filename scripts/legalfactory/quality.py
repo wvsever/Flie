@@ -1308,7 +1308,7 @@ class AssessmentValidationInputs:
 
 
 def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessment_cache=None, *,
-          authenticate_temporal=None):
+          authenticate_temporal=None, authenticate_reconciliation=None):
     root = pathlib.Path(root)
     day(as_of)
     schema, domains = load_contract(root)
@@ -1559,7 +1559,12 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
                              if (candidate := assessment_history_candidates(pid, digests[pid], by_pid[pid],
                                                                            history[pid], as_of)) is not None]
     summary["assessmentHistoryCandidatePropositions"] = len(historical_candidates)
+    from . import history_reconciliation
+    reconciliation_report = history_reconciliation.report(
+        root, {"raw": raw, "records": records, "results": results_entries}, as_of, authenticate_reconciliation)
+    summary.update(reconciliation_report["counts"])
     return {"assessmentHistoryCandidates": historical_candidates,
+            "historyReconciliations": reconciliation_report,
             "schemaVersion":VERSION, "sourceBlockerSchemaVersion":source_blockers.VERSION, "geographicalScope":"BE", "domains":domains,
             "baseCommit":queue.base_commit(root), "asOf":as_of, "policyVersion":policy.current(policies)["policyVersion"],
             "ledgerProvided":ledger is not None, "ledgerAt":ledger_at, "ledgerDigest":queue.sha(ledger) if ledger is not None else None,
