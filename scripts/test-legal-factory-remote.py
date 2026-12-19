@@ -619,6 +619,68 @@ class WarmSweepTest(Fixture):
         for body in (first, later):
             self.assertTrue(ex.store.exists(remote.response_path(body["requestId"])))
 
+    def test_read_only_drain_revisits_unchanged_tip_after_durable_dependency(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        dependency = self.request("claims.expire", {})
+        # A deliberately invalid read must still wait for its explicit dependency,
+        # then be refused by the normal request handler, not by the scheduler.
+        read = self.request("validate.digests", {"propositionIds": [pid(1)],
+                                                "queueRequestId": dependency["requestId"]})
+        for body in (dependency, read):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "dependent read")
+        git(self.seed, "push", "origin", branch)
+        ex, other = self.runner(), self.runner()
+        original = cli.process_branch
+        visits = []
+        def arriving(*args, **kwargs):
+            count = original(*args, **kwargs)
+            visits.append(args[2])
+            if len(visits) == 1:
+                self.assertEqual(count, 0)
+                self.send(other, dependency)
+            return count
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", side_effect=arriving), \
+                mock.patch.object(cli, "step_summary") as summary:
+            self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch, "--drain-passes", "3"]), 0)
+            report = summary.call_args.args[1]
+            self.assertEqual(report["dependencyReadinessRechecks"], 1)
+            self.assertEqual(report["dependencyReadyContinuations"], 1)
+            self.assertEqual(report["responsesWritten"], 1)
+        self.assertEqual(len(visits), 2)
+        self.assertEqual(visits[0], visits[1])
+        self.assertEqual(json.loads(ex.store.read(remote.response_path(read["requestId"])))["status"], "INVALID")
+
+    def test_read_only_drain_does_not_poll_unready_dependency(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        dependency = self.request("claims.expire", {})
+        read = self.request("validate.digests", {"propositionIds": [pid(1)],
+                                                "queueRequestId": dependency["requestId"]})
+        for body in (dependency, read):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "dependent read")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", wraps=cli.process_branch) as visits, \
+                mock.patch.object(cli, "step_summary") as summary:
+            self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch, "--drain-passes", "3"]), 0)
+            self.assertEqual(visits.call_count, 1)
+            self.assertEqual(summary.call_args.args[1]["dependencyReadinessRechecks"], 1)
+            self.assertEqual(summary.call_args.args[1]["dependencyReadyContinuations"], 0)
+        self.assertFalse(ex.store.exists(remote.response_path(read["requestId"])))
+
     def test_pinned_or_state_changing_worker_cannot_drain_new_tips(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -799,6 +861,44 @@ class WarmSweepTest(Fixture):
 
 
 class PendingLaneRoutingTest(Fixture):
+    def test_isolated_shallow_router_matches_full_counts_without_writing(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        ex = self.runner()
+        answered = self.request("claims.status", {})
+        self.send(ex, answered)
+        self.send(ex, self.request("claims.status", {}))
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        for body in (answered, self.request("claims.renew", {}), self.request("publish.prepare", {}),
+                     self.request("validate.digests", {"propositionIds": [pid(1)]})):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request")
+        git(self.seed, "push", "origin", branch)
+        checkout = self.base / "router"
+        git(self.base, "clone", "--quiet", "--depth=1", "--branch", "main", self.origin.as_uri(), str(checkout))
+        output = self.base / "routing-output"
+        args = ["pending", "--branch", branch]
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(args), 0)
+        expected = output.read_text()
+        output.unlink()
+        with mock.patch.object(cli, "ROOT", checkout), mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(args + ["--shallow-route"]), 0)
+            for extra in (["--any"], ["--capabilities"]):
+                with self.assertRaisesRegex(SystemExit, "isolated router"):
+                    cli.main(args + ["--shallow-route", *extra])
+        self.assertEqual(output.read_text(), expected)
+        self.assertEqual(expected, "pending=3\nread_only=1\nserialized=1\npublication=1\n")
+        shallow = Store(checkout, "origin", remote.RESPONSE_BRANCH, shallow_read_only=True)
+        self.assertEqual(len(shallow.names("responses")), 2)
+        with self.assertRaisesRegex(claims.LedgerError, "cannot write"):
+            shallow.write({"responses/new.json": b"{}"}, "must not write")
+        self.assertEqual(git(checkout, "rev-parse", "--is-shallow-repository"), "true")
+        self.assertEqual(len(ex.store.names("responses")), 2)
+
     def test_preflight_fetches_no_main_and_missing_ref_is_not_transport_failure(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -1696,6 +1796,70 @@ class ClaimTest(Fixture):
         self.assertEqual(self.send(self.runner(), body)["status"], "OK")
 
 
+    def test_response_blob_transport_failure_is_not_missing_dependency(self):
+        ex = self.runner()
+        qid, package = self.define(ex, [1])
+        request = self.request("claims.claim", {
+            "packageId": package["packageId"], "role": "REVIEWER", "queueRequestId": qid})
+        target = remote.response_path(qid)
+        original = ex.store.git
+
+        def unavailable(*args, **kwargs):
+            if args[0] == "show" and args[1].endswith(":" + target):
+                if kwargs.get("check", True):
+                    raise claims.LedgerError("injected partial-clone blob fetch failure")
+                return subprocess.CompletedProcess(args, 1, b"", b"transport failed")
+            return original(*args, **kwargs)
+
+        with mock.patch.object(ex.store, "git", side_effect=unavailable):
+            with self.assertRaises(claims.LedgerError):
+                self.send(ex, request)
+        self.assertFalse(ex.store.exists(remote.response_path(request["requestId"])))
+        recovered = self.send(self.runner(), request)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
+
+    def test_store_retries_immutable_blob_once_and_preserves_absence(self):
+        ex = self.runner()
+        target = "responses/synthetic.json"
+        ex.store.write({target: b"{}"}, "synthetic response")
+        original = ex.store.git
+        attempts = []
+
+        def once(*args, **kwargs):
+            if args[0] == "show" and args[1].endswith(":" + target):
+                attempts.append(args)
+                if len(attempts) == 1:
+                    return subprocess.CompletedProcess(args, 1, b"", b"temporary failure")
+            return original(*args, **kwargs)
+
+        with mock.patch.object(ex.store, "git", side_effect=once):
+            self.assertEqual(ex.store.read(target), b"{}")
+        self.assertEqual(len(attempts), 2)
+        self.assertIsNone(ex.store.read("responses/absent.json"))
+
+    def test_response_tree_failure_prevents_execution_until_recovery(self):
+        ex = self.runner()
+        ex.store.write({"responses/synthetic.json": b"{}"}, "synthetic response")
+        request = self.request("claims.status", {})
+        original = ex.store.git
+
+        def unavailable(*args, **kwargs):
+            if args[0] == "ls-tree":
+                if kwargs.get("check", True):
+                    raise claims.LedgerError("injected tree retrieval failure")
+                return subprocess.CompletedProcess(args, 1, b"", b"tree unavailable")
+            return original(*args, **kwargs)
+
+        with mock.patch.object(ex.store, "git", side_effect=unavailable):
+            with mock.patch.object(ex, "process", wraps=ex.process) as process:
+                with self.assertRaises(claims.LedgerError):
+                    self.send(ex, request)
+                process.assert_not_called()
+        self.assertFalse(ex.store.exists(remote.response_path(request["requestId"])))
+        recovered = self.send(self.runner(), request)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
+
+
 HEX = "c" * 64
 
 
@@ -1812,6 +1976,11 @@ class AssessmentTest(Fixture):
         wrong = self.send(ex, self.request("submit.result", {"fence": fence, "result": review, "assessments": [
             dict(good, resultSha256="0" * 64)]}, SESSION_B), SESSION_B)
         self.assertEqual(wrong["errors"][0]["code"], "ASSESSMENT_INVALID")
+        good["lifecycleStage"] = "CLASSIFICATION"
+        mixed = self.send(ex, self.request("submit.result", {"fence": fence, "result": review, "assessments": [
+            good, dict(good, lifecycleStage="REASSESSMENT")]}, SESSION_B), SESSION_B)
+        self.assertEqual(mixed["status"], "INVALID", mixed["errors"])
+        self.assertEqual(mixed["errors"][0]["code"], "ASSESSMENT_INVALID")
         submitted = self.send(ex, self.request("submit.result", {"fence": fence, "result": review,
                                                                  "assessments": [good]}, SESSION_B), SESSION_B)
         self.assertEqual(submitted["status"], "OK", submitted["errors"])
@@ -1821,6 +1990,72 @@ class AssessmentTest(Fixture):
         files = git(self.origin, "ls-tree", "-r", "--name-only", published["result"]["branch"]).splitlines()
         self.assertIn(f"docs/legal-knowledge/review/assessments/{qa}.json", files)
         self.assertTrue(remote.publishable(f"docs/legal-knowledge/review/assessments/{qa}.json"))
+
+    def test_compact_temporal_candidates_only(self):
+        from legalfactory import temporal_discovery
+
+        as_of = "2026-12-19"
+        gap = "TEMPORAL_COVERAGE_UNKNOWN"
+        def item(n, **overrides):
+            a = {"id": "qa-" + f"{n:064x}", "asOf": "2026-12-18",
+                 "propositionDigest": HEX, "policyVersion": "2.1.0",
+                 "sourceDigests": {"src-a": HEX}, "staleReasons": [gap],
+                 "temporalValidity": {"reasons": [gap], "status": "REASSESS",
+                                      "evaluatedAsOf": as_of, "reviewCompletedOn": "2026-12-18"}}
+            return {**a, **overrides}
+
+        def row(n, priority, assessments, **overrides):
+            return {"propositionId": pid(n), "propositionDigest": HEX, "priority": priority,
+                    "assessments": assessments, "evidenceValidation": "PASS",
+                    "graphValidation": "PASS", **overrides}
+
+        projection = {"asOf": as_of, "baseCommit": "a" * 40, "policyVersion": "2.1.0",
+                      "corpusDigest": HEX, "sourceRegistryDigest": HEX,
+                      "evidenceValidationPerformed": True, "invalidAssessments": [],
+                      "summary": {"validAssessments": 10},
+                      "records": [
+                          row(3, "P2", [item(3)]),
+                          row(1, "P0", [item(1), item(2, asOf="2026-12-17")]),
+                          row(2, "P1", [item(4)]),
+                          row(4, "P0", [item(5, propositionDigest="b" * 64)]),
+                          row(5, "P0", [item(6, staleReasons=[gap, "LEGAL_TRANSITION_CROSSED"])]),
+                          row(6, "P0", [item(7)], evidenceValidation="FAIL"),
+                          row(7, "P1", [item(8, staleReasons=[])]),
+                          row(8, "P1", [item(9, policyVersion="old")]),
+                          row(9, "P0", [item(10, asOf=as_of)]),
+                      ]}
+        compact = temporal_discovery.discover(projection)
+        self.assertEqual([r["propositionId"] for r in compact["candidates"]],
+                         [pid(1), pid(2), pid(3)])
+        self.assertEqual(compact["candidatePropositions"], 3)
+        self.assertEqual(compact["candidateAssessments"], 4)
+        self.assertEqual(compact["candidatePropositionsByPriority"],
+                         {"P0": 1, "P1": 1, "P2": 1, "P3": 0, "UNKNOWN": 0})
+        self.assertEqual([a["assessmentId"] for a in compact["candidates"][0]["assessments"]],
+                         [item(1)["id"], item(2)["id"]])
+        self.assertEqual(compact["excludedAssessments"],
+                         {"DIGEST_CHANGED": 1, "POLICY_CHANGED": 1,
+                          "OTHER_OR_INCONSISTENT_BLOCKERS": 1,
+                          "EVIDENCE_OR_GRAPH_NOT_VERIFIED": 1, "NOT_HISTORICAL_STALE": 2})
+        self.assertFalse(compact["semanticApproval"])
+        self.assertFalse(compact["liveClaimsChecked"])
+        self.assertFalse(compact["openPrsChecked"])
+        self.assertEqual(temporal_discovery.discover({**projection, "records": list(
+            reversed(projection["records"]))}), compact)
+        with self.assertRaisesRegex(ValueError, "requires evidence validation"):
+            temporal_discovery.discover({**projection, "evidenceValidationPerformed": False})
+
+        ex = self.runner()
+        with mock.patch.object(quality, "build", return_value=projection), \
+                mock.patch.object(quality, "markdown", side_effect=AssertionError("full serialization")):
+            answer = self.ok(ex, "quality.report", {"asOf": as_of, "temporalCandidatesOnly": True})
+        self.assertEqual(ex.stored_json(answer["requestId"], "temporal-review-candidates.json"), compact)
+        self.assertEqual([f["path"].rsplit("/", 1)[-1] for f in answer["files"]],
+                         ["temporal-review-candidates.json"])
+        self.assertEqual(answer["result"]["temporalCandidates"]["candidateAssessments"], 4)
+        refused = self.send(ex, self.request("quality.report", {
+            "asOf": as_of, "temporalCandidatesOnly": True, "validateEvidence": False}))
+        self.assertEqual(refused["status"], "INVALID")
 
     def test_temporal_exclusive_claim_submission_and_publication(self):
         from legalfactory import temporal_attestation as t
@@ -1934,6 +2169,18 @@ class AssessmentTest(Fixture):
                    "versionId": "", "passageId": "p-" + f"{1:024x}", "provision": "synthetic article"}]}]},
                "continuity": "CONFIRMED", "methodology": "Synthetic only", "rationale": "Synthetic only", "blockers": []}
         params = {"packageId": package["packageId"], "fence": fence, "attestations": [att]}
+        missing_binding = self.send(ex, self.request("submit.temporal", params))
+        self.assertEqual(missing_binding["status"], "INVALID")
+        att["sourceDigests"] = t.exact_source_bindings(assessment, verification)
+        att["policySha256"] = entry["policySha256"]
+        tampered = copy.deepcopy(att)
+        tampered["sourceDigests"]["src-a"] = "0" * 64
+        refused = self.send(ex, self.request("submit.temporal", dict(params, attestations=[tampered])))
+        self.assertEqual(refused["status"], "INVALID")
+        tampered = copy.deepcopy(att)
+        tampered["policySha256"] = "0" * 64
+        refused = self.send(ex, self.request("submit.temporal", dict(params, attestations=[tampered])))
+        self.assertEqual(refused["status"], "STALE")
         wrong = self.send(ex, self.request("submit.temporal", dict(params, fence=fence+1)))
         self.assertEqual(wrong["errors"][0]["code"], "STALE_FENCE")
         submitted = self.ok(ex, "submit.temporal", params)
@@ -1947,6 +2194,16 @@ class AssessmentTest(Fixture):
         self.assertEqual(json.loads(git(self.origin, "show", f"{branch}:{path}")), att)
         self.assertEqual(git(self.origin, "diff", "--name-only", "main", branch), path)
         self.ok(ex, "publish.sync", {"publicationRequestId": published["requestId"]})
+        self.ok(ex, "publish.sync", {"publicationRequestId": published["requestId"]})
+        # Complete set checks must catch omissions even if the diff has no temporal path.
+        with remote.Worktree(ex, published["result"]["baseCommit"]) as omitted:
+            with self.assertRaises(remote.Refusal):
+                remote.check_temporal_publication(ex, omitted, [], published["requestId"])
+        with remote.Worktree(ex, published["result"]["commit"]) as exact:
+            remote.check_temporal_publication(ex, exact, [], published["requestId"])
+            (exact / path).unlink()
+            with self.assertRaises(remote.Refusal):
+                remote.check_temporal_publication(ex, exact, [], published["requestId"])
 
     def test_improvement_carries_no_assessment(self):
         ex = self.runner()
