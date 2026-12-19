@@ -630,6 +630,57 @@ class WarmSweepTest(Fixture):
             self.assertEqual(cli.requests_at("HEAD", entries=entries)[0][2], raw)
             self.assertTrue(read.call_args.kwargs["check"])
 
+    def test_exact_routing_batches_metadata_but_skips_answered_and_oversized_payloads(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        raw = b'{"createdAt":"2026-12-19T09:00:00Z"}'
+
+        def blob(data):
+            return subprocess.run(["git", "hash-object", "-w", "--stdin"], input=data,
+                                  cwd=self.seed, capture_output=True, check=True).stdout.decode().strip()
+
+        small, large, answered_blob = blob(raw), blob(b"z" * 100), blob(b"already answered")
+        answered = f"fr-{uuid.uuid4()}"
+        entries = [(f"{remote.REQUEST_DIR}/{answered}.json", answered_blob),
+                   (f"{remote.REQUEST_DIR}/fr-{uuid.uuid4()}.json", small)]
+        entries.extend((f"{remote.REQUEST_DIR}/fr-{uuid.uuid4()}.json", large) for _ in range(64))
+        with mock.patch.object(cli, "ROOT", self.seed), mock.patch.object(remote, "MAX_REQUEST_BYTES", 64), \
+                mock.patch.object(cli.subprocess, "run", wraps=subprocess.run) as calls:
+            rows = list(cli.request_rows("HEAD", {answered}, entries, batch_sizes=True))
+        self.assertEqual(len(rows), 65)
+        self.assertEqual(rows[0][2], raw)
+        self.assertTrue(all(row[2] == b"x" * 65 for row in rows[1:]))
+        self.assertEqual([row[1] for row in rows], [path for path, _ in entries[1:]])
+        metadata = [call for call in calls.call_args_list if "--batch-check=" in " ".join(call.args[0])]
+        self.assertEqual([len(call.kwargs["input"].splitlines()) for call in metadata], [64, 1])
+        self.assertNotIn(answered_blob.encode(), b"".join(call.kwargs["input"] for call in metadata))
+        reads = [call for call in calls.call_args_list if call.args[0][:3] == ["git", "cat-file", "blob"]]
+        self.assertEqual([call.args[0][3] for call in reads], [small])
+
+    def test_batched_metadata_refuses_missing_reordered_truncated_or_nonblob_inventory(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        a, b = "a" * 40, "b" * 40
+        entries = [("a", a), ("b", b)]
+        for output in (b"", f"{a} blob 1\n{b} missing\n".encode(),
+                       f"{b} blob 1\n{a} blob 2\n".encode(),
+                       f"{a} blob 1\n{b} tree 2\n".encode(),
+                       f"{a} blob 1\n{b} blob -1\n".encode()):
+            with self.subTest(output=output), \
+                    mock.patch.object(cli.subprocess, "run", return_value=mock.Mock(stdout=output)) as call:
+                with self.assertRaisesRegex(claims.LedgerError, "request blob size inventory"):
+                    next(cli.batched_request_sizes(entries))
+                self.assertEqual(call.call_count, 1)
+        with mock.patch.object(cli.subprocess, "run",
+                               side_effect=subprocess.CalledProcessError(1, ["git", "cat-file"])):
+            with self.assertRaises(subprocess.CalledProcessError):
+                list(cli.batched_request_sizes(entries))
+        with mock.patch.object(cli.subprocess, "run") as call:
+            self.assertEqual(list(cli.batched_request_sizes([])), [])
+            call.assert_not_called()
+
     def test_second_pass_answers_arrival_on_changed_branch_without_new_worker(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)

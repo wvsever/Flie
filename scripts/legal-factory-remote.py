@@ -16,6 +16,7 @@ import collections
 import concurrent.futures
 import datetime
 import heapq
+import itertools
 import json
 import os
 import pathlib
@@ -92,12 +93,34 @@ def request_entries(commit):
     return rows
 
 
-def request_rows(commit, answered=frozenset(), entries=None):
-    """Yield unanswered request blobs only; callers that only need existence may stop early."""
-    for path, blob in (request_entries(commit) if entries is None else entries):
-        if path.rsplit("/", 1)[1][:-5] in answered:
-            continue
-        size = int(git("cat-file", "-s", blob).strip())
+def batched_request_sizes(entries):
+    """Bound the metadata query; never retrieve payloads before validating the complete size inventory."""
+    entries = iter(entries)
+    while chunk := list(itertools.islice(entries, 64)):
+        names = [blob.encode("ascii") for _, blob in chunk]
+        result = subprocess.run(["git", "cat-file", "--batch-check=%(objectname) %(objecttype) %(objectsize)"],
+                                input=b"\n".join(names) + b"\n", cwd=ROOT, capture_output=True,
+                                env=git_env(), check=True)
+        rows = result.stdout.splitlines()
+        if len(rows) != len(chunk):
+            raise claims.LedgerError("incomplete request blob size inventory; retry retrieval")
+        sizes = []
+        for expected, row in zip(names, rows):
+            fields = row.split()
+            if len(fields) != 3 or fields[0] != expected or fields[1] != b"blob" or not fields[2].isdigit():
+                raise claims.LedgerError("invalid request blob size inventory; retry retrieval")
+            sizes.append(int(fields[2]))
+        for (path, blob), size in zip(chunk, sizes):
+            yield path, blob, size
+
+
+def request_rows(commit, answered=frozenset(), entries=None, *, batch_sizes=False):
+    """Yield unanswered request blobs only; existence callers keep lazy per-blob metadata reads."""
+    pending = ((path, blob) for path, blob in (request_entries(commit) if entries is None else entries)
+               if path.rsplit("/", 1)[1][:-5] not in answered)
+    sized = (batched_request_sizes(pending) if batch_sizes else
+             ((path, blob, int(git("cat-file", "-s", blob).strip())) for path, blob in pending))
+    for path, blob, size in sized:
         if size <= remote.MAX_REQUEST_BYTES:
             # Partial-clone blob retrieval can fail transiently. Do not turn
             # missing/truncated bytes into a permanent INVALID response.
@@ -906,7 +929,9 @@ def cmd_pending(args):
     counts = {"read-only": 0, "serialized": 0, "publication": 0}
     read_only_needs_evidence = False
     for sha, _ in heads:
-        for _, _, raw in requests_at(sha, answered):
+        # Exact routing needs counts, not createdAt order. Batch only size metadata;
+        # the existence gate above deliberately retains lazy single-blob reads.
+        for _, _, raw in request_rows(sha, answered, batch_sizes=True):
             lane = remote.lane_of(raw)
             counts[lane] += 1
             if lane == "read-only" and not remote.lightweight_read_only(raw):
