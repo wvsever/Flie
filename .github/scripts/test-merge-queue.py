@@ -86,6 +86,9 @@ gh() {
         self.assertTrue(dispatched(TEST_MEMBERS="malformed", CI_BRANCH="unrelated"))
         self.assertTrue(dispatched(TEST_FAIL_MEMBERS="true", CI_BRANCH="unrelated"))
         self.assertTrue(dispatched(EVENT="pull_request", CI_BRANCH="unrelated"))
+        self.assertTrue(dispatched(EVENT="pull_request_review", CI_BRANCH="unrelated"))
+        self.assertFalse(dispatched(EVENT="pull_request_review",
+                                    TEST_RUNS='{"workflow_runs":[{"status":"pending"}]}'))
         self.assertFalse(dispatched(TEST_RUNS='{"workflow_runs":[{"status":"queued"}]}'))
         self.assertTrue(dispatched(CI_BRANCH="merge-queue/group/test",
                                    TEST_MEMBERS="merge-queue/group/test\t" + "a" * 40))
@@ -1628,6 +1631,30 @@ class QueueSimulation(unittest.TestCase):
         self.gh.calls.clear()
         self.assertEqual(q.consider(pull, OWNER, "app", True, None, observed_base=self.gh.main), "busy")
         self.assertFalse(any(c[0] == "GET" and c[1] == "/git/ref/heads/main" for c in self.gh.calls))
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_pending_unapproved_contributor_yields_to_eligible_head(self):
+        pull = self.gh.add(1, author="collaborator", state="clean")
+        self.pending(1)
+        self.gh.add(2)
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+        self.assertTrue(any("not holding the queue" in n for n in self.notices))
+        self.assertEqual(self.gh.merges(), [])
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [("/pulls/2/merge", "app")])
+
+    def test_pending_contributor_reservation_requires_exact_current_approval(self):
+        pull = self.gh.add(1, author="collaborator", state="clean")
+        self.pending(1)
+        review = {"user": {"login": OWNER}, "state": "APPROVED",
+                  "commit_id": "old-head", "id": 1,
+                  "submitted_at": "2026-12-13T11:00:00Z"}
+        self.gh.reviews[1] = [review]
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+        review["commit_id"] = "h1"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+        self.gh.reviews[1].append(dict(review, state="DISMISSED", id=2))
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
         self.assertEqual(self.gh.merges(), [])
 
     def test_reserved_pending_head_does_not_attempt_batch(self):
