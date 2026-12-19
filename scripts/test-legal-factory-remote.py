@@ -335,7 +335,7 @@ class RequestHealthTest(Fixture):
         self.assertEqual(previous, {"duplicate": (3600, "OK"), "old": (1, "ERROR")})
         self.assertEqual(duplicates, 1)
         self.assertEqual(cli.percentiles([1, 2, 3, 10]),
-                         {"samples": 4, "min": 1, "mean": 4, "p50": 2, "p90": 10, "p95": 10, "max": 10})
+                         {"samples": 4, "min": 1, "mean": 4, "p50": 2, "p90": 10, "p95": 10, "p99": 10, "max": 10})
         self.assertIsNone(cli.percentiles([])["mean"])
 
     def test_batch_fetch_and_report_include_durable_backlog_and_response_status(self):
@@ -385,6 +385,11 @@ class RequestHealthTest(Fixture):
             self.assertEqual(tail["queueSeconds"], report["queueDelaySeconds"]["max"])
             self.assertIsNone(tail["runId"])
             self.assertEqual(report["claimQueueDelayTail"], [])
+            self.assertEqual(report["previousWindow"]["queueDelaySeconds"]["samples"], 0)
+            self.assertEqual(report["queueDelaySeconds"]["p99"], report["queueDelaySeconds"]["max"])
+            self.assertEqual(report["sampleResponseStatusesByOperation"]["unknown"]["INVALID"], 1)
+            self.assertIsNone(report["actualResourceUtilization"])
+            self.assertEqual(report["legalOutcomeSnapshots"], {})
             self.assertEqual(report["responseCountDelta"], 1)
             self.assertIsNone(report["verifiedMaterialFindingClosure"]["count"])
             self.assertTrue(report["provenance"]["nonAtomicSnapshot"])
