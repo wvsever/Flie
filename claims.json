@@ -43485,8 +43485,13 @@
    "attempt": 3,
    "baseCommit": "69dffb9bbc8639afccfd07d410e591b47c1ca407",
    "claimedAt": "2026-12-19T19:19:10Z",
-   "completion": null,
-   "expiresAt": "2026-12-19T23:19:10Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003"
+    ]
+   },
+   "expiresAt": null,
    "fence": 552,
    "heartbeatAt": "2026-12-19T19:19:10Z",
    "history": [
@@ -43499,6 +43504,36 @@
      "requestDigest": "ef82be9ea2d87fcdaa66cb1c9d94c66dc5b91eb312287c65c60d36712d7b9c2d",
      "requestId": "fr-3b032185-6cc3-4ee3-9c95-357caa3793bb",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "chatgpt-material-20261219-1756",
+     "at": "2026-12-19T22:28:43Z",
+     "baseCommit": "69dffb9bbc8639afccfd07d410e591b47c1ca407",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "fe88f287667d3f06d1376c093d1ae71c02247d744f6b2c414dfef64463e21ce7",
+     "requestId": "fr-957885f9-371e-4817-b404-f75f72c2508d",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "chatgpt-material-20261219-1756",
+     "at": "2026-12-19T22:28:43Z",
+     "baseCommit": "69dffb9bbc8639afccfd07d410e591b47c1ca407",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "fe88f287667d3f06d1376c093d1ae71c02247d744f6b2c414dfef64463e21ce7",
+     "requestId": "fr-957885f9-371e-4817-b404-f75f72c2508d",
+     "to": "READY"
+    },
+    {
+     "actor": "chatgpt-material-20261219-1756",
+     "at": "2026-12-19T22:28:43Z",
+     "baseCommit": "69dffb9bbc8639afccfd07d410e591b47c1ca407",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "fe88f287667d3f06d1376c093d1ae71c02247d744f6b2c414dfef64463e21ce7",
+     "requestId": "fr-957885f9-371e-4817-b404-f75f72c2508d",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -43510,7 +43545,7 @@
    "packageId": "lp-97aaa0b0ff8ad0e681c6ae29",
    "role": "REVIEWER",
    "session": "chatgpt-material-20261219-1756",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -44136,5 +44171,5 @@
  },
  "fence": 563,
  "ledgerVersion": "1.0.0",
- "revision": 806
+ "revision": 807
 }
