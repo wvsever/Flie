@@ -923,10 +923,20 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
     interval_cache = {}  # One compilation per proposition per immutable corpus snapshot.
     incoming = dependency_incoming(raw) if paths else None
     writers_index = protocol.writer_index(indexed.values()) if paths else None
-    assessment_inputs = (AssessmentValidationInputs(schema, domains, raw, digests, source_registry,
-                                                   indexed, policies, passages, incoming)
-                         if assessment_cache is not None and paths else None)
-    assessment_work = {"assessmentValidationReused": 0, "assessmentValidationExecuted": 0}
+    # Do not fingerprint the contract or walk the dependency graph for receipts
+    # that cannot be used. Most historical assessments may be temporally stale.
+    assessment_inputs = None
+    assessment_work = {"assessmentValidationReused": 0, "assessmentValidationExecuted": 0,
+                       "assessmentValidationKeyAttempts": 0, "assessmentValidationKeySkipped": 0}
+
+    def receipt_key(a, writers):
+        nonlocal assessment_inputs
+        if assessment_inputs is None:
+            assessment_inputs = AssessmentValidationInputs(schema, domains, raw, digests, source_registry,
+                                                           indexed, policies, passages, incoming)
+        assessment_work["assessmentValidationKeyAttempts"] += 1
+        return assessment_inputs.key(a, writers)
+
     for path in paths:
         try:
             a = json.loads(path.read_bytes())
@@ -935,13 +945,19 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
             digest = a.get("propositionDigest") if isinstance(a, dict) else None
             writers = (protocol.indexed_writers(writers_index, pid, digest)
                        if isinstance(pid, str) and isinstance(digest, str) else None)
-            key = assessment_inputs.key(a, writers) if assessment_inputs is not None else None
+            key = None
+            attempted_key = False
             temporal = None
             reused = False
-            if key is not None and assessment_cache.passes.get(path.stem) == key:
-                temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
-                                             interval_cache, snapshot_passages)
-                reused = temporal["status"] == "VALID" and not temporal["reasons"]
+            if assessment_cache is not None and path.stem in assessment_cache.passes:
+                # A warm candidate must still establish exact equivalence before
+                # any validator work can be avoided.
+                attempted_key = True
+                key = receipt_key(a, writers)
+                if key is not None and assessment_cache.passes.get(path.stem) == key:
+                    temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
+                                                 interval_cache, snapshot_passages)
+                    reused = temporal["status"] == "VALID" and not temporal["reasons"]
             if reused:
                 assessment_work["assessmentValidationReused"] += 1
                 reasons = []
@@ -953,10 +969,18 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
                     temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
                                                  interval_cache, snapshot_passages)
                 if assessment_cache is not None:
-                    if key is not None and not reasons and temporal["status"] == "VALID" and not temporal["reasons"]:
-                        assessment_cache.remember(path.stem, key)
+                    if not reasons and temporal["status"] == "VALID" and not temporal["reasons"]:
+                        if not attempted_key:
+                            attempted_key = True
+                            key = receipt_key(a, writers)
+                        if key is not None:
+                            assessment_cache.remember(path.stem, key)
+                        else:
+                            assessment_cache.passes.pop(path.stem, None)
                     else:
                         assessment_cache.passes.pop(path.stem, None)
+            if assessment_cache is not None and not attempted_key:
+                assessment_work["assessmentValidationKeySkipped"] += 1
             reasons = sorted(set(reasons) | set(temporal["reasons"]))
             if reasons:
                 temporal["evidenceBoundReuseInterval"] = None
