@@ -130,9 +130,6 @@ def plan(reviews, registry, candidates, identity, validate_review, preferred=Non
                "artifactId": item["key"][1], "rawSha256": source.get("rawSha256")}
         item["row"] = row
         diagnostics.append(row)
-        if preferred and sid != preferred:
-            row["status"] = "NOT_SELECTED"
-            continue
         if sid in by_id:
             row["status"] = "REGISTERED_ID_RECONCILIATION_REQUIRED"
             continue
@@ -170,6 +167,9 @@ def plan(reviews, registry, candidates, identity, validate_review, preferred=Non
         if (by_manifestation[item["identity"]] != 1 or by_url[source["url"]] != 1 or
                 by_hash[source["rawSha256"]] != 1):
             item["row"]["status"] = "AMBIGUOUS_MANIFESTATION"
+            continue
+        if preferred and source["id"] != preferred:
+            item["row"]["status"] = "NOT_SELECTED"
             continue
         item["row"]["status"] = "PENDING_VALIDATION"
         groups[item["key"]].append(item)
@@ -343,7 +343,7 @@ def prepare(args):
                 valid = []
                 for item in chosen:
                     source = item["source"]
-                    staging = folder / source["id"]
+                    staging = folder / ("source-" + source["id"])
                     staging.mkdir()
                     manifest_path = staging / "review.json"
                     manifest = dict(item["manifest"], sources=[source])
@@ -352,7 +352,7 @@ def prepare(args):
                         extract_reviewed(zip_path, [source], staging)
                         run([sys.executable, ".github/scripts/import-reviewed-legal-sources.py",
                              str(staging), "--manifest", str(manifest_path), "--run-id", key[0]])
-                    except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile,
+                    except (OSError, ValueError, KeyError, TypeError, AttributeError, zipfile.BadZipFile,
                             RuntimeError, subprocess.SubprocessError) as error:
                         item["row"]["status"] = "SOURCE_PREFLIGHT_BLOCKED"
                         item["row"]["reason"] = str(error) if re.fullmatch(r"[A-Z_]+", str(error)) else "IMPORTER_OR_BYTES_REJECTED"
