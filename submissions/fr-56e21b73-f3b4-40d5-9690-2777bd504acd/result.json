@@ -1,0 +1,341 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2686cef4106f377029e2e0bc",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-historical-20261219-1055"
+  },
+  "baseCommit": "5903ab46e39c3525a36e51c2aeb2434a19d3eefb",
+  "startedAt": "2026-12-19T13:12:49Z",
+  "completedAt": "2026-12-19T13:21:24Z",
+  "assigned": [
+    "lk-089925d6-a310-4dcf-a56e-be4af99422ac",
+    "lk-40107040-0c11-4314-b1f3-ba9aea971a5e",
+    "lk-49633d77-569c-4937-a61a-472a4634161d",
+    "lk-6df412f6-e660-42d0-a5d9-636afcb042d9",
+    "lk-7573c2dc-76de-4bb5-a0af-6c9b3475874c",
+    "lk-aca396ce-45e2-4e06-8d12-16ab43cf9217",
+    "lk-b0e36a59-b2ff-49bf-8c28-a6cf0f4ed0b8",
+    "lk-bade9f6a-1460-4914-b2c1-3890a9550667",
+    "lk-d5241150-ce73-4f07-b1fd-9ae20c43fbaf",
+    "lk-e66b3a26-880c-4af4-9c13-94756f696d63"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-49633d77-569c-4937-a61a-472a4634161d",
+      "inputSha256": "cef8c9e0c971e219999eba09e33c3bd7f4aaa755865e4a76b64f1e30f60af908",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ],
+          "explanation": "Original article 23 fourth paragraph expressly qualifies the enterprise number by 'in voorkomend geval' / 'le cas échéant'. The English condition uses '(and enterprise number)' without that qualification. The name and address are mandatory in the third-party payment case, but the enterprise number is conditional.",
+          "proposedCorrection": "State 'and, where applicable, the enterprise number'. Retain the historical record.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "evidenceIds": [
+            "e10",
+            "e11",
+            "e12"
+          ],
+          "missingSource": "Royal decree of 17 July 2013, NUMAC 2013022394, arts. 4 and 10; Gazette publication",
+          "explanation": "Original 2007 art. 43 and the indexed consolidated art. 23 and amendment marker establish the 2008-01-01 commencement and 2013-09-01 replacement boundary for the third paragraph; direct external cross-check of the 2013 amendment confirms this. The amendment itself is not archived in the context bundle. The fourth paragraph was untouched and the fifth expanded to art. 30ter; no article-wide repeal follows.",
+          "proposedCorrection": "Acquire and index the actual amending decree under the reviewed source protocol; bind arts. 4 and 10 to the dated third-paragraph claim, not to cessation of all three paragraphs.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61861b5da819039e74010f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b6669db38da66f7694134d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b47df2dcaa3b614d76a4cdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab6dde8bc0e861022327044",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-043dc82d3e2cb88de31fdf2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54ee50b6b3feac572865b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39545a52db508118056192e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d00096320c87b5e785840f7",
+          "outcome": "BLOCKED",
+          "note": "Art. 30 excerpt truncated; full original not read."
+        },
+        {
+          "passageId": "p-2700ad5265b9272c50cc0d99",
+          "outcome": "BLOCKED",
+          "note": "Art. 30 excerpt truncated; full original not read."
+        }
+      ],
+      "unreadSources": [
+        "Full historical versions of Act of 27 June 1969 art. 30bis §4 and linked instruments: scope review incomplete; full original art. 30 not read.",
+        "2013 amending decree checked via external reproduction, not yet archived and digest-bound; complete contextual review not performed."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "cef8c9e0c971e219999eba09e33c3bd7f4aaa755865e4a76b64f1e30f60af908",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Historically supported wording and boundary [2008-01-01, 2013-09-01) for the original third paragraph. Successor records lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56 and lk-0701aa37-7621-499d-ac87-b74a2fa0608f inspected and contain reciprocal SUPERSEDES edges. External check https://refli.be/nl/lex/2013022394 arts. 4,10. No current applicability or PASS asserted."
+    },
+    {
+      "propositionId": "lk-b0e36a59-b2ff-49bf-8c28-a6cf0f4ed0b8",
+      "inputSha256": "df61e52dea2a04e226665b267814574f0440fcd65c4f186bafe50091991cf084",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e2",
+            "e9",
+            "e10",
+            "e11"
+          ],
+          "missingSource": "French official Justel Labour Act NUMAC 1971031602 art. 48; original bilingual Gazette and erratum of 12 October 1971 NUMAC 1971031605",
+          "explanation": "The archived Dutch first paragraph points to art. 2 second paragraph 2°, but the official French consolidated art. 48 first and second paragraphs both point to art. 1 second paragraph 2°. The current art. 2 has no numbered point; its 1993 amendment is after the 1981 repeal of the referenced act. The proposition appropriately flags an unresolved Dutch reference, but lacks the directly relevant French evidence and original historical text. The discrepancy does not prove that the historical employer duty was false.",
+          "proposedCorrection": "Acquire and index the authentic bilingual publication, erratum and French consolidated art. 48; reconcile actor scope for the historical period without silently changing the Dutch quotation.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ],
+          "explanation": "Art. 28 of RD no. 5 repeals the 1951 Act subject to transitional provisions. Arts. 27-29 of the 1980 RD establish the 1981-01-01 repeal/commencement and art. 26 expressly preserves retention of documents prescribed under the old act under the new decree. This supports an old-instrument boundary, not a repeal of Labour Act art. 48 or proof that all earlier legal effects ceased. Further transitional provisions and original historical applicability remain unverified.",
+          "proposedCorrection": "Record the verified old-instrument repeal and explicit retention transition separately; preserve UNKNOWN for the referring article's repeal and residual applicability.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a875f6a902b9006074ea68a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7e8e3176dfe1cf5ec30eea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b0e14f2a77104df2593620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1729b9a372e35939ad7d589b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb4b4c46563c6a6714f0b259",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-422ee9d26bcc1840ff472cb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2344ee8465ec45204692c97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5339006e21b14608a981e385",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d653b89fa25b3d748fed78e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f6336fd88748af33b6cab1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8f272d4fbaa418ee716ab8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6987d9facd5503a5a99adae1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91eee8a8c761096426c99ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc3295d6a8b18164afb8d61d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa45be5e7bc2b99f351ce4cf",
+          "outcome": "DUPLICATE",
+          "note": "Same material provisions read in alternate archived version."
+        },
+        {
+          "passageId": "p-6ca1a3c2c354e1c67e6105f7",
+          "outcome": "DUPLICATE",
+          "note": "Same material provisions read in alternate archived version."
+        },
+        {
+          "passageId": "p-57894018f1b8f2749a9ebef5",
+          "outcome": "DUPLICATE",
+          "note": "Same material provisions read in alternate archived version."
+        },
+        {
+          "passageId": "p-b10bd71e4c05ee71492e0706",
+          "outcome": "DUPLICATE",
+          "note": "Same material provisions read in alternate archived version."
+        },
+        {
+          "passageId": "p-38c54ecee3019747ef76cacb",
+          "outcome": "DUPLICATE",
+          "note": "Same material provisions read in alternate archived version."
+        }
+      ],
+      "unreadSources": [
+        "Original bilingual Labour Act Gazette and erratum not read; historical actor scope and further transitional instruments not exhaustively checked.",
+        "Remaining linked context excerpts not fully reviewed."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "df61e52dea2a04e226665b267814574f0440fcd65c4f186bafe50091991cf084",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Old Act and implementing decree repeal on 1981-01-01 confirmed; article 48 itself not expressly repealed in the consolidated text. Retention transition in 1980 RD art. 26 verified. External official French text https://www.ejustice.just.fgov.be/eli/loi/1971/03/16/1971031602/justel art. 48. No complete historical interval or current applicability asserted."
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-089925d6-a310-4dcf-a56e-be4af99422ac",
+      "inputSha256": "d96462325adf9a90ef9d96d57da4ea9c4b95d149723b9c533f9032edbb41d4f0",
+      "reason": "Full independent material evidence and historical applicability review not completed; requires subsequent scoped review. No disposition asserted."
+    },
+    {
+      "propositionId": "lk-40107040-0c11-4314-b1f3-ba9aea971a5e",
+      "inputSha256": "69defe59acb3938a0a9d6ab7d59c91a53193c0abdb663c146b2988d9902b6c64",
+      "reason": "Full independent material evidence and historical applicability review not completed; requires subsequent scoped review. No disposition asserted."
+    },
+    {
+      "propositionId": "lk-6df412f6-e660-42d0-a5d9-636afcb042d9",
+      "inputSha256": "788a397352d3206ef8e42c6b95af344b5bc0c55d16b92a9bd674ef8678bee890",
+      "reason": "Full independent material evidence and historical applicability review not completed; requires subsequent scoped review. No disposition asserted."
+    },
+    {
+      "propositionId": "lk-7573c2dc-76de-4bb5-a0af-6c9b3475874c",
+      "inputSha256": "39e4e4523e7ff803fd9d80c8c51080d5ceeb6bf9dbca15ebaf4ce550984a0c34",
+      "reason": "Full independent material evidence and historical applicability review not completed; requires subsequent scoped review. No disposition asserted."
+    },
+    {
+      "propositionId": "lk-aca396ce-45e2-4e06-8d12-16ab43cf9217",
+      "inputSha256": "30265c3b98889693f31659ebaa9e7275e8de000531b70d299520534f21b25a7f",
+      "reason": "Full independent material evidence and historical applicability review not completed; requires subsequent scoped review. No disposition asserted."
+    },
+    {
+      "propositionId": "lk-bade9f6a-1460-4914-b2c1-3890a9550667",
+      "inputSha256": "fea48115225aa3b547b13541b7d7777882ffab3fe9683e878d46cc21295685d7",
+      "reason": "Full independent material evidence and historical applicability review not completed; requires subsequent scoped review. No disposition asserted."
+    },
+    {
+      "propositionId": "lk-d5241150-ce73-4f07-b1fd-9ae20c43fbaf",
+      "inputSha256": "465b5b359a90f9cf7052497bc7dad8219cd8f6d7f16dc5edb2b5d3a22ff82f19",
+      "reason": "Full independent material evidence and historical applicability review not completed; requires subsequent scoped review. No disposition asserted."
+    },
+    {
+      "propositionId": "lk-e66b3a26-880c-4af4-9c13-94756f696d63",
+      "inputSha256": "3c2c274a9cefc0f0b4425086f2f2b54f58e0afe6309855bd842e1f41167b7619",
+      "reason": "Full independent material evidence and historical applicability review not completed; requires subsequent scoped review. No disposition asserted."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5903ab46e39c3525a36e51c2aeb2434a19d3eefb",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5903ab46e39c3525a36e51c2aeb2434a19d3eefb",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.6
+    }
+  ],
+  "notes": "Independent limited historical review, non-blind because retained proposition limitations disclose earlier review context. Two scoped non-PASS results, eight explicitly blocked rather than inventing conclusions. No LR7 sidecars, temporal attestations, source or proposition changes, finding closure or retrieval promotion claimed."
+}
