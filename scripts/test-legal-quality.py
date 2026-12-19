@@ -378,7 +378,7 @@ class QualityTests(unittest.TestCase):
         projected = self.temporal_entry("2026-12-14")["temporalValidity"]
         self.assertEqual(projected["temporalBlockersByProposition"], {
             DEP: {"reasons": ["TEMPORAL_COVERAGE_UNKNOWN", "TEMPORAL_VERIFICATION_UNKNOWN"],
-                  "fields": ["applicationFrom|entryIntoForce", "applicationUntil", "repeal", "verifiedOn"]}})
+                  "fields": ["applicationFromOrEntryIntoForce", "applicationUntil", "repeal", "verifiedOn"]}})
         self.assertEqual(projected["reasons"], projected["temporalBlockersByProposition"][DEP]["reasons"])
         self.assertIsNone(projected["evidenceBoundReuseInterval"])
         self.assertEqual(projected, self.temporal_entry("2026-12-14")["temporalValidity"])
