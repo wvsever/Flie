@@ -1,0 +1,607 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-488a33b32ab585bce0c59062",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-1151-20261217"
+  },
+  "baseCommit": "ecc749abe004ea6f27e926102a9ff53ab77c1fc2",
+  "startedAt": "2026-12-19T10:04:10Z",
+  "completedAt": "2026-12-19T12:38:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+    }
+  ],
+  "assigned": [
+    "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad000b",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30008",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30009",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000a",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000b",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000c",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000d",
+    "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba03",
+    "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba04",
+    "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba05"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad000b",
+      "inputSha256": "b43a98f9bab478e0aa9fa1a81a4a6dcc3369be858258f9423be30633e14a63c1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Inverse shifting of component concentration traces using each analyser's transformation time is expressly supported. The actor is phrased as a procedure rather than the responsible test/evaluation party. The adjacent general rule requires synchronized recording and an ordered 3.1–3.3 alignment sequence. The bounded concentration step is not equivalent to completing time alignment of all parameters.",
+          "proposedCorrection": "Identify the responsible RDE data evaluation party and bind the concentration step to the ordered alignment procedure and Appendix 5 point 4.4.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific applicability interval is established. Regulation (EU) 2026/1791 amended Annex IIIA Appendix 1 and Appendix 7, with drift and mass-flow calculation references to UN Regulation 168. The applicable category, approval stage and transition chain remain unbound.",
+          "proposedCorrection": "Verify the authoritative amendment chain, incorporated standards and applicable transitional rules; bind the validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical RDE approval/test requirement, not a routine construction fleet administration obligation. Preserve contextual research and conditional relevance to specialist manufacturing/testing.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e90bed2caff4c7836af3070",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c4221d6f38a98f779221889",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7206639b90f7b1f654a9710",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Full Appendix 5 point 4.4 transformation-time determination"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 7 point 3.1. Inverse shifting of component concentration traces using each analyser's transformation time is expressly supported. The actor is phrased as a procedure rather than the responsible test/evaluation party. The adjacent general rule requires synchronized recording and an ordered 3.1–3.3 alignment sequence. The bounded concentration step is not equivalent to completing time alignment of all parameters. LR7-D candidate for correction/splitting only where material defects are established; source and temporal verification remains a prerequisite. Preserve restricted retrieval."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30008",
+      "inputSha256": "c27eb36cd222289ce54137da56c405de22fb1722267e1f85ada848be43b2a259",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific applicability interval is established. Regulation (EU) 2026/1791 amended Annex IIIA Appendix 1 and Appendix 7, with drift and mass-flow calculation references to UN Regulation 168. The applicable category, approval stage and transition chain remain unbound.",
+          "proposedCorrection": "Verify the authoritative amendment chain, incorporated standards and applicable transitional rules; bind the validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical RDE approval/test requirement, not a routine construction fleet administration obligation. Preserve contextual research and conditional relevance to specialist manufacturing/testing.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-162f7435aa26d49ec978acbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c554936146da07485609c93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5cc34b9e3b711f22560ab59",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Applicable general FID calibration requirements and complete Appendix 5 gas standards"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 7 point 6.2. The gas alternatives and the condition of THC measurement by FID without an NMC are faithfully supported by the archived clause. The adjacent NMC calibration alternatives are a different procedure, not an exception allowing substitution within this condition. No material textual error is established in the bounded clause; the applicable version and normal calibration requirements remain unbound. LR7-D candidate for correction/splitting only where material defects are established; source and temporal verification remains a prerequisite. Preserve restricted retrieval."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30009",
+      "inputSha256": "42d833b36463138d441edd9dda4d4c5b151b312adb010de5d7e9aa0c6fb0b8e8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The record correctly identifies direct and calculated approaches. The calculation alternatives are not interchangeable without validation: point 7.2 requires linearity and dynamic validation for ECU-derived flow, point 7.4 requires both for fuel-flow/air-fuel-ratio calculation, and amended point 7.3 incorporates UN Regulation 168 Annex 7 point 7.3. The references are present but the operative conditions and external incorporation remain incomplete.",
+          "proposedCorrection": "Represent the method alternatives with their individual validation conditions, including the 2026 amendment and its incorporated UN method.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific applicability interval is established. Regulation (EU) 2026/1791 amended Annex IIIA Appendix 1 and Appendix 7, with drift and mass-flow calculation references to UN Regulation 168. The applicable category, approval stage and transition chain remain unbound.",
+          "proposedCorrection": "Verify the authoritative amendment chain, incorporated standards and applicable transitional rules; bind the validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical RDE approval/test requirement, not a routine construction fleet administration obligation. Preserve contextual research and conditional relevance to specialist manufacturing/testing.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c554936146da07485609c93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5cc34b9e3b711f22560ab59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc7147672ded02131be51bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "UN Regulation 168 Annex 7 point 7.3; Appendix 5 point 3 and Appendix 6 point 4.3"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 7 points 7.1–7.4. The record correctly identifies direct and calculated approaches. The calculation alternatives are not interchangeable without validation: point 7.2 requires linearity and dynamic validation for ECU-derived flow, point 7.4 requires both for fuel-flow/air-fuel-ratio calculation, and amended point 7.3 incorporates UN Regulation 168 Annex 7 point 7.3. The references are present but the operative conditions and external incorporation remain incomplete. LR7-D candidate for correction/splitting only where material defects are established; source and temporal verification remains a prerequisite. Preserve restricted retrieval."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000a",
+      "inputSha256": "d66c1ec167f371cf34f25545e9cc3c4fbd62e2e48314f7e3d2cbbe37429b5a2b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific applicability interval is established. Regulation (EU) 2026/1791 amended Annex IIIA Appendix 1 and Appendix 7, with drift and mass-flow calculation references to UN Regulation 168. The applicable category, approval stage and transition chain remain unbound.",
+          "proposedCorrection": "Verify the authoritative amendment chain, incorporated standards and applicable transitional rules; bind the validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical RDE approval/test requirement, not a routine construction fleet administration obligation. Preserve contextual research and conditional relevance to specialist manufacturing/testing.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b5cc34b9e3b711f22560ab59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdc7147672ded02131be51bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20eca37a657d694a0a3b8983",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Complete Appendix 7 point 5.2 formula and inputs; 2026/1791 amended point 8"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 7 points 5.2 and 8. The dry-basis condition, instantaneous component concentrations and correction-before-calculation order are supported. The record refers to point 5.2, but the complete formula and required input definitions are not bound by the cited evidence. No material error in the bounded instruction is established. The 2026 amendment changes point 8 and external drift correction context, which requires version verification. LR7-D candidate for correction/splitting only where material defects are established; source and temporal verification remains a prerequisite. Preserve restricted retrieval."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000b",
+      "inputSha256": "c74ad5ab6c02af0484a6fa6b9ff0e5b08342f36f81076d93890fa60bac88a092",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The conditional retention of negative instantaneous values is supported in the gaseous-component mass-emission calculation. The action does not explicitly restrict itself to this context, and 'where applicable' cannot be implemented without the evaluation procedure. Point 5.4 separately prohibits correcting negative instantaneous results. Do not equate this with a general negative-value rule for other metrics.",
+          "proposedCorrection": "Bind the rule explicitly to the instantaneous gaseous-emissions evaluation, preserve the condition and link the no-correction rule without inventing a trigger.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific applicability interval is established. Regulation (EU) 2026/1791 amended Annex IIIA Appendix 1 and Appendix 7, with drift and mass-flow calculation references to UN Regulation 168. The applicable category, approval stage and transition chain remain unbound.",
+          "proposedCorrection": "Verify the authoritative amendment chain, incorporated standards and applicable transitional rules; bind the validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical RDE approval/test requirement, not a routine construction fleet administration obligation. Preserve contextual research and conditional relevance to specialist manufacturing/testing.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b5cc34b9e3b711f22560ab59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdc7147672ded02131be51bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20eca37a657d694a0a3b8983",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-162f7435aa26d49ec978acbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Full applicable data-evaluation conditions for negative values"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 7 points 5.4 and 8. The conditional retention of negative instantaneous values is supported in the gaseous-component mass-emission calculation. The action does not explicitly restrict itself to this context, and 'where applicable' cannot be implemented without the evaluation procedure. Point 5.4 separately prohibits correcting negative instantaneous results. Do not equate this with a general negative-value rule for other metrics. LR7-D candidate for correction/splitting only where material defects are established; source and temporal verification remains a prerequisite. Preserve restricted retrieval."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000c",
+      "inputSha256": "477b2dcfada01ef9419c70f4603c8268e5a7bc78d40088cc192b31e09872b7dc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The requirement to use all significant digits of preceding results is supported in point 9. The action's generic 'instantaneous emissions' wording loses the particle-number scope of the cited paragraph, notwithstanding the title and actor. The source also requires time alignment and specified density/concentration units, but these are distinct calculation requirements.",
+          "proposedCorrection": "Explicitly limit the precision instruction to instantaneous particle-number emission calculations and preserve all significant digits without imposing an unsupported general rounding policy.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific applicability interval is established. Regulation (EU) 2026/1791 amended Annex IIIA Appendix 1 and Appendix 7, with drift and mass-flow calculation references to UN Regulation 168. The applicable category, approval stage and transition chain remain unbound.",
+          "proposedCorrection": "Verify the authoritative amendment chain, incorporated standards and applicable transitional rules; bind the validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical RDE approval/test requirement, not a routine construction fleet administration obligation. Preserve contextual research and conditional relevance to specialist manufacturing/testing.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6348f3e5f0ab93967437d633",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6973b495b4c76a2a8a51b3b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23344f97db339a9be238e1fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Complete point 9 formula and reporting context"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 7 point 9. The requirement to use all significant digits of preceding results is supported in point 9. The action's generic 'instantaneous emissions' wording loses the particle-number scope of the cited paragraph, notwithstanding the title and actor. The source also requires time alignment and specified density/concentration units, but these are distinct calculation requirements. LR7-D candidate for correction/splitting only where material defects are established; source and temporal verification remains a prerequisite. Preserve restricted retrieval."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000d",
+      "inputSha256": "07e380edf12f23bd035d7829838a4c0963123e4089ad032fb0b5daf549d5c602",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The inclusive 1 km/h start condition and inclusion of zero-CO2 driving periods at that speed are supported. The immediately preceding rule excludes periodic instrument checks and periods below 1 km/h from window CO2 mass, distance and average speed calculations. Omitting these exclusions risks counting ineligible data. The reference mass also varies by type approval versus ISC/market surveillance and OVC-HEV.",
+          "proposedCorrection": "Bind the start and zero-CO2 inclusion conditions to the excluded data classes; keep the window reference mass and test-category rules separately linked.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific applicability interval is established. Regulation (EU) 2026/1791 amended Annex IIIA Appendix 1 and Appendix 7, with drift and mass-flow calculation references to UN Regulation 168. The applicable category, approval stage and transition chain remain unbound.",
+          "proposedCorrection": "Verify the authoritative amendment chain, incorporated standards and applicable transitional rules; bind the validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical RDE approval/test requirement, not a routine construction fleet administration obligation. Preserve contextual research and conditional relevance to specialist manufacturing/testing.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a65c75f281309557bb3dd4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f496516555d31698927bc3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07d5cbb764c6d236a2ad40c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Applicable WLTC/CO2 reference mass and category-specific Appendix 8 conditions"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 8 point 3.1. The inclusive 1 km/h start condition and inclusion of zero-CO2 driving periods at that speed are supported. The immediately preceding rule excludes periodic instrument checks and periods below 1 km/h from window CO2 mass, distance and average speed calculations. Omitting these exclusions risks counting ineligible data. The reference mass also varies by type approval versus ISC/market surveillance and OVC-HEV. LR7-D candidate for correction/splitting only where material defects are established; source and temporal verification remains a prerequisite. Preserve restricted retrieval."
+    },
+    {
+      "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba03",
+      "inputSha256": "0945a095778c6138767a2f57c403f04c3bf3ed0c82072b585096f1e1710e60f5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Invalidation and repetition when permitted drift is exceeded are supported. The actor is the test procedure rather than a responsible party; the text does not bind the pollutant-specific zero/span tolerances in Table A4/2 or the permitted zero adjustment before span verification when zero drift is within range. The consequence is tied to post-test gaseous-component analyser verification, not every drift or particle-analyser check.",
+          "proposedCorrection": "Bind the specific Table A4/2 thresholds and permitted zero adjustment and identify the responsible gaseous analyser test operator.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific applicability interval is established. Regulation (EU) 2026/1791 amended Annex IIIA Appendix 1 and Appendix 7, with drift and mass-flow calculation references to UN Regulation 168. The applicable category, approval stage and transition chain remain unbound.",
+          "proposedCorrection": "Verify the authoritative amendment chain, incorporated standards and applicable transitional rules; bind the validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical RDE approval/test requirement, not a routine construction fleet administration obligation. Preserve contextual research and conditional relevance to specialist manufacturing/testing.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b32f06a56dc2f1015e39adb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a282be547202b6cc496da32d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2707f26376a4ac5a9525ff7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Complete Table A4/2 and applicable analyser verification context"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 4 point 6.1 and Table A4/2. Invalidation and repetition when permitted drift is exceeded are supported. The actor is the test procedure rather than a responsible party; the text does not bind the pollutant-specific zero/span tolerances in Table A4/2 or the permitted zero adjustment before span verification when zero drift is within range. The consequence is tied to post-test gaseous-component analyser verification, not every drift or particle-analyser check. LR7-D candidate for correction/splitting only where material defects are established; source and temporal verification remains a prerequisite. Preserve restricted retrieval."
+    },
+    {
+      "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba04",
+      "inputSha256": "0209ee2187d75fac5e946b91a6600c45e0d0d28461af8cb31a0106b4296c1ec6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The GNSS-only trigger, >40 m deviation threshold, preservation of originals and marking of corrections are supported. The source explicitly requires manual correction for the map-deviation condition, omitted from the action, and compares latitude, longitude and altitude against a suitable-scale terrain model or map. Checking consistency, correcting deviations and retaining provenance are distinct linked obligations; gap interpolation is a separate requirement.",
+          "proposedCorrection": "Split consistency checking, manual correction of deviations >40 m and provenance retention into independently assessable requirements; bind the map/terrain comparison and separate interpolation rule.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "No provision-specific applicability interval is established. Regulation (EU) 2026/1791 amended Annex IIIA Appendix 1 and Appendix 7, with drift and mass-flow calculation references to UN Regulation 168. The applicable category, approval stage and transition chain remain unbound.",
+          "proposedCorrection": "Verify the authoritative amendment chain, incorporated standards and applicable transitional rules; bind the validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Technical RDE approval/test requirement, not a routine construction fleet administration obligation. Preserve contextual research and conditional relevance to specialist manufacturing/testing.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a282be547202b6cc496da32d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2707f26376a4ac5a9525ff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74a2b7d17e5f3841e980d960",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Complete altitude screening and interpolation formulas"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 4 point 6.4. The GNSS-only trigger, >40 m deviation threshold, preservation of originals and marking of corrections are supported. The source explicitly requires manual correction for the map-deviation condition, omitted from the action, and compares latitude, longitude and altitude against a suitable-scale terrain model or map. Checking consistency, correcting deviations and retaining provenance are distinct linked obligations; gap interpolation is a separate requirement. LR7-D candidate for correction/splitting only where material defects are established; source and temporal verification remains a prerequisite. Preserve restricted retrieval."
+    },
+    {
+      "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba05",
+      "inputSha256": "a35b90185f5ddcc53fa4dd4db9b64c8f3bc2ac42040b5d3d5f885acbb4955539",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The 0.02% of reading accuracy is supported only for the fuel-flow row of Table A5/4 when used to derive air and exhaust mass flow under Appendix 7 point 7. It is not a generic accuracy requirement for every measurement parameter. The adjacent table gives air flow a distinct ±2% requirement. The official 2023/443 table confirms the fuel-flow footnote association.",
+          "proposedCorrection": "Identify the fuel-flow measurement parameter and its conditional use explicitly; bind the footnote to the fuel-flow row and avoid applying it to airflow or all sensors.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "No provision-specific applicability interval is established. Regulation (EU) 2026/1791 amended Annex IIIA Appendix 1 and Appendix 7, with drift and mass-flow calculation references to UN Regulation 168. The applicable category, approval stage and transition chain remain unbound.",
+          "proposedCorrection": "Verify the authoritative amendment chain, incorporated standards and applicable transitional rules; bind the validity interval.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Technical RDE approval/test requirement, not a routine construction fleet administration obligation. Preserve contextual research and conditional relevance to specialist manufacturing/testing.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fecc66f6415b6a0d6da11f8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b46568a43e02c23a96f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff291e2501dae38ec6048bca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Applicable Appendix 7 point 7 calculation and validation conditions"
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IIIA Appendix 5 point 8 Table A5/4 footnote 2. The 0.02% of reading accuracy is supported only for the fuel-flow row of Table A5/4 when used to derive air and exhaust mass flow under Appendix 7 point 7. It is not a generic accuracy requirement for every measurement parameter. The adjacent table gives air flow a distinct ±2% requirement. The official 2023/443 table confirms the fuel-flow footnote association. LR7-D candidate for correction/splitting only where material defects are established; source and temporal verification remains a prerequisite. Preserve restricted retrieval."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c6f7fc42a832ff8096e95e82a9a1faf4139b1d11",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c6f7fc42a832ff8096e95e82a9a1faf4139b1d11",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.5
+    }
+  ],
+  "notes": "Independent LR7-C reassessment; not blind because classification projections were inspected for eligibility. Read bound archived Dutch clauses and adjacent context; cross-checked official EUR-Lex 2026/1791 (ELI reg/2026/1791/oj) and 2023/443 Table A5/4. Full provision-specific applicability intervals and incorporated UN instrument digest binding remain unresolved. No PASS, remediation or retrieval promotion. No orchestrator."
+}

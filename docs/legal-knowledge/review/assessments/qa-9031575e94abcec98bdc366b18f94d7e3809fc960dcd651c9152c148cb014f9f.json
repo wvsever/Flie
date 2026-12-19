@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba04",
+  "propositionDigest": "0209ee2187d75fac5e946b91a6600c45e0d0d28461af8cb31a0106b4296c1ec6",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-19",
+  "reviewerSession": "gpt62-lr7c-1151-20261217",
+  "resultReference": "docs/legal-knowledge/review/results/lp-488a33b32ab585bce0c59062-INITIAL_REVIEW-gpt62-lr7c-1151-20261217.json",
+  "resultSha256": "53a8451bd6f9a1fd2ecd2793af4e87c08c0858ed2ce4f521eab3de3be5549bf6",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "The GNSS-only trigger, >40 m deviation threshold, preservation of originals and marking of corrections are supported. The source explicitly requires manual correction for the map-deviation condition, omitted from the action, and compares latitude, longitude and altitude against a suitable-scale terrain model or map. Checking consistency, correcting deviations and retaining provenance are distinct linked obligations; gap interpolation is a separate requirement.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Complete altitude screening and interpolation formulas"
+      ]
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The GNSS-only trigger, >40 m deviation threshold, preservation of originals and marking of corrections are supported. The source explicitly requires manual correction for the map-deviation condition, omitted from the action, and compares latitude, longitude and altitude against a suitable-scale terrain model or map. Checking consistency, correcting deviations and retaining provenance are distinct linked obligations; gap interpolation is a separate requirement.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Complete altitude screening and interpolation formulas"
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Cited and adjacent archived passages support bounded statements, but full referenced procedures and temporal context are not established.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Complete altitude screening and interpolation formulas"
+      ]
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "The provision-specific applicability interval and external instrument binding are incomplete despite verification of 2026/1791.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Complete altitude screening and interpolation formulas"
+      ]
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "RDE data evaluation operator using GNSS-only altitude; technical RDE/type-approval measurement procedure rather than ordinary fleet use.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Complete altitude screening and interpolation formulas"
+      ],
+      "scenario": {
+        "actor": "RDE data evaluation operator using GNSS-only altitude",
+        "jurisdiction": "EU",
+        "facts": [
+          "Applicable light-duty emissions type-approval or RDE verification procedure",
+          "Procedure under Appendix 4 point 6.4",
+          "Vehicle category, approval stage and version require confirmation"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "The deviation threshold is strict; correction is manual for the stated map condition, originals must be preserved and corrections identified.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "Batch clauses are distinguishable; corpus-wide duplicate or overlap verification remains incomplete.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": ["Full semantic duplicate comparison across related propositions"]
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The deviation threshold is strict; correction is manual for the stated map condition, originals must be preserved and corrections identified.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Complete altitude screening and interpolation formulas"
+      ]
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Context for construction fleet procurement and vehicle approval, not a routine operating duty.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": []
+    },
+    "logistics": {
+      "value": "CONTEXTUAL",
+      "rationale": "Context for logistics fleet procurement and vehicle approval, not a routine operating duty.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": []
+    },
+    "cleaning": {
+      "value": "CONTEXTUAL",
+      "rationale": "Context for cleaning fleet procurement and vehicle approval, not a routine operating duty.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": []
+    },
+    "employment-agencies": {
+      "value": "CONTEXTUAL",
+      "rationale": "Context for employment-agencies fleet procurement and vehicle approval, not a routine operating duty.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": []
+    },
+    "maintenance": {
+      "value": "CONDITIONAL",
+      "rationale": "Conditional relevance to specialist emissions equipment and testing; not ordinary maintenance.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": []
+    },
+    "manufacturing": {
+      "value": "CONDITIONAL",
+      "rationale": "Relevant only to regulated vehicle or test-equipment manufacturers and emissions conformity/testing parties.",
+      "reviewedScope": "Annex IIIA Appendix 4 point 6.4; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-a282be547202b6cc496da32d",
+        "p-d2707f26376a4ac5a9525ff7",
+        "p-74a2b7d17e5f3841e980d960"
+      ],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "NON_ATOMIC"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "OUTSIDE_PRODUCT_SCOPE"
+    }
+  ]
+}
