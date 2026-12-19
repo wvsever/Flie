@@ -514,8 +514,8 @@ class PublicationCheckpointTest(unittest.TestCase):
         store.names.side_effect = lambda name: {sid} if name == "submissions" else {
             path.split("/")[1] for path in records if path.startswith("publications/")}
         store.read.side_effect = records.get
-        message = (f"{sha}\\n{parent}\\n{tree}\\nTitle\\n\\n"
-                   f"Published by the remote factory executor for request {rid}.\\nSubmissions: {sid}\\n").encode()
+        message = (f"{sha}\n{parent}\n{tree}\nTitle\n\n"
+                   f"Published by the remote factory executor for request {rid}.\nSubmissions: {sid}\n").encode()
 
         def run(commit_metadata=message, payload=b'{ "items" : [] }'):
             def read(_store, *args):
