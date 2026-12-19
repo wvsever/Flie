@@ -1,7 +1,23 @@
 """Read-only, pinned temporal projection regression diagnostics (ADR 0061).
 
-Run this file with --help. It never writes corpus, attestation or review data.
-Capture files are diagnostic evidence, not signed legal attestations.
+Run from a fresh, clean worktree (Python 3.11+ and pdftotext). Use an
+external output path. To compare engine versions, copy this diagnostic file
+outside both checkouts and run it against each independently pinned worktree.
+The tracked input manifest deliberately errs on the side of non-comparability.
+
+Example (repeat capture with explicit dates or different pinned roots):
+  python3 scripts/legalfactory/temporal_regression.py capture --root . \\
+      --as-of 2026-12-19 --output /tmp/temporal-baseline.json
+  python3 scripts/legalfactory/temporal_regression.py capture --root . \\
+      --as-of 2026-12-26 --output /tmp/temporal-day7.json
+  python3 scripts/legalfactory/temporal_regression.py compare \\
+      --baseline /tmp/temporal-baseline.json --target /tmp/temporal-day7.json
+Supply additional --target captures for the 1, 30 and 90 day endpoints.
+A hypothetical projection or a reuse-window candidate is not verified future
+legal applicability. A historical reconstruction is not an observed past run.
+Endpoint retention does not prove uninterrupted validity between endpoints.
+The program never writes corpus, attestation or review data; captures are
+diagnostics, not signed legal attestations.
 """
 import argparse
 import collections
@@ -243,6 +259,7 @@ def compare(before, after, mass_count=10, mass_fraction=0.2):
     return {
         "before": before["snapshotDigest"], "after": after["snapshotDigest"],
         "beforeAsOf": before["asOf"], "afterAsOf": after["asOf"],
+        "beforeObservation": observation(before),
         "afterObservation": observation(after), "sameCorpus": same_corpus,
         "sameEngine": same_engine, "comparable": comparable,
         "changedCorpusPaths": changed_paths(before["corpusManifest"], after["corpusManifest"]),
@@ -310,7 +327,8 @@ def persistence(baseline, comparisons):
                 "assessmentRetentionFraction": len(retained) / len(valid) if comparable and valid else None,
             })
         rows.append({
-            "days": days, "asOf": date_text, "baselineAssessments": len(valid),
+            "days": days, "asOf": date_text, "baselineObservation": observation(baseline),
+            "baselineAssessments": len(valid),
             "baselinePropositions": len(propositions(baseline, valid)),
             "conditionalWindowCandidates": len(candidates) if not invalid(baseline) else None,
             "conditionalWindowPropositions": len(propositions(baseline, candidates)) if not invalid(baseline) else None,
@@ -383,13 +401,16 @@ def main(argv=None):
     targets = sorted((json.loads(p.read_bytes()) for p in args.target),
                      key=lambda s: (s["asOf"], s["snapshotDigest"]))
     comparisons = [compare(baseline, s, args.mass_count, args.mass_fraction) for s in targets]
+    successive = [compare(a, b, args.mass_count, args.mass_fraction)
+                  for a, b in zip(targets, targets[1:]) if a["asOf"] < b["asOf"]]
     print(json.dumps({
         "schemaVersion": VERSION, "purpose": "DIAGNOSTICS_ONLY",
         "verifiedFutureApplicability": False,
         "persistenceMeaning": "Endpoint retention is not continuous or future legal applicability.",
-        "comparisons": comparisons, "persistence": persistence(baseline, targets),
+        "comparisons": comparisons, "successiveComparisons": successive,
+        "persistence": persistence(baseline, targets),
     }, indent=2, sort_keys=True))
-    return int(any(c["massInvalidation"] == "INVESTIGATE" or not c["comparable"] for c in comparisons))
+    return int(any(c["massInvalidation"] == "INVESTIGATE" or not c["comparable"] for c in comparisons + successive))
 
 
 if __name__ == "__main__":
