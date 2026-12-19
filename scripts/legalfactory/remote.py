@@ -1835,8 +1835,9 @@ def check_assessments(ex, snap, result, name, writers_index, assessments):
             digest = a.get("propositionDigest")
             writers = (protocol.indexed_writers(writers_index, pid, digest)
                        if pid in raw and isinstance(digest, str) else set())
+            blockers = []
             stale = quality.validate_assessment(a, schema, domains, raw, digests, registry, indexed, policies,
-                                                passages, writers=writers, incoming=incoming)
+                                                passages, writers=writers, incoming=incoming, blocker_details=blockers)
             stage = a.get("lifecycleStage")
             if stage is not None:
                 if stages_by_pid.setdefault(pid, stage) != stage:
@@ -1854,7 +1855,7 @@ def check_assessments(ex, snap, result, name, writers_index, assessments):
                        if refs <= passages.keys() else None)
             raise Refusal("STALE", "ASSESSMENT_NOT_FRESH", f"{where}: {', '.join(stale)}",
                           {"propositionId": pid, "reasons": stale, "expectedDependencyDigests": expected,
-                           "expectedSourceDigests": sources})
+                           "expectedSourceDigests": sources, "blockers": blockers})
         qa_id = quality.assessment_id(a)
         if qa_id in seen or (ex.root / quality.ASSESSMENTS / f"{qa_id}.json").exists():
             raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{where}: {qa_id} is already submitted")
@@ -2095,6 +2096,17 @@ def default_publish_checks(ex, worktree, base_ref):
         _PUBLICATION_CHECK_SLOT.release()
 
 
+def check_fresh_publication(root, paths, stage):
+    """Refuse newly stale sidecars without rejecting unrelated historical evidence gaps."""
+    from . import quality
+    assessments = [path for path in paths if path.startswith(quality.ASSESSMENTS + "/") and path.endswith(".json")]
+    blockers = quality.fresh_publication_blockers(root, assessments)
+    if blockers:
+        raise Refusal("STALE", "PUBLICATION_EVIDENCE_BINDING_INVALID",
+                      f"{stage}: {len(blockers)} assessment binding blocker(s); nothing was pushed",
+                      {"stage": stage, "blockers": blockers})
+
+
 def assessment_check(ex, worktree):
     """Every committed LR7 assessment must stay valid with the published results (exit 1 on an invalid one)."""
     with tempfile.TemporaryDirectory() as out:
@@ -2253,6 +2265,10 @@ def op_publish_prepare(ex, request, given):
                 earlier = ex.store.read(f"publications/{rid}")
                 if earlier is not None:
                     raise Refusal("CONFLICT", "ALREADY_PUBLISHED", f"{rid} already has a publication marker")
+            with Worktree(ex, tip) as wt:
+                recovered_paths = ex.git("diff", "--name-only", "--no-renames", "-z",
+                                         parents[0], tip, cwd=wt).split("\0")
+                check_fresh_publication(wt, recovered_paths, "publish.prepare.recovery")
             title = message[0]
             body = (f"Recovered legacy Factory publication {request['requestId']} on {parents[0][:12]}.\n\n"
                     f"Submissions: {', '.join(p['submissionRequestIds'])}\n\n"
@@ -2330,6 +2346,7 @@ def op_publish_prepare(ex, request, given):
                 path.write_bytes(blob)
                 written.append(str(path.relative_to(wt)))
         format_files(ex, wt, written)
+        check_fresh_publication(wt, written, "publish.prepare")
         steps = []
         if any(props for _, _, _, props in staged):
             steps.append(run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex"))
@@ -2436,9 +2453,10 @@ def op_publish_sync(ex, request, given):
             raise Refusal("CONFLICT", "BRANCH_NOT_PUBLISHABLE", f"{branch} changes {len(foreign)} file(s) a publication "
                                                                 f"may not change (first: {foreign[0]}); nothing was run",
                           {"paths": foreign[:50]})
-        temporal_paths = [path for path in ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
-                                                   cwd=wt).split("\0")
-                          if path.startswith(temporal_attestation.DIRECTORY + "/")]
+        changed_paths = ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
+                               cwd=wt).split("\0")
+        check_fresh_publication(wt, changed_paths, "publish.sync")
+        temporal_paths = [path for path in changed_paths if path.startswith(temporal_attestation.DIRECTORY + "/")]
         check_temporal_publication(ex, wt, temporal_paths, p["publicationRequestId"])
         steps = [run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex")]
         regenerated = status_paths(ex, wt)
