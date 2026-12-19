@@ -96,6 +96,12 @@ The projected interval is absent (null) for stale structural bindings, legacy-on
 
 All epoch evidence, including evidence with a nonempty publisher version ID, must match the exact indexed passage, source digest, version, authority and verified source status. Index metadata restored from the source register must not hide a conflicting explicit value in an indexed passage. A publisher version identifier alone cannot prove legal force or support reuse.
 
+### Temporal recovery discovery
+
+The quality projection includes a diagnostic `temporalRecovery` report. It separates historical assessments with only temporal blockers from those with proposition, source, dependency or policy drift. It preserves all matching assessment IDs rather than assuming a newer review supersedes an earlier scope or finding. Counts distinguish assessment observations from unique propositions, including current evidence-bound reuse intervals. Candidate propositions are ordered by priority, and overlapping source groups support shared legislative evidence review. Source-group counts must not be added as distinct propositions.
+
+Use the candidate assessment IDs as leads for independently verified temporal review. Recheck the current snapshot, source evidence, reviewer independence and exclusive claims before selecting up to ten assessments (at most one per proposition) for the existing temporal definition protocol. Discovery does not acquire a claim, confirm eligibility, validate missing dates, close findings, activate temporal attestations or promote retrieval. An epoch that claims application while its legal force is not in force is a temporal conflict and cannot establish reuse.
+
 ### Legacy archived snapshots without publisher version IDs
 
 For independently reviewed explicit epochs only, the projection also accepts an unversioned evidence item when the exact indexed passage row has an explicitly empty publisher version ID, identical source ID and SHA-256, matching authoritative registry classification and verified status. It records `INDEXED_ARCHIVE_SNAPSHOT` as the binding kind. A missing row, different source or digest, nonempty indexed version, or unverified authority cannot use this fallback. The archived bytes and passage identify the text snapshot, not legal force or its applicability period. No version ID, assessment, digest, or legal date is backfilled. All existing temporal boundaries, independent review and freshness checks still apply; records without explicit coverage remain restricted.

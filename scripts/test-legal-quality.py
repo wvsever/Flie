@@ -553,6 +553,73 @@ class QualityTests(unittest.TestCase):
         self.assertIn("TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT", entry["staleReasons"])
         self.assertIsNone(entry["temporalValidity"]["evidenceBoundReuseInterval"])
 
+    def test_temporal_recovery_distinguishes_drift_and_preserves_history(self):
+        from legalfactory import temporal_attestation as t
+
+        def assessment(ident, reasons=(), **kwargs):
+            return {"id": ident, "asOf": DATE, "propositionDigest": SHA,
+                    "sourceDigests": {"s": SHA}, "dependencyDigests": {DEP: OTHER},
+                    "resultReference": REF, "staleReasons": list(reasons),
+                    "temporalValidity": {"evaluatedAsOf": "2026-12-14",
+                                         "status": "REASSESS" if reasons else "VALID",
+                                         "reasons": list(reasons)},
+                    **kwargs}
+
+        reason = "TEMPORAL_COVERAGE_UNKNOWN"
+        a = assessment("qa-a", [reason])
+        b = assessment("qa-b", ["TEMPORAL_VERIFICATION_UNKNOWN"])
+        mixed = assessment("qa-c", [reason, "SOURCE_DIGEST_CHANGED_OR_MISSING"])
+        changed = assessment("qa-d", [reason])
+        changed["propositionDigest"] = OTHER
+        missing = assessment("qa-e", [reason])
+        missing["dependencyDigests"] = {DEP: None}
+        current = assessment("qa-f")
+        current["temporalValidity"]["evidenceBoundReuseInterval"] = {"from": DATE, "until": None}
+        future = assessment("qa-g", [reason, "REVIEW_AFTER_PROJECTION_DATE"])
+        old = assessment("qa-h", [reason])
+        old["temporalValidity"]["evaluatedAsOf"] = DATE
+        rows = [{"propositionId": PID, "propositionDigest": SHA, "priority": "P0",
+                 "assessments": [a, b, mixed, changed, missing, current, future, old]}]
+        before = copy.deepcopy(rows)
+        report = t.recovery_backlog(rows, "2026-12-14")
+        self.assertEqual(report["counts"], {
+            "persistentAssessments": 1, "persistentPropositions": 1,
+            "openEndedPersistentAssessments": 1, "temporalOnlyAssessments": 2,
+            "temporalOnlyPropositions": 1, "mixedBlockerAssessments": 3,
+            "otherStaleAssessments": 1, "missingProjectionAssessments": 1})
+        self.assertEqual(report["propositionsByPriority"]["P0"], 1)
+        self.assertEqual([x["assessmentId"] for x in report["candidates"][0]["assessments"]],
+                         ["qa-a", "qa-b"])
+        self.assertEqual(report["sourceGroups"], [{"sourceId": "s", "propositionIds": [PID]}])
+        self.assertFalse(report["semanticApproval"])
+        self.assertEqual(report["claimEligibility"], "NOT_EVALUATED")
+        self.assertEqual(rows, before)
+        self.assertEqual(t.recovery_backlog([{**rows[0], "assessments": list(reversed(rows[0]["assessments"]))}],
+                                           "2026-12-14"), report)
+
+    def test_temporal_recovery_priority_and_overlapping_source_groups(self):
+        from legalfactory import temporal_attestation as t
+        def row(pid, priority, sources):
+            return {"propositionId": pid, "propositionDigest": SHA, "priority": priority,
+                    "assessments": [{"id": "qa-" + pid, "asOf": DATE, "propositionDigest": SHA,
+                                     "resultReference": REF, "sourceDigests": sources,
+                                     "staleReasons": ["TEMPORAL_VERIFICATION_UNKNOWN"],
+                                     "temporalValidity": {"evaluatedAsOf": "2026-12-14", "status": "REASSESS",
+                                                          "reasons": ["TEMPORAL_VERIFICATION_UNKNOWN"]}}]}
+        rows = [row(PID, "P3", {"s": SHA}), row(DEP, "P1", {"s": SHA, "t": OTHER})]
+        report = t.recovery_backlog(rows, "2026-12-14")
+        self.assertEqual([x["propositionId"] for x in report["candidates"]], [DEP, PID])
+        self.assertEqual(report["counts"]["temporalOnlyPropositions"], 2)
+        self.assertEqual(report["sourceGroups"], [
+            {"sourceId": "s", "propositionIds": sorted([DEP, PID])},
+            {"sourceId": "t", "propositionIds": [DEP]}])
+
+    def test_epoch_rejects_application_without_force(self):
+        self.set_known_interval()
+        for force in ("FUTURE", "REPEALED", "EXPIRED", "ANNULLED", "SUSPENDED", "UNKNOWN"):
+            self.set_epochs(PID, self.epoch("2026-01-01", None, force=force, application="APPLICABLE"))
+            self.assertIn("TEMPORAL_SOURCE_CONFLICT", self.temporal_entry("2026-12-14")["staleReasons"])
+
     def test_explicit_transition_period_and_expiry(self):
         self.set_known_interval()
         self.set_epochs(PID,self.epoch("2026-01-01","2026-12-15","TRANSITION_START"),
@@ -662,15 +729,93 @@ class QualityTests(unittest.TestCase):
             self.assertEqual(row["reviewStatus"],"FAILED")
             self.assertIsNone(row["existingFactoryReady"])
             self.assertEqual(inventory.stable(report),inventory.stable(q.build(root,DATE)))
+            cache = q.AssessmentValidationCache()
+            cold = q.build(root, DATE, assessment_cache=cache)
+            warm = q.build(root, DATE, assessment_cache=cache)
+            self.assertEqual(cold["summary"]["assessmentValidationExecuted"], 1)
+            self.assertEqual(warm["summary"]["assessmentValidationReused"], 1)
+            self.assertEqual(warm["summary"]["assessmentValidationExecuted"], 0)
+            for name in ("assessmentValidationExecuted", "assessmentValidationReused"):
+                cold["summary"].pop(name)
+                warm["summary"].pop(name)
+            self.assertEqual(cold, warm)
+            future = q.build(root, "2026-12-14", assessment_cache=cache)
+            self.assertEqual(future["summary"]["assessmentValidationReused"], 0)
+            self.assertEqual(future["summary"]["assessmentValidationExecuted"], 1)
+            self.assertEqual(future["summary"]["currentlyValidAssessments"], 0)
+            q.build(root, DATE, assessment_cache=cache)  # prime again before changing a dependency
             self.assertEqual(before,{p:p.read_bytes() for p in root.rglob("*.json")})
             self.raw[DEP]["title"]="changed"
             (root/queue.PROP_DIR/(DEP+".json")).write_text(json.dumps(self.raw[DEP]))
-            changed=q.build(root,DATE)
+            changed=q.build(root,DATE,assessment_cache=cache)
+            self.assertEqual(changed["summary"]["assessmentValidationReused"],0)
             self.assertEqual(changed["summary"]["staleAssessments"],1)
             row=next(r for r in changed["records"] if r["propositionId"]==PID)
             self.assertEqual(row["dimensions"]["correctness"],"UNVERIFIED")
             path.rename(path.with_name("bad.json"))
             self.assertEqual(q.build(root,DATE)["summary"]["invalidAssessments"],1)
+
+    def test_incremental_assessment_inputs_bind_all_validation_dependencies(self):
+        def key(writers=()):
+            incoming = q.dependency_incoming(self.raw)
+            inputs = q.AssessmentValidationInputs(self.schema, self.domains, self.raw, self.digests,
+                                                  self.registry, {REF:self.result}, self.policies, {},
+                                                  incoming)
+            return inputs.key(self.a, writers)
+
+        baseline = key()
+        self.assertIsNotNone(baseline)
+        self.assertNotEqual(baseline, key(("reviewer-1",)))
+        for target, name, value in (
+                (self.raw[PID], "review", {"decision":"REJECTED"}),
+                (self.raw[DEP], "title", "changed"),
+                (self.registry["s"], "sha256", OTHER),
+                (self.policies["2.1.0"], "qualifyingFamilies", ["Opus"]),
+                (self.result, "completedAt", "2026-12-14T10:00:00Z"),
+                (self.a, "asOf", "2026-12-12")):
+            old = target.get(name)
+            target[name] = value
+            self.assertNotEqual(baseline, key(), name)
+            if old is None:
+                del target[name]
+            else:
+                target[name] = old
+            self.assertEqual(baseline, key())
+        self.raw[DEP]["relationships"] = [{"type":"DEPENDS_ON","target":"lk-00000003-0000-4000-8000-000000000000"}]
+        self.assertIsNone(key())  # newly reachable, missing dependency
+        self.assertIsNone(key(None))  # unknown writer membership cannot authorize reuse
+
+    def test_incremental_source_and_passage_invalidation_is_selective(self):
+        passage = "p-" + "0" * 24
+        self.result["items"][0]["passages"] = [{"passageId": passage, "outcome": "CONTEXT_ONLY"}]
+        passages = {passage: "s"}
+
+        def key():
+            return q.AssessmentValidationInputs(
+                self.schema, self.domains, self.raw, self.digests, self.registry,
+                {REF: self.result}, self.policies, passages, q.dependency_incoming(self.raw)
+            ).key(self.a, set())
+
+        baseline = key()
+        self.assertIsNotNone(baseline)
+        self.registry["unrelated"] = {"sha256": OTHER}
+        passages["p-" + "1" * 24] = "unrelated"
+        self.assertEqual(key(), baseline)
+        self.registry["s"]["status"] = "CHANGED"
+        self.assertNotEqual(key(), baseline)
+        del self.registry["s"]["status"]
+        self.assertEqual(key(), baseline)
+        passages[passage] = "unrelated"
+        self.assertNotEqual(key(), baseline)
+        del passages[passage]
+        self.assertNotEqual(key(), baseline)
+        passages[passage] = "s"
+        self.assertEqual(key(), baseline)
+        self.raw[DEP]["evidence"] = [{"id": "e1", "sourceId": "unrelated", "sourceSha256": OTHER}]
+        dependent = key()
+        self.assertNotEqual(dependent, baseline)
+        self.registry["unrelated"]["sha256"] = SHA
+        self.assertNotEqual(key(), dependent)
 
     def test_schema_enums_match_runtime(self):
         for k, values in q.DIMENSIONS.items():
