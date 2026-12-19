@@ -1,0 +1,1199 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-c4a7e9f2-8b1d-4c65-a7e3-1b9f4d2c8a60",
+  "sessionId": "chatgpt-lr7c-machinery-20261219-1053",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 505,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-fd98f42ef1e30a34c807381f",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-lr7c-machinery-20261219-1053"
+      },
+      "baseCommit": "4b89d8f3c2379fa9935da9d22e6579fbe86b1717",
+      "startedAt": "2026-12-19T12:33:00Z",
+      "completedAt": "2026-12-19T12:37:55Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-machinery-directive-2006-42",
+          "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+        },
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        }
+      ],
+      "assigned": [
+        "lk-7a2c9e1d-e5a1-4bd7-9c32-a9c7d1b20008",
+        "lk-7b9d1e4c-e8d2-4c71-9a3b-f1e7a9c20006",
+        "lk-a7c3d9b2-e5a1-4bd7-9c32-a9c7d1b20002",
+        "lk-d1b3c7e9-e5a1-4bd7-9c32-a9c7d1b20007"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-7a2c9e1d-e5a1-4bd7-9c32-a9c7d1b20008",
+          "inputSha256": "802baa6226df3b015cabd5fc0642b97757f57f60052cc8142e214944215bad9c",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "This is a Member State duty, not an operator duty or a Belgian penalty schedule. Preserve contextual knowledge and formal restriction.",
+              "resolution": "BOUNDED"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "Article 23 also separately requires notification by 29 June 2008 and subsequent amendments promptly. That separate institutional duty is outside the narrow penalty-setting claim; national penalty provisions remain outside this assessment.",
+              "resolution": "BOUNDED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fdab5a15d9427fe6aed3af34",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6b1fd6ad44b2d4c889616bde",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c5d9aa3c950b8ca397067b2a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58f086783b2cfe1429105f78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "802baa6226df3b015cabd5fc0642b97757f57f60052cc8142e214944215bad9c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "Ordinary construction employer or operator is not the legislative addressee; a company may face national sanctions under separate implementing provisions.",
+            "blind": false
+          },
+          "notes": "Preserve as restricted contextual knowledge. No material legal correction established for the narrowly scoped statement; no LR7-D handoff. The distinct notification requirement is noted without generating a new proposition."
+        },
+        {
+          "propositionId": "lk-7b9d1e4c-e8d2-4c71-9a3b-f1e7a9c20006",
+          "inputSha256": "4570e6ccfa8ded97c78ae1c93fcb6841fbb2c5ba0bce002459ad40abc94d17a3",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "Institutional scrutiny of delegated acts is not a manufacturer, distributor, employer or operator obligation. Preserve the accurate contextual rule under restricted retrieval.",
+              "resolution": "BOUNDED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-61f2a2abc637af9fc2439721",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-925b58c9a4f5ec55f4490f7b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5285050b25db7f94cdeaee0d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4d5f7c0d761f03e930aaf722",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "4570e6ccfa8ded97c78ae1c93fcb6841fbb2c5ba0bce002459ad40abc94d17a3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "Neither ordinary machinery supply nor employer/operator use makes a company the Parliament or Council.",
+            "blind": false
+          },
+          "notes": "Retain as restricted institutional context; no material legal defect established and no LR7-D eligibility inferred."
+        },
+        {
+          "propositionId": "lk-a7c3d9b2-e5a1-4bd7-9c32-a9c7d1b20002",
+          "inputSha256": "6620bc051639b06661b1cae5d87f881296df49fba7b1bacb096a9e5fd3815757",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1"
+              ],
+              "missingSource": "Belgian Royal Decree of 12 August 2008 on placing machinery on the market, consolidated text and applicable Book IV of the Belgian wellbeing codex",
+              "explanation": "EU scope exclusion is correctly stated, but Belgian implementation and the boundary with workplace equipment duties are not verified in the reviewed archived passage. No company-wide safety exemption may be inferred.",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "Ordinary construction equipment does not satisfy the research-laboratory predicates. Future manufacturing research may do so.",
+              "resolution": "BOUNDED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-03a902515415f41c171e2c06",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d5f0a35611b6aad363fac146",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0fdce880c5fcfa0a7dfd9682",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a09de13039dee41d7ffe552",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Consolidated Belgian Royal Decree of 12 August 2008 on placing machinery on the market and full relevant Book IV workplace-equipment provisions were not independently reviewed in the archive."
+          ],
+          "attestation": {
+            "propositionSha256": "6620bc051639b06661b1cae5d87f881296df49fba7b1bacb096a9e5fd3815757",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Source/evidence follow-up only; no verified material wording defect in the EU exclusion and no automatic LR7-D handoff. Retain restricted retrieval."
+        },
+        {
+          "propositionId": "lk-d1b3c7e9-e5a1-4bd7-9c32-a9c7d1b20007",
+          "inputSha256": "dc9fa15056ada9c3867c8c4c9acf4e0251409e2d69866c7364e0e7ec0de52147",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "Article 18(3) separately requires public disclosure of Member State and Commission decisions under Articles 9 and 11. The stated confidentiality rule omits this mandatory publicity boundary; existing national confidentiality provisions and practices are also expressly preserved in Article 18(1).",
+              "proposedCorrection": "State the national confidentiality qualification and the express public-decision requirement, without importing future Regulation Article 49 into Directive Article 18.",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "explanation": "Member States must ensure that parties and persons applying the Directive are bound; the distinct warning and exchange obligations concern Member States and notified bodies, and public decisions concern Member States and Commission. The combined actor/action wording obscures these separate responsibilities.",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "Separate state assurance, confidentiality, public disclosure and information exchange concepts; no blanket corporate confidentiality obligation.",
+              "resolution": "BOUNDED"
+            },
+            {
+              "id": "f4",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "explanation": "Regulatory-process confidentiality is conditional on the role in applying the Directive, not an ordinary construction employer or equipment operator duty.",
+              "resolution": "BOUNDED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7fe620f9391f7db728309a22",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-375855448035a9765232865d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-64850fc8a99dccfefedcfcde",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47ff5dbd839fa58644a0a560",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8ce8493dcf9638bec54e5cbb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian national confidentiality provisions and practices applicable under Article 18(1) were not independently verified."
+          ],
+          "attestation": {
+            "propositionSha256": "dc9fa15056ada9c3867c8c4c9acf4e0251409e2d69866c7364e0e7ec0de52147",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Material EU-level omissions support LR7-D consideration after independent Factory eligibility reconciliation. Do not edit the proposition or close existing findings."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 4b89d8f3c2379fa9935da9d22e6579fbe86b1717",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 9.5
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 4b89d8f3c2379fa9935da9d22e6579fbe86b1717",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.9
+        }
+      ],
+      "notes": "Independent LR7-C reassessment; prior classification metadata and legacy conclusions were visible during reconciliation, so blindness is not claimed. Source texts: archived consolidated Dutch Directive 30 May 2026 and Regulation 27 July 2026. Directive remains in force on 19 December 2026; repeal/general Regulation application 20 January 2027, Article 52 preserves compliant products already placed on market and existing certificates until expiry. No remediation, retrieval promotion or acceptance."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-7a2c9e1d-e5a1-4bd7-9c32-a9c7d1b20008",
+        "propositionDigest": "802baa6226df3b015cabd5fc0642b97757f57f60052cc8142e214944215bad9c",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-directive-2006-42": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-machinery-20261219-1053",
+        "resultReference": "docs/legal-knowledge/review/results/lp-fd98f42ef1e30a34c807381f-INITIAL_REVIEW-chatgpt-lr7c-machinery-20261219-1053.json",
+        "resultSha256": "73da9ff45863370433511ec0e9e015afb8678be2cc739986e2e58107532c5779",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "The first two sentences impose precisely the stated national penalty-setting and enforcement duty. The omitted third sentence is a separate notification duty, not a condition of the stated rule.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-fdab5a15d9427fe6aed3af34"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The EU institutional duty is verified; the separate notification duty and actual Belgian sanctions are not represented. Regulation Article 50(1) applies from 20 October 2026 for breaches of the Regulation, not as a substitute for Article 23 penalties.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-fdab5a15d9427fe6aed3af34",
+              "p-26ead602469a1923ba8f064a",
+              "p-bd60525390b43d8906f5cfe8",
+              "p-a06daab11490f2b92f419673"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The archived Article 23 quotation supports the narrowly stated EU duty, including all three penalty qualities. No particular Belgian penalty is inferred.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-fdab5a15d9427fe6aed3af34"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "The Directive remains in force at EU level as of 19 December 2026. Regulation Articles 51(2), 52 and 54 establish repeal/general application on 20 January 2027 and separate transitional and early application rules. This is not a statement that all national implementing duties are verified.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-fdab5a15d9427fe6aed3af34",
+              "p-26ead602469a1923ba8f064a",
+              "p-bd60525390b43d8906f5cfe8",
+              "p-a06daab11490f2b92f419673"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "NOT_APPLICABLE",
+            "rationale": "Ordinary construction employer or operator is not the legislative addressee; a company may face national sanctions under separate implementing provisions.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-fdab5a15d9427fe6aed3af34"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Member State acting as legislator and enforcement authority",
+              "jurisdiction": "EU",
+              "facts": [
+                "National implementing provisions are breached",
+                "Article 23 requires effective, proportionate and dissuasive penalties; no specific national sanction amount is stated"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Rule-setting and ensuring enforcement are coordinated but distinct state actions; no company rule follows.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-fdab5a15d9427fe6aed3af34"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic corpus comparison; retain possible overlap with other propositions or future successor without declaring duplicates.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic comparison and canonical relationship verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "For the limited penalty-setting and enforcement proposition, the actor, triggering violation and qualitative standard are stated. The separate notification obligation does not change its logic.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-fdab5a15d9427fe6aed3af34"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Institutional sanctions architecture is background for regulated firms; it is not itself a company duty, amount or check.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-fdab5a15d9427fe6aed3af34"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Institutional sanctions architecture is background for regulated firms; it is not itself a company duty, amount or check.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-fdab5a15d9427fe6aed3af34"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Institutional sanctions architecture is background for regulated firms; it is not itself a company duty, amount or check.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-fdab5a15d9427fe6aed3af34"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Institutional sanctions architecture is background for regulated firms; it is not itself a company duty, amount or check.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-fdab5a15d9427fe6aed3af34"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Institutional sanctions architecture is background for regulated firms; it is not itself a company duty, amount or check.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-fdab5a15d9427fe6aed3af34"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Institutional sanctions architecture is background for regulated firms; it is not itself a company duty, amount or check.",
+            "reviewedScope": "Directive Article 23 first two sentences, Articles 26 and 29; Regulation Articles 50-52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-fdab5a15d9427fe6aed3af34"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-7b9d1e4c-e8d2-4c71-9a3b-f1e7a9c20006",
+        "propositionDigest": "4570e6ccfa8ded97c78ae1c93fcb6841fbb2c5ba0bce002459ad40abc94d17a3",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-directive-2006-42": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-machinery-20261219-1053",
+        "resultReference": "docs/legal-knowledge/review/results/lp-fd98f42ef1e30a34c807381f-INITIAL_REVIEW-chatgpt-lr7c-machinery-20261219-1053.json",
+        "resultSha256": "73da9ff45863370433511ec0e9e015afb8678be2cc739986e2e58107532c5779",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "Article 21a(6) gives three months from notification, with early clearance only if both institutions announce no objection and a two-month extension on initiative of either. Article 8(1) covers updating Annex V.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-61f2a2abc637af9fc2439721"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Reviewed the whole Article 21a and the linked Article 8(1). The five-year delegation and revocation regime is distinct; emergency implementing acts in Article 21b have separate triggers.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-61f2a2abc637af9fc2439721",
+              "p-26ead602469a1923ba8f064a",
+              "p-bd60525390b43d8906f5cfe8",
+              "p-a06daab11490f2b92f419673"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Exact archived passages establish the objection period and extension without inferring activation of a crisis or existence of a particular delegated act.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-61f2a2abc637af9fc2439721"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "The Directive remains in force at EU level as of 19 December 2026. Regulation Articles 51(2), 52 and 54 establish repeal/general application on 20 January 2027 and separate transitional and early application rules. This is not a statement that all national implementing duties are verified.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-61f2a2abc637af9fc2439721",
+              "p-26ead602469a1923ba8f064a",
+              "p-bd60525390b43d8906f5cfe8",
+              "p-a06daab11490f2b92f419673"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "NOT_APPLICABLE",
+            "rationale": "Neither ordinary machinery supply nor employer/operator use makes a company the Parliament or Council.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-61f2a2abc637af9fc2439721"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "European Parliament and Council in scrutiny of a Commission delegated act",
+              "jurisdiction": "EU",
+              "facts": [
+                "Delegated act under Directive Article 8(1) updating Annex V safety components",
+                "Notification to both institutions starts the objection period"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single delegated-act entry-into-force rule with alternative clearance and extension conditions.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-61f2a2abc637af9fc2439721"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic corpus comparison; retain possible overlap with other propositions or future successor without declaring duplicates.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic comparison and canonical relationship verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Both institutions must refrain from objection; either can extend. The early alternative requires both to notify no objection.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-61f2a2abc637af9fc2439721"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Useful background on legislative evolution only, no operational duty in these product domains.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-61f2a2abc637af9fc2439721"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Useful background on legislative evolution only, no operational duty in these product domains.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-61f2a2abc637af9fc2439721"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Useful background on legislative evolution only, no operational duty in these product domains.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-61f2a2abc637af9fc2439721"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Useful background on legislative evolution only, no operational duty in these product domains.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-61f2a2abc637af9fc2439721"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Useful background on legislative evolution only, no operational duty in these product domains.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-61f2a2abc637af9fc2439721"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Useful background on legislative evolution only, no operational duty in these product domains.",
+            "reviewedScope": "Directive Articles 8(1), 21a(1)-(6); Regulation Articles 51, 52 and 54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-61f2a2abc637af9fc2439721"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-a7c3d9b2-e5a1-4bd7-9c32-a9c7d1b20002",
+        "propositionDigest": "6620bc051639b06661b1cae5d87f881296df49fba7b1bacb096a9e5fd3815757",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-directive-2006-42": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-machinery-20261219-1053",
+        "resultReference": "docs/legal-knowledge/review/results/lp-fd98f42ef1e30a34c807381f-INITIAL_REVIEW-chatgpt-lr7c-machinery-20261219-1053.json",
+        "resultSha256": "73da9ff45863370433511ec0e9e015afb8678be2cc739986e2e58107532c5779",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The EU article is accurately represented on its face. Broader Belgian applicability and the separate employer obligations have not been independently established from archived primary texts; no general safety exemption is asserted.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [
+              "e1",
+              "p-03a902515415f41c171e2c06"
+            ],
+            "missingSources": [
+              "Consolidated Belgian Royal Decree of 12 August 2008 on placing machinery on the market and full relevant Book IV workplace-equipment provisions were not independently reviewed in the archive."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "All three cumulative exclusion predicates appear in the Directive. The successor contains a matching research exclusion, but the national product and occupational-safety boundary requires separate evidence.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [
+              "e1",
+              "p-03a902515415f41c171e2c06",
+              "p-26ead602469a1923ba8f064a",
+              "p-bd60525390b43d8906f5cfe8",
+              "p-a06daab11490f2b92f419673"
+            ],
+            "missingSources": [
+              "Consolidated Belgian Royal Decree of 12 August 2008 on placing machinery on the market and full relevant Book IV workplace-equipment provisions were not independently reviewed in the archive."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Directive and successor texts support the EU scope boundary; consolidated Belgian implementing provisions and work-equipment duties were not fully reviewed in the archive.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [
+              "e1",
+              "p-03a902515415f41c171e2c06"
+            ],
+            "missingSources": [
+              "Consolidated Belgian Royal Decree of 12 August 2008 on placing machinery on the market and full relevant Book IV workplace-equipment provisions were not independently reviewed in the archive."
+            ]
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "The Directive remains in force at EU level as of 19 December 2026. Regulation Articles 51(2), 52 and 54 establish repeal/general application on 20 January 2027 and separate transitional and early application rules. This is not a statement that all national implementing duties are verified.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [
+              "e1",
+              "p-03a902515415f41c171e2c06",
+              "p-26ead602469a1923ba8f064a",
+              "p-bd60525390b43d8906f5cfe8",
+              "p-a06daab11490f2b92f419673"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The exclusion applies only for specific design, construction and temporary laboratory research use. Normal construction machinery is not exempt merely because temporarily tested or used for research.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [
+              "e1",
+              "p-03a902515415f41c171e2c06"
+            ],
+            "missingSources": [
+              "Consolidated Belgian Royal Decree of 12 August 2008 on placing machinery on the market and full relevant Book IV workplace-equipment provisions were not independently reviewed in the archive."
+            ],
+            "scenario": {
+              "actor": "Manufacturer or user of a machine specifically designed and constructed for temporary laboratory research",
+              "jurisdiction": "EU",
+              "facts": [
+                "Research purpose",
+                "Specific design and construction for temporary use in a laboratory",
+                "Not a general exemption from occupational work-equipment obligations"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One scope exclusion with cumulative predicates.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [
+              "e1",
+              "p-03a902515415f41c171e2c06"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic corpus comparison; retain possible overlap with other propositions or future successor without declaring duplicates.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic comparison and canonical relationship verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The EU exclusion contains the required specific design, research purpose and temporary laboratory use conditions; no blanket exemption follows.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [
+              "e1",
+              "p-03a902515415f41c171e2c06"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Normally background for construction; potentially conditional for specialized research/manufacturing and maintenance activities if the machine meets every predicate.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [
+              "e1",
+              "p-03a902515415f41c171e2c06"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Normally background for construction; potentially conditional for specialized research/manufacturing and maintenance activities if the machine meets every predicate.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [
+              "e1",
+              "p-03a902515415f41c171e2c06"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Normally background for construction; potentially conditional for specialized research/manufacturing and maintenance activities if the machine meets every predicate.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [
+              "e1",
+              "p-03a902515415f41c171e2c06"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Normally background for construction; potentially conditional for specialized research/manufacturing and maintenance activities if the machine meets every predicate.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [
+              "e1",
+              "p-03a902515415f41c171e2c06"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Normally background for construction; potentially conditional for specialized research/manufacturing and maintenance activities if the machine meets every predicate.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [
+              "e1",
+              "p-03a902515415f41c171e2c06"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Normally background for construction; potentially conditional for specialized research/manufacturing and maintenance activities if the machine meets every predicate.",
+            "reviewedScope": "Directive Article 1(2)(h) and Article 2; Regulation successor exclusion and Articles 51-54; Belgian workplace applicability separately unresolved",
+            "evidenceRefs": [
+              "e1",
+              "p-03a902515415f41c171e2c06"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_SOURCE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-d1b3c7e9-e5a1-4bd7-9c32-a9c7d1b20007",
+        "propositionDigest": "dc9fa15056ada9c3867c8c4c9acf4e0251409e2d69866c7364e0e7ec0de52147",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-directive-2006-42": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-19",
+        "reviewerSession": "chatgpt-lr7c-machinery-20261219-1053",
+        "resultReference": "docs/legal-knowledge/review/results/lp-fd98f42ef1e30a34c807381f-INITIAL_REVIEW-chatgpt-lr7c-machinery-20261219-1053.json",
+        "resultSha256": "73da9ff45863370433511ec0e9e015afb8678be2cc739986e2e58107532c5779",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Health/safety exception and preservation of warnings are stated correctly; missing mandatory publication boundary and distinct actors make the composite claim materially incomplete.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-7fe620f9391f7db728309a22"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 18(3) and its Articles 9 and 11 cross-references are material. Article 52(1) of the successor changes Article 11 market surveillance procedure for covered products from 19 July 2023; do not infer identical successor confidentiality requirements.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-7fe620f9391f7db728309a22",
+              "p-26ead602469a1923ba8f064a",
+              "p-bd60525390b43d8906f5cfe8",
+              "p-a06daab11490f2b92f419673"
+            ],
+            "missingSources": [
+              "Belgian national confidentiality provisions and practices applicable under Article 18(1) were not independently verified."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited quotations support paragraphs 1 and 2, but the record lacks the material paragraph 3 publicity requirement. National confidentiality practice was not verified.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-7fe620f9391f7db728309a22"
+            ],
+            "missingSources": [
+              "Belgian national confidentiality provisions and practices applicable under Article 18(1) were not independently verified."
+            ]
+          },
+          "legalForce": {
+            "value": "IN_FORCE",
+            "rationale": "The Directive remains in force at EU level as of 19 December 2026. Regulation Articles 51(2), 52 and 54 establish repeal/general application on 20 January 2027 and separate transitional and early application rules. This is not a statement that all national implementing duties are verified.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-7fe620f9391f7db728309a22",
+              "p-26ead602469a1923ba8f064a",
+              "p-bd60525390b43d8906f5cfe8",
+              "p-a06daab11490f2b92f419673"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Parties applying the Directive in specified roles are not equivalent to all manufacturers or employers. National implementation and the particular task are necessary to verify applicability.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-7fe620f9391f7db728309a22"
+            ],
+            "missingSources": [
+              "Belgian national confidentiality provisions and practices applicable under Article 18(1) were not independently verified."
+            ],
+            "scenario": {
+              "actor": "Member State ensuring confidentiality duties; parties applying the Directive; Member States, Commission and notified bodies for specified disclosure duties",
+              "jurisdiction": "EU",
+              "facts": [
+                "Information obtained in performance of Directive tasks",
+                "Health/safety disclosure exception",
+                "Information exchange, warnings and public decisions under Articles 9 and 11 remain required"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Different actors and multiple distinct confidentiality/disclosure obligations are combined.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-7fe620f9391f7db728309a22"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic corpus comparison; retain possible overlap with other propositions or future successor without declaring duplicates.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Corpus-wide semantic comparison and canonical relationship verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The general rule requires the statutory publicity and national-law qualifications, with actor-specific obligations kept distinct.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-7fe620f9391f7db728309a22"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Contextual to ordinary construction, potentially conditional to entities performing relevant regulatory tasks; no blanket operator duty.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-7fe620f9391f7db728309a22"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Contextual to ordinary construction, potentially conditional to entities performing relevant regulatory tasks; no blanket operator duty.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-7fe620f9391f7db728309a22"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Contextual to ordinary construction, potentially conditional to entities performing relevant regulatory tasks; no blanket operator duty.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-7fe620f9391f7db728309a22"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Contextual to ordinary construction, potentially conditional to entities performing relevant regulatory tasks; no blanket operator duty.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-7fe620f9391f7db728309a22"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Contextual to ordinary construction, potentially conditional to entities performing relevant regulatory tasks; no blanket operator duty.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-7fe620f9391f7db728309a22"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Contextual to ordinary construction, potentially conditional to entities performing relevant regulatory tasks; no blanket operator duty.",
+            "reviewedScope": "Directive Article 18(1)-(3), Articles 9 and 11 context; Regulation Article 49 and Articles 51-54",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-7fe620f9391f7db728309a22"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INCORRECT_ACTOR"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "NON_ATOMIC"
+          },
+          {
+            "findingId": "f4",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "4b89d8f3c2379fa9935da9d22e6579fbe86b1717",
+  "createdAt": "2026-12-19T12:37:55Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
