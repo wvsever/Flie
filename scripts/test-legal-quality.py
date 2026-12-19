@@ -246,6 +246,10 @@ class QualityTests(unittest.TestCase):
         from legalfactory import temporal_attestation as t, temporal_restoration as tr
 
         schema = json.loads((ROOT / q.REVIEW / "temporal-attestation.schema.json").read_bytes())
+        # The exact-binding schema is supplied by the concurrent PR #833.
+        # Exercise its compatible contract even before that PR merges.
+        schema["properties"].setdefault("sourceDigests", {"type": "object", "additionalProperties": {"type": "string"}})
+        schema["properties"].setdefault("policySha256", {"type": "string"})
         temporal_ref = REF.replace("example", "temporal-restoration")
         review = copy.deepcopy(self.result)
         review["actor"]["sessionId"] = "reviewer-2"
@@ -272,6 +276,8 @@ class QualityTests(unittest.TestCase):
                "jurisdiction": "BE", "applicabilityScope": tr.scope_binding(self.a),
                "intervalBoundarySemantics": "HALF_OPEN", "epochs": {PID: [epoch], DEP: [copy.deepcopy(epoch)]},
                "continuity": "CONFIRMED", "methodology": "Synthetic only", "rationale": "Synthetic only", "blockers": []}
+        att["sourceDigests"] = {"s": SHA}
+        att["policySha256"] = queue.sha(self.policies["2.1.0"])
         indexed = {REF: self.result, temporal_ref: review}
         records = {p: {"structural": "PASS", "graph": "PASS"} for p in (PID, DEP)}
 
@@ -284,7 +290,8 @@ class QualityTests(unittest.TestCase):
                         "evidenceBoundReuseInterval": None}
             entry = {"id": q.assessment_id(self.a), "assessment": self.a,
                      "staleReasons": sorted(set(tr.REPAIRABLE) | set(structural)), "temporalValidity": temporal}
-            counts = tr.restore({PID: [entry]}, report, sidecars, indexed, self.raw, records, as_of, authenticate)
+            counts = tr.restore({PID: [entry]}, report, sidecars, indexed, self.raw, records, as_of, authenticate,
+                                policies=self.policies, registry=self.registry)
             return entry, report, counts
 
         return att, run, records, indexed, snapshots
@@ -325,6 +332,13 @@ class QualityTests(unittest.TestCase):
         partial = copy.deepcopy(att)
         partial["dimensionDigests"].pop("productRelevance/construction")
         refused([partial])
+        legacy = copy.deepcopy(att)
+        legacy.pop("policySha256")
+        legacy.pop("sourceDigests")
+        refused([legacy])
+        wrong_policy = copy.deepcopy(att)
+        wrong_policy["policySha256"] = OTHER
+        refused([wrong_policy])
         wrong_scope = copy.deepcopy(att)
         wrong_scope["applicabilityScope"] = "another scenario"
         refused([wrong_scope])
@@ -375,7 +389,7 @@ class QualityTests(unittest.TestCase):
                 f"publications/{rid}": pubid.encode()}
         responses = {
             rid: {"operation": "submit.temporal", "status": "OK", "sessionId": att["reviewerSession"],
-                  "result": {"attestations": [ident], "reviewerSession": att["reviewerSession"]},
+                  "result": {"attestations": [ident], "reviewerSession": att["reviewerSession"], "fence": 1},
                   "files": [{"path": stage, "sha256": remote.sha256(blob)}]},
             pubid: {"operation": "publish.prepare", "status": "OK",
                     "result": {"changedFiles": [rel], "checks": [{"exitCode": 0}], "steps": []}},
