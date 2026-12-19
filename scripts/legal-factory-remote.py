@@ -157,7 +157,8 @@ def request_dependencies(raw):
         p = json.loads(raw).get("parameters", {})
         if not isinstance(p, dict):
             return set()
-        values = [p.get("queueRequestId"), p.get("publicationRequestId")]
+        values = [p.get("queueRequestId"), p.get("publicationRequestId"), p.get("proposalRequestId"),
+                  p.get("verificationSubmissionId"), p.get("verificationRequestId")]
         if isinstance(p.get("submissionRequestIds"), list):
             values.extend(p["submissionRequestIds"])
         return {v for v in values if isinstance(v, str) and remote.REQUEST_ID.fullmatch(v)}
@@ -963,6 +964,50 @@ def cmd_sweep(args):
     return 1 if failed else 0
 
 
+# Verified pre-#873 definitions used by runs 50498396867, 50514633779,
+# 50515708129 and 50516118036. The empty output of a skipped lease_fast
+# step could suppress full execution despite a positive preflight.
+LEGACY_SETUP_GATE_BLOBS = frozenset({
+    "26be47c5f2a48148e445197ee38f6a0d54cf220c",
+    "667482d8c53e0b047d12a64478598151786eadea",
+})
+
+
+def legacy_setup_gate():
+    """Detect the pushed workflow, not the trusted main checkout.
+
+    A legacy job needs an explicit lease probe result to reach full setup.
+    Reading the pinned workflow is advisory only; no request code is executed
+    and the sparse sweep still refuses every non-lease operation.
+    """
+    if (os.environ.get("GITHUB_EVENT_NAME") != "push"
+            or os.environ.get("GITHUB_WORKFLOW") != "Legal factory requests"):
+        return False
+    sha = os.environ.get("GITHUB_WORKFLOW_SHA") or os.environ.get("GITHUB_SHA", "")
+    if not re.fullmatch(r"[a-f0-9]{40}", sha):
+        return False
+    path = ".github/workflows/legal-factory-requests.yml"
+    obj = f"{sha}:{path}"
+    blob = git("rev-parse", "--verify", obj, check=False).strip()
+    if blob in LEGACY_SETUP_GATE_BLOBS:
+        return True
+    if not re.fullmatch(r"[a-f0-9]{40}", blob):
+        return False
+    # Other historical definitions may differ in unrelated jobs. Do not fetch
+    # their blob when the current trusted definition is identical.
+    if blob == git("rev-parse", "--verify", f"HEAD:{path}", check=False).strip():
+        return False
+    size = git("cat-file", "-s", obj, check=False).strip()
+    if not size.isdigit() or int(size) > 100_000:
+        return False
+    definition = git("show", obj, check=False)
+    return ("        id: lease_fast\n" in definition
+            and "        id: full_setup\n" not in definition
+            and "steps.lease_fast.outputs.full_setup_required != '0'" in definition
+            and "steps.pending.outputs.lease_candidate == '1'" in definition
+            and "--lane serialized sweep --adaptive --lease-only" in definition)
+
+
 def cmd_pending(args):
     """Print the number of unanswered requests of a lane over every request branch (or one), from tree reads and
     the new requests' blobs only; write pending=<n> and both lane counts to $GITHUB_OUTPUT when it is set.
@@ -990,7 +1035,14 @@ def cmd_pending(args):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
                 out.write(f"pending={pending}\n")
                 if args.lease_candidate:
-                    out.write(f"lease_candidate={int(found is not None and lease_only_request(found))}\n")
+                    candidate = found is not None and lease_only_request(found)
+                    if pending and not candidate and legacy_setup_gate():
+                        # Force the existing exact-inventory sparse probe to
+                        # emit full_setup_required=1 for heavy work. Modern
+                        # workflows keep their normal no-extra-probe path.
+                        print("Legacy workflow setup gate: requesting explicit lease probe", flush=True)
+                        candidate = True
+                    out.write(f"lease_candidate={int(candidate)}\n")
         return 0
     counts = {"read-only": 0, "serialized": 0, "publication": 0}
     read_only_needs_evidence = False
@@ -1104,6 +1156,13 @@ def health_report(args, now=None):
     previous_outcomes = collections.Counter(status for _, status in previous.values())
     outcomes = collections.Counter(status for _, status in responses.values())
     durations, delays, queue_delays = [], [], []
+    timelines = []
+
+    def utc(epoch):
+        return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).isoformat()
+
+    def safe_run_field(value):
+        return str(value) if re.fullmatch(r"[0-9]{1,20}", str(value)) else None
     by_operation = collections.defaultdict(list)
     queue_by_operation = collections.defaultdict(list)
     persistence_by_operation = collections.defaultdict(list)
@@ -1146,14 +1205,30 @@ def health_report(args, now=None):
             operation = response.get("operation")
             operation = operation if isinstance(operation, str) and operation in remote.OPERATIONS else "unknown"
             queue_by_operation[operation].append(started - created)
-            if completed is not None and started <= completed <= published:
+            complete = completed is not None and started <= completed <= published
+            if complete:
                 persistence_by_operation[operation].append(published - completed)
+            executor_commit = execution.get("executorCommit")
+            timelines.append({
+                "requestId": request_id, "operation": operation, "status": status,
+                "requestCommit": commit,
+                "executorCommit": executor_commit if isinstance(executor_commit, str)
+                and re.fullmatch(r"[a-f0-9]{40}", executor_commit) else None,
+                "runId": safe_run_field(execution.get("runId")),
+                "runAttempt": safe_run_field(execution.get("runAttempt")),
+                "createdAt": utc(created), "startedAt": utc(started),
+                "completedAt": utc(completed) if complete else None,
+                "publishedAt": utc(published),
+                "queueSeconds": round(started - created, 2),
+                "executionSeconds": round(completed - started, 2) if complete else None,
+                "persistenceSeconds": round(published - completed, 2) if complete else None,
+            })
         except (ValueError, TypeError, KeyError, AttributeError):
             unavailable += 1
-    def utc(epoch):
-        return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).isoformat()
-
-    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.2.0",
+    # The report's existing bounded digest-verified sample is the universe.
+    # Do not present agent creation time as a runner queue timestamp.
+    timelines.sort(key=lambda row: (-row["queueSeconds"], row["requestId"]))
+    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.3.0",
             "window": {"startExclusive": utc(since), "endInclusive": utc(now)},
             "previousWindow": {"startExclusive": utc(previous_start), "endInclusive": utc(since),
                                "recentResponses": len(previous) if store.tip else None,
@@ -1188,7 +1263,10 @@ def health_report(args, now=None):
             "latencySampleLimit": args.sample_limit, "latencySampleSize": len(sample),
             "latencyUnavailable": unavailable, "sampleBindingMismatches": mismatches,
             "executionSeconds": percentiles(durations), "responseSeconds": percentiles(delays),
-            "queueDelaySeconds": percentiles(queue_delays)}
+            "queueDelaySeconds": percentiles(queue_delays),
+            "queueDelayTail": timelines[:20],
+            "claimQueueDelayTail": [row for row in timelines if row["operation"] == "claims.claim"][:20],
+            "queueDelayTailBasis": "digest-bound agent createdAt to executor start; correlate runId and requestCommit with Actions; not isolated runner wait"}
 
 
 def cmd_report(args):
