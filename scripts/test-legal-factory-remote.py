@@ -240,6 +240,27 @@ class StrandedPublicationRecoveryTest(unittest.TestCase):
         self.prepare["result"]["replayed"] = True
         self.assertIsNone(self.verify())
 
+    def test_legacy_marker_manifest_recovers_exact_original_preparation(self):
+        import hashlib
+        del self.prepare["result"]["submissionRequestIds"]
+        marker = self.rid.encode()
+        self.prepare["files"] = [{"path": f"publications/{self.submission}",
+                                  "bytes": len(marker), "sha256": hashlib.sha256(marker).hexdigest()}]
+        self.assertEqual(self.verify(), self.base)
+        self.assertIsNone(self.verify(marker=b"wrong"))
+        duplicate_trailer = self.commit["message"] + "\nSubmissions: " + self.submission
+        self.assertIsNone(self.verify(commit=dict(self.commit, message=duplicate_trailer)))
+        original = dict(self.prepare["files"][0])
+        for bad in (dict(original, sha256="0" * 64), dict(original, bytes=0),
+                    dict(original, path=f"publications/fr-{uuid.uuid4()}")):
+            self.prepare["files"] = [bad]
+            self.assertIsNone(self.verify())
+        self.prepare["files"] = [original, original]
+        self.assertIsNone(self.verify())
+        self.prepare["files"] = [original]
+        self.prepare["result"]["submissionRequestIds"] = None
+        self.assertIsNone(self.verify())
+
     def run_recovery(self, *, apply=True, exists=False, live=None, post=None):
         if post is None:
             post = {"number": 123, "head": {"sha": self.head}}
@@ -356,6 +377,14 @@ class RequestHealthTest(Fixture):
             self.assertEqual(report["responsePersistenceDelaySecondsByOperation"]["unknown"]["samples"], 1)
             self.assertEqual(report["sampleBindingMismatches"], 0)
             self.assertEqual(report["previousWindow"]["recentResponses"], 0)
+            self.assertEqual(len(report["queueDelayTail"]), 1)
+            tail = report["queueDelayTail"][0]
+            self.assertEqual(tail["requestId"], first["requestId"])
+            self.assertEqual(tail["requestCommit"], commit)
+            self.assertEqual(tail["operation"], "unknown")
+            self.assertEqual(tail["queueSeconds"], report["queueDelaySeconds"]["max"])
+            self.assertIsNone(tail["runId"])
+            self.assertEqual(report["claimQueueDelayTail"], [])
             self.assertEqual(report["responseCountDelta"], 1)
             self.assertIsNone(report["verifiedMaterialFindingClosure"]["count"])
             self.assertTrue(report["provenance"]["nonAtomicSnapshot"])
@@ -485,6 +514,76 @@ class PublicationCheckpointTest(unittest.TestCase):
         self.assertEqual({row["publicationRequestId"]: row["state"] for row in incomplete["publications"]}[prepared],
                          "PR_INVENTORY_INCOMPLETE")
         self.assertTrue(all(call[0] in ("names", "read") for call in store.method_calls))
+
+    def test_legacy_inventory_requires_manifest_markers_and_exact_prepared_tree(self):
+        import hashlib
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        rid, sid, extra = [f"fr-{uuid.uuid4()}" for _ in range(3)]
+        sha, parent, tree = "a" * 40, "b" * 40, "c" * 40
+        stage = f"submissions/{sid}/result.json"
+        target = "docs/legal-knowledge/review/results/result.json"
+        raw = b'{"items": []}'
+
+        def binding(path, data):
+            return {"path": path, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+        receipt = {"schemaVersion": "1.0.0", "requestId": rid, "operation": "publish.prepare",
+                   "status": "OK", "files": [binding(f"publications/{sid}", rid.encode())],
+                   "result": {"branch": remote.PUBLISH_PREFIX + rid, "commit": sha, "baseCommit": parent}}
+        records = {remote.response_path(rid): json.dumps(receipt).encode(),
+                   f"publications/{sid}": rid.encode(), stage: raw,
+                   remote.response_path(sid): json.dumps({
+                       "requestId": sid, "operation": "submit.result", "status": "OK",
+                       "result": {"resultFile": "result.json"}, "files": [binding(stage, raw)]}).encode()}
+        store = mock.Mock()
+        store.tip = sha
+        store.names.side_effect = lambda name: {sid} if name == "submissions" else {
+            path.split("/")[1] for path in records if path.startswith("publications/")}
+        store.read.side_effect = records.get
+        message = (f"{sha}\n{parent}\n{tree}\nTitle\n\n"
+                   f"Published by the remote factory executor for request {rid}.\nSubmissions: {sid}\n").encode()
+
+        def run(commit_metadata=message, payload=b'{ "items" : [] }'):
+            def read(_store, *args):
+                if args == ("show", "-s", "--format=%H%n%P%n%T%n%B", sha):
+                    return commit_metadata
+                if args == ("show", f"{tree}:{target}"):
+                    return payload
+                return None
+            with mock.patch.object(health, "exact_git_read", side_effect=read):
+                report = health.reconcile(store, {rid: "d" * 40}, [], True, "example/flie")
+            return report["publications"][0]
+
+        complete = run()
+        self.assertEqual(complete["submissionInventory"]["status"], "VERIFIED_RECONSTRUCTED")
+        self.assertEqual(complete["submissionRequestIds"], [sid])
+        self.assertEqual(complete["state"], "PREPARED_WITHOUT_PR")
+        self.assertEqual(complete["submissionInventory"]["preparedTree"], tree)
+        # A synchronized live head never substitutes for the original tree.
+        self.assertEqual(run(commit_metadata=None)["submissionInventory"]["status"], "PARTIAL")
+        self.assertEqual(run(payload=None)["submissionInventory"]["status"], "PARTIAL")
+        self.assertEqual(run(payload=b'{"items": [1]}')["submissionInventory"]["status"], "CONTRADICTORY")
+        wrong = message.replace(f"Submissions: {sid}".encode(), f"Submissions: {extra}".encode())
+        self.assertEqual(run(commit_metadata=wrong)["submissionInventory"]["status"], "CONTRADICTORY")
+        del records[f"publications/{sid}"]
+        missing = run()
+        self.assertEqual(missing["submissionInventory"]["status"], "PARTIAL")
+        self.assertIsNone(missing["submissionRequestIds"])
+        self.assertEqual(missing["state"], "PREPARE_SUBMISSION_INVENTORY_UNKNOWN")
+        records[f"publications/{sid}"] = rid.encode()
+        records[f"publications/{extra}"] = rid.encode()
+        self.assertEqual(run()["submissionInventory"]["status"], "CONTRADICTORY")
+        del records[f"publications/{extra}"]
+        receipt["result"]["submissionRequestIds"] = []
+        records[remote.response_path(rid)] = json.dumps(receipt).encode()
+        self.assertEqual(run()["submissionInventory"]["status"], "CONTRADICTORY")
+        del receipt["result"]["submissionRequestIds"]
+        del receipt["files"]
+        records[remote.response_path(rid)] = json.dumps(receipt).encode()
+        self.assertEqual(run()["submissionInventory"]["status"], "PARTIAL")
 
     def test_open_pr_head_mismatch_is_not_successful_reconciliation(self):
         spec = importlib.util.spec_from_file_location(
@@ -620,6 +719,48 @@ class LeaseOnlySchedulingTest(Fixture):
             self.assertEqual(output.read_text(), "full_setup_required=0\n")
         response = json.loads(ex.store.read(remote.response_path(renew["requestId"])))
         self.assertEqual(response["status"], "OK")
+
+    def test_legacy_setup_gate_recognizes_exact_historical_workflow(self):
+        cli = self.cli()
+        env = {"GITHUB_EVENT_NAME": "push", "GITHUB_WORKFLOW": "Legal factory requests",
+               "GITHUB_WORKFLOW_SHA": "a" * 40}
+        with mock.patch.dict(os.environ, env), mock.patch.object(cli, "git",
+                return_value="26be47c5f2a48148e445197ee38f6a0d54cf220c\n") as lookup:
+            self.assertTrue(cli.legacy_setup_gate())
+            lookup.assert_called_once_with("rev-parse", "--verify",
+                                           "a" * 40 + ":.github/workflows/legal-factory-requests.yml", check=False)
+        with mock.patch.dict(os.environ, env), mock.patch.object(cli, "git",
+                return_value="e2555210ce831c0c16e072c88ee4c0fb2a0159a2\n"):
+            self.assertFalse(cli.legacy_setup_gate())
+        with mock.patch.dict(os.environ, {**env, "GITHUB_EVENT_NAME": "schedule"}), \
+                mock.patch.object(cli, "git") as lookup:
+            self.assertFalse(cli.legacy_setup_gate())
+            lookup.assert_not_called()
+
+    def test_legacy_heavy_preflight_forces_safe_probe_and_keeps_request_unanswered(self):
+        ex = self.runner()
+        qid, candidate = self.define(ex, [1])
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        request = self.request("claims.claim", {"packageId": candidate["packageId"],
+                               "role": "REVIEWER", "queueRequestId": qid})
+        self.push(request, branch, create=True)
+        cli = self.cli()
+        output = self.base / "output"
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            argv = ["--lane", "serialized", "pending", "--any", "--lease-candidate", "--first", branch]
+            with mock.patch.object(cli, "legacy_setup_gate", return_value=False):
+                self.assertEqual(cli.main(argv), 0)
+                self.assertEqual(output.read_text(), "pending=1\nlease_candidate=0\n")
+            output.write_text("")
+            with mock.patch.object(cli, "legacy_setup_gate", return_value=True):
+                self.assertEqual(cli.main(argv), 0)
+                self.assertEqual(output.read_text(), "pending=1\nlease_candidate=1\n")
+            output.write_text("")
+            with mock.patch.object(ex, "snapshot", side_effect=AssertionError("heavy request admitted sparsely")):
+                self.assertEqual(cli.main(["--lane", "serialized", "sweep", "--lease-only"]), 0)
+            self.assertEqual(output.read_text(), "full_setup_required=1\n")
+        self.assertFalse(ex.store.exists(remote.response_path(request["requestId"])))
 
     def test_idle_core_recovery_reaps_without_corpus(self):
         ex = self.runner()
