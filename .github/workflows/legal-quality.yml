@@ -70,6 +70,7 @@ on:
       - '.github/workflows/legal-quality.yml'
 permissions:
   contents: read
+  actions: read
 concurrency:
   # A newer push to a pull request supersedes its running pipeline; every main commit is reconciled in full.
   group: lr7-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
@@ -238,6 +239,25 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
+      - name: Retrieve and authenticate pinned material finding baseline
+        if: steps.scope.outputs.reconcile == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/material-baseline.zip"
+          # The release is a durable mirror of the exact original ZIP, not a new baseline.
+          if ! gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17304136754/zip" > "$archive"; then
+            rm -f "$archive"
+            gh release download material-findings-baseline-17304136754 --repo "$GITHUB_REPOSITORY" \
+              --pattern material-baseline-17304136754.zip --output "$archive" || {
+                echo "::error::BASELINE_IDENTITY_UNAVAILABLE: pinned artifact and archive mirror unavailable"
+                exit 1
+              }
+          fi
+          python3 -m legalfactory.material_baseline "$archive" "$RUNNER_TEMP/material-baseline-ledger.json"
+
       - name: Reconcile LR7-C and route LR7-D in parallel
         if: steps.scope.outputs.reconcile == 'true'
         env:
@@ -249,7 +269,7 @@ jobs:
           # Keep each determinism repeat, and fail the job if either lane fails.
           bash .github/scripts/run-parallel.sh \
             'LR7-C reconciliation::set -euo pipefail; for target in lr7-c $([ "$REPEAT" = true ] && echo lr7-c-repeat); do python3 scripts/legal-lr7-c.py --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --projection "$RUNNER_TEMP/lr7-b/quality-projection.json" --cohort docs/legal-knowledge/review/lr7-c-cohort.json --output "$RUNNER_TEMP/$target"; done; if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-c" "$RUNNER_TEMP/lr7-c-repeat"; fi' \
-            'LR7-D remediation routing::set -euo pipefail; git fetch --no-tags --depth=1 origin "$BASELINE"; mkdir -p "$RUNNER_TEMP/lr7-d-baseline"; git archive "$BASELINE" docs/legal-knowledge/propositions | tar -x -C "$RUNNER_TEMP/lr7-d-baseline"; for target in lr7-d $([ "$REPEAT" = true ] && echo lr7-d-repeat); do python3 scripts/legal-lr7-d.py --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --baseline-dir "$RUNNER_TEMP/lr7-d-baseline/docs/legal-knowledge/propositions" --baseline-commit "$BASELINE" --output "$RUNNER_TEMP/$target"; done; if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-d" "$RUNNER_TEMP/lr7-d-repeat"; fi'
+            'LR7-D remediation routing::set -euo pipefail; git fetch --no-tags --depth=1 origin "$BASELINE"; mkdir -p "$RUNNER_TEMP/lr7-d-baseline"; git archive "$BASELINE" docs/legal-knowledge/propositions | tar -x -C "$RUNNER_TEMP/lr7-d-baseline"; for target in lr7-d $([ "$REPEAT" = true ] && echo lr7-d-repeat); do python3 scripts/legal-lr7-d.py --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --baseline-dir "$RUNNER_TEMP/lr7-d-baseline/docs/legal-knowledge/propositions" --baseline-commit "$BASELINE" --material-baseline-ledger "$RUNNER_TEMP/material-baseline-ledger.json" --material-baseline-commit 2d5e91e9bacfa7604660b2923654a1fdfed34e16 --output "$RUNNER_TEMP/$target"; done; if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-d" "$RUNNER_TEMP/lr7-d-repeat"; fi'
           git diff --exit-code
           cat "$RUNNER_TEMP/lr7-c/reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/lr7-d/reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
