@@ -39,12 +39,14 @@ def safe_path(path):
 
 
 class Store:
-    def __init__(self, repo, remote="origin", branch="legal-factory/responses", sleep=time.sleep):
+    def __init__(self, repo, remote="origin", branch="legal-factory/responses", sleep=time.sleep, *,
+                 shallow_read_only=False):
         if not branch or branch.startswith("-") or " " in branch or not remote or remote.startswith("-"):
             raise ValueError("bad store branch or remote")
         self.repo, self.remote, self.branch, self.sleep = pathlib.Path(repo), remote, branch, sleep
         self.tip = None
         self._fetched = False
+        self.shallow_read_only = shallow_read_only
         # FETCH_HEAD is shared by all worktrees/processes in a clone. Each response
         # reader owns a private ref, so concurrent fetches cannot mix up snapshots.
         self._fetch_ref = "refs/legal-factory/store/" + uuid.uuid4().hex
@@ -58,7 +60,8 @@ class Store:
 
     def refresh(self):
         """Fetch the branch tip; an absent branch is an empty store."""
-        done = self.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--refmap=", self.remote,
+        depth = ["--depth=1"] if self.shallow_read_only else []
+        done = self.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--refmap=", *depth, self.remote,
                         f"+refs/heads/{self.branch}:{self._fetch_ref}", check=False)
         if done.returncode:
             err = done.stderr.decode(errors="replace")
@@ -79,8 +82,18 @@ class Store:
         self._ensure()
         if self.tip is None:
             return None
-        done = self.git("show", f"{self.tip}:{safe_path(path)}", check=False)
-        return done.stdout if done.returncode == 0 else None
+        path = safe_path(path)
+        # A failed blob read is not proof of absence (notably in a partial
+        # clone). Verify membership at the same immutable tree before
+        # allowing callers to turn absence into a terminal refusal.
+        done = self.git("show", f"{self.tip}:{path}", check=False)
+        if done.returncode == 0:
+            return done.stdout
+        if not self.exists(path):
+            return None
+        # One bounded retry of the immutable read; never retry a mutation
+        # here. Persistent failures must leave the request unanswered.
+        return self.git("show", f"{self.tip}:{path}").stdout
 
     def exists(self, path):
         """Whether path is on the fetched tip. Reads the tree only: in a blob-less (partial) clone, `cat-file -e`
@@ -88,8 +101,11 @@ class Store:
         self._ensure()
         if self.tip is None:
             return False
-        done = self.git("ls-tree", "--name-only", "-z", self.tip, "--", safe_path(path), check=False)
-        return done.returncode == 0 and safe_path(path) in done.stdout.decode().split("\0")
+        path = safe_path(path)
+        # A failed tree lookup must not masquerade as an absent write-once
+        # response or dependency. Let the scheduled recovery retry it.
+        done = self.git("ls-tree", "--name-only", "-z", self.tip, "--", path)
+        return path in done.stdout.decode().split("\0")
 
     def names(self, directory):
         """Names of the entries directly in directory at the fetched tip (one tree read, no blobs)."""
@@ -170,6 +186,8 @@ class Store:
         A create-only lease is the default; sync supplies the exact old head and must be
         a fast-forward. Never fall back to a non-atomic push. AlreadyExists means nothing
         from this write was stored."""
+        if self.shallow_read_only:
+            raise LedgerError("routing-only shallow store cannot write responses")
         if publication_expected_head and (not publication or self.git(
                 "merge-base", "--is-ancestor", publication_expected_head, publication[1],
                 check=False).returncode):
