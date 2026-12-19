@@ -1,0 +1,1327 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-1e5eb4e42aff4909ccfba03a9cf80303f57bbd2e5b658d4abe0d9742a371642f",
+   "assessmentSha256": "1e5eb4e42aff4909ccfba03a9cf80303f57bbd2e5b658d4abe0d9742a371642f",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "3ef34ab0eeb199987b9409cccc67e7080b4c74fca09e6b69bfe671a79ee339cf",
+    "atomicity": "7c3338712872a6f896c5bfd22b350fa9e5d19cca5df5975e1c1599faab4cc9f7",
+    "contextCompleteness": "824a6d63e420f4770bd30ea59d49fce714e05cdab6b02f09db0e917ec573f728",
+    "correctness": "eb829d7e09688e2e0cfe1483750832d235da4f41b51518a890dd75a69a044988",
+    "evidenceCompleteness": "ac9de9f37e9f1323ac581735e9f6878b66de039e4a7087f0a36079227142b2d3",
+    "legalForce": "664afa3bffd101a1286d2e902a961c0a09738e488a0b1ba5e7252ae140d3af80",
+    "logicalCompleteness": "9dc879b877224e4b6d18c2d3551653f688db5e478a0c9e991b18378425872b60",
+    "productRelevance/construction": "ba0dfb60cfd564b112cc60394caf23d3d0e650161506d7db04e35a5059449e66",
+    "uniqueness": "11aa9887cd3b0fbe94a586a301c13f5aaaeee1210b630389c5c1b752a8e936e1"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "LOGIC",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "The cumulative conditions for the exclusion are placed as exceptions to the exclusion.",
+     "id": "f1",
+     "path": "/exceptions/0",
+     "proposedCorrection": "Represent all three as conjunctive applicability predicates; do not extend to paid service or unrelated data processing.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-60ac5467e3e4487a3f91199e-INITIAL_REVIEW-chatgpt-lr7c08-20261214.json",
+   "originalResultSha256": "9858b9dbd5272a414fcc774e7ab4b4299b17fc477e3b3364139ae5d8f60714db",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-91183db713c34dbf3392c9a9"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c08-20261214",
+   "originalUnreadSources": [
+    "Bind Art.49-50 and predecessor regime, Art.7.2.38 scope and other exclusions; no inferred exemption from GDPR or paid service rules."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-91183db713c34dbf3392c9a9"
+    }
+   ],
+   "propositionDigest": "05c50974c414069e1c09b0515197ebb3ac4763a1a4389807ee9c1bd7346e7d65",
+   "propositionId": "lk-7b6a8bb5-bd2f-4ae3-bfa2-77658c11b79a",
+   "records": {
+    "lk-7b6a8bb5-bd2f-4ae3-bfa2-77658c11b79a": {
+     "declaredLegalValidity": null,
+     "digest": "05c50974c414069e1c09b0515197ebb3ac4763a1a4389807ee9c1bd7346e7d65",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-91183db713c34dbf3392c9a9",
+       "quote": "De regels met betrekking tot het contract tot levering van een digitaal product zijn niet van toepassing op contracten met betrekking tot:",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-91183db713c34dbf3392c9a9",
+       "quote": "software die de onderneming aanbiedt op basis van een vrije en open licentie waarvoor de consument geen prijs betaalt en wanneer de onderneming de persoonsgegevens die de consument verstrekt alleen verwerkt om de beveiliging, compatibiliteit of interoperabiliteit van die specifieke software te verbeteren;",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "civil-code-book-7-act-2026": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66"
+   }
+  },
+  {
+   "assessmentId": "qa-2f21165e337edb1ff8709e906dd9e6601f4eb8d563915acf32be8742f2cfd881",
+   "assessmentSha256": "2f21165e337edb1ff8709e906dd9e6601f4eb8d563915acf32be8742f2cfd881",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "678068b0692a9a454d1fcc8727061b1e7d3b91f76573a9b17fd539fe52c0b058",
+    "atomicity": "2b309ca81121939e8ca2ce964214374e462a3428b79f26e3a54fa55953f431ad",
+    "contextCompleteness": "9cefbaa0d3d2afeed0c65ad48cb0056fd42405a120d850d26b805fa3aeb2660b",
+    "correctness": "64590da2f4077a0ded3212688005e412ea31fe2d6ce1b3a771c2febac31ec1b1",
+    "evidenceCompleteness": "cb09223bd05880e32c8c9ac3ea751fbdeea7d51326bea441fd83427a2551b86d",
+    "legalForce": "c3c302aaa2b5619e8bcf93868b928362fdf554d4d01457ea0a30bd0f9a46bb6f",
+    "logicalCompleteness": "9dcac2d7bfcb816918b934338207bebbac3045763571173c9abc009c6d44f107",
+    "productRelevance/construction": "fd4ef14f8a353c697b57ca40527d2263b9da39002d141e0ec1bacef701d77da8",
+    "uniqueness": "7750ec888ad4d264ca8d210638fd227b7c42ba520d2bf45d387da11b21ecbb53"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "The quoted ceiling is already accurately present in quantities: amount <= criminal fine maximum for established infringement PLUS statutory surcharges. It is discretionary, not automatic; King determines payment and collection methods.",
+     "id": "f1",
+     "path": "/limitations",
+     "proposedCorrection": "Retain ceiling and inclusive equality; document implementing provisions and actor scope. No invented fixed euro amount or rate.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-82a43a1dec4bfc3eacb717f7-INITIAL_REVIEW-chatgpt-lr7c-07-20261214.json",
+   "originalResultSha256": "31f1b8960a110eb6dc54a587fb49a6a4f6ee5675d5db13606537f1a439dfcf1e",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-13ad20cbb7c05652c4593104"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-07-20261214",
+   "originalUnreadSources": [
+    "Current consolidated 2019 act, Economic Law Code XV.61 and applicable surcharge/payment implementation."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-13ad20cbb7c05652c4593104"
+    }
+   ],
+   "propositionDigest": "e34b920f52373c529c4fdbbfd90ad9ebe6f6a0cbfd0d497c991e0741e7dca548",
+   "propositionId": "lk-ed3839c4-8dd3-45a6-b4f3-534907370e31",
+   "records": {
+    "lk-ed3839c4-8dd3-45a6-b4f3-534907370e31": {
+     "declaredLegalValidity": null,
+     "digest": "e34b920f52373c529c4fdbbfd90ad9ebe6f6a0cbfd0d497c991e0741e7dca548",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-13ad20cbb7c05652c4593104",
+       "quote": "De ambtenaren die zijn aangesteld door de minister bevoegd voor Economie kunnen aan de architect een transactie voorstellen, overeenkomstig artikel XV.61 van het Wetboek van economisch recht.",
+       "sourceId": "construction-liability-insurance-act-2019",
+       "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-13ad20cbb7c05652c4593104",
+       "quote": "Het bedrag van de transactie mag niet hoger zijn dan het maximumbedrag van de strafrechtelijke geldboete die wegens de vastgestelde inbreuk kan worden opgelegd, verhoogd met de opdeciemen.",
+       "sourceId": "construction-liability-insurance-act-2019",
+       "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "construction-liability-insurance-act-2019": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829"
+   }
+  },
+  {
+   "assessmentId": "qa-9ae0df690ae5cd874b8faf68fd463f773b053e5d84643f4261597cd16150edc3",
+   "assessmentSha256": "9ae0df690ae5cd874b8faf68fd463f773b053e5d84643f4261597cd16150edc3",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "6f2cea726adac5f2ed8331d06b9712ea9a5ba724a5ee938d03c16963c56b9f9f",
+    "atomicity": "b21fc17aa00eddef3bccb6150caa8325edd97299267cb0c0cab211495178a6db",
+    "contextCompleteness": "54b3abdde41616d2074e7a40dfcbba35eb5c8ed76436f3aea2eb06bdfc8a9f45",
+    "correctness": "d5c3aa2f379f4324f886da12fd0d9be68f6b6f6c0766a6e7f12a42519d5388e2",
+    "evidenceCompleteness": "7ecaa4fc89a7fb47ce394ee257870269e7b972581e1734b3fe1e72245ac1968c",
+    "legalForce": "e2fc819d95e8408c65646151bc7f8290e4158d95dd7f9bd8c847733b29aff9e3",
+    "logicalCompleteness": "99d76a5094e7adbd9e7b78b72db195130a30a55bd47051ea210c8824e334c146",
+    "productRelevance/construction": "adf7779600418e8aef85a72d252a4594836a0c71c26ce780a8413665db7e22fa",
+    "uniqueness": "bc9ce2e97346f74061411b1f5dcde1aaba5b66c939731bced88dec70d5b5f241"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e4",
+      "e5"
+     ],
+     "explanation": "The conditional advance notice refers to §2; linked termination and §4 unchanged-product exception are material context.",
+     "id": "f1",
+     "path": "/limitations",
+     "proposedCorrection": "Link §2 thirty-day later-of deadline and negative-impact threshold, §3 refund cross-reference and §4 unchanged conforming product retained free. Keep permission and remedies distinct.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-60ac5467e3e4487a3f91199e-INITIAL_REVIEW-chatgpt-lr7c08-20261214.json",
+   "originalResultSha256": "9858b9dbd5272a414fcc774e7ab4b4299b17fc477e3b3364139ae5d8f60714db",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-40c9d47f5349a42df7fb80f4"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c08-20261214",
+   "originalUnreadSources": [
+    "Bind commencement/transitional provisions and predecessor regime, full §§2-4 linked remedies and scope; exhaustive comparison."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-40c9d47f5349a42df7fb80f4"
+    }
+   ],
+   "propositionDigest": "647667927046a2bf97b579b838cfa5229f3faebdc0f57e52a779ce329ba34191",
+   "propositionId": "lk-7b7f06bf-5699-47cd-99d8-a8bcce7afde7",
+   "records": {
+    "lk-7b7f06bf-5699-47cd-99d8-a8bcce7afde7": {
+     "declaredLegalValidity": null,
+     "digest": "647667927046a2bf97b579b838cfa5229f3faebdc0f57e52a779ce329ba34191",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-40c9d47f5349a42df7fb80f4",
+       "quote": "het contract staat dergelijke wijzigingen toe en geeft er een gegronde reden voor;",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-40c9d47f5349a42df7fb80f4",
+       "quote": "dergelijke wijzigingen worden aangebracht zonder extra kosten voor de consument;",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-40c9d47f5349a42df7fb80f4",
+       "quote": "de consument is op duidelijke en begrijpelijke wijze van de wijziging in kennis gesteld;",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-40c9d47f5349a42df7fb80f4",
+       "quote": "de consument wordt in de gevallen bedoeld in paragraaf 2 binnen een redelijke termijn van tevoren op een duurzame gegevensdrager in kennis gesteld van de kenmerken en het tijdstip van de wijziging, en van zijn ontbindingsrecht overeenkomstig paragraaf 2 of van de mogelijkheid tot behoud van het digitale product zonder wijziging overeenkomstig paragraaf 4.",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-40c9d47f5349a42df7fb80f4",
+       "quote": "Dit artikel is niet van toepassing wanneer een gebundelde aanbieding elementen van een internettoegangsdienst of een nummergebaseerde interpersoonlijke communicatiedienst omvat.",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "civil-code-book-7-act-2026": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66"
+   }
+  },
+  {
+   "assessmentId": "qa-a8d76ea743a2c6812f0870777a5efd163e3298b117b5a40a1b7e8b8d3a54a670",
+   "assessmentSha256": "a8d76ea743a2c6812f0870777a5efd163e3298b117b5a40a1b7e8b8d3a54a670",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "d980800e5c2973984005264c95c4b00007be374e13a649166e68d51a19297950",
+    "atomicity": "2a00d419830c2acbf6092366b6f52ecc275fa1e0ed5b802dc2ebbfe7eb2f42a9",
+    "contextCompleteness": "3bd2492789e0045f2e366697c420d27899131ba82c163e13cd91f9c22483ea9d",
+    "correctness": "14d89549609e1f44f085b793b6f8b73d097ace3478a230ccb3e0d78a477434a5",
+    "evidenceCompleteness": "946b80ed8acd04dddfd4aa0d3146b9bce105286af9356599e224e543bc7a73d1",
+    "legalForce": "607492c4f701af55fcca8872772ca7b061b4885c836c2f4152ece22dd71e7da4",
+    "logicalCompleteness": "3dfb694c6073689cd3063622b45bb25a15762a2480f5645b737da384988c1d60",
+    "productRelevance/construction": "acbfc913e1fbfe7c163b1b8bac228269e094d91e4dd9ad8dad9176e6773712e5",
+    "uniqueness": "7f7f4d3e46f4fb0040e9fb6c1e1c8057cc454954df5ab3a9b021706eadec15d9"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "ATOMICITY",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "Forced-sale handover is a distinct trigger and recipient/instruction consequence from lifting of attachment.",
+     "id": "f1",
+     "path": "/conditions/1",
+     "proposedCorrection": "Separate or explicitly model alternative triggers and recipients; preserve sibling judicial termination as separate effect.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-60ac5467e3e4487a3f91199e-INITIAL_REVIEW-chatgpt-lr7c08-20261214.json",
+   "originalResultSha256": "9858b9dbd5272a414fcc774e7ab4b4299b17fc477e3b3364139ae5d8f60714db",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-d27fa1d8533d104492d82cbb"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c08-20261214",
+   "originalUnreadSources": [
+    "Bind Art.49-50 and applicable predecessor/transition; exhaustive uniqueness unresolved."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-d27fa1d8533d104492d82cbb"
+    }
+   ],
+   "propositionDigest": "a2ab875c09adc4b6aaeb7e00882c3c60feef2c912d5092e4becf44bdf5d49315",
+   "propositionId": "lk-cbb7d5d4-c9ad-4ca7-bc9f-2263e8b3c352",
+   "records": {
+    "lk-cbb7d5d4-c9ad-4ca7-bc9f-2263e8b3c352": {
+     "declaredLegalValidity": null,
+     "digest": "a2ab875c09adc4b6aaeb7e00882c3c60feef2c912d5092e4becf44bdf5d49315",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-d27fa1d8533d104492d82cbb",
+       "quote": "Opheffing van het beslag dat de grondslag van het sekwester was, heeft van rechtswege de opheffing van het sekwester tot gevolg. De sekwester is verplicht het goed aan de beslagene te overhandigen.",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-d27fa1d8533d104492d82cbb",
+       "quote": "Bij gedwongen verkoop van het goed in het kader van beslag overhandigt hij het goed overeenkomstig de instructies van de gerechtsdeurwaarder of de notaris die met de gedwongen verkoop is belast.",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "civil-code-book-7-act-2026": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66"
+   }
+  },
+  {
+   "assessmentId": "qa-c13d9905ab49a363a06bd04bee71f4b779d1cad7d6b591490967dcd699d18fe8",
+   "assessmentSha256": "c13d9905ab49a363a06bd04bee71f4b779d1cad7d6b591490967dcd699d18fe8",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "b3b6a6f307ad39f1b3b25199682c4f48d6450cb4f3c9741661e115fc81c842bd",
+    "atomicity": "d23326c3b41522bb925f4f84eb1693f62637b76e16c9dbc23eb38e12cbd0590b",
+    "contextCompleteness": "4a9b1ca7546838ac322b5a22e71dd5e54bc2927282fa0bd52169e8feaa0cb03f",
+    "correctness": "0a969bb2c43672af7e26050032270b51eaf0e71112187025cd5f10390676791e",
+    "evidenceCompleteness": "9e2c0e611324159b693c824c40de5122752abf0eef8f5d00cfaf92da559b1ea0",
+    "legalForce": "70c1c88e78eb8dcabb238d601a36f17da79e9cc2ef211c2a63f55b5cbcc4ac0d",
+    "logicalCompleteness": "c3068981327c6fd1e54fa95a250b4a6ac24d9a96e707844877c887e5e85b1548",
+    "productRelevance/construction": "70f1cf8af0f7096d29af3a5bb1069fd07f2132bf9e16edbef4e0282a488459fd",
+    "uniqueness": "b10157ecb30ce9fca5c9cea1492c98cc11301e73b6f1a06b1e8c957ea971d61d"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "The enacted Book 7 provision is future law; the record does not explicitly state its commencement.",
+     "id": "f1",
+     "path": "/limitations",
+     "proposedCorrection": "Add 1 September 2027 commencement and Art.49 transitional qualification. Retain restricted court-related context.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-60ac5467e3e4487a3f91199e-INITIAL_REVIEW-chatgpt-lr7c08-20261214.json",
+   "originalResultSha256": "9858b9dbd5272a414fcc774e7ab4b4299b17fc477e3b3364139ae5d8f60714db",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-d27fa1d8533d104492d82cbb"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c08-20261214",
+   "originalUnreadSources": [
+    "Bind authoritative Art.49-50 commencement and transitional text; exhaustive related-record comparison and applicable predecessor regime not closed."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-d27fa1d8533d104492d82cbb"
+    }
+   ],
+   "propositionDigest": "b6d6c8e00afc9c51d6da3a829e14e8a64bd27725e783c4c3ff028f2c4c4750eb",
+   "propositionId": "lk-172709be-0dd8-4438-a9f1-5e76e73dce22",
+   "records": {
+    "lk-172709be-0dd8-4438-a9f1-5e76e73dce22": {
+     "declaredLegalValidity": null,
+     "digest": "b6d6c8e00afc9c51d6da3a829e14e8a64bd27725e783c4c3ff028f2c4c4750eb",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-d27fa1d8533d104492d82cbb",
+       "quote": "De rechter kan het sekwester op vordering van elke belanghebbende be�indigen. Hij bepaalt aan wie het goed moet worden overhandigd.",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "civil-code-book-7-act-2026": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66"
+   }
+  },
+  {
+   "assessmentId": "qa-c14af18b6eb87308203cf51511e00c2f70f7303b7f4f239ea7e1f43c9782bae9",
+   "assessmentSha256": "c14af18b6eb87308203cf51511e00c2f70f7303b7f4f239ea7e1f43c9782bae9",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "2b78ea477b1aa97ef6eba64979cd05fba79b159441eb614a6c25bd05e5197aba",
+    "atomicity": "bc5bf8fcbada1e56d18b4feeb2f9058aa2ac7ea459fa506c26d33f46dc411ada",
+    "contextCompleteness": "10782aec312bc1b3aa4327bd6121fa89c42e8955eacaaae09fb37cbb8d669f8f",
+    "correctness": "9ade868bcd0c9769e72b73c5cd3e46afbdec5d3aeca6b079f6c0a198fd54695a",
+    "evidenceCompleteness": "7ff98ce3b9d6850b1d4063c2ade36ecfce6d43cf61b4b0de54029e34ba6dd7aa",
+    "legalForce": "f2650ec959bc6017bcdb2ae365a490a82e0e73c4704a34336d9c2d808e9225ba",
+    "logicalCompleteness": "08a0063aaf1a57a6f416bcff626bb0594a5f158fdb50d3f09216c600627e1281",
+    "productRelevance/cleaning": "d7dffc7a2bdcc09a9df395071a73915f4e40b9fd0be230c74f7d61cc6e308aa7",
+    "productRelevance/construction": "5961e39491c74d8fe92240f8967252f7a29d03cf1f71cf59ae15c4c8fcd848fe",
+    "productRelevance/employment-agencies": "d7dffc7a2bdcc09a9df395071a73915f4e40b9fd0be230c74f7d61cc6e308aa7",
+    "productRelevance/logistics": "d7dffc7a2bdcc09a9df395071a73915f4e40b9fd0be230c74f7d61cc6e308aa7",
+    "productRelevance/maintenance": "d7dffc7a2bdcc09a9df395071a73915f4e40b9fd0be230c74f7d61cc6e308aa7",
+    "productRelevance/manufacturing": "d7dffc7a2bdcc09a9df395071a73915f4e40b9fd0be230c74f7d61cc6e308aa7",
+    "uniqueness": "258b525270dbaf592729a0143ea4895e1adf7e1a3615af1033591d48a8aa67b8"
+   },
+   "originalAsOf": "2026-12-16",
+   "originalFindings": [
+    {
+     "code": "EXCEPTIONS",
+     "evidenceIds": [
+      "e2",
+      "e4"
+     ],
+     "explanation": "VII.1-21 point 3 requires level 3 or 4 when known or suspected necessary, with a specific ministerial lower-level derogation. The proposition gives level 2 without these qualifications.",
+     "id": "f1",
+     "path": "/exceptions",
+     "proposedCorrection": "Bind both qualifications and the risk analysis; do not make level 2 a universal safe minimum.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e4",
+      "e5"
+     ],
+     "explanation": "VII.1-23 separately requires at least level 3 only when no definitive assessment is possible AND planned use indicates serious risk. VII.1-22 also permits ministerial industrial measures. Neither general uncertainty nor mere presence is that conjunctive trigger.",
+     "id": "f2",
+     "path": "/conditions/0",
+     "proposedCorrection": "Separate VII.1-23 from laboratory uncertainty; link ministerial industrial provisions and annex dependencies.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "ATOMICITY",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e5"
+     ],
+     "explanation": "Isolation wards, laboratories/animal rooms and industrial processes have different actors and operative conditions.",
+     "id": "f3",
+     "path": "/action/text",
+     "proposedCorrection": "Split by setting, preserving links to the common risk classification.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+   "originalResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Read the cited archived article/excerpts; full legal version and source chain not established.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-5ebf4230e5610c2c0e0eaf06"
+    },
+    {
+     "note": "Read the cited archived article/excerpts; full legal version and source chain not established.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-0ecf1865ee92b2d5d6d85987"
+    },
+    {
+     "note": "Read the cited archived article/excerpts; full legal version and source chain not established.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-44781ddc99bef33ea9477538"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-p1-20261216-0644",
+   "originalUnreadSources": [
+    "Authentic current annex VII.1-2 and VII.1-3 tables and amendment history; complete risk-analysis/classification dependencies. The archive contains flattened annex text, not a fully verified table."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-5ebf4230e5610c2c0e0eaf06"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-0ecf1865ee92b2d5d6d85987"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-44781ddc99bef33ea9477538"
+    }
+   ],
+   "propositionDigest": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+   "propositionId": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+   "records": {
+    "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c": {
+     "declaredLegalValidity": null,
+     "digest": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-5ebf4230e5610c2c0e0eaf06",
+       "quote": "moeten passende beheersingsmaatregelen uit bijlage VII.1-2, kolom A, worden gekozen",
+       "sourceId": "wellbeing-at-work-code-2017",
+       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-0ecf1865ee92b2d5d6d85987",
+       "quote": "voor een biologisch agens van groep 3, in werkzones met ten minste een beheersingsniveau 3;",
+       "sourceId": "wellbeing-at-work-code-2017",
+       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-0ecf1865ee92b2d5d6d85987",
+       "quote": "mogen slechts worden uitgevoerd in werkzones met ten minste een beheersingsniveau overeenstemmend met het biologisch agens van de hoogste groep;",
+       "sourceId": "wellbeing-at-work-code-2017",
+       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-0ecf1865ee92b2d5d6d85987",
+       "quote": "dient ten minste beheersingsniveau 2 in aanmerking te worden genomen.",
+       "sourceId": "wellbeing-at-work-code-2017",
+       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-44781ddc99bef33ea9477538",
+       "quote": "gelden de beginselen inzake niveau van beheersing uiteengezet in artikel VII.1-21,",
+       "sourceId": "wellbeing-at-work-code-2017",
+       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "wellbeing-at-work-code-2017": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+   }
+  },
+  {
+   "assessmentId": "qa-cc54ceb6141f4ebae294e4283028b5fb20771f5e8d395a9ed68cde3a363845aa",
+   "assessmentSha256": "cc54ceb6141f4ebae294e4283028b5fb20771f5e8d395a9ed68cde3a363845aa",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "a2cc68aa003fbadb6017f3e9057a0b5f407eb41d2bb7ba14770d681b450fb8bc",
+    "atomicity": "882dcc33745b6667196e7d36afac11bb28583f224e0621d31c5d0457b9ed9972",
+    "contextCompleteness": "33ace208ed006ed4a1006a38d22d17ed0c22edc65a0d40b1a707ccb787d426bc",
+    "correctness": "379ae4cfe5bf73e238c99d31b72f48c43f8c8b3265c51a2b023c20b811d2f943",
+    "evidenceCompleteness": "b16e84ba50f2c13812ad4c2472170afca6de8fde6005d59e1bb30399166679b2",
+    "legalForce": "b1f67e7e6c3babd5aeec8a31bd38bcf2d1e154d0cf3a1252e6594afe3f527a93",
+    "logicalCompleteness": "ce657b8efcf8b5c666580091e13f32888c312c38f4694e8eb1e40c68af39ba6e",
+    "productRelevance/construction": "b050bca5e032b9f07d6ebb38d6efcf1b152c4735c32cdefb9607efe7e890a93a",
+    "uniqueness": "f5799aea374544cba059036a479785838f1c977f6cebdab9d7a6487410bd9e4c"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Archived 15-day deadline and registered notice to Federal Council are textually supported. Royal decree 25 April 2024 repeals old 2003 council laws effective 1 January 2025; the 27 March 2023 Act creates the Order. Current recipient and continuing operation of 2019 art.13 are not resolved. Do not infer repeal of art.13 or automatic substitution.",
+     "id": "f1",
+     "path": "/action/text",
+     "proposedCorrection": "Acquire and reconcile authentic transition provisions and insurance measures. Keep deadline at latest 15 days BEFORE cancellation takes effect with date, distinguish quarterly insurer list, record historical recipient and verified successor if established.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-82a43a1dec4bfc3eacb717f7-INITIAL_REVIEW-chatgpt-lr7c-07-20261214.json",
+   "originalResultSha256": "31f1b8960a110eb6dc54a587fb49a6a4f6ee5675d5db13606537f1a439dfcf1e",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-51cb3af4b6e610df2a75dd09"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-07-20261214",
+   "originalUnreadSources": [
+    "2023-03-27 Order of surveyors-experts Act NUMAC 2023041904; 2024-04-25 implementing decree NUMAC 2024005013; current transitional and successor-recipient provisions."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-51cb3af4b6e610df2a75dd09"
+    }
+   ],
+   "propositionDigest": "49ea35bff308a3d69cf71ac668dbdd0ebe144f8e53b90f0a6f96a4ac1b8399cf",
+   "propositionId": "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+   "records": {
+    "lk-69ff8703-6f35-467e-831f-accd937bb11b": {
+     "declaredLegalValidity": null,
+     "digest": "49ea35bff308a3d69cf71ac668dbdd0ebe144f8e53b90f0a6f96a4ac1b8399cf",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-51cb3af4b6e610df2a75dd09",
+       "quote": "De verzekeringsonderneming of de landmeter-expert kan een verzekeringsovereenkomst niet opzeggen zonder hiervan de Federale Raad van landmeters-experten per aangetekende zending te hebben verwittigd uiterlijk vijftien dagen voor de inwerkingtreding van de opzegging, waarvan zij of hij tegelijkertijd de datum meedeelt.",
+       "sourceId": "construction-liability-insurance-act-2019",
+       "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "construction-liability-insurance-act-2019": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829"
+   }
+  },
+  {
+   "assessmentId": "qa-cd84a223718214ee720aba6a25bbe5a0e3d501f9d987d140984a6d0cb12e44e0",
+   "assessmentSha256": "cd84a223718214ee720aba6a25bbe5a0e3d501f9d987d140984a6d0cb12e44e0",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "ddf0f2566d4828fd6749726234f6ec044e950cf1b1ee1bb76e06fc0f899faf63",
+    "atomicity": "7b6bfa4271f5e7aa89f340e4afefc433cea9872e5dffa29d6ee62f15d57364d4",
+    "contextCompleteness": "f59a7fefec25585c9a2de5acdb5b64c939f397b4f9c52b2f5613ed3444065d3f",
+    "correctness": "7871d14fcc18cecf4b5aee1031f40c310d3080d36182214829f0694b107f6225",
+    "evidenceCompleteness": "4fa352c7e30cdb4c803f80ce7f8f049ee522930cfa57b520ef16a7289b5dc850",
+    "legalForce": "76263256d2b79e91271509430416fbabd1c96a79943d2c0cfa5a0171bcad0fb0",
+    "logicalCompleteness": "4833e90b442a7080b0a59280af71cf7cc7f763135abfc4de244f5d8fc4cb8747",
+    "productRelevance/construction": "29639d7618f866166487b969b44e2cb340be89e479af01fbf3726e832adfa4a6",
+    "uniqueness": "1c91b993490b21489979a87c67ba43182b460eb37205b3d5b4374e84c6cd0877"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "EXCEPTIONS",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "Art.7.4.53 excludes vehicles, their loads left on site and live animals. The unconditional guest notification proposition does not capture that scope restriction.",
+     "id": "f1",
+     "path": "/exceptions",
+     "proposedCorrection": "Add the statutory exclusions and precise applicability; preserve the attributable non-performance exception.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "EVIDENCE",
+     "evidenceIds": [
+      "e2"
+     ],
+     "explanation": "Loss of right is supported by e2, not e1 alone.",
+     "id": "f2",
+     "path": "/action/evidenceIds",
+     "proposedCorrection": "Bind e2 to the forfeiture statement.",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-60ac5467e3e4487a3f91199e-INITIAL_REVIEW-chatgpt-lr7c08-20261214.json",
+   "originalResultSha256": "9858b9dbd5272a414fcc774e7ab4b4299b17fc477e3b3364139ae5d8f60714db",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-bdf044f7ab7e59dc5b980492"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c08-20261214",
+   "originalUnreadSources": [
+    "Bind complete Art.7.4.53 passage p-d1d700e7bfe239958ba97678 and Art.49-50; verify full predecessor regime."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-bdf044f7ab7e59dc5b980492"
+    }
+   ],
+   "propositionDigest": "280669e07195d7563e5af0d79fcc13a1476b9d8f01bb2e92fb72d8d7f7c32058",
+   "propositionId": "lk-1a0e6b24-778e-44cf-8bc0-aad162799b18",
+   "records": {
+    "lk-1a0e6b24-778e-44cf-8bc0-aad162799b18": {
+     "declaredLegalValidity": null,
+     "digest": "280669e07195d7563e5af0d79fcc13a1476b9d8f01bb2e92fb72d8d7f7c32058",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-bdf044f7ab7e59dc5b980492",
+       "quote": "De hotelgast geeft kennis van de opgelopen schade onmiddellijk nadat hij daarvan kennis heeft.",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-bdf044f7ab7e59dc5b980492",
+       "quote": "Als de hotelgast niet onmiddellijk kennis geeft, verliest hij het recht om de hotelhouder voor de schade aansprakelijk te stellen, behoudens wanneer de schade is veroorzaakt door een toerekenbare niet-nakoming van de hotelhouder of zijn hulppersonen.",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "civil-code-book-7-act-2026": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66"
+   }
+  },
+  {
+   "assessmentId": "qa-e4b407fe907e2b159e113464bb9c6d1cadcff9b97bb93b43608076cb87bb0f66",
+   "assessmentSha256": "e4b407fe907e2b159e113464bb9c6d1cadcff9b97bb93b43608076cb87bb0f66",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "bc6eb11f5165d255a0531dbc91e69a3272241f8ad972fe45d37f5105cf785f31",
+    "atomicity": "dd6532ba715059702c52d7d7fdc210654a4c14319e502ea5fde8c77cee1c46da",
+    "contextCompleteness": "1d00bd56dd1c092d1002eff4d713c3092e35331809aea803284583e961a6bc18",
+    "correctness": "ebb65849a0b77667214b055ff1b1a00cbbc9e28469b947af5a6912b12d22e74f",
+    "evidenceCompleteness": "d0a8150e5275a3151d3dbc134afb912f065fb29b6be59ba48a0784324e79eea6",
+    "legalForce": "9c873b0a3802314f3fd9a0cea95f4f58eb7f11b7fca63472c3ea075f85e25ca3",
+    "logicalCompleteness": "a3b5a377bbcb838b3022c5c007c4c86792526ad782221b12db62a77a71a2d54b",
+    "productRelevance/construction": "becbf420531eaddde49912f6d927f9c2455761a5644358403b0b3be513444052",
+    "uniqueness": "ac79a16ea9c1d8eda37994f3450a573f3c86064c0aeed5f24a113e3b1a01b278"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "MODALITY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Headelijk gehouden is jointly AND severally liable; jointly contribute does not unambiguously convey the legal liability. No fixed contribution rate or amount is supplied by the quoted provision.",
+     "id": "f1",
+     "path": "/action/text",
+     "proposedCorrection": "Express joint and several liability, required mission and operating costs, art.10 priced risks; include ministerial calculation context without inventing a rate or due date.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-82a43a1dec4bfc3eacb717f7-INITIAL_REVIEW-chatgpt-lr7c-07-20261214.json",
+   "originalResultSha256": "31f1b8960a110eb6dc54a587fb49a6a4f6ee5675d5db13606537f1a439dfcf1e",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Inspected cited archived excerpt and available article context; not an exhaustive independent reread of every source or translation.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-7b5a14f1f0db0017e80fc5e4"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-07-20261214",
+   "originalUnreadSources": [
+    "Current consolidated act, art.10 tariff regime and ministerial/implementing measures for fund."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-7b5a14f1f0db0017e80fc5e4"
+    }
+   ],
+   "propositionDigest": "6e34e3ab30a689c25098f86a7aab799ef87f127d74f5fbc5f1559ee683199576",
+   "propositionId": "lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548",
+   "records": {
+    "lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548": {
+     "declaredLegalValidity": null,
+     "digest": "6e34e3ab30a689c25098f86a7aab799ef87f127d74f5fbc5f1559ee683199576",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-7b5a14f1f0db0017e80fc5e4",
+       "quote": "De verzekeringsondernemingen die de verzekering burgerlijke aansprakelijkheid uitbating en de verzekering burgerlijke beroepsaansprakelijkheid in de bouwsector aanbieden, zijn hoofdelijk gehouden aan de Compensatiekas de stortingen te doen die nodig zijn voor het volbrengen van haar opdracht en om haar werkingskosten te dragen, voor wat betreft de risico's getarifeerd op basis van artikel 10.",
+       "sourceId": "construction-liability-insurance-act-2019",
+       "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "construction-liability-insurance-act-2019": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829"
+   }
+  },
+  {
+   "assessmentId": "qa-e7e5c03c0b6ef4062485019e2996ca1d32fe7274835ce4041bf571e6dec30cbc",
+   "assessmentSha256": "e7e5c03c0b6ef4062485019e2996ca1d32fe7274835ce4041bf571e6dec30cbc",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "6ec887a2de6c666dd789ba6bca7ce996a6b99265f3ad63a8bed0d794c39ecd21",
+    "atomicity": "e89762336b386df0b06bfb81dddd4e57ec00221f0ef4ba0eb7456d2e0f5d0259",
+    "contextCompleteness": "4f2d33aef4aa66aacb59e084f6879a1050ab52891d758b0a9ff439954f4110f7",
+    "correctness": "8f6a37282fff1de44dac1014f85ce957d3e17bda269690e9335af1441d358acf",
+    "evidenceCompleteness": "b39ab3a9110175bc98edd7b995113649d579dbb1aef66e5f152fcd01787fd822",
+    "legalForce": "73639b67485fec88ca89c2a58d6e19c54d9b8bdc6dac82571389da56f8b700a4",
+    "logicalCompleteness": "99564c30c946f3baeba016f402825feefa1b086670cb1aa114a4b1309cebba1d",
+    "productRelevance/cleaning": "ad7ea44d27005bad1babd838069154bb6686b863f65b093aea02d5d1fcd94f4c",
+    "productRelevance/construction": "673aeae476d2fd5c203c027b7f70ef46cab1a67cc8bb9882ed9a282e02781da2",
+    "productRelevance/employment-agencies": "7f39ede3371c58e9d5448179961dfd7a8a3f5423c93ca5afbe9e05ee7351b9ef",
+    "productRelevance/logistics": "9d5f751f799116da3563e2677630d9d64630e3c76fedd9a41cd6faf31e74f793",
+    "productRelevance/maintenance": "af24eeb9e3c1522c1f2f6f55d2695f355dc895e9060dac6949edf0e100144c3f",
+    "productRelevance/manufacturing": "8d22696cc3581f670539e57c2f788bf5de8b28986692bfe9002203dc57ac586c",
+    "uniqueness": "efefd67a015b93a0b7ef0c20fd04b4c07fb864b0edcd4b7b596b38d91c5a31eb"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "explanation": "Consumer digital-product supplier obligation, not ordinary B2B construction workforce administration.",
+     "id": "f1",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-11fe2e065a5c92a5f5a01f0e-INITIAL_REVIEW-chatgpt-20261217-agent17-8c3d.json",
+   "originalResultSha256": "57a8dbe889c426b4ceca3450b3ec048b322cfaf8c14e2adf80559053db09c38a",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e267b33b237d4a2f27e05cb0"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-6d4cf7182e8a0e67d6a90262"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-cced0ed69bf11b4cf7fdee4b"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-9b050d20d4c883a5b70e6267"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a1b1b703e0b194d9db44abbe"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a8d3302465ad0bd53eeb65d0"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-1d0d7be70e3c4138c56aacae"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-agent17-8c3d",
+   "originalUnreadSources": [
+    "Current amendment chain and full consumer remedy and contract scope provisions"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-e267b33b237d4a2f27e05cb0"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-6d4cf7182e8a0e67d6a90262"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-cced0ed69bf11b4cf7fdee4b"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-9b050d20d4c883a5b70e6267"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-a1b1b703e0b194d9db44abbe"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-a8d3302465ad0bd53eeb65d0"
+    },
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-1d0d7be70e3c4138c56aacae"
+    }
+   ],
+   "propositionDigest": "18ca821171cc7932aa7fbe8133a5d6756d448ef5efe1b24a253aceef2fa3656f",
+   "propositionId": "lk-56a86b5e-2fb9-4e16-bd97-c8c226b187a9",
+   "records": {
+    "lk-56a86b5e-2fb9-4e16-bd97-c8c226b187a9": {
+     "declaredLegalValidity": null,
+     "digest": "18ca821171cc7932aa7fbe8133a5d6756d448ef5efe1b24a253aceef2fa3656f",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-6d4cf7182e8a0e67d6a90262",
+       "quote": "Bij ontbinding betaalt de onderneming de consument alle in het kader van het contract ontvangen bedragen terug.",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e2",
+       "passageId": "p-6d4cf7182e8a0e67d6a90262",
+       "quote": "De onderneming verricht onverwijld alle aan de consument verschuldigde terugbetalingen en in elk geval binnen 14 dagen vanaf de dag waarop de onderneming in kennis wordt gesteld van de beslissing van de consument om zich te beroepen op zijn recht op grond van artikel 7.2.57.",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e3",
+       "passageId": "p-6d4cf7182e8a0e67d6a90262",
+       "quote": "De onderneming gebruikt voor de terugbetaling hetzelfde betaalmiddel als dat waarmee de consument het digitale product heeft betaald, tenzij de consument uitdrukkelijk met een ander betaalmiddel instemt en op voorwaarde dat de consument als gevolg van deze terugbetaling niet gehouden is extra kosten te maken.",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e4",
+       "passageId": "p-6d4cf7182e8a0e67d6a90262",
+       "quote": "De onderneming rekent de consument voor die terugbetaling geen enkele kost aan.",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      },
+      {
+       "id": "e5",
+       "passageId": "p-6d4cf7182e8a0e67d6a90262",
+       "quote": "betaalt de onderneming aan de consument maar het evenredige deel van de betaalde prijs terug dat overeenkomt met de periode waarin het digitale product niet conform was, en elk deel van de prijs dat de consument vooraf heeft betaald voor de contractperiode die zou zijn overgebleven als het contract niet zou zijn ontbonden.",
+       "sourceId": "civil-code-book-7-act-2026",
+       "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "civil-code-book-7-act-2026": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66"
+   }
+  }
+ ],
+ "baseCommit": "f889d276da52d4805c5c80cb0f18ccfe965c4cf9",
+ "manifestSha256": "556f50dbf424faf57a7fd9b0dd0af90e5030736be4ef39ea12a0d52c606344bb",
+ "packageId": "lp-9bc430ddec94bbbf561d5f94",
+ "passages": {
+  "p-0ecf1865ee92b2d5d6d85987": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/wellbeing-at-work-code-2017.jsonl",
+   "indexedRowSha256": "02db10031dc4f691f780e4554c094b9bcc1cbb250c3af534277df99d533d9b89",
+   "metadataConsistent": true,
+   "passageId": "p-0ecf1865ee92b2d5d6d85987",
+   "sourceId": "wellbeing-at-work-code-2017",
+   "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-13ad20cbb7c05652c4593104": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/construction-liability-insurance-act-2019.jsonl",
+   "indexedRowSha256": "8ed8eb39324d0506a67cbaf74d3ba70dbec12544b323d33247b8438a46f491ce",
+   "metadataConsistent": true,
+   "passageId": "p-13ad20cbb7c05652c4593104",
+   "sourceId": "construction-liability-insurance-act-2019",
+   "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-1d0d7be70e3c4138c56aacae": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/civil-code-book-7-act-2026.jsonl",
+   "indexedRowSha256": "1a58c3b70525156eb6cba3f7da1bb19f30d4f30ee05360edb533ac48c5db8a3b",
+   "metadataConsistent": true,
+   "passageId": "p-1d0d7be70e3c4138c56aacae",
+   "sourceId": "civil-code-book-7-act-2026",
+   "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-40c9d47f5349a42df7fb80f4": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/civil-code-book-7-act-2026.jsonl",
+   "indexedRowSha256": "d38693fe25b6395366436ef0e3e505a59b0bfef15f53978dcb55fe6700c46adb",
+   "metadataConsistent": true,
+   "passageId": "p-40c9d47f5349a42df7fb80f4",
+   "sourceId": "civil-code-book-7-act-2026",
+   "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-44781ddc99bef33ea9477538": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/wellbeing-at-work-code-2017.jsonl",
+   "indexedRowSha256": "ccd7b3ebe6d43b6bececb5f12428e705bad23ca89544cf0f1aaab0cdbbf538f8",
+   "metadataConsistent": true,
+   "passageId": "p-44781ddc99bef33ea9477538",
+   "sourceId": "wellbeing-at-work-code-2017",
+   "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-51cb3af4b6e610df2a75dd09": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/construction-liability-insurance-act-2019.jsonl",
+   "indexedRowSha256": "fd0fc5801a9d586c2a37745d33fce9975c6284f93cae96e050925fa693dd5c81",
+   "metadataConsistent": true,
+   "passageId": "p-51cb3af4b6e610df2a75dd09",
+   "sourceId": "construction-liability-insurance-act-2019",
+   "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-5ebf4230e5610c2c0e0eaf06": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/wellbeing-at-work-code-2017.jsonl",
+   "indexedRowSha256": "da89c56462745b734ea5d5ac3520bbb7352d778e62bcd56157659c8bafeeec5f",
+   "metadataConsistent": true,
+   "passageId": "p-5ebf4230e5610c2c0e0eaf06",
+   "sourceId": "wellbeing-at-work-code-2017",
+   "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-6d4cf7182e8a0e67d6a90262": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/civil-code-book-7-act-2026.jsonl",
+   "indexedRowSha256": "b27f80e14715e9d4c356a0d09a69065358891ddcd1231e19e8078214afb78f13",
+   "metadataConsistent": true,
+   "passageId": "p-6d4cf7182e8a0e67d6a90262",
+   "sourceId": "civil-code-book-7-act-2026",
+   "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-7b5a14f1f0db0017e80fc5e4": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/construction-liability-insurance-act-2019.jsonl",
+   "indexedRowSha256": "6e76feced8047ec5d94b33514ca9a93927ce5e397b936b4eb311aab13b366fd2",
+   "metadataConsistent": true,
+   "passageId": "p-7b5a14f1f0db0017e80fc5e4",
+   "sourceId": "construction-liability-insurance-act-2019",
+   "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-91183db713c34dbf3392c9a9": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/civil-code-book-7-act-2026.jsonl",
+   "indexedRowSha256": "0313f959741ae0d5607486df4e80841df8d3cf23023e5cef5d3526425f9e6583",
+   "metadataConsistent": true,
+   "passageId": "p-91183db713c34dbf3392c9a9",
+   "sourceId": "civil-code-book-7-act-2026",
+   "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-9b050d20d4c883a5b70e6267": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/civil-code-book-7-act-2026.jsonl",
+   "indexedRowSha256": "813470e642101866ef87ab652aa47f9dec194295102412da7a44972ce941aa02",
+   "metadataConsistent": true,
+   "passageId": "p-9b050d20d4c883a5b70e6267",
+   "sourceId": "civil-code-book-7-act-2026",
+   "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-a1b1b703e0b194d9db44abbe": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/civil-code-book-7-act-2026.jsonl",
+   "indexedRowSha256": "e9dd5ac77ef2edee53b7eb86741bc398cfe60ac55f2a9c16643b8ba3ba839f63",
+   "metadataConsistent": true,
+   "passageId": "p-a1b1b703e0b194d9db44abbe",
+   "sourceId": "civil-code-book-7-act-2026",
+   "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-a8d3302465ad0bd53eeb65d0": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/civil-code-book-7-act-2026.jsonl",
+   "indexedRowSha256": "8d6ea2a413d69b8826edc7c27bb95826c493d98a61525e7da5c28f2a37f9233d",
+   "metadataConsistent": true,
+   "passageId": "p-a8d3302465ad0bd53eeb65d0",
+   "sourceId": "civil-code-book-7-act-2026",
+   "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-bdf044f7ab7e59dc5b980492": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/civil-code-book-7-act-2026.jsonl",
+   "indexedRowSha256": "6a5f2bb98042a3cd953f5c34d0a78699cc553c5ae1f5cfb3c4c49f55d92b9178",
+   "metadataConsistent": true,
+   "passageId": "p-bdf044f7ab7e59dc5b980492",
+   "sourceId": "civil-code-book-7-act-2026",
+   "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-cced0ed69bf11b4cf7fdee4b": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/civil-code-book-7-act-2026.jsonl",
+   "indexedRowSha256": "09b80eaaa425e8e279ce4e534638e0e4a433a2ef83668e75f327899b1d767978",
+   "metadataConsistent": true,
+   "passageId": "p-cced0ed69bf11b4cf7fdee4b",
+   "sourceId": "civil-code-book-7-act-2026",
+   "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-d27fa1d8533d104492d82cbb": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/civil-code-book-7-act-2026.jsonl",
+   "indexedRowSha256": "b4e45eb430d5fef9ae23508dd7458a21c5c214fc013c8bf23470d4ebe0a21f45",
+   "metadataConsistent": true,
+   "passageId": "p-d27fa1d8533d104492d82cbb",
+   "sourceId": "civil-code-book-7-act-2026",
+   "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e267b33b237d4a2f27e05cb0": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/civil-code-book-7-act-2026.jsonl",
+   "indexedRowSha256": "5ac06efe50698d05323ffcfb4cd828f3e7b6747e72d10f270580ff9d42c9be95",
+   "metadataConsistent": true,
+   "passageId": "p-e267b33b237d4a2f27e05cb0",
+   "sourceId": "civil-code-book-7-act-2026",
+   "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-19",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "civil-code-book-7-act-2026": {
+   "authority": "LEGISLATION",
+   "sha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+   "status": "VERIFIED"
+  },
+  "construction-liability-insurance-act-2019": {
+   "authority": "LEGISLATION",
+   "sha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+   "status": "VERIFIED"
+  },
+  "wellbeing-at-work-code-2017": {
+   "authority": "LEGISLATION",
+   "sha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
