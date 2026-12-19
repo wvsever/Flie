@@ -96,7 +96,7 @@ def verified_preparation(repo, ref, rid, head):
     for submission in submissions:
         if read_blob(repo, ref, f"publications/{submission}") != rid.encode():
             return None
-        if not accepted(receipt(repo, ref, submission), submission, {"submit.result", "submit.temporal"}):
+        if not accepted(receipt(repo, ref, submission), submission, {"submit.result", "submit.temporal", "submit.reconciliation", "submit.repair"}):
             return None
     return base
 

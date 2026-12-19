@@ -167,6 +167,35 @@ class BindingRepairTests(unittest.TestCase):
         self.assertEqual(before, self.queue.sha(self.assessment))
         self.assertEqual(receipt, self.repair.verify(p, *self.inputs(), "verified"))
 
+    def test_repair_sidecar_identity_revalidation_and_no_authorization(self):
+        from unittest import mock
+        from legalfactory import repair_publication
+        proposal = self.prepare()
+        self.verification(proposal)
+        receipt = self.repair.verify(proposal, *self.inputs(), "verified")
+        record = {"schemaVersion": "1.0.0",
+                  "verificationRequestId": "fr-00000000-0000-4000-8000-000000000001",
+                  "proposalRequestId": "fr-00000000-0000-4000-8000-000000000002",
+                  "publicationBinding": {
+                      "submissionRequestId": "fr-00000000-0000-4000-8000-000000000003",
+                      "publicationRequestId": "fr-00000000-0000-4000-8000-000000000004",
+                      "fence": 1, "reviewerSession": "independent", "verificationCommit": "a" * 40},
+                  "receipt": receipt}
+        self.assertEqual(repair_publication.validate_shape(record), receipt["repairId"])
+        with mock.patch.object(self.repair, "load_inputs_many",
+                               return_value={proposal["assessmentId"]: self.inputs()}):
+            repair_publication.revalidate(None, [record])
+            self.snapshots[self.passage]["firstBlock"] = 2
+            with self.assertRaisesRegex(ValueError, "no longer matches"):
+                repair_publication.revalidate(None, [record])
+        receipt["assessmentReuseAuthorized"] = True
+        with self.assertRaises(ValueError):
+            repair_publication.validate_shape(record)
+        receipt["assessmentReuseAuthorized"] = False
+        receipt["repairId"] = "er-" + "0" * 64
+        with self.assertRaises(ValueError):
+            repair_publication.validate_shape(record)
+
     def test_incorrect_source_and_missing_snapshot_fail_closed(self):
         self.snapshots[self.passage]["source"] = "unrelated"
         self.assertTrue(self.prepare()["evidenceBlockers"])
