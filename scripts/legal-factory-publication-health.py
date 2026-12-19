@@ -14,6 +14,8 @@ import os
 import pathlib
 import re
 import subprocess
+import sys
+import time
 import urllib.request
 
 from legalfactory import claims, remote
@@ -87,6 +89,126 @@ def exact_git_read(store, *args):
         return done.stdout if done.returncode == 0 else None
     except (OSError, subprocess.TimeoutExpired):
         return None
+
+
+def prefetch_blobs(store, identities):
+    """Hydrate selected immutable Git blobs in bounded batches.
+
+    Sparse checkout is blobless. One lazy fetch per marker/receipt/payload
+    can consume the whole report budget. Only tree-derived IDs are accepted.
+    Transport failure aborts the report rather than silently proving absence.
+    """
+    identities = sorted(set(identities))
+    if any(not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha)
+           for sha in identities):
+        raise ValueError("invalid blob identity")
+    if not identities:
+        return 0
+    def missing():
+        checked = subprocess.run(
+            ["git", "cat-file", "--batch-check=%(objectname) %(objecttype)"],
+            cwd=store.repo, env=git_env({"GIT_NO_LAZY_FETCH": "1"}),
+            input=("\n".join(identities) + "\n").encode(), capture_output=True,
+            check=True, timeout=60)
+        rows = checked.stdout.decode("ascii").splitlines()
+        if len(rows) != len(identities):
+            raise ValueError("incomplete blob availability check")
+        absent = []
+        for sha, row in zip(identities, rows):
+            if row == sha + " missing":
+                absent.append(sha)
+            elif row != sha + " blob":
+                raise ValueError("unexpected blob availability response")
+        return absent
+    absent = missing()
+    for start in range(0, len(absent), 128):
+        chunk = absent[start:start + 128]
+        subprocess.run(
+            ["git", "-c", "fetch.negotiationAlgorithm=noop", "fetch", "--quiet",
+             "--no-tags", "--no-write-fetch-head", "--no-recurse-submodules",
+             "--filter=blob:none", "--stdin", store.remote],
+            cwd=store.repo, env=git_env(),
+            input=("\n".join(chunk) + "\n").encode(), capture_output=True,
+            check=True, timeout=120)
+    if absent and missing():
+        raise ValueError("requested immutable blobs remain unavailable after fetch")
+    return len(absent)
+
+
+def tree_blobs(store, commit, paths):
+    """Resolve exact paths to blob IDs without hydrating file contents."""
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit) or not paths:
+        return {}
+    raw = exact_git_read(store, "ls-tree", "-r", "-z", commit, "--", *sorted(set(paths)))
+    if raw is None:
+        return {}
+    result = {}
+    for entry in raw.split(b"\0"):
+        if not entry:
+            continue
+        meta, path = entry.split(b"\t", 1)
+        _, kind, sha = meta.split()
+        if kind == b"blob":
+            result[path.decode()] = sha.decode()
+    return result
+
+
+def prefetch_publication_evidence(store, heads):
+    """Prehydrate marker/receipt/result objects before read-only reconstruction."""
+    markers = store.blobs("publications")
+    prefetch_blobs(store, markers.values())
+    owners = set()
+    for path in sorted(markers):
+        raw = store.read(path)
+        try:
+            owner = raw.decode("ascii") if raw is not None else ""
+        except UnicodeDecodeError:
+            continue
+        if remote.REQUEST_ID.fullmatch(owner):
+            owners.add(owner)
+    submissions = valid_ids(store.names("submissions"))
+    publication_ids = set(heads) | owners
+    response_blobs = store.blobs("responses")
+    selected = {remote.response_path(rid) for rid in submissions | publication_ids}
+    prefetch_blobs(store, (sha for path, sha in response_blobs.items() if path in selected))
+    staged_blobs = store.blobs("submissions")
+    # Include all staged files for markerless submissions, but only result
+    # payloads for existing publication checkpoints.
+    marked = {path.split("/")[-1] for path in markers}
+    prefetch_blobs(store, (sha for path, sha in staged_blobs.items()
+                          if path.endswith("/result.json") or path.split("/")[1] not in marked))
+    exact_paths = collections.defaultdict(set)
+    for rid in sorted(publication_ids):
+        receipt = json_object(store.read(remote.response_path(rid)))
+        result = receipt.get("result") if receipt else None
+        if (not isinstance(result, dict) or receipt.get("requestId") != rid
+                or receipt.get("status") != "OK" or receipt.get("operation") != "publish.prepare"
+                or result.get("branch") != remote.PUBLISH_PREFIX + rid
+                or "submissionRequestIds" in result):
+            continue
+        execution = receipt.get("execution")
+        request_commit = execution.get("requestCommit") if isinstance(execution, dict) else None
+        if isinstance(request_commit, str) and re.fullmatch(r"[0-9a-f]{40}", request_commit):
+            exact_paths[request_commit].add(f"factory-requests/{rid}.json")
+        commit = result.get("commit")
+        if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+            continue
+        for entry in receipt.get("files") or []:
+            path = entry.get("path") if isinstance(entry, dict) else None
+            if not isinstance(path, str) or not path.startswith("publications/"):
+                continue
+            sid = path[len("publications/"):]
+            if not remote.REQUEST_ID.fullmatch(sid):
+                continue
+            submitted = json_object(store.read(remote.response_path(sid)))
+            payload = submitted.get("result") if submitted else None
+            name = payload.get("resultFile") if isinstance(payload, dict) else None
+            if isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9_.-]+[.]json", name):
+                exact_paths[commit].add(f"docs/legal-knowledge/review/results/{name}")
+    objects = set()
+    for commit, paths in sorted(exact_paths.items()):
+        objects.update(tree_blobs(store, commit, paths).values())
+    return prefetch_blobs(store, objects)
 
 
 def historical_inventory(store, rid, receipt, submissions, marker_owners):
@@ -483,6 +605,12 @@ def staged_report(store, repo, remote_name, main_commit, ids):
     git("fetch", "--quiet", "--no-tags", "--prune", remote_name,
         f"+refs/heads/{remote.REQUEST_PREFIX}*:{tracking}*")
     heads = sorted(set(git("for-each-ref", "--format=%(objectname)", tracking).stdout.decode().splitlines()))
+    # Hydrate request files before git grep: otherwise each missing blob can
+    # initiate its own promisor fetch across hundreds of request tips.
+    request_objects = set()
+    for head in heads:
+        request_objects.update(tree_blobs(store, head, [remote.REQUEST_DIR + "/"]).values())
+    prefetch_blobs(store, request_objects)
     history = collections.defaultdict(list)
     complete = True
     seen = set()
@@ -549,13 +677,21 @@ def main():
     store.refresh()
     heads = publication_heads(ROOT, args.remote)
     pulls, complete = pull_inventory(repository, os.environ["GITHUB_TOKEN"])
+    started = time.monotonic()
+    prefetch_publication_evidence(store, heads)
+    print(f"Publication evidence prefetched in {time.monotonic() - started:.1f}s", file=sys.stderr, flush=True)
+    phase = time.monotonic()
     report = reconcile(store, heads, pulls, complete, repository)
+    print(f"Publication inventories reconciled in {time.monotonic() - phase:.1f}s",
+          file=sys.stderr, flush=True)
+    phase = time.monotonic()
     main_commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, env=git_env(),
                                  check=True, capture_output=True, text=True).stdout.strip()
     report["stagedReconciliation"] = staged_report(store, ROOT, args.remote, main_commit,
                                                    report["stagedWithoutMarkerSample"])
     report["stagedReconciliation"]["sampleComplete"] = (
         report["stagedWithoutMarkerCount"] == report["stagedReconciliation"]["classified"])
+    print(f"Staged submissions reconciled in {time.monotonic() - phase:.1f}s", file=sys.stderr, flush=True)
     print(json.dumps(report, indent=2, sort_keys=True))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         # Keep the summary compact; the runner log contains the detailed rows.
