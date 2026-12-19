@@ -79,8 +79,18 @@ class Store:
         self._ensure()
         if self.tip is None:
             return None
-        done = self.git("show", f"{self.tip}:{safe_path(path)}", check=False)
-        return done.stdout if done.returncode == 0 else None
+        path = safe_path(path)
+        # A failed blob read is not proof of absence (notably in a partial
+        # clone). Verify membership at the same immutable tree before
+        # allowing callers to turn absence into a terminal refusal.
+        done = self.git("show", f"{self.tip}:{path}", check=False)
+        if done.returncode == 0:
+            return done.stdout
+        if not self.exists(path):
+            return None
+        # One bounded retry of the immutable read; never retry a mutation
+        # here. Persistent failures must leave the request unanswered.
+        return self.git("show", f"{self.tip}:{path}").stdout
 
     def exists(self, path):
         """Whether path is on the fetched tip. Reads the tree only: in a blob-less (partial) clone, `cat-file -e`
@@ -88,8 +98,11 @@ class Store:
         self._ensure()
         if self.tip is None:
             return False
-        done = self.git("ls-tree", "--name-only", "-z", self.tip, "--", safe_path(path), check=False)
-        return done.returncode == 0 and safe_path(path) in done.stdout.decode().split("\0")
+        path = safe_path(path)
+        # A failed tree lookup must not masquerade as an absent write-once
+        # response or dependency. Let the scheduled recovery retry it.
+        done = self.git("ls-tree", "--name-only", "-z", self.tip, "--", path)
+        return path in done.stdout.decode().split("\0")
 
     def names(self, directory):
         """Names of the entries directly in directory at the fetched tip (one tree read, no blobs)."""
