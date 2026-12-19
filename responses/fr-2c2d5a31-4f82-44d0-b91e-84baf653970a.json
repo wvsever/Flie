@@ -1,0 +1,48 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-19T22:25:53Z",
+  "executorCommit": "ea5a86230a894a3b2c0355692878df63636c5397",
+  "requestCommit": "c0b5d214b53e52c1d399c4204d0ca0b470d1ae95",
+  "runAttempt": "1",
+  "runId": "50547549657",
+  "startedAt": "2026-12-19T22:25:48Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 3439,
+   "path": "responses/fr-2c2d5a31-4f82-44d0-b91e-84baf653970a/repair-proposals.json",
+   "sha256": "23b9125ae069076e8f889d8d517e305ddf87c1d89c9497323758f2fedc7dfd2c"
+  }
+ ],
+ "operation": "repair.prepare",
+ "requestId": "fr-2c2d5a31-4f82-44d0-b91e-84baf653970a",
+ "requestSha256": "42618ba771394b2eadb1726df7bbacc2410e069e4ed07dcb788411dc3c86ed0d",
+ "result": {
+  "baseCommit": "ea5a86230a894a3b2c0355692878df63636c5397",
+  "counts": {
+   "INVALID_ASSESSMENT": 0,
+   "NO_REPAIR_NEEDED": 0,
+   "REASSESSMENT_REQUIRED": 0,
+   "TECHNICAL_CANDIDATE": 1
+  },
+  "items": [
+   {
+    "assessmentId": "qa-181f50205b9d1dd22ac56aaf040c00c8e5e6e2a96c20a979c32c793e67c89cc0",
+    "evidenceBlockers": [],
+    "proposalId": "ebr-58f8f25ef143c1baada2ce465f03bf6b0bea85cf5d57f5388667d2c30e1b42c5",
+    "propositionId": "lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e",
+    "status": "TECHNICAL_CANDIDATE",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01"
+    ]
+   }
+  ],
+  "requestedAssessments": 1,
+  "semanticApproval": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-repair-20261219-2041",
+ "status": "OK"
+}
