@@ -1,0 +1,42 @@
+# Archive the exact pinned original before the Actions retention deadline.
+name: Preserve pinned material finding baseline
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/preserve-material-baseline.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: preserve-material-baseline-17304136754
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Preserve exact original ZIP without replacing existing assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          set -euo pipefail
+          tag=material-findings-baseline-17304136754
+          archive="$RUNNER_TEMP/material-baseline-17304136754.zip"
+          if gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern material-baseline-17304136754.zip --output "$archive"; then
+            python3 -m legalfactory.material_baseline "$archive" "$RUNNER_TEMP/verified-ledger.json"
+            exit 0
+          fi
+          rm -f "$archive"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17304136754/zip" > "$archive"
+          python3 -m legalfactory.material_baseline "$archive" "$RUNNER_TEMP/verified-ledger.json"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target 2d5e91e9bacfa7604660b2923654a1fdfed34e16 --title "Pinned material finding baseline" --notes "Exact SHA-256 verified historical Actions artifact 17304136754; not a legal release." --prerelease --latest=false
+          fi
+          gh release upload "$tag" "$archive" --repo "$GITHUB_REPOSITORY"

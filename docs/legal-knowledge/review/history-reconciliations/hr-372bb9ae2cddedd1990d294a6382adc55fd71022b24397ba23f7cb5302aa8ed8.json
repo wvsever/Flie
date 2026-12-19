@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-2d02be88631cca2a1e88e7f6f06953f91408203c353c516ae3dcf15e3fde15a9",
+        "assessmentSha256": "2d02be88631cca2a1e88e7f6f06953f91408203c353c516ae3dcf15e3fde15a9",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-298fff955b4e193ba96d0fe3-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json"
+      },
+      {
+        "assessmentId": "qa-a9a728d3bcd8d16d0c29698a008f89db6a8b35c0d2a551e536f048e12783a74b",
+        "assessmentSha256": "a9a728d3bcd8d16d0c29698a008f89db6a8b35c0d2a551e536f048e12783a74b",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-14e2792dc693e558c48c1036-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json"
+      },
+      {
+        "assessmentId": "qa-fcc61df4257702c2659730027774012370e61ed8aab3539e38126b16d1a42b41",
+        "assessmentSha256": "fcc61df4257702c2659730027774012370e61ed8aab3539e38126b16d1a42b41",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "544fa5eca3cd3d07784bec5b08ebfad3bc7631c9def708c5cd9762fd05f7c980",
+    "propositionId": "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b",
+    "results": [
+      {
+        "completedAt": "2026-12-14T19:26:05Z",
+        "disposition": "REJECT",
+        "itemSha256": "3922a502614c7f6fd6d947407bc3257fd8bcea890d35410a970db9db14df52f5",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-14e2792dc693e558c48c1036-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+        "resultSha256": "e3e9c21dbf714a36de8866db62aa77e1fdb85201081a9e00c8ffe014161e6aeb",
+        "reviewerSession": "chatgpt-lr7c04-20261214"
+      },
+      {
+        "completedAt": "2026-12-16T06:50:58Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "eef712a190f4431726fd5c6571c5e62b25c437eafeaa028a08116b30f35e6495",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-298fff955b4e193ba96d0fe3-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json",
+        "resultSha256": "fb2126de7c3704d20c9b56f71909913ecc5a9852ba0a49ca3fa9b677297f59ac",
+        "reviewerSession": "chatgpt-lr7c-more-20261216"
+      },
+      {
+        "completedAt": "2026-12-17T15:48:31Z",
+        "disposition": "REJECT",
+        "itemSha256": "5e2556d284a1e09a146c3263de2208a3f71b0fdc62c9573f2fb04bfadc777f75",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "b98ca40e242eef446e511bddcfb50a32c6e72d82b3baefa807f5a15bea0366ea",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f"
+      }
+    ],
+    "sourceDigests": {
+      "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    }
+  },
+  "packageId": "lp-7f2195da4dc6ba8270c8c58e",
+  "fence": 545,
+  "reviewerSession": "gpt62-history-reconcile-20261219-c",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-19",
+  "outcome": "UNRESOLVED",
+  "differenceDimensions": [
+    "SCOPE",
+    "EVIDENCE_AVAILABILITY",
+    "MATERIALITY",
+    "TEMPORAL_APPLICABILITY"
+  ],
+  "scope": "Belgian Labour Act art 10bis, paid sportsperson employment contracts only; comparison of three exact current-digest INITIAL_REVIEW results and linked assessments. No ruling on ordinary construction youth employment, current numeric age or legal force.",
+  "conclusion": "The archived article expressly limits the prohibition to paid-sportsperson contracts and cross-refers to Article 6 of the 24 February 1978 Act. The two REJECT results prioritize product relevance; INCOMPLETE prioritizes missing age-setting instruments. All three assessments mark construction IRRELEVANT, correctness UNVERIFIED, legal force UNKNOWN, and partial evidence/context. NOT_APPLICABLE versus UNKNOWN is not an opposite legal reading; the latter does not decide the actor-specific scenario. MINOR/INFO versus MAJOR severity remains a genuine unresolved materiality distinction. Article 6 was independently checked at https://www.ejustice.just.fgov.be/eli/wet/1978/02/24/1978022402/justel, and the 2001 replacement of the repealed 2000 decree and 2018 amendment were identified in issue #869. Neither the full current implementing chain nor the archive bindings for those instruments were established. No disposition or finding is superseded.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-14e2792dc693e558c48c1036-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json": "REJECT (14 Dec): distinguishes non-construction scope and missing external age threshold; NOT_APPLICABLE and ATOMIC within its scoped proposition, not current legal force.",
+    "docs/legal-knowledge/review/results/lp-298fff955b4e193ba96d0fe3-INITIAL_REVIEW-chatgpt-lr7c-more-20261216.json": "INCOMPLETE (16 Dec): flags missing definition and incorrect scope as MAJOR, leaves applicability and atomicity UNKNOWN; agrees construction is IRRELEVANT and makes no numeric-age assertion.",
+    "docs/legal-knowledge/review/results/lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json": "REJECT (17 Dec): exact archived Article 10bis and surrounding passages establish sport-specific scope, not construction youth law; retains missing age evidence and unverified current applicability."
+  },
+  "evidence": [
+    {
+      "passageId": "p-436105e921b38c5a30d79880",
+      "passageSha256": "e87c5ee0686fdfe22033c07a97883650aabe0d169215ef8ad756e51818ef8523",
+      "provision": "Labour Act 16 March 1971, article 10bis",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "versionId": ""
+    }
+  ],
+  "blockers": [
+    "Current Article 6 and age-setting instrument version, amendment and passage bindings not complete.",
+    "Severity/materiality of missing definition and scope findings remains unresolved; no finding closure."
+  ]
+}
