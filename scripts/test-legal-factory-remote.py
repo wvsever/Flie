@@ -200,6 +200,78 @@ class Fixture(unittest.TestCase):
         return DIGEST(prop(n))
 
 
+class StrandedPublicationRecoveryTest(unittest.TestCase):
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location(
+            "recover_publication_prs", HERE.parent / ".github/scripts/recover-publication-prs.py")
+        self.recovery = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.recovery)
+        self.rid, self.submission = [f"fr-{uuid.uuid4()}" for _ in range(2)]
+        self.head, self.base, self.ref = "a" * 40, "b" * 40, "c" * 40
+        self.repo = "example/flie"
+        self.prepare = {"requestId": self.rid, "operation": "publish.prepare", "status": "OK",
+                        "result": {"replayed": False, "branch": self.recovery.PREFIX + self.rid,
+                                   "commit": self.head, "baseCommit": self.base,
+                                   "submissionRequestIds": [self.submission],
+                                   "checks": [{"exitCode": 0}], "steps": []}}
+        self.commit = {"sha": self.head, "parents": [{"sha": self.base}],
+                       "message": f"Published by the remote factory executor for request {self.rid}.\\n"
+                                  f"Submissions: {self.submission}"}
+        self.submit = {"requestId": self.submission, "operation": "submit.result",
+                       "status": "OK", "result": {}}
+
+    def verify(self, marker=None, commit=None):
+        with mock.patch.object(self.recovery, "receipt", side_effect=[self.prepare, self.submit]), \\
+                mock.patch.object(self.recovery, "api", return_value=self.commit if commit is None else commit), \\
+                mock.patch.object(self.recovery, "read_blob",
+                                  return_value=self.rid.encode() if marker is None else marker):
+            return self.recovery.verified_preparation(self.repo, self.ref, self.rid, self.head)
+
+    def test_exact_preparation_and_marker_required(self):
+        self.assertEqual(self.verify(), self.base)
+        self.assertIsNone(self.verify(marker=b"wrong"))
+        self.assertIsNone(self.verify(commit=dict(self.commit, parents=[])))
+        self.prepare["result"]["commit"] = "d" * 40
+        self.assertIsNone(self.verify())
+        self.prepare["result"]["commit"] = self.head
+        self.prepare["result"]["checks"][0]["exitCode"] = 1
+        self.assertIsNone(self.verify())
+        self.prepare["result"]["checks"][0]["exitCode"] = 0
+        self.prepare["result"]["replayed"] = True
+        self.assertIsNone(self.verify())
+
+    def run_recovery(self, *, apply=True, exists=False, live=None, post=None):
+        if post is None:
+            post = {"number": 123, "head": {"sha": self.head}}
+        with mock.patch.object(self.recovery, "tip", side_effect=[self.ref, live or self.head]), \\
+                mock.patch.object(self.recovery, "prior_publications", return_value=set()), \\
+                mock.patch.object(self.recovery, "candidates", return_value=[(self.rid, self.head)]), \\
+                mock.patch.object(self.recovery, "verified_preparation", return_value=self.base), \\
+                mock.patch.object(self.recovery, "historical_pr_exists", return_value=exists), \\
+                mock.patch.object(self.recovery, "api", return_value=post) as api:
+            code = self.recovery.run(self.repo, apply=apply)
+            return code, api.call_args_list
+
+    def test_dry_run_closed_pr_and_moved_head_do_not_create(self):
+        for options in ({"apply": False}, {"exists": True}, {"live": "d" * 40}):
+            code, calls = self.run_recovery(**options)
+            self.assertEqual(code, 0)
+            self.assertEqual(calls, [])
+
+    def test_recovered_pr_remains_unqueued_and_head_race_is_reported(self):
+        code, calls = self.run_recovery()
+        self.assertEqual(code, 0)
+        self.assertEqual(len(calls), 1)
+        method, path, body = calls[0].args
+        self.assertEqual((method, path), ("POST", "/repos/example/flie/pulls"))
+        self.assertEqual(body["head"], self.recovery.PREFIX + self.rid)
+        self.assertEqual(body["base"], "main")
+        self.assertNotIn("labels", body)
+        code, calls = self.run_recovery(post={"head": {"sha": "d" * 40}})
+        self.assertEqual(code, 1)
+        self.assertEqual(len(calls), 1)
+
+
 class RequestHealthTest(Fixture):
     def test_answer_timing_keeps_status_and_propagates_errors(self):
         import contextlib
