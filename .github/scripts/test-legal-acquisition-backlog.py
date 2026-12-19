@@ -28,6 +28,21 @@ class BacklogTests(unittest.TestCase):
                 (docs / name).write_text("{}")
             self.assertEqual([p.name for p in b.manifest_paths(root)], ["legal-acquisition-2026-12-16.json", "legal-acquisition-retry-2026-12-07.json"])
 
+    def test_requested_source_prioritized_without_bypassing_backoff(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            a = self.row("https://example.invalid/one", "one")
+            c = self.row("https://example.invalid/two", "two")
+            rows, batch = b.build(root, [], [a, c], {}, set(), {"one": {"p1"}}, set(), {},
+                                  "2026-12-19", 1, requested=["two"])
+            self.assertEqual(batch[0]["id"], "two")
+            key = next(r["key"] for r in rows if r["sourceIds"] == ["two"])
+            rows, batch = b.build(root, [], [a, c], {}, set(), {"one": {"p1"}}, set(),
+                                  {key: {"nextAttempt": "2026-12-20", "outcome": "NOT_DOWNLOADED"}},
+                                  "2026-12-19", 1, requested=["two"])
+            self.assertEqual(batch[0]["id"], "one")
+            self.assertEqual(next(r["status"] for r in rows if r["sourceIds"] == ["two"]), "RETRY_DEFERRED")
+
     def test_equivalent_original(self):
         a = self.row("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024L0869")
         c = self.row("https://publications.europa.eu/resource/celex/32024L0869?language=eng", "other")
