@@ -1963,6 +1963,22 @@ class AssessmentTest(Fixture):
         self.assertIn({"code": "SOURCE_SNAPSHOT_DIGEST_CHANGED", "sourceId": "src-a",
                        "expectedDigest": HEX, "actualDigests": ["d" * 64]}, response["result"]["blockers"])
 
+    def test_passage_shard_source_mismatch_refused(self):
+        path = self.seed / "docs/legal-knowledge/generated/passages/src-a.jsonl"
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        rows[0]["source"] = "incorrect-source"
+        path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "contradictory passage metadata")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(package)
+        response = self.send(ex, self.request("submit.result", {"fence": fence, "result": review}, SESSION_B))
+        self.assertEqual(response["status"], "STALE", response)
+        self.assertEqual(response["result"]["blockers"][0]["code"], "PASSAGE_SOURCE_BINDING_CHANGED")
+        self.assertEqual(response["result"]["blockers"][0]["actualSourceId"], "incorrect-source")
+
     def test_new_assessment_gate_does_not_inspect_unrelated_historical_sidecars(self):
         historical = self.seed / quality.ASSESSMENTS / "qa-historical.json"
         write_json(historical, {"synthetic": "invalid legacy history"})
