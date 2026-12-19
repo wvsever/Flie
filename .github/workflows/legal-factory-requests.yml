@@ -20,7 +20,7 @@
 # The read-only worker reclassifies the current tip in its own checkout and prepares evidence tools only if needed.
 # Pending classifiers and readers coalesce in separate per-branch groups; both inspect the current tip.
 # Failed or incomplete classification wakes the applicable workers; durable recovery is unchanged.
-# The scheduled and manual sweep answers every request of both lanes and requeues expired leases.
+# Scheduled and manual recovery sweeps reads separately from the exclusive claim writer; both recover durable work.
 # A third job starts ci.yml on publication branches whose pull-request runs wait for approval (see that job).
 name: Legal factory requests
 
@@ -231,7 +231,7 @@ jobs:
           REQUEST_BRANCH: ${{ github.ref_name }}
         run: |
           if [ "$EVENT" != push ] && [ "$MODE" != serialized ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane core sweep --adaptive --lease-only --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --lease-only --drain-passes 3
           else
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --lease-only --first "$REQUEST_BRANCH" --drain-passes 3
           fi
@@ -279,7 +279,7 @@ jobs:
           elif [ "$MODE" = serialized ]; then
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane core sweep --adaptive --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --drain-passes 3
           fi
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
@@ -307,9 +307,95 @@ jobs:
             .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ steps.fingerprint.outputs.hash }}
 
+  recover-read-only:
+    name: Recover unanswered read-only legal factory requests
+    # Recovery never reserves the claim writer for independent read-only work.
+    # Push-triggered readers may overlap this sweep: response storage is write-once.
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'recovery')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency:
+      group: legal-factory-read-recovery
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - name: Check out trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0 # execution needs the merge base
+          sparse-checkout: scripts
+
+      - name: Check for unanswered read-only requests
+        id: pending
+        env:
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only pending --any
+
+      - name: Materialize the pinned corpus for read-only recovery
+        if: steps.pending.outputs.pending != '0'
+        run: |
+          before=$(git rev-parse HEAD)
+          git sparse-checkout disable
+          test "$before" = "$(git rev-parse HEAD)"
+
+      - name: Ensure PDF text extractor is available
+        if: steps.pending.outputs.pending != '0'
+        run: |
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
+          pdftotext -v
+
+      - name: Restore evidence, extraction and context caches
+        id: cache
+        if: steps.pending.outputs.pending != '0'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          # .cache/legal-index holds pdftotext output keyed by content hash; without it every run re-extracts each
+          # archived PDF, which made publish.prepare's evidence check take about 75 s instead of about 18 s.
+          path: |
+            docs/legal-knowledge/review/.cache
+            .cache/legal-context
+            .cache/legal-index
+          key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-restore
+          restore-keys: |
+            legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-
+            legal-factory-
+
+      - name: Answer independent read-only requests
+        if: steps.pending.outputs.pending != '0'
+        env:
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only sweep --drain-passes 3
+
+      # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
+      # one full set per legal-index.py or Python version.
+      - name: Drop cached extractions of other extraction code
+        if: success() && (steps.pending.outputs.pending != '0')
+        run: python3 scripts/legal-index.py --prune-extractions
+
+      - name: Fingerprint the caches
+        id: fingerprint
+        if: success() && (steps.pending.outputs.pending != '0')
+        run: |
+          # Content hash of every cached file: an unchanged cache is not uploaded again.
+          hash=$(find docs/legal-knowledge/review/.cache .cache/legal-context .cache/legal-index -type f -print0 2>/dev/null \
+            | sort -z | xargs -0 -r sha256sum | sha256sum | cut -c1-20)
+          echo "hash=$hash" >> "$GITHUB_OUTPUT"
+
+      - name: Save the caches if their content changed
+        if: success() && (steps.pending.outputs.pending != '0') && !endsWith(steps.cache.outputs.cache-matched-key, steps.fingerprint.outputs.hash)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            docs/legal-knowledge/review/.cache
+            .cache/legal-context
+            .cache/legal-index
+          key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ steps.fingerprint.outputs.hash }}
+
   report:
     name: Report durable request health
-    needs: execute
+    needs: [execute, recover-read-only]
     # Advisory reporting does not hold the exclusive claim writer or delay publication.
     if: always() && !cancelled() && github.event_name != 'push' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'recovery')
     runs-on: ubuntu-24.04

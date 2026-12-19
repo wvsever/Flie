@@ -625,7 +625,12 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn('sweep --adaptive --first "$REQUEST_BRANCH" --drain-passes 3', answer["run"])
         self.assertIn("sweep --adaptive --first legal-factory/requests/flie-merge-queue --drain-passes 3",
                       answer["run"])
-        self.assertIn("--lane core sweep", answer["run"])
+        self.assertNotIn("--lane core sweep", answer["run"])
+        self.assertIn("--lane serialized sweep --adaptive --drain-passes 3", answer["run"])
+        recovery = jobs["recover-read-only"]
+        self.assertIn("--lane read-only sweep --drain-passes 3", json.dumps(recovery))
+        self.assertNotEqual(recovery["concurrency"]["group"], serialized["concurrency"]["group"])
+        self.assertFalse(recovery["concurrency"]["cancel-in-progress"])
 
     def test_publication_dispatch_does_not_enter_claim_writer(self):
         wf = self.load("legal-factory-requests.yml")
@@ -654,7 +659,8 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("--lease-only", fast["run"])
         self.assertIn("steps.pending.outputs.lease_candidate == '1'", fast["if"])
         self.assertIn("github.event_name != 'push' && inputs.mode != 'serialized'", fast["if"])
-        self.assertIn("--lane core sweep --adaptive --lease-only", fast["run"])
+        self.assertIn("--lane serialized sweep --adaptive --lease-only", fast["run"])
+        self.assertNotIn("--lane core", fast["run"])
         # Recovery must skip heavy setup only after the actual sparse sweep
         # reports that the exact selected inventory required no full setup.
         for step in steps:
@@ -671,7 +677,7 @@ class WorkflowTest(unittest.TestCase):
             self.assertIn("steps.lease_fast.outputs.full_setup_required != '0'", step["if"])
         self.assertNotIn("Report durable request health", [step.get("name") for step in steps])
         report = jobs["report"]
-        self.assertEqual(report["needs"], "execute")
+        self.assertEqual(report["needs"], ["execute", "recover-read-only"])
         self.assertEqual(report["permissions"], {"contents": "read", "pull-requests": "read"})
         self.assertNotEqual(report["concurrency"]["group"], writer["concurrency"]["group"])
         self.assertNotIn("report", jobs["publish"]["needs"])
