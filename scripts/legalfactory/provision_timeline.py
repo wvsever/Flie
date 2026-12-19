@@ -203,7 +203,7 @@ def review_attachment(manifest, timelines, registry, raw_passages):
             and manifest.get("purpose") == "EVIDENCE_LEADS_ONLY"
             and manifest.get("semanticApproval") is False,
             "invalid temporal review manifest")
-    require(manifest["sourcesDigest"] == queue.sha(registry),
+    require(manifest["sourcesDigest"] == queue.sha(sorted([k, v["sha256"]] for k, v in registry.items())),
             "review manifest source registry changed")
     snapshots = {}
     for pid, row in raw_passages.items():

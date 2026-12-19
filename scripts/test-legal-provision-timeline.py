@@ -117,7 +117,7 @@ class ProvisionTimelineTests(unittest.TestCase):
              "sourceDigests": {"a": "a"*64}, "preparationBlockers": []}
         manifest = {"purpose": "EVIDENCE_LEADS_ONLY", "semanticApproval": False,
                     "packageId": "package-example", "baseCommit": "e"*40,
-                    "requestedAsOf": "2027-01-01", "sourcesDigest": queue.sha(self.registry),
+                    "requestedAsOf": "2027-01-01", "sourcesDigest": queue.sha(sorted([k, v["sha256"]] for k, v in self.registry.items())),
                     "sources": self.registry, "assessments": [a],
                     "passages": {"p-example": {**evidence, "indexedRowSha256": queue.sha(raw),
                                                "metadataConsistent": True,
