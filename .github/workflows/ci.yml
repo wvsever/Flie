@@ -779,6 +779,9 @@ jobs:
       - name: Test the DOCX property cleaner
         run: python3 scripts/test-legal-docx-clean.py
 
+      - name: Temporal validity regression diagnostics
+        run: python3 scripts/test-legal-lr7-temporal-regression.py
+
       - name: Legal tooling and acquisition regressions
         if: needs.scope.outputs.mode == 'legal-tooling'
         run: |
