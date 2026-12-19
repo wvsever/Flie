@@ -41,9 +41,9 @@ an explicit independent attestation, not a legal approval or a finding closure.
 
 ## Publication boundary
 
-This initial implementation is deliberately read-only: it does not add a remote
-repair publication operation, change the temporal projection or automatically
-restore any historical assessment. A verified receipt is an input to a fresh,
+The original command is read-only. Remote repair proposals and verified receipts
+are now retained by the existing immutable Factory response store. Neither operation
+changes the temporal projection or automatically restores any historical assessment. A verified receipt is an input to a fresh,
 independently reviewed assessment through the existing Factory lifecycle.
 The caller must use the existing claim and publication protocol; the receipt
 validator alone does not establish that a result was submitted with a valid
@@ -51,7 +51,38 @@ fence. The new assessment must satisfy all normal semantic, temporal, retrieval
 and history guards. No new retrieval eligibility or automatic finding closure
 is introduced.
 
-A later integrated publication mechanism must bind the proposal and receipt
-to the existing claim fence and immutable publication transaction before any
-historical assessment reuse can be considered. Do not treat this diagnostic
+Remote receipt verification binds the proposal to the accepted fenced review and
+its successful publication on pinned main. A later main-tree repair sidecar and
+validity projection would require a separately designed guarded publication mechanism;
+this receipt does not authorize historical assessment reuse. Do not treat this diagnostic
 protocol as a replacement for the fenced temporal attestation work.
+
+## Remote workflow
+
+1. Request `repair.prepare` with `assessmentIds` (one to ten). The response contains
+   explicit technical candidates, blockers or no-repair-needed dispositions, plus
+   the canonical `repair-proposals.json` artifact. Read the full proposal. A
+   missing or malformed historical assessment is reported separately; valid peers
+   are still prepared. Counts account for every requested assessment, and invalid
+   records never produce proposals. Shared corpus, policy or index failures still
+   refuse the request, and single-record verification remains strict. A candidate
+   is not an equivalence attestation.
+2. An independent reviewer uses ordinary `packages.define`, `claims.claim`, source
+   and context operations, and `submit.result` with a live REVIEWER fence. Include
+   the exact repair marker and an explicit evidence-read and context-read attestation.
+   Publish the normal review using `publish.prepare`, open the PR and follow required
+   CI and queue rules. The exact review must be present on main.
+3. The same reviewer requests `repair.verify` with the original
+   `proposalRequestId`, `assessmentId` and `verificationSubmissionId`. The executor
+   checks immutable response file hashes, the accepted fence and result-name marker,
+   the publication marker, successful publication checks and exact review on pinned
+   main. It recomputes the original proposal and validates legal equivalence evidence.
+   A successful response retains the content-addressed `repair-receipt.json` and
+   its publication binding in the write-once response store. A staged-only review,
+   manually added result, legacy submission without an explicit accepted fence,
+   or changed evidence cannot authorize a receipt. Repeating verification after
+   unchanged inputs produces the same repair ID; count unique IDs, not requests.
+
+The remote workflow publishes no main-tree repair sidecar and never modifies a
+historical assessment, promotes retrieval, closes findings or grants assessment reuse.
+Fresh legal review and temporal safeguards still apply.
