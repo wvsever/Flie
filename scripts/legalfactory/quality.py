@@ -253,6 +253,9 @@ def interval_projection(compiled, applicable, evaluated):
     if any(x[2].get("condition") or x[2]["legalForce"] in ("UNKNOWN", "SUSPENDED")
            or x[2]["application"] == "UNKNOWN" for x in intersecting):
         reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+    if any(x[2]["application"] == "APPLICABLE" and x[2]["legalForce"] != "IN_FORCE"
+           for x in intersecting):
+        reasons.add("TEMPORAL_SOURCE_CONFLICT")
     selected = None
     if len(active) == 1 and not reasons:
         x = active[0]
@@ -403,11 +406,26 @@ def lifecycle_coverage(assessments, as_of, required, conflicts=()):
         current = [a for a in history if a["resultReference"] not in ambiguous and assessment_current(a, as_of)]
         dimensions = {d for a in current for d in a.get("assessedDimensions", [])}
         missing = sorted(set(required) - dimensions)
+        result_coverage = {}
+        for ref in sorted({a["resultReference"] for a in current}):
+            linked = [a for a in current if a["resultReference"] == ref]
+            assessed = {d for a in linked for d in a.get("assessedDimensions", [])}
+            # Unknown or missing evidence in any same-result sidecar cannot be
+            # hidden by another sidecar. Older reports without these fields
+            # conservatively provide no qualified dimension coverage.
+            qualified = {d for a in linked for d in a.get("qualifiedDimensions", [])}
+            unqualified = {d for a in linked for d in a.get("assessedDimensions", [])
+                           if d not in a.get("qualifiedDimensions", [])}
+            result_coverage[ref] = {
+                "assessedDimensions": sorted(assessed),
+                "qualifiedDimensions": sorted(qualified - unqualified),
+            }
         out["stages"][stage] = {
             "historicalAssessmentIds": sorted({a["id"] for a in history}),
             "currentAssessmentIds": sorted({a["id"] for a in current}),
             "currentResultReferences": sorted({a["resultReference"] for a in current}),
             "missingDimensions": missing,
+            "currentResultDimensionCoverage": result_coverage,
             "currentFullyAccounted": bool(current) and not missing and not conflicts,
         }
     return out
@@ -419,6 +437,31 @@ def lifecycle_summary(rows):
         "currentPropositions": sum(bool(r["reviewLifecycle"]["stages"][stage]["currentAssessmentIds"]) for r in rows),
         "currentFullyAccounted": sum(r["reviewLifecycle"]["stages"][stage]["currentFullyAccounted"] for r in rows),
     } for stage in LIFECYCLE_STAGES}
+
+
+def qualified_dimensions(assessment):
+    """Known explicit values with no declared dimension-specific evidence gaps.
+
+    This is accounting, not an independent legal conclusion or readiness gate.
+    """
+    dimensions = {**assessment["dimensions"],
+                  **{"productRelevance/" + d: v for d, v in assessment["productRelevance"].items()}}
+    return sorted(k for k, v in dimensions.items()
+                  if v["value"] not in ("UNKNOWN", "UNVERIFIED", "MISSING", "DISPUTED")
+                  and v["evidenceRefs"] and not v["missingSources"])
+
+
+def lifecycle_markdown(summary):
+    lines = ["", "## Explicit review lifecycle (not legal acceptance)", "",
+             "| Stage | Historical propositions | Current propositions | Fully accounted current dimensions |",
+             "|---|---:|---:|---:|"]
+    for stage, counts in sorted(summary.get("reviewLifecycle", {}).items()):
+        lines.append(f"| {stage} | {counts['historicalPropositions']} | "
+                     f"{counts['currentPropositions']} | {counts['currentFullyAccounted']} |")
+    lines += ["", f"Propositions with untagged historical assessments: {summary.get('legacyAssessmentPropositions', 0)}.",
+              f"Propositions with conflicting stage tags: {summary.get('ambiguousLifecyclePropositions', 0)}.",
+              "Explicit UNKNOWN values count as accounted, not as qualified or legally verified."]
+    return lines
 
 
 def validate_assessment(a, schema, domains, raw, digests, registry, indexed_results, policies, passages,
@@ -998,6 +1041,7 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
                                     "lifecycleStage":e["assessment"].get("lifecycleStage"),
                                     "assessedDimensions":sorted([*e["assessment"]["dimensions"],
                                         *("productRelevance/" + d for d in e["assessment"]["productRelevance"])]),
+                                    "qualifiedDimensions":qualified_dimensions(e["assessment"]),
                                     "sourceDigests":e["assessment"]["sourceDigests"],
                                     "dependencyDigests":e["assessment"]["dependencyDigests"],
                                     "policyVersion":e["assessment"]["policyVersion"],
@@ -1048,6 +1092,8 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
                "productRelevance":{d:dict(collections.Counter(r["productRelevance"][d] for r in rows)) for d in domains},
                "reviewStatus":dict(collections.Counter(r["reviewStatus"] for r in rows))}
     summary["reviewLifecycle"] = lifecycle_summary(rows)
+    summary["reviewLifecycleByPriority"] = {p: lifecycle_summary([r for r in rows if r["priority"] == p])
+                                            for p in sorted({r["priority"] for r in rows})}
     summary["legacyAssessmentPropositions"] = sum(bool(r["reviewLifecycle"]["legacyAssessmentIds"]) for r in rows)
     summary["ambiguousLifecyclePropositions"] = sum(bool(r["reviewLifecycle"]["ambiguousResultReferences"]) for r in rows)
     summary.update(assessment_work)
@@ -1074,6 +1120,11 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
     summary["historicalSourceBlockerObservationCounts"] = source_blockers.counts(rows, "historicalSourceBlockerObservations")
     summary["propositionsWithHistoricalSourceBlockerObservations"] = sum(
         bool(r["historicalSourceBlockerObservations"]) for r in rows)
+    temporal_recovery = temporal_attestation.recovery_backlog(rows, as_of)
+    summary["persistentTemporalAssessments"] = temporal_recovery["counts"]["persistentAssessments"]
+    summary["persistentTemporalPropositions"] = temporal_recovery["counts"]["persistentPropositions"]
+    summary["temporalOnlyRecoveryPropositions"] = temporal_recovery["counts"]["temporalOnlyPropositions"]
+    summary["temporalOnlyRecoveryAssessments"] = temporal_recovery["counts"]["temporalOnlyAssessments"]
     return {"schemaVersion":VERSION, "sourceBlockerSchemaVersion":source_blockers.VERSION, "geographicalScope":"BE", "domains":domains,
             "baseCommit":queue.base_commit(root), "asOf":as_of, "policyVersion":policy.current(policies)["policyVersion"],
             "ledgerProvided":ledger is not None, "ledgerAt":ledger_at, "ledgerDigest":queue.sha(ledger) if ledger is not None else None,
@@ -1082,6 +1133,7 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
             "evidenceValidationPerformed":evidence_cache is not None,
             "summary":summary, "invalidAssessments":invalid, "invalidResults":errors, "records":rows,
             "temporalAttestations":temporal_report,
+            "temporalRecovery":temporal_recovery,
             "adversarialDiscovery":targeted}
 
 
@@ -1092,10 +1144,15 @@ def markdown(report):
     for k,v in s.items():
         if isinstance(v,int):
             lines.append(f"- {k}: {v}")
+    lines += lifecycle_markdown(s)
     lines += ["", "Temporal attestations are diagnostic until fenced publication is implemented.",
               "", "| Temporal attestation blocker | Count |", "|---|---:|"]
     for reason, count in sorted(s.get("temporalAttestationBlockerCounts", {}).items()):
         lines.append(f"| {reason} | {count} |")
+    lines += ["", "Temporal-only recovery is diagnostic discovery, not a claim or a validity extension.",
+              "", "| Priority | Distinct temporal-only recovery propositions |", "|---|---:|"]
+    for priority, count in report.get("temporalRecovery", {}).get("propositionsByPriority", {}).items():
+        lines.append(f"| {priority} | {count} |")
     lines += ["", "| Assessment invalidation reason | Count |", "|---|---:|"]
     for reason, count in sorted(s["assessmentInvalidationReasons"].items()):
         lines.append(f"| {reason} | {count} |")

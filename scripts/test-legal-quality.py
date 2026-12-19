@@ -183,6 +183,29 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(ambiguous["ambiguousResultReferences"], [current["id"]])
         self.assertFalse(ambiguous["stages"]["REASSESSMENT"]["currentFullyAccounted"])
 
+    def test_lifecycle_dimension_coverage_is_result_bound_and_fails_closed(self):
+        def entry(ident, ref, dimensions, qualified, stale=()):
+            return {"id": ident, "resultReference": ref, "lifecycleStage": "INDEPENDENT_ACCEPTANCE",
+                    "asOf": DATE, "staleReasons": list(stale), "assessedDimensions": dimensions,
+                    "qualifiedDimensions": qualified}
+        records = [entry("one", "first", ["correctness"], ["correctness"]),
+                   entry("two", "second", ["atomicity"], ["atomicity"]),
+                   entry("old", "first", ["atomicity"], ["atomicity"], ["SOURCE_UNKNOWN"])]
+        def coverage(items):
+            return q.lifecycle_coverage(items, DATE, ["correctness", "atomicity"])["stages"]["INDEPENDENT_ACCEPTANCE"]
+        stage = coverage(records)
+        self.assertTrue(stage["currentFullyAccounted"])
+        self.assertEqual(stage["currentResultDimensionCoverage"]["first"]["qualifiedDimensions"], ["correctness"])
+        self.assertEqual(stage["currentResultDimensionCoverage"]["second"]["qualifiedDimensions"], ["atomicity"])
+        records.append(entry("third", "first", ["atomicity"], []))
+        self.assertEqual(coverage(records)["currentResultDimensionCoverage"]["first"]["qualifiedDimensions"], ["correctness"])
+        records.append(entry("fourth", "first", ["atomicity"], ["atomicity"]))
+        self.assertEqual(coverage(records)["currentResultDimensionCoverage"]["first"]["qualifiedDimensions"], ["correctness"])
+        self.assertEqual(coverage(records), coverage(list(reversed(records))))
+        self.assertEqual(q.qualified_dimensions(self.a), ["correctness", "productRelevance/construction"])
+        self.a["dimensions"]["correctness"] = dim("UNVERIFIED", refs=[], missing=["unread source"])
+        self.assertEqual(q.qualified_dimensions(self.a), ["productRelevance/construction"])
+
     def test_scope_independent_of_correctness(self):
         self.assertEqual(self.validate(),[])
         p=self.project(self.a)
@@ -529,6 +552,73 @@ class QualityTests(unittest.TestCase):
         entry = self.temporal_entry("2026-12-14")
         self.assertIn("TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT", entry["staleReasons"])
         self.assertIsNone(entry["temporalValidity"]["evidenceBoundReuseInterval"])
+
+    def test_temporal_recovery_distinguishes_drift_and_preserves_history(self):
+        from legalfactory import temporal_attestation as t
+
+        def assessment(ident, reasons=(), **kwargs):
+            return {"id": ident, "asOf": DATE, "propositionDigest": SHA,
+                    "sourceDigests": {"s": SHA}, "dependencyDigests": {DEP: OTHER},
+                    "resultReference": REF, "staleReasons": list(reasons),
+                    "temporalValidity": {"evaluatedAsOf": "2026-12-14",
+                                         "status": "REASSESS" if reasons else "VALID",
+                                         "reasons": list(reasons)},
+                    **kwargs}
+
+        reason = "TEMPORAL_COVERAGE_UNKNOWN"
+        a = assessment("qa-a", [reason])
+        b = assessment("qa-b", ["TEMPORAL_VERIFICATION_UNKNOWN"])
+        mixed = assessment("qa-c", [reason, "SOURCE_DIGEST_CHANGED_OR_MISSING"])
+        changed = assessment("qa-d", [reason])
+        changed["propositionDigest"] = OTHER
+        missing = assessment("qa-e", [reason])
+        missing["dependencyDigests"] = {DEP: None}
+        current = assessment("qa-f")
+        current["temporalValidity"]["evidenceBoundReuseInterval"] = {"from": DATE, "until": None}
+        future = assessment("qa-g", [reason, "REVIEW_AFTER_PROJECTION_DATE"])
+        old = assessment("qa-h", [reason])
+        old["temporalValidity"]["evaluatedAsOf"] = DATE
+        rows = [{"propositionId": PID, "propositionDigest": SHA, "priority": "P0",
+                 "assessments": [a, b, mixed, changed, missing, current, future, old]}]
+        before = copy.deepcopy(rows)
+        report = t.recovery_backlog(rows, "2026-12-14")
+        self.assertEqual(report["counts"], {
+            "persistentAssessments": 1, "persistentPropositions": 1,
+            "openEndedPersistentAssessments": 1, "temporalOnlyAssessments": 2,
+            "temporalOnlyPropositions": 1, "mixedBlockerAssessments": 3,
+            "otherStaleAssessments": 1, "missingProjectionAssessments": 1})
+        self.assertEqual(report["propositionsByPriority"]["P0"], 1)
+        self.assertEqual([x["assessmentId"] for x in report["candidates"][0]["assessments"]],
+                         ["qa-a", "qa-b"])
+        self.assertEqual(report["sourceGroups"], [{"sourceId": "s", "propositionIds": [PID]}])
+        self.assertFalse(report["semanticApproval"])
+        self.assertEqual(report["claimEligibility"], "NOT_EVALUATED")
+        self.assertEqual(rows, before)
+        self.assertEqual(t.recovery_backlog([{**rows[0], "assessments": list(reversed(rows[0]["assessments"]))}],
+                                           "2026-12-14"), report)
+
+    def test_temporal_recovery_priority_and_overlapping_source_groups(self):
+        from legalfactory import temporal_attestation as t
+        def row(pid, priority, sources):
+            return {"propositionId": pid, "propositionDigest": SHA, "priority": priority,
+                    "assessments": [{"id": "qa-" + pid, "asOf": DATE, "propositionDigest": SHA,
+                                     "resultReference": REF, "sourceDigests": sources,
+                                     "staleReasons": ["TEMPORAL_VERIFICATION_UNKNOWN"],
+                                     "temporalValidity": {"evaluatedAsOf": "2026-12-14", "status": "REASSESS",
+                                                          "reasons": ["TEMPORAL_VERIFICATION_UNKNOWN"]}}]}
+        rows = [row(PID, "P3", {"s": SHA}), row(DEP, "P1", {"s": SHA, "t": OTHER})]
+        report = t.recovery_backlog(rows, "2026-12-14")
+        self.assertEqual([x["propositionId"] for x in report["candidates"]], [DEP, PID])
+        self.assertEqual(report["counts"]["temporalOnlyPropositions"], 2)
+        self.assertEqual(report["sourceGroups"], [
+            {"sourceId": "s", "propositionIds": sorted([DEP, PID])},
+            {"sourceId": "t", "propositionIds": [DEP]}])
+
+    def test_epoch_rejects_application_without_force(self):
+        self.set_known_interval()
+        for force in ("FUTURE", "REPEALED", "EXPIRED", "ANNULLED", "SUSPENDED", "UNKNOWN"):
+            self.set_epochs(PID, self.epoch("2026-01-01", None, force=force, application="APPLICABLE"))
+            self.assertIn("TEMPORAL_SOURCE_CONFLICT", self.temporal_entry("2026-12-14")["staleReasons"])
 
     def test_explicit_transition_period_and_expiry(self):
         self.set_known_interval()
