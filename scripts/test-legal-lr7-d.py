@@ -919,6 +919,8 @@ class EffectiveThroughputTests(unittest.TestCase):
         def projected(pid, assessments, **kw):
             return {"propositionId": pid, "propositionDigest": digest, "assessments": assessments,
                     "dimensions": dims.copy(), "conflicts": [], "evidenceValidation": "PASS",
+                    "priority": "P1",
+                    "assessmentReferences": {k: [a["id"] for a in assessments] for k in dims},
                     "graphValidation": "PASS", "existingFactoryReady": True, **kw}
         rows = [projected("a", [assessment("a1", "2026-12-18"), assessment("a2", "2026-12-19")]),
                 projected("b", [assessment("b1", "2026-12-18", ["SOURCE_CHANGED"])]),
@@ -993,6 +995,56 @@ class EffectiveThroughputTests(unittest.TestCase):
         args = self.fixture()
         args[0]["evidenceValidationPerformed"] = False
         with self.assertRaisesRegex(ValueError, "evidence-validated"):
+            self.et.build(*args)
+
+
+
+    def test_durable_correctness_requires_cross_date_support_for_every_dimension(self):
+        args = self.fixture()
+        args[0]["records"][0]["assessmentReferences"]["legalForce"] = ["a2"]
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["uniqueCrossDateValidAssessedPropositions"], 1)
+        self.assertEqual(s["uniqueCrossDateValidVerifiedCorrectPropositions"], 0)
+        self.assertEqual(s["uniqueVerifiedCorrectPropositions"], 1)
+        self.assertEqual(s["uniqueCompleteCoreAssessedPropositions"], 2)
+
+    def test_latency_uses_first_qualifying_assessment_after_rejection(self):
+        args = self.fixture()
+        args[4]["a"][0]["completedAt"] = "2026-12-18T12:00:00+00:00"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["sameDigestRejectionToCurrentAssessmentLatency"]["p50Hours"], 21)
+
+    def test_comparison_separates_publication_churn_and_revision_change(self):
+        import copy
+        previous = self.et.build(*self.fixture())
+        current = copy.deepcopy(previous)
+        current["anchor"] = "2026-12-20T10:00:00+00:00"
+        current["asOf"] = "2026-12-20"
+        current["baseCommit"] = "b" * 40
+        a, b, c = current["propositionStates"]
+        a["assessmentFiles"] += 1
+        b["assessed"] = True
+        b["assessmentFiles"] += 1
+        b["currentAssessmentFiles"] = b["currentResultBindings"] = 1
+        c["propositionDigest"] = "f" * 64
+        c["verifiedCorrect"] = True
+        comparison = self.et.compare(previous, current)
+        self.assertEqual(comparison["sameDigestOutcomeTransitions"]["assessed"]["gained"], ["b"])
+        self.assertEqual(comparison["sameDigestOutcomeTransitions"]["verifiedCorrect"]["net"], 0)
+        self.assertEqual(comparison["sameDigestAdditionalPublicationWithoutOutcomeChange"], ["a"])
+        self.assertEqual(comparison["revisedPropositions"], ["c"])
+        self.assertEqual(comparison["changedDigestOutcomesAfter"]["verifiedCorrect"], 1)
+        self.assertEqual(comparison["elapsedHours"], 24)
+        with self.assertRaisesRegex(ValueError, "chronological"):
+            self.et.compare(current, previous)
+        current["policyVersion"] = "new"
+        with self.assertRaisesRegex(ValueError, "same review policy"):
+            self.et.compare(previous, current)
+
+    def test_reconciliation_digest_cannot_be_hidden_by_acceptance_row(self):
+        args = self.fixture()
+        args[1]["records"][0]["propositionDigest"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
             self.et.build(*args)
 
 
