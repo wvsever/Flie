@@ -2523,6 +2523,7 @@ def op_quality_report(ex, request, given):
     report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None)
     files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
              "quality-baseline.md": quality.markdown(report).encode()}
+    files.update(quality.history_report_files(report))
     return {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
             "invalidAssessments": len(report["invalidAssessments"]), "baseCommit": report["baseCommit"],
             "evidenceValidationPerformed": report["evidenceValidationPerformed"]}, files
