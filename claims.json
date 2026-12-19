@@ -43505,8 +43505,14 @@
    "attempt": 1,
    "baseCommit": "5f0815f21292f06edaf5e9ee7a62607b5d68a193",
    "claimedAt": "2026-12-19T19:26:30Z",
-   "completion": null,
-   "expiresAt": "2026-12-19T20:26:30Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-873c04e0-309e-46eb-b0a1-36c541135238",
+     "lk-ca1577ba-0308-4d5c-8674-02d506ae263e"
+    ]
+   },
+   "expiresAt": null,
    "fence": 554,
    "heartbeatAt": "2026-12-19T19:26:30Z",
    "history": [
@@ -43519,6 +43525,36 @@
      "requestDigest": "2b06645d6dd99c8fdd002710640ed18b327ddb8e9824d4ea2242190423011d0f",
      "requestId": "fr-42e35d4e-9fd9-47c6-8adc-4f7612190005",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "chatgpt-evidence-repair-20261219-b",
+     "at": "2026-12-19T19:32:35Z",
+     "baseCommit": "5f0815f21292f06edaf5e9ee7a62607b5d68a193",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "66b43f252de91199b3d55b91f5f1c974b9e4caf7cdc803bff3b6ecc6bfb309ae",
+     "requestId": "fr-42e35d4e-9fd9-47c6-8adc-4f7612190008",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "chatgpt-evidence-repair-20261219-b",
+     "at": "2026-12-19T19:32:35Z",
+     "baseCommit": "5f0815f21292f06edaf5e9ee7a62607b5d68a193",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "66b43f252de91199b3d55b91f5f1c974b9e4caf7cdc803bff3b6ecc6bfb309ae",
+     "requestId": "fr-42e35d4e-9fd9-47c6-8adc-4f7612190008",
+     "to": "READY"
+    },
+    {
+     "actor": "chatgpt-evidence-repair-20261219-b",
+     "at": "2026-12-19T19:32:35Z",
+     "baseCommit": "5f0815f21292f06edaf5e9ee7a62607b5d68a193",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "66b43f252de91199b3d55b91f5f1c974b9e4caf7cdc803bff3b6ecc6bfb309ae",
+     "requestId": "fr-42e35d4e-9fd9-47c6-8adc-4f7612190008",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -43534,7 +43570,7 @@
    "packageId": "lp-3b099d3bcf206f799f30d62f",
    "role": "REVIEWER",
    "session": "chatgpt-evidence-repair-20261219-b",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 3600
   }
  ],
@@ -43547,5 +43583,5 @@
  },
  "fence": 554,
  "ledgerVersion": "1.0.0",
- "revision": 791
+ "revision": 792
 }
