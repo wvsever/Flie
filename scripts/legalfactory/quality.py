@@ -193,6 +193,22 @@ TEMPORAL_KEYS = ("entryIntoForce", "applicationFrom", "applicationUntil", "repea
 INTERVAL_AUTHORITIES = {"LEGISLATION", "CAO", "CASE_LAW"}
 
 
+def exact_temporal_evidence(e, registry, snapshot_passages):
+    """Match immutable indexed evidence; source metadata alone is not legal coverage."""
+    source = (registry or {}).get(e.get("sourceId"), {})
+    row = (snapshot_passages or {}).get(e.get("passageId")) or {}
+    digest = e.get("sourceSha256")
+    return (isinstance(e.get("versionId"), str)
+            and row.get("versionId") == e["versionId"]
+            and bool(e.get("passageId")) and row.get("id") == e["passageId"]
+            and row.get("source") == e.get("sourceId")
+            and isinstance(digest, str) and bool(protocol.SHA.fullmatch(digest))
+            and row.get("sourceSha256") == digest == source.get("sha256")
+            and row.get("authority") == source.get("authority")
+            and source.get("authority") in INTERVAL_AUTHORITIES
+            and row.get("status") == source.get("status") == "VERIFIED")
+
+
 def compile_intervals(record, registry, snapshot_passages=None):
     evidence = {e["id"]: e for e in record.get("evidence", [])}
     compiled = []
@@ -204,24 +220,8 @@ def compile_intervals(record, registry, snapshot_passages=None):
         supported = bool(refs) and start < end
         for ref in refs:
             e = evidence.get(ref, {})
-            source = (registry or {}).get(e.get("sourceId"), {})
-            # Both versioned and unversioned texts must bind the exact indexed
-            # passage; a nonempty publisher version ID alone proves nothing.
-            # Snapshot identity is NOT a legal effective date.
-            row = (snapshot_passages or {}).get(e.get("passageId")) or {}
-            indexed_bound = (
-                isinstance(e.get("versionId"), str)
-                and row.get("versionId") == e["versionId"]
-                and bool(e.get("passageId")) and row.get("id") == e["passageId"]
-                and row.get("source") == e.get("sourceId")
-                and row.get("sourceSha256") == e.get("sourceSha256")
-                and row.get("authority") == source.get("authority")
-                and row.get("status") == "VERIFIED"
-                and bool(protocol.SHA.fullmatch(e.get("sourceSha256") or ""))
-            )
-            if (not indexed_bound or e.get("sourceSha256") != source.get("sha256")
-                    or source.get("authority") not in INTERVAL_AUTHORITIES
-                    or source.get("status") != "VERIFIED"):
+            indexed_bound = exact_temporal_evidence(e, registry, snapshot_passages)
+            if not indexed_bound:
                 supported = False
             binding = {k: e.get(k) for k in ("id", "sourceId", "sourceSha256", "passageId", "versionId")}
             if indexed_bound:
@@ -277,30 +277,43 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
     reasons, boundaries, verified, intervals = set(), [], {}, {}
     bound_records = {assessment["propositionId"], *assessment["dependencyDigests"]}
     future_boundaries = set()
+    record_blockers = {}
     if evaluated < applicable:
         reasons.add("AFTER_PROJECTION_DATE")
     if evaluated < completed:
         reasons.add("REVIEW_AFTER_PROJECTION_DATE")
     for pid in sorted(bound_records):
+        record_reasons, gaps = set(), set()
         record = raw.get(pid, {})
         lv = record.get("legalValidity") or {}
         verification = lv.get("verifiedOn")
         verified[pid] = verification
-        evidence = {e["id"] for e in record.get("evidence", [])}
+        evidence = {e["id"]: e for e in record.get("evidence", [])}
         known = {}
+        exact_required = evaluated > applicable or "intervals" in lv
         for key in TEMPORAL_KEYS:
             field = lv.get(key) or {}
             refs = set(field.get("evidenceIds", []))
-            if field.get("status") == "KNOWN" and refs and refs <= evidence:
+            if field.get("status") == "KNOWN" and refs and refs <= evidence.keys():
+                if exact_required and not all(exact_temporal_evidence(evidence[ref], registry, snapshot_passages)
+                                              for ref in refs):
+                    record_reasons.add("TEMPORAL_EVIDENCE_UNVERIFIED")
+                    gaps.add(key + ":indexedEvidence")
                 when = day(field["value"])
                 known[key] = when
                 boundaries.append({"propositionId": pid, "kind": key, "date": when.isoformat()})
                 if when > applicable:
                     future_boundaries.add(when)
                 if applicable < when <= evaluated:
-                    reasons.add("LEGAL_TRANSITION_CROSSED")
-            elif field.get("status") == "KNOWN" and (evaluated > applicable or "intervals" in lv):
-                reasons.add("TEMPORAL_EVIDENCE_UNVERIFIED")
+                    record_reasons.add("LEGAL_TRANSITION_CROSSED")
+            elif field.get("status") == "KNOWN" and exact_required:
+                record_reasons.add("TEMPORAL_EVIDENCE_UNVERIFIED")
+                gaps.add(key + ":evidenceIds")
+            elif field.get("status") == "OPEN_ENDED" and refs and exact_required:
+                if not refs <= evidence.keys() or not all(
+                        exact_temporal_evidence(evidence[ref], registry, snapshot_passages) for ref in refs):
+                    record_reasons.add("TEMPORAL_EVIDENCE_UNVERIFIED")
+                    gaps.add(key + ":indexedEvidence")
         if "intervals" in lv:
             if interval_cache is not None:
                 if pid not in interval_cache:
@@ -309,7 +322,9 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
             else:
                 compiled = compile_intervals(record, registry, snapshot_passages)
             selected, interval_reasons = interval_projection(compiled, applicable, evaluated)
-            reasons.update(interval_reasons)
+            record_reasons.update(interval_reasons)
+            if interval_reasons:
+                gaps.add("intervals")
             intervals[pid] = selected
             for start, end, interval, supported, _ in compiled:
                 # A future competing epoch must terminate the reuse window
@@ -323,40 +338,57 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
                     if interval["until"] is not None:
                         boundaries.append({"propositionId": pid, "kind": "INTERVAL_END", "date": end.isoformat()})
             if not verification or day(verification) > completed:
-                reasons.add("TEMPORAL_VERIFICATION_UNKNOWN")
+                record_reasons.add("TEMPORAL_VERIFICATION_UNKNOWN")
+                gaps.add("verifiedOn")
             if selected:
                 force = selected["legalForce"]
                 if (force == "IN_FORCE" and
                         (("entryIntoForce" in known and evaluated < known["entryIntoForce"]) or
                          ("repeal" in known and evaluated >= known["repeal"]))):
-                    reasons.add("TEMPORAL_SOURCE_CONFLICT")
+                    record_reasons.add("TEMPORAL_SOURCE_CONFLICT")
                 if selected["application"] == "APPLICABLE" and (
                         ("applicationFrom" in known and evaluated < known["applicationFrom"]) or
                         ("applicationUntil" in known and evaluated >= known["applicationUntil"])):
-                    reasons.add("TEMPORAL_SOURCE_CONFLICT")
+                    record_reasons.add("TEMPORAL_SOURCE_CONFLICT")
                 if pid == assessment["propositionId"]:
                     asserted = assessment.get("dimensions", {}).get("legalForce", {}).get("value")
                     if asserted not in (None, "UNKNOWN", force):
-                        reasons.add("TEMPORAL_SOURCE_CONFLICT")
+                        record_reasons.add("TEMPORAL_SOURCE_CONFLICT")
             if lv.get("transitional"):
-                reasons.add("TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT")
+                record_reasons.add("TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT")
+                gaps.add("transitional")
+            if record_reasons:
+                record_blockers[pid] = {"reasons": sorted(record_reasons), "fields": sorted(gaps)}
+            reasons.update(record_reasons)
             continue
         if evaluated <= applicable:
+            reasons.update(record_reasons)
+            if record_reasons:
+                record_blockers[pid] = {"reasons": sorted(record_reasons), "fields": sorted(gaps)}
             continue
         if not verification or day(verification) > completed:
-            reasons.add("TEMPORAL_VERIFICATION_UNKNOWN")
+            record_reasons.add("TEMPORAL_VERIFICATION_UNKNOWN")
+            gaps.add("verifiedOn")
         # A known application start and explicit end/repeal coverage are
         # required; an omitted date is not equivalent to OPEN_ENDED.
         if not ("applicationFrom" in known or "entryIntoForce" in known):
-            reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+            record_reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+            gaps.add("applicationFromOrEntryIntoForce")
         for key in ("applicationUntil", "repeal"):
             if key not in known and (lv.get(key) or {}).get("status") != "OPEN_ENDED":
-                reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
-        if any((lv.get(key) or {}).get("status") == "UNKNOWN" for key in TEMPORAL_KEYS):
-            reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+                record_reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+                gaps.add(key)
+        for key in TEMPORAL_KEYS:
+            if (lv.get(key) or {}).get("status") == "UNKNOWN":
+                record_reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+                gaps.add(key)
         # Transitional clauses are structured text, not machine-verified dates.
         if lv.get("transitional"):
-            reasons.add("TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT")
+            record_reasons.add("TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT")
+            gaps.add("transitional")
+        if record_reasons:
+            record_blockers[pid] = {"reasons": sorted(record_reasons), "fields": sorted(gaps)}
+        reasons.update(record_reasons)
     # The window is a derived projection of persistent, independently
     # reviewed proposition epochs, not a new attestation or a cache key.
     # No window is advertised for legacy, incomplete or disputed coverage.
@@ -372,6 +404,7 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
             "sourceVerificationDate": None,
             "legalValidityVerifiedOnByProposition": verified,
             "verifiedIntervalsByProposition": intervals,
+            "temporalBlockersByProposition": record_blockers,
             "evaluatedAsOf": as_of,
             "status": "REASSESS" if reasons else "VALID",
             "reasons": sorted(reasons),
@@ -387,6 +420,21 @@ def assessment_current(entry, as_of):
     if temporal is not None:
         return temporal["status"] == "VALID" and temporal["evaluatedAsOf"] == as_of
     return a["asOf"] == as_of
+
+
+def bound_record_blocker_counts(entries):
+    """Count unique blocked bound records, not repeated assessment publications."""
+    reasons, fields, records = set(), set(), set()
+    for entry in entries:
+        for pid, blocker in entry["temporalValidity"]["temporalBlockersByProposition"].items():
+            records.add(pid)
+            reasons.update((pid, reason) for reason in blocker["reasons"])
+            fields.update((pid, field) for field in blocker["fields"])
+    return {"temporalBlockedBoundRecords": len(records),
+            "temporalBoundRecordReasonCounts": dict(sorted(collections.Counter(
+                reason for _, reason in reasons).items())),
+            "temporalBoundRecordFieldCounts": dict(sorted(collections.Counter(
+                field for _, field in fields).items()))}
 
 
 LIFECYCLE_STAGES = ("CLASSIFICATION", "REASSESSMENT", "INDEPENDENT_ACCEPTANCE")
@@ -406,11 +454,26 @@ def lifecycle_coverage(assessments, as_of, required, conflicts=()):
         current = [a for a in history if a["resultReference"] not in ambiguous and assessment_current(a, as_of)]
         dimensions = {d for a in current for d in a.get("assessedDimensions", [])}
         missing = sorted(set(required) - dimensions)
+        result_coverage = {}
+        for ref in sorted({a["resultReference"] for a in current}):
+            linked = [a for a in current if a["resultReference"] == ref]
+            assessed = {d for a in linked for d in a.get("assessedDimensions", [])}
+            # Unknown or missing evidence in any same-result sidecar cannot be
+            # hidden by another sidecar. Older reports without these fields
+            # conservatively provide no qualified dimension coverage.
+            qualified = {d for a in linked for d in a.get("qualifiedDimensions", [])}
+            unqualified = {d for a in linked for d in a.get("assessedDimensions", [])
+                           if d not in a.get("qualifiedDimensions", [])}
+            result_coverage[ref] = {
+                "assessedDimensions": sorted(assessed),
+                "qualifiedDimensions": sorted(qualified - unqualified),
+            }
         out["stages"][stage] = {
             "historicalAssessmentIds": sorted({a["id"] for a in history}),
             "currentAssessmentIds": sorted({a["id"] for a in current}),
             "currentResultReferences": sorted({a["resultReference"] for a in current}),
             "missingDimensions": missing,
+            "currentResultDimensionCoverage": result_coverage,
             "currentFullyAccounted": bool(current) and not missing and not conflicts,
         }
     return out
@@ -422,6 +485,31 @@ def lifecycle_summary(rows):
         "currentPropositions": sum(bool(r["reviewLifecycle"]["stages"][stage]["currentAssessmentIds"]) for r in rows),
         "currentFullyAccounted": sum(r["reviewLifecycle"]["stages"][stage]["currentFullyAccounted"] for r in rows),
     } for stage in LIFECYCLE_STAGES}
+
+
+def qualified_dimensions(assessment):
+    """Known explicit values with no declared dimension-specific evidence gaps.
+
+    This is accounting, not an independent legal conclusion or readiness gate.
+    """
+    dimensions = {**assessment["dimensions"],
+                  **{"productRelevance/" + d: v for d, v in assessment["productRelevance"].items()}}
+    return sorted(k for k, v in dimensions.items()
+                  if v["value"] not in ("UNKNOWN", "UNVERIFIED", "MISSING", "DISPUTED")
+                  and v["evidenceRefs"] and not v["missingSources"])
+
+
+def lifecycle_markdown(summary):
+    lines = ["", "## Explicit review lifecycle (not legal acceptance)", "",
+             "| Stage | Historical propositions | Current propositions | Fully accounted current dimensions |",
+             "|---|---:|---:|---:|"]
+    for stage, counts in sorted(summary.get("reviewLifecycle", {}).items()):
+        lines.append(f"| {stage} | {counts['historicalPropositions']} | "
+                     f"{counts['currentPropositions']} | {counts['currentFullyAccounted']} |")
+    lines += ["", f"Propositions with untagged historical assessments: {summary.get('legacyAssessmentPropositions', 0)}.",
+              f"Propositions with conflicting stage tags: {summary.get('ambiguousLifecyclePropositions', 0)}.",
+              "Explicit UNKNOWN values count as accounted, not as qualified or legally verified."]
+    return lines
 
 
 def validate_assessment(a, schema, domains, raw, digests, registry, indexed_results, policies, passages,
@@ -914,8 +1002,10 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
                                     snapshot_passages[binding["passageId"]] = None
     if paths:
         for p in raw.values():
-            refs = {ref for epoch in (p.get("legalValidity") or {}).get("intervals", [])
-                    for ref in epoch["evidenceIds"]}
+            validity = p.get("legalValidity") or {}
+            refs = {ref for epoch in validity.get("intervals", []) for ref in epoch["evidenceIds"]}
+            refs.update(ref for key in TEMPORAL_KEYS
+                        for ref in (validity.get(key) or {}).get("evidenceIds", []))
             for e in p.get("evidence", []):
                 if e["id"] in refs and e.get("passageId"):
                     snapshot_passages[e["passageId"]] = None
@@ -1001,6 +1091,7 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
                                     "lifecycleStage":e["assessment"].get("lifecycleStage"),
                                     "assessedDimensions":sorted([*e["assessment"]["dimensions"],
                                         *("productRelevance/" + d for d in e["assessment"]["productRelevance"])]),
+                                    "qualifiedDimensions":qualified_dimensions(e["assessment"]),
                                     "sourceDigests":e["assessment"]["sourceDigests"],
                                     "dependencyDigests":e["assessment"]["dependencyDigests"],
                                     "policyVersion":e["assessment"]["policyVersion"],
@@ -1051,9 +1142,12 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None, assessm
                "productRelevance":{d:dict(collections.Counter(r["productRelevance"][d] for r in rows)) for d in domains},
                "reviewStatus":dict(collections.Counter(r["reviewStatus"] for r in rows))}
     summary["reviewLifecycle"] = lifecycle_summary(rows)
+    summary["reviewLifecycleByPriority"] = {p: lifecycle_summary([r for r in rows if r["priority"] == p])
+                                            for p in sorted({r["priority"] for r in rows})}
     summary["legacyAssessmentPropositions"] = sum(bool(r["reviewLifecycle"]["legacyAssessmentIds"]) for r in rows)
     summary["ambiguousLifecyclePropositions"] = sum(bool(r["reviewLifecycle"]["ambiguousResultReferences"]) for r in rows)
     summary.update(assessment_work)
+    summary.update(bound_record_blocker_counts(e for entries in by_pid.values() for e in entries))
     summary["publishedTemporalAttestations"] = len(temporal_report["entries"]) + len(temporal_report["invalid"])
     summary["structurallyValidTemporalAttestations"] = len(temporal_report["entries"])
     summary["invalidTemporalAttestations"] = len(temporal_report["invalid"])
@@ -1101,6 +1195,7 @@ def markdown(report):
     for k,v in s.items():
         if isinstance(v,int):
             lines.append(f"- {k}: {v}")
+    lines += lifecycle_markdown(s)
     lines += ["", "Temporal attestations are diagnostic until fenced publication is implemented.",
               "", "| Temporal attestation blocker | Count |", "|---|---:|"]
     for reason, count in sorted(s.get("temporalAttestationBlockerCounts", {}).items()):
@@ -1112,6 +1207,9 @@ def markdown(report):
     lines += ["", "| Assessment invalidation reason | Count |", "|---|---:|"]
     for reason, count in sorted(s["assessmentInvalidationReasons"].items()):
         lines.append(f"| {reason} | {count} |")
+    lines += ["", "| Temporal blocker field | Distinct bound records |", "|---|---:|"]
+    for field, count in sorted(s.get("temporalBoundRecordFieldCounts", {}).items()):
+        lines.append(f"| {field} | {count} |")
     lines += ["", "Historical source-blocker observations are leads for independent reassessment, not current blockers or remediation authorization.",
               "", "| Historical source-blocker observation | Count |", "|---|---:|"]
     for code, count in sorted(s.get("historicalSourceBlockerObservationCounts", {}).items()):

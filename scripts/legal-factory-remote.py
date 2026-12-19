@@ -354,25 +354,47 @@ def cmd_process(args):
     commit = args.commit or tip
     ex = executor(args)
     started = time.monotonic()
-    count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+    waiting = {}
+    count = process_branch(ex, args.branch, commit, main_ref, args.lane, waiting_responses=waiting)
     passes, responses = 1, count
+    readiness_rechecks = readiness_continuations = 0
     for _ in range(1, args.drain_passes):
-        if not count or time.monotonic() - started >= 120:
+        if time.monotonic() - started >= 120:
             break
+        ready = False
+        if not count:
+            # No local progress: only a newly durable dependency can justify
+            # another pass. Never poll an idle branch or retry a refusal.
+            if not waiting:
+                break
+            readiness_rechecks += 1
+            ready = bool(newly_ready_dependencies(ex, waiting))
+            if not ready:
+                break
         # The checked-out corpus stays immutable. Stop before admitting any
         # new request on a superseded main; later workflows recover it.
         if git("rev-parse", "HEAD").strip() != git("rev-parse", fetch_main(args)).strip():
             break
         tip = fetch_request_tip(args, args.branch)
-        if tip is None or tip == commit:
+        if tip is None:
             break
+        if tip == commit:
+            if not ready and waiting:
+                readiness_rechecks += 1
+                ready = bool(newly_ready_dependencies(ex, waiting))
+            if not ready:
+                break
+            readiness_continuations += 1
         commit = tip
         ex.store.refresh()
-        count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+        waiting = {}
+        count = process_branch(ex, args.branch, commit, main_ref, args.lane, waiting_responses=waiting)
         passes += 1
         responses += count
     if args.drain_passes > 1:
         step_summary("Read-only branch drain", {"passes": passes, "responsesWritten": responses,
+                                                "dependencyReadinessRechecks": readiness_rechecks,
+                                                "dependencyReadyContinuations": readiness_continuations,
                                                 "seconds": round(time.monotonic() - started, 2)})
     return 0
 
