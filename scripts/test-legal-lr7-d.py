@@ -1096,5 +1096,56 @@ class EffectiveThroughputTests(unittest.TestCase):
             self.et.build(*args)
 
 
+
+    def test_temporal_evidence_candidates_count_unique_propositions_and_not_files(self):
+        import copy
+        args = self.fixture()
+        row = args[0]["records"][1]
+        a = row["assessments"][0]
+        reasons = ["TEMPORAL_COVERAGE_UNKNOWN", "TEMPORAL_VERIFICATION_UNKNOWN"]
+        a["staleReasons"] = reasons.copy()
+        a["temporalValidity"].update(status="REASSESS", reasons=reasons.copy())
+        b = copy.deepcopy(a)
+        b["id"] = "b2"
+        row["assessments"].append(b)
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]["coverageBlockers"]
+        self.assertEqual(s["temporalEvidenceOnlyCandidatePropositions"], 1)
+        self.assertEqual(s["temporalEvidenceOnlySidecars"], 2)
+        self.assertEqual(s["staleAssessmentFilesByReason"]["TEMPORAL_COVERAGE_UNKNOWN"], 2)
+        self.assertEqual(s["distinctPropositionsWithStaleAssessmentByReason"]["TEMPORAL_COVERAGE_UNKNOWN"], 1)
+        self.assertEqual(s["propositionsByPriorityAndState"]["P1"]["TEMPORAL_EVIDENCE_ONLY_CANDIDATE"], 1)
+        self.assertEqual(sum(s["propositionsByState"].values()), 3)
+        # Digest drift and an unverified temporal projection must not be hidden.
+        a["staleReasons"].append("SOURCE_DIGEST_CHANGED_OR_MISSING")
+        b["temporalValidity"]["evaluatedAsOf"] = "2026-12-18"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]["coverageBlockers"]
+        self.assertEqual(s["temporalEvidenceOnlyCandidatePropositions"], 0)
+        self.assertEqual(s["temporalEvidenceOnlySidecars"], 0)
+        self.assertEqual(s["propositionsByState"]["OTHER_OR_UNKNOWN_INVALIDATION"], 1)
+
+    def test_temporal_candidate_requires_validated_structure_and_no_current_assessment(self):
+        args = self.fixture()
+        row = args[0]["records"][1]
+        a = row["assessments"][0]
+        a["staleReasons"] = ["TEMPORAL_COVERAGE_UNKNOWN"]
+        a["temporalValidity"].update(status="REASSESS", reasons=a["staleReasons"].copy())
+        row["graphValidation"] = "FAIL"
+        report = self.et.build(*args)
+        self.assertEqual(report["propositionStates"][1]["coverageBlockerState"], "STRUCTURAL_OR_CONFLICT_BLOCKED")
+        self.assertEqual(report["scopes"]["wholeCorpus"]["coverageBlockers"]["temporalEvidenceOnlyCandidatePropositions"], 0)
+
+    def test_verified_correct_window_uses_completion_of_all_core_support(self):
+        args = self.fixture()
+        args[0]["records"][0]["assessmentReferences"]["legalForce"] = ["a2"]
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["windows"]["24"]["current"]["currentlyVerifiedCorrectPropositionsByCoreSupportCompletion"], 1)
+        self.assertEqual(s["windows"]["24"]["previous"]["currentlyVerifiedCorrectPropositionsByCoreSupportCompletion"], 0)
+        self.assertEqual(s["verifiedCorrectPropositionsWithoutUsableCoreSupportCompletion"], 0)
+        args[4]["a"][2]["completedAt"] = "2026-12-20T00:00:00+00:00"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["verifiedCorrectPropositionsWithoutUsableCoreSupportCompletion"], 1)
+        self.assertEqual(s["windows"]["24"]["current"]["currentlyVerifiedCorrectPropositionsByCoreSupportCompletion"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
