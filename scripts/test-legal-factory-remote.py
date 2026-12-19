@@ -614,6 +614,37 @@ class PublicationCheckpointTest(unittest.TestCase):
         records[remote.response_path(rid)] = json.dumps(receipt).encode()
         self.assertEqual(run()["submissionInventory"]["status"], "PARTIAL")
 
+    def test_preparation_status_recognizes_bound_branch_rejection(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        rid, sha = f"fr-{uuid.uuid4()}", "a" * 64
+        receipt = {"requestId": rid, "requestSha256": sha, "operation": None, "status": "INVALID",
+                   "errors": [{"code": "REQUEST_BRANCH_NOT_CLEAN"}]}
+        self.assertEqual(health.preparation_status(json.dumps(receipt).encode(), rid, sha), "INVALID")
+        self.assertEqual(health.preparation_status(json.dumps(receipt).encode(), rid, "b" * 64),
+                         "RECEIPT_BINDING_MISMATCH")
+        receipt["errors"] = [{"code": "OTHER"}]
+        self.assertEqual(health.preparation_status(json.dumps(receipt).encode(), rid, sha),
+                         "RECEIPT_BINDING_MISMATCH")
+        self.assertEqual(health.preparation_status(b"not json", rid, sha), "RECEIPT_BINDING_MISMATCH")
+        self.assertEqual(health.preparation_status(None, rid, sha), "UNANSWERED")
+
+    def test_staged_input_digest_diagnostic_distinguishes_stale_and_unknown(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        proposal = prop(1)
+        result = {"items": [{"propositionId": pid(1), "inputSha256": DIGEST(proposal),
+                             "digestVersion": protocol.DIGEST_VERSION}]}
+        self.assertEqual(health.input_digest_diagnostic(
+            result, lambda _: json.dumps(proposal).encode(), DIGEST)["state"], "MATCH")
+        self.assertEqual(health.input_digest_diagnostic(
+            result, lambda _: json.dumps(prop(1, "changed")).encode(), DIGEST)["state"], "CHANGED")
+        self.assertEqual(health.input_digest_diagnostic(result, lambda _: None, DIGEST)["state"], "UNVERIFIED")
+
     def test_staged_diagnostic_binds_bytes_and_original_fence_without_authorizing_recovery(self):
         spec = importlib.util.spec_from_file_location(
             "publication_health", HERE / "legal-factory-publication-health.py")
