@@ -1366,6 +1366,9 @@ def group_ci(q, pr, workflow, nonblocking=False):
                              workflow=workflow, status=run["status"], limitMinutes=limit,
                              ageSeconds=int(age.total_seconds()), reason=reason)
             raise _recovery.InfrastructureFailure("COMBINED_CI", reason)
+        capture = getattr(q, "_batch_pending_ci_capture", None)
+        if capture is not None and workflow == "ci.yml" and nonblocking:
+            capture[pr["number"]] = (head, ref, run["id"], run["status"])
         return "busy"
     if state == "failed":
         run = q.latest_run(runs, head, ref)
@@ -1673,6 +1676,48 @@ def pending_sync_poll(q, listed, base):
         return False
 
 
+def pending_ci_poll(q, listed, base):
+    """Bounded negative-only wait for an already prepared, current-base cohort.
+
+    Never authorizes admission or writes. A changed queue, run, base, expired
+    reservation, incomplete listing or uncertain response forces a full scan.
+    Even unchanged pending runs permit at most two skipped scans (under 60s),
+    so changes to other members' reviews/checks cannot hold the queue indefinitely.
+    """
+    hint = getattr(q, "_batch_ci_poll_hint", None)
+    if hint is None:
+        return False
+    q._batch_ci_poll_hint = None
+    expected_base, signature, pending, started, skips = hint
+    try:
+        age = (q.now() - started).total_seconds()
+        if (base != expected_base or skips >= SYNC_POLL_MAX_SKIPS
+                or not 0 <= age < SYNC_POLL_MAX_SECONDS
+                or preparation_queue_signature(q, listed) != signature):
+            return False
+        for head, ref, run_id, status in pending:
+            response = q.api("GET", f"/actions/workflows/ci.yml/runs?head_sha={head}&per_page=100")
+            runs = response["workflow_runs"]
+            if response.get("total_count", len(runs)) > len(runs):
+                return False
+            if q.ci_state(runs, head, ref) != "pending":
+                return False
+            run = q.latest_run(runs, head, ref)
+            if run is None or run["id"] != run_id or run["status"] != status:
+                return False
+            waiting = status in {"queued", "requested", "waiting", "pending"}
+            limit = min(q.CI_QUEUE_WAIT_MINUTES, q.CI_STUCK_MINUTES) if waiting else q.CI_STUCK_MINUTES
+            if q.now() - q.parse_time(run["created_at"]) > q.datetime.timedelta(minutes=limit):
+                return False
+        q._batch_ci_poll_hint = (base, signature, pending, started, skips + 1)
+        batch_diagnostic(q, "pending_ci_poll", base=base, outstanding=len(pending),
+                         skippedScans=skips + 1, elapsedSeconds=int(age))
+        return True
+    except Exception as error:  # noqa: BLE001 - optional hint must fail back to full scan
+        batch_diagnostic(q, "pending_ci_poll_fallback", base=base, reason=type(error).__name__)
+        return False
+
+
 def preparation_identity(pr):
     return pr["number"], pr["head"]["ref"]
 
@@ -1709,6 +1754,7 @@ def prepare(q, listed, owner, base, size):
     """Hold main while compatible members prepare; only Factory members need fenced sync."""
     q._batch_preparation_stale_count = 0
     q._batch_sync_poll_hint = None
+    q._batch_ci_poll_hint = None
     # Re-run compatibility on the complete live listing so priority and
     # durable fairness are never bypassed. The caller may defer a smaller
     # green subset only while the larger cohort still exists.
@@ -1734,12 +1780,18 @@ def prepare(q, listed, owner, base, size):
                      estimatedReservationSeconds=preparation_budget(q, 600))
     # Start/approve checks on all current members, not just the first one.
     # Unlisted original runs now get bounded grace while other members start CI.
-    waiting = False
-    for pr in current:
-        state = group_ci(q, pr, "ci.yml", nonblocking=True)
-        if state not in ("busy", "success"):
-            return "fallback"
-        waiting |= state == "busy"
+    waiting = []
+    pending = {}
+    q._batch_pending_ci_capture = pending
+    try:
+        for pr in current:
+            state = group_ci(q, pr, "ci.yml", nonblocking=True)
+            if state not in ("busy", "success"):
+                return "fallback"
+            if state == "busy":
+                waiting.append(pr["number"])
+    finally:
+        q._batch_pending_ci_capture = None
     if stale:
         outcome = prepare_syncs(q, stale, base)
         # Only an all-stale cohort can take the read-only fast path. If even
@@ -1751,6 +1803,15 @@ def prepare(q, listed, owner, base, size):
                 batch_diagnostic(q, "pending_sync_poll_fallback", base=base,
                                  reason=type(error).__name__)
         return outcome
+    # Only genuinely pending runs qualify; approval, missing CI, dispatch
+    # visibility and retries must take the ordinary path. The hint is never
+    # allowed to renew the outer preparation reservation.
+    if waiting and len(current) >= 2 and set(waiting) == set(pending):
+        try:
+            q._batch_ci_poll_hint = (base, preparation_queue_signature(q, listed),
+                                     tuple(pending[number] for number in waiting), q.now(), 0)
+        except Exception as error:  # noqa: BLE001 - optional hint
+            batch_diagnostic(q, "pending_ci_poll_fallback", base=base, reason=type(error).__name__)
     # All selected exact heads have green CI and Factory members are current.
     # Retry final admission on fresh PR metadata before allowing a single merge
     # to advance main. Do not treat preparation as authorization to merge.
@@ -1998,6 +2059,7 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
         return "busy"
     if active:
         q._batch_sync_poll_hint = None
+        q._batch_ci_poll_hint = None
         q._batch_prepared_cohort = None
         pr = q.api("GET", f"/pulls/{active[0]['number']}")
         try:
@@ -2038,15 +2100,19 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
             listed = list(q.pages("/pulls?state=open&base=main"))
     if len(q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])) < 2:
         q._batch_sync_poll_hint = None
+        q._batch_ci_poll_hint = None
         q._batch_prepared_cohort = None
         return "fallback"
     base = q.main_sha()
     if reserved is not None and reserved[2] != base:
         q._batch_sync_poll_hint = None
+        q._batch_ci_poll_hint = None
         return "fallback"
-    if reserved is None and allow_prepare and pending_sync_poll(q, listed, base):
-        return "preparing"
+    if reserved is None and allow_prepare:
+        if pending_sync_poll(q, listed, base) or pending_ci_poll(q, listed, base):
+            return "preparing"
     q._batch_sync_poll_hint = None
+    q._batch_ci_poll_hint = None
     deferred = []
     data = choose(q, listed, owner, base, size, deferred,
                   required_first=reserved[:2] if reserved is not None else None)
