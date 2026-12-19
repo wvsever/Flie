@@ -86,6 +86,9 @@ gh() {
         self.assertTrue(dispatched(TEST_MEMBERS="malformed", CI_BRANCH="unrelated"))
         self.assertTrue(dispatched(TEST_FAIL_MEMBERS="true", CI_BRANCH="unrelated"))
         self.assertTrue(dispatched(EVENT="pull_request", CI_BRANCH="unrelated"))
+        self.assertTrue(dispatched(EVENT="pull_request_review", CI_BRANCH="unrelated"))
+        self.assertFalse(dispatched(EVENT="pull_request_review",
+                                    TEST_RUNS='{"workflow_runs":[{"status":"pending"}]}'))
         self.assertFalse(dispatched(TEST_RUNS='{"workflow_runs":[{"status":"queued"}]}'))
         self.assertTrue(dispatched(CI_BRANCH="merge-queue/group/test",
                                    TEST_MEMBERS="merge-queue/group/test\t" + "a" * 40))
@@ -1163,6 +1166,40 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
 
+    def test_permission_denied_update_does_not_reserve_queue(self):
+        first = self.gh.add(1, behind=1)
+        self.gh.add(2, behind=1)
+        self.gh.main = "m1"
+
+        def api(method, path, body=None, token=None):
+            if method == "PUT" and path == "/pulls/1/update-branch":
+                self.gh.calls.append((method, path, body, token))
+                raise q.urllib.error.HTTPError(
+                    path, 403, "forbidden", {}, io.BytesIO(b'{"message":"Resource not accessible by integration"}'))
+            return self.gh.api(method, path, body, token)
+
+        blocked = set()
+        progress = {}
+        with patch.object(q, "api", side_effect=api):
+            self.assertEqual(q.sweep(OWNER, "app", True, progress=progress, sync_blocked=blocked), 0)
+            self.assertEqual(progress["busy"], 2)
+            self.assertEqual(blocked, {(1, "h1", "m1")})
+            first["labels"].append({"name": "queue:blocked"})
+            self.assertEqual(q.consider(first, OWNER, "app", True, None, sync_blocked=blocked), "skip")
+        self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch", "/pulls/2/update-branch"])
+        self.assertTrue(any(state == "queue:blocked" and "permission denied" in reason
+                            for state, reason in self.decisions(1)))
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_branch_update_rate_limit_is_not_a_permission_blocker(self):
+        pull = self.gh.add(1, behind=1)
+        for status, headers in ((403, {"Retry-After": "60"}), (429, {})):
+            error = q.urllib.error.HTTPError(
+                "/pulls/1/update-branch", status, "rate limited", headers, io.BytesIO(b"rate limit"))
+            self.assertEqual(q.update_refused(pull, error, True), "retry")
+            self.assertEqual(self.decisions(1)[-1][0], "queue:waiting")
+        self.assertEqual(self.gh.merges(), [])
+
     def test_incomplete_factory_manifest_cannot_use_generic_branch_update(self):
         pull, _ = self.publication(1)
         self.gh.main = "m1"
@@ -1192,6 +1229,43 @@ class QueueSimulation(unittest.TestCase):
         pull["labels"].append({"name": "queue:blocked"})
         self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=blocked), "skip")
         self.assertEqual(len(self.gh.updates()), 4)
+
+    def test_sync_permission_refusal_survives_worker_restart(self):
+        pull = self.gh.add(1, behind=1)
+        self.gh.main = "m1"
+        self.gh.refuse_update = (403, b'{"message":"Resource not accessible by integration"}')
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        pull["labels"].append({"name": "queue:blocked"})
+        self.assertTrue(q.durable_sync_refusal_exists(pull, "m1"))
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(len(self.gh.updates()), 1)
+        self.gh.main = "m2"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(len(self.gh.updates()), 2)
+        pull["labels"] = [{"name": q.READY}]
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(len(self.gh.updates()), 3)
+        self.assertEqual(len(self.gh.comments[1]), 2)
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_recover_blocked_candidate_requires_current_green_and_review_gates(self):
+        pull = self.gh.add(1, labels=(q.READY, "queue:blocked"))
+        self.gh.threads[1] = 1
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.gh.threads[1] = 0
+        self.gh.required_checks["h1"] = []
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        del self.gh.required_checks["h1"]
+        self.gh.main = "m1"
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.gh.up_to_date.add("h1")
+        q.record_durable_refusal(pull, self.gh.main, self.gh.runs["h1"][-1])
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.assertEqual(self.gh.deleted_labels(), [])
+        self.gh.comments.clear()
+        self.assertTrue(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.assertEqual(len(self.gh.deleted_labels()), 1)
+        self.assertEqual(self.gh.merges(), [])
 
     def test_erroring_pr_does_not_hold_the_queue(self):
         self.gh.add(1)
@@ -1557,6 +1631,30 @@ class QueueSimulation(unittest.TestCase):
         self.gh.calls.clear()
         self.assertEqual(q.consider(pull, OWNER, "app", True, None, observed_base=self.gh.main), "busy")
         self.assertFalse(any(c[0] == "GET" and c[1] == "/git/ref/heads/main" for c in self.gh.calls))
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_pending_unapproved_contributor_yields_to_eligible_head(self):
+        pull = self.gh.add(1, author="collaborator", state="clean")
+        self.pending(1)
+        self.gh.add(2)
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+        self.assertTrue(any("not holding the queue" in n for n in self.notices))
+        self.assertEqual(self.gh.merges(), [])
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [("/pulls/2/merge", "app")])
+
+    def test_pending_contributor_reservation_requires_exact_current_approval(self):
+        pull = self.gh.add(1, author="collaborator", state="clean")
+        self.pending(1)
+        review = {"user": {"login": OWNER}, "state": "APPROVED",
+                  "commit_id": "old-head", "id": 1,
+                  "submitted_at": "2026-12-13T11:00:00Z"}
+        self.gh.reviews[1] = [review]
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+        review["commit_id"] = "h1"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+        self.gh.reviews[1].append(dict(review, state="DISMISSED", id=2))
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
         self.assertEqual(self.gh.merges(), [])
 
     def test_reserved_pending_head_does_not_attempt_batch(self):

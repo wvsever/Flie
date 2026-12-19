@@ -183,6 +183,99 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(ambiguous["ambiguousResultReferences"], [current["id"]])
         self.assertFalse(ambiguous["stages"]["REASSESSMENT"]["currentFullyAccounted"])
 
+    def test_lifecycle_dimension_coverage_is_result_bound_and_fails_closed(self):
+        def entry(ident, ref, dimensions, qualified, stale=()):
+            return {"id": ident, "resultReference": ref, "lifecycleStage": "INDEPENDENT_ACCEPTANCE",
+                    "asOf": DATE, "staleReasons": list(stale), "assessedDimensions": dimensions,
+                    "qualifiedDimensions": qualified}
+        records = [entry("one", "first", ["correctness"], ["correctness"]),
+                   entry("two", "second", ["atomicity"], ["atomicity"]),
+                   entry("old", "first", ["atomicity"], ["atomicity"], ["SOURCE_UNKNOWN"])]
+        def coverage(items):
+            return q.lifecycle_coverage(items, DATE, ["correctness", "atomicity"])["stages"]["INDEPENDENT_ACCEPTANCE"]
+        stage = coverage(records)
+        self.assertTrue(stage["currentFullyAccounted"])
+        self.assertEqual(stage["currentResultDimensionCoverage"]["first"]["qualifiedDimensions"], ["correctness"])
+        self.assertEqual(stage["currentResultDimensionCoverage"]["second"]["qualifiedDimensions"], ["atomicity"])
+        records.append(entry("third", "first", ["atomicity"], []))
+        self.assertEqual(coverage(records)["currentResultDimensionCoverage"]["first"]["qualifiedDimensions"], ["correctness"])
+        records.append(entry("fourth", "first", ["atomicity"], ["atomicity"]))
+        self.assertEqual(coverage(records)["currentResultDimensionCoverage"]["first"]["qualifiedDimensions"], ["correctness"])
+        self.assertEqual(coverage(records), coverage(list(reversed(records))))
+        self.assertEqual(q.qualified_dimensions(self.a), ["correctness", "productRelevance/construction"])
+        self.a["dimensions"]["correctness"] = dim("UNVERIFIED", refs=[], missing=["unread source"])
+        self.assertEqual(q.qualified_dimensions(self.a), ["productRelevance/construction"])
+
+    def test_history_candidates_preserve_stale_and_scope_differences(self):
+        def entry(ident, value, scope, digest=SHA, stale=()):
+            a = copy.deepcopy(self.a)
+            a["propositionDigest"] = digest
+            a["dimensions"]["correctness"] = dim(value)
+            a["dimensions"]["correctness"]["reviewedScope"] = scope
+            return {"id": ident, "assessment": a, "staleReasons": list(stale)}
+        stale = ("TEMPORAL_VERIFICATION_UNKNOWN",)
+        entries = [entry("a", "CORRECT", "scope A", stale=stale),
+                   entry("b", "INCORRECT", "scope A", stale=stale),
+                   entry("c", "CORRECT", "scope B", stale=stale),
+                   entry("d", "UNVERIFIED", "scope C", stale=stale),
+                   entry("e", "INCORRECT", "scope A", digest=OTHER, stale=stale)]
+        def history(ref, disposition, digest=SHA, phase="INITIAL_REVIEW"):
+            return {"phase": phase, "reference": ref, "resultSha256": SHA,
+                    "completedAt": DATE + "T10:00:00Z",
+                    "item": {"inputSha256": digest, "disposition": disposition}}
+        histories = [history("r1", "PASS"), history("r2", "REJECT"),
+                     history("r3", "PASS", OTHER), history("ignored", "IMPROVE", phase="IMPROVEMENT")]
+        out = q.assessment_history_candidates(PID, SHA, entries, histories, DATE)
+        self.assertEqual(out["resolution"], "UNVERIFIED")
+        self.assertEqual(set(out["signals"]), {"SAME_DIGEST_MIXED_DISPOSITIONS",
+                         "CROSS_DIGEST_MIXED_DISPOSITIONS", "SAME_RECORDED_SCOPE_DIFFERENT_VALUES",
+                         "DISTINCT_RECORDED_SCOPES"})
+        group = next(g for g in out["groups"] if g["matchesCurrentDigest"])
+        self.assertFalse(any(a["current"] for a in group["assessments"]))
+        self.assertEqual([o["assessmentId"] for o in group["dimensions"][0]["observations"]], ["a","b","c"])
+        self.assertEqual(len(group["results"]), 2)
+        self.assertEqual(out, q.assessment_history_candidates(PID, SHA, list(reversed(entries)),
+                                                              list(reversed(histories)), DATE))
+        changed_date = copy.deepcopy(entries[1])
+        changed_date["assessment"]["asOf"] = "2026-12-12"
+        temporal = q.assessment_history_candidates(PID, SHA, [entries[0], changed_date], [], DATE)
+        self.assertIn("DIFFERENT_AS_OF_DATES", temporal["signals"])
+        self.assertEqual(temporal["resolution"], "UNVERIFIED")
+        self.assertIsNone(q.assessment_history_candidates(PID, SHA, [entries[0], entries[4]], [], DATE))
+        self.assertIsNone(q.assessment_history_candidates(PID, SHA, [entries[0], entries[3]], [], DATE))
+        cross = q.assessment_history_candidates(PID, SHA, [], [histories[1], histories[2]], DATE)
+        self.assertEqual(cross["signals"], ["CROSS_DIGEST_MIXED_DISPOSITIONS"])
+        self.assertEqual(self.project()["dimensions"]["correctness"], "UNVERIFIED")
+
+    def test_history_index_is_sharded_and_diagnostic(self):
+        candidates = [{"propositionId": str(i), "currentDigest": SHA, "signals": ["SAME_DIGEST_MIXED_DISPOSITIONS"],
+                       "resolution": "UNVERIFIED", "groups": [{"propositionDigest": SHA}]}
+                      for i in range(205)]
+        report = {"assessmentHistoryCandidates": candidates, "baseCommit": SHA,
+                  "asOf": DATE, "evidenceValidationPerformed": False, "ledgerProvided": False,
+                  "invalidAssessments": [], "invalidResults": []}
+        files = q.history_report_files(report)
+        index = json.loads(files["assessment-history-index.json"])
+        self.assertEqual(index["candidateCount"], 205)
+        self.assertEqual([s["count"] for s in index["shards"]], [100, 100, 5])
+        self.assertTrue(index["diagnosticOnly"])
+        self.assertFalse(index["liveClaimsChecked"])
+        self.assertEqual(sum(len(json.loads(files[s["path"]])) for s in index["shards"]), 205)
+        self.assertEqual(files, q.history_report_files(report))
+        rows = [r for shard in index["shards"] for r in json.loads(files[shard["path"]])]
+        self.assertEqual(rows, candidates)
+        for shard in index["shards"]:
+            self.assertEqual(shard["bytes"], len(files[shard["path"]]))
+            self.assertLessEqual(shard["bytes"], 256 * 1024)
+        large = copy.deepcopy(candidates[0])
+        large["groups"][0]["detail"] = "x" * (300 * 1024)
+        report["assessmentHistoryCandidates"] = [large]
+        bounded = q.history_report_files(report)
+        row = json.loads(bounded["assessment-history-0001.json"])[0]
+        self.assertTrue(row["requiresCanonicalRetrieval"])
+        self.assertEqual(row["propositionId"], large["propositionId"])
+        self.assertEqual(row["resolution"], "UNVERIFIED")
+
     def test_scope_independent_of_correctness(self):
         self.assertEqual(self.validate(),[])
         p=self.project(self.a)
@@ -225,6 +318,24 @@ class QualityTests(unittest.TestCase):
 
         self.assertEqual(check(), ["TEMPORAL_ATTESTATION_PUBLICATION_PROTOCOL_REQUIRED"])
         self.assertIn("TEMPORAL_ATTESTATION_EXPIRED", check("2026-12-15"))
+        att["sourceDigests"] = t.exact_source_bindings(self.a, review)
+        att["policySha256"] = queue.sha(self.policies[att["policyVersion"]])
+        self.assertIn("TEMPORAL_DIMENSION_COVERAGE_INCOMPLETE", check())
+        att["policySha256"] = OTHER
+        self.assertIn("POLICY_CHANGED", check())
+        att["policySha256"] = queue.sha(self.policies[att["policyVersion"]])
+        att["sourceDigests"]["s"] = OTHER
+        with self.assertRaisesRegex(ValueError, "source digest inventory mismatch"):
+            check()
+        att["sourceDigests"] = t.exact_source_bindings(self.a, review)
+        disputed = copy.deepcopy(att)
+        disputed["continuity"] = "DISPUTED"
+        disputed["blockers"] = ["Synthetic conflict"]
+        self.assertTrue(t.contradictory(att, disputed, self.a))
+        self.assertTrue(t.contradictory(disputed, att, self.a))
+        disputed["applicabilityScope"] = "Different scope"
+        self.assertFalse(t.contradictory(att, disputed, self.a))
+        del att["sourceDigests"], att["policySha256"]
         snapshots[passage]["versionId"] = "changed"
         self.assertIn("TEMPORAL_EVIDENCE_UNVERIFIED", check())
         snapshots[passage]["versionId"] = ""
@@ -241,6 +352,173 @@ class QualityTests(unittest.TestCase):
         att["verificationResultSha256"] = queue.sha(review)
         with self.assertRaisesRegex(ValueError, "not independent"):
             check()
+
+    def temporal_restoration_fixture(self):
+        from legalfactory import temporal_attestation as t, temporal_restoration as tr
+
+        schema = json.loads((ROOT / q.REVIEW / "temporal-attestation.schema.json").read_bytes())
+        # The exact-binding schema is supplied by the concurrent PR #833.
+        # Exercise its compatible contract even before that PR merges.
+        schema["properties"].setdefault("sourceDigests", {"type": "object", "additionalProperties": {"type": "string"}})
+        schema["properties"].setdefault("policySha256", {"type": "string"})
+        temporal_ref = REF.replace("example", "temporal-restoration")
+        review = copy.deepcopy(self.result)
+        review["actor"]["sessionId"] = "reviewer-2"
+        review["completedAt"] = "2026-12-14T10:00:00Z"
+        passage = "p-" + "0" * 24
+        review["items"][0]["passages"] = [{"passageId": passage, "outcome": "CONTEXT_ONLY"}]
+        review["sourceSnapshot"] = [{"sourceId": "s", "sourceSha256": SHA}]
+        self.registry["s"].update({"authority": "LEGISLATION", "status": "VERIFIED"})
+        self.raw[DEP]["evidence"] = [{"id": "dep-e1", "sourceId": "s", "sourceSha256": SHA}]
+        snapshots = {passage: {"id": passage, "source": "s", "sourceSha256": SHA,
+                               "versionId": "", "status": "VERIFIED", "authority": "LEGISLATION"}}
+        epoch = {"from": "2026-01-01", "until": None, "legalForce": "IN_FORCE",
+                 "application": "APPLICABLE", "condition": None, "boundaryKind": "APPLICATION",
+                 "rationale": "Synthetic fixture only", "evidence": [{"sourceId": "s", "sourceSha256": SHA,
+                 "versionId": "", "passageId": passage, "provision": "synthetic article"}]}
+        att = {"schemaVersion": "1.0.0", "assessmentId": q.assessment_id(self.a),
+               "assessmentSha256": queue.sha(self.a), "propositionId": PID, "propositionDigest": SHA,
+               "digestVersion": "2", "dependencyDigests": {DEP: OTHER},
+               "originalResultReference": REF, "originalResultSha256": self.a["resultSha256"],
+               "verificationResultReference": temporal_ref, "verificationResultSha256": queue.sha(review),
+               "reviewerSession": "reviewer-2", "policyVersion": "2.1.0", "verifiedOn": "2026-12-14",
+               "verifiedThrough": "2026-12-14",
+               "dimensionDigests": {k: queue.sha(v) for k, v in tr.dimensions(self.a).items()},
+               "jurisdiction": "BE", "applicabilityScope": tr.scope_binding(self.a),
+               "intervalBoundarySemantics": "HALF_OPEN", "epochs": {PID: [epoch], DEP: [copy.deepcopy(epoch)]},
+               "continuity": "CONFIRMED", "methodology": "Synthetic only", "rationale": "Synthetic only", "blockers": []}
+        att["sourceDigests"] = {"s": SHA}
+        att["policySha256"] = queue.sha(self.policies["2.1.0"])
+        indexed = {REF: self.result, temporal_ref: review}
+        records = {p: {"structural": "PASS", "graph": "PASS"} for p in (PID, DEP)}
+
+        def run(attestations, *, as_of="2026-12-14", authenticate=lambda p, a: True, structural=(), boundaries=()):
+            sidecars = [(pathlib.Path(t.attestation_id(a) + ".json"), a) for a in attestations]
+            report = t.report(sidecars, [], schema, {q.assessment_id(self.a): self.a},
+                              indexed, self.registry, snapshots, self.policies, self.digests, as_of)
+            temporal = {"status": "REASSESS", "reasons": sorted(tr.REPAIRABLE), "evaluatedAsOf": as_of,
+                        "boundaries": list(boundaries), "verifiedIntervalsByProposition": {},
+                        "evidenceBoundReuseInterval": None}
+            entry = {"id": q.assessment_id(self.a), "assessment": self.a,
+                     "staleReasons": sorted(set(tr.REPAIRABLE) | set(structural)), "temporalValidity": temporal}
+            counts = tr.restore({PID: [entry]}, report, sidecars, indexed, self.raw, records, as_of, authenticate,
+                                policies=self.policies, registry=self.registry)
+            return entry, report, counts
+
+        return att, run, records, indexed, snapshots
+
+    def test_temporal_restoration_preserves_original_assessment_and_counts_distinct_ids(self):
+        att, run, _, _, _ = self.temporal_restoration_fixture()
+        original = copy.deepcopy(self.a)
+        other = copy.deepcopy(att)
+        other["rationale"] = "Second synthetic publication, same epoch"
+        entry, report, counts = run([att, other])
+        self.assertEqual(counts, ({q.assessment_id(self.a)}, {PID}))
+        self.assertEqual(self.a, original)
+        self.assertEqual(entry["assessment"], original)
+        self.assertTrue(q.assessment_current(entry, "2026-12-14"))
+        self.assertEqual(entry["temporalValidity"]["evidenceBoundReuseInterval"],
+                         {"from": "2026-12-14", "until": "2026-12-15"})
+        self.assertEqual(len(entry["temporalValidity"]["restoredFromAttestations"]), 2)
+        self.assertTrue(all(d["usable"] for d in report["entries"]))
+        reverse, _, reverse_counts = run([other, att])
+        self.assertEqual(reverse, entry)
+        self.assertEqual(reverse_counts, counts)
+
+    def test_temporal_restoration_rejects_missing_proof_partial_scope_and_stale_bindings(self):
+        att, run, records, indexed, snapshots = self.temporal_restoration_fixture()
+
+        def refused(attestations, **kw):
+            entry, report, counts = run(attestations, **kw)
+            self.assertEqual(counts, (set(), set()))
+            self.assertFalse(q.assessment_current(entry, entry["temporalValidity"]["evaluatedAsOf"]))
+            self.assertFalse(any(d["usable"] for d in report["entries"]))
+
+        refused([att], authenticate=None)
+        refused([att], authenticate=lambda p, a: False)
+        refused([att], structural=["SOURCE_DIGEST_CHANGED_OR_MISSING"])
+        refused([att], as_of="2026-12-15")
+        refused([att], as_of="2026-12-13")
+        refused([att], boundaries=[{"date": "2026-12-14"}])
+        partial = copy.deepcopy(att)
+        partial["dimensionDigests"].pop("productRelevance/construction")
+        refused([partial])
+        legacy = copy.deepcopy(att)
+        legacy.pop("policySha256")
+        legacy.pop("sourceDigests")
+        refused([legacy])
+        wrong_policy = copy.deepcopy(att)
+        wrong_policy["policySha256"] = OTHER
+        refused([wrong_policy])
+        wrong_scope = copy.deepcopy(att)
+        wrong_scope["applicabilityScope"] = "another scenario"
+        refused([wrong_scope])
+        missing = copy.deepcopy(att)
+        missing["epochs"].pop(DEP)
+        refused([missing])
+        records[DEP]["graph"] = "FAIL"
+        refused([att])
+        records[DEP]["graph"] = "PASS"
+        snapshots["p-" + "0" * 24]["versionId"] = "changed"
+        refused([att])
+        snapshots["p-" + "0" * 24]["versionId"] = ""
+        indexed[att["verificationResultReference"]]["items"][0]["dependencyDigests"] = {}
+        modified = copy.deepcopy(att)
+        modified["verificationResultSha256"] = queue.sha(indexed[att["verificationResultReference"]])
+        refused([modified])
+
+    def test_temporal_restoration_rejects_crossed_epochs_and_competing_attestations(self):
+        att, run, _, _, _ = self.temporal_restoration_fixture()
+        changed = copy.deepcopy(att)
+        changed["epochs"][DEP][0]["until"] = "2026-12-14"
+        later = copy.deepcopy(changed["epochs"][DEP][0])
+        later.update({"from": "2026-12-14", "until": None, "boundaryKind": "AMENDMENT"})
+        changed["epochs"][DEP].append(later)
+        self.assertEqual(run([changed])[2], (set(), set()))
+        competing = copy.deepcopy(att)
+        competing["epochs"][DEP][0]["application"] = "NOT_APPLICABLE"
+        self.assertEqual(run([att, competing])[2], (set(), set()))
+        self.assertEqual(run([competing, att])[2], (set(), set()))
+        disputed = copy.deepcopy(att)
+        disputed["continuity"] = "DISPUTED"
+        disputed["blockers"] = ["Synthetic contradiction"]
+        self.assertEqual(run([att, disputed])[2], (set(), set()))
+
+    def test_temporal_restoration_requires_accepted_submission_and_successful_publication(self):
+        from types import SimpleNamespace
+        from legalfactory import remote, temporal_attestation as t
+
+        att, _, _, _, _ = self.temporal_restoration_fixture()
+        ident = t.attestation_id(att)
+        rid = "fr-00000001-0000-4000-8000-000000000000"
+        pubid = "fr-00000002-0000-4000-8000-000000000000"
+        path = ROOT / t.DIRECTORY / (ident + ".json")
+        rel = path.relative_to(ROOT).as_posix()
+        stage = f"submissions/{rid}/temporal/{ident}.json"
+        blob = remote.pretty(att)
+        data = {stage: blob, f"staged-temporal/{ident}": rid.encode(),
+                f"publications/{rid}": pubid.encode()}
+        responses = {
+            rid: {"operation": "submit.temporal", "status": "OK", "sessionId": att["reviewerSession"],
+                  "result": {"attestations": [ident], "reviewerSession": att["reviewerSession"], "fence": 1},
+                  "files": [{"path": stage, "sha256": remote.sha256(blob)}]},
+            pubid: {"operation": "publish.prepare", "status": "OK",
+                    "result": {"changedFiles": [rel], "checks": [{"exitCode": 0}], "steps": []}},
+        }
+        ex = SimpleNamespace(root=ROOT, store=SimpleNamespace(read=data.get), stored_response=responses.get)
+        self.assertTrue(remote.verified_temporal_publication(ex, path, att))
+        data.pop(f"publications/{rid}")
+        self.assertFalse(remote.verified_temporal_publication(ex, path, att))
+        data[f"publications/{rid}"] = pubid.encode()
+        responses[pubid]["result"]["checks"][0]["exitCode"] = 1
+        self.assertFalse(remote.verified_temporal_publication(ex, path, att))
+        responses[pubid]["result"]["checks"][0]["exitCode"] = 0
+        data[stage] = b"{}"
+        self.assertFalse(remote.verified_temporal_publication(ex, path, att))
+        data[stage] = blob
+        self.assertFalse(remote.verified_temporal_publication(ex, ROOT / ident, att))
+        responses[rid]["sessionId"] = "another-reviewer"
+        self.assertFalse(remote.verified_temporal_publication(ex, path, att))
 
     def test_no_assessment_is_unknown(self):
         p=self.project()
@@ -333,13 +611,85 @@ class QualityTests(unittest.TestCase):
                 "temporalValidity":temporal}
 
     def set_known_interval(self):
+        self.registry["s"].update(authority="LEGISLATION", status="VERIFIED")
         for p in self.raw.values():
-            p["evidence"] = [{"id":"e1","sourceId":"s","sourceSha256":SHA}]
+            p["evidence"] = [{"id":"e1","sourceId":"s","sourceSha256":SHA,
+                              "passageId":"p-"+"a"*24,"versionId":"v1"}]
             p["legalValidity"] = {
                 "verifiedOn":DATE,
                 "entryIntoForce":{"status":"KNOWN","value":"2020-01-01","evidenceIds":["e1"]},
                 "applicationUntil":{"status":"OPEN_ENDED"},
                 "repeal":{"status":"OPEN_ENDED"}}
+
+    def test_legacy_boundary_requires_exact_indexed_evidence(self):
+        self.set_known_interval()
+        self.raw[DEP]["evidence"][0]["passageId"] = "p-"+"b"*24
+        snapshots = self.epoch_snapshots()
+        passage = "p-"+"b"*24
+
+        def project(rows, date="2026-12-14"):
+            return q.temporal_validity(self.a, self.result, self.raw, date,
+                                       self.registry, snapshot_passages=rows)
+
+        self.assertEqual(project(snapshots)["status"], "VALID")
+        self.assertEqual(project(snapshots)["temporalBlockersByProposition"], {})
+        self.assertEqual(project(snapshots, "2026-12-19")["status"], "VALID")
+        for key, wrong in (("id", "p-"+"c"*24), ("source", "other"),
+                           ("sourceSha256", OTHER), ("versionId", "v2"),
+                           ("authority", "SECONDARY"), ("status", "UNKNOWN")):
+            with self.subTest(key=key):
+                rows = {**snapshots, passage: {**snapshots[passage], key: wrong}}
+                blocked = project(rows)
+                self.assertEqual(blocked["status"], "REASSESS")
+                self.assertEqual(blocked["temporalBlockersByProposition"], {
+                    DEP: {"reasons": ["TEMPORAL_EVIDENCE_UNVERIFIED"],
+                          "fields": ["entryIntoForce:indexedEvidence"]}})
+        missing = dict(snapshots)
+        del missing[passage]
+        self.assertEqual(project(missing)["status"], "REASSESS")
+        # Historical exact-date semantics remain unchanged.
+        self.assertEqual(project(missing, DATE)["status"], "VALID")
+
+    def test_temporal_blockers_identify_missing_dependency_fields(self):
+        self.set_known_interval()
+        del self.raw[DEP]["legalValidity"]
+        projected = self.temporal_entry("2026-12-14")["temporalValidity"]
+        self.assertEqual(projected["temporalBlockersByProposition"], {
+            DEP: {"reasons": ["TEMPORAL_COVERAGE_UNKNOWN", "TEMPORAL_VERIFICATION_UNKNOWN"],
+                  "fields": ["applicationFromOrEntryIntoForce", "applicationUntil", "repeal", "verifiedOn"]}})
+        self.assertEqual(projected["reasons"], projected["temporalBlockersByProposition"][DEP]["reasons"])
+        self.assertIsNone(projected["evidenceBoundReuseInterval"])
+        self.assertEqual(projected, self.temporal_entry("2026-12-14")["temporalValidity"])
+        entry = {"temporalValidity": projected}
+        counts = q.bound_record_blocker_counts([entry, entry])
+        self.assertEqual(counts["temporalBlockedBoundRecords"], 1)
+        self.assertEqual(counts["temporalBoundRecordReasonCounts"], {
+            "TEMPORAL_COVERAGE_UNKNOWN": 1, "TEMPORAL_VERIFICATION_UNKNOWN": 1})
+        self.assertEqual(counts["temporalBoundRecordFieldCounts"]["verifiedOn"], 1)
+        self.assertEqual(counts, q.bound_record_blocker_counts(iter([entry])))
+
+    def test_mixed_legacy_boundary_cannot_extend_explicit_epoch(self):
+        self.set_epochs(PID, self.epoch("2026-01-01", None))
+        self.set_epochs(DEP, self.epoch("2026-01-01", None))
+        self.raw[DEP]["evidence"].append({"id": "boundary", "sourceId": "s",
+                                         "sourceSha256": SHA, "passageId": "p-"+"b"*24,
+                                         "versionId": "v1"})
+        self.raw[DEP]["legalValidity"]["applicationUntil"] = {
+            "status": "KNOWN", "value": "2026-12-20", "evidenceIds": ["boundary"]}
+        snapshots = self.epoch_snapshots()
+        def project(rows, date):
+            return q.temporal_validity(self.a, self.result, self.raw, date, self.registry,
+                                       snapshot_passages=rows)
+        before = project(snapshots, "2026-12-19")
+        self.assertEqual(before["evidenceBoundReuseInterval"], {"from": DATE, "until": "2026-12-20"})
+        after = project(snapshots, "2026-12-20")
+        self.assertIn("LEGAL_TRANSITION_CROSSED", after["reasons"])
+        self.assertIn(DEP, after["temporalBlockersByProposition"])
+        self.assertIsNone(after["evidenceBoundReuseInterval"])
+        del snapshots["p-"+"b"*24]
+        unbound = project(snapshots, "2026-12-19")
+        self.assertIn("TEMPORAL_EVIDENCE_UNVERIFIED", unbound["reasons"])
+        self.assertIsNone(unbound["evidenceBoundReuseInterval"])
 
     def test_old_legacy_report_without_temporal_projection_not_reused(self):
         self.a["asOf"]="2026-12-12"
@@ -438,6 +788,7 @@ class QualityTests(unittest.TestCase):
         self.set_epochs(PID, self.epoch("2026-01-01", "2026-12-17"))
         evidence = self.raw[PID]["evidence"][0]
         evidence["versionId"] = ""
+        self.raw[DEP]["evidence"][0]["versionId"] = ""
         row = {"id": evidence["passageId"], "source": "s", "sourceSha256": SHA,
                "authority": "LEGISLATION", "status": "VERIFIED", "versionId": ""}
         snapshot = {row["id"]: row}
@@ -710,9 +1061,12 @@ class QualityTests(unittest.TestCase):
             cold = q.build(root, DATE, assessment_cache=cache)
             warm = q.build(root, DATE, assessment_cache=cache)
             self.assertEqual(cold["summary"]["assessmentValidationExecuted"], 1)
+            self.assertEqual(cold["summary"]["assessmentValidationKeyAttempts"], 1)
+            self.assertEqual(warm["summary"]["assessmentValidationKeyAttempts"], 1)
             self.assertEqual(warm["summary"]["assessmentValidationReused"], 1)
             self.assertEqual(warm["summary"]["assessmentValidationExecuted"], 0)
-            for name in ("assessmentValidationExecuted", "assessmentValidationReused"):
+            for name in ("assessmentValidationExecuted", "assessmentValidationReused",
+                         "assessmentValidationKeyAttempts", "assessmentValidationKeySkipped"):
                 cold["summary"].pop(name)
                 warm["summary"].pop(name)
             self.assertEqual(cold, warm)
@@ -720,6 +1074,15 @@ class QualityTests(unittest.TestCase):
             self.assertEqual(future["summary"]["assessmentValidationReused"], 0)
             self.assertEqual(future["summary"]["assessmentValidationExecuted"], 1)
             self.assertEqual(future["summary"]["currentlyValidAssessments"], 0)
+            self.assertEqual(cache.passes, {})  # a failed temporal gate removes the receipt
+            from unittest import mock
+            with mock.patch.object(q.AssessmentValidationInputs, "key",
+                                   side_effect=AssertionError("cold stale record must not compute receipt key")):
+                stale = q.build(root, "2026-12-14", assessment_cache=cache)
+                self.assertEqual(stale["summary"]["assessmentValidationExecuted"], 1)
+                self.assertEqual(stale["summary"]["assessmentValidationKeyAttempts"], 0)
+                self.assertEqual(stale["summary"]["assessmentValidationKeySkipped"], 1)
+                self.assertEqual(stale["summary"]["currentlyValidAssessments"], 0)
             q.build(root, DATE, assessment_cache=cache)  # prime again before changing a dependency
             self.assertEqual(before,{p:p.read_bytes() for p in root.rglob("*.json")})
             self.raw[DEP]["title"]="changed"
@@ -727,6 +1090,13 @@ class QualityTests(unittest.TestCase):
             changed=q.build(root,DATE,assessment_cache=cache)
             self.assertEqual(changed["summary"]["assessmentValidationReused"],0)
             self.assertEqual(changed["summary"]["staleAssessments"],1)
+            self.assertEqual(cache.passes, {})
+            with mock.patch.object(q.AssessmentValidationInputs, "key",
+                                   side_effect=AssertionError("cold structurally stale record must not compute receipt key")):
+                stale = q.build(root, DATE, assessment_cache=cache)
+                self.assertEqual(stale["summary"]["assessmentValidationKeySkipped"], 1)
+                self.assertEqual(stale["summary"]["assessmentValidationKeyAttempts"], 0)
+                self.assertEqual(stale["summary"]["staleAssessments"], 1)
             row=next(r for r in changed["records"] if r["propositionId"]==PID)
             self.assertEqual(row["dimensions"]["correctness"],"UNVERIFIED")
             path.rename(path.with_name("bad.json"))

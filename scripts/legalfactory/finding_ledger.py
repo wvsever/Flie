@@ -156,7 +156,11 @@ def validate_resolution_links(a, result, item, indexed):
 def resolution_history(obs, q, history, as_of):
     """Project validated sidecar attestations; stale or disputed evidence never closes."""
     records = []
-    by_ref = {h["reference"]: h for h in history}
+    # Ambiguous references must not be resolved by iteration order.
+    grouped = collections.defaultdict(list)
+    for h in history:
+        grouped[h["reference"]].append(h)
+    by_ref = {ref: hs[0] for ref, hs in grouped.items() if len(hs) == 1}
     for a in q.get("assessments", []):
         if a["asOf"] > as_of:
             continue
@@ -167,9 +171,11 @@ def resolution_history(obs, q, history, as_of):
             final = by_ref.get(a["resultReference"])
             if final is None or final["phase"] != "FINAL_REVIEW":
                 continue
-            f = next((f for f in final["item"]["findings"] if f["id"] == link["finalFindingId"]), None)
-            if f is None:
+            final_findings = [f for f in final["item"]["findings"]
+                              if f["id"] == link["finalFindingId"]]
+            if len(final_findings) != 1:
                 continue
+            f = final_findings[0]
             output = final["item"]["inputSha256"]
             improvement = by_ref.get(link["improvementResultReference"])
             origin = by_ref.get(link["originResultReference"])
@@ -180,7 +186,29 @@ def resolution_history(obs, q, history, as_of):
                        and protocol._instant(h["completedAt"]) <= protocol._instant(final["completedAt"])
                        and h.get("item", {}).get("outputSha256") == output
                        and h["item"].get("inputSha256") != output}
-            bound = (origin is not None and improvement is not None
+            original = obs["finding"]
+            edits = [] if improvement is None else [
+                g for g in improvement.get("item", {}).get("findings", [])
+                if g["id"] == link["improvementFindingId"]]
+            g = edits[0] if len(edits) == 1 else None
+            origin_findings = [] if origin is None else [
+                x for x in origin.get("item", {}).get("findings", [])
+                if x["id"] == link["originFindingId"]]
+            read = {p["passageId"] for p in final["item"].get("passages", [])
+                    if p["outcome"] != "BLOCKED"}
+            mapping = {
+                "observationId": obs["observationId"],
+                "originResultReference": obs["resultReference"],
+                "originResultSha256": obs.get("resultSha256"),
+                "originFindingId": original["id"],
+                "originFindingSha256": queue.sha(original),
+                "improvementFindingId": link["improvementFindingId"],
+            }
+            bound = (origin is not None and improvement is not None and g is not None
+                     and origin_findings == [original]
+                     and all(re.fullmatch(r"[0-9a-f]{64}", digest or "") for digest in (
+                         link["originResultSha256"], link["improvementResultSha256"], a["resultSha256"]))
+                     and obs.get("resultSha256") == link["originResultSha256"]
                      and origin.get("resultSha256") == link["originResultSha256"]
                      and improvement.get("resultSha256") == link["improvementResultSha256"]
                      and final.get("resultSha256") == a["resultSha256"]
@@ -189,12 +217,33 @@ def resolution_history(obs, q, history, as_of):
                      and final["actor"]["role"] == "REVIEWER"
                      and final["actor"]["sessionId"] not in writers
                      and origin["actor"]["role"] == "REVIEWER"
+                     and origin["phase"] != "IMPROVEMENT"
                      and improvement["phase"] == "IMPROVEMENT"
                      and improvement["actor"]["role"] == "IMPROVER"
                      and origin.get("item", {}).get("inputSha256") == obs["inputDigest"]
                      and improvement.get("item", {}).get("inputSha256") == obs["inputDigest"]
                      and improvement["item"].get("outputSha256") == output
                      and obs["inputDigest"] != output
+                     and improvement["item"].get("changeKind") == "SUBSTANTIVE"
+                     and improvement["item"].get("disposition") == "CORRECT"
+                     and not improvement["item"].get("successorIds")
+                     and (not improvement["item"].get("findingMappings") or
+                          mapping in improvement["item"]["findingMappings"])
+                     and original["resolution"] == "OPEN" and original["severity"] in protocol.BLOCKING
+                     and all(x["code"] == original["code"] and x["path"] == original["path"] and
+                             x["severity"] in protocol.BLOCKING and
+                             (original["severity"] != "CRITICAL" or x["severity"] == "CRITICAL")
+                             for x in (g, f))
+                     and g["resolution"] in ("RESOLVED", "BOUNDED")
+                     and g.get("resolutionEvidence") and g.get("resolutionNote", "").strip()
+                     and f["resolution"] in ("RESOLVED", "BOUNDED", "OPEN")
+                     and f.get("resolutionEvidence") and f.get("resolutionNote", "").strip()
+                     and set(f["resolutionEvidence"]) <= read
+                     and (f["resolution"] != "RESOLVED" or (
+                         final["item"]["disposition"] == "PASS" and
+                         not final["item"].get("unreadSources") and
+                         final["item"].get("attestation", {}).get("evidenceRead") is True and
+                         final["item"].get("attestation", {}).get("contextRead") is True))
                      and protocol._instant(origin["completedAt"]) <
                          protocol._instant(improvement["completedAt"]) <
                          protocol._instant(final["completedAt"]))
@@ -221,10 +270,14 @@ def resolution_history(obs, q, history, as_of):
                 "evidenceRefs": f["resolutionEvidence"], "sourceDigests": a["sourceDigests"],
                 "dependencyDigests": a["dependencyDigests"], "policyVersion": a["policyVersion"],
                 "temporalValidity": a.get("temporalValidity"), "staleReasons": a["staleReasons"],
-                "projectedChainBindingVerified": bound,
-                "currentEvidenceValid": fresh, "disputed": bool(q.get("conflicts")) or later_dispute,
+                "observationId": obs["observationId"],
+                "originFindingSha256": queue.sha(original),
+                "improvementFindingSha256": queue.sha(g) if g is not None else None,
+                "finalFindingSha256": queue.sha(f),
+                "projectedChainBindingVerified": bool(bound),
+                "currentEvidenceValid": bool(fresh), "disputed": bool(q.get("conflicts")) or later_dispute,
             })
-    return sorted(records, key=lambda x: (x["completedAt"], x["resolutionId"]))
+    return sorted(records, key=lambda x: (protocol._instant(x["completedAt"]), x["resolutionId"]))
 
 
 def correction_followups(obs, history):
@@ -493,7 +546,19 @@ def scope_metrics(ledger, gaps, rows):
     }
 
 
+# Keep the earlier baseline available; its original archived identity is unresolved.
 MATERIAL_BASELINE_COUNT = 1389
+MATERIAL_AUDIT_BASELINE = {
+    "baseCommit": "2d5e91e9bacfa7604660b2923654a1fdfed34e16",
+    "asOf": "2026-12-19",
+    "workflowRunId": 50473623266,
+    "artifactId": 17304136754,
+    "artifactSha256": "6f91a71d005e01b7f1c28b1beb63b0feb6e895b504d841f0416c6c8e33c0888a",
+    "ledgerSha256": "031a7546661ace86a4584cf535715e8586e79cde3efd31c58c0110205acbb573",
+    "materialObservations": 4633,
+    "correctedUnverifiedObservations": 49,
+    "verifiedClosures": 0,
+}
 
 
 def exact_observation_groups(observations):
@@ -531,20 +596,34 @@ def exact_observation_groups(observations):
 
 
 def compare_material_baseline(ledger, baseline=None, baseline_commit=None,
-                              expected_count=MATERIAL_BASELINE_COUNT):
+                              expected_count=None):
     """Reconcile a pinned observation inventory; never infer identity from totals.
 
     The caller must supply the original archived ledger and its independently
     identified checkout. Missing observations and identity drift are blockers,
     not implicit resolutions. This comparison does not reconstruct past validity.
     """
+    pinned = baseline_commit == MATERIAL_AUDIT_BASELINE["baseCommit"]
+    if pinned:
+        if expected_count is not None and expected_count != MATERIAL_AUDIT_BASELINE["materialObservations"]:
+            raise ValueError("pinned material baseline observation count mismatch")
+        expected_count = MATERIAL_AUDIT_BASELINE["materialObservations"]
     if baseline is None and baseline_commit is None:
-        return {"expectedBaselineObservations": expected_count,
+        return {"expectedBaselineObservations": (MATERIAL_AUDIT_BASELINE["materialObservations"]
+                                                  if expected_count is None else expected_count),
+                "auditBaseline": dict(MATERIAL_AUDIT_BASELINE),
+                "legacyBaselineObservations": MATERIAL_BASELINE_COUNT,
                 "status": "BASELINE_IDENTITY_UNAVAILABLE",
                 "matched": None, "missing": None, "identityConflicts": None,
-                "newObservations": None, "newlyVerified": None, "reopened": None}
+                "newObservations": None, "newlyVerified": None, "reopened": None,
+                "disputed": None, "newlyDisputed": None}
     if baseline is None or not baseline_commit or baseline.get("baseCommit") != baseline_commit:
         raise ValueError("material baseline checkout mismatch")
+    if pinned and (baseline["asOf"] != MATERIAL_AUDIT_BASELINE["asOf"] or
+                   queue.sha(baseline) != MATERIAL_AUDIT_BASELINE["ledgerSha256"]):
+        raise ValueError("pinned material baseline ledger digest mismatch")
+    if expected_count is None:
+        expected_count = MATERIAL_BASELINE_COUNT
     if baseline["asOf"] > ledger["asOf"]:
         raise ValueError("material baseline is after current snapshot")
 
@@ -565,22 +644,31 @@ def compare_material_baseline(ledger, baseline=None, baseline_commit=None,
     missing = sorted(old.keys() - current.keys())
     added = sorted(current.keys() - old.keys())
     conflicts, matched, reopened, newly_verified, unknown = [], [], [], [], []
+    corrected_baseline_verified = []
+    newly_disputed = []
     transitions = collections.Counter()
     for oid in sorted(old.keys() & current.keys()):
         before, after = old[oid], current[oid]
         if (not before.get("resultSha256") or
                 any(before.get(k) != after.get(k) for k in
-                    ("propositionId", "inputDigest", "resultReference", "resultSha256", "finding"))):
+                    ("propositionId", "inputDigest", "resultReference", "resultSha256", "finding",
+                     "reviewer", "completedAt"))):
             conflicts.append(oid)
             continue
         matched.append(oid)
         transitions[(before["state"], after["state"])] += 1
+        if after["state"] == "DISPUTED" and before["state"] != "DISPUTED":
+            newly_disputed.append(oid)
         if type(before.get("closureVerified")) is not bool:
             unknown.append(oid)
         elif before["closureVerified"] and not after["closureVerified"]:
             reopened.append(oid)
         elif not before["closureVerified"] and after["closureVerified"]:
             newly_verified.append(oid)
+            if before["state"] == "CORRECTED_UNVERIFIED_CANDIDATE":
+                corrected_baseline_verified.append(oid)
+    disputed = sorted(oid for oid, obs in current.items() if obs["state"] == "DISPUTED")
+    new_disputed = sorted(oid for oid in added if current[oid]["state"] == "DISPUTED")
     return {
         "expectedBaselineObservations": expected_count, "baselineCommit": baseline_commit,
         "baselineAsOf": baseline["asOf"], "baselineLedgerSha256": queue.sha(baseline),
@@ -588,6 +676,13 @@ def compare_material_baseline(ledger, baseline=None, baseline_commit=None,
         "matched": len(matched), "missing": len(missing), "identityConflicts": len(conflicts),
         "newObservations": len(added), "newlyVerified": len(newly_verified), "reopened": len(reopened),
         "unknownPriorClosureState": len(unknown),
+        "disputed": len(disputed), "disputedObservationIds": disputed,
+        "newlyDisputed": len(newly_disputed), "newlyDisputedObservationIds": newly_disputed,
+        "newDisputedObservations": len(new_disputed), "newDisputedObservationIds": new_disputed,
+        "correctedBaselineObservationsNowVerified": len(corrected_baseline_verified),
+        "correctedBaselineObservationIdsNowVerified": corrected_baseline_verified,
+        "netMatchedClosureChange": len(newly_verified) - len(reopened),
+        "auditBaseline": dict(MATERIAL_AUDIT_BASELINE) if pinned else None,
         "matchedObservationIds": matched, "missingObservationIds": missing,
         "identityConflictObservationIds": conflicts, "newObservationIds": added,
         "newlyVerifiedObservationIds": newly_verified, "reopenedObservationIds": reopened,
@@ -746,6 +841,9 @@ def markdown(report):
         if baseline["matched"] is not None:
             lines += [f"- Matched: {baseline['matched']}; missing: {baseline['missing']}; identity conflicts: {baseline['identityConflicts']}",
                       f"- Newly verified: {baseline['newlyVerified']}; reopened: {baseline['reopened']}",
+                      f"- New observations: {baseline['newObservations']}; disputed: {baseline.get('disputed', 'unknown')}",
+                      f"- Previously corrected candidates now verified: {baseline.get('correctedBaselineObservationsNowVerified', 0)}",
+                      f"- Net matched closure change: {baseline.get('netMatchedClosureChange', 0)}",
                       "Snapshot changes only; no automatic closure."]
     scope = s.get("scopeMetrics")
     if scope:

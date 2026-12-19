@@ -26,6 +26,7 @@ MERGE_REFUSAL_LIMIT = 3
 # In-memory bound per worker, exact head/base and CI run. A new run or base gets its own budget.
 MERGE_REFUSALS = {}
 MERGE_REFUSAL_MARKER = "<!-- flie-merge-queue:required-check-refusal:v1 -->"
+SYNC_REFUSAL_MARKER = "<!-- flie-merge-queue:branch-sync-refusal:v1 -->"
 STATES = {"queue:waiting", "queue:stale", "queue:blocked"}
 # Every label the queue owns. A pull request outside the queue (closed, draft, or without queue:ready) carries no
 # state label, and a closed one no queue label at all, so the labels never contradict the PR's real state.
@@ -419,8 +420,14 @@ def same_repo(pr):
 def update_refused(pr, error, enabled):
     """Classify a refused update-branch: a moved head is retried, a conflict or a change the workflow
     token may not push needs the owning agent."""
+    reason, _, _ = recovery.classify(error)
     detail = error.read().decode(errors="replace")[:300] if error.fp else str(error)
     lowered = detail.lower()
+    # A rate-limit refusal is transient, not a branch-specific permission
+    # blocker. No update was accepted, so do not reserve main for this PR.
+    if reason == "API_RATE_LIMIT":
+        mark(pr, "queue:waiting", "Branch synchronization rate limited; retry without reserving the queue", enabled)
+        return "retry"
     if "expected head sha" in lowered or error.code == 409:
         mark(pr, "queue:waiting", "Head moved while synchronizing with main; retry next sweep", enabled)
         return "busy"
@@ -429,6 +436,11 @@ def update_refused(pr, error, enabled):
              "into it by hand", enabled)
     elif "conflict" in lowered:
         mark(pr, "queue:blocked", "Merge conflict with main; the owning agent must merge main and resolve it", enabled)
+    elif reason in {"API_PERMISSION_DENIED", "INTEGRATION_PERMISSION_DENIED", "ACTIONS_PR_CREATION_DISABLED"}:
+        # A permission refusal cannot be cured by polling this exact head/base.
+        # Let the existing snapshot-scoped blocker cache suppress repeated writes.
+        mark(pr, "queue:blocked", f"Branch synchronization permission denied ({error.code}, {reason}); "
+             "maintainer action required", enabled)
     else:
         mark(pr, "queue:waiting", f"update-branch refused ({error.code}): {detail}; retry next sweep", enabled)
         return "busy"
@@ -891,6 +903,68 @@ def record_durable_refusal(pr, base, run):
                 durable_refusal_snapshot(pr, base, run), sort_keys=True)})
 
 
+def sync_refusal_snapshot(pr, base):
+    return {"head": pr["head"]["sha"], "branch": pr["head"]["ref"], "base": base}
+
+
+def durable_sync_refusal_exists(pr, base):
+    snapshot = sync_refusal_snapshot(pr, base)
+    prefix = SYNC_REFUSAL_MARKER + "\n"
+    for comment in pages(f"/issues/{pr['number']}/comments"):
+        if (comment.get("user") or {}).get("login") != "github-actions[bot]":
+            continue
+        raw = comment.get("body") or ""
+        if raw.startswith(prefix):
+            try:
+                if json.loads(raw[len(prefix):]) == snapshot:
+                    return True
+            except (ValueError, TypeError):
+                continue
+    return False
+
+
+def record_sync_refusal(pr, base):
+    if not durable_sync_refusal_exists(pr, base):
+        api("POST", f"/issues/{pr['number']}/comments", {
+            "body": SYNC_REFUSAL_MARKER + "\n" + json.dumps(sync_refusal_snapshot(pr, base), sort_keys=True)})
+
+
+def recover_blocked_candidate(pr, owner, base):
+    """Clear obsolete queue state only after fresh, exact current-base gates.
+
+    No publication sync or review refusal is overridden. Batch admission still
+    independently verifies eligibility, source CI, trees and combined CI.
+    """
+    if ("queue:blocked" not in labels(pr) or not candidates([pr]) or not same_repo(pr)
+            or not owner_authored(pr, owner) or publication_id(pr["head"]["ref"])):
+        return False
+    number, head, branch = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
+    fresh = api("GET", f"/pulls/{number}")
+    if (not candidates([fresh]) or "queue:blocked" not in labels(fresh) or not same_repo(fresh)
+            or not owner_authored(fresh, owner) or fresh["mergeable"] is not True
+            or (fresh["head"]["sha"], fresh["head"]["ref"]) != (head, branch)
+            or api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"] != 0):
+        return False
+    state, runs, _ = ci_approval_state(fresh, base, ci_runs(head))
+    run = latest_run(runs, head, branch)
+    if (state != "success" or not run or not required_check_ready(fresh, base)
+            or MERGE_REFUSALS.get(refusal_key(fresh, base, run), 0) >= MERGE_REFUSAL_LIMIT
+            or durable_refusal_exists(fresh, base, run) or unresolved_threads(number)
+            or not owner_merge_allowed(fresh, owner, list(pages(f"/pulls/{number}/reviews")))):
+        return False
+    confirmed = api("GET", f"/pulls/{number}")
+    if (not candidates([confirmed]) or "queue:blocked" not in labels(confirmed)
+            or not same_repo(confirmed) or not owner_authored(confirmed, owner)
+            or confirmed["mergeable"] is not True
+            or (confirmed["head"]["sha"], confirmed["head"]["ref"]) != (head, branch)
+            or confirmed.get("merge_commit_sha") != fresh.get("merge_commit_sha")
+            or main_sha() != base):
+        return False
+    clear_state(confirmed, True, {"queue:blocked"})
+    notice(f"#{number}: obsolete blocker cleared after verified current-base CI and review gates")
+    return True
+
+
 def dispatch_branch_ci(branch, head):
     """Dispatch ci.yml on a branch and wait briefly until GitHub lists the new run, so that a sweep starting right
     after this one sees it and does not dispatch a duplicate. Returns True when the run is visible."""
@@ -1145,6 +1219,11 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
             if "queue:blocked" in labels(pr):
                 return "skip"
             sync_blocked.discard(blocked_key)
+        if not publication and "queue:blocked" in labels(pr) and durable_sync_refusal_exists(pr, base):
+            if sync_blocked is not None:
+                sync_blocked.add(blocked_key)
+            notice(f"#{number}: exact head/base synchronization refusal already recorded; maintainer retry or new snapshot required")
+            return "skip"
         # Let recent exact-head CI finish before a queue-driven branch update. Held
         # runs have not started and must not delay synchronization. A bounded grace
         # allows progress even if the previous validation is stuck.
@@ -1213,8 +1292,13 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
                 api("PUT", f"/pulls/{number}/update-branch", {"expected_head_sha": head})
             except urllib.error.HTTPError as error:
                 outcome = update_refused(pr, error, enabled)
-                if outcome == "skip" and sync_blocked is not None:
-                    sync_blocked.add(blocked_key)
+                if outcome == "skip":
+                    if sync_blocked is not None:
+                        sync_blocked.add(blocked_key)
+                    try:
+                        record_sync_refusal(pr, base)
+                    except Exception as receipt_error:  # noqa: BLE001 - optional receipt must not stall other PRs
+                        notice(f"#{number}: synchronization refusal receipt unavailable ({type(receipt_error).__name__})")
                 return outcome
         mark(pr, "queue:stale", "Synchronizing with main; fresh CI (and approval for other authors) required", enabled)
         return "busy"
@@ -1277,6 +1361,15 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         if age > datetime.timedelta(minutes=limit):
             mark(pr, "queue:waiting", f"CI run {run['html_url']} has been {run['status']} for "
                  f"{int(age.total_seconds() // 60)} min; no longer holding the queue", enabled)
+            return "skip"
+        # A non-owner head cannot merge without independent approval, even
+        # when this CI finishes. Do not reserve main for that missing gate.
+        # CI continues, and a review event wakes the queue to recheck the
+        # exact head. Approved heads retain the normal reservation.
+        if not owner_authored(pr, owner) and not owner_approved(
+                list(pages(f"/pulls/{number}/reviews")), owner, head):
+            mark(pr, "queue:waiting", f"CI {run['status']} ({run['html_url']}); "
+                 "independent owner approval of this exact head required; not holding the queue", enabled)
             return "skip"
         mark(pr, "queue:waiting", f"CI {run['status']} ({run['html_url']})", enabled)
         return "busy"
