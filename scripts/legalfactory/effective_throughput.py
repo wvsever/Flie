@@ -216,3 +216,82 @@ def markdown(report):
     lines += ["", "Formal LR7-D acceptance and distinct legal defects resolved: unknown.",
               "See effective-throughput.json for adjacent windows, latency samples and limitations.", ""]
     return "\n".join(lines)
+
+
+OUTCOMES = ("assessed", "completeCore", "verifiedCorrect", "crossDateAssessed",
+            "crossDateVerifiedCorrect", "remediationCandidate")
+
+
+def compare(previous, current):
+    """Compare two explicit pinned artifacts, not inferred historical events.
+
+    Same-digest transitions are separated from revision/population changes.
+    Count changes in coverage, not newly discovered legal facts or causal effects.
+    """
+    for report in (previous, current):
+        if report.get("schemaVersion") != "1.1.0" or report.get("scope") != "SNAPSHOT_CONDITIONED_NOT_HISTORICAL_NET_FLOW":
+            raise ValueError("comparison requires version 1.1.0 pinned throughput reports")
+    if previous["policyVersion"] != current["policyVersion"]:
+        raise ValueError("comparison requires the same review policy")
+    start = protocol._when(previous["anchor"], "previous anchor").astimezone(UTC)
+    end = protocol._when(current["anchor"], "current anchor").astimezone(UTC)
+    if start >= end or previous["asOf"] > current["asOf"]:
+        raise ValueError("comparison requires chronological snapshots")
+    before = unique_rows(previous["propositionStates"], "propositionId")
+    after = unique_rows(current["propositionStates"], "propositionId")
+    for report, states in ((previous, before), (current, after)):
+        if len(states) != report["scopes"]["wholeCorpus"]["population"]:
+            raise ValueError("comparison population mismatch")
+        for r in states.values():
+            if any(type(r[k]) is not bool for k in OUTCOMES):
+                raise ValueError("invalid outcome state")
+            counts = [r[k] for k in ("assessmentFiles", "currentAssessmentFiles", "currentResultBindings")]
+            if any(type(n) is not int or n < 0 for n in counts) or not counts[0] >= counts[1] >= counts[2]:
+                raise ValueError("invalid assessment counts")
+    common = before.keys() & after.keys()
+    unchanged = {pid for pid in common if before[pid]["propositionDigest"] == after[pid]["propositionDigest"]}
+    revised = common - unchanged
+    added, removed = after.keys() - before.keys(), before.keys() - after.keys()
+    def outcomes(ids):
+        return {key: {"gained": sorted(pid for pid in ids if not before[pid][key] and after[pid][key]),
+                      "lost": sorted(pid for pid in ids if before[pid][key] and not after[pid][key]),
+                      "retained": sum(before[pid][key] and after[pid][key] for pid in ids)}
+                for key in OUTCOMES}
+    stable = outcomes(unchanged)
+    for result in stable.values():
+        result["net"] = len(result["gained"]) - len(result["lost"])
+    def counts(states, ids):
+        return {key: sum(states[pid][key] for pid in ids) for key in OUTCOMES}
+    def activity_only(pid):
+        return (after[pid]["assessmentFiles"] > before[pid]["assessmentFiles"] and
+                all(before[pid][k] == after[pid][k] for k in OUTCOMES))
+    return {"schemaVersion": "1.0.0", "previousCommit": previous["baseCommit"],
+            "currentCommit": current["baseCommit"], "previousAnchor": start.isoformat(),
+            "currentAnchor": end.isoformat(), "elapsedHours": (end - start).total_seconds() / 3600,
+            "policyVersion": current["policyVersion"],
+            "sourceRegistryChanged": previous["sourceRegistryDigest"] != current["sourceRegistryDigest"],
+            "sameDigestPopulation": len(unchanged), "revisedPropositions": sorted(revised),
+            "addedPropositions": sorted(added), "removedPropositions": sorted(removed),
+            "sameDigestOutcomeTransitions": stable,
+            "sameDigestAdditionalPublicationWithoutOutcomeChange": sorted(pid for pid in unchanged if activity_only(pid)),
+            "changedDigestOutcomesBefore": counts(before, revised),
+            "changedDigestOutcomesAfter": counts(after, revised),
+            "addedPropositionOutcomes": counts(after, added),
+            "removedPropositionOutcomes": counts(before, removed),
+            "notice": "Observed snapshot transitions only; ancestry, intermediate states, legal causation and distinct defects are not established."}
+
+
+def main():
+    import argparse
+    import json
+    import pathlib
+    parser = argparse.ArgumentParser(description="Compare two pinned effective throughput artifacts")
+    parser.add_argument("previous", type=pathlib.Path)
+    parser.add_argument("current", type=pathlib.Path)
+    args = parser.parse_args()
+    print(json.dumps(compare(json.loads(args.previous.read_bytes()), json.loads(args.current.read_bytes())),
+                     sort_keys=True, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
