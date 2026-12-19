@@ -124,6 +124,19 @@ class BatchTests(unittest.TestCase):
             q.main_sha.assert_not_called()
             q.api.assert_not_called()
 
+    def test_recovered_blocker_is_relisted_before_batch_admission(self):
+        blocked = dict(source(1, A), labels=["queue:blocked"])
+        ready = source(2, B)
+        repaired = dict(blocked, labels=[])
+        q = SimpleNamespace(pages=Mock(side_effect=[[blocked, ready], [repaired, ready]]),
+                            candidates=lambda p: p, labels=lambda p: set(p.get("labels", [])),
+                            main_sha=lambda: BASE, recover_blocked_candidate=Mock(return_value=True), notice=Mock())
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=None) as choose:
+            self.assertEqual(batch.step(q, "owner", "token", 4, allow_prepare=False), "fallback")
+            q.recover_blocked_candidate.assert_called_once_with(blocked, "owner", BASE)
+            self.assertEqual(choose.call_args.args[1], [repaired, ready])
+
     def test_optional_preparation_can_yield_without_disabling_group_admission(self):
         prs = [source(1, A), source(2, B)]
         q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,

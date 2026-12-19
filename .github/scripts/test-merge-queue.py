@@ -1227,6 +1227,43 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=blocked), "skip")
         self.assertEqual(len(self.gh.updates()), 4)
 
+    def test_sync_permission_refusal_survives_worker_restart(self):
+        pull = self.gh.add(1, behind=1)
+        self.gh.main = "m1"
+        self.gh.refuse_update = (403, b'{"message":"Resource not accessible by integration"}')
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        pull["labels"].append({"name": "queue:blocked"})
+        self.assertTrue(q.durable_sync_refusal_exists(pull, "m1"))
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(len(self.gh.updates()), 1)
+        self.gh.main = "m2"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(len(self.gh.updates()), 2)
+        pull["labels"] = [{"name": q.READY}]
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(len(self.gh.updates()), 3)
+        self.assertEqual(len(self.gh.comments[1]), 2)
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_recover_blocked_candidate_requires_current_green_and_review_gates(self):
+        pull = self.gh.add(1, labels=(q.READY, "queue:blocked"))
+        self.gh.threads[1] = 1
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.gh.threads[1] = 0
+        self.gh.required_checks["h1"] = []
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        del self.gh.required_checks["h1"]
+        self.gh.main = "m1"
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.gh.up_to_date.add("h1")
+        q.record_durable_refusal(pull, self.gh.main, self.gh.runs["h1"][-1])
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.assertEqual(self.gh.deleted_labels(), [])
+        self.gh.comments.clear()
+        self.assertTrue(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.assertEqual(len(self.gh.deleted_labels()), 1)
+        self.assertEqual(self.gh.merges(), [])
+
     def test_erroring_pr_does_not_hold_the_queue(self):
         self.gh.add(1)
         self.gh.add(2, behind=1)
