@@ -377,90 +377,87 @@ class Remote(unittest.TestCase):
             remote.op_quality_report(self.ex, {}, {})
 
 
-
-class ApplicabilityKernel(unittest.TestCase):
-    """Synthetic Belgian construction scenarios, not reviewed statutory thresholds."""
-
+class TrustedRetrieval(unittest.TestCase):
     def setUp(self):
-        from legalfactory import applicability
-        self.engine = applicability
-        def eq(fact, kind, value):
-            return {"op": "eq", "fact": fact, "type": kind, "value": value}
-        self.rule = {
-            "id": "synthetic-attendance", "kind": "OBLIGATION", "action": "register synthetic attendance",
-            "validFrom": "2026-01-01", "validUntil": "2027-01-01",
-            "condition": {"op": "all", "args": [
-                eq("jurisdiction", "text", "BE"), eq("actor", "text", "contractor"),
-                eq("activity", "text", "construction"), eq("relationship", "text", "subcontractor"),
-                {"op": "ge", "fact": "contractCents", "type": "integer", "value": 50000000}]},
-            "exception": eq("transitionExemption", "boolean", True),
-        }
-        self.facts = {"jurisdiction": "BE", "actor": "contractor", "activity": "construction",
-                      "relationship": "subcontractor", "contractCents": 50000000,
-                      "transitionExemption": False}
+        from legalfactory import trusted_retrieval as trusted
+        self.trusted = trusted
+        self.row = row(dims=dict(trusted.REQUIRED))
+        self.row["assessments"] = ["qa-example"]
+        self.record = {
+            "propositionId": A, "propositionDigest": self.row["digest"],
+            "assessmentReferences": {k: ["qa-example"] for k in
+                                     [*trusted.REQUIRED, "productRelevance/construction"]},
+            "assessments": [{"id": "qa-example", "propositionDigest": self.row["digest"],
+                             "asOf": AS_OF, "staleReasons": [],
+                             "temporalValidity": {"status": "VALID", "evaluatedAsOf": AS_OF},
+                             "qualifiedDimensions": [*trusted.REQUIRED, "productRelevance/construction"],
+                             "policyVersion": "1.0.0", "resultReference": "result.json",
+                             "resultSha256": "c" * 64, "sourceDigests": {"example-act": "b" * 64},
+                             "dependencyDigests": {B: "d" * 64}}]}
+        self.report = {"asOf": AS_OF, "evidenceValidationPerformed": True,
+                       "invalidAssessments": [], "invalidResults": [],
+                       "temporalAttestations": {"invalid": []},
+                       "historyReconciliations": {"invalid": [], "entries": []},
+                       "assessmentHistoryCandidates": [], "domains": {"construction": "CURRENT"},
+                       "policyVersion": "1.0.0", "_trustedDigestIndex": {B: "d" * 64}}
+        self.registry = {"example-act": {"sha256": "b" * 64, "status": "VERIFIED",
+                                        "authority": sorted(quality.INTERVAL_AUTHORITIES)[0]}}
 
-    def evaluate(self, **facts):
-        return self.engine._evaluate(self.rule, dict(self.facts, **facts), AS_OF)
+    def evaluate(self, history=None, findings=None, actor="Employer", facts=("construction worksite",)):
+        return self.trusted.eligibility(self.row, self.record, self.report, history or {}, findings or {},
+                                        self.registry, "construction", actor, "BE", facts)
 
-    def test_exact_threshold_exception_and_missing(self):
-        self.assertEqual(self.evaluate()["status"], "APPLICABLE")
-        self.assertEqual(self.evaluate(contractCents=49999999)["status"], "NOT_APPLICABLE")
-        self.assertEqual(self.evaluate(contractCents=None)["status"], "UNKNOWN")
-        self.assertEqual(self.evaluate(contractCents=True)["status"], "UNKNOWN")
-        self.assertEqual(self.evaluate(transitionExemption=True)["status"], "EXEMPT")
-        self.assertEqual(self.evaluate(transitionExemption=None)["status"], "UNKNOWN")
-        self.assertEqual(self.evaluate(jurisdiction="FR")["status"], "NOT_APPLICABLE")
-        self.assertEqual(self.evaluate(actor=None)["status"], "UNKNOWN")
-        self.assertEqual(self.evaluate(relationship="employee")["status"], "NOT_APPLICABLE")
-        self.assertEqual(self.evaluate()["compliance"], "UNKNOWN")
+    def test_exact_verified_scenario_and_provenance(self):
+        result = self.evaluate()
+        self.assertTrue(result["authoritative"])
+        self.assertEqual(result["classification"], "VERIFIED_APPLICABLE_AS_OF")
+        self.assertEqual(result["digest"], self.row["digest"])
+        self.assertEqual(result["evidence"], self.row["evidence"])
+        self.assertEqual(result["assessments"][0]["dependencyDigests"], {B: "d" * 64})
+        for actor, facts in (("Former Employer", ("construction worksite",)),
+                             ("Employer", ("different facts",)), ("Employer", ())):
+            result = self.evaluate(actor=actor, facts=facts)
+            self.assertFalse(result["authoritative"])
+            self.assertIn("EXACT_ASSESSED_SCENARIO_REQUIRED", result["eligibilityReasons"])
+            self.assertNotIn("title", result)
 
-    def test_interval_and_deadline(self):
-        self.assertEqual(self.engine._evaluate(self.rule, self.facts, "2027-01-01")["status"], "UNKNOWN")
-        self.rule.update(kind="DEADLINE", deadline={"eventFact": "workStart", "calendarDays": -1})
-        self.assertEqual(self.evaluate()["status"], "UNKNOWN")
-        self.assertEqual(self.evaluate(workStart="2026-12-20")["deadline"], "2026-12-19")
+    def test_fail_closed_on_stale_conflicting_restricted_or_changed_bindings(self):
+        mutations = [
+            lambda: self.row.update(conflicts=["correctness"]),
+            lambda: self.row.update(formalStatus="REJECTED"),
+            lambda: self.row.update(evidenceValidation="FAIL"),
+            lambda: self.record["assessments"][0]["temporalValidity"].update(status="STALE"),
+            lambda: self.record["assessments"][0]["temporalValidity"].update(evaluatedAsOf="2026-12-13"),
+            lambda: self.registry["example-act"].update(sha256="e" * 64),
+            lambda: self.report["_trustedDigestIndex"].update({B: "e" * 64}),
+            lambda: self.report.update(evidenceValidationPerformed=False),
+            lambda: self.row["legalValidity"].update(applicationUntil={"status": "KNOWN", "value": AS_OF}),
+            lambda: self.record["assessments"][0].update(qualifiedDimensions=[]),
+        ]
+        for change in mutations:
+            self.setUp()
+            change()
+            self.assertFalse(self.evaluate()["authoritative"])
+            self.assertNotIn("title", self.evaluate())
 
-    def test_nested_logic_and_effects(self):
-        for kind in ("PROHIBITION", "PERMISSION", "EXEMPTION", "CONDITIONAL_REQUIREMENT"):
-            self.rule["kind"] = kind
-            self.assertEqual(self.evaluate()["kind"], kind)
-            self.assertEqual(self.evaluate()["status"], "APPLICABLE")
-        self.rule["condition"] = {"op": "any", "args": [
-            {"op": "constant", "value": True},
-            {"op": "not", "arg": {"op": "eq", "fact": "unknown", "type": "text", "value": "x"}}]}
-        self.assertEqual(self.evaluate()["status"], "APPLICABLE")
-        self.rule["condition"]["args"].append({"op": "execute"})
-        self.assertEqual(self.evaluate()["reason"], "INVALID_RULE")
+    def test_material_findings_and_dependency_history_block(self):
+        self.assertFalse(self.evaluate(findings={A: ["MATERIAL_FINDING_NOT_VERIFIED_CLOSED:lf-1"]})["authoritative"])
+        self.assertFalse(self.evaluate(history={B: ["UNRECONCILED_HISTORY:FINAL_REVIEW"]})["authoritative"])
 
-    def test_no_automatic_activation(self):
-        self.assertEqual(self.engine.evaluate(".", "synthetic-attendance", self.facts, AS_OF)["reason"],
-                         "NO_AUTHORIZED_RULE")
-
-    def test_gate_requires_exact_bindings_and_independent_acceptance(self):
-        dimensions = dict(correctness="CORRECT", contextCompleteness="COMPLETE",
-                          evidenceCompleteness="COMPLETE", legalForce="IN_FORCE", applicability="VERIFIED",
-                          atomicity="ATOMIC", uniqueness="UNIQUE", logicalCompleteness="COMPLETE")
-        r = row(dims=dimensions)
-        assessment = {"id": "qa-example", "asOf": AS_OF, "staleReasons": [],
-                      "lifecycleStage": "INDEPENDENT_ACCEPTANCE", "propositionDigest": r["digest"]}
-        record = {"assessments": [assessment]}
-        report = {"asOf": AS_OF, "evidenceValidationPerformed": True, "policyVersion": "p",
-                  "domains": {"construction": "CURRENT"}, "sourceRegistryDigest": "s", "corpusDigest": "c"}
-        self.rule["binding"] = {"propositionId": r["id"], "propositionDigest": r["digest"],
-                                "policyVersion": "p", "sourceRegistryDigest": "s", "corpusDigest": "c",
-                                "evidence": r["evidence"], "assessmentIds": ["qa-example"]}
-        def gate(rr=r, rec=record, rep=report, observations=()):
-            return self.engine._gate(self.rule, rr, rec, rep, observations, AS_OF, "construction")
-        self.assertIsNone(gate())
-        self.assertEqual(gate(rep=dict(report, sourceRegistryDigest="changed")), "BINDING_CHANGED")
-        self.assertEqual(gate(rr=dict(r, digest="changed")), "BINDING_CHANGED")
-        self.assertEqual(gate(rr=dict(r, conflicts=["correctness"])), "RETRIEVAL_RESTRICTED")
-        self.assertEqual(gate(rr=dict(r, evidenceValidation="FAIL")), "RETRIEVAL_RESTRICTED")
-        self.assertEqual(gate(rec={"assessments": [dict(assessment, staleReasons=["EXPIRED"])]}),
-                         "INDEPENDENT_ACCEPTANCE_CHANGED")
-        self.assertEqual(gate(observations=[{"propositionId": r["id"], "closureVerified": False}]),
-                         "UNRESOLVED_MATERIAL_FINDING")
-        self.assertEqual(gate(rep=dict(report, evidenceValidationPerformed=False)), "PROJECTION_NOT_VERIFIED")
+    def test_history_requires_unambiguous_authenticated_current_reconciliation(self):
+        self.report["assessmentHistoryCandidates"] = [
+            {"propositionId": A, "groups": [{"matchesCurrentDigest": True, "results": [
+                {"phase": "FINAL_REVIEW", "disposition": v, "completedAt": AS_OF}
+                for v in ("PASS", "REJECT")]}]}]
+        self.assertIn(A, self.trusted._history_blocks(self.report))
+        entry = {"propositionId": A, "phase": "FINAL_REVIEW", "outcome": "VERIFIED_RECONCILIATION",
+                 "current": True, "authenticated": False}
+        self.report["historyReconciliations"]["entries"] = [entry]
+        self.assertIn(A, self.trusted._history_blocks(self.report))
+        entry["authenticated"] = True
+        self.assertNotIn(A, self.trusted._history_blocks(self.report))
+        self.report["historyReconciliations"]["entries"].append(dict(entry, outcome="UNRESOLVED"))
+        self.assertIn(A, self.trusted._history_blocks(self.report))
 
 
 if __name__ == "__main__":

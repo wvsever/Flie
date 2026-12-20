@@ -1,212 +1,271 @@
-"""Deterministic, read-only applicability kernel. No runtime rule activation (ADR 0025).
-Only a separately authorized, independently reviewed catalogue may supply executable rules.
+"""Deterministic, research-side legal rule evaluation. No runtime enforcement.
+
+Only repository-reviewed catalog entries can be evaluated. A retrieval match is
+necessary but insufficient: exact semantic mapping approval and fresh evidence
+are separate gates. The initial production catalog is intentionally empty.
 """
 import datetime
+import hashlib
+import json
 import pathlib
+import re
 
-from . import finding_ledger, quality, queue, rejection_inventory, retrieval, results
+from . import finding_ledger, quality, rejection_inventory, retrieval
 
-UNKNOWN = "UNKNOWN"
-KINDS = {"OBLIGATION", "PROHIBITION", "PERMISSION", "EXEMPTION", "DEADLINE", "CONDITIONAL_REQUIREMENT"}
-# Intentionally empty: research readiness is not semantic-equivalence approval.
-# Entries require a separate owner-authorized ADR and independent review of the exact rule.
-APPROVED_RULES = ()
+VERSION = "1.0.0"
+# Populate only through independent semantic review of the exact mapping digest.
+# Never populate from narrative extraction, a retrieval response or scenario input.
+APPROVED_RULES = {}
+KINDS = {"OBLIGATION", "PROHIBITION", "PERMISSION", "EXEMPTION",
+         "DEADLINE", "CONDITIONAL_REQUIREMENT"}
+POSITIVE = {"correctness": "CORRECT", "contextCompleteness": "COMPLETE",
+            "evidenceCompleteness": "COMPLETE", "legalForce": "IN_FORCE",
+            "applicability": "VERIFIED", "atomicity": "ATOMIC",
+            "uniqueness": "UNIQUE", "logicalCompleteness": "COMPLETE"}
+FIELDS = {
+    "jurisdiction": "text", "actor": "text", "employmentRelationship": "text",
+    "subcontractingRelationship": "text", "activity": "text",
+    "contractValueExclVatCents": "integer", "subcontractorCount": "integer",
+    "worksiteValueExclVatCents": "integer", "eventDate": "date",
+    "contractDate": "date", "workStartDate": "date",
+    "exceptionApplies": "boolean", "transitionalProvisionApplies": "boolean",
+}
+OPS = {"eq", "ne", "lt", "lte", "gt", "gte"}
+TRUE, FALSE, UNKNOWN = "TRUE", "FALSE", "UNKNOWN"
 
 
-def _date(value):
-    if not isinstance(value, str):
-        raise ValueError("not a date")
-    day = datetime.date.fromisoformat(value)
-    if day.isoformat() != value:
-        raise ValueError("not a canonical date")
-    return day
+def digest(value):
+    data = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                      allow_nan=False).encode("utf-8")
+    return hashlib.sha256(data).hexdigest()
 
 
-def _typed(value, kind):
-    if kind == "boolean" and type(value) is bool:
-        return value
-    if kind == "integer" and type(value) is int:
-        return value
-    if kind == "text" and isinstance(value, str) and value and value != UNKNOWN:
-        return value
+def is_digest(value):
+    return isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value) is not None
+
+
+def day(value):
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        raise ValueError("invalid ISO date")
+    return datetime.date.fromisoformat(value)
+
+
+def typed(value, kind):
+    if kind == "text":
+        return isinstance(value, str) and bool(value.strip()) and value != UNKNOWN
+    if kind == "integer":
+        return type(value) is int and value >= 0
+    if kind == "boolean":
+        return type(value) is bool
     if kind == "date":
-        return _date(value)
-    raise ValueError("missing or invalid typed value")
+        try:
+            day(value)
+            return True
+        except ValueError:
+            return False
+    return False
 
 
-def _validate(node, depth=0):
-    """Validate the entire bounded expression before reading facts, including dead branches."""
-    if depth > 24 or not isinstance(node, dict):
+def check_expr(expr, depth=0):
+    """Closed expression language; validate the entire tree before evaluation."""
+    if depth > 24 or not isinstance(expr, dict):
         raise ValueError("invalid expression")
-    op = node.get("op")
-    if op == "constant" and set(node) == {"op", "value"} and type(node["value"]) is bool:
-        return
-    if op in ("all", "any") and set(node) == {"op", "args"}:
-        args = node["args"]
-        if not isinstance(args, list) or not 1 <= len(args) <= 64:
-            raise ValueError("invalid operands")
-        for child in args:
-            _validate(child, depth + 1)
-        return
-    if op == "not" and set(node) == {"op", "arg"}:
-        _validate(node["arg"], depth + 1)
-        return
-    if op in ("eq", "lt", "le", "gt", "ge") and set(node) == {"op", "fact", "type", "value"}:
-        if not isinstance(node["fact"], str) or not node["fact"] or len(node["fact"]) > 128:
-            raise ValueError("invalid fact")
-        if op != "eq" and node["type"] not in ("integer", "date"):
-            raise ValueError("unordered type")
-        _typed(node["value"], node["type"])
-        return
-    raise ValueError("unsupported expression")
-
-
-def _truth(node, facts, trace):
-    op = node["op"]
-    if op == "constant":
-        return node["value"]
-    if op == "not":
-        value = _truth(node["arg"], facts, trace)
-        return UNKNOWN if value == UNKNOWN else not value
+    op = expr.get("op")
     if op in ("all", "any"):
-        values = [_truth(child, facts, trace) for child in node["args"]]
-        decisive = False if op == "all" else True
-        if decisive in values:
-            return decisive
-        return UNKNOWN if UNKNOWN in values else not decisive
-    key = node["fact"]
-    try:
-        actual = _typed(facts.get(key), node["type"])
-        expected = _typed(node["value"], node["type"])
-        if op == "eq":
-            value = actual == expected
-        elif op == "lt":
-            value = actual < expected
-        elif op == "le":
-            value = actual <= expected
-        elif op == "gt":
-            value = actual > expected
+        if set(expr) != {"op", "args"} or not isinstance(expr["args"], list) or not 1 <= len(expr["args"]) <= 64:
+            raise ValueError("invalid operands")
+        for arg in expr["args"]:
+            check_expr(arg, depth + 1)
+    elif op == "not":
+        if set(expr) != {"op", "arg"}:
+            raise ValueError("invalid negation")
+        check_expr(expr["arg"], depth + 1)
+    elif isinstance(op, str) and op in OPS:
+        if set(expr) != {"op", "field", "value"} or not isinstance(expr["field"], str):
+            raise ValueError("invalid comparison")
+        kind = FIELDS.get(expr["field"])
+        if not typed(expr["value"], kind) or (op not in ("eq", "ne") and kind not in ("date", "integer")):
+            raise ValueError("invalid comparison type")
+    else:
+        raise ValueError("unsupported operation")
+
+
+def expression(expr, facts):
+    """Strong Kleene logic, with an explicit trace of every examined fact."""
+    op = expr["op"]
+    if op in ("all", "any", "not"):
+        children = [expression(x, facts) for x in (expr["args"] if op != "not" else [expr["arg"]])]
+        values = [c["value"] for c in children]
+        if op == "all":
+            value = FALSE if FALSE in values else UNKNOWN if UNKNOWN in values else TRUE
+        elif op == "any":
+            value = TRUE if TRUE in values else UNKNOWN if UNKNOWN in values else FALSE
         else:
-            value = actual >= expected
-    except (ValueError, TypeError):
-        value = UNKNOWN
-    trace.append({"fact": key, "operator": op, "result": value})
-    return value
+            value = {TRUE: FALSE, FALSE: TRUE, UNKNOWN: UNKNOWN}[values[0]]
+        return {"op": op, "value": value, "children": children}
+    field = expr["field"]
+    actual, expected = facts.get(field), expr["value"]
+    if not typed(actual, FIELDS[field]):
+        return {"op": op, "field": field, "expected": expected, "actual": None,
+                "value": UNKNOWN, "reason": "MISSING_OR_INVALID_FACT"}
+    if op == "eq":
+        match = actual == expected
+    elif op == "ne":
+        match = actual != expected
+    elif op == "lt":
+        match = actual < expected
+    elif op == "lte":
+        match = actual <= expected
+    elif op == "gt":
+        match = actual > expected
+    else:
+        match = actual >= expected
+    return {"op": op, "field": field, "expected": expected, "actual": actual,
+            "value": TRUE if match else FALSE}
 
 
-def _evaluate(rule, facts, as_of):
-    """Pure kernel for a vetted rule body; also used with synthetic regression fixtures."""
-    out = {"status": UNKNOWN, "kind": rule.get("kind"), "trace": [], "asOf": as_of,
-           "compliance": UNKNOWN}
-    try:
-        day = _date(as_of)
-        start = _date(rule["validFrom"])
-        end = _date(rule["validUntil"])  # no implicit open end
-        if start >= end or not start <= day < end:
-            return dict(out, reason="RULE_PERIOD_NOT_VERIFIED")
-        if rule["kind"] not in KINDS or not isinstance(rule["action"], str) or not rule["action"].strip():
-            raise ValueError("invalid legal effect")
-        _validate(rule["condition"])
-        _validate(rule["exception"])
-        if rule["kind"] == "DEADLINE" and "deadline" not in rule:
-            raise ValueError("deadline missing")
-        if "deadline" in rule:
-            spec = rule["deadline"]
-            if not isinstance(spec, dict) or set(spec) != {"eventFact", "calendarDays"}:
-                raise ValueError("invalid deadline")
-            if not isinstance(spec["eventFact"], str) or not spec["eventFact"]:
-                raise ValueError("invalid deadline fact")
-            if type(spec["calendarDays"]) is not int or not -36600 <= spec["calendarDays"] <= 36600:
-                raise ValueError("invalid deadline offset")
-        scope = _truth(rule["condition"], facts, out["trace"])
-        exception = _truth(rule["exception"], facts, out["trace"])
-        if scope is False:
-            return dict(out, status="NOT_APPLICABLE", reason="CONDITION_FALSE")
-        if scope == UNKNOWN or exception == UNKNOWN:
-            return dict(out, reason="FACT_UNKNOWN")
-        if exception is True:
-            return dict(out, status="EXEMPT", reason="EXCEPTION_TRUE")
-        deadline = None
-        if "deadline" in rule:
-            spec = rule["deadline"]
+def check_mapping(mapping):
+    keys = {"propositionId", "propositionDigest", "assessmentId", "kind", "condition",
+            "exceptions", "transition", "action", "timing", "validFrom", "validUntil",
+            "dependencyDigests", "sourceDigests", "evidence"}
+    if not isinstance(mapping, dict) or set(mapping) != keys:
+        raise ValueError("invalid mapping fields")
+    if mapping["kind"] not in KINDS or not is_digest(mapping["propositionDigest"]):
+        raise ValueError("invalid kind or proposition digest")
+    for key in ("propositionId", "assessmentId", "action"):
+        if not typed(mapping[key], "text"):
+            raise ValueError("missing mapping identity or action")
+    if day(mapping["validFrom"]) >= day(mapping["validUntil"]):
+        raise ValueError("invalid validity interval")
+    for name in ("condition", "exceptions", "transition"):
+        if name == "condition" or mapping[name] is not None:
+            check_expr(mapping[name])
+    for key in ("dependencyDigests", "sourceDigests"):
+        if not isinstance(mapping[key], dict) or not all(isinstance(k, str) and is_digest(v) for k, v in mapping[key].items()):
+            raise ValueError("invalid digest binding")
+    evidence = mapping["evidence"]
+    if not mapping["sourceDigests"] or not isinstance(evidence, list) or not evidence or not all(
+            isinstance(ref, str) and "#" in ref and ref.split("#", 1)[0] in mapping["sourceDigests"]
+            and ref.split("#", 1)[1] for ref in evidence):
+        raise ValueError("missing source passage binding")
+    timing = mapping["timing"]
+    if isinstance(timing, dict):
+        if (mapping["kind"] != "DEADLINE" or set(timing) != {"eventField", "calendarDays"}
+                or not isinstance(timing["eventField"], str) or FIELDS.get(timing["eventField"]) != "date"
+                or type(timing["calendarDays"]) is not int or not -36600 <= timing["calendarDays"] <= 36600):
+            raise ValueError("invalid reviewed calendar deadline")
+    elif timing is not None and not typed(timing, "text"):
+        raise ValueError("invalid reviewed timing")
+    if mapping["kind"] == "DEADLINE" and timing is None:
+        raise ValueError("deadline requires reviewed timing")
+
+
+def evaluate_mapping(mapping, facts, as_of):
+    """Internal logic only, never an authorization or public entry point."""
+    check_mapping(mapping)
+    day(as_of)
+    if not mapping["validFrom"] <= as_of < mapping["validUntil"]:
+        return {"state": UNKNOWN, "reason": "OUTSIDE_REVIEWED_INTERVAL", "compliance": UNKNOWN}
+    condition = expression(mapping["condition"], facts)
+    exception = expression(mapping["exceptions"], facts) if mapping["exceptions"] is not None else None
+    transition = expression(mapping["transition"], facts) if mapping["transition"] is not None else None
+    # A transition is an additional applicability condition, not a guessed override.
+    values = [condition["value"]]
+    if transition is not None:
+        values.append(transition["value"])
+    if exception is not None:
+        values.append({TRUE: FALSE, FALSE: TRUE, UNKNOWN: UNKNOWN}[exception["value"]])
+    state = "NOT_APPLICABLE" if FALSE in values else UNKNOWN if UNKNOWN in values else "APPLIES"
+    result = {"state": state, "kind": mapping["kind"], "compliance": UNKNOWN,
+              "trace": {"condition": condition, "exception": exception, "transition": transition}}
+    if state == "APPLIES":
+        timing = mapping["timing"]
+        if isinstance(timing, dict):
             try:
-                deadline = (_date(facts.get(spec["eventFact"])) +
-                            datetime.timedelta(days=spec["calendarDays"])).isoformat()
+                due = (day(facts.get(timing["eventField"])) +
+                       datetime.timedelta(days=timing["calendarDays"])).isoformat()
             except (ValueError, OverflowError, TypeError):
-                return dict(out, reason="DEADLINE_FACT_UNKNOWN")
-        return dict(out, status="APPLICABLE", reason="CONDITIONS_VERIFIED", action=rule["action"],
-                    deadline=deadline)
-    except (ValueError, KeyError, TypeError, RecursionError):
-        return dict(out, reason="INVALID_RULE")
+                return dict(result, state=UNKNOWN, reason="DEADLINE_FACT_UNKNOWN")
+            result["deadline"] = due
+        result.update(action=mapping["action"], timing=timing)
+    return result
 
 
-def _gate(rule, row, record, report, observations, as_of, domain):
-    """An independently approved catalogue entry is necessary but never sufficient."""
-    if report.get("asOf") != as_of or report.get("evidenceValidationPerformed") is not True:
-        return "PROJECTION_NOT_VERIFIED"
-    if report.get("invalidAssessments") or report.get("invalidResults"):
-        return "INVALID_REVIEW_HISTORY"
-    if domain not in retrieval.COMMITTED or report.get("domains", {}).get(domain) != "CURRENT":
-        return "DOMAIN_NOT_AUTHORIZED"
-    if retrieval.mode(row, as_of, domain)[0] != "ACTIONABLE":
-        return "RETRIEVAL_RESTRICTED"
-    binding = rule["binding"]
-    if (binding["propositionDigest"] != row["digest"] or binding["propositionId"] != row["id"]
-            or binding["policyVersion"] != report["policyVersion"]
-            or binding["sourceRegistryDigest"] != report["sourceRegistryDigest"]
-            or binding["corpusDigest"] != report["corpusDigest"]
-            or binding["evidence"] != row["evidence"]):
-        return "BINDING_CHANGED"
-    if not row["evidence"] or not set(row["sourceAuthorities"]) & {"LEGISLATION", "CAO", "CASE_LAW"}:
-        return "AUTHORITATIVE_EVIDENCE_MISSING"
-    if any(not e.split("#", 1)[-1] or "#" not in e for e in row["evidence"]):
-        return "PASSAGE_MISSING"
-    required = {"correctness": "CORRECT", "contextCompleteness": "COMPLETE",
-                "evidenceCompleteness": "COMPLETE", "legalForce": "IN_FORCE",
-                "applicability": "VERIFIED", "atomicity": "ATOMIC",
-                "uniqueness": "UNIQUE", "logicalCompleteness": "COMPLETE"}
-    if any(row["dimensions"].get(k) != v for k, v in required.items()):
-        return "QUALITY_INCOMPLETE"
-    current = [a for a in record["assessments"] if quality.assessment_current(a, as_of)
-               and a.get("lifecycleStage") == "INDEPENDENT_ACCEPTANCE"
-               and a.get("propositionDigest") == row["digest"]]
-    if not current or sorted(a["id"] for a in current) != binding["assessmentIds"]:
-        return "INDEPENDENT_ACCEPTANCE_CHANGED"
-    if any(o["propositionId"] == row["id"] and o["closureVerified"] is not True for o in observations):
-        return "UNRESOLVED_MATERIAL_FINDING"
-    if rule["kind"] != row["kind"]:
-        return "MODALITY_CHANGED"
-    return None
+def eligible(mapping, row, assessment, as_of):
+    """Require independent, current, fully qualified Factory evidence."""
+    if row["digest"] != mapping["propositionDigest"] or row["kind"] != mapping["kind"]:
+        return False
+    if retrieval.mode(row, as_of, "construction")[0] != "ACTIONABLE":
+        return False
+    if row["reviewStatus"] != "PASSED" or any(row["dimensions"].get(k) != v for k, v in POSITIVE.items()):
+        return False
+    if set(mapping["evidence"]) != set(row["evidence"]):
+        return False
+    return (assessment["id"] == mapping["assessmentId"]
+            and assessment["propositionDigest"] == mapping["propositionDigest"]
+            and not assessment["staleReasons"]
+            and quality.assessment_current(assessment, as_of)
+            and {*POSITIVE, "productRelevance/construction"} <= set(assessment["qualifiedDimensions"])
+            and assessment["dependencyDigests"] == mapping["dependencyDigests"]
+            and assessment["sourceDigests"] == mapping["sourceDigests"])
 
 
-def evaluate(root, rule_id, facts, as_of, domain="construction"):
-    """Read-only evaluation from the repository, not a caller-supplied rule or verdict.
-    No fact or result writes, no filing, no compliance certification, no automatic rule promotion.
-    """
-    unknown = {"status": UNKNOWN, "compliance": UNKNOWN, "ruleId": rule_id, "asOf": as_of}
-    matches = [r for r in APPROVED_RULES if r["id"] == rule_id]
-    if len(matches) != 1:
-        return dict(unknown, reason="NO_AUTHORIZED_RULE")
-    rule = matches[0]
+def evaluate(root, rule_id, facts, as_of):
+    """Public research-only entry point: trusted checkout, explicit date, no caller approvals."""
+    result = {"engineVersion": VERSION, "ruleId": rule_id, "asOf": as_of,
+              "state": UNKNOWN, "reason": "NO_INDEPENDENTLY_APPROVED_MAPPING", "compliance": UNKNOWN}
     try:
-        _date(as_of)
+        day(as_of)
+        entry = APPROVED_RULES.get(rule_id)
+        if entry is None:
+            return result
+        mapping, approval = entry["mapping"], entry["approval"]
+        check_mapping(mapping)
+        if (approval["mappingDigest"] != digest(mapping) or not typed(approval["reviewer"], "text")
+                or not typed(approval["author"], "text") or approval["reviewer"] == approval["author"]
+                or not typed(approval["reviewReference"], "text") or day(approval["reviewedOn"]) > day(as_of)):
+            return dict(result, reason="SEMANTIC_APPROVAL_MISMATCH")
         root = pathlib.Path(root)
         cache = root / retrieval.EVIDENCE_CACHE
         cache.parent.mkdir(parents=True, exist_ok=True)
         report = quality.build(root, as_of, evidence_cache=cache)
-        _, rows = retrieval._from_fresh_report(root, report)
-        pid = rule["binding"]["propositionId"]
-        row = next(r for r in rows if r["id"] == pid)
-        record = next(r for r in report["records"] if r["propositionId"] == pid)
-        entries, errors = results.load_results(root / queue.RESULTS)
+        meta, rows = retrieval._from_fresh_report(root, report)
+        if (meta["evidenceValidationPerformed"] is not True or report["invalidResults"]
+                or report["invalidAssessments"] or meta["policyVersion"] != approval["policyVersion"]):
+            return dict(result, reason="FACTORY_PROJECTION_UNVERIFIED")
+        pid = mapping["propositionId"]
+        row_map = {row["id"]: row for row in rows}
+        record_map = {rec["propositionId"]: rec for rec in report["records"]}
+        row = row_map[pid]
+        assessments = [a for a in record_map[pid]["assessments"] if a["id"] == mapping["assessmentId"]]
+        if len(assessments) != 1 or not eligible(mapping, row, assessments[0], as_of):
+            return dict(result, reason="PROPOSITION_NOT_ELIGIBLE")
+        for dep, expected in mapping["dependencyDigests"].items():
+            dependency = row_map.get(dep)
+            if (not dependency or dependency["digest"] != expected or dependency["factoryReady"] is not True
+                    or dependency["evidenceValidation"] != "PASS" or dependency["graphValidation"] != "PASS"
+                    or dependency["reviewStatus"] != "PASSED" or dependency["conflicts"]
+                    or dependency["negativeAssessments"] or dependency["lifecycle"] != "ACTIVE"
+                    or dependency["formalStatus"] == "REJECTED"
+                    or retrieval.legal_force(dependency, as_of)[0] != "IN_FORCE"):
+                return dict(result, reason="DEPENDENCY_NOT_VERIFIED")
+        entries, errors = rejection_inventory._load_results(root)
         if errors:
-            return dict(unknown, reason="INVALID_REVIEW_HISTORY")
+            return dict(result, reason="FINDING_HISTORY_UNVERIFIED")
         history = rejection_inventory._index_results(entries)
-        observations = finding_ledger.build(report, [], history)["observations"]
-        reason = _gate(rule, row, record, report, observations, as_of, domain)
-        if reason:
-            return dict(unknown, reason=reason)
-        return dict(_evaluate(rule, facts, as_of), ruleId=rule_id, ruleDigest=queue.sha(rule),
-                    provenance=rule["binding"], baseCommit=report["baseCommit"])
-    except (ValueError, KeyError, TypeError, StopIteration, OSError):
-        return dict(unknown, reason="VERIFICATION_UNAVAILABLE")
+        ledger = finding_ledger.build(report, [], history)
+        bound = {pid, *mapping["dependencyDigests"]}
+        if any(o["propositionId"] in bound and not o["closureVerified"] for o in ledger["observations"]):
+            return dict(result, reason="UNRESOLVED_MATERIAL_FINDING")
+        provenance = {"baseCommit": meta["baseCommit"], "policyVersion": meta["policyVersion"],
+                      "corpusDigest": meta["corpusDigest"], "sourceRegistryDigest": meta["sourceRegistryDigest"],
+                      "propositionId": pid, "propositionDigest": mapping["propositionDigest"],
+                      "assessmentId": mapping["assessmentId"], "assessmentResultDigest": assessments[0]["resultSha256"],
+                      "dependencyDigests": mapping["dependencyDigests"], "sourceDigests": mapping["sourceDigests"],
+                      "evidence": mapping["evidence"], "mappingDigest": approval["mappingDigest"],
+                      "semanticReviewReference": approval["reviewReference"]}
+        evaluated = evaluate_mapping(mapping, facts, as_of)
+        return {"engineVersion": VERSION, "ruleId": rule_id, "asOf": as_of,
+                "provenance": provenance, **evaluated}
+    except (ValueError, KeyError, TypeError, OSError, AttributeError):
+        return dict(result, reason="INVALID_OR_UNAVAILABLE_EVALUATION_INPUT")

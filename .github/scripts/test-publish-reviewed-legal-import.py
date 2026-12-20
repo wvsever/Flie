@@ -90,6 +90,24 @@ class PublicationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "UNEXPECTED_REGISTRY_INSERTION"):
             m.verify_registry(before, after.replace(marker, b"evil()\n" + marker), {"act-a": source}, {"act-a": index})
 
+    def test_long_registry_fields_use_canonical_format_and_reject_tampering(self):
+        source, _, _, index, _ = self.fixture()
+        source["title"] = "Long reviewed legislative title " * 5 + "with an apostrophe's meaning"
+        source["url"] = "https://example.invalid/" + "long-path-" * 12
+        entry = (m.render_registry_entry(source, index["archiveSha256"]) + "\n").encode()
+        self.assertIn(b"    title:\n", entry)
+        self.assertIn(b"    url:\n", entry)
+        marker = b"  // Sources without a copy:"
+        before = b"prefix\n" + marker + b"\nsuffix"
+        after = before.replace(marker, entry + marker)
+        m.verify_registry(before, after, {"act-a": source}, {"act-a": index})
+        with self.assertRaisesRegex(ValueError, "UNEXPECTED_REGISTRY_INSERTION"):
+            m.verify_registry(before, after.replace(b"long-path-", b"evil-path-", 1),
+                              {"act-a": source}, {"act-a": index})
+        with self.assertRaisesRegex(ValueError, "UNEXPECTED_REGISTRY_INSERTION"):
+            m.verify_registry(before, after.replace(b"    url:\n", b"    url: "),
+                              {"act-a": source}, {"act-a": index})
+
     def test_index_digest_and_passage_binding(self):
         _, _, _, index, _ = self.fixture()
         row = {"id": "act-a", "sha256": index["archiveSha256"], "extraction": "EXTRACTED", "passages": 1}
