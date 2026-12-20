@@ -664,8 +664,22 @@ class WorkflowTest(unittest.TestCase):
         wake = jobs["wake-bulk"]
         self.assertEqual(wake["needs"], "execute")
         self.assertEqual(wake["permissions"], {"contents": "read", "actions": "write"})
-        self.assertIn("needs.execute.outputs.bulk_ready == '1'", wake["if"])
+        self.assertIn("needs.execute.outputs.bulk_candidate == '1'", wake["if"])
         self.assertFalse(wake["concurrency"]["cancel-in-progress"])
+        writer = jobs["execute"]
+        self.assertEqual(writer["outputs"]["bulk_candidate"], "${{ steps.answer.outputs.bulk_candidate }}")
+        self.assertFalse(any("legal-factory-bulk-wake.py hint" in step.get("run", "")
+                             for step in writer["steps"]))
+        hint = next(step for step in wake["steps"] if step.get("id") == "bulk_hint")
+        self.assertIn("legal-factory-bulk-wake.py hint", hint["run"])
+        dispatch = next(step for step in wake["steps"] if "legal-factory-bulk-wake.py dispatch" in step.get("run", ""))
+        self.assertIn("steps.bulk_hint.outcome == 'success'", dispatch["if"])
+        self.assertIn("steps.bulk_hint.outputs.ready == '1'", dispatch["if"])
+        recovery = jobs["recover-publication-prs"]
+        self.assertIn("inputs.mode == 'publication'", recovery["if"])
+        recovery_step = recovery["steps"][-1]
+        self.assertIn("inputs.mode == 'recovery'", recovery_step["env"]["RECOVER_ALL"])
+        self.assertNotIn("inputs.mode == 'publication'", recovery_step["env"]["RECOVER_ALL"])
 
     def test_lease_fast_path_and_reporting_do_not_hold_unnecessary_setup(self):
         jobs = self.load("legal-factory-requests.yml")["jobs"]
