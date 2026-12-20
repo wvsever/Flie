@@ -71,7 +71,8 @@ jobs:
           # publish.sync stops holding the queue (default 120 and 240).
           INFRA_RETRIES: ${{ vars.FLIE_MERGE_QUEUE_INFRA_RETRIES }}
           CI_STUCK_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_CI_STUCK_MINUTES }}
-          # A queued runner is not active validation; release its main reservation sooner.
+          # Short runner wait applies to actual idle time, not the total age of a
+          # workflow that has progressed through dependent jobs. The hard CI timeout remains.
           CI_QUEUE_WAIT_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_CI_QUEUE_WAIT_MINUTES }}
           FACTORY_GIVE_UP_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_FACTORY_GIVE_UP_MINUTES }}
         run: python3 .github/scripts/merge-queue.py
