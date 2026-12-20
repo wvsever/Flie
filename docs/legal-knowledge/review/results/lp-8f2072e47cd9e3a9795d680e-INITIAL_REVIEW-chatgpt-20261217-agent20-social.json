@@ -1,0 +1,333 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8f2072e47cd9e3a9795d680e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-agent20-social"
+  },
+  "baseCommit": "a4e7f7047822c374b3b5a538feb6574483ffa3c8",
+  "startedAt": "2026-12-17T16:33:30Z",
+  "completedAt": "2026-12-17T16:43:22Z",
+  "assigned": [
+    "lk-261193a7-00e0-47cc-a040-54a927cfaccc",
+    "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+    "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+    "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+    "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+    "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+    "lk-aa113577-43b4-4cc9-a6e4-66375cd1fa71",
+    "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6",
+    "lk-c76a76de-f1ba-43c6-a357-aa779370d306",
+    "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5",
+    "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+      "inputSha256": "80845479be9d32b3a2c5ae633facfda713235d65fd66fbad2f1c39550dfb106a",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Parliamentary statements and estimates are not current employer obligations; do not use the reported date as a legal trigger.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75436baed82338201ac0123a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448779aab39c9265d543089e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Adopted Programme Act of 22 December 2023 and applicable consolidated implementing instruments; later operational guidance not independently examined.",
+        "Full contextual bundle not exhaustively examined; assessment bounded to the archived passages listed."
+      ],
+      "notes": "The bilingual 14 December 2023 committee report attributes the end-2025 operational expectation to Vanrobaeys in a question and the revenue expectation to Houtmeyers. Neither statement establishes an enacted legal commencement date. The record is historical parliamentary context, not a binding withholding rule.",
+      "attestation": {
+        "propositionSha256": "80845479be9d32b3a2c5ae633facfda713235d65fd66fbad2f1c39550dfb106a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+      "inputSha256": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The identification-card requirement and proportionality principle are separate duties with different legal conditions; assess separately if remediated.",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Inspector duties are contextual for inspected employers, not direct employer administrative duties.",
+          "evidenceIds": ["e1", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e32747f3e3f6c9302f61dd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e4b5916c26f7e22be69899c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c992b7342dede5672a63780c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e59cdb8e9dc781b0ef1c2bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Post-1 June 2026 amendments to the Social Penal Code, original Gazette amending instruments and complete cross-referenced provisions not independently verified.",
+        "Full contextual bundle not exhaustively examined; assessment bounded to the archived passages listed."
+      ],
+      "notes": "Articles 19 and 20 support the identification and proportionality requirements; the exception is investigation and establishment of anti-discrimination infringements under art. 42/1. The duty belongs to inspectors, not employers; two separate statutory requirements are combined.",
+      "attestation": {
+        "propositionSha256": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-aa113577-43b4-4cc9-a6e4-66375cd1fa71",
+      "inputSha256": "55ca85811a655dba54ceea1f43dfa9daae780869edce16a75cb5f463e23d9048",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "explanation": "The special reasoning requirement for access after 21:00 and before 05:00 belongs to the judicial-authorisation request and decision in paragraphs 2-3, not an unconditional requirement for all five access grounds.",
+          "evidenceIds": ["e9", "e7"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Paragraphs 2 and 3 require reasoned requests and decisions, specified supporting information and inclusion of the supporting documents in the file subject to complaint-source confidentiality and article 59; the summary omits these distinct safeguards.",
+          "evidenceIds": ["e6", "e7", "e9"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Inspection power, not a construction employer's routine administrative obligation.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c971b4213ad9a2f2b36bcfda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ee93de0fd9f67172d9ab109",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fea356e9abe17aa11a6d6035",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aa6f72235f2b6fa595c84bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-505b2baa3a161f6dea333327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ede9cd6a4fbd3862c7893911",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Post-1 June 2026 amendments to the Social Penal Code, original Gazette amending instruments and complete cross-referenced provisions not independently verified.",
+        "Full contextual bundle not exhaustively examined; assessment bounded to the archived passages listed."
+      ],
+      "notes": "Article 24 lists five access grounds and a maximum 48-hour decision period for judicial authorisation. The record compresses the separate request, decision and file-documentation safeguards. The special night-time reasoning condition concerns judicial authorisation; the record's unqualified wording about visits between 21:00 and 05:00 overextends it.",
+      "attestation": {
+        "propositionSha256": "55ca85811a655dba54ceea1f43dfa9daae780869edce16a75cb5f463e23d9048",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5",
+      "inputSha256": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The exception expressly requires a purpose of establishing an infringement of legislation on worker well-being during work and an accident that occurred or could occur as a result. The record's vague reference to an infringement during work omits that statutory subject and causal link.",
+          "evidenceIds": ["e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "Article 39 paragraph 3 also requires officer identity, complete identification of technical means, description and link to infringement, scale for close-ups, numbering multiple images/carriers and article 64 particulars; do not use the abbreviated list as a sufficiency test.",
+          "evidenceIds": ["e7", "e8", "e9", "e10"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Inspector image evidence is not equivalent to routine Flie work-order photos.",
+          "evidenceIds": ["e1", "e7"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a77c8e3271f616da56914c55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87bd590fedb882b5dcb8ad75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14e19e4fa305f7ce6439158d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15673ff26b9dec068acb87b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d011a9824134d693136fb56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cb644169763ff6b3575d7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Post-1 June 2026 amendments to the Social Penal Code, original Gazette amending instruments and complete cross-referenced provisions not independently verified.",
+        "Full contextual bundle not exhaustively examined; assessment bounded to the archived passages listed."
+      ],
+      "notes": "Article 39 permits inspector-created images and lawfully obtained third-party images; authorisation in inhabited premises is excepted for worker-welfare infringements causing or potentially causing an occupational accident. Special evidential weight for inspector-created images requires the complete statutory report particulars, not just time, place and attachment.",
+      "attestation": {
+        "propositionSha256": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-261193a7-00e0-47cc-a040-54a927cfaccc",
+      "inputSha256": "d2bed541d1367c0e4423a71c4447046e1c2718e28ccbdc559d08986c01642531",
+      "reason": "Deferred to separate evidence-review package; full primary passages have not yet been assessed."
+    },
+    {
+      "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+      "inputSha256": "f5d91e9ecfb8f9530d58100f73ad59ef9937666b32f25f887222a716c4bb9828",
+      "reason": "Deferred to separate evidence-review package; full primary passages have not yet been assessed."
+    },
+    {
+      "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+      "inputSha256": "f8900ff3fb655b65f8d809e27aeb0a7c9e882bd8c63febb6bf690175eae89300",
+      "reason": "Deferred to separate evidence-review package; full primary passages have not yet been assessed."
+    },
+    {
+      "propositionId": "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+      "inputSha256": "3a7a7c328c602ea2d9b247b5e3b19161752ecffc6e0bf6bf93a41a2c86938c45",
+      "reason": "Deferred to separate evidence-review package; full primary passages have not yet been assessed."
+    },
+    {
+      "propositionId": "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6",
+      "inputSha256": "9a478a4024d23a1e9a70cff0d9f1ad101dae0d5984cb331b0c8d192d184750d6",
+      "reason": "Deferred to separate evidence-review package; full primary passages have not yet been assessed."
+    },
+    {
+      "propositionId": "lk-c76a76de-f1ba-43c6-a357-aa779370d306",
+      "inputSha256": "cfe9045c3e1511e1a077a71b41e35441f439fc847e60f95f7b4d51011b3e28d6",
+      "reason": "Deferred to separate evidence-review package; full primary passages have not yet been assessed."
+    },
+    {
+      "propositionId": "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b",
+      "inputSha256": "9aba73bf5c3b34a2bb9b0bb7b8b0944ddf8e031e42f312ae7b4c767923cd5ca3",
+      "reason": "Deferred to separate evidence-review package; full primary passages have not yet been assessed."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a4e7f7047822c374b3b5a538feb6574483ffa3c8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a4e7f7047822c374b3b5a538feb6574483ffa3c8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.3
+    }
+  ],
+  "notes": "Classification only: three Social Penal Code propositions and one parliamentary reference. All existing rejections and restricted retrieval remain unchanged. No remediation."
+}
