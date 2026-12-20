@@ -703,6 +703,9 @@ def cmd_sweep(args):
     if args.lease_only and args.lane not in ("serialized", "core"):
         raise SystemExit("--lease-only requires the serialized or core lane")
     ex = executor(args)
+    # Only the dedicated recovery sweep may reuse a full quality projection.
+    # Branch-local readers and state-changing workers retain fresh execution.
+    ex.quality_report_reuse_enabled = args.lane == "read-only"
     started = time.monotonic()
     failed = 0
     expired = 0

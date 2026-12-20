@@ -7,7 +7,7 @@ import collections
 
 from . import finding_ledger, protocol, quality, queue, rejection_inventory, retrieval
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 REQUIRED = {
     "correctness": "CORRECT", "contextCompleteness": "COMPLETE",
     "evidenceCompleteness": "COMPLETE", "logicalCompleteness": "COMPLETE",
@@ -182,15 +182,41 @@ def query(root, report, domain, actor, jurisdiction, facts, source=None, text=No
     report = dict(report, _trustedDigestIndex={pid: r["propositionDigest"] for pid, r in records.items()})
     candidates = retrieval.query(rows, report["asOf"], domain, retrieval.MODES,
                                  text=text, source=source, ids=ids, limit=0)
-    out = []
-    counts = collections.Counter()
-    for row in candidates:
-        result = eligibility(row, records[row["id"]], report, blocks, findings, registry,
-                             domain, actor, jurisdiction, facts)
-        counts[result["classification"]] += 1
-        if result["authoritative"] or diagnostics:
-            out.append(result)
+    from . import trusted_passages
+    evaluated = [eligibility(row, records[row["id"]], report, blocks, findings, registry,
+                             domain, actor, jurisdiction, facts) for row in candidates]
+    trusted_passages.attach(root, evaluated, registry)
+    quality.require(report["baseCommit"] == queue.base_commit(root), "checkout changed during retrieval")
+    counts = collections.Counter(r["classification"] for r in evaluated)
+    out = [r for r in evaluated if r["authoritative"] or diagnostics]
     out.sort(key=lambda r: (not r["authoritative"], r["id"]))
     return dict(meta, trustedRetrievalVersion=VERSION, classifications=dict(sorted(counts.items())),
                 matchedCandidates=len(candidates), returned=min(len(out), limit),
                 notice="Verified only for the exact recorded scenario and as-of date; not compliance certification."), out[:limit]
+
+
+def distribution_eligibility(root, report, rows):
+    """Evaluate the exact recorded scope once per candidate, not an arbitrary user scenario.
+
+    The resulting authoritative classification is only for that recorded scope.
+    A runtime scenario still needs an independently approved executable mapping.
+    """
+    entries, errors = rejection_inventory._load_results(root)
+    quality.require(not errors, "invalid result inventory")
+    quality.require(report["baseCommit"] == queue.base_commit(root), "checkout changed")
+    history = rejection_inventory._index_results(entries)
+    blocks = _history_blocks(report)
+    findings = _finding_blocks(report, history)
+    registry = queue.read_sources(root)
+    records = {r["propositionId"]: r for r in report["records"]}
+    report = dict(report, _trustedDigestIndex={pid: r["propositionDigest"] for pid, r in records.items()})
+    results = {}
+    for row in rows:
+        if retrieval.mode(row, report["asOf"], "construction")[0] != "ACTIONABLE":
+            continue
+        scope = row.get("applicabilityScope") or {}
+        result = eligibility(row, records[row["id"]], report, blocks, findings, registry,
+                             "construction", scope.get("actor"), scope.get("jurisdiction"), scope.get("facts"))
+        if result["authoritative"]:
+            results[row["id"]] = result
+    return results

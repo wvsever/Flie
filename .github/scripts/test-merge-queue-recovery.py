@@ -110,6 +110,19 @@ class RecoveryTests(unittest.TestCase):
             rec.call(invoke, "POST", "/pulls", Mock(), Mock())
         self.assertEqual(invoke.call_count, 1)
 
+    def test_queue_listing_backoff_retries_live_without_dispatching_successors(self):
+        path = "/pulls?state=open&base=main&per_page=100&page=1"
+        invoke = Mock(side_effect=[http(503), http(503), http(503), http(503), []])
+        delay = Mock()
+        self.assertEqual(rec.call(invoke, "GET", path, Mock(), delay), [])
+        self.assertEqual([x.args[0] for x in delay.call_args_list], [2, 4, 15, 30])
+        invoke = Mock(side_effect=http(503))
+        delay = Mock()
+        with self.assertRaises(urllib.error.HTTPError):
+            rec.call(invoke, "GET", path, Mock(), delay)
+        self.assertEqual(invoke.call_count, 5)
+        self.assertEqual([x.args[0] for x in delay.call_args_list], [2, 4, 15, 30, 30])
+
     def test_rate_limit_headers_and_long_reset(self):
         error = http(403, headers={"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1000"})
         self.assertEqual(rec.classify(error)[0], "API_RATE_LIMIT")

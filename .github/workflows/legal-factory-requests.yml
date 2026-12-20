@@ -418,6 +418,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      actions: read
     steps:
       - name: Check out trusted reporting scripts
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -438,6 +439,17 @@ jobs:
         run: |
           set -o pipefail
           python3 scripts/legal-factory-publication-health.py | tee "$RUNNER_TEMP/factory-publication-health.json"
+      - name: Measure provider-recorded runner job timing
+        if: always() && !cancelled()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          if [ -s "$RUNNER_TEMP/factory-request-health.json" ]; then
+            python3 scripts/legal-factory-runner-health.py --health "$RUNNER_TEMP/factory-request-health.json" | tee "$RUNNER_TEMP/factory-runner-health.json"
+          else
+            echo 'Runner timing unavailable: request health report missing.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && !cancelled()
         with:
@@ -445,6 +457,7 @@ jobs:
           path: |
             ${{ runner.temp }}/factory-request-health.json
             ${{ runner.temp }}/factory-publication-health.json
+            ${{ runner.temp }}/factory-runner-health.json
           retention-days: 30
           if-no-files-found: warn
 

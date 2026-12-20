@@ -213,16 +213,34 @@ def diagnostic(notice, stage, error):
 def call(invoke, method, path, notice, sleep=time.sleep):
     """Retry reads and content-addressed trees only; reconcile ambiguous mutable writes."""
     safe = method == "GET" or (method == "POST" and path == "/git/trees")
-    for attempt in range(3):
+    # Production evidence: four consecutive workers exhausted the generic
+    # 2s/4s read retries on the queue listing. Back off in the same serialized
+    # worker instead of immediately launching another runner. Other reads
+    # retain the existing small retry budget; mutable writes are never replayed.
+    queue_listing = method == "GET" and path.startswith("/pulls?state=open&base=main")
+    attempts = 5 if queue_listing else 3
+    for attempt in range(attempts):
         try:
             return invoke()
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
             reason, status, _ = classify(error)
             if reason != "UNCLASSIFIED_HTTP_ERROR" or method != "GET":
                 diagnostic(notice, operation(method, path), error)
-            if not safe or reason not in TRANSIENT or attempt == 2:
+            if not safe or reason not in TRANSIENT:
+                raise
+            if attempt == attempts - 1:
+                if queue_listing and reason in {"API_TRANSIENT", "NETWORK_TRANSIENT"}:
+                    notice("Queue listing infrastructure retries exhausted; cooldown 30s before yielding")
+                    sleep(30)
                 raise
             delay = retry_delay(error, attempt)
+            if queue_listing and reason in {"API_TRANSIENT", "NETWORK_TRANSIENT"}:
+                delay = max(delay, (2, 4, 15, 30)[attempt])
+                try:
+                    delay = max(delay, int((getattr(error, "headers", None) or {}).get("Retry-After", 0)))
+                except (TypeError, ValueError):
+                    pass
+                notice(f"Queue listing transient failure; backoff {delay}s before live retry")
             # Never spend the worker's entire budget waiting for an API reset.
             if delay > 60:
                 raise

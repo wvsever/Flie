@@ -750,6 +750,9 @@ jobs:
       - name: Test legal review factory tooling
         run: python3 scripts/test-legal-factory.py
 
+      - name: Test bounded Factory runner timing telemetry
+        run: python3 scripts/test-legal-factory-runner-health.py
+
       - name: Test construction-dispute benchmark grader and fixtures
         run: python3 scripts/test-dispute-benchmark.py
 

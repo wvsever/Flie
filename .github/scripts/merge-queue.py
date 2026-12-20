@@ -45,8 +45,10 @@ FACTORY_RETRY_MINUTES = 15
 # A priority label advances effective creation by 24 hours. An older ordinary
 # PR still outranks newly arriving priority work; the lane is not absolute.
 PRIORITY_ADVANCE = datetime.timedelta(hours=24)
-IMMUTABLE_CACHE_MAX_ENTRIES = 128
-IMMUTABLE_CACHE_MAX_BYTES = 16 * 1024 * 1024
+# Keep exact immutable objects across several admission cycles, with a hard memory cap.
+IMMUTABLE_CACHE_MAX_ENTRIES = 384
+IMMUTABLE_CACHE_MAX_BYTES = 32 * 1024 * 1024
+BATCH_NEGATIVE_SCAN_ENABLED = True
 IMMUTABLE_CACHE = OrderedDict()
 IMMUTABLE_CACHE_BYTES = 0
 IMMUTABLE_CACHE_HITS = 0
@@ -850,6 +852,38 @@ def ci_approval_state(pr, base, runs, workflow="ci.yml"):
             if len(unrelated) == 1 and len(other_rows) == 1:
                 notice(f"#{pr['number']}: suite {suite} belongs to {other_workflow}, not {workflow}")
                 continue
+        # A suite can belong to another PR workflow (CodeQL, acceptance,
+        # wake-up, etc.), or be omitted by the workflow-specific listing.
+        # Resolve its identity through the repository-wide suite filter.
+        # A conflicting/nonempty target listing is not overridden.
+        if not rows:
+            broad = api("GET", f"/actions/runs?check_suite_id={suite}&per_page=100")
+            broad_rows = broad["workflow_runs"]
+            if broad.get("total_count", len(broad_rows)) != len(broad_rows):
+                raise RuntimeError("Incomplete repository-wide suite listing")
+            if len(broad_rows) == 1:
+                candidate = broad_rows[0]
+                path = candidate.get("path")
+                exact = (candidate.get("check_suite_id") == suite
+                         and candidate.get("head_sha") == head
+                         and candidate.get("head_branch") == branch
+                         and candidate.get("event") == "pull_request"
+                         and type(candidate.get("id")) is int and candidate["id"] > 0
+                         and any(p.get("number") == pr["number"] and (p.get("head") or {}).get("sha") == head
+                                 and (p.get("base") or {}).get("sha") == base
+                                 for p in candidate.get("pull_requests") or []))
+                # GitHub reports paths with an optional @ref suffix.
+                identity = path.split("@", 1)[0] if isinstance(path, str) else ""
+                if exact and re.fullmatch(r"\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml", identity):
+                    if identity == f".github/workflows/{workflow}":
+                        recovered.append(candidate)
+                        notice(f"#{pr['number']}: recovered suite {suite} through repository-wide listing")
+                    else:
+                        # This identifies a different workflow, not a passed
+                        # check. Required checks and branch protection remain
+                        # independently enforced on the exact merge tree.
+                        notice(f"#{pr['number']}: suite {suite} belongs to {identity}, not {workflow}")
+                    continue
         unresolved.append(suite)
     merged = list({r["id"]: r for r in runs + recovered}.values())
     if unresolved:
@@ -1011,20 +1045,53 @@ def recover_blocked_candidate(pr, owner, base):
     return True
 
 
+CI_DISPATCH_VISIBILITY_SECONDS = 90
+CI_DISPATCH_RECEIPT_LIMIT = 128
+CI_DISPATCH_RECEIPTS = OrderedDict()
+
+
 def dispatch_branch_ci(branch, head):
-    """Dispatch ci.yml on a branch and wait briefly until GitHub lists the new run, so that a sweep starting right
-    after this one sees it and does not dispatch a duplicate. Returns True when the run is visible."""
+    """Dispatch CI once while its exact-head run propagates.
+
+    A receipt only suppresses redundant writes; it cannot establish a CI
+    result or authorize a merge. Return True only for a live visible run.
+    """
     runs = ci_runs(head)
-    # A source run may have appeared since the caller classified the head.
-    # Never dispatch a competing workflow for an already active exact head.
+    relevant = relevant_runs(runs, head, branch)
+    key = ranking_cache_key(branch, head)
+    current = monotonic()
+    # Do not evict an unexpired receipt to make space for another dispatch.
+    for expired in [k for k, (started, _) in CI_DISPATCH_RECEIPTS.items()
+                    if not 0 <= current - started < CI_DISPATCH_VISIBILITY_SECONDS]:
+        CI_DISPATCH_RECEIPTS.pop(expired)
+    before = frozenset(r["id"] for r in relevant)
+    receipt = CI_DISPATCH_RECEIPTS.get(key)
     if any(r["status"] in {"queued", "pending", "requested", "waiting", "in_progress"}
-           for r in relevant_runs(runs, head, branch)):
+           for r in relevant):
+        CI_DISPATCH_RECEIPTS.pop(key, None)
         notice(f"CI dispatch avoided: {branch} {head[:12]} already has active CI")
         return True
-    before = {r["id"] for r in runs}
+    if receipt is not None:
+        if before - receipt[1]:
+            CI_DISPATCH_RECEIPTS.pop(key, None)
+            return True  # newly visible; next admission still evaluates actual result
+        notice(f"CI dispatch deferred: {head[:12]} exact-head visibility grace")
+        return False
+    # Batch preparation may have attempted the same source dispatch before
+    # falling back to ordinary admission. Its receipt is a negative hint only.
+    batch_receipt = globals().get("_batch_source_dispatches", {}).get(("ci.yml", branch, head))
+    if batch_receipt is not None and 0 <= (now() - batch_receipt).total_seconds() < CI_DISPATCH_VISIBILITY_SECONDS:
+        notice(f"CI dispatch deferred: {head[:12]} batch dispatch visibility grace")
+        return False
+    if len(CI_DISPATCH_RECEIPTS) >= CI_DISPATCH_RECEIPT_LIMIT:
+        notice("CI dispatch deferred: exact-head visibility receipt capacity")
+        return False
+    # Record before the POST: a lost response may still create a run.
+    CI_DISPATCH_RECEIPTS[key] = (current, before)
     dispatch_ci(branch)
     for _ in range(6):
         if {r["id"] for r in relevant_runs(ci_runs(head), head, branch)} - before:
+            CI_DISPATCH_RECEIPTS.pop(key, None)
             return True
         sleep(5)
     return False
@@ -1381,6 +1448,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
     # The fresh pre-write and pre-merge head/base checks below are unchanged.
     base = main_sha() if observed_base is None else observed_base
     trace("candidate_evaluation", pr=number, head=head, base=base)
+    # Ranking is advisory; independently resolve the exact comparison before acting.
     comparison = api("GET", f"/compare/{base}...{head}?per_page=1")
     if comparison["behind_by"] != 0:
         publication = publication_id(branch)
@@ -1466,7 +1534,13 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         if enabled:
             try:
                 api("PUT", f"/pulls/{number}/update-branch", {"expected_head_sha": head})
-                trace("branch_update_requested", pr=number, head=head, base=base)
+                previous_run = latest_run(running, head, branch)
+                trace("branch_update_requested", pr=number, head=head, base=base,
+                      state=stale_ci, runId=previous_run.get("id") if previous_run else None,
+                      runAttempt=(previous_run.get("run_attempt") or 1) if previous_run else None)
+                notice("Queue synchronization diagnostic v1: " + json.dumps(
+                    {"pr": number, "head": head, "base": base, "state": stale_ci,
+                     "runId": previous_run.get("id") if previous_run else None}, sort_keys=True))
             except urllib.error.HTTPError as error:
                 outcome = update_refused(pr, error, enabled)
                 if outcome == "skip":
@@ -1904,14 +1978,14 @@ def bounded_preparation_deadline(started, deadline, priority):
     return min(deadline, started + PRIORITY_PREPARE_SECONDS) if priority else deadline
 
 
-def in_flight_first(pulls):
+def in_flight_first(pulls, observed_base=None):
     """Rank priority lanes before current-base investment at safe admission boundaries.
 
     Within a lane, retain the existing synchronization/CI preference and
     effective age ordering. Known red blocked heads remain last. Already
     reserved heads and active groups are reconciled separately.
     """
-    base = main_sha()
+    base = main_sha() if observed_base is None else observed_base
     lanes = priority_lanes(pulls)
     ranked, stale = [], []
     for index, pr in enumerate(pulls):
@@ -1955,6 +2029,11 @@ def in_flight_first(pulls):
             "first": ordered[0][2]["number"] if ordered else None,
         }, sort_keys=True))
     return [pr for _, _, pr in ordered]
+
+
+def rank_at_base(pulls, base):
+    """Reuse a live base observation for scheduling only, never final admission."""
+    return in_flight_first(pulls, observed_base=base)
 
 
 def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocked=None, cleanup_state=None):
@@ -2093,6 +2172,7 @@ def prewarm_ci(reserved, ordered, attempted):
                     or pr["mergeable"] is not True):
                 continue
             head, branch = pr["head"]["sha"], pr["head"]["ref"]
+            # A positive scheduling hint is not authority to start CI.
             if api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"] != 0:
                 continue
             state, runs, _ = ci_approval_state(pr, base, ci_runs(head))
@@ -2124,6 +2204,7 @@ def prewarm_ci(reserved, ordered, attempted):
         "staleSnapshotSkips": stale_skips, "listingSkips": listing_skips,
         "candidateDetailReads": detail_reads, "occupiedSlots": occupied,
     }, sort_keys=True))
+    return occupied
 
 
 def prefile_next(head, ordered, prefiles):
@@ -2244,6 +2325,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     preparation_deadline = None
     preparation_started = None
     ci_lookahead_attempted = set()
+    stale_source_attempted = set()
     global _batch_priority_waiting
     _batch_priority_waiting = False
     batch = None
@@ -2340,7 +2422,14 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                         ordered = (progress["ordered"] if next_lookahead == float("-inf")
                                    else candidates(list(pages("/pulls?state=open&base=main"))))
                         if any(p["number"] != number for p in ordered):
-                            phase_call("ci_lookahead", prewarm_ci, number, ordered, ci_lookahead_attempted)
+                            occupied = phase_call("ci_lookahead", prewarm_ci, number, ordered, ci_lookahead_attempted)
+                            # Use otherwise idle slots once per reservation. This
+                            # cannot overtake the reserved head or mutate sources.
+                            if (batch is not None and next_lookahead == float("-inf")
+                                    and occupied == 0):
+                                phase_call("stale_source_lookahead", batch.prewarm_stale_sources,
+                                           sys.modules[__name__], number, ordered, owner,
+                                           stale_source_attempted, min(CI_LOOKAHEAD, 2))
                     except Exception as error:  # noqa: BLE001 - optional preparation only
                         notice(f"CI lookahead scan deferred: {type(error).__name__}")
                     next_lookahead = monotonic() + CI_LOOKAHEAD_SECONDS
