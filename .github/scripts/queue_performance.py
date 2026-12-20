@@ -283,11 +283,12 @@ def batch_record(data):
     """Bound and type-check queue diagnostics from the actual reconcile step."""
     events = {"rejected", "source_ci", "path_policy", "base_path_changed", "overlap", "workload_rejection",
               "scan", "validation", "created", "merged", "abandoned", "eligibility", "preparation_transition",
-              "preparation_fallback"}
+              "preparation_fallback", "preparation_progress", "abandon_requested", "validation_run",
+              "validation_reservation_expired", "sync_observed", "queue_snapshot", "partial_admission_deferred"}
     if data.get("event") not in events:
         return None
     clean = {"event": data["event"]}
-    for k in ("reason", "state", "mode", "workflow", "mergeableState"):
+    for k in ("reason", "state", "mode", "workflow", "mergeableState", "stage", "status"):
         v = data.get(k)
         if isinstance(v, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", v):
             clean[k] = v
@@ -297,11 +298,13 @@ def batch_record(data):
             clean[k] = v
     for k in ("pr", "group", "candidates", "capacity", "estimatedSeconds", "fileCount", "pressure",
               "changedCount", "duplicateCount", "unsupportedCount", "count", "budgetSeconds", "fileCap",
-              "independentSeconds", "previousEstimate", "marginal", "observedSeconds"):
+              "independentSeconds", "previousEstimate", "marginal", "observedSeconds",
+              "runId", "runAttempt", "ageSeconds", "limitMinutes", "ready", "waiting", "blocked",
+              "currentMembers", "staleMembers"):
         v = data.get(k)
         if type(v) is int and 0 <= v <= 10**15:
             clean[k] = v
-    for k in ("members", "selected", "deferred"):
+    for k in ("members", "selected", "deferred", "prepared", "current", "stale", "readyMembers", "preparingMembers"):
         v = data.get(k)
         if isinstance(v, list):
             clean[k] = [n for n in v[:20] if type(n) is int and 0 < n <= 10**15]
