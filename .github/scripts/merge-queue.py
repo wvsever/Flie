@@ -1523,9 +1523,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         mark(pr, "queue:blocked", "GitHub did not merge", enabled)
         return "skip"
     clear_state(fresh, enabled, QUEUE_LABELS)
-    # Workflow-token merges do not trigger push workflows; App merges do. Reconciled next sweep.
-    if not use_review_app:
-        dispatch_ci("main")
+    # The review-only App merge triggers main push workflows; reconcile next sweep.
     return "merged"
 
 
