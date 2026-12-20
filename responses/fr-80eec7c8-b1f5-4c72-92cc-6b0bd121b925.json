@@ -1,0 +1,87 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-20T08:31:28Z",
+  "executorCommit": "8134d0e63ad186bc03d3f5cb356df4456f579ca4",
+  "requestCommit": "115a5fd9ce11bb52964adc859b425234f98b5391",
+  "runAttempt": "1",
+  "runId": "50602095781",
+  "startedAt": "2026-12-20T08:31:27Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b925",
+ "requestSha256": "d14b4ea28ab1d3ee1a176fee7f6d25d874b3a6efa6ffed9b2cce46586d24be15",
+ "result": {
+  "ownClaims": [
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 539,
+    "packageId": "lp-8c4790c7209a54ed4438df44",
+    "role": "REVIEWER",
+    "state": "QUEUED"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 553,
+    "packageId": "lp-3e7e3df4701dca5fbb4d4a59",
+    "role": "REVIEWER",
+    "state": "COMPLETE"
+   }
+  ],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 454,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 113,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 0,
+     "COMPLETE": 176,
+     "IMPROVING": 0,
+     "QUEUED": 277,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 567
+   },
+   "membersBlocked": 31,
+   "membersCompleted": 1792,
+   "revision": 813,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 0,
+    "COMPLETE": 176,
+    "IMPROVING": 0,
+    "QUEUED": 390,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt-temporal-p2-20261219-b",
+ "status": "OK"
+}
