@@ -1336,6 +1336,23 @@ def cmd_report(args):
     return 0
 
 
+def persist_bulk_request(remote_name, branch, parent, request_id, raw):
+    # Private index, no execution of code on the request branch, no force push.
+    with tempfile.TemporaryDirectory() as tmp:
+        env = git_env({"GIT_INDEX_FILE": str(pathlib.Path(tmp) / "index")})
+        def plumbing(*command, data=None):
+            return subprocess.run(["git", *command], cwd=ROOT, input=data, env=env,
+                                  capture_output=True, check=True).stdout.decode().strip()
+        plumbing("read-tree", parent)
+        blob = plumbing("hash-object", "-w", "--stdin", data=raw)
+        path = f"{remote.REQUEST_DIR}/{request_id}.json"
+        plumbing("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
+        tree = plumbing("write-tree")
+        commit = plumbing("commit-tree", tree, "-p", parent, "-m", f"Bulk publication request {request_id}")
+        plumbing("push", remote_name, f"{commit}:refs/heads/{branch}")
+    return commit
+
+
 def cmd_bulk_plan(args):
     """Persist one ordinary publish.prepare request before the publication sweep.
 
@@ -1400,20 +1417,7 @@ def cmd_bulk_plan(args):
                "baseCommit": main, "createdAt": remote.stamp(ex.now())}
     raw = remote.pretty(request)
     remote.validate_request(raw, request_id + ".json", health.BULK_SESSION)
-    # Private index, no execution of code on the request branch, no force push.
-    with tempfile.TemporaryDirectory() as tmp:
-        env = git_env({"GIT_INDEX_FILE": str(pathlib.Path(tmp) / "index")})
-        def plumbing(*command, data=None):
-            return subprocess.run(["git", *command], cwd=ROOT, input=data, env=env,
-                                  capture_output=True, check=True).stdout.decode().strip()
-        parent = tip or main
-        plumbing("read-tree", parent)
-        blob = plumbing("hash-object", "-w", "--stdin", data=raw)
-        path = f"{remote.REQUEST_DIR}/{request_id}.json"
-        plumbing("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
-        tree = plumbing("write-tree")
-        commit = plumbing("commit-tree", tree, "-p", parent, "-m", f"Bulk publication request {request_id}")
-        plumbing("push", args.remote, f"{commit}:refs/heads/{branch}")
+    commit = persist_bulk_request(args.remote, branch, tip or main, request_id, raw)
     plan.update(requestId=request_id, requestCommit=commit, durableRequest=True)
     step_summary("Bulk publication admission", plan)
     return 0
