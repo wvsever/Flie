@@ -1618,6 +1618,18 @@ class QueueSimulation(unittest.TestCase):
             return result
         q.api = api
 
+    @patch.object(q, "CI_QUEUE_WAIT_MINUTES", 2)
+    def test_two_minute_runner_reservation_yields_without_cancelling_ci(self):
+        pull = self.gh.add(1, labels=(q.READY, q.PRIORITY))
+        run = self.pending(1, (NOW - datetime.timedelta(seconds=121)).isoformat())
+        run["status"] = "queued"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+        self.assertEqual(run["status"], "queued")
+        self.assertEqual(self.gh.merges(), [])
+        self.assertFalse(any(c[0] == "POST" and c[1].endswith("/cancel") for c in self.gh.calls))
+        run["status"] = "in_progress"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+
     def test_priority_polling_and_frozen_preparation_cap(self):
         self.assertEqual(q.polling_seconds(False), 15)
         self.assertEqual(q.polling_seconds(True), 5)
