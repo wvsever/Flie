@@ -100,14 +100,27 @@ export async function readLegalKnowledge(
       throw new Error('Unverified object');
     }
     bytes += data.byteLength;
-    const value: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(data));
+    const decoded = new TextDecoder().decode(data);
+    // Workers typings do not expose fatal decoding. Reject replacement decoding
+    // (and other non-round-tripping inputs) before parsing verified JSON.
+    const roundTrip = new TextEncoder().encode(decoded);
+    const original = new Uint8Array(data);
+    if (
+      roundTrip.length !== original.length ||
+      roundTrip.some((byte, index) => byte !== original[index])
+    ) {
+      throw new Error('Invalid UTF-8 object');
+    }
+    const value: unknown = JSON.parse(decoded);
     return value;
   }
 
   async function respond(payload: unknown): Promise<Response> {
     const body = JSON.stringify({ version, asOf, data: payload });
     const data = new TextEncoder().encode(body);
-    const etag = '"' + (await hash(data.buffer)) + '"';
+    const buffer = new ArrayBuffer(data.byteLength);
+    new Uint8Array(buffer).set(data);
+    const etag = '"' + (await hash(buffer)) + '"';
     const headers = {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'private, no-cache',
