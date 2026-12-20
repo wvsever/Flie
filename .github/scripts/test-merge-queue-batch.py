@@ -553,6 +553,42 @@ class BatchTests(unittest.TestCase):
         batch.remember_structural(q, BASE, prs[1], batch.Ineligible("source CI is not green"))
         self.assertNotIn((BASE, B), batch.structural_rejections(q))
 
+    def test_negative_scan_hint_is_bounded_and_invalidated_by_live_identity(self):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(BATCH_NEGATIVE_SCAN_ENABLED=True, labels=lambda p: set(p.get("labels", [])),
+                            candidates=lambda p: p, notice=Mock())
+        with patch.object(batch, "scan_uncached", return_value=([], [])) as scan, \
+                patch.object(batch.time, "monotonic", return_value=100):
+            for _ in range(3):
+                self.assertEqual(batch.scan(q, prs, "owner", BASE, 6), ([], []))
+            self.assertEqual(scan.call_count, 1)
+            batch.scan(q, prs, "owner", BASE, 6)
+            self.assertEqual(scan.call_count, 2)
+            prs[0]["labels"] = ["queue:priority"]
+            batch.scan(q, prs, "owner", BASE, 6)
+            self.assertEqual(scan.call_count, 3)
+            batch.scan(q, prs, "owner", OLD, 6)
+            self.assertEqual(scan.call_count, 4)
+            batch.scan(q, prs, "owner", OLD, 6, preparing=True)
+            self.assertEqual(scan.call_count, 5)
+            batch.scan(q, prs, "owner", OLD, 6, required_first=(1, A))
+            self.assertEqual(scan.call_count, 6)
+            prs[0]["head"]["sha"] = "e" * 40
+            batch.scan(q, prs, "owner", BASE, 6)
+            self.assertEqual(scan.call_count, 7)
+
+    def test_negative_scan_hint_expires_and_never_caches_positive_admission(self):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(BATCH_NEGATIVE_SCAN_ENABLED=True, labels=lambda p: set(),
+                            candidates=lambda p: p, notice=Mock())
+        with patch.object(batch, "scan_uncached", side_effect=[([], []), (prs, []), (prs, [])]) as scan, \
+                patch.object(batch.time, "monotonic", return_value=100) as clock:
+            self.assertEqual(batch.scan(q, prs, "owner", BASE, 6), ([], []))
+            clock.return_value = 131
+            self.assertEqual(batch.scan(q, prs, "owner", BASE, 6), (prs, []))
+            self.assertEqual(batch.scan(q, prs, "owner", BASE, 6), (prs, []))
+            self.assertEqual(scan.call_count, 3)
+
     def test_cross_member_proposition_references_fail_closed(self):
         first = "lk-11111111-1111-4111-8111-111111111111"
         second = "lk-22222222-2222-4222-8222-222222222222"
