@@ -1589,6 +1589,11 @@ def markdown(report):
     s = report["summary"]
     lines = ["# LR7-B quality baseline", "", f"Commit: {report['baseCommit']} · as of {report['asOf']}",
              "", "Diagnostic only; unknown is not false or complete. No semantic conclusions from legacy decisions.", ""]
+    history = report.get("historyReconciliations", {})
+    if history.get("publicationAuthenticationPerformed") is True:
+        lines += ["Assessment history publication authentication was performed. Authenticated noncurrent records are not verified current outcomes.", ""]
+    else:
+        lines += ["Assessment history publication authentication was NOT performed. Zero verified outcomes here do not establish an authentication failure; use hosted Factory quality.report.", ""]
     for k,v in s.items():
         if isinstance(v,int):
             lines.append(f"- {k}: {v}")

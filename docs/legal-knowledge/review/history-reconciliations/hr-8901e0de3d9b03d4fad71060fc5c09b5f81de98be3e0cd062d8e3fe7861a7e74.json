@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-545abf650f32b72fe4f4c103f08e762108b04325678110830e7c20cd1561fd38",
+        "assessmentSha256": "545abf650f32b72fe4f4c103f08e762108b04325678110830e7c20cd1561fd38",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json"
+      },
+      {
+        "assessmentId": "qa-5c6070c29c35b2ec64c83f36347ec77ffb911d86ea2fad24a5f8f8043d0a1a45",
+        "assessmentSha256": "5c6070c29c35b2ec64c83f36347ec77ffb911d86ea2fad24a5f8f8043d0a1a45",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "d0952976434f49cf73cd036a162c49315d4d818de63de93c4b97b9f31a2dcaf6",
+    "propositionId": "lk-17685048-6e38-4b93-b391-935ea8d267dc",
+    "results": [
+      {
+        "completedAt": "2026-12-17T15:26:00Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "b791bb2805bf56640629ea90c1a716997e74a6234d188b17561fa3a363b317ab",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "6433051466de6cbf6914221583f076e7425a4b30614597a5b3b693e856d92127",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9"
+      },
+      {
+        "completedAt": "2026-12-15T09:42:13Z",
+        "disposition": "CORRECT",
+        "itemSha256": "e36af58cfb0e379da6b5e1c89aa8f8ee17e29ce5a81d24dc0ecf4a0fdd6c7ac7",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+        "resultSha256": "ad3f60ce603d0e0e4176354c0a67a09a1c62ffbceb17f5014ce87236d4a0852b",
+        "reviewerSession": "chatgpt-lr7c04-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  },
+  "packageId": "lp-64936db12d7ec0fd1ee089fd",
+  "fence": 570,
+  "reviewerSession": "gpt62-environment-reconcile-20261220",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-20",
+  "outcome": "UNRESOLVED",
+  "differenceDimensions": ["SCOPE", "MATERIALITY", "EVIDENCE_AVAILABILITY"],
+  "scope": "VLAREBO art.9, version 1106066 from 2008-06-01; Flemish soil security determination, not generic contractor deposit.",
+  "conclusion": "OVAM fixes amount using approved estimate, with justified lower amount or treatment-risk-based higher amount. Initial amount differs from subsequent changes under arts.11–12 and duration under art.10. Historical reviews differ on materiality and correction necessity; retain MAJOR scope finding and no approval.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json": "Recognizes art.9 does not establish trigger or later alteration; minor classification leaves complete legal basis unread.",
+    "docs/legal-knowledge/review/results/lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json": "Major scope finding on broad adjustment wording is not negated by later incomplete review; narrowing and identifying security trigger remain necessary."
+  },
+  "evidence": [
+    {
+      "passageId": "p-268a926d5ed17ad29ad4e22e",
+      "passageSha256": "41f78e48a9780256831035640edfad94dd134c9d26f1d7c2ce09641fb6c390e7",
+      "provision": "VLAREBO art. 9",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "versionId": "1106066"
+    }
+  ],
+  "blockers": [
+    "Verify linked Bodemdecreet security trigger and authentic version history; resolve major versus minor scope finding and assess exact corrected proposition independently."
+  ]
+}
