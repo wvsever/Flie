@@ -1506,7 +1506,7 @@ def cmd_bulk_plan(args):
 
 
 def cmd_pool_refill(args):
-    """Durably request and execute one bounded refill on trusted main."""
+    """Durably execute bounded seed and refill phases on trusted main."""
     if args.lane != "read-only":
         raise SystemExit("pool-refill requires the read-only lane")
     main_ref = fetch_main(args)
@@ -1550,23 +1550,39 @@ def cmd_pool_refill(args):
                 return 0
     print("Factory prepared pool admission v1: " + json.dumps(
         dict(admission, trigger="REFILL"), sort_keys=True), flush=True)
-    request_id = f"fr-{uuid.uuid4()}"
-    request = {"schemaVersion": remote.SCHEMA_VERSION, "requestId": request_id,
-               "sessionId": remote.PREPARED_POOL_SESSION, "operation": "queue.preparePool",
-               "parameters": {"target": target},
-               "baseCommit": main, "createdAt": remote.stamp(ex.now())}
-    raw = remote.pretty(request)
-    remote.validate_request(raw, request_id + ".json", remote.PREPARED_POOL_SESSION)
-    commit = persist_bulk_request(args.remote, branch, tip or main, request_id, raw,
-                                  message_prefix="Prepared review pool request")
-    process_branch(ex, branch, commit, main_ref, "read-only")
-    receipt = ex.stored_response(request_id)
-    if receipt is None:
-        raise claims.LedgerError("prepared pool refill remains unanswered")
-    report = receipt.get("result", {})
-    step_summary("Prepared review pool", {"requestId": request_id, "status": receipt["status"],
-                                          **{k: v for k, v in report.items() if k not in {"entries", "skipped"}}})
-    return 0 if receipt["status"] in {"OK", "STALE"} else 1
+    # Publish a small cold-start seed first, then grow it independently.
+    # Each phase is an ordinary immutable request with its own bounded budget.
+    targets = (4, target) if available == 0 and target > 4 else (target,)
+    for index, phase_target in enumerate(targets):
+        if remote.remote_branch_tip(ex, args.main) != main or fetch_request_tip(args, branch) != tip:
+            step_summary("Prepared review pool", dict(admission, trigger="MAIN_OR_REQUEST_ADVANCED"))
+            return 0
+        ex.store.refresh()
+        request_id = f"fr-{uuid.uuid4()}"
+        request = {"schemaVersion": remote.SCHEMA_VERSION, "requestId": request_id,
+                   "sessionId": remote.PREPARED_POOL_SESSION, "operation": "queue.preparePool",
+                   "parameters": {"target": phase_target},
+                   "baseCommit": main, "createdAt": remote.stamp(ex.now())}
+        raw = remote.pretty(request)
+        remote.validate_request(raw, request_id + ".json", remote.PREPARED_POOL_SESSION)
+        tip = persist_bulk_request(args.remote, branch, tip or main, request_id, raw,
+                                   message_prefix="Prepared review pool request")
+        process_branch(ex, branch, tip, main_ref, "read-only")
+        receipt = ex.stored_response(request_id)
+        if receipt is None:
+            raise claims.LedgerError("prepared pool refill remains unanswered")
+        report = receipt.get("result", {})
+        step_summary("Prepared review pool", {"requestId": request_id, "status": receipt["status"],
+                                              "phase": index + 1, "adaptiveTarget": target,
+                                              **{k: v for k, v in report.items() if k not in {"entries", "skipped"}}})
+        if receipt["status"] != "OK":
+            return 0 if receipt["status"] == "STALE" else 1
+        # A fully exhausted or entirely failed seed must not immediately retry
+        # the same work. Demand or recovery can revisit it later.
+        if (not report.get("preparedPropositions")
+                or report["eligiblePropositions"] <= report["preparedPropositions"]):
+            break
+    return 0
 
 
 def cmd_new_request(args):
