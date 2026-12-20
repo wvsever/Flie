@@ -2037,6 +2037,15 @@ def maybe_speculate(q, active, listed, owner, size):
         q.notice(f"Speculative preparation deferred ({type(error).__name__}); ordinary queue continues")
 
 
+def potentially_owner_authored(pr, owner):
+    """Negative-only listing hint; unknown or malformed metadata cannot exclude."""
+    user = pr.get("user")
+    login = user.get("login") if isinstance(user, dict) else None
+    if not isinstance(login, str) or not login.strip() or not isinstance(owner, str) or not owner.strip():
+        return True
+    return login.lower() == owner.lower()
+
+
 def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
     """Reconcile normally, or admit a green group led by a reserved single-PR head.
 
@@ -2098,7 +2107,20 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
                 q.notice(f"#{candidate['number']}: blocker recovery deferred ({type(error).__name__})")
         if recovered:
             listed = list(q.pages("/pulls?state=open&base=main"))
-    if len(q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])) < 2:
+    available = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
+    # Authorship is a necessary (not sufficient) condition for a constituent.
+    # A complete listing can rule out a possible pair without ranking, review,
+    # CI, or per-PR reads. Missing author metadata remains potentially eligible;
+    # every positive admission still uses fresh details and the existing gates.
+    # Keep non-owner PRs in the ordinary queue and in mixed-cohort fairness
+    # ordering. Never use this shortcut to authorize a merge.
+    possible = [p for p in available if potentially_owner_authored(p, owner)]
+    if len(possible) < 2:
+        if len(available) >= 2:
+            batch_diagnostic(q, "authorship_shortfall", candidates=len(available),
+                             potentialOwnerCandidates=len(possible),
+                             nonOwnerCandidates=len(available) - len(possible),
+                             reason="NOT_OWNER_AUTHORED")
         q._batch_sync_poll_hint = None
         q._batch_ci_poll_hint = None
         q._batch_prepared_cohort = None
