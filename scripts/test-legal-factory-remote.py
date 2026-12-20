@@ -2540,6 +2540,32 @@ class RequestValidationTest(Fixture):
 
 
 class ClaimTest(Fixture):
+    def test_lr7c_queue_excludes_live_claims_and_enforces_exclusivity_on_old_queue(self):
+        ex = self.runner()
+        parameters = {"scope": "all", "size": 1, "maxSize": 10, "includeRejected": True}
+        before = self.ok(ex, "queue.build", parameters)
+        data = ex.stored_json(before["requestId"], "queue.json")
+        package = data["packages"][0]
+        n = next(n for n in (1, 2, 3) if package["members"][0]["id"] == pid(n))
+        # An older ordinary claim is not revoked, and the same proposition is
+        # omitted from new allocation even if its package has a different ID.
+        ordinary, fence = self.claim(ex, [n], session=SESSION_B)
+        blocked = self.send(ex, self.request("claims.claim", {
+            "packageId": package["packageId"], "queueRequestId": before["requestId"], "role": "REVIEWER"}))
+        self.assertEqual(blocked["status"], "CONFLICT")
+        after = self.ok(ex, "queue.build", parameters)
+        self.assertEqual(after["result"]["allocation"]["activeExcluded"], 1)
+        self.assertNotIn(pid(n), {m["id"] for k in ex.stored_json(after["requestId"], "queue.json")["packages"]
+                                  for m in k["members"]})
+        self.ok(ex, "claims.release", {"packageId": ordinary["packageId"], "fence": fence}, SESSION_B)
+        claimed = self.ok(ex, "claims.claim", {"packageId": package["packageId"],
+                            "queueRequestId": before["requestId"], "role": "REVIEWER"})
+        self.assertTrue(claimed["result"]["claim"]["exclusiveLR7C"])
+        qid, normal = self.define(ex, [n], SESSION_B)
+        overlap = self.send(ex, self.request("claims.claim", {"packageId": normal["packageId"],
+                            "queueRequestId": qid, "role": "REVIEWER"}, SESSION_B))
+        self.assertEqual(overlap["status"], "CONFLICT")
+
     def test_explicit_package_claim_and_digest_lookup_skip_full_projection(self):
         ex = self.runner()
         expected = ex.snapshot(False)
@@ -2993,6 +3019,30 @@ class AssessmentTest(Fixture):
                 "resultReference": name, "resultSha256": queue.sha(review), "provenance": "INDEPENDENT_SEMANTIC",
                 "dimensions": dims, "productRelevance": {"construction": dim},
                 "findingSubcodes": [{"findingId": "f1", "subcode": "OUTSIDE_PRODUCT_SCOPE"}]}
+
+    def test_lr7c_queue_suppresses_complete_same_day_staged_reassessment(self):
+        ex = self.runner()
+        parameters = {"scope": "all", "size": 1, "maxSize": 10, "includeRejected": True}
+        original = self.ok(ex, "queue.build", parameters)
+        package = next(k for k in ex.stored_json(original["requestId"], "queue.json")["packages"]
+                       if [m["id"] for m in k["members"]] == [pid(1)])
+        old, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(old)
+        dims = {k: {"value": value, "rationale": "Synthetic unresolved dimension",
+                    "reviewedScope": "Synthetic facts", "evidenceRefs": ["e1"], "missingSources": []}
+                for k, value in quality.UNKNOWN.items()}
+        assessment = dict(self.assessment(review, **dims), lifecycleStage="REASSESSMENT")
+        submitted = self.ok(ex, "submit.result", {"fence": fence, "result": review,
+                            "assessments": [assessment]}, SESSION_B)
+        self.ok(ex, "claims.complete", {"packageId": old["packageId"], "fence": fence,
+                    "submissionRequestId": submitted["requestId"]}, SESSION_B)
+        updated = self.ok(ex, "queue.build", parameters)
+        self.assertEqual(updated["result"]["allocation"]["sameDayReassessmentsExcluded"], 1)
+        retry = self.send(ex, self.request("claims.claim", {"packageId": package["packageId"],
+                          "queueRequestId": original["requestId"], "role": "REVIEWER"}))
+        self.assertEqual(retry["errors"][0]["code"], "LR7C_ALREADY_REASSESSED")
+        # Intentional independent follow-up is still available.
+        self.claim(ex, [1], session=SESSION_A)
 
     def test_pinned_assessment_context_reuses_static_inputs_and_keeps_stale_refusal(self):
         ex = self.runner()
