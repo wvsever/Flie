@@ -115,6 +115,25 @@ class Conditions(unittest.TestCase):
         self.assertEqual(app.evaluate_mapping(m, facts(contractDate="2026-06-30"), DATE)["state"], "APPLIES")
         self.assertEqual(app.evaluate_mapping(m, facts(contractDate="2026-02-30"), DATE)["state"], "UNKNOWN")
 
+    def test_reviewed_calendar_deadline_and_unknown_compliance(self):
+        m = mapping()
+        m.update(kind="DEADLINE", timing={"eventField": "workStartDate", "calendarDays": -1})
+        result = app.evaluate_mapping(m, facts(workStartDate="2026-12-20"), DATE)
+        self.assertEqual(result["deadline"], "2026-12-19")
+        self.assertEqual(result["compliance"], "UNKNOWN")
+        for value in (None, "2026-02-30", "0001-01-01"):
+            result = app.evaluate_mapping(m, facts(workStartDate=value), DATE)
+            self.assertEqual(result["state"], "UNKNOWN")
+            self.assertNotIn("action", result)
+            self.assertNotIn("deadline", result)
+        self.assertEqual(app.evaluate_mapping(m, facts(exceptionApplies=True), DATE)["state"], "NOT_APPLICABLE")
+        for timing in ({"eventField": "actor", "calendarDays": 1},
+                       {"eventField": "workStartDate", "calendarDays": True},
+                       {"eventField": "workStartDate", "calendarDays": 36601}):
+            m["timing"] = timing
+            with self.assertRaises(ValueError):
+                app.evaluate_mapping(m, facts(), DATE)
+
     def test_three_valued_disjunction_and_negation(self):
         m = mapping()
         m["condition"] = {"op": "any", "args": [compare("actor", "employer"),
