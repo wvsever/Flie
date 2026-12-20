@@ -1705,11 +1705,11 @@ def preparation_queue_signature(q, listed):
                  for p in q.candidates(listed))
 
 
-def remember_pending_sync_poll(q, listed, base, stale):
+def remember_pending_sync_poll(q, listed, base, stale, mixed=False):
     """Save a read-only scheduling hint after actual sync filing/recovery."""
     ids = tuple(q.sync_request_id("batch:" + q.publication_id(pr["head"]["ref"]),
                                   pr["head"]["sha"], base) for pr in stale)
-    if len(ids) < 2 or len(set(ids)) != len(ids):
+    if len(ids) < (1 if mixed else 2) or len(set(ids)) != len(ids):
         return
     q._batch_sync_poll_hint = (base, preparation_queue_signature(q, listed),
                                ids, q.now(), 0)
@@ -1808,6 +1808,22 @@ def pending_ci_poll(q, listed, base):
         return False
 
 
+def pending_preparation_poll(q, listed, base):
+    """For mixed cohorts, both independent negative-only waits must hold."""
+    has_sync = getattr(q, "_batch_sync_poll_hint", None) is not None
+    has_ci = getattr(q, "_batch_ci_poll_hint", None) is not None
+    if has_sync and has_ci:
+        if pending_sync_poll(q, listed, base) and pending_ci_poll(q, listed, base):
+            batch_diagnostic(q, "pending_mixed_poll", base=base)
+            return True
+        # A response, completed check or uncertainty on either side requires
+        # a full scan, never a fallback to the other half's waiting hint.
+        q._batch_sync_poll_hint = None
+        q._batch_ci_poll_hint = None
+        return False
+    return pending_sync_poll(q, listed, base) or pending_ci_poll(q, listed, base)
+
+
 def preparation_identity(pr):
     return pr["number"], pr["head"]["ref"]
 
@@ -1886,12 +1902,18 @@ def prepare(q, listed, owner, base, size):
         q._batch_pending_ci_capture = None
     if stale:
         outcome = prepare_syncs(q, stale, base)
-        # Only an all-stale cohort can take the read-only fast path. If even
-        # one source is current, keep polling/starting its exact CI normally.
-        if outcome == "busy" and not current:
+        # Mixed cohorts can also wait cheaply if every unfinished current
+        # source has a visible exact pending CI attempt. Both halves must
+        # remain pending; a change in either forces full re-admission.
+        if outcome == "busy" and (not current or (waiting and set(waiting) == set(pending))):
             try:
-                remember_pending_sync_poll(q, listed, base, stale)
+                remember_pending_sync_poll(q, listed, base, stale, mixed=bool(current))
+                if current and q._batch_sync_poll_hint is not None:
+                    q._batch_ci_poll_hint = (base, preparation_queue_signature(q, listed),
+                                             tuple(pending[number] for number in waiting), q.now(), 0)
             except Exception as error:  # noqa: BLE001 - optional hint
+                q._batch_sync_poll_hint = None
+                q._batch_ci_poll_hint = None
                 batch_diagnostic(q, "pending_sync_poll_fallback", base=base,
                                  reason=type(error).__name__)
         return outcome
@@ -2295,7 +2317,7 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
         q._batch_ci_poll_hint = None
         return "fallback"
     if reserved is None and allow_prepare:
-        if pending_sync_poll(q, listed, base) or pending_ci_poll(q, listed, base):
+        if pending_preparation_poll(q, listed, base):
             return "preparing"
     q._batch_sync_poll_hint = None
     q._batch_ci_poll_hint = None

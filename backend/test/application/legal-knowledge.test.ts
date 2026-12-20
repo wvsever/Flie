@@ -25,8 +25,14 @@ async function fixture() {
   const detail = await put({ id, digest, kind: 'obligation', applicability: 'UNKNOWN' });
   const page = await put([{ id, digest, jurisdiction: 'BE', detailDigest: detail }]);
   const version = await put({
-    schema: 'flie-legal-distribution-v1',
+    schema: 'flie-legal-distribution-v2',
     domain: 'construction',
+    trustedRetrievalVersion: '1.0.0',
+    applicabilityVersion: '1.0.0',
+    baseCommit: 'b'.repeat(40),
+    corpusDigest: 'c'.repeat(64),
+    sourceRegistryDigest: 'd'.repeat(64),
+    policyVersion: 'synthetic',
     asOf,
     partitions: [{ kind: 'obligation', pages: [page] }],
   });
@@ -78,6 +84,24 @@ describe('versioned legal knowledge transport', () => {
     const unlisted = '&kind=obligation&page=0&id=lk-00000002-0000-4000-8000-000000000000';
     expect((await readLegalKnowledge(f.request(unlisted), f.store)).status).toBe(404);
     expect(f.reads).toEqual([f.version, f.page]);
+  });
+
+  it('returns UNKNOWN for a proposition without an approved mapping', async () => {
+    const f = await fixture();
+    const query = '&kind=obligation&page=0&id=' + id;
+    const response = await readLegalKnowledge(
+      new Request(f.request(query).url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ actor: 'employer' }),
+      }),
+      f.store,
+    );
+    expect(response.status).toBe(200);
+    expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(await response.json()).toMatchObject({
+      data: { state: 'UNKNOWN', reason: 'NO_INDEPENDENTLY_APPROVED_MAPPING' },
+    });
   });
 
   it('fails closed on corrupt or missing bytes', async () => {
