@@ -607,6 +607,12 @@ class WorkflowTest(unittest.TestCase):
                             next(i for i, step in enumerate(job["steps"]) if "Ensure PDF" in step.get("name", "")))
         materialize_read = next(step for step in read_only["steps"] if "git sparse-checkout disable" in step.get("run", ""))
         self.assertIn("git sparse-checkout set scripts docs/legal-knowledge/propositions", materialize_read["run"])
+        self.assertIn("git sparse-checkout set scripts .github/scripts legal-sources docs/legal-knowledge/generated",
+                      materialize_read["run"])
+        self.assertIn('$SOURCE_ONLY', materialize_read["run"])
+        self.assertIn('$PREFLIGHT_OUTCOME', materialize_read["run"])
+        self.assertEqual(materialize_read["env"]["SOURCE_ONLY"],
+                         "${{ steps.pending.outputs.read_only_source_only }}")
         self.assertIn("steps.pending.outputs.read_only != '0'", materialize_read["if"])
         pending = next(step for step in read_only["steps"] if step.get("id") == "pending")
         self.assertTrue(pending["continue-on-error"])
@@ -619,6 +625,10 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("steps.pending.outcome != 'success'", process["if"])
         self.assertIn("steps.pending.outputs.read_only != '0'", process["if"])
         self.assertIn('process --branch "$REQUEST_BRANCH"', process["run"])
+        self.assertIn('[ "$SOURCE_ONLY" = 1 ]', process["run"])
+        self.assertIn('[ "$PREFLIGHT_OUTCOME" = success ]', process["run"])
+        self.assertIn('--commit "$CLASSIFIED_COMMIT"', process["run"])
+        self.assertEqual(process["env"]["SOURCE_ONLY"], "${{ steps.pending.outputs.read_only_source_only }}")
         self.assertNotIn("sweep", json.dumps(read_only))
         self.assertIn("--lane serialized", json.dumps(serialized))
         # Verify the actual state-changing sweep, including adaptive scheduling and priority routing.
@@ -638,13 +648,14 @@ class WorkflowTest(unittest.TestCase):
         triggers = wf.get("on", wf.get(True))
         mode = triggers["workflow_dispatch"]["inputs"]["mode"]
         self.assertEqual(mode["default"], "recovery")
-        self.assertEqual(mode["options"], ["recovery", "serialized", "publication"])
+        self.assertEqual(mode["options"], ["recovery", "serialized", "publication", "bulk"])
         jobs = wf["jobs"]
         self.assertEqual(jobs["route"]["if"], "github.event_name == 'push' && github.event.deleted != true")
         # Manual dispatch may enter the claim writer only on trusted main,
         # and publication-only dispatch must never enter it.
         self.assertIn("github.event_name != 'workflow_dispatch' || "
-                      "(github.ref == 'refs/heads/main' && inputs.mode != 'publication')",
+                      "(github.ref == 'refs/heads/main' && inputs.mode != 'publication' && "
+                      "inputs.mode != 'bulk')",
                       jobs["execute"]["if"])
         self.assertEqual(jobs["publish"]["needs"], ["route", "execute"])
         self.assertIn("always() && !cancelled()", jobs["publish"]["if"])
@@ -654,6 +665,48 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("--first legal-factory/requests/flie-merge-queue --drain-passes 3", answer["run"])
         self.assertEqual(jobs["publish"]["concurrency"]["group"], "legal-factory-publications")
         self.assertFalse(jobs["publish"]["concurrency"]["cancel-in-progress"])
+        # Targeted bulk wake-up is publication-only; no claim writer or full report.
+        self.assertIn("inputs.mode == 'recovery'", jobs["recover-read-only"]["if"])
+        self.assertNotIn("inputs.mode == 'bulk'", jobs["recover-read-only"]["if"])
+        planner = next(step for step in jobs["publish"]["steps"]
+                       if "bulk-plan" in step.get("run", ""))
+        self.assertIn("inputs.mode == 'bulk'", planner["if"])
+        wake = jobs["wake-bulk"]
+        self.assertEqual(wake["needs"], "execute")
+        self.assertEqual(wake["permissions"], {"contents": "read", "actions": "write"})
+        self.assertIn("needs.execute.outputs.bulk_candidate == '1'", wake["if"])
+        self.assertFalse(wake["concurrency"]["cancel-in-progress"])
+        writer = jobs["execute"]
+        self.assertEqual(writer["outputs"]["bulk_candidate"], "${{ steps.answer.outputs.bulk_candidate }}")
+        self.assertFalse(any("legal-factory-bulk-wake.py hint" in step.get("run", "")
+                             for step in writer["steps"]))
+        hint = next(step for step in wake["steps"] if step.get("id") == "bulk_hint")
+        self.assertIn("legal-factory-bulk-wake.py hint", hint["run"])
+        dispatch = next(step for step in wake["steps"] if "legal-factory-bulk-wake.py dispatch" in step.get("run", ""))
+        self.assertIn("steps.bulk_hint.outcome == 'success'", dispatch["if"])
+        self.assertIn("steps.bulk_hint.outputs.ready == '1'", dispatch["if"])
+        recovery = jobs["recover-publication-prs"]
+        self.assertIn("inputs.mode == 'publication'", recovery["if"])
+        recovery_step = recovery["steps"][-1]
+        self.assertIn("inputs.mode == 'recovery'", recovery_step["env"]["RECOVER_ALL"])
+        self.assertNotIn("inputs.mode == 'publication'", recovery_step["env"]["RECOVER_ALL"])
+
+    def test_request_refresh_is_main_only_and_outside_writers(self):
+        jobs = self.load("legal-factory-requests.yml")["jobs"]
+        job = jobs["refresh-request-workflows"]
+        self.assertNotIn("needs", job)
+        self.assertIn("github.ref == 'refs/heads/main'", job["if"])
+        self.assertIn("github.event_name == 'schedule'", job["if"])
+        self.assertIn("inputs.mode == 'recovery'", job["if"])
+        self.assertIn("FLIE_FACTORY_REQUEST_REFRESH_ENABLED != 'false'", job["if"])
+        self.assertNotIn("inputs.mode == 'bulk'", job["if"])
+        self.assertEqual(job["permissions"], {"contents": "write"})
+        self.assertTrue(job["continue-on-error"])
+        self.assertNotIn(job["concurrency"]["group"], {jobs["execute"]["concurrency"]["group"],
+                                                       jobs["publish"]["concurrency"]["group"]})
+        self.assertEqual(job["steps"][0]["with"]["ref"], "${{ github.event.repository.default_branch }}")
+        self.assertIn("legal-factory-refresh-requests.py", job["steps"][-1]["run"])
+        self.assertIn("--apply", job["steps"][-1]["run"])
 
     def test_lease_fast_path_and_reporting_do_not_hold_unnecessary_setup(self):
         jobs = self.load("legal-factory-requests.yml")["jobs"]
