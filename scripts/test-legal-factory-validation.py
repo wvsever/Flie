@@ -594,7 +594,7 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("--lane read-only pool-refill --if-low", pool["steps"][-1]["run"])
         refresh = wf["jobs"]["refresh-request-workflows"]
         self.assertEqual(refresh["concurrency"], requests["refresh-request-workflows"]["concurrency"])
-        self.assertNotIn("workflow_dispatch", refresh["if"])
+        self.assertIn("inputs.reason == 'main-advanced'", refresh["if"])
         wake = requests["wake-prepared-pool"]
         self.assertEqual(wake["needs"], "execute")
         self.assertIn("needs.execute.outputs.pool_refill == '1'", wake["if"])
