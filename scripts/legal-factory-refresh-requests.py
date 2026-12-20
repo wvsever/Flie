@@ -21,7 +21,7 @@ from legalfactory.remotestore import git_env, push_failure_kind
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WORKFLOW = ".github/workflows/legal-factory-requests.yml"
 SHA = re.compile(r"[0-9a-f]{40}\Z")
-AUTOMATION_SESSIONS = {"flie-merge-queue", "flie-bulk-publication"}
+AUTOMATION_SESSIONS = {"flie-merge-queue", "flie-bulk-publication", remote.PREPARED_POOL_SESSION}
 MAX_REFRESH = 20
 ACTIVE_HOURS = 6
 
