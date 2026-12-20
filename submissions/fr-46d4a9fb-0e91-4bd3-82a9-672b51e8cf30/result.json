@@ -1,0 +1,766 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3061a5a18e95f28de8060677",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261220-1731-8c4f"
+  },
+  "baseCommit": "f7154ec95dcd1e9f656054a1f9eec402607e7df3",
+  "startedAt": "2026-12-20T18:36:07Z",
+  "completedAt": "2026-12-20T19:01:03Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+    },
+    {
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    }
+  ],
+  "assigned": [
+    "lk-808a60a3-1118-45db-b903-5757fb793623",
+    "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+    "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+    "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+    "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+    "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+    "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+    "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+    "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+    "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-808a60a3-1118-45db-b903-5757fb793623",
+      "inputSha256": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "CRITICAL",
+          "path": "/exceptions/0",
+          "explanation": "The report's chain-liability abandonment is a historical description; subsequent social and fiscal provisions expressly reintroduce stepped liability.",
+          "proposedCorrection": "Separate 2007 explanatory context from applicable successor provisions; retain unresolved effective dates.",
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The conjunctive contract-date and payment-date debt description is not a complete current liability condition; the archived statute includes debts arising during performance.",
+          "proposedCorrection": "Bind precise operative conditions, VAT-exclusive bases and exceptions separately for each regime.",
+          "evidenceIds": [
+            "e5",
+            "e7"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49959e7566ca8f49d9bbd226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete current scope, exceptions, implementation and amendment chain; actual historic fiscal suspension and its end; original operative 2008 versions."
+      ],
+      "attestation": {
+        "propositionSha256": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "The report accurately describes the 2007 policy design, but the liability condition cannot be reused as a current rule. Subsequent Art. 30bis §3 covers debts arising during performance, §3/2 restores stepped liability, §4 states 35% excluding VAT; recovery code Art. 54 §8 restores stepped fiscal liability and Art. 55 states 15% excluding VAT. Distinguish the two regimes and their operative versions."
+    },
+    {
+      "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+      "inputSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b6c670d025bef6268a6f6ee6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcae1563bd84283be0609ac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f551df350a6a89b7f3ed3d9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "2026 continuation after repeal of contractor registration article.",
+        "blind": false
+      },
+      "notes": "Original bilingual text confirms notification within fifteen days, effect as an Art. 3 application and interim continuation of registration. Consolidated Art. 6 expressly repealed from 1 September 2012. PASS concerns the bounded historical clause only, not current legal applicability or acceptance for production."
+    },
+    {
+      "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+      "inputSha256": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The DmfA route in the original article expressly requires RSZ validation, not merely transmission via DmfA and the Crossroads Bank.",
+          "proposedCorrection": "State the validation requirement and alternative direct declarations accurately; separately bind the successor law and historical interval.",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1389f33d91131c4ceb912d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full repeal amendment and commencement note; current successor amendment history and implementation beyond the archived text."
+      ],
+      "attestation": {
+        "propositionSha256": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "2026 debt-status assessment; EUR 70 and DmfA data availability.",
+        "blind": false
+      },
+      "notes": "Original provision requires both validated DmfA data through the Crossroads Bank or direct PDOK declarations for non-DmfA employers, and no more than EUR 70. Claim omits express RSZ validation in the DmfA route. Consolidated Art. 26 §2 is deleted; successor statute contains the same inclusive threshold. Exact repeal marker date is not in the retrieved deletion passage."
+    },
+    {
+      "propositionId": "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+      "inputSha256": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Original Art. 5 §2 permits a substitute sworn or solemn declaration if the designated criminal-record documents are not issued in the state concerned; exception is only mentioned in limitations.",
+          "proposedCorrection": "Preserve the exact limited documentary substitution as a historical exception, not a current registration duty.",
+          "evidenceIds": [
+            "e2",
+            "e7"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Document list is illustrative, not complete: professional registration, corporate instruments, category-specific approvals and VAT proof appear in §1.",
+          "proposedCorrection": "Separate category-specific document requirements or explicitly narrow this record to an illustrative historical summary.",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e6"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba125c8a346a8813a4c243da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af73a8d18ab29068a106cf27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c13974912b7010baa8df60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dbd796f4e58768db2d5db8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b04df1aafecf56af98f92134",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eac12a61656e65e57edb4c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81f50f6e86ef4be7f3769694",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2c384e0d588b4b090f12f96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full original Art. 2 category and eligibility cross-reference context not independently completed."
+      ],
+      "attestation": {
+        "propositionSha256": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "2026 registration inquiry; former document requirements not applicable.",
+        "blind": false
+      },
+      "notes": "The listed examples are supported, but Art. 5 §1 also specifies registration in the professional register for every applicant, corporate founding documents, proof of approvals and specified VAT attestations. §2 allows sworn/solemn declarations for designated unavailable criminal-record documents. Art. 5 repealed 1 September 2012."
+    },
+    {
+      "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+      "inputSha256": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dcae1563bd84283be0609ac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f551df350a6a89b7f3ed3d9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d28745763067fdeb617e2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "2026 incorporation; registration provision repealed.",
+        "blind": false
+      },
+      "notes": "Original text confirms company as notifying actor, fifteen days from deed, new application under Art. 3 and interim deemed registration. Consolidated Art. 6 explicitly repealed from 1 September 2012. Historical textual PASS only; no current-law restoration."
+    },
+    {
+      "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+      "inputSha256": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Historical exception is not interchangeable with successor statutory wording and amended Art. 34bis advance-payment conditions; precise historical repeal date not independently verified in the deletion passage.",
+          "proposedCorrection": "Bind dated original and successor provisions separately, verify Art. 34bis version intervals; keep restricted.",
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-92e4333acd28048dc16af88c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Exact repeal commencement instrument/note, complete historically applicable Art. 34bis versions and present amendment chain."
+      ],
+      "attestation": {
+        "propositionSha256": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "2026 RSZ debtor assessment, distinction between original and amended provisions.",
+        "blind": false
+      },
+      "notes": "Original text supports EUR 2500 inclusive and PC 124 prior-year quarter condition. The archived successor statute refers to PC 124 and Art. 34bis advances without retaining that wording in §3/1; archived Art. 34bis contains K-4 and/or K-2 conditions and separate advance-payment mechanics. Original §1 deleted in consolidated decree. Do not equate original and successor conditions."
+    },
+    {
+      "propositionId": "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+      "inputSha256": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Explanatory report is not operative law; its complete-application wording differs from Art. 12 filing trigger and transitional Art. 33 receipt trigger.",
+          "proposedCorrection": "Separate the report's account from binding historical provisions; verify any actual hearing and radiation deadline basis.",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e7"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "1 January 2009 is a projected platform date in the report, not evidence that the operational condition was actually met.",
+          "proposedCorrection": "Bind actual operational commencement separately or leave unknown.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e5"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0966ae5a35d1dd467b49575",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85bfd24048374c8d682b2f56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e43ff4a625d220bc8c8acab7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54d052ca5422b4329d96b204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49959e7566ca8f49d9bbd226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dba03f0b9261f6bf6a91d0f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fd380ed861c0d32a677eb89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a36e495a0a96c690df0e6ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Actual historical IT platform operation date, complete operative radiation hearing/deadline basis and all relevant registration repeal instruments."
+      ],
+      "attestation": {
+        "propositionSha256": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "2026 registration inquiry after repeal of operative Art. 12.",
+        "blind": false
+      },
+      "notes": "Report describes a complete application, expected 1 January 2009 IT operation and a hearing/one-month radiation deadline. Operative Art. 12 §1 uses filing through the central platform, Art. 33 substitutes receipt of directly filed application during the transition; Art. 13 specifies grounds and refers to Art. 12 §2 quorum/votes. The report alone does not establish actual platform operation or binding hearing/deadline. Art. 12 repealed 1 September 2012."
+    },
+    {
+      "propositionId": "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+      "inputSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The event-defined cutoff is textually supported, but no actual date or complete historical applicability interval is evidenced.",
+          "proposedCorrection": "Keep the transition historical and record the actual operational event only after independent verification.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dfac0b7c655a82663d07e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67125bb44052a12942a457f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a36e495a0a96c690df0e6ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authoritative evidence of actual platform operational date and complete historic registration commencement/transition timeline."
+      ],
+      "attestation": {
+        "propositionSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "2026 contractor registration inquiry; Art. 12 repealed in 2012.",
+        "blind": false
+      },
+      "notes": "The original and consolidated text match: direct filing through the last day of the quarter in which the platform became operational; receipt triggers two months. The provision remains textually present but the underlying registration regime is spent; exact platform operational event/date not established. No inference from report's proposed January 2009 date."
+    },
+    {
+      "propositionId": "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+      "inputSha256": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Cross-referenced eligibility and information-request provisions are not completely verified; the deadline also has the direct-filing transitional trigger.",
+          "proposedCorrection": "Retain historical context; bind complete Art. 2 and Art. 10 §2 and the Art. 33 exception before claiming full scope.",
+          "evidenceIds": [
+            "e1",
+            "e4",
+            "e5"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bd31164ffdf18a737e43981",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba52dbdd6acbe6f65bf92f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a5fb7d52c9ec2f51a35984",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a36e495a0a96c690df0e6ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete original Art. 2 and Art. 10 §2 including its concluding qualification; actual platform operation date."
+      ],
+      "attestation": {
+        "propositionSha256": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "2026 registration decision; former article repealed.",
+        "blind": false
+      },
+      "notes": "Original Art. 12 confirms filing through platform, two months and reasoned registered-letter one-month extension; failure to answer a valid Art. 10 §2 request is a rejection ground. Art. 33 substitutes receipt during direct filing transition. Art. 12 explicitly repealed from 1 September 2012. Art. 10 §2 excerpt ends in a further qualification and Art. 2 conditions are not fully read."
+    },
+    {
+      "propositionId": "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce",
+      "inputSha256": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "CRITICAL",
+          "path": "/quantities/0",
+          "explanation": "Report's from-EUR-70 wording conflicts with operative inclusive EUR 70 tolerance in original Art. 26 §2 and archived successor §3/1.",
+          "proposedCorrection": "Use the binding inclusive threshold for the applicable version, distinguish report wording, test exactly EUR 70 and greater than EUR 70.",
+          "evidenceIds": [
+            "e8",
+            "e9"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The report's previous-month worker count is not the archived amended Art. 34bis §1 rule (penultimate month and additional conditions); §2 differs.",
+          "proposedCorrection": "Bind correct historical/current versions and distinct advance-payment scenarios; do not infer present applicability.",
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Original applicable Art. 34bis historical version and later amendment/implementation chain, complete current debt-status context and exact Art. 26 repeal commencement."
+      ],
+      "attestation": {
+        "propositionSha256": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "The report says PDOK debt counted from EUR 70, while original Art. 26 §2 and successor Art. 30bis §3/1 state no more than EUR 70, inclusive. Report describes previous-month third worker; archived amended Art. 34bis §1 says third manual worker at end of penultimate month, subject to further conditions; §2 is distinct. Separate historical report from binding rules; no current applicability certification."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at f7154ec95dcd1e9f656054a1f9eec402607e7df3",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at f7154ec95dcd1e9f656054a1f9eec402607e7df3",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "notes": "Independent LR7-C reassessment; prior-review exposure and embedded prior cross-checks mean no blindness is asserted. Historical textual PASS does not promote current legal retrieval or establish current applicability. Explicitly preserve unresolved temporal and contextual evidence. All deterministic execution and validation through Factory GitHub Actions."
+}
