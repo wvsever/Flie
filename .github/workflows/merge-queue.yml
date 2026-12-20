@@ -35,6 +35,7 @@ jobs:
           python3 .github/scripts/test-merge-queue.py
           python3 .github/scripts/test-merge-queue-batch.py
           python3 .github/scripts/test-merge-queue-recovery.py
+          python3 .github/scripts/test-merge-queue-reviewed-import.py
       - name: Create restricted review-only merge token
         if: vars.FLIE_OWNER_MERGE_APP_CLIENT_ID != ''
         id: owner-token

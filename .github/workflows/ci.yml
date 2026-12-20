@@ -79,6 +79,7 @@ jobs:
           python3 .github/scripts/test-merge-queue.py
           python3 .github/scripts/test-merge-queue-batch.py
           python3 .github/scripts/test-merge-queue-recovery.py
+          python3 .github/scripts/test-merge-queue-reviewed-import.py
           python3 .github/scripts/test-queue-cancellation-report.py
       - name: Classify changes
         id: scope
