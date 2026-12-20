@@ -34,6 +34,8 @@ RESPONSE_BRANCH = "legal-factory/responses"
 PUBLISH_PREFIX = "legal-factory/publish/"
 CLAIMS_BRANCH = "legal-factory/claims"
 MAX_REQUEST_BYTES = 4 * 1024 * 1024
+MAX_PUBLICATION_SUBMISSIONS = 50
+MAX_EXPANDED_PUBLICATION_RECORDS = 200
 REQUEST_ID = re.compile(r"fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
 SESSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{3,63}\Z")  # also a git branch name component
 REQUEST_FILE = re.compile(REQUEST_DIR + r"/(fr-[0-9a-f-]{36})\.json\Z")
@@ -2961,7 +2963,7 @@ def check_legacy_result_publication(ex, wt, paths, submission_ids, record=False)
 
 
 def op_publish_prepare(ex, request, given):
-    p = params(given, required={"submissionRequestIds": id_list(REQUEST_ID, "request IDs", high=10)},
+    p = params(given, required={"submissionRequestIds": id_list(REQUEST_ID, "request IDs", high=MAX_PUBLICATION_SUBMISSIONS)},
                optional={"record": boolean, "report": pattern(REPORT, "a report file name such as remote-2026-12-12.md"),
                          "title": text(120)})
     branch = PUBLISH_PREFIX + request["requestId"]
@@ -3035,6 +3037,13 @@ def op_publish_prepare(ex, request, given):
         assessments.extend(("docs/legal-knowledge/review/assessments/" + ident + ".json", raw)
                            for ident, raw in bound_assessments.items())
         staged.append((rid, response["result"]["resultFile"], result_raw, props))
+    # Preserve the legacy ten-submission contract. Expanded publications must
+    # also fit a record budget, so a larger ID limit cannot create unbounded work.
+    if len(p["submissionRequestIds"]) > 10:
+        record_count = (sum(len(json.loads(raw)["assigned"]) for _, _, raw, _ in staged)
+                        + len(temporal) + len(reconciliations) + len(repairs))
+        if record_count > MAX_EXPANDED_PUBLICATION_RECORDS:
+            raise invalid(f"expanded publication exceeds {MAX_EXPANDED_PUBLICATION_RECORDS} records")
     # Pin the exact base object, not a shared remote-tracking ref that another
     # publication worker can move while this worker validates.
     base_ref = remote_branch_tip(ex, ex.main_ref)
