@@ -121,7 +121,7 @@ def retained_claims(repo):
         raise ValueError("unverified claim ledger blob")
     raw = base64.b64decode(row["content"])
     if (len(raw) != row.get("size")
-            or hashlib.sha1(f"blob {len(raw)}\\0".encode() + raw).hexdigest() != sha):
+            or hashlib.sha1(f"blob {len(raw)}".encode() + bytes([0]) + raw).hexdigest() != sha):
         raise ValueError("claim ledger blob mismatch")
     claims = json.loads(raw).get("claims")
     if not isinstance(claims, list) or any(not isinstance(c, dict) for c in claims):
