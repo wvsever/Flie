@@ -1,0 +1,732 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f191e5f77cf1894459a6f026",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261220-lr7c-8d29b4"
+  },
+  "baseCommit": "3d4d4593c5401b1112f649c8a92fd501cf4ba2f4",
+  "startedAt": "2026-12-20T19:16:59Z",
+  "completedAt": "2026-12-20T19:26:48Z",
+  "assigned": [
+    "lk-5c7189d2-a39d-4c72-9b56-8e21d4f9a011",
+    "lk-a71e3d8c-a71c-4bd3-9e82-c8d2a7f10008",
+    "lk-a8c21f7e-e4b7-4a2d-9f31-c1b8d7a20009",
+    "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+    "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+    "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+    "lk-b3c9e7a1-a71c-4bd3-9e82-c8d2a7f10005",
+    "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+    "lk-c81b7e29-c7b1-48d3-9a2e-b7c1d9a3000a",
+    "lk-ca912e46-a39d-4c72-9b56-8e21d4f9a012"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5c7189d2-a39d-4c72-9b56-8e21d4f9a011",
+      "inputSha256": "35448ef067377081ea4249e8eff8b5535d75e1c5c08d559958d5c5c4842ebc88",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "Article 14(5) expressly counts HFCs produced during the interim period against later allocated production rights. The exception omits this carry-forward. Article 14(1) also defines net production, including specified exclusions, so gross output alone cannot be evaluated against the rights.",
+          "proposedCorrection": "Bind the net production definition, the interim production accounting and the actual allocation instruments; distinguish Article 15 approved transfers and authorizations.",
+          "resolution": "OPEN",
+          "missingSource": "Article 14(3)-(4) implementing acts allocating production rights and their effective dates; Annex V allocation calculation and any Article 15 authorization."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset. Article 38 provides commencement in March 2024, but actual operative production-rights allocation and interim end date require the implementing acts.",
+          "proposedCorrection": "Verify the authentic legislative version and any applicable intervening measures; retain explicit temporal uncertainty until verified.",
+          "resolution": "OPEN",
+          "missingSource": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-7fe7a9b03eb815628f1e1989",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-490fc77ea106711239c4d58f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset.",
+        "Article 14(3)-(4) implementing acts allocating production rights and their effective dates; Annex V allocation calculation and any Article 15 authorization."
+      ],
+      "notes": "Independent reassessment of the exact claimed digest. Material context or current temporal applicability remains unresolved; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-a71e3d8c-a71c-4bd3-9e82-c8d2a7f10008",
+      "inputSha256": "0e5a4d77c7e59fa1eefe3db42a6dd6d092474ad73522ab73dc1835f8799e524f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "At least annually does not fully preserve the obligation to assess more often upon a reasoned request of a competent Member State authority. The assessment and reporting obligations are bundled; the serious-shortage delegated-act obligation in the next subparagraph is separate.",
+          "proposedCorrection": "Explicitly preserve the reasoned-request trigger and distinguish reporting and the separate shortage response.",
+          "resolution": "OPEN",
+          "missingSource": "Current Article 17(7) and Annex VII; any relevant delegated acts and current report evidence."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset. The archived Article 17(7) establishes annual assessment, with an additional reasoned-request trigger; no current version attestation.",
+          "proposedCorrection": "Verify the authentic legislative version and any applicable intervening measures; retain explicit temporal uncertainty until verified.",
+          "resolution": "OPEN",
+          "missingSource": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b93db57dd2ca19dbe021020f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-b6e5b0e8e5e0f709e197b295",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-85384a4d0134cd79db2920c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset.",
+        "Current Article 17(7) and Annex VII; any relevant delegated acts and current report evidence."
+      ],
+      "notes": "Independent reassessment of the exact claimed digest. Material context or current temporal applicability remains unresolved; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-a8c21f7e-e4b7-4a2d-9f31-c1b8d7a20009",
+      "inputSha256": "be44c2c38662aeb0871bb090159679a4ac1b7c04b854daaa8e3e2b4fec1e998b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The record is classified as a definition although Article 24(1)(c) confers a delegated legislative power. The text correctly distinguishes it from an operator duty, but omits regular monitoring/risk assessment, Article 24(2) environmental and socioeconomic factors and Article 32 procedural limits.",
+          "proposedCorrection": "Represent the conditional legislative power, not a definition or direct tracing duty; bind Article 32 and Article 24(2).",
+          "resolution": "OPEN",
+          "missingSource": "Current Article 24 and Article 32, any revocation and delegated tracking measures in force."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset. Article 32(2) grants power from 11 March 2024 indefinitely, subject to revocation and objection; present status not established.",
+          "proposedCorrection": "Verify the authentic legislative version and any applicable intervening measures; retain explicit temporal uncertainty until verified.",
+          "resolution": "OPEN",
+          "missingSource": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47831c3dfbd6377bff4ab8d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-497598a68edaaeee9122ed45",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-f035e43d85fcbd96c49bcc2c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-c1b6e3833a87b55fcf168b8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset.",
+        "Current Article 24 and Article 32, any revocation and delegated tracking measures in force."
+      ],
+      "notes": "Independent reassessment of the exact claimed digest. Material context or current temporal applicability remains unresolved; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+      "inputSha256": "118bcfd9a5b1f3504cea278061a8f7c97d672502fefa840a077c3d3a87b5c912",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The cited timing rule is accurate, but the record lacks Article 5(1) thresholds and hermetic/switchgear exemptions and Article 5(5) transition for mobile categories (b)-(c). The immediate-check exception covers only Article 5(3)(a)-(c). Article 5(4) training-attestation wording must be reconciled with the explicit Article 4(5) certified-person wording; do not silently substitute one for the other.",
+          "proposedCorrection": "Bind the exact Article 5 eligibility and transition, name the mobile categories, and verify the Article 4(5)/5(4)/10 qualification interaction before operational use.",
+          "resolution": "OPEN",
+          "missingSource": "Current consolidated and authentic Articles 4, 5 and 10; applicable certification/training implementing measures and current Belgian certification arrangements."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset. Article 5(5) excludes operators of mobile equipment under Article 5(3)(b)-(c) from paragraphs 1 and 6 until 12 March 2027; as-of applicability cannot ignore the transition.",
+          "proposedCorrection": "Verify the authentic legislative version and any applicable intervening measures; retain explicit temporal uncertainty until verified.",
+          "resolution": "OPEN",
+          "missingSource": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-148573fc74f6737e62e4608b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-eb099de30b055b5ccf975f9e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-390bfea214050a4fa659cf79",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-e1bd7d07dba2dcd75fae0e50",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset.",
+        "Current consolidated and authentic Articles 4, 5 and 10; applicable certification/training implementing measures and current Belgian certification arrangements."
+      ],
+      "notes": "Independent reassessment of the exact claimed digest. Material context or current temporal applicability remains unresolved; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+      "inputSha256": "bc21646bb1ab519c6ffd7e8b97f25e1986a04a829257f738183625b3201c60e6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "The archived paragraph supports the 2035 restriction, technical impossibility and emergency unavailability alternatives, on-request evidence, and military exclusion. No material contradiction in that text was established. The future provision and exact current version have not been independently bound through the applicable amendment chain; do not turn it into a present prohibition.",
+          "proposedCorrection": "Verify the authentic current legal version, preserve the future start and exact alternatives, and identify any relevant amendments before activation.",
+          "resolution": "OPEN",
+          "missingSource": "Current authentic Article 13(7), amendment and derogation chain; applicable equipment definitions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset.",
+        "Current authentic Article 13(7), amendment and derogation chain; applicable equipment definitions."
+      ],
+      "notes": "Independent reassessment of the exact claimed digest. Material context or current temporal applicability remains unresolved; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+      "inputSha256": "6383021af782890bc7e084f3dbc6b9dc37f1b8c9f20b45848d99dd585bb45e5e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The equipment class, inclusive 12 kW and GWP 150 boundaries, date and site-safety exception match Annex IV. A general instruction to assess other derogations does not encode the Article 11(1) military exclusion, Article 11(2) ecodesign exception or Article 11(5) exceptional implementing exemptions. Repair/service parts have a separate restricted exception. Market placement and commissioning are distinct acts.",
+          "proposedCorrection": "Bind Article 11 and express the military, ecodesign, parts and implemented exemption conditions; preserve the distinction from Article 13(19).",
+          "resolution": "OPEN",
+          "missingSource": "Current Annex IV 9(b) and Article 11, ecodesign determinations, applicable Article 11(5) implementing exemptions and equipment classification."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset. Annex IV 9(b) states 1 January 2027; not in effect for this product category on 20 December 2026 according to the archive.",
+          "proposedCorrection": "Verify the authentic legislative version and any applicable intervening measures; retain explicit temporal uncertainty until verified.",
+          "resolution": "OPEN",
+          "missingSource": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset.",
+        "Current Annex IV 9(b) and Article 11, ecodesign determinations, applicable Article 11(5) implementing exemptions and equipment classification."
+      ],
+      "notes": "Independent reassessment of the exact claimed digest. Material context or current temporal applicability remains unresolved; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-b3c9e7a1-a71c-4bd3-9e82-c8d2a7f10005",
+      "inputSha256": "5cf7b74b70134075aacb0f86a61c2639226b2c01a6eafcd8a99978cc4e958be4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "The two cumulative conditions, competent authority request and four-year cap are correctly reflected, but the record omits the requirement to take account of regulatory objectives and European Medicines Agency data, and the Article 34(2) examination procedure. It must not be used to infer an exemption absent an implementing act.",
+          "proposedCorrection": "Preserve all cumulative statutory prerequisites and identify the specific implementing act and interval before relying on an exemption.",
+          "resolution": "OPEN",
+          "missingSource": "Current Article 16(4), applicable Commission implementing decisions and European Medicines Agency evidence."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset. The archive states a maximum four-year individual exemption, not an automatic four-year calendar window; operative exemption requires an actual act.",
+          "proposedCorrection": "Verify the authentic legislative version and any applicable intervening measures; retain explicit temporal uncertainty until verified.",
+          "resolution": "OPEN",
+          "missingSource": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65037f2ee55d83843ee7a4fc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-65d6b850107ef57f44327a77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-b93db57dd2ca19dbe021020f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset.",
+        "Current Article 16(4), applicable Commission implementing decisions and European Medicines Agency evidence."
+      ],
+      "notes": "Independent reassessment of the exact claimed digest. Material context or current temporal applicability remains unresolved; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+      "inputSha256": "f5142a449ba41110b34b1b261d7b2f064376d084f6159793f119e3a80349e663",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The inclusive 12 kW threshold, all-F-gas scope, date and safety exception are supported. The general reference to other derogations leaves material Article 11 military, ecodesign and exceptional implementing exemptions unspecified; repair/service parts are separately conditioned. Earlier GWP-specific restrictions still operate before 2035.",
+          "proposedCorrection": "Encode Article 11 exclusions and derogations and preserve earlier Annex IV 9(b)/(c) restrictions separately from 9(d).",
+          "resolution": "OPEN",
+          "missingSource": "Current Annex IV 9(d) and Article 11; ecodesign determinations and applicable Article 11(5) implementing exemptions."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset. Archived Annex IV 9(d) states 1 January 2035; preserve distinct 2027 and 2029 category-specific earlier restrictions.",
+          "proposedCorrection": "Verify the authentic legislative version and any applicable intervening measures; retain explicit temporal uncertainty until verified.",
+          "resolution": "OPEN",
+          "missingSource": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset.",
+        "Current Annex IV 9(d) and Article 11; ecodesign determinations and applicable Article 11(5) implementing exemptions."
+      ],
+      "notes": "Independent reassessment of the exact claimed digest. Material context or current temporal applicability remains unresolved; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-c81b7e29-c7b1-48d3-9a2e-b7c1d9a3000a",
+      "inputSha256": "3e69a95dbaf44c93c0a889396e666d3d9c9d811033a0140c4e97d51439ace162",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The archived sentence supports the deadline and gas annexes, and addresses Member States rather than directly imposing a new contractor financing duty. Existing EPR schemes are expressly without prejudice. The WEEE scope and financing cross-references and national implementation are unverified, so downstream producer or waste-holder liability cannot be inferred.",
+          "proposedCorrection": "Bind WEEE scope and financing articles and Belgian implementation; retain the without-prejudice clause and separate notification duty.",
+          "resolution": "OPEN",
+          "missingSource": "Directive 2012/19/EU Articles 12-13 and equipment scope; current Article 9, Belgian EPR measures and applicable regional implementation."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset. The archived duty requires coverage by 31 December 2027 for qualifying equipment placed on the market from 11 March 2024. The deadline is not the commencement date of the Regulation.",
+          "proposedCorrection": "Verify the authentic legislative version and any applicable intervening measures; retain explicit temporal uncertainty until verified.",
+          "resolution": "OPEN",
+          "missingSource": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68c90cf2a98151712327a058",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-f3487d3d62031ab0afd03a52",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-e1bd7d07dba2dcd75fae0e50",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset.",
+        "Directive 2012/19/EU Articles 12-13 and equipment scope; current Article 9, Belgian EPR measures and applicable regional implementation."
+      ],
+      "notes": "Independent reassessment of the exact claimed digest. Material context or current temporal applicability remains unresolved; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-ca912e46-a39d-4c72-9b56-8e21d4f9a012",
+      "inputSha256": "69ae36495311a40a938580a771ea39ea5bec73b278c08c30caaa3dda5b82203d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The general Member State rule is supported by Article 31(1), but the archived paragraph qualifies it without prejudice to environmental-crime obligations and requires notification before 1 January 2026. Paragraphs 2-5 establish proportionality, sanction forms and minimum maximum financial penalties and quota reductions. The record cannot be used as an operator-level penalty schedule without those provisions and national law.",
+          "proposedCorrection": "Preserve the limited institutional scope and cross-references, separate notification and sanction-specific obligations, and verify national instruments and current environmental-crime law.",
+          "resolution": "OPEN",
+          "missingSource": "Current Article 31, successor/amendment status of Directive 2008/99/EC, Belgian and regional penalty instruments and notification status."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset. Archived Article 31(1) includes notification before 1 January 2026 and immediate notification of changes; the general duty is not restricted to that deadline.",
+          "proposedCorrection": "Verify the authentic legislative version and any applicable intervening measures; retain explicit temporal uncertainty until verified.",
+          "resolution": "OPEN",
+          "missingSource": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8ff2740fe06bb99e84d9799",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-84df05334944c8222ffacb65",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-2403ea37ed29be57553878f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived passage; bounded semantic review, no current-law approval."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset.",
+        "Current Article 31, successor/amendment status of Directive 2008/99/EC, Belgian and regional penalty instruments and notification status."
+      ],
+      "notes": "Independent reassessment of the exact claimed digest. Material context or current temporal applicability remains unresolved; no PASS asserted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3d4d4593c5401b1112f649c8a92fd501cf4ba2f4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3d4d4593c5401b1112f649c8a92fd501cf4ba2f4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.5
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "notes": "Reassessment of all ten exclusively claimed P2 digests. Inspected cited text and targeted Article 5, 11, 32 and 38 evidence. Archive title is a 20 February 2024 consolidation with corrigenda and informational disclaimer; current version and complete semantic uniqueness remain unresolved. No PASS or legal approval. The prior prepared checks were run at the pinned discovery snapshot; the claim subsequently confirmed all ten unchanged digests and no binding blockers."
+}
