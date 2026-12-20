@@ -212,6 +212,8 @@ def phase_call(name, function, *args, **kwargs):
         data["calls"] += 1
         data["seconds"] += elapsed
         data["maxSeconds"] = max(data["maxSeconds"], elapsed)
+        trace("phase_completed", phase=name, durationMs=int(elapsed * 1000),
+              apiCalls=TELEMETRY_API_CALLS - calls_before)
         if elapsed >= 10 and name != "poll_wait":
             notice(f"Reconciliation phase {name}: {elapsed:.2f}s; API attempts={TELEMETRY_API_CALLS - calls_before}")
 
@@ -1050,7 +1052,7 @@ def trace(event, **fields):
     safe = {}
     for key in ("pr", "group", "runId", "runAttempt", "candidates", "ready", "waiting",
                 "blocked", "capacity", "fileCount", "currentMembers", "staleMembers",
-                "ageSeconds", "limitMinutes", "durationSeconds", "apiCalls", "urgentPr"):
+                "ageSeconds", "limitMinutes", "durationSeconds", "durationMs", "apiCalls", "urgentPr"):
         value = fields.get(key)
         if type(value) is int and 0 <= value <= 10**15:
             safe[key] = value
@@ -1377,6 +1379,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
     # A reserved poll may supply the main SHA it just read for policy reload.
     # The fresh pre-write and pre-merge head/base checks below are unchanged.
     base = main_sha() if observed_base is None else observed_base
+    trace("candidate_evaluation", pr=number, head=head, base=base)
     comparison = api("GET", f"/compare/{base}...{head}?per_page=1")
     if comparison["behind_by"] != 0:
         publication = publication_id(branch)
@@ -1462,6 +1465,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         if enabled:
             try:
                 api("PUT", f"/pulls/{number}/update-branch", {"expected_head_sha": head})
+                trace("branch_update_requested", pr=number, head=head, base=base)
             except urllib.error.HTTPError as error:
                 outcome = update_refused(pr, error, enabled)
                 if outcome == "skip":
@@ -1879,6 +1883,11 @@ def observe_batch_queue(listed):
     """Record priority demand from the batch's existing live listing."""
     global _batch_priority_waiting
     _batch_priority_waiting = bool(priority_arrival_snapshot(listed))
+    ready = candidates(listed)
+    trace("batch_queue_snapshot", candidates=len(listed), ready=len(ready),
+          waiting=sum("queue:waiting" in labels(p) for p in ready),
+          blocked=sum("queue:blocked" in labels(p) for p in ready),
+          priority=_batch_priority_waiting)
 
 
 def polling_seconds(priority):
