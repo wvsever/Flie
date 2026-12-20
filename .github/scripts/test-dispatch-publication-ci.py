@@ -1,5 +1,7 @@
 """Tests for dispatch-publication-ci.py (no network)."""
+import base64
 import datetime
+import hashlib
 import importlib.util
 import os
 import pathlib
@@ -67,9 +69,51 @@ class DispatchTest(unittest.TestCase):
             return {"total_count": 0, "workflow_runs": []}
 
         with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "example/flie", "QUEUE_ENABLED": "false"}), \
-                mock.patch.object(dispatch, "api", side_effect=api):
+                mock.patch.object(dispatch, "api", side_effect=api), \
+                mock.patch.object(dispatch, "known_legacy_no_dispatch", return_value=False):
             self.assertEqual(dispatch.main([]), 1)
         self.assertEqual(posts, [first["head"]["ref"], second["head"]["ref"]])
+
+    def test_legacy_dispatch_preflight_is_bound_to_exact_workflow_bytes(self):
+        old = b"name: CI\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n"
+        for raw, expected in ((old, True),
+                              (old.replace(b"  pull_request:", b"  workflow_dispatch:\n  pull_request:"), False),
+                              (old.replace(b"on:", b"on: [pull_request]"), False)):
+            response = {"type": "file", "encoding": "base64", "size": len(raw),
+                        "content": base64.b64encode(raw).decode(),
+                        "sha": hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()}
+            with mock.patch.object(dispatch, "api", return_value=response) as api:
+                self.assertEqual(dispatch.known_legacy_no_dispatch("example/flie", "a" * 40), expected)
+                self.assertIn("ref=" + "a" * 40, api.call_args.args[1])
+            with mock.patch.object(dispatch, "api", return_value=dict(response, sha="0" * 40)):
+                with self.assertRaises(ValueError):
+                    dispatch.known_legacy_no_dispatch("example/flie", "a" * 40)
+
+    def test_legacy_blocker_does_not_dispatch_or_claim_ci_success(self):
+        first = dict(pull("legal-factory/publish/fr-1"), number=1, state="open", draft=False)
+        second = dict(pull("legal-factory/publish/fr-2", "b" * 40), number=2, state="open", draft=False)
+        posts = []
+
+        def api(method, path, body=None):
+            if method == "POST":
+                posts.append(body["ref"])
+                return None
+            if "/pulls?" in path:
+                return [first, second]
+            if path.endswith("/pulls/1"):
+                return first
+            if path.endswith("/pulls/2"):
+                return second
+            return {"total_count": 0, "workflow_runs": []}
+
+        with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "example/flie", "QUEUE_ENABLED": "false"}), \
+                mock.patch.object(dispatch, "api", side_effect=api), \
+                mock.patch.object(dispatch, "known_legacy_no_dispatch", side_effect=[True, False]), \
+                mock.patch("builtins.print") as printed:
+            self.assertEqual(dispatch.main([]), 0)
+        self.assertEqual(posts, [second["head"]["ref"]])
+        self.assertTrue(any("CI_BLOCKED_LEGACY_WORKFLOW_NO_DISPATCH" in str(c) for c in printed.call_args_list))
+        self.assertTrue(any("1 legacy workflow blocker(s)" in str(c) for c in printed.call_args_list))
 
     def test_recheck_prevents_dispatch_after_head_move_or_queue_admission(self):
         first = dict(pull("legal-factory/publish/fr-1"), number=1, state="open", draft=False,
