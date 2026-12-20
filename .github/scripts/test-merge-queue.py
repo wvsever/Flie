@@ -754,15 +754,24 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertEqual(self.gh.merges(), [])
 
-    def test_unapproved_contributor_blocked_and_approved_one_merges_with_workflow_token(self):
+    def test_queue_ready_same_repo_contributor_merges_without_manual_review(self):
         self.gh.add(1, author="collaborator", state="clean")
         self.sweep()
-        self.assertEqual(self.gh.merges(), [])
-        self.gh.reviews[1] = [{"user": {"login": OWNER}, "state": "APPROVED", "commit_id": "h1", "id": 1,
-                               "submitted_at": "2026-12-13T11:00:00Z"}]
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    def test_recovered_factory_bot_merges_without_manual_review(self):
+        self.gh.add(1, author="github-actions[bot]",
+                    branch="legal-factory/publish/fr-12345678-1234-4234-8234-123456789abc")
         self.sweep()
-        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", None)])
-        self.assertIn("main", self.gh.dispatches())
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    def test_native_author_still_requires_queue_membership_and_no_review_objection(self):
+        self.gh.add(1, author="collaborator", labels=())
+        self.gh.add(2, author="github-actions[bot]")
+        self.gh.reviews[2] = [{"user": {"login": OWNER}, "state": "CHANGES_REQUESTED",
+                               "commit_id": "h2", "id": 1}]
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
 
     def test_failed_ci_conflict_fork_and_threads_never_merge(self):
         self.gh.add(1, ci="failure")
@@ -1709,6 +1718,51 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
 
     @patch.object(q, "CI_LOOKAHEAD", 2)
+    def test_lookahead_large_stale_backlog_uses_no_candidate_detail_reads(self):
+        base = "a" * 40
+        self.gh.main = base
+        self.gh.add(1)
+        pulls = [self.gh.pulls[1]]
+        # Twenty immutable stale pairs already verified by ordinary ranking.
+        # The optional pass must not issue twenty redundant PR detail reads.
+        for number in range(2, 22):
+            pull = self.gh.add(number, behind=1)
+            pull["head"]["sha"] = format(number, "040x")
+            pulls.append(pull)
+        with patch.object(q, "ANCESTRY_CACHE", q.OrderedDict(
+                (q.ranking_cache_key(base, p["head"]["sha"]), 1) for p in pulls[1:])):
+            self.gh.calls.clear()
+            for _ in range(3):
+                q.prewarm_ci(1, pulls, set())
+            self.assertEqual(self.gh.calls, [("GET", "/git/ref/heads/main", None, None)] * 3)
+            self.assertTrue(any('"staleSnapshotSkips": 20' in n for n in self.notices))
+            self.assertEqual(self.gh.merges(), [])
+            self.assertEqual(self.gh.updates(), [])
+
+    @patch.object(q, "CI_LOOKAHEAD", 2)
+    def test_lookahead_stale_hint_is_negative_only_and_invalidated_by_head_or_base(self):
+        base, head, new_head, new_base = (c * 40 for c in "abcd")
+        pull = self.gh.add(2)
+        pull["head"]["sha"] = head
+        with patch.object(q, "ANCESTRY_CACHE", q.OrderedDict({
+                q.ranking_cache_key(base, head): 1,
+                q.ranking_cache_key(base, new_head): 0})):
+            self.assertTrue(q.lookahead_stale_snapshot(base, pull))
+            self.assertFalse(q.lookahead_stale_snapshot(new_base, pull))
+            pull["head"]["sha"] = new_head
+            self.assertFalse(q.lookahead_stale_snapshot(base, pull))
+            # Zero is not authority: still require a live PR and comparison.
+            self.gh.main = base
+            self.gh.up_to_date.add(new_head)
+            self.gh.calls.clear()
+            with patch.object(q, "ci_approval_state", return_value=("missing", [], [])), \
+                    patch.object(q, "dispatch_branch_ci", return_value=True) as dispatch:
+                q.prewarm_ci(1, [pull], set())
+            dispatch.assert_called_once_with(pull["head"]["ref"], new_head)
+            self.assertTrue(any(c[0] == "GET" and c[1] == "/pulls/2" for c in self.gh.calls))
+            self.assertTrue(any(c[0] == "GET" and c[1].startswith("/compare/") for c in self.gh.calls))
+
+    @patch.object(q, "CI_LOOKAHEAD", 2)
     def test_lookahead_starts_bounded_current_base_ci_without_merging(self):
         self.gh.add(1)
         self.pending(1)
@@ -1758,28 +1812,20 @@ class QueueSimulation(unittest.TestCase):
         self.assertFalse(any(c[0] == "GET" and c[1] == "/git/ref/heads/main" for c in self.gh.calls))
         self.assertEqual(self.gh.merges(), [])
 
-    def test_pending_unapproved_contributor_yields_to_eligible_head(self):
+    def test_pending_native_contributor_reserves_head_without_manual_review(self):
         pull = self.gh.add(1, author="collaborator", state="clean")
         self.pending(1)
         self.gh.add(2)
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_pending_reviewed_import_yields_until_independent_proof(self):
+        pull = self.gh.add(1, author="github-actions[bot]", state="clean",
+                           branch="legal/reviewed-import/" + "a" * 40 + "-" + "b" * 24)
+        pull["user"].update(type="Bot", id=41898282)
+        self.pending(1)
         self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
         self.assertTrue(any("not holding the queue" in n for n in self.notices))
-        self.assertEqual(self.gh.merges(), [])
-        self.sweep()
-        self.assertEqual(self.gh.merges(), [("/pulls/2/merge", "app")])
-
-    def test_pending_contributor_reservation_requires_exact_current_approval(self):
-        pull = self.gh.add(1, author="collaborator", state="clean")
-        self.pending(1)
-        review = {"user": {"login": OWNER}, "state": "APPROVED",
-                  "commit_id": "old-head", "id": 1,
-                  "submitted_at": "2026-12-13T11:00:00Z"}
-        self.gh.reviews[1] = [review]
-        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
-        review["commit_id"] = "h1"
-        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
-        self.gh.reviews[1].append(dict(review, state="DISMISSED", id=2))
-        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
         self.assertEqual(self.gh.merges(), [])
 
     def test_reserved_pending_head_does_not_attempt_batch(self):
