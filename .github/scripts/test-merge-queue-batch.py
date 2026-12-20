@@ -27,6 +27,52 @@ def source(number=1, head=A, ref="research/a"):
 
 class BatchTests(unittest.TestCase):
     @patch.object(batch, "member_changes")
+    @patch.object(batch, "eligible", return_value=True)
+    def test_stale_source_lookahead_only_starts_bounded_compatible_non_factory_ci(self, eligible, changes):
+        prs = [source(i, format(i, "040x")) for i in range(1, 8)]
+        prs[1]["head"]["ref"] = "legal-factory/publish/example"
+        prs[2]["labels"] = [{"name": "queue:blocked"}]
+        q = SimpleNamespace(
+            main_sha=lambda: BASE, candidates=lambda p: p, same_repo=lambda p: True,
+            labels=lambda p: {l["name"] for l in p.get("labels", [])},
+            publication_id=lambda ref: ref.startswith("legal-factory/"),
+            lookahead_stale_snapshot=lambda base, p: True,
+            api=Mock(side_effect=lambda method, path: prs[int(path.split("/")[-1]) - 1]),
+            ci_runs=Mock(return_value=[]), ci_approval_state=Mock(return_value=("missing", [], [])),
+            unresolved_threads=lambda n: False, queue_merge_allowed=lambda *a: True,
+            pages=lambda path: [], relevant_runs=lambda *a: [], MAX_DISPATCHES=2,
+            approve_held_ci=Mock(), dispatch_branch_ci=Mock(), notice=Mock())
+        changes.return_value = [{"path": "docs/a.md"}]
+        attempted = set()
+        batch.prewarm_stale_sources(q, 1, prs, "owner", attempted, 2)
+        self.assertEqual([call.args[1] for call in q.dispatch_branch_ci.call_args_list],
+                         [prs[3]["head"]["sha"], prs[4]["head"]["sha"]])
+        self.assertEqual(changes.call_count, 2)
+        self.assertTrue(all(call.kwargs["preparing"] for call in changes.call_args_list))
+        self.assertTrue(all(call.args[0] == "GET" for call in q.api.call_args_list))
+        batch.prewarm_stale_sources(q, 1, prs[:5], "owner", attempted, 2)
+        self.assertEqual(q.dispatch_branch_ci.call_count, 2)
+
+    @patch.object(batch, "member_changes")
+    @patch.object(batch, "eligible", return_value=True)
+    def test_stale_source_lookahead_rejects_incompatible_failed_and_changed_sources(self, eligible, changes):
+        prs = [source(i, format(i, "040x")) for i in range(1, 5)]
+        changes.side_effect = [batch.Ineligible("unsupported"), [], []]
+        changed = source(4, "f" * 40)
+        q = SimpleNamespace(
+            main_sha=lambda: BASE, candidates=lambda p: p, same_repo=lambda p: True,
+            labels=lambda p: set(), publication_id=lambda ref: False,
+            lookahead_stale_snapshot=lambda base, p: True,
+            api=Mock(side_effect=[prs[1], prs[2], prs[3], changed]),
+            ci_runs=Mock(return_value=[]),
+            ci_approval_state=Mock(side_effect=[("failed", [], []), ("held", [], [])]),
+            approve_held_ci=Mock(), dispatch_branch_ci=Mock(), notice=Mock())
+        batch.prewarm_stale_sources(q, 1, prs, "owner", set(), 2)
+        q.approve_held_ci.assert_not_called()
+        q.dispatch_branch_ci.assert_not_called()
+        self.assertEqual(changes.call_count, 3)
+
+    @patch.object(batch, "member_changes")
     def test_priority_pr_can_start_a_compatible_batch(self, changes):
         prs = [source(2, B), source(1, A)]
         prs[1]["labels"] = [{"name": "queue:priority"}]
@@ -315,7 +361,7 @@ class BatchTests(unittest.TestCase):
                             api=Mock(return_value={"workflow_runs": [run], "total_count": 1}),
                             ci_state=Mock(return_value="pending"), latest_run=Mock(return_value=run))
         q._batch_ci_poll_hint = (BASE, batch.preparation_queue_signature(q, prs),
-                                 ((A, "research/a", 123, "in_progress"),), clock, 0)
+                                 ((A, "research/a", 123, 1, "in_progress"),), clock, 0)
         return q, prs, clock, run
 
     def test_pending_ci_wait_skips_two_scans_then_rechecks_admission(self):
@@ -336,7 +382,7 @@ class BatchTests(unittest.TestCase):
 
     def test_pending_ci_hint_invalidates_on_state_identity_or_queue_change(self):
         for reason in ("success", "failed", "held", "missing", "new_run", "status",
-                       "head", "new", "priority", "base", "age", "run_age", "incomplete", "error"):
+                       "head", "new", "priority", "base", "age", "run_age", "incomplete", "error", "new_attempt"):
             with self.subTest(reason=reason):
                 q, prs, clock, run = self.pending_ci_poll_fixture()
                 base = BASE
@@ -344,6 +390,8 @@ class BatchTests(unittest.TestCase):
                     q.ci_state.return_value = reason
                 elif reason == "new_run":
                     run["id"] += 1
+                elif reason == "new_attempt":
+                    run["run_attempt"] = 2
                 elif reason == "status":
                     run["status"] = "queued"
                 elif reason == "head":
@@ -364,6 +412,42 @@ class BatchTests(unittest.TestCase):
                     q.api.side_effect = ValueError("unavailable")
                 self.assertFalse(batch.pending_ci_poll(q, prs, base))
                 self.assertIsNone(q._batch_ci_poll_hint)
+
+    def test_pending_ci_hint_uses_verified_job_progress_after_initial_grace(self):
+        for reason, expected in (("CI_JOB_RUNNING", True), ("CI_RECENT_JOB_PROGRESS", True),
+                                 ("CI_RUNNER_EVIDENCE_UNKNOWN", False),
+                                 ("CI_RUNNER_WAIT_EXHAUSTED", False), ("CI_STUCK", False)):
+            with self.subTest(reason=reason):
+                q, prs, clock, run = self.pending_ci_poll_fixture()
+                run["status"] = "queued"
+                run["created_at"] = (clock - datetime.timedelta(minutes=20)).isoformat()
+                q._batch_ci_poll_hint = (BASE, batch.preparation_queue_signature(q, prs),
+                                         ((A, "research/a", 123, 1, "queued"),), clock, 0)
+                with patch.object(batch._recovery, "ci_wait_decision", return_value={
+                        "reason": reason, "expired": reason in {"CI_RUNNER_WAIT_EXHAUSTED", "CI_STUCK"}
+                }) as decision:
+                    self.assertEqual(batch.pending_ci_poll(q, prs, BASE), expected)
+                    decision.assert_called_once_with(run, clock, 10, 120, q.api)
+                    if expected:
+                        self.assertEqual(q._batch_ci_poll_hint[-1], 1)
+                        self.assertEqual(q._batch_ci_poll_hint[-2], clock)
+                    else:
+                        self.assertIsNone(q._batch_ci_poll_hint)
+
+    def test_pending_ci_hint_job_progress_cannot_extend_skip_budget(self):
+        q, prs, clock, run = self.pending_ci_poll_fixture()
+        run["status"] = "queued"
+        run["created_at"] = (clock - datetime.timedelta(minutes=20)).isoformat()
+        q._batch_ci_poll_hint = (BASE, batch.preparation_queue_signature(q, prs),
+                                 ((A, "research/a", 123, 1, "queued"),), clock, 0)
+        with patch.object(batch._recovery, "ci_wait_decision", return_value={
+                "reason": "CI_JOB_RUNNING", "expired": False}) as decision:
+            for i in range(batch.SYNC_POLL_MAX_SKIPS):
+                q.now.return_value = clock + datetime.timedelta(seconds=10 * (i + 1))
+                self.assertTrue(batch.pending_ci_poll(q, prs, BASE))
+            self.assertFalse(batch.pending_ci_poll(q, prs, BASE))
+            self.assertEqual(decision.call_count, batch.SYNC_POLL_MAX_SKIPS)
+            self.assertIsNone(q._batch_ci_poll_hint)
 
     def test_pending_ci_hint_never_overrides_reservation_or_admitted_group(self):
         for kwargs in ({"allow_prepare": False}, {"reserved": (1, A, BASE)}):
@@ -550,6 +634,42 @@ class BatchTests(unittest.TestCase):
         self.assertGreater(changes.call_count, 0)
         batch.remember_structural(q, BASE, prs[1], batch.Ineligible("source CI is not green"))
         self.assertNotIn((BASE, B), batch.structural_rejections(q))
+
+    def test_negative_scan_hint_is_bounded_and_invalidated_by_live_identity(self):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(BATCH_NEGATIVE_SCAN_ENABLED=True, labels=lambda p: set(p.get("labels", [])),
+                            candidates=lambda p: p, notice=Mock())
+        with patch.object(batch, "scan_uncached", return_value=([], [])) as scan, \
+                patch.object(batch.time, "monotonic", return_value=100):
+            for _ in range(3):
+                self.assertEqual(batch.scan(q, prs, "owner", BASE, 6), ([], []))
+            self.assertEqual(scan.call_count, 1)
+            batch.scan(q, prs, "owner", BASE, 6)
+            self.assertEqual(scan.call_count, 2)
+            prs[0]["labels"] = ["queue:priority"]
+            batch.scan(q, prs, "owner", BASE, 6)
+            self.assertEqual(scan.call_count, 3)
+            batch.scan(q, prs, "owner", OLD, 6)
+            self.assertEqual(scan.call_count, 4)
+            batch.scan(q, prs, "owner", OLD, 6, preparing=True)
+            self.assertEqual(scan.call_count, 5)
+            batch.scan(q, prs, "owner", OLD, 6, required_first=(1, A))
+            self.assertEqual(scan.call_count, 6)
+            prs[0]["head"]["sha"] = "e" * 40
+            batch.scan(q, prs, "owner", BASE, 6)
+            self.assertEqual(scan.call_count, 7)
+
+    def test_negative_scan_hint_expires_and_never_caches_positive_admission(self):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(BATCH_NEGATIVE_SCAN_ENABLED=True, labels=lambda p: set(),
+                            candidates=lambda p: p, notice=Mock())
+        with patch.object(batch, "scan_uncached", side_effect=[([], []), (prs, []), (prs, [])]) as scan, \
+                patch.object(batch.time, "monotonic", return_value=100) as clock:
+            self.assertEqual(batch.scan(q, prs, "owner", BASE, 6), ([], []))
+            clock.return_value = 131
+            self.assertEqual(batch.scan(q, prs, "owner", BASE, 6), (prs, []))
+            self.assertEqual(batch.scan(q, prs, "owner", BASE, 6), (prs, []))
+            self.assertEqual(scan.call_count, 3)
 
     def test_cross_member_proposition_references_fail_closed(self):
         first = "lk-11111111-1111-4111-8111-111111111111"
@@ -795,8 +915,9 @@ class BatchTests(unittest.TestCase):
 
     def test_batch_runner_wait_reservation_is_bounded_without_shortening_active_ci(self):
         now = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
-        run = {"created_at": (now - datetime.timedelta(minutes=11)).isoformat(), "status": "queued"}
-        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": [run]}), notice=Mock(),
+        run = {"id": 123, "created_at": (now - datetime.timedelta(minutes=11)).isoformat(), "status": "queued"}
+        q = SimpleNamespace(api=Mock(side_effect=lambda method, path: {"jobs": [], "total_count": 0}
+                            if "/attempts/" in path else {"workflow_runs": [run]}), notice=Mock(),
                             ci_approval_state=Mock(return_value=("pending", [run], [])),
                             latest_run=Mock(return_value=run), now=lambda: now,
                             parse_time=datetime.datetime.fromisoformat, datetime=datetime,
@@ -817,6 +938,30 @@ class BatchTests(unittest.TestCase):
         with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "CI_STUCK"):
             batch.group_ci(q, source(), "ci.yml")
         self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+
+    def test_group_973_queued_aggregate_keeps_reservation_after_job_completion(self):
+        # Actual observed timeline: 165s old run, last legal-index job
+        # completed one second before the old two-minute abandonment.
+        now = datetime.datetime(2026, 12, 20, 10, 4, 45, tzinfo=datetime.timezone.utc)
+        run = {"id": 50610840812, "run_attempt": 2, "head_sha": A,
+               "created_at": "2026-12-20T10:02:00Z", "run_started_at": "2026-12-20T10:02:41Z",
+               "status": "queued"}
+        jobs = [{"status": "completed", "conclusion": "success",
+                 "run_id": run["id"], "run_attempt": 2, "head_sha": A,
+                 "started_at": "2026-12-20T10:03:42Z", "completed_at": "2026-12-20T10:04:44Z"},
+                {"status": "queued", "created_at": "2026-12-20T10:04:44Z"}]
+        q = SimpleNamespace(api=Mock(side_effect=lambda method, path: {"jobs": jobs, "total_count": len(jobs)}
+                            if "/attempts/" in path else {"workflow_runs": [run]}), notice=Mock(),
+                            ci_approval_state=Mock(return_value=("pending", [run], [])),
+                            latest_run=Mock(return_value=run), now=lambda: now,
+                            CI_QUEUE_WAIT_MINUTES=2, CI_STUCK_MINUTES=120)
+        self.assertEqual(batch.group_ci(q, source(973, A, batch.PREFIX + "example"), "ci.yml"), "busy")
+        evidence = json.loads(q.notice.call_args.args[0].split("Queue batch diagnostic v1: ")[1])
+        self.assertEqual(evidence["reason"], "CI_RECENT_JOB_PROGRESS")
+        self.assertEqual(evidence["idleSeconds"], 1)
+        self.assertEqual(evidence["runAgeSeconds"], 165)
+        self.assertEqual(evidence["runAttempt"], 2)
+        self.assertTrue(all(call.args[0] == "GET" for call in q.api.call_args_list))
 
     def test_existing_commit_tree_verification_avoids_remote_write_but_requires_exact_match(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
