@@ -754,15 +754,24 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertEqual(self.gh.merges(), [])
 
-    def test_unapproved_contributor_blocked_and_approved_one_merges_with_workflow_token(self):
+    def test_queue_ready_same_repo_contributor_merges_without_manual_review(self):
         self.gh.add(1, author="collaborator", state="clean")
         self.sweep()
-        self.assertEqual(self.gh.merges(), [])
-        self.gh.reviews[1] = [{"user": {"login": OWNER}, "state": "APPROVED", "commit_id": "h1", "id": 1,
-                               "submitted_at": "2026-12-13T11:00:00Z"}]
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    def test_recovered_factory_bot_merges_without_manual_review(self):
+        self.gh.add(1, author="github-actions[bot]",
+                    branch="legal-factory/publish/fr-12345678-1234-4234-8234-123456789abc")
         self.sweep()
-        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", None)])
-        self.assertIn("main", self.gh.dispatches())
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    def test_native_author_still_requires_queue_membership_and_no_review_objection(self):
+        self.gh.add(1, author="collaborator", labels=())
+        self.gh.add(2, author="github-actions[bot]")
+        self.gh.reviews[2] = [{"user": {"login": OWNER}, "state": "CHANGES_REQUESTED",
+                               "commit_id": "h2", "id": 1}]
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
 
     def test_failed_ci_conflict_fork_and_threads_never_merge(self):
         self.gh.add(1, ci="failure")
@@ -1700,28 +1709,20 @@ class QueueSimulation(unittest.TestCase):
         self.assertFalse(any(c[0] == "GET" and c[1] == "/git/ref/heads/main" for c in self.gh.calls))
         self.assertEqual(self.gh.merges(), [])
 
-    def test_pending_unapproved_contributor_yields_to_eligible_head(self):
+    def test_pending_native_contributor_reserves_head_without_manual_review(self):
         pull = self.gh.add(1, author="collaborator", state="clean")
         self.pending(1)
         self.gh.add(2)
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_pending_reviewed_import_yields_until_independent_proof(self):
+        pull = self.gh.add(1, author="github-actions[bot]", state="clean",
+                           branch="legal/reviewed-import/" + "a" * 40 + "-" + "b" * 24)
+        pull["user"].update(type="Bot", id=41898282)
+        self.pending(1)
         self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
         self.assertTrue(any("not holding the queue" in n for n in self.notices))
-        self.assertEqual(self.gh.merges(), [])
-        self.sweep()
-        self.assertEqual(self.gh.merges(), [("/pulls/2/merge", "app")])
-
-    def test_pending_contributor_reservation_requires_exact_current_approval(self):
-        pull = self.gh.add(1, author="collaborator", state="clean")
-        self.pending(1)
-        review = {"user": {"login": OWNER}, "state": "APPROVED",
-                  "commit_id": "old-head", "id": 1,
-                  "submitted_at": "2026-12-13T11:00:00Z"}
-        self.gh.reviews[1] = [review]
-        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
-        review["commit_id"] = "h1"
-        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
-        self.gh.reviews[1].append(dict(review, state="DISMISSED", id=2))
-        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
         self.assertEqual(self.gh.merges(), [])
 
     def test_reserved_pending_head_does_not_attempt_batch(self):
