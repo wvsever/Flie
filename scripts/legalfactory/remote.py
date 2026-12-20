@@ -3309,7 +3309,12 @@ def op_quality_report(ex, request, given):
         candidates = temporal_discovery.discover(report)
         files = {"temporal-review-candidates.json": rejection_inventory.stable(candidates).encode()}
     else:
-        files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
+        # The full projection is machine-readable, not a human-facing
+        # report. Preserve every field and stable ordering, without the
+        # potentially very large pretty-print whitespace overhead on GitHub.
+        projection = (json.dumps(report, ensure_ascii=False, sort_keys=True,
+                                 separators=(",", ":"), allow_nan=False) + "\n").encode()
+        files = {"quality-projection.json": projection,
                  "quality-baseline.md": quality.markdown(report).encode()}
         files.update(quality.history_report_files(report))
     result = {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
