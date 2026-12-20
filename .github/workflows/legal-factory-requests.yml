@@ -409,7 +409,7 @@ jobs:
     # Advisory reporting does not hold the exclusive claim writer or delay publication.
     if: always() && !cancelled() && github.event_name != 'push' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'recovery')
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     continue-on-error: true
     concurrency:
       group: legal-factory-health-report
