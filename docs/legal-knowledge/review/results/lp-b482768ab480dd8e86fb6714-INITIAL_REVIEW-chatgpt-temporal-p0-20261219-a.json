@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b482768ab480dd8e86fb6714",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-temporal-p0-20261219-a"
+  },
+  "baseCommit": "a2a46384f61927cdcf69cc0732767b5d7cfab2df",
+  "startedAt": "2026-12-19T18:16:07Z",
+  "completedAt": "2026-12-19T19:22:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    }
+  ],
+  "assigned": [
+    "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+    "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+      "inputSha256": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "dependencyDigests": {},
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "Bilingual original Article 38 explicitly delimits the derogation to 1 January 2008 through 31 May 2009 inclusive. The provision is spent, not a current definition of reportable works. The subsequently consolidated public reproduction retains the same text.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical contextual retrieval only; do not promote to an executable current rule.",
+          "resolutionEvidence": ["p-5389eafb9fed0852c2824c93"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The provision refers to activities within PC 124, not merely an employer's committee registration. Programme Act 27 April 2007 Article 55 establishes parent-law definitions; reproductions of the 1975 founding decree and 2007 amendment were located, but exact contemporaneous authoritative source bindings and full exceptions remain unverified.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Preserve explicit limits on scenario applicability; no legal finding closed and no claim of complete temporal continuity.",
+          "resolutionEvidence": ["p-5389eafb9fed0852c2824c93"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c85a0304bc33e64fc0911be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Exact authoritative contemporaneous Article 30bis §7, original Article 1, PC 124 founding decree and amendment versions including complete applicable exceptions; official Justel endpoints inaccessible."
+      ],
+      "notes": "Independent, non-blind targeted historical review: previous assessments were read during temporal discovery. Rejection means not suitable for current actionable retrieval, not historical falsity. Public consolidated reproduction corroborates the temporal dates, but it does not replace missing authoritative indexed evidence."
+    },
+    {
+      "propositionId": "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+      "inputSha256": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "dependencyDigests": {},
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "Bilingual original Article 39 sets a single catch-up deadline before 1 August 2009 for a contractor engaged by the principal, written agreements dated before 1 June 2009 not declarable under Article 38 and works not completed before 1 October 2009. The one-off deadline is spent, not a current obligation.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical contextual retrieval only; do not promote to an executable current rule.",
+          "resolutionEvidence": ["p-78f66be892dbd91170cfacaf"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The cross-references to Articles 30 and 31 and Article 38 are material to scenario-level interpretation; contemporaneous parent-law and full scope/exception chain remain unverified. No inference from current thresholds is permissible.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Preserve explicit limits on scenario applicability; no legal finding closed and no claim of complete temporal continuity.",
+          "resolutionEvidence": ["p-78f66be892dbd91170cfacaf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9674497521a564b369e80853",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Exact authoritative contemporaneous Article 30bis §7, original Articles 1, 30 and 31 and full historical exception chain; official Justel endpoints inaccessible."
+      ],
+      "notes": "Independent, non-blind targeted historical review: previous assessments were read during temporal discovery. Rejection means not suitable for current actionable retrieval, not historical falsity. Public consolidated reproduction corroborates the temporal dates, but it does not replace missing authoritative indexed evidence."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a2a46384f61927cdcf69cc0732767b5d7cfab2df",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a2a46384f61927cdcf69cc0732767b5d7cfab2df",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.5
+    }
+  ],
+  "notes": "Independent reviewer result; no proposition edits, no closure of prior findings, no claim of temporal restoration. No blind-review claim is made."
+}
