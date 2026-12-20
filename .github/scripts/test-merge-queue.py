@@ -1594,7 +1594,8 @@ class QueueSimulation(unittest.TestCase):
         saved = q.monotonic, q.sleep, q.now
         def tick(seconds):
             nonlocal elapsed
-            self.assertEqual(seconds, q.POLL_SECONDS)
+            self.assertGreater(seconds, 0)
+            self.assertLessEqual(seconds, max(q.POLL_SECONDS, q.PRIORITY_POLL_SECONDS))
             elapsed += seconds
             on_poll(elapsed)
         q.monotonic = lambda: elapsed
@@ -1626,6 +1627,63 @@ class QueueSimulation(unittest.TestCase):
             return result
         q.api = api
 
+    @patch.object(q, "CI_QUEUE_WAIT_MINUTES", 2)
+    def test_two_minute_runner_reservation_yields_without_cancelling_ci(self):
+        pull = self.gh.add(1, labels=(q.READY, q.PRIORITY))
+        run = self.pending(1, (NOW - datetime.timedelta(seconds=121)).isoformat())
+        run["status"] = "queued"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+        self.assertEqual(run["status"], "queued")
+        self.assertEqual(self.gh.merges(), [])
+        self.assertFalse(any(c[0] == "POST" and c[1].endswith("/cancel") for c in self.gh.calls))
+        run["status"] = "in_progress"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+
+    def test_priority_polling_and_frozen_preparation_cap(self):
+        self.assertEqual(q.polling_seconds(False), 15)
+        self.assertEqual(q.polling_seconds(True), 5)
+        self.assertEqual(q.bounded_preparation_deadline(100, 700, False), 700)
+        self.assertEqual(q.bounded_preparation_deadline(100, 700, True), 160)
+        self.assertEqual(q.bounded_preparation_deadline(100, 140, True), 140)
+        self.assertEqual(q.bounded_preparation_deadline(100, 160, False), 160)
+
+    def test_live_priority_head_polls_after_five_seconds(self):
+        self.gh.add(1, labels=(q.READY, q.PRIORITY))
+        run = self.pending(1)
+        polls = []
+        def poll(elapsed):
+            polls.append(elapsed)
+            run.update(status="completed", conclusion="success")
+        self.assertEqual(self.live(poll), 0)
+        self.assertEqual(polls, [5])
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    @patch.object(q, "CI_LOOKAHEAD", 0)
+    def test_live_priority_arrival_yields_ordinary_without_cancelling_ci(self):
+        self.gh.add(1)
+        first = self.pending(1)
+        def poll(elapsed):
+            if elapsed == 15:
+                self.gh.add(2, labels=(q.READY, q.PRIORITY))
+            if elapsed >= 30:
+                # The ordinary branch can be behind after the priority merge.
+                self.gh.pulls[1]["labels"] = []
+        self.assertEqual(self.live(poll, budget=45), 0)
+        self.assertEqual(self.gh.merges(), [("/pulls/2/merge", "app")])
+        self.assertEqual(first["status"], "in_progress")
+        self.assertFalse(any(c[0] == "POST" and c[1].endswith("/cancel") for c in self.gh.calls))
+        self.assertTrue(any("yielding reservation to newly visible priority #2" in n for n in self.notices))
+
+    def test_priority_arrival_preserves_age_fence_and_does_not_repeat_known_priority(self):
+        ordinary = self.gh.add(1)
+        urgent = self.gh.add(2, labels=(q.READY, q.PRIORITY))
+        listed = [ordinary, urgent]
+        self.assertEqual(q.priority_arrival(ordinary, listed, {})["number"], 2)
+        self.assertIsNone(q.priority_arrival(ordinary, listed, q.priority_arrival_snapshot(listed)))
+        ordinary["created_at"] = (q.parse_time(urgent["created_at"]) - q.PRIORITY_ADVANCE
+                                  - datetime.timedelta(seconds=1)).isoformat()
+        self.assertIsNone(q.priority_arrival(ordinary, listed, {}))
+
     def test_live_green_merges_and_updates_next_in_same_run(self):
         self.gh.add(1)
         self.gh.add(2)
@@ -1634,10 +1692,10 @@ class QueueSimulation(unittest.TestCase):
         self.gh.up_to_date.add("h1")
         self.simulate_update()
         def poll(elapsed):
-            if elapsed == 20:
+            if elapsed == 15:
                 self.assertEqual(self.gh.merges(), [])
                 first.update(status="completed", conclusion="success")
-            if elapsed == 40:
+            if elapsed == 30:
                 self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
                 self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
                 self.gh.runs["h2-updated"][-1].update(status="completed", conclusion="success")
@@ -1652,12 +1710,57 @@ class QueueSimulation(unittest.TestCase):
         def poll(elapsed):
             reads = [c for c in self.gh.calls if c[0] == "GET" and c[1] == "/pulls/1"]
             before_poll.append(len(reads))
-            if elapsed == 40:
+            if elapsed == 30:
                 first.update(status="completed", conclusion="success")
         self.assertEqual(self.live(poll), 0)
         self.assertEqual(len(before_poll), 2)
         self.assertEqual(before_poll[1] - before_poll[0], 1)
         self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    @patch.object(q, "CI_LOOKAHEAD", 2)
+    def test_lookahead_large_stale_backlog_uses_no_candidate_detail_reads(self):
+        base = "a" * 40
+        self.gh.main = base
+        self.gh.add(1)
+        pulls = [self.gh.pulls[1]]
+        # Twenty immutable stale pairs already verified by ordinary ranking.
+        # The optional pass must not issue twenty redundant PR detail reads.
+        for number in range(2, 22):
+            pull = self.gh.add(number, behind=1)
+            pull["head"]["sha"] = format(number, "040x")
+            pulls.append(pull)
+        with patch.object(q, "ANCESTRY_CACHE", q.OrderedDict(
+                (q.ranking_cache_key(base, p["head"]["sha"]), 1) for p in pulls[1:])):
+            self.gh.calls.clear()
+            for _ in range(3):
+                q.prewarm_ci(1, pulls, set())
+            self.assertEqual(self.gh.calls, [("GET", "/git/ref/heads/main", None, None)] * 3)
+            self.assertTrue(any('"staleSnapshotSkips": 20' in n for n in self.notices))
+            self.assertEqual(self.gh.merges(), [])
+            self.assertEqual(self.gh.updates(), [])
+
+    @patch.object(q, "CI_LOOKAHEAD", 2)
+    def test_lookahead_stale_hint_is_negative_only_and_invalidated_by_head_or_base(self):
+        base, head, new_head, new_base = (c * 40 for c in "abcd")
+        pull = self.gh.add(2)
+        pull["head"]["sha"] = head
+        with patch.object(q, "ANCESTRY_CACHE", q.OrderedDict({
+                q.ranking_cache_key(base, head): 1,
+                q.ranking_cache_key(base, new_head): 0})):
+            self.assertTrue(q.lookahead_stale_snapshot(base, pull))
+            self.assertFalse(q.lookahead_stale_snapshot(new_base, pull))
+            pull["head"]["sha"] = new_head
+            self.assertFalse(q.lookahead_stale_snapshot(base, pull))
+            # Zero is not authority: still require a live PR and comparison.
+            self.gh.main = base
+            self.gh.up_to_date.add(new_head)
+            self.gh.calls.clear()
+            with patch.object(q, "ci_approval_state", return_value=("missing", [], [])), \
+                    patch.object(q, "dispatch_branch_ci", return_value=True) as dispatch:
+                q.prewarm_ci(1, [pull], set())
+            dispatch.assert_called_once_with(pull["head"]["ref"], new_head)
+            self.assertTrue(any(c[0] == "GET" and c[1] == "/pulls/2" for c in self.gh.calls))
+            self.assertTrue(any(c[0] == "GET" and c[1].startswith("/compare/") for c in self.gh.calls))
 
     @patch.object(q, "CI_LOOKAHEAD", 2)
     def test_lookahead_starts_bounded_current_base_ci_without_merging(self):
@@ -1768,10 +1871,10 @@ class QueueSimulation(unittest.TestCase):
         first = self.pending(1)
         self.simulate_update()
         def poll(elapsed):
-            if elapsed == 20:
+            if elapsed == 15:
                 self.gh.main = "m1"
                 first.update(status="completed", conclusion="success")
-            if elapsed == 40:
+            if elapsed == 30:
                 self.assertEqual(self.gh.merges(), [])
                 self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
                 self.gh.runs["h1-updated"][-1].update(status="completed", conclusion="success")
@@ -1785,7 +1888,7 @@ class QueueSimulation(unittest.TestCase):
         self.pending(1, created.isoformat())
         polls = []
         self.assertEqual(self.live(polls.append), 0)
-        self.assertEqual(polls, [20])
+        self.assertEqual(polls, [15])
         self.assertEqual(self.gh.merges(), [])
         self.assertTrue(any("no longer holding the queue" in reason for _, reason in self.decisions(1)))
 
@@ -1802,16 +1905,16 @@ class QueueSimulation(unittest.TestCase):
             self.gh.contents[f"responses/{request}.json"] = q.base64.b64encode(
                 json.dumps({"status": "OK", "result": {"merged": True}}).encode()).decode()
         def poll(elapsed):
-            if elapsed == 20:
+            if elapsed == 15:
                 self.assertIn(f"factory-requests/{old_request}.json", self.gh.contents)
                 self.assertEqual(self.gh.merges(), [])
                 first.update(status="completed", conclusion="success")
-            if elapsed == 40:
+            if elapsed == 30:
                 self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
                 self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
                 publication["head"]["sha"] = "h2-sync"
                 respond(old_request)
-            if elapsed == 60:
+            if elapsed == 45:
                 self.assertIn(f"factory-requests/{new_request}.json", self.gh.contents)
                 self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
                 publication["head"]["sha"] = "h2-current"
@@ -1832,10 +1935,10 @@ class QueueSimulation(unittest.TestCase):
         self.gh.up_to_date.add("h1")
         request = q.sync_request_id(rid, "h2", "m1")
         def poll(elapsed):
-            if elapsed == 20:
+            if elapsed == 15:
                 self.assertIn(f"factory-requests/{request}.json", self.gh.contents)
                 first.update(status="completed", conclusion="success")
-            if elapsed == 40:
+            if elapsed == 30:
                 self.assertEqual(self.gh.main, "merge-1")
                 publication["head"]["sha"] = "h2-current"
                 self.gh.up_to_date.add("h2-current")
@@ -1858,10 +1961,10 @@ class QueueSimulation(unittest.TestCase):
         current = q.sync_request_id(rid, "h2", "merge-1")
         def poll(elapsed):
             self.assertNotIn(f"factory-requests/{stale}.json", self.gh.contents)
-            if elapsed == 20:
+            if elapsed == 15:
                 self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), [])
                 first.update(status="completed", conclusion="success")
-            if elapsed == 40:
+            if elapsed == 30:
                 self.assertEqual(self.gh.main, "merge-1")
                 self.assertIn(f"factory-requests/{current}.json", self.gh.contents)
                 publication["head"]["sha"] = "h2-current"
@@ -1881,11 +1984,11 @@ class QueueSimulation(unittest.TestCase):
         with tempfile.NamedTemporaryFile("r+") as output:
             os.environ["GITHUB_OUTPUT"] = output.name
             try:
-                self.assertEqual(self.live(polls.append, budget=40), 0)
+                self.assertEqual(self.live(polls.append, budget=30), 0)
                 self.assertIn("followup=true", output.read())
             finally:
                 os.environ.pop("GITHUB_OUTPUT")
-        self.assertEqual(polls, [20, 40])
+        self.assertEqual(polls, [15, 30])
         self.assertEqual(self.gh.merges(), [])
 
 

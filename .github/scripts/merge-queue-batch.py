@@ -2060,6 +2060,11 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
     if size < 2 or not owner_token:
         return "fallback"
     listed = list(q.pages("/pulls?state=open&base=main"))
+    # Reuse the exact live listing for priority-aware polling and optional
+    # preparation deadlines; do not make a second queue-wide API read.
+    observe = getattr(q, "observe_batch_queue", None)
+    if observe is not None:
+        observe(listed)
     active = [p for p in listed if group_pr(p, q)]
     if len(active) > 1:
         # No group merges until duplicates are resolved. Keep the oldest verified
