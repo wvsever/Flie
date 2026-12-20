@@ -202,6 +202,7 @@ jobs:
     needs: route
     outputs:
       bulk_candidate: ${{ steps.answer.outputs.bulk_candidate }}
+      pool_refill: ${{ steps.answer.outputs.pool_refill }}
     # Recovery and legacy dispatches keep their original semantics. A publication-only
     # wake-up must not reserve a runner or wait for the global claim/submission group.
     if: >-
@@ -332,6 +333,29 @@ jobs:
             .cache/legal-context
             .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ steps.fingerprint.outputs.hash }}
+
+  wake-prepared-pool:
+    name: Wake prepared review pool at low inventory
+    needs: execute
+    if: >-
+      always() && !cancelled() && github.event_name == 'push' &&
+      vars.FLIE_FACTORY_PREPARED_POOL_ENABLED != 'false' &&
+      needs.execute.outputs.pool_refill == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true
+    concurrency:
+      group: legal-factory-prepared-pool-wake
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Dispatch independent main-only refill
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/legal-factory-prepared-pool.yml/dispatches" -f ref="$MAIN_BRANCH"
 
   wake-bulk:
     name: Wake bulk publication at review target
