@@ -1,0 +1,490 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bbace2943fb5f9a993b271ae",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-lr7-machinery-10"
+  },
+  "baseCommit": "428d3dfb431cd3dfb30352b24a25cee702f1438b",
+  "startedAt": "2026-12-17T20:29:00Z",
+  "completedAt": "2026-12-17T20:31:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-21b62d3e-632a-4720-b77b-756b21a8f3a5",
+    "lk-2b8a32b9-e9c4-467c-99b7-bb2c7d451ef4",
+    "lk-607f0f59-00c0-4a90-bd06-ffba30cbe63e",
+    "lk-7c2d7a93-3fee-4ef4-8e1e-5a67ac15e063",
+    "lk-7df71b86-3d91-4bcf-91bb-fb0e628bab4d",
+    "lk-8b2666aa-aa5e-46a2-bc97-7e773d00c22f",
+    "lk-a00f1f3a-d685-48c7-81bd-1ed14e464cc9",
+    "lk-af60123b-2e5b-45d0-81d1-e53d07ad9f82",
+    "lk-bc823ca4-fd31-4cf1-bb22-74f395640beb",
+    "lk-c637ace0-f08f-4f39-96f8-15e11cc4f63d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-21b62d3e-632a-4720-b77b-756b21a8f3a5",
+      "inputSha256": "d8add5f93868a8162ce2efcff0995e7eb9036d88b0f841b2d00d0a28aeaa1a5f",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to equipment procurement and own-use manufacturers, not a duty of ordinary operators.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-470c156abe3e23768e77bd1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4023a7a952d2b92b682aefce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974808e79cb20f74b05ec169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex VI 4.1 module A CE marking. Each conforming individual unit receives CE marking under module A. Point 5 permits the mandated authorised representative to fulfil point 4 obligations on the manufacturer's behalf and responsibility; the proposition correctly assigns underlying responsibility."
+    },
+    {
+      "propositionId": "lk-2b8a32b9-e9c4-467c-99b7-bb2c7d451ef4",
+      "inputSha256": "b934e24bc7bdb331aa26a6d87f255b7d72f242dc5598a2c24c0b47ffd37f1ece",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to manufacturers of approved types and supplier conformity checks.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24c709e37d5afc75239b913d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edb65e5d714e93ece1711b83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9733704d0f33a86c6bef379",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex VII 7.3 continuing type conformity. Manufacturer must ensure continuing compliance with applicable essential requirements in light of state of the art. The separate certificate review triggers in 7.4 do not replace this duty."
+    },
+    {
+      "propositionId": "lk-607f0f59-00c0-4a90-bd06-ffba30cbe63e",
+      "inputSha256": "8f6a82a4869a81c8e939cc80010cfe6f12066e6f7d82afd3218c3149b3585ebd",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to manufacturing and workshops processing metal, conditionally construction firms acting as manufacturers.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Both strict thresholds are required together with manual feeding and/or removal and cold-metal processing. The source refers to capability of moving tools to exceed the thresholds, not merely actual operating settings. The proposition is substantially correct but does not expressly preserve capability rather than current settings.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-676ea451ad11fabc340aa6e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3866b07ceaa4a20d95d95b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-554cb1fd2c55719410786eea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex I B(9) cold-metal presses. Both strict thresholds are required together with manual feeding and/or removal and cold-metal processing. The source refers to capability of moving tools to exceed the thresholds, not merely actual operating settings. The proposition is substantially correct but does not expressly preserve capability rather than current settings."
+    },
+    {
+      "propositionId": "lk-7c2d7a93-3fee-4ef4-8e1e-5a67ac15e063",
+      "inputSha256": "be4b3933a78dc7b4ff4f163873c50d39b17effff8c486c4b6bd30772db3ca6d3",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to manufacturer documentation and conformity enquiries.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-470c156abe3e23768e77bd1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4023a7a952d2b92b682aefce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974808e79cb20f74b05ec169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex VI 4.2 declaration copy. Competent authorities receive a copy of the EU conformity declaration on request. The separate ten-year availability duty and mandated representative option do not alter the stated responsibility."
+    },
+    {
+      "propositionId": "lk-7df71b86-3d91-4bcf-91bb-fb0e628bab4d",
+      "inputSha256": "141f97d55099a8db8b9e2436c29f2e6233a6bc1f0436c8b03b587b480cf21e71",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to manufacturers using module C after type examination, indirectly to purchasers.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9733704d0f33a86c6bef379",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-884d0621335bbbbec8db80b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e83bd70844cf17bdb683702",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex VIII 3.1 module C CE marking. Each machine or related product conforming both to the approved type described in its certificate and applicable requirements must be marked. A mandated representative can fulfil point 3 on behalf and responsibility of manufacturer under point 4."
+    },
+    {
+      "propositionId": "lk-8b2666aa-aa5e-46a2-bc97-7e773d00c22f",
+      "inputSha256": "0cc0dc0002c17d8b3d5bd797e1fa87fbed20520a0283a7c6d2adefca5b87c8c7",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to technical-file retention by manufacturers, not all machinery owners.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-edb65e5d714e93ece1711b83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9733704d0f33a86c6bef379",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-884d0621335bbbbec8db80b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex VII 9 certificate retention. Manufacturer keeps certificate copy, annexes, supplements and technical documentation available to national authorities for at least ten years after placement or commissioning. Distinct from notified body's five years after certificate validity ends."
+    },
+    {
+      "propositionId": "lk-a00f1f3a-d685-48c7-81bd-1ed14e464cc9",
+      "inputSha256": "e89639beb05d8b697dbdcf7882e28cff66b8603f4af1235be6a9e7a41fd5bd1c",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to full quality assurance manufacturers and supplier document checks.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record combines distinguishable separately testable requirements.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3248d79f6f4f2145d3f103c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5784f793e5a2863ad21b4ec6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fea25b6d33a34e80a7239de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex IX 5.1 module H marking. Each individual conforming product receives CE marking and identification number of the point 3.1 notified body under its responsibility. These are associated but separately testable marking elements."
+    },
+    {
+      "propositionId": "lk-af60123b-2e5b-45d0-81d1-e53d07ad9f82",
+      "inputSha256": "f8a293ecaf8f48d3db23fb4d9c7670cfad21495018c3496cdbe008bdf39d787b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to manufacturers applying for EU type examination, mostly indirect to construction users.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4023a7a952d2b92b682aefce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974808e79cb20f74b05ec169",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24c709e37d5afc75239b913d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex VII 3(b) exclusivity declaration. The application must include written declaration that the same application was not submitted to another notified body. Other application contents are separate and the authorised representative may submit under point 10."
+    },
+    {
+      "propositionId": "lk-bc823ca4-fd31-4cf1-bb22-74f395640beb",
+      "inputSha256": "837d8bbc3925247519d3189118c7d193dba2bea6244bb418dc3256be5de8b6f6",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to manufacturers modifying an approved type and technical documentation change control.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record combines distinguishable separately testable requirements.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24c709e37d5afc75239b913d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edb65e5d714e93ece1711b83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9733704d0f33a86c6bef379",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex VII 7.2 changes and supplementary approval. Notification of changes to approved type or technical documentation potentially affecting conformity or certificate validity conditions and supplementary approval as certificate supplement accurately represent the rule. Point 10 permits a mandated authorised representative to fulfil the notification duty."
+    },
+    {
+      "propositionId": "lk-c637ace0-f08f-4f39-96f8-15e11cc4f63d",
+      "inputSha256": "5783d13817aa2422922cbbf287533775d1139a8965eea0cfcd573acdc96647cf",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to manufacturers using module H, indirectly to suppliers and equipment purchasers.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-884d0621335bbbbec8db80b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e83bd70844cf17bdb683702",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3248d79f6f4f2145d3f103c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex IX 3.1 quality system application. Manufacturer must apply to chosen notified body for assessment of its quality system for the relevant machinery or related product. The required application contents are separate from the bounded application duty."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 428d3dfb431cd3dfb30352b24a25cee702f1438b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 428d3dfb431cd3dfb30352b24a25cee702f1438b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.2
+    }
+  ],
+  "notes": "Independent multidimensional classification of ten restricted conformity module records. No remediation, promotion or acceptance vote; uniqueness remains unknown."
+}

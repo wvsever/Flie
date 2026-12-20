@@ -23,6 +23,7 @@ PROPOSITION = re.compile(r"docs/legal-knowledge/propositions/lk-[0-9a-f]{8}-[0-9
                          r"4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.json")
 RUN_RECORD = re.compile(r"docs/legal-knowledge/review/runs/[A-Za-z0-9_-]+\.jsonl")
 TEMPORAL_RECORD = re.compile(r"docs/legal-knowledge/review/temporal-attestations/ta-[0-9a-f]{64}\.json")
+RECONCILIATION_RECORD = re.compile(r"docs/legal-knowledge/review/history-reconciliations/hr-[0-9a-f]{64}\.json")
 ACQUISITION_MANIFEST = re.compile(
     r"docs/legal-acquisition-(?:(?:retry-)?[0-9]{4}-[0-9]{2}-[0-9]{2}|"
     r"reviewed-[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?)\.json"
@@ -40,7 +41,7 @@ def kind_of(status, path):
     # A schema or policy under a data directory is still a contract change.
     if path.startswith(FACTORY) or path.endswith(".schema.json"):
         return "factory"
-    if path.startswith(RESULTS) or RUN_RECORD.fullmatch(path) or (status == "A" and TEMPORAL_RECORD.fullmatch(path)):
+    if path.startswith(RESULTS) or RUN_RECORD.fullmatch(path) or (status == "A" and (TEMPORAL_RECORD.fullmatch(path) or RECONCILIATION_RECORD.fullmatch(path))):
         return "results"
     if path.startswith(SOURCES) or ACQUISITION_MANIFEST.fullmatch(path) or path == "docs/texts-to-download.md":
         return "sources"

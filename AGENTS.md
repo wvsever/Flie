@@ -38,7 +38,7 @@ Follow [merge queue policy](docs/merge-queue.md) and [detailed queue instruction
 
 ## Test expectations
 
-Use the relevant [test expectations](docs/agent-guidance.md#test-expectations) and [local development commands](docs/deployment.md#local-development). Run applicable checks; application implementation requires `npm run check` before committing. Remote sessions report unavailable checks and rely on required CI, never claim local execution.
+All authoritative CI executes on GitHub-hosted Actions runners or, for authorized runtime and deployment verification, Cloudflare. No agent-local checkout, shell, dependency installation or test execution is required before committing or opening a PR. Add applicable tests, set `queue:ready` when ready, and rely on [hosted CI](docs/deployment.md#cicd) for the exact revision. Record the run URL, tested commit/tree and actual conclusion; pending, cancelled, skipped or missing checks are not passing results. Optional developer-local experiments are not CI evidence. Follow the [test expectations](docs/agent-guidance.md#test-expectations).
 
 ## Next task
 
