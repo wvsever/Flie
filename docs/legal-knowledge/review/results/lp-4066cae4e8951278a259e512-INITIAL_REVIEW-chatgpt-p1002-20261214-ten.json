@@ -1,0 +1,451 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4066cae4e8951278a259e512",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1002-20261214-ten"
+  },
+  "baseCommit": "c3ef8492d896fb86e801b0d5cce7b18e4cace495",
+  "startedAt": "2026-12-15T21:18:10Z",
+  "completedAt": "2026-12-15T21:18:20Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    }
+  ],
+  "assigned": [
+    "lk-0e4aff7a-9f73-4a2a-8434-f68303260fe0",
+    "lk-1f61bce9-8e17-4bcc-a84a-7718ab7ce0d4",
+    "lk-258bfc23-7e84-48b6-bffa-7a165907375f",
+    "lk-3f80ff43-01cc-4550-81da-d9eb111bc910",
+    "lk-4314e1fc-2020-46c9-9843-733b425552a1",
+    "lk-6d8938bc-ef31-4dbf-8414-93e773ec8bbb",
+    "lk-7cd7f37c-b53a-405b-9c08-0466ceaf97e1",
+    "lk-86528e30-034f-40e3-91b6-8ccea68cf8ea",
+    "lk-d79877b2-90cf-4e27-a8bc-b3272a854925",
+    "lk-de944847-848f-4f34-9630-0632961e3cc5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e4aff7a-9f73-4a2a-8434-f68303260fe0",
+      "inputSha256": "63a00e80e75e816ab6666ea68f6b78603fb3c0389e025f37922b123927a1c3ce",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Amended Article 4(1) requires the literacy measures to account for technical knowledge, experience, education and training, the use context and persons or groups on whom the systems will be used. The existing evidence quotation stops before those criteria and the conditions array is empty. The no-guaranteed-level exception is correct; it does not remove these criteria.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Bind exact archived Article 4(1) wording for the required factors; do not limit the duty to high-risk systems. Record the amended wording's effective date of 27 July 2026 separately from the original Chapter I application date of 2 February 2025.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f7362368c322e877dbee96a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full linked contextual instruments, relevant national implementing legislation and complete authentic amendment/corrigenda comparison not independently read. Official Journal indexed amendment extracts and actual archived consolidated target provisions were examined; no full-context PASS is asserted."
+      ],
+      "notes": "Verified actual archived amended Article 4; indexed Official Journal amendment corroborates the wording and entry into force. Non-blind targeted reassessment; no legal or product applicability attestation."
+    },
+    {
+      "propositionId": "lk-1f61bce9-8e17-4bcc-a84a-7718ab7ce0d4",
+      "inputSha256": "848c83fee38c0d3db796c63b0d5d09980249545a5b43aac15223c3fbe1417575",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full linked contextual instruments, relevant national implementing legislation and complete authentic amendment/corrigenda comparison not independently read. Official Journal indexed amendment extracts and actual archived consolidated target provisions were examined; no full-context PASS is asserted."
+      ],
+      "notes": "The core Article 2(10) exception is correctly expressed. Both natural-person status and purely personal non-professional activity matter. This is not a blanket exemption for a personal device used for work or for other roles. No material defect identified in the atomic claim; retain its existing limits while full amendment/context verification remains incomplete. Non-blind targeted reassessment; no legal or product applicability attestation."
+    },
+    {
+      "propositionId": "lk-258bfc23-7e84-48b6-bffa-7a165907375f",
+      "inputSha256": "c80515adb3cda521b26bf87871aafe2c133b35bdd5706d8e25553648eb2200c4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The Article 50(5) timing and accessibility rule is accurate as a dependent rule. Each underlying paragraph 1–4 has distinct actors, triggers and exceptions. Article 50(6) preserves concurrent obligations; Article 111(4) is a specific transition for legacy synthetic-content systems under paragraph 2, not a general postponement of disclosure.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Link or explicitly bound the applicable paragraph 1–4 triggers and exceptions; distinguish paragraph 2 legacy transition from the general 2 August 2026 application date. No standalone blanket disclosure rule.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aec36169b0562a76aa9daf1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-518476543e71a9381f1ab7f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full linked contextual instruments, relevant national implementing legislation and complete authentic amendment/corrigenda comparison not independently read. Official Journal indexed amendment extracts and actual archived consolidated target provisions were examined; no full-context PASS is asserted."
+      ],
+      "notes": "No contradiction in the quoted timing itself. Non-blind targeted reassessment; no legal or product applicability attestation."
+    },
+    {
+      "propositionId": "lk-3f80ff43-01cc-4550-81da-d9eb111bc910",
+      "inputSha256": "d0690db6f97f242cfeca89939e5ec836444e087d776b37035ef3e925c2d5597d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 5(1)(f) prohibits the specified workplace/education emotion inference; Article 3(39) defines emotion-recognition systems by reference to biometric data. Recital 18 distinguishes physical states such as fatigue and mere observable expressions not used to infer emotion. The empty conditions and broad action can overgeneralise to all sentiment analysis or safety monitoring.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind the relevant Article 3(39) definition and distinguish physical-state detection; preserve the narrow medical/safety exception and verify the precise interpretation against Commission guidance. Do not equate every monitoring or sentiment tool with prohibited emotion inference.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cfbacdaedf6038df26a7167",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-986d5b3c00a1ccb5f2c614c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7119ee159d6899108fd36773",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7703580785ce574fb8a401e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full linked contextual instruments, relevant national implementing legislation and complete authentic amendment/corrigenda comparison not independently read. Official Journal indexed amendment extracts and actual archived consolidated target provisions were examined; no full-context PASS is asserted."
+      ],
+      "notes": "Article 5(1)(f) remains within the Chapter II application date of 2 February 2025; the new points b bis and b ter do not postpone it. Non-blind targeted reassessment; no legal or product applicability attestation."
+    },
+    {
+      "propositionId": "lk-4314e1fc-2020-46c9-9843-733b425552a1",
+      "inputSha256": "c9e50c31f4bb0a9c393c24f6712cb94205ee85883958281286b3ace5bf156b9a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 3(3) covers development or commissioning of AI systems OR general-purpose AI models, with market placement of the system/model or putting the AI system into service under one's own name/brand, whether paid or free. The current actor and action abbreviate the definition to systems and can obscure the GPAI model-provider role.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State both statutory branches accurately; preserve the distinct deployer definition and its personal non-professional exception. Treat Article 25 high-risk operator role changes as a separate conditional rule; do not imply roles are mutually exclusive.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full linked contextual instruments, relevant national implementing legislation and complete authentic amendment/corrigenda comparison not independently read. Official Journal indexed amendment extracts and actual archived consolidated target provisions were examined; no full-context PASS is asserted."
+      ],
+      "notes": "The Article 3 definitions are correctly quoted; defect is in the shortened structured definition. Non-blind targeted reassessment; no legal or product applicability attestation."
+    },
+    {
+      "propositionId": "lk-6d8938bc-ef31-4dbf-8414-93e773ec8bbb",
+      "inputSha256": "e19f16a056453565ff16a68adea0697cfe982b6c944e12cce6b90a29bf75fab7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Article 26(2) is in Chapter III Section 3. Amended Article 113(c) differentiates 2 December 2027 for Article 6(2)/Annex III systems from 2 August 2028 for Article 6(1)/Annex I systems. Article 2(2) limits applicability for Annex I Section B products and Article 111(2) governs legacy systems and significant design changes. The duty is correctly quoted but timing is empty and the generic verification note does not bind these temporal conditions.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind applicable classification, Article 2 scope and Article 111/113 temporal conditions or link exact dependency records. Do not present this as an immediate duty for every AI system.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba4b2e26fc3a9074923d25ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b50d2def93e06e82b41964b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full linked contextual instruments, relevant national implementing legislation and complete authentic amendment/corrigenda comparison not independently read. Official Journal indexed amendment extracts and actual archived consolidated target provisions were examined; no full-context PASS is asserted."
+      ],
+      "notes": "All four oversight qualifications are correct. No classification of Flie inferred. Non-blind targeted reassessment; no legal or product applicability attestation."
+    },
+    {
+      "propositionId": "lk-7cd7f37c-b53a-405b-9c08-0466ceaf97e1",
+      "inputSha256": "68344c8ecbd86ae1a60d653a97ed1ae95ad0ff18865c046cba1cedb3543cfbc6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The before-use timing in Article 26(7) is correct, but it does not identify when the legal obligation becomes applicable. Article 113(c) and Article 111(2), with Article 2(2), require the classification-specific commencement and legacy-system treatment described for Article 26(2).",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Bind high-risk classification, scope and commencement/transition dependencies separately from the event-relative deadline.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The existing record correctly preserves applicable Union and national worker-information procedures without identifying the Belgian procedures. Article 2(11) preserves more favourable protections. The record cannot establish a concrete Belgian information or consultation procedure on its own.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Identify and verify applicable Belgian worker-information instruments and collective agreements before operational use; do not invent a consultation duty or specific notice period.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba4b2e26fc3a9074923d25ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b50d2def93e06e82b41964b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full linked contextual instruments, relevant national implementing legislation and complete authentic amendment/corrigenda comparison not independently read. Official Journal indexed amendment extracts and actual archived consolidated target provisions were examined; no full-context PASS is asserted."
+      ],
+      "notes": "Actor and recipients are correct; no blanket Belgian duty beyond the archived text is asserted. Non-blind targeted reassessment; no legal or product applicability attestation."
+    },
+    {
+      "propositionId": "lk-86528e30-034f-40e3-91b6-8ccea68cf8ea",
+      "inputSha256": "924891ac8bf304d4857c2fa76092daa5729467b518388931fb4cc73174a3e557",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-986d5b3c00a1ccb5f2c614c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cfbacdaedf6038df26a7167",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full linked contextual instruments, relevant national implementing legislation and complete authentic amendment/corrigenda comparison not independently read. Official Journal indexed amendment extracts and actual archived consolidated target provisions were examined; no full-context PASS is asserted."
+      ],
+      "notes": "The action and conditions correctly require classification/evaluation over time using the specified bases and at least one of the two adverse-treatment outcomes. No material contradiction identified. Do not prohibit all worker performance metrics by analogy. Article 5(1)(c) applies since 2 February 2025; full contextual verification still needed for a PASS. Non-blind targeted reassessment; no legal or product applicability attestation."
+    },
+    {
+      "propositionId": "lk-d79877b2-90cf-4e27-a8bc-b3272a854925",
+      "inputSha256": "061a918c7ff862af686984b60be22dabbb121802a35bccc87ebfb9e1c2089f7a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full linked contextual instruments, relevant national implementing legislation and complete authentic amendment/corrigenda comparison not independently read. Official Journal indexed amendment extracts and actual archived consolidated target provisions were examined; no full-context PASS is asserted."
+      ],
+      "notes": "Article 2(11) savings provision is correctly represented as a permission for more favourable laws and collective agreements, not an independent concrete duty on Belgian employers. No material contradiction identified. Verify any claimed Belgian implementing or collective-agreement obligation separately. Non-blind targeted reassessment; no legal or product applicability attestation."
+    },
+    {
+      "propositionId": "lk-de944847-848f-4f34-9630-0632961e3cc5",
+      "inputSha256": "22dde9285859d8a163349394ae3c1664096f3309c267911fc51d5bcbb13fcba0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full linked contextual instruments, relevant national implementing legislation and complete authentic amendment/corrigenda comparison not independently read. Official Journal indexed amendment extracts and actual archived consolidated target provisions were examined; no full-context PASS is asserted."
+      ],
+      "notes": "Article 2(12) conditional system exemption, including the high-risk and Article 5/50 exclusions, is correctly expressed. Do not extend it to the separate GPAI model-provider regime or treat commercial use alone as the test. No material defect identified in this atomic claim; full linked model-licence context not yet verified. Non-blind targeted reassessment; no legal or product applicability attestation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at bf321f5ba3494b9d8db06014b10fa5476c0286db",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at bf321f5ba3494b9d8db06014b10fa5476c0286db",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.1
+    }
+  ],
+  "notes": "Targeted review of ten unchanged records using the archived Dutch consolidated AI Act dated 27 July 2026, relevant article context, original Article 2–6, 26, 50, 111 and 113 excerpts. Official Journal Regulation (EU) 2026/1744 (24 July 2026; Art. 4 third-day commencement) indexed extracts corroborate the temporal amendment; EUR-Lex full-document access was limited. https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng . Prior findings at issue #26 comment 7746941287. No PASS, no changes to historical decisions, no new propositions. Distinguish structural validation from independent legal review; unknown applicability retained."
+}
