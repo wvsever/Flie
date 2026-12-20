@@ -300,7 +300,8 @@ def batch_record(data):
               "changedCount", "duplicateCount", "unsupportedCount", "count", "budgetSeconds", "fileCap",
               "independentSeconds", "previousEstimate", "marginal", "observedSeconds",
               "runId", "runAttempt", "ageSeconds", "limitMinutes", "ready", "waiting", "blocked",
-              "currentMembers", "staleMembers"):
+              "currentMembers", "staleMembers", "attemptAgeSeconds", "runAgeSeconds", "idleSeconds",
+              "jobCount", "activeJobs", "completedJobs"):
         v = data.get(k)
         if type(v) is int and 0 <= v <= 10**15:
             clean[k] = v
@@ -308,7 +309,7 @@ def batch_record(data):
         v = data.get(k)
         if isinstance(v, list):
             clean[k] = [n for n in v[:20] if type(n) is int and 0 < n <= 10**15]
-    for k in ("preparing", "mixed", "mergeable"):
+    for k in ("preparing", "mixed", "mergeable", "expired"):
         if k in data and (type(data[k]) is bool or data[k] is None):
             clean[k] = data[k]
     if isinstance(data.get("reasons"), list):
