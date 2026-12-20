@@ -7,7 +7,11 @@ module HostedCi
   APPROVED_RUNNERS = ['ubuntu-24.04'].freeze
 
   def self.validate(text, path)
-    workflow = YAML.safe_load(text, aliases: false)
+    begin
+      workflow = YAML.safe_load(text, aliases: false)
+    rescue Psych::Exception => error
+      raise "#{path}: invalid workflow YAML: #{error.message}"
+    end
     jobs = workflow.is_a?(Hash) && workflow['jobs']
     raise "#{path}: missing jobs mapping" unless jobs.is_a?(Hash) && !jobs.empty?
 
@@ -40,6 +44,13 @@ module HostedCi
         next
       end
       raise "Unexpectedly accepted runner fixture: #{fixture}"
+    end
+    begin
+      validate("jobs:\n  test: [\n", 'broken-workflow.yml')
+    rescue RuntimeError => error
+      raise unless error.message.include?('broken-workflow.yml: invalid workflow YAML')
+    else
+      raise 'Unexpectedly accepted malformed workflow YAML'
     end
     verify_environment('github-hosted')
     ['', 'self-hosted', nil].each do |value|
