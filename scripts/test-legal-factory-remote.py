@@ -4073,6 +4073,55 @@ class BatchedPersistenceTest(Fixture):
         self.assertLessEqual(sum(sleeps), 24.000001)
         self.assertFalse(self.runner().store.exists("responses/absent.json"))
 
+    def test_persistence_measurement_counts_clean_push_and_existing_path(self):
+        import contextlib
+        import io
+        from legalfactory.remotestore import AlreadyExists
+        store = self.runner().store
+        out = io.StringIO()
+        path = "responses/private-measurement.json"
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), contextlib.redirect_stderr(out):
+            store.write({path: b"original"}, "private message")
+            with self.assertRaises(AlreadyExists):
+                store.write({path: b"replacement"}, "private retry")
+        rows = [json.loads(line.split(": ", 1)[1]) for line in out.getvalue().splitlines()
+                if line.startswith("Factory response persistence v1: ")]
+        self.assertEqual([(r["outcome"], r["pushAttempts"], r["casRejections"]) for r in rows],
+                         [("stored", 1, 0), ("already_exists", 0, 0)])
+        self.assertNotIn("private", out.getvalue())
+        self.assertEqual(self.runner().store.read(path), b"original")
+
+    def test_persistence_measurement_counts_cas_and_pre_push_interruptions(self):
+        import contextlib
+        import io
+        store = self.runner().store
+        real_git = store.git
+        pushes = []
+
+        def contend(*args, **kwargs):
+            if args[0] == "push":
+                pushes.append(args)
+                if len(pushes) == 1:
+                    return subprocess.CompletedProcess(args, 1, b"", b"fetch first")
+            return real_git(*args, **kwargs)
+
+        def guard():
+            raise claims.LedgerError("private fence interruption")
+
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), contextlib.redirect_stderr(out), \
+                mock.patch.object(store, "git", side_effect=contend):
+            store.write({"responses/recovered-measurement.json": b"{}"}, "recover")
+            with self.assertRaisesRegex(claims.LedgerError, "private fence"):
+                store.write({"responses/guard-measurement.json": b"{}"}, "guard", before_push=guard)
+        rows = [json.loads(line.split(": ", 1)[1]) for line in out.getvalue().splitlines()
+                if line.startswith("Factory response persistence v1: ")]
+        self.assertEqual([(r["outcome"], r["classification"], r["pushAttempts"], r["casRejections"])
+                          for r in rows],
+                         [("recovered", "CAS_REJECTED", 2, 1), ("interrupted", "PRE_PUSH_GUARD", 0, 0)])
+        self.assertNotIn("private", out.getvalue())
+        self.assertFalse(self.runner().store.exists("responses/guard-measurement.json"))
+
     def test_persistent_remote_rejection_does_not_consume_cas_budget(self):
         import contextlib
         import io
