@@ -176,6 +176,7 @@ jobs:
       - name: Generate independent LR7 inventory and quality projections in parallel
         if: steps.scope.outputs.reconcile == 'true'
         env:
+          LR7_CI_DISTRIBUTION_METRICS: ${{ steps.scope.outputs.repeat }}
           REPEAT: ${{ steps.scope.outputs.repeat }}
         run: |
           set -euo pipefail
@@ -345,6 +346,10 @@ jobs:
           fi
           git diff --exit-code
           cp "$RUNNER_TEMP/lr7-e-counts.json" "$RUNNER_TEMP/lr7-d/retrieval-counts.json"
+          if [ -f "$RUNNER_TEMP/lr7-d-quality/distribution-metrics.json" ]; then
+            cp "$RUNNER_TEMP/lr7-d-quality/distribution-metrics.json" "$RUNNER_TEMP/lr7-d/distribution-metrics.json"
+            { echo '### Versioned legal distribution'; echo '```json'; cat "$RUNNER_TEMP/lr7-d/distribution-metrics.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
           cat "$RUNNER_TEMP/lr7-e-counts.json"
           { echo '### LR7-E retrieval modes'; echo '```json'; cat "$RUNNER_TEMP/lr7-e-counts.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 

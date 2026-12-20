@@ -1653,4 +1653,15 @@ def run(root, output, as_of, ledger=None, ledger_at=None, validate_evidence=Fals
     if retrieval_counts:
         from . import retrieval
         (output / "retrieval-counts.json").write_bytes(retrieval.counts_from_fresh_report(root, report))
+        if __import__("os").environ.get("LR7_CI_DISTRIBUTION_METRICS") == "true":
+            from . import distribution
+            target = output / "distribution-metrics.json"
+            target.unlink(missing_ok=True)
+            try:
+                metrics = distribution.measure(root, report)
+            except ValueError as error:
+                # A blocked export is diagnostic, not authorization or a successful release.
+                metrics = {"status": "BLOCKED", "baseCommit": report["baseCommit"],
+                           "asOf": as_of, "reason": str(error)}
+            target.write_bytes(distribution.encode(metrics) + b"\n")
     return 0

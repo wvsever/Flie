@@ -115,6 +115,20 @@ def build(root, as_of):
     cache = root / retrieval.EVIDENCE_CACHE
     cache.parent.mkdir(parents=True, exist_ok=True)
     report = quality.build(root, as_of, evidence_cache=cache)
+    version, objects = from_fresh_report(root, report)
+    if report["baseCommit"] != head or _git(root, "rev-parse", "HEAD") != head or _git(
+            root, "status", "--porcelain", "--untracked-files=all"):
+        raise ValueError("checkout changed during projection")
+    return version, objects
+
+
+def from_fresh_report(root, report):
+    """Internal use only, in the same process that ran evidence-validating quality.build."""
+    root = pathlib.Path(root).resolve()
+    if report["baseCommit"] != _git(root, "rev-parse", "HEAD") or _git(
+            root, "status", "--porcelain", "--untracked-files=all"):
+        raise ValueError("distribution requires a clean pinned checkout")
+    as_of = report["asOf"]
     if (report["invalidAssessments"] or report["invalidResults"] or report["temporalAttestations"]["invalid"]
             or report["historyReconciliations"]["invalid"]):
         raise ValueError("distribution requires a verified projection")
@@ -131,10 +145,30 @@ def build(root, as_of):
         if pid in approved:
             raise ValueError("ambiguous approved mapping for proposition")
         approved[pid] = prepared
-    if meta["baseCommit"] != head or _git(root, "rev-parse", "HEAD") != head or _git(
-            root, "status", "--porcelain", "--untracked-files=all"):
-        raise ValueError("checkout changed during projection")
     return _bundle(meta, rows, trusted, approved)
+
+
+def measure(root, report):
+    """Read-only size/context proxy and workload resource envelope for hosted LR7 CI."""
+    start = time.perf_counter()
+    version, objects = from_fresh_report(root, report)
+    manifest = json.loads(objects[version])
+    pages = [p for part in manifest["partitions"] for p in part["pages"]]
+    detail_ids = [r["detailDigest"] for page in pages for r in json.loads(objects[page])]
+    detail_bytes = [len(objects[key]) for key in detail_ids]
+    corpus_bytes = sum(p.stat().st_size for p in (pathlib.Path(root) / "docs/legal-knowledge/propositions").glob("lk-*.json"))
+    return {"status": "MEASURED", "baseCommit": report["baseCommit"], "asOf": report["asOf"],
+            "version": version, "researchModeCounts": manifest["counts"],
+            "withheldActionable": manifest["withheldActionable"],
+            "publishedCandidates": len(detail_ids), "approvedMappings": sum(
+                "approvedEvaluation" in json.loads(objects[key]) for key in detail_ids),
+            "objects": len(objects), "bundleBytes": sum(map(len, objects.values())),
+            "propositionJsonBytes": corpus_bytes, "manifestBytes": len(objects[version]),
+            "maximumPageBytes": max((len(objects[key]) for key in pages), default=0),
+            "maximumDetailBytes": max(detail_bytes, default=0),
+            "buildMilliseconds": round((time.perf_counter() - start) * 1000),
+            "contextMetric": "UTF8_BYTES_NOT_MODEL_TOKENS",
+            "modelTokens": None, "productionRequests": None, "edgeCpuMilliseconds": None}
 
 
 def write_objects(directory, objects):

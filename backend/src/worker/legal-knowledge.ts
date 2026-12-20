@@ -1,5 +1,6 @@
 // Read-only transport for published research snapshots and non-persistent evaluations.
 import { evaluatePublishedMapping, legalDate, legalFacts } from './legal-evaluation';
+
 const maxBytes = 131072;
 const digestPattern = /^[0-9a-f]{64}$/;
 const kindPattern = /^[a-z_]{1,40}$/;
@@ -24,7 +25,7 @@ export function cloudflareLegalKnowledgeStore(
         )
         .bind(version, asOf)
         .all<{ version: string }>();
-      rowsRead = result.meta.rows_read ?? 0;
+      rowsRead = result.meta.rows_read;
       return result.results[0]?.version === version;
     },
     registryRowsRead: () => rowsRead,
@@ -163,18 +164,18 @@ export async function readLegalKnowledge(
     const data = new TextEncoder().encode(body);
     const buffer = new ArrayBuffer(data.byteLength);
     new Uint8Array(buffer).set(data);
-    const etag = '"' + (await hash(buffer)) + '"';
+    const etag = evaluation ? null : '"' + (await hash(buffer)) + '"';
     const headers = {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': evaluation ? 'no-store' : 'private, no-cache',
-      ...(evaluation ? {} : { ETag: etag }),
+      ...(etag === null ? {} : { ETag: etag }),
       'Referrer-Policy': 'no-referrer',
       'X-Content-Type-Options': 'nosniff',
       'X-Flie-Object-Reads': String(reads),
       'X-Flie-Registry-Rows-Read': String(store.registryRowsRead?.() ?? 0),
       'X-Flie-Object-Bytes': String(bytes),
       'X-Flie-Response-Bytes': String(
-        !evaluation && request.headers.get('If-None-Match') === etag ? 0 : data.byteLength,
+        etag !== null && request.headers.get('If-None-Match') === etag ? 0 : data.byteLength,
       ),
       'Server-Timing': 'legal;dur=' + (performance.now() - start).toFixed(2),
     };

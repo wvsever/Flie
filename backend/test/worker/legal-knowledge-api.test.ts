@@ -84,7 +84,7 @@ describe('legal knowledge D1/R2 and authorized API', () => {
   it('enforces access, evaluation, immutable revocation and measures a bounded workload', async () => {
     await resetDatabase();
     const statements = registry.match(/CREATE TABLE[\s\S]*?;|CREATE TRIGGER[\s\S]*?END;/g) ?? [];
-    expect(statements).toHaveLength(3);
+    expect(statements).toHaveLength(4);
     for (const statement of statements) await env.DB.prepare(statement).run();
     const f = await fixture();
     const admin = await signIn(DEMO.admin);
@@ -191,6 +191,13 @@ describe('legal knowledge D1/R2 and authorized API', () => {
     await expect(
       env.DB.prepare('UPDATE legal_knowledge_versions SET revoked=0 WHERE version=?')
         .bind(f.version)
+        .run(),
+    ).rejects.toThrow();
+    await expect(
+      env.DB.prepare(
+        'INSERT OR REPLACE INTO legal_knowledge_versions(version, as_of, revoked) VALUES (?, ?, 0)',
+      )
+        .bind(f.version, asOf)
         .run(),
     ).rejects.toThrow();
     await expect(

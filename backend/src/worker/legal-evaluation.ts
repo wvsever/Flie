@@ -133,7 +133,10 @@ function expression(
     throw new Error('Invalid comparison');
   }
   const type = factType(field);
-  if (!typed(expected, type) || (!['eq', 'ne'].includes(op) && type !== 'integer' && type !== 'date'))
+  if (
+    !typed(expected, type) ||
+    (!['eq', 'ne'].includes(op) && type !== 'integer' && type !== 'date')
+  )
     throw new Error('Invalid comparison type');
   const actual = Object.hasOwn(facts, field) ? facts[field] : undefined;
   if (!typed(actual, type)) return { op, field, value: 'UNKNOWN', reason: 'MISSING_OR_INVALID_FACT' };
