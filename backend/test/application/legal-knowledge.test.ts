@@ -25,8 +25,10 @@ async function fixture() {
   const detail = await put({ id, digest, kind: 'obligation', applicability: 'UNKNOWN' });
   const page = await put([{ id, digest, jurisdiction: 'BE', detailDigest: detail }]);
   const version = await put({
-    schema: 'flie-legal-distribution-v1',
+    schema: 'flie-legal-distribution-v2',
     domain: 'construction',
+    trustedRetrievalVersion: '1.0.0',
+    applicabilityVersion: '1.0.0',
     asOf,
     partitions: [{ kind: 'obligation', pages: [page] }],
   });

@@ -1,7 +1,7 @@
-// Read-only transport for published research snapshots. Not mounted on the company API.
+// Read-only transport for published research snapshots and non-persistent evaluations.
+import { evaluatePublishedMapping, legalDate, legalFacts } from './legal-evaluation';
 const maxBytes = 131072;
 const digestPattern = /^[0-9a-f]{64}$/;
-const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const kindPattern = /^[a-z_]{1,40}$/;
 const idPattern = /^lk-[0-9a-f-]{36}$/;
 
@@ -25,7 +25,7 @@ export function cloudflareLegalKnowledgeStore(
       return row === version;
     },
     async read(digest): Promise<ArrayBuffer | null> {
-      const object = await bucket.get('legal/v1/objects/' + digest);
+      const object = await bucket.get('legal/v2/objects/' + digest);
       if (!object || object.size > maxBytes) return null;
       return object.arrayBuffer();
     },
@@ -58,14 +58,15 @@ function error(status: number, reason: string): Response {
 /**
  * Caller supplies a trusted, separately authorized published-version registry.
  * Explicit snapshot/date only; never assume a version remains current today.
- * No scenario inputs, archive paths or restricted-review records are accepted.
+ * POST evaluates bounded non-persistent scenario facts against approved mappings only.
  */
 export async function readLegalKnowledge(
   request: Request,
   store: LegalKnowledgeStore,
 ): Promise<Response> {
   const start = performance.now();
-  if (request.method !== 'GET') return error(405, 'METHOD_NOT_ALLOWED');
+  const evaluation = request.method === 'POST';
+  if (!evaluation && request.method !== 'GET') return error(405, 'METHOD_NOT_ALLOWED');
   const params = new URL(request.url).searchParams;
   const allowed = new Set(['version', 'asOf', 'kind', 'page', 'id', 'jurisdiction']);
   for (const key of params.keys()) {
@@ -81,17 +82,49 @@ export async function readLegalKnowledge(
   const jurisdiction = params.get('jurisdiction');
   if (
     !isDigest(version) ||
-    !asOf ||
-    !datePattern.test(asOf) ||
+    !legalDate(asOf) ||
     (kind !== null && !kindPattern.test(kind)) ||
     (page !== null && !/^(0|[1-9][0-9]{0,2})$/.test(page)) ||
     (id !== null && !idPattern.test(id)) ||
     (jurisdiction !== null && !/^(BE|BE-VLG|BE-WAL|BE-BRU|EU)$/.test(jurisdiction)) ||
     (kind === null && (page !== null || id !== null || jurisdiction !== null)) ||
     (id !== null && jurisdiction !== null) ||
-    (id !== null && page === null)
+    (id !== null && page === null) ||
+    (evaluation && id === null)
   ) {
     return error(400, 'INVALID_QUERY');
+  }
+
+  let facts: Record<string, unknown> = {};
+  if (evaluation) {
+    if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
+      return error(415, 'JSON_REQUIRED');
+    }
+    const reader = request.body?.getReader();
+    if (!reader) return error(400, 'FACTS_REQUIRED');
+    const decoder = new TextDecoder();
+    let text = '';
+    let length = 0;
+    try {
+      for (;;) {
+        const chunk = await reader.read();
+        if (chunk.done) break;
+        length += chunk.value.byteLength;
+        if (length > 8192) {
+          await reader.cancel();
+          return error(413, 'FACTS_TOO_LARGE');
+        }
+        text += decoder.decode(chunk.value, { stream: true });
+      }
+      text += decoder.decode();
+      const parsed: unknown = JSON.parse(text);
+      if (!legalFacts(parsed)) return error(400, 'INVALID_FACTS');
+      facts = parsed;
+    } catch {
+      return error(400, 'INVALID_FACTS');
+    } finally {
+      reader.releaseLock();
+    }
   }
 
   let reads = 0;
@@ -126,15 +159,16 @@ export async function readLegalKnowledge(
     const etag = '"' + (await hash(buffer)) + '"';
     const headers = {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'private, no-cache',
-      ETag: etag,
+      'Cache-Control': evaluation ? 'no-store' : 'private, no-cache',
+      ...(evaluation ? {} : { ETag: etag }),
+      'Referrer-Policy': 'no-referrer',
       'X-Content-Type-Options': 'nosniff',
       'X-Flie-Object-Reads': String(reads),
       'X-Flie-Object-Bytes': String(bytes),
       'X-Flie-Response-Bytes': String(data.byteLength),
       'Server-Timing': 'legal;dur=' + (performance.now() - start).toFixed(2),
     };
-    if (request.headers.get('If-None-Match') === etag) {
+    if (!evaluation && request.headers.get('If-None-Match') === etag) {
       return new Response(null, { status: 304, headers });
     }
     return new Response(body, { headers });
@@ -146,9 +180,11 @@ export async function readLegalKnowledge(
     const manifest = await load(version);
     if (
       !record(manifest) ||
-      manifest['schema'] !== 'flie-legal-distribution-v1' ||
+      manifest['schema'] !== 'flie-legal-distribution-v2' ||
       manifest['domain'] !== 'construction' ||
       manifest['asOf'] !== asOf ||
+      manifest['trustedRetrievalVersion'] !== '1.0.0' ||
+      manifest['applicabilityVersion'] !== '1.0.0' ||
       !Array.isArray(manifest['partitions'])
     ) {
       throw new Error('Invalid manifest');
@@ -191,6 +227,22 @@ export async function readLegalKnowledge(
       detail['applicability'] !== 'UNKNOWN'
     ) {
       throw new Error('Invalid detail binding');
+    }
+    if (evaluation) {
+      return await respond({
+        id,
+        propositionDigest: detail['digest'],
+        sourceReferences: detail['sourceReferences'],
+        ...evaluatePublishedMapping(
+          detail['approvedEvaluation'],
+          manifest,
+          id,
+          detail['digest'],
+          facts,
+          asOf,
+        ),
+        notice: 'Research evaluation only; not compliance certification.',
+      });
     }
     return await respond(detail);
   } catch {
