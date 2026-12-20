@@ -2204,6 +2204,7 @@ def prewarm_ci(reserved, ordered, attempted):
         "staleSnapshotSkips": stale_skips, "listingSkips": listing_skips,
         "candidateDetailReads": detail_reads, "occupiedSlots": occupied,
     }, sort_keys=True))
+    return occupied
 
 
 def prefile_next(head, ordered, prefiles):
@@ -2324,6 +2325,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     preparation_deadline = None
     preparation_started = None
     ci_lookahead_attempted = set()
+    stale_source_attempted = set()
     global _batch_priority_waiting
     _batch_priority_waiting = False
     batch = None
@@ -2420,7 +2422,14 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                         ordered = (progress["ordered"] if next_lookahead == float("-inf")
                                    else candidates(list(pages("/pulls?state=open&base=main"))))
                         if any(p["number"] != number for p in ordered):
-                            phase_call("ci_lookahead", prewarm_ci, number, ordered, ci_lookahead_attempted)
+                            occupied = phase_call("ci_lookahead", prewarm_ci, number, ordered, ci_lookahead_attempted)
+                            # Use otherwise idle slots once per reservation. This
+                            # cannot overtake the reserved head or mutate sources.
+                            if (batch is not None and next_lookahead == float("-inf")
+                                    and occupied == 0):
+                                phase_call("stale_source_lookahead", batch.prewarm_stale_sources,
+                                           sys.modules[__name__], number, ordered, owner,
+                                           stale_source_attempted, min(CI_LOOKAHEAD, 2))
                     except Exception as error:  # noqa: BLE001 - optional preparation only
                         notice(f"CI lookahead scan deferred: {type(error).__name__}")
                     next_lookahead = monotonic() + CI_LOOKAHEAD_SECONDS
