@@ -17,3 +17,13 @@ BEFORE DELETE ON legal_knowledge_versions
 BEGIN
     SELECT RAISE(ABORT, 'immutable legal version');
 END;
+-- INSERT OR REPLACE must not bypass the update guard, even without recursive triggers.
+CREATE TRIGGER legal_version_no_replacement
+BEFORE INSERT ON legal_knowledge_versions
+WHEN EXISTS (
+    SELECT 1 FROM legal_knowledge_versions
+    WHERE version = NEW.version AND (as_of != NEW.as_of OR revoked > NEW.revoked)
+)
+BEGIN
+    SELECT RAISE(ABORT, 'immutable legal version');
+END;

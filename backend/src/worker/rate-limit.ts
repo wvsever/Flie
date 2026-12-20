@@ -61,6 +61,10 @@ export function limitFor(
   if (AUTH_ROUTES.has(route)) return { kind: 'auth', key: `auth:${clientAddress ?? 'unknown'}` };
   if (isCustomerRoute(route))
     return customerId === null ? null : { kind: 'mutation', key: `customer:${customerId}` };
+  // Research requests are read-only but consume bounded storage reads. Use the existing
+  // per-member budget and reject anonymous traffic before storage access.
+  if (route === 'legalKnowledge.read')
+    return actorUserId === null ? null : { kind: 'mutation', key: `member:${actorUserId}` };
   if (method === 'GET' || method === 'HEAD') return null;
   if (reviewerId !== null) return { kind: 'mutation', key: `reviewer:${reviewerId}` };
   if (actorUserId === null) return null;

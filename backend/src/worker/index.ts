@@ -1,3 +1,4 @@
+import { cloudflareLegalKnowledgeStore, readLegalKnowledge } from './legal-knowledge';
 import { LIMITS, limitFor, rateLimiter, refusalNotes } from './rate-limit';
 import { deleteOldRefusals, minuteOf, rateLimitAlerts } from '../application/rate-limit-alerts';
 import { D1RefusalStore } from './adapters/d1-refusal-store';
@@ -1236,6 +1237,20 @@ const SITE_HANDLERS = {
     (c) => dashboard(c.sites, c.actor),
     (figures) => figures,
   ),
+  'legalKnowledge.read': async (c) => {
+    if (c.actor === null)
+      return problemResponse({ status: 401, title: 'Unauthorized' }, c.requestId);
+    if (c.actor.role !== 'admin' || c.demo !== 'none')
+      return problemResponse({ status: 403, title: 'Forbidden' }, c.requestId);
+    if (!c.env.LEGAL_DB || !c.env.LEGAL_OBJECTS)
+      return problemResponse({ status: 503, title: 'Legal knowledge unavailable' }, c.requestId);
+    const response = await readLegalKnowledge(
+      c.request,
+      cloudflareLegalKnowledgeStore(c.env.LEGAL_DB, c.env.LEGAL_OBJECTS),
+    );
+    response.headers.set('x-request-id', c.requestId);
+    return response;
+  },
   'compliance.get': siteRead(
     (c) => complianceOverview(complianceDeps(c), c.actor, c.url.searchParams.get('date')),
     (overview) => overview,
