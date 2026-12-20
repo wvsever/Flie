@@ -4738,6 +4738,51 @@ class BatchedPersistenceTest(Fixture):
         self.assertLessEqual(sum(sleeps), 24.000001)
         self.assertFalse(self.runner().store.exists("responses/absent.json"))
 
+    def test_warm_response_append_reuses_only_acknowledged_tip_and_retries_exact_cas(self):
+        import contextlib
+        import io
+        from legalfactory.remotestore import AlreadyExists
+        store, competitor = self.runner().store, self.runner().store
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), contextlib.redirect_stderr(out):
+            first = store.write({"responses/first.json": b"first"}, "first")
+            with mock.patch.object(store, "refresh", wraps=store.refresh) as refresh:
+                second = store.write({"responses/second.json": b"second"}, "second")
+                refresh.assert_not_called()
+            self.assertEqual(git(store.repo, "rev-list", "--parents", "-n", "1", second).split(),
+                             [second, first])
+            competitor.write({"responses/other.json": b"other"}, "concurrent append")
+            with mock.patch.object(store, "refresh", wraps=store.refresh) as refresh:
+                store.write({"responses/third.json": b"third"}, "retry on new parent")
+                self.assertGreaterEqual(refresh.call_count, 1)
+            competitor.refresh()
+            competitor.write({"responses/winner.json": b"winner"}, "winner")
+            with self.assertRaises(AlreadyExists):
+                store.write({"responses/winner.json": b"loser"}, "loser")
+        rows = [json.loads(line.split(": ", 1)[1]) for line in out.getvalue().splitlines()
+                if line.startswith("Factory response persistence v1: ")]
+        self.assertEqual(rows[1]["warmTipReuses"], 1)
+        self.assertEqual(rows[1]["refreshes"], 0)
+        self.assertEqual(rows[1]["casRejections"], 0)
+        self.assertTrue(all(v >= 0 for v in rows[1]["phaseSeconds"].values()))
+        self.assertTrue(any(r["warmTipReuses"] == 1 and r["casRejections"] >= 1
+                            and r["outcome"] == "recovered" for r in rows))
+        fresh = self.runner().store
+        for name in ("first", "second", "other", "third", "winner"):
+            self.assertEqual(fresh.read(f"responses/{name}.json"), name.encode())
+
+    def test_warm_response_append_refuses_rewound_history(self):
+        store = self.runner().store
+        first = store.write({"responses/first.json": b"first"}, "first")
+        second = store.write({"responses/second.json": b"second"}, "second")
+        self.assertNotEqual(first, second)
+        # Simulate an out-of-band administrative rewind of the bare remote.
+        git(self.origin, "update-ref", "refs/heads/" + store.branch, first, second)
+        with self.assertRaisesRegex(claims.LedgerError, "response history changed"):
+            store.write({"responses/third.json": b"third"}, "third")
+        self.assertEqual(git(self.origin, "rev-parse", store.branch), first)
+        self.assertFalse(self.runner().store.exists("responses/third.json"))
+
     def test_persistence_measurement_counts_clean_push_and_existing_path(self):
         import contextlib
         import io
