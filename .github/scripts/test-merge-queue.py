@@ -205,6 +205,62 @@ class PolicyReload(unittest.TestCase):
 
 
 class DispatchDeduplication(unittest.TestCase):
+    def test_unlisted_dispatch_receipt_suppresses_duplicate_until_expiry(self):
+        clock = Mock(return_value=100)
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "monotonic", clock), patch.object(q, "sleep"), \
+                patch.object(q, "ci_runs", return_value=[]), patch.object(q, "dispatch_ci") as dispatch:
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            dispatch.assert_called_once_with("branch")
+            clock.return_value += q.CI_DISPATCH_VISIBILITY_SECONDS
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            self.assertEqual(dispatch.call_count, 2)
+
+    def test_visibility_receipt_is_not_green_and_does_not_cover_changed_head(self):
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "monotonic", return_value=100), patch.object(q, "sleep"), \
+                patch.object(q, "ci_runs", return_value=[]) as runs, \
+                patch.object(q, "dispatch_ci") as dispatch:
+            self.assertFalse(q.dispatch_branch_ci("branch", "old"))
+            self.assertFalse(q.dispatch_branch_ci("branch", "new"))
+            self.assertEqual(dispatch.call_count, 2)
+            runs.return_value = [{"id": 7, "head_sha": "old", "head_branch": "branch",
+                                  "event": "workflow_dispatch", "status": "completed",
+                                  "conclusion": "failure", "created_at": "2026-12-14T11:59:00Z"}]
+            self.assertTrue(q.dispatch_branch_ci("branch", "old"))
+            self.assertEqual(q.ci_state(runs.return_value, "old", "branch"), "failed")
+            self.assertEqual(dispatch.call_count, 2)
+
+    def test_ambiguous_dispatch_response_preserves_negative_receipt(self):
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "monotonic", return_value=100), \
+                patch.object(q, "ci_runs", return_value=[]), \
+                patch.object(q, "dispatch_ci", side_effect=TimeoutError) as dispatch:
+            with self.assertRaises(TimeoutError):
+                q.dispatch_branch_ci("branch", "head")
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            dispatch.assert_called_once_with("branch")
+
+    def test_batch_dispatch_receipt_suppresses_ordinary_fallback(self):
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "_batch_source_dispatches",
+                             {("ci.yml", "branch", "head"): NOW}, create=True), \
+                patch.object(q, "now", return_value=NOW), \
+                patch.object(q, "ci_runs", return_value=[]), patch.object(q, "dispatch_ci") as dispatch:
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            dispatch.assert_not_called()
+
+    def test_visibility_capacity_never_evicts_live_receipt(self):
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "CI_DISPATCH_RECEIPT_LIMIT", 1), \
+                patch.object(q, "monotonic", return_value=100), patch.object(q, "sleep"), \
+                patch.object(q, "ci_runs", return_value=[]), patch.object(q, "dispatch_ci") as dispatch:
+            self.assertFalse(q.dispatch_branch_ci("branch", "first"))
+            self.assertFalse(q.dispatch_branch_ci("branch", "second"))
+            self.assertFalse(q.dispatch_branch_ci("branch", "first"))
+            dispatch.assert_called_once_with("branch")
+
     def test_active_exact_head_prevents_dispatch(self):
         for event in ("pull_request", "workflow_dispatch"):
             for status in ("queued", "pending", "requested", "waiting", "in_progress"):
@@ -415,6 +471,11 @@ class QueuePolicy(unittest.TestCase):
         finally:
             q.reset_immutable_cache()
 
+    def test_ranking_reuses_observed_base_without_another_ref_read(self):
+        with patch.object(q, "main_sha") as main, patch.object(q, "priority_lanes", return_value={}):
+            self.assertEqual(q.rank_at_base([], "a" * 40), [])
+            main.assert_not_called()
+
     def test_immutable_cache_has_memory_and_entry_bounds(self):
         q.reset_immutable_cache()
         try:
@@ -523,6 +584,7 @@ class FakeGitHub:
         self.required_checks = {}
         self.check_suites, self.comments, self.suite_runs = {}, {}, {}
         self.other_suite_runs = {}
+        self.repository_suite_runs = {}
         self.up_to_date, self.closed = set(), []
 
     def add(self, number, author=OWNER, branch=None, labels=(q.READY,), ci="success", behind=0,
@@ -566,13 +628,17 @@ class FakeGitHub:
             if self.main == "m0" or head in self.up_to_date:
                 return {"behind_by": 0}
             return {"behind_by": self.behind.get(head, 0) or 1}
-        if path == "/actions/runs":
+        if path == "/actions/runs" and "check_suite_id=" not in path_query:
             return {"workflow_runs": [r for runs in self.runs.values() for r in runs
                                       if r.get("conclusion") == "action_required"]}
         if path.startswith("/actions/runs/") and path.endswith("/approve"):
             if self.refuse_approve:
                 raise q.urllib.error.HTTPError(path, 403, "forbidden", {}, None)
             return None
+        if path.startswith("/actions/runs") and "check_suite_id=" in path_query:
+            suite = int(path_query.split("check_suite_id=")[1].split("&")[0])
+            rows = self.repository_suite_runs.get(suite, [])
+            return {"total_count": len(rows), "workflow_runs": rows}
         if path.startswith("/actions/workflows/legal-quality.yml/runs") and "check_suite_id=" in path_query:
             suite = int(path_query.split("check_suite_id=")[1].split("&")[0])
             return {"workflow_runs": self.other_suite_runs.get(suite, [])}
@@ -921,6 +987,34 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "hidden")
         self.assertFalse(any(c[0] == "POST" for c in self.gh.calls))
 
+    def test_repository_suite_lookup_requires_exact_identity_and_workflow(self):
+        pr = self.gh.add(1, ci=None)
+        green = self.gh.add_run("h1", "feature/1", "workflow_dispatch", "completed", "success",
+                                "2026-12-14T11:59:00Z")
+        binding = {"number": 1, "head": {"sha": "h1"}, "base": {"sha": "m0"}}
+        self.gh.check_suites["h1"] = [{"id": 123, "app": {"id": q.CHECK_APP}, "head_sha": "h1",
+                                      "head_branch": "feature/1", "conclusion": "action_required",
+                                      "pull_requests": [binding]}]
+        held = {"id": 456, "check_suite_id": 123, "head_sha": "h1", "head_branch": "feature/1",
+                "event": "pull_request", "status": "completed", "conclusion": "action_required",
+                "created_at": "2026-12-14T11:58:00Z", "pull_requests": [binding],
+                "path": ".github/workflows/ci.yml@refs/heads/main"}
+        for row in (dict(held, head_sha="different"), dict(held, check_suite_id=124),
+                    dict(held, head_branch="different"), dict(held, event="workflow_dispatch"),
+                    dict(held, pull_requests=[]), dict(held, path="CI"), dict(held, id=True)):
+            self.gh.repository_suite_runs[123] = [row]
+            self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "hidden")
+        self.gh.repository_suite_runs[123] = [held, dict(held, id=457)]
+        self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "hidden")
+        self.gh.repository_suite_runs[123] = [dict(held, path=".github/workflows/codeql.yml@main")]
+        self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "success")
+        self.assertEqual(q.ci_approval_state(pr, "m0", [])[0], "missing")
+        self.gh.repository_suite_runs[123] = [held]
+        self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "held")
+        self.gh.suite_runs[123] = [dict(held, head_sha="different")]
+        self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "hidden")
+        self.assertFalse(any(c[0] == "POST" for c in self.gh.calls))
+
     def test_known_held_run_not_lost_when_filtered_listing_is_empty(self):
         self.gh.add(1, ci="action_required")
         original = self.gh.api
@@ -1147,6 +1241,7 @@ class QueueSimulation(unittest.TestCase):
         self.gh.up_to_date.add("h1")
         run = self.gh.runs["h1"][-1]
         run.update(status="queued", conclusion=None, created_at="2026-12-14T11:55:00Z")
+        self.gh.jobs[run["id"]] = []
         self.sweep()
         self.assertEqual(self.gh.updates(), [])
         run["created_at"] = "2026-12-14T11:49:00Z"
@@ -1681,12 +1776,28 @@ class QueueSimulation(unittest.TestCase):
         pull = self.gh.add(1, labels=(q.READY, q.PRIORITY))
         run = self.pending(1, (NOW - datetime.timedelta(seconds=121)).isoformat())
         run["status"] = "queued"
+        self.gh.jobs[run["id"]] = []
         self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
         self.assertEqual(run["status"], "queued")
         self.assertEqual(self.gh.merges(), [])
         self.assertFalse(any(c[0] == "POST" and c[1].endswith("/cancel") for c in self.gh.calls))
         run["status"] = "in_progress"
         self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+
+    @patch.object(q, "CI_QUEUE_WAIT_MINUTES", 2)
+    def test_ordinary_queued_aggregate_preserves_completed_job_progress(self):
+        pull = self.gh.add(1, labels=(q.READY, q.PRIORITY))
+        run = self.pending(1, (NOW - datetime.timedelta(seconds=165)).isoformat())
+        run.update(status="queued", run_attempt=2)
+        self.gh.jobs[run["id"]] = [
+            {"status": "completed", "conclusion": "success",
+             "run_id": run["id"], "run_attempt": 2, "head_sha": run["head_sha"],
+             "started_at": (NOW - datetime.timedelta(seconds=70)).isoformat(),
+             "completed_at": (NOW - datetime.timedelta(seconds=1)).isoformat()},
+            {"status": "queued", "created_at": (NOW - datetime.timedelta(seconds=1)).isoformat()}]
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+        self.assertEqual(self.gh.merges(), [])
+        self.assertTrue(any(f"/actions/runs/{run['id']}/attempts/2/jobs" in c[1] for c in self.gh.calls))
 
     def test_priority_polling_and_frozen_preparation_cap(self):
         self.assertEqual(q.polling_seconds(False), 15)

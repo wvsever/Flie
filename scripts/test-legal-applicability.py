@@ -247,5 +247,40 @@ class Admission(unittest.TestCase):
                 self.assertNotIn("action", result)
 
 
+
+class SemanticReceipt(unittest.TestCase):
+    def fixture(self):
+        from legalfactory import semantic_mapping as sm
+        m = mapping()
+        p = {"mapping": m, "mappingDigest": app.digest(m), "authorSession": "mapping-author",
+             "policyVersion": "test"}
+        r = {"actor": {"sessionId": "reviewer", "role": "REVIEWER"}, "protocolVersion": "1.1.0",
+             "phase": "FINAL_REVIEW", "policyVersion": "test", "startedAt": DATE + "T10:00:00Z",
+             "completedAt": DATE + "T11:00:00Z", "assigned": [PID],
+             "items": [{"propositionId": PID, "inputSha256": m["propositionDigest"], "disposition": "PASS",
+                        "attestation": {"evidenceRead": True, "contextRead": True, "applicability": "CONFIRMED"},
+                        "dependencyDigests": m["dependencyDigests"], "findings": [],
+                        "passages": [{"passageId": "example-passage"}]}],
+             "checks": [{"command": "semantic-mapping:" + app.digest(p), "kind": "OTHER", "result": "PASS",
+                         "detail": __import__("json").dumps({k: "synthetic reasoning" for k in sm.REVIEW_DIMENSIONS})}]}
+        return sm, p, r
+
+    def test_exact_independent_semantic_review(self):
+        sm, p, r = self.fixture()
+        self.assertEqual(set(sm.review(p, r, "reviewer", DATE + "T09:00:00Z", DATE)), set(sm.REVIEW_DIMENSIONS))
+        for change in (
+                lambda p, r: p.update(authorSession="reviewer"),
+                lambda p, r: p["mapping"].update(action="changed"),
+                lambda p, r: r["checks"].clear(),
+                lambda p, r: r["checks"][0].update(detail="{}"),
+                lambda p, r: r["items"][0]["passages"].clear(),
+                lambda p, r: r["items"][0]["attestation"].update(applicability="NOT_CHECKED"),
+                lambda p, r: r.update(startedAt=DATE + "T08:00:00Z")):
+            sm, p, r = self.fixture()
+            change(p, r)
+            with self.assertRaises(ValueError):
+                sm.review(p, r, "reviewer", DATE + "T09:00:00Z", DATE)
+
+
 if __name__ == "__main__":
     unittest.main()
