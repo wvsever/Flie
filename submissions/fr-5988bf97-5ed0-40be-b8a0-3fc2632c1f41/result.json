@@ -1,0 +1,686 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-61d6af44a774132b544d5f53",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-20261220-1725-7e4c"
+  },
+  "baseCommit": "6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+  "startedAt": "2026-12-20T20:48:13Z",
+  "completedAt": "2026-12-20T21:13:51Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "sourceSha256": "2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-45e3b5d9-db66-4fba-8950-92ca394f8299",
+    "lk-4685d3e2-6614-409c-b846-b42079a864c8",
+    "lk-47fc96ea-0150-4f88-8cbd-c20a50ea08c0",
+    "lk-4b4f4ae7-fdbe-4741-ae57-50ec43ae4344",
+    "lk-4c823001-9cb7-413a-903b-32e3bfbb98e5",
+    "lk-4cc88f44-1e63-4c0c-b51a-a86728784161",
+    "lk-4f7cfb1f-13ec-4bc0-82b9-b2f64f9e3c14",
+    "lk-4fb45f9d-1fb6-4fa5-9d13-2cf5b3751ea6",
+    "lk-5023e19c-639d-49f0-9051-89ff3c3ce65b",
+    "lk-520fbb18-1918-4184-bf77-6ad9652188d7"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.1
+    }
+  ],
+  "notes": "Independent LR7-C semantic reassessment. Prior review exposure in seven records; no blind review or independent acceptance asserted. Prepared bundle manifest/index matched. All assigned proposition records and direct cited passages inspected; targeted whole-article and later archive excerpts examined. Preparation reported 924 omitted candidate passages: these are not asserted reviewed exhaustively. Current amendment chain, complete contextual verification and corpus-wide uniqueness remain unresolved as specified per item. No clean PASS or restored legal validity claimed.",
+  "items": [
+    {
+      "propositionId": "lk-45e3b5d9-db66-4fba-8950-92ca394f8299",
+      "inputSha256": "1ed36e79484132fb2e9075cf979993498a12831cb2f84e9f7c9d2a5281eeab86",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The summary of the historic inspection timetable omits the expressly required corrosion examination for specified underground metal tanks and associated pipes in the very paragraphs relied on. The scope includes different 5,000/10,000 litre thresholds in the dangerous-liquid regime and specified location or construction conditions.",
+          "proposedCorrection": "Separate the general, corrosion and periodic inspection obligations and bind their precise applicability; do not imply that general/periodic inspection alone suffices.",
+          "evidenceIds": [
+            "e4",
+            "e10",
+            "e11"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The combined rule expresses two regulatory regimes, historic qualification, exceptions and separate inspection duties.",
+          "proposedCorrection": "Split linked regime-specific exemptions and inspection obligations; preserve replacement restrictions.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e7",
+            "e9",
+            "e10"
+          ],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-2caa81e28b60f75ad2e528ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-e58056b7286e2a3a785795fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-3db6330df5d8a3ab65656449",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-8de4c898266316b00a8a4a4b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-f49ea190a66ab053235f03ab",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-5d662a723789972644a826e7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The 2025 versions of arts. 5.6.1.2.11 §§1–3 and 5.17.4.2.11 §§1–4 support the eligibility dates, exemptions, first general inspections and subsequent periodic inspections. The same sections expressly prescribe corrosion examinations of specified metal tanks and pipes, with distinct volume thresholds and location/wall/stray-current conditions. Other paragraphs retain overfill, leak-detection and cathodic protection duties subject to exceptions. Replacement tanks must comply with all prescriptions except separation distances; the limitations acknowledge the replacement rule but the formal action does not delimit the exemption to the existing tank itself. Later archived dangerous-liquid wording corroborates the stated eligibility. Do not extend historic deadlines to new tanks or declare compliance from the age of a tank alone.",
+      "unreadSources": [
+        "Authentic complete amending-decree chain through 20 December 2026; applicable classification and permit conditions; full periodic and corrosion-inspection requirements; relevant other paragraphs of the flammable-liquid regime with exact passage bindings."
+      ]
+    },
+    {
+      "propositionId": "lk-4685d3e2-6614-409c-b846-b42079a864c8",
+      "inputSha256": "141a19f3c154d619c5faf4b1e24acbdd99120a1f1639f36db520640e46028d67",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The operative permission in the action and conditions lacks the mandatory permit-specific restriction in §2 and the express reservation of art. 5.2.4.1.2 §1. The §2 qualification appears only in limitations.",
+          "proposedCorrection": "Make express permit admission and the cross-reference conditions of the permission; link §3 testing/refusal and §4 criteria rather than treating a material category as sufficient.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7fddc94ac28e98cde4e68c4b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-f19c3bab77373071b816d016",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-78df56ae8cbab3ad7810676c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-7ae8df69c600c95f655ae018",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 5.2.4.1.7 §1 supports the listed categories, exclusions, natural-state geological origin and §4 limits. The same article §2 explicitly limits acceptance to waste expressly permitted by the installation's environmental permit, currently only in the limitations. §3 sets a conditional test-free list, source restrictions, contamination testing/refusal and tests for unlisted waste; §4 sets leaching and organic-content criteria and conditional exceptions. §1 also preserves art. 5.2.4.1.2 §1. The archived later copy confirms the permit limitation. No inference that listed construction waste is automatically inert or admissible.",
+      "unreadSources": [
+        "Current amendment and authentic publication chain; article 5.2.4.1.2 §1 full applicability and annex 5.2.4.1 test procedure; landfill-specific permit and waste classification."
+      ]
+    },
+    {
+      "propositionId": "lk-47fc96ea-0150-4f88-8cbd-c20a50ea08c0",
+      "inputSha256": "997f71cd683ebaae3c365d49828b58304f0605800dc3360e1dac70d0dd595e40",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The scoped duty is directly supported, but later force and the complete operational dust-control context remain unverified.",
+          "proposedCorrection": "Verify the authentic version chain and linked detailed measures; retain the bounded general duty.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Authentic 18 March 2016 inserting decree and later amendment chain; detailed duties in arts. 6.12.3–7; allocation of executor responsibilities where subcontracting occurs."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-1feb00f985dafda0c2b9a34d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-7994c675b60f28b2be8bcd8a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-109755836409743ac0b62a45",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-a6f805b91a53856625d7d4cb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-718e70987bf005c269fb60cc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The archive supports exactly the contractor/outdoor scope in art. 6.12.1, the necessary dust-minimisation measures under 6.12.2 and application from 1 January 2017 under 6.12.8; December 10 archived copies corroborate. This is a general duty, not a complete checklist or assignment of liability between main contractor and subcontractor. No contradiction identified in the bounded statement. Article 6.12.3–7 and subsequent changes are material to operational use and not fully independently verified.",
+      "unreadSources": [
+        "Authentic 18 March 2016 inserting decree and later amendment chain; detailed duties in arts. 6.12.3–7; allocation of executor responsibilities where subcontracting occurs."
+      ]
+    },
+    {
+      "propositionId": "lk-4b4f4ae7-fdbe-4741-ae57-50ec43ae4344",
+      "inputSha256": "a6c7047220f47c70f43454e2ce4e41de0f8d46abd145bc19718550e35b168bc7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The formal conditions omit the private-installation scope in art. 6.5.1.1 (less than 5,000 kg and predominantly residential heating), which is mentioned only in limitations. Without it the filling rule could be applied indiscriminately to classified tanks.",
+          "proposedCorrection": "Promote the exact private-installation applicability to the formal conditions and distinguish the supervising party from the supplier requesting a certificate.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Fuel compatibility, supervision, spill prevention, filling prohibition and certificate production are separate duties/triggers.",
+          "proposedCorrection": "Split the obligations with common scope and separate actors/triggers.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2725fe15e6d8116eaf96dcb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-bd4ee306f6371a70a33b263d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-d22d2d2c680ba1d247817e7f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-c30dbff1571ef7b291b86d0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 6.5.1.5 supports designed fuels, spill prevention, supervised filling, red/missing plate prohibition and production of the certificate at the supplier's request. Article 6.5.1.1 limits chapter 6.5 to private installations with a tank below 5,000 kg used for heating predominantly residential property; this scope is stated only in limitations rather than the action conditions. Article 6.5.5.2 §5 confirms both filling and having the tank filled are prohibited. The December 10 archive corroborates articles 6.5.1.1 and 6.5.1.5. The person responsible for use/maintenance or their appointee supervises; supplier's request triggers certificate production, not a blanket supplier supervision duty.",
+      "unreadSources": [
+        "Authentic 2025 version chain; complete art. 6.5.5.2 marking/temporary filling regime; scope boundary with classified storage; relevant installation-specific facts."
+      ]
+    },
+    {
+      "propositionId": "lk-4c823001-9cb7-413a-903b-32e3bfbb98e5",
+      "inputSha256": "25b420906ad5bfd8cafc804284d1fe4e7a5ba81ffa6522d2a4971278ff3f5282",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Three independent installations have distinct applicability facts and thresholds, but are combined into one record.",
+          "proposedCorrection": "Split parking, workshop and washing classifications into linked propositions, preserving exact inclusive and exclusive thresholds.",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The table excerpt supports the stated values but is mechanically mislabelled and has not been verified against the authentic annex and amending decree.",
+          "proposedCorrection": "Bind the correct annex locator and authentic table before classification automation.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Authentic annex as published, including the 2026 amendment and its commencement; current vehicle definitions (1968, 1975 and railway code); area definition and permit/notification law."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5c6d60db8ebe82314cea22c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-e1a937e271eb4082f070f297",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-afccabccf53dbfaff318e710",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The archived table headed 3 November 2026 supports all numerical thresholds as written: parking 3–25 class 3, >25 class 2; workshops class 3 except 15.3 more than 10 pits/lifts wholly in industrial area or more than 4 wholly or partly elsewhere; non-household washing wholly industrial class 3, otherwise <10 daily class 3 and ≥10 class 2. Vehicle exclusions match. Three distinct classifications are combined; no environmental permit or notification conclusion follows from class alone. The mechanically indexed article 5.59.1.2 is not the legal locator, as the limitations correctly state. The original annex formatting, controlling vehicle definitions, November 2026 amending instrument and later chain remain unresolved.",
+      "unreadSources": [
+        "Authentic annex as published, including the 2026 amendment and its commencement; current vehicle definitions (1968, 1975 and railway code); area definition and permit/notification law."
+      ]
+    },
+    {
+      "propositionId": "lk-4cc88f44-1e63-4c0c-b51a-a86728784161",
+      "inputSha256": "f46511bfe9985cf679fd69b562da6e8f5dc26806810b8cdcf9717eb4e0ec9abd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The classification condition uses the inclusive Annex legend while the operative prohibitions refer to concentrations strictly higher than the criteria. The relation between the two formulations at equality is not resolved, and the title implies that the transition occurs only above the criterion.",
+          "proposedCorrection": "Preserve the exact distinct language and flag the equality case for authoritative resolution before any executable classification or discharge rule.",
+          "evidenceIds": [
+            "e2",
+            "e6",
+            "e11"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7731d5b223eff5621f830f7f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-8c6590ee880f7a94eb9e9b61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-fa3cdc80bb33c92285de2833",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-2f86736cd593167aa248f475",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-499c57cce53305d51c239173",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-3d112a522461e64f6d17efe1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The archived art. 4.2.2.1, Annex 2C and Annex 2.3.1 art. 3 §4 support the stated concentration restrictions, harmful-substance and surface-water eutrophication rules. Art. 4.2.3.1 provides a distinct BAT duty and permit limit regime for above-criterion concentrations. Important boundary: art. 4.2.2.1 and 4.2.3.1 3° say 'higher than'; Annex 2.3.1 art. 3 §4 4° defines GS as the concentration 'from which' hazardous classification applies. Do not resolve the exact equality case by simply equating both formulations. The limitations also note reporting-limit substitution and other discharge standards; no complete substance-level test or current force attestation is made.",
+      "unreadSources": [
+        "Authentic amendment chain for all relevant versions including 2019 implementing amendment; precise equality/reporting-limit interpretation and full applicable Annex 2.3.1 §3 and art. 1.1.2; receiving medium and permit-specific standards."
+      ]
+    },
+    {
+      "propositionId": "lk-4f7cfb1f-13ec-4bc0-82b9-b2f64f9e3c14",
+      "inputSha256": "dc8c6c22d557133b93bcd417cbcdc6f0fb046eda083f59e261c2cd101d4634eb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The first exemption expressly refers to storage of dangerous liquids, not all tanks with a double wall or jacket. The compressed English exception drops that product qualifier; the second exception should preserve the statutory viscosity language and regardless-of-flash-point qualification.",
+          "proposedCorrection": "Restore the exact product, shielding and leak containment qualifiers; keep exception limited to tank-to-bund distance and do not generalize to mutual spacing.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ab328d4b08fb733dae4bd93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-44e9973dcf21be4c7b1a2020",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Art. 5.6.1.3.8 confirms 0.5 m mutual spacing and at least half the tank height to inner bund walls or dyke foot unless the permit provides otherwise. The last obligation only lapses under the specified exceptions. The first exception expressly concerns storage of dangerous liquids and double-mantle, ring-mantle or equivalent shielding directing leak liquid into the bund. The second refers to flammable liquids with flash point >100°C or extra-heavy fuel oil regardless of flash point, and sufficient viscosity ensuring leaks enter the bund. The record's generalized phrase 'double-walled or jacketed tanks' drops the dangerous-liquid qualifier. Preserve all exact qualifiers and do not infer exemption from mutual spacing. Rubric 6.4 excerpt confirms threshold and residential-fuel exclusion.",
+      "unreadSources": [
+        "Authentic 2017 version and later chain; complete scope/transport exclusion under art. 5.6.1.1.1 §2; precise interpretation of flash point/viscosity condition and permit-specific requirements."
+      ]
+    },
+    {
+      "propositionId": "lk-4fb45f9d-1fb6-4fa5-9d13-2cf5b3751ea6",
+      "inputSha256": "a5dec132df91d9d275f58c84ba0ab733eb254f91ae79e4b825fb1141c6f4518f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Point 8° requires proof both that the tank is suitable and that the installation complies with the decree. The proposition includes only tank suitability.",
+          "proposedCorrection": "Restore both cumulative conditions and preserve the expert/annex examination requirement.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 5.6.1.1.11 specifically requires the operator to hold the construction-inspection report for individually built devices and a declaration for each series-built device; the record does not explicitly require report possession.",
+          "proposedCorrection": "Separate manufacturing and inspection duties from operator document-retention obligations, with each device's conformity evidence.",
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Multiple duties and alternative device conformity routes are combined.",
+          "proposedCorrection": "Split supervised filling, coupling, spill prevention, overfill system and documentation requirements into linked atomic records.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-9c9bd04ff698539b79e9b087",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-24ea6a7218bb70b09390f5dd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Art. 5.6.1.1.10 supports spill prevention, coupling, supervised intervention, fixed-tank overfill systems, level measurement, the 95%/≤98% alternatives and the legacy whistle transition to 31 December 2027 for tanks placed before 1 January 2025. Art. 5.6.1.1.11 supports manufacture, inspection, declaration and plate. The alternate-liquid exception requires both proof of tank suitability AND compliance of the installation with this decree following annex 5.17.2 examination. The proposition only requires suitability. Separately built systems require the operator to hold the construction-inspection report, not only inspection; serial devices require declaration for each device. The title is expressly limited to points 1–5 and 8; omitted points 6 and 7 are additional rules, not a defect solely because excluded. Do not treat this partial rule as an exhaustive filling checklist.",
+      "unreadSources": [
+        "Full annexes 5.17.2 and 5.17.7, authoritative 2025 amendment and later chain; actual installation classification and evidence of device conformity."
+      ]
+    },
+    {
+      "propositionId": "lk-5023e19c-639d-49f0-9051-89ff3c3ce65b",
+      "inputSha256": "76bdef99810f699be78c849508d92a2a4f8ca3251f0887bf5970c3f3dabf60be",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The general duty is directly supported but classification and current temporal applicability remain unresolved.",
+          "proposedCorrection": "Verify the current scope and classified extraction counterpart before operational application.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Authentic commencement and later amendment chain; scope of chapter 6.9 and rubric 53, applicable dewatering facts and permit/notification regime."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7031adb5640329e6c78901f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-95bb5028843ecd0606301093",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-c85a8a86c0db4e229969d5ed",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Art. 6.9.1.1bis directly supports all precautions to avoid damage to immovable property in the influence radius. The December 10 and 13 copies reproduce the 2019 wording. The proposition appropriately avoids inventing a fixed radius or prescribed monitoring method. The controlling classification and relationship with chapter 5.53, operator/user responsibility and current authentic amendment chain are not established. No material contradiction in the bounded norm identified.",
+      "unreadSources": [
+        "Authentic commencement and later amendment chain; scope of chapter 6.9 and rubric 53, applicable dewatering facts and permit/notification regime."
+      ]
+    },
+    {
+      "propositionId": "lk-520fbb18-1918-4184-bf77-6ad9652188d7",
+      "inputSha256": "bd26da8f19159228e57b964c5f00e6a49ed3fa1b3b36774e51b6bdd1c694888a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The direct removal obligation is supported, but the actor attribution and referenced applicable regulations require verification.",
+          "proposedCorrection": "Bind the general operator scope and incident/disposal regulations; do not derive an unverified waste or incident reporting procedure.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Full art. 4.1.0.1 and section 4.1.12 context; applicable VLAREMA/soil and waste removal regulations; authentic amendment chain and installation classification."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e40ba8319afc6f0d3790d8be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-8095da20b12a10f700ae02d1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        },
+        {
+          "passageId": "p-53c80b240a2e4a40d43bc041",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived direct passage or targeted article context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 4.1.7.3 directly requires removal of spilled pollutants, diluted or not, in accordance with applicable regulations without prejudice to section 4.1.12. December 10 and 13 copies corroborate the wording. The passive wording does not itself specify the actor; operator attribution rests on Part 4 context and requires verification in the specific case. Article 4.1.7.4 is shown without operative text. No specific disposal route, waste classification, incident notification or soil remedy can be inferred from this article alone.",
+      "unreadSources": [
+        "Full art. 4.1.0.1 and section 4.1.12 context; applicable VLAREMA/soil and waste removal regulations; authentic amendment chain and installation classification."
+      ]
+    }
+  ]
+}
