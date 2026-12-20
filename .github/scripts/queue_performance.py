@@ -283,11 +283,12 @@ def batch_record(data):
     """Bound and type-check queue diagnostics from the actual reconcile step."""
     events = {"rejected", "source_ci", "path_policy", "base_path_changed", "overlap", "workload_rejection",
               "scan", "validation", "created", "merged", "abandoned", "eligibility", "preparation_transition",
-              "preparation_fallback"}
+              "preparation_fallback", "preparation_progress", "abandon_requested", "validation_run",
+              "validation_reservation_expired", "sync_observed", "queue_snapshot", "partial_admission_deferred"}
     if data.get("event") not in events:
         return None
     clean = {"event": data["event"]}
-    for k in ("reason", "state", "mode", "workflow", "mergeableState"):
+    for k in ("reason", "state", "mode", "workflow", "mergeableState", "stage", "status"):
         v = data.get(k)
         if isinstance(v, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", v):
             clean[k] = v
@@ -297,11 +298,13 @@ def batch_record(data):
             clean[k] = v
     for k in ("pr", "group", "candidates", "capacity", "estimatedSeconds", "fileCount", "pressure",
               "changedCount", "duplicateCount", "unsupportedCount", "count", "budgetSeconds", "fileCap",
-              "independentSeconds", "previousEstimate", "marginal", "observedSeconds"):
+              "independentSeconds", "previousEstimate", "marginal", "observedSeconds",
+              "runId", "runAttempt", "ageSeconds", "limitMinutes", "ready", "waiting", "blocked",
+              "currentMembers", "staleMembers"):
         v = data.get(k)
         if type(v) is int and 0 <= v <= 10**15:
             clean[k] = v
-    for k in ("members", "selected", "deferred"):
+    for k in ("members", "selected", "deferred", "prepared", "current", "stale", "readyMembers", "preparingMembers"):
         v = data.get(k)
         if isinstance(v, list):
             clean[k] = [n for n in v[:20] if type(n) is int and 0 < n <= 10**15]
@@ -310,6 +313,9 @@ def batch_record(data):
             clean[k] = data[k]
     if isinstance(data.get("reasons"), list):
         clean["reasons"] = [v for v in data["reasons"][:20] if isinstance(v, str) and re.fullmatch(r"[A-Z_]{1,60}", v)]
+    request_id = data.get("requestId")
+    if isinstance(request_id, str) and re.fullmatch(r"fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}", request_id):
+        clean["requestId"] = request_id
     # File paths are deliberately not copied from PR logs to shared reports.
     return clean
 
@@ -560,6 +566,7 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
     fallback_candidates, actual_fallbacks, capacities, pending = set(), set(), {}, {}
     workers = []
     batch_events, unique_rejections = collections.Counter(), set()
+    abandonment_requests, confirmed_abandonments = set(), set()
     batch_examples = []
     for r in in_window:
         observation = logs.get((r["id"], r.get("run_attempt") or 1))
@@ -571,7 +578,14 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
             if isinstance(kind, str) and re.fullmatch(r"[a-z_]{1,40}", kind):
                 batch_events[kind] += 1
                 if len(batch_examples) < 100 and kind != "validation":
-                    batch_examples.append(dict(event, runId=r["id"], attempt=r.get("run_attempt") or 1))
+                    example = dict(event)
+                    if "runId" in example:
+                        example["ciRunId"] = example.pop("runId")
+                    batch_examples.append(dict(example, runId=r["id"], attempt=r.get("run_attempt") or 1))
+            if kind in {"abandon_requested", "abandoned"} and type(event.get("group")) is int:
+                if isinstance(reason, str) and re.fullmatch(r"[A-Z0-9_]{1,80}", reason):
+                    target = abandonment_requests if kind == "abandon_requested" else confirmed_abandonments
+                    target.add((event["group"], reason))
             if (kind == "rejected" and type(event.get("pr")) is int and isinstance(reason, str)
                     and re.fullmatch(r"[A-Z0-9_]{1,60}", reason)):
                 unique_rejections.add((event["pr"], str(event.get("head")), str(event.get("base")), reason))
@@ -614,6 +628,8 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
         "admissionRejectionObservations": dict(sorted(reasons.items())),
         "batchDiagnosticEvents": dict(sorted(batch_events.items())),
         "batchDiagnosticExamples": batch_examples,
+        "groupAbandonmentRequestReasons": dict(collections.Counter(reason for _, reason in abandonment_requests)),
+        "groupAbandonmentObservedReasons": dict(collections.Counter(reason for _, reason in confirmed_abandonments)),
         "uniqueBatchRejections": dict(collections.Counter(reason for _, _, _, reason in unique_rejections)),
         "admissionRejectionLogSamples": sum((r["id"], r.get("run_attempt") or 1) in logs for r in in_window),
         "unattributedQueuedMerges": sum(kind == "unattributed" for _, _, kind, _ in queued.values()),
@@ -1076,6 +1092,8 @@ def markdown(report):
     for label, window in (("Current", a), ("Previous", b)):
         lines += [f"- {label} unique admission rejections: " + json.dumps(window.get("uniqueBatchRejections", {}), sort_keys=True),
                   f"- {label} batch lifecycle events: " + json.dumps(window.get("batchDiagnosticEvents", {}), sort_keys=True),
+                  f"- {label} group abandonment requests: " + json.dumps(window.get("groupAbandonmentRequestReasons", {}), sort_keys=True),
+                  f"- {label} group abandonment observations: " + json.dumps(window.get("groupAbandonmentObservedReasons", {}), sort_keys=True),
                   f"- {label} CI routing and reuse: " + json.dumps(window.get("ciDiagnostics", {}), sort_keys=True)]
     if "actionTiming" in a and "actionTiming" in b:
         lines += action_timing_markdown(a["actionTiming"], b["actionTiming"])
