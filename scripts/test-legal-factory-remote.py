@@ -3258,7 +3258,10 @@ class SubmissionTest(Fixture):
                         path.unlink()
                     else:
                         write_json(wt / queue.RESULTS / "unexpected.json", {})
-                    git(wt, "add", "-A")
+                    # Stage only the intended tampering. Worktree also materializes
+                    # local validation caches, which must not enter the publication.
+                    target = wt / queue.RESULTS / "unexpected.json" if alteration == "extra" else path
+                    git(wt, "add", "--", str(target.relative_to(wt)))
                     git(wt, "commit", "--quiet", "--amend", "--no-edit", "--allow-empty")
                     git(wt, "push", "origin", f"HEAD:refs/heads/{publication['branch']}")
                 rejected = self.send(self.runner(), body)
