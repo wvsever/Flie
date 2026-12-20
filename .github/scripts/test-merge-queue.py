@@ -1131,6 +1131,7 @@ class QueueSimulation(unittest.TestCase):
         self.gh.up_to_date.add("h1")
         run = self.gh.runs["h1"][-1]
         run.update(status="queued", conclusion=None, created_at="2026-12-14T11:55:00Z")
+        self.gh.jobs[run["id"]] = []
         self.sweep()
         self.assertEqual(self.gh.updates(), [])
         run["created_at"] = "2026-12-14T11:49:00Z"
@@ -1665,12 +1666,28 @@ class QueueSimulation(unittest.TestCase):
         pull = self.gh.add(1, labels=(q.READY, q.PRIORITY))
         run = self.pending(1, (NOW - datetime.timedelta(seconds=121)).isoformat())
         run["status"] = "queued"
+        self.gh.jobs[run["id"]] = []
         self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
         self.assertEqual(run["status"], "queued")
         self.assertEqual(self.gh.merges(), [])
         self.assertFalse(any(c[0] == "POST" and c[1].endswith("/cancel") for c in self.gh.calls))
         run["status"] = "in_progress"
         self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+
+    @patch.object(q, "CI_QUEUE_WAIT_MINUTES", 2)
+    def test_ordinary_queued_aggregate_preserves_completed_job_progress(self):
+        pull = self.gh.add(1, labels=(q.READY, q.PRIORITY))
+        run = self.pending(1, (NOW - datetime.timedelta(seconds=165)).isoformat())
+        run.update(status="queued", run_attempt=2)
+        self.gh.jobs[run["id"]] = [
+            {"status": "completed", "conclusion": "success",
+             "run_id": run["id"], "run_attempt": 2, "head_sha": run["head_sha"],
+             "started_at": (NOW - datetime.timedelta(seconds=70)).isoformat(),
+             "completed_at": (NOW - datetime.timedelta(seconds=1)).isoformat()},
+            {"status": "queued", "created_at": (NOW - datetime.timedelta(seconds=1)).isoformat()}]
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+        self.assertEqual(self.gh.merges(), [])
+        self.assertTrue(any(f"/actions/runs/{run['id']}/attempts/2/jobs" in c[1] for c in self.gh.calls))
 
     def test_priority_polling_and_frozen_preparation_cap(self):
         self.assertEqual(q.polling_seconds(False), 15)

@@ -1052,7 +1052,8 @@ def trace(event, **fields):
     safe = {}
     for key in ("pr", "group", "runId", "runAttempt", "candidates", "ready", "waiting",
                 "blocked", "capacity", "fileCount", "currentMembers", "staleMembers",
-                "ageSeconds", "limitMinutes", "durationSeconds", "durationMs", "apiCalls", "urgentPr"):
+                "ageSeconds", "limitMinutes", "durationSeconds", "durationMs", "apiCalls", "urgentPr",
+                "attemptAgeSeconds", "runAgeSeconds", "idleSeconds", "jobCount", "activeJobs", "completedJobs"):
         value = fields.get(key)
         if type(value) is int and 0 <= value <= 10**15:
             safe[key] = value
@@ -1069,7 +1070,7 @@ def trace(event, **fields):
         value = fields.get(key)
         if isinstance(value, list):
             safe[key] = [n for n in value[:100] if type(n) is int and 0 < n <= 10**15]
-    for key in ("preparing", "priority", "enabled"):
+    for key in ("preparing", "priority", "enabled", "expired"):
         if type(fields.get(key)) is bool:
             safe[key] = fields[key]
     request_id = fields.get("requestId")
@@ -1529,14 +1530,18 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
             notice(f"#{number}: dispatched CI is not listed yet; the next sweep checks again")
         return "busy"
     if state == "pending":
-        age = now() - parse_time(run["created_at"])
-        # Release only the reservation, not the PR or its CI. A later exact-head green run
-        # still needs fresh ancestry, review and required-check validation before merging.
-        waiting_for_runner = run["status"] in {"queued", "requested", "waiting", "pending"}
-        limit = min(CI_QUEUE_WAIT_MINUTES, CI_STUCK_MINUTES) if waiting_for_runner else CI_STUCK_MINUTES
-        if age > datetime.timedelta(minutes=limit):
-            mark(pr, "queue:waiting", f"CI run {run['html_url']} has been {run['status']} for "
-                 f"{int(age.total_seconds() // 60)} min; no longer holding the queue", enabled)
+        # Release only the reservation, never CI or a source PR. Job evidence
+        # changes waiting policy only; exact-head green CI remains mandatory.
+        reservation = recovery.ci_wait_decision(run, now(), CI_QUEUE_WAIT_MINUTES, CI_STUCK_MINUTES, api)
+        trace("ci_reservation", pr=number, head=head, base=base, runId=run["id"],
+              runAttempt=run.get("run_attempt") or 1, status=run["status"], **reservation)
+        if reservation["reason"] not in {"CI_INITIAL_RUNNER_GRACE", "CI_ACTIVE_STATUS"}:
+            notice("Queue CI reservation diagnostic v1: " + json.dumps(
+                dict(reservation, pr=number, head=head, base=base, runId=run["id"],
+                     runAttempt=run.get("run_attempt") or 1, status=run["status"]), sort_keys=True))
+        if reservation["expired"]:
+            mark(pr, "queue:waiting", f"CI run {run['html_url']} reservation expired "
+                 f"({reservation['reason']}, {reservation['ageSeconds']}s); no longer holding the queue", enabled)
             return "skip"
         # Reviewed-import evidence must be verified after green CI. Do not
         # reserve main for a candidate that still needs this special proof.
