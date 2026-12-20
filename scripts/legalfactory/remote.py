@@ -1912,12 +1912,16 @@ def op_submit_result(ex, request, given):
     ex.require_live_claim(request, result["packageId"], p["fence"], role)
     files[f"/submissions/{request['requestId']}/result.json"] = data  # staged in the response's write-once commit
     files[f"/staged-names/{name}"] = request["requestId"].encode()  # a concurrent duplicate collides here
+    bulk_candidate = phase in REVIEW_PHASES and not result["blocked"] and len(result["items"]) == len(result["assigned"])
     return {"resultFile": name, "phase": phase, "packageId": result["packageId"],
             "fence": p["fence"], "reviewerSession": request["sessionId"] if role == "REVIEWER" else None,
             "corrections": sorted(p.get("propositions") or {}),
             "assessments": sorted(pathlib.PurePosixPath(f).stem for f in files if "/assessments/" in f),
             "staged": sorted(f[1:] for f in files),
-            "next": "publish.prepare with submissionRequestIds to open a pull request branch"}, files
+            "publicationMode": "BULK_CANDIDATE" if bulk_candidate else "EXPLICIT",
+            "next": ("Complete the claim; leave the accepted result staged for scheduled bulk publication "
+                     "unless bulk is disabled or an urgent explicit publication is needed." if bulk_candidate else
+                     "publish.prepare with submissionRequestIds to open a pull request branch")}, files
 
 
 def assessment_list(value, name):
