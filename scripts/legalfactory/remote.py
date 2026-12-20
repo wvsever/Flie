@@ -3326,10 +3326,15 @@ def _assessment_cache(ex):
 
 def op_quality_report(ex, request, given):
     p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean,
-                                                         "temporalCandidatesOnly": boolean})
+                                                         "temporalCandidatesOnly": boolean,
+                                                         "reconciliationsOnly": boolean})
     from . import quality, rejection_inventory
+    if p.get("temporalCandidatesOnly") and p.get("reconciliationsOnly"):
+        raise invalid("quality report output modes are mutually exclusive")
     if p.get("temporalCandidatesOnly") and not p.get("validateEvidence", True):
         raise invalid("temporalCandidatesOnly requires evidence validation")
+    if p.get("reconciliationsOnly") and not p.get("validateEvidence", True):
+        raise invalid("reconciliationsOnly requires evidence validation")
     report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None,
                            assessment_cache=_assessment_cache(ex),
                            authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att),
@@ -3338,6 +3343,17 @@ def op_quality_report(ex, request, given):
         from . import temporal_discovery
         candidates = temporal_discovery.discover(report)
         files = {"temporal-review-candidates.json": rejection_inventory.stable(candidates).encode()}
+    elif p.get("reconciliationsOnly"):
+        history = report["historyReconciliations"]
+        if not report["evidenceValidationPerformed"] or not history["publicationAuthenticationPerformed"]:
+            raise invalid("reconciliationsOnly requires authenticated evidence-validating projection")
+        focused = {"schemaVersion": "1.0.0", "baseCommit": report["baseCommit"],
+                   "asOf": report["asOf"], "evidenceValidationPerformed": True,
+                   "historyReconciliations": history,
+                   "currentSamePhaseDisagreementTargets": report["summary"]["currentSamePhaseDisagreementTargets"],
+                   "remainingUnreconciledSamePhaseTargets": report["summary"]["remainingUnreconciledSamePhaseTargets"],
+                   "semanticApproval": False}
+        files = {"history-reconciliation-projection.json": rejection_inventory.stable(focused).encode()}
     else:
         # The full projection is machine-readable, not a human-facing
         # report. Preserve every field and stable ordering, without the
@@ -3352,6 +3368,10 @@ def op_quality_report(ex, request, given):
               "evidenceValidationPerformed": report["evidenceValidationPerformed"]}
     if p.get("temporalCandidatesOnly"):
         result["temporalCandidates"] = {k: v for k, v in candidates.items() if k != "candidates"}
+    elif p.get("reconciliationsOnly"):
+        result["historyReconciliations"] = {"publicationAuthenticationPerformed": True,
+                                            "counts": history["counts"],
+                                            "file": "history-reconciliation-projection.json"}
     return result, files
 
 

@@ -4307,6 +4307,46 @@ class BatchedPersistenceTest(Fixture):
         self.assertEqual(files["history.json"], b"[]")
         self.assertEqual(result["summary"], projection["summary"])
 
+    def test_focused_reconciliation_projection_preserves_authentication_and_outcomes(self):
+        ex = self.runner()
+        as_of = "2026-12-19"
+        counts = {"publishedReconciliationRecords": 2, "authenticatedCurrentReconciliationRecords": 2,
+                  "justifiedHistoryDifferences": 1, "unresolvedHistoryReconciliations": 1}
+        history = {"publicationAuthenticationPerformed": True, "counts": counts, "invalid": [],
+                   "entries": [{"id": "hr-" + "1" * 64, "outcome": "JUSTIFIED_DIFFERENCE",
+                                "authenticated": True, "current": True},
+                               {"id": "hr-" + "2" * 64, "outcome": "UNRESOLVED",
+                                "authenticated": True, "current": True}]}
+        projection = {"summary": {**counts, "currentSamePhaseDisagreementTargets": 3,
+                                   "remainingUnreconciledSamePhaseTargets": 2},
+                      "invalidAssessments": [], "baseCommit": ex.head(), "asOf": as_of,
+                      "evidenceValidationPerformed": True, "historyReconciliations": history,
+                      "records": [{"unrelated": "not exported"}]}
+        with mock.patch.object(quality, "build", return_value=projection) as build, \
+                mock.patch.object(quality, "markdown", side_effect=AssertionError("full serialization")), \
+                mock.patch.object(quality, "history_report_files", side_effect=AssertionError("full history")):
+            answer = self.ok(ex, "quality.report", {"asOf": as_of, "reconciliationsOnly": True})
+            self.assertTrue(callable(build.call_args.kwargs["authenticate_reconciliation"]))
+        name = "history-reconciliation-projection.json"
+        self.assertEqual([f["path"].rsplit("/", 1)[-1] for f in answer["files"]], [name])
+        focused = ex.stored_json(answer["requestId"], name)
+        self.assertEqual(focused["historyReconciliations"], history)
+        self.assertEqual(focused["baseCommit"], projection["baseCommit"])
+        self.assertEqual(focused["asOf"], as_of)
+        self.assertTrue(focused["evidenceValidationPerformed"])
+        self.assertFalse(focused["semanticApproval"])
+        self.assertEqual(focused["remainingUnreconciledSamePhaseTargets"], 2)
+        self.assertEqual(answer["result"]["historyReconciliations"]["counts"], counts)
+        for extra in ({"validateEvidence": False}, {"temporalCandidatesOnly": True}):
+            refused = self.send(ex, self.request("quality.report", {
+                "asOf": as_of, "reconciliationsOnly": True, **extra}))
+            self.assertEqual(refused["status"], "INVALID")
+        for incomplete in ({**projection, "evidenceValidationPerformed": False},
+                           {**projection, "historyReconciliations": {**history, "publicationAuthenticationPerformed": False}}):
+            with mock.patch.object(quality, "build", return_value=incomplete):
+                refused = self.send(ex, self.request("quality.report", {"asOf": as_of, "reconciliationsOnly": True}))
+            self.assertEqual(refused["status"], "INVALID")
+
     def test_invalid_blob_inventory_fails_before_ref_write(self):
         store = self.runner().store
         with mock.patch.object(store, "git", return_value=mock.Mock(stdout=b"not-a-hash\n")):
