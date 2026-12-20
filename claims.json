@@ -46113,7 +46113,7 @@
    "baseCommit": "a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
    "claimedAt": "2026-12-20T17:08:09Z",
    "completion": null,
-   "expiresAt": "2026-12-20T18:08:09Z",
+   "expiresAt": null,
    "fence": 592,
    "heartbeatAt": "2026-12-20T17:08:09Z",
    "history": [
@@ -46126,6 +46126,16 @@
      "requestDigest": "c678b296d56224299bf2df135450a9a9296c7c645d272ae758a42b4576411a59",
      "requestId": "fr-9dc4a72e-9138-45fa-b074-7612e8ac3b5f",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "gpt62-lr7c-20261220-1731-a7c9",
+     "at": "2026-12-20T17:12:35Z",
+     "baseCommit": "a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+     "from": "CLAIMED",
+     "reason": "Use proposition-level lr7c-exclusive reassessment package; no results submitted.",
+     "requestDigest": "35f462b479db8391ecab7d1a53ff38395f57dae835d043bd7e6fc46f7b92e6c1",
+     "requestId": "fr-9a1f64de-318b-4b74-9176-6b78bb44c2ea",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -46173,7 +46183,7 @@
    "packageId": "lp-a13bf5d4249ce54da9dcb58e",
    "role": "REVIEWER",
    "session": "gpt62-lr7c-20261220-1731-a7c9",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 3600
   },
   {
@@ -46322,5 +46332,5 @@
  },
  "fence": 594,
  "ledgerVersion": "1.0.0",
- "revision": 848
+ "revision": 849
 }
