@@ -55,11 +55,11 @@ class RecoveryTest(unittest.TestCase):
 
     def test_large_ledger_uses_pinned_git_blob(self):
         raw = json.dumps({"claims": [], "padding": "x" * (1024 * 1024)}).encode()
-        sha = hashlib.sha1(f"blob {len(raw)}\\0".encode() + raw).hexdigest()
+        sha = hashlib.sha1(f"blob {len(raw)}".encode() + bytes([0]) + raw).hexdigest()
         row = {"sha": sha, "encoding": "base64", "size": len(raw),
                "content": base64.b64encode(raw).decode()}
-        with mock.patch.object(recover, "tip", return_value=BASE), \\
-                mock.patch.object(recover.TreeReader, "file", return_value=("100644", sha)), \\
+        with mock.patch.object(recover, "tip", return_value=BASE), \
+                mock.patch.object(recover.TreeReader, "file", return_value=("100644", sha)), \
                 mock.patch.object(recover, "api", return_value=row) as api:
             self.assertEqual(recover.retained_claims("example/flie"), [])
             api.assert_called_once_with("GET", f"/repos/example/flie/git/blobs/{sha}")
