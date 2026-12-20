@@ -1786,9 +1786,19 @@ def pending_ci_poll(q, listed, base):
             limit = min(q.CI_QUEUE_WAIT_MINUTES, q.CI_STUCK_MINUTES) if waiting else q.CI_STUCK_MINUTES
             observed = q.now()
             if observed - _recovery.attempt_anchor(run, observed) > q.datetime.timedelta(minutes=limit):
-                # Full admission will inspect job progress; this negative-only
-                # hint does not spend another API request or decide expiry.
-                return False
+                if not waiting:
+                    return False  # absolute attempt limit still requires full admission
+                # A queued workflow may be between dependent jobs, even long
+                # after the initial runner grace. One exact-attempt job read
+                # can establish continuing progress without an entire cohort
+                # re-admission scan. Unknown/expired evidence never skips.
+                reservation = _recovery.ci_wait_decision(
+                    run, observed, q.CI_QUEUE_WAIT_MINUTES, q.CI_STUCK_MINUTES, q.api)
+                if (reservation["expired"]
+                        or reservation["reason"] not in {"CI_JOB_RUNNING", "CI_RECENT_JOB_PROGRESS"}):
+                    return False
+                batch_diagnostic(q, "pending_ci_poll_progress", base=base, runId=run_id,
+                                 runAttempt=attempt, reason=reservation["reason"])
         q._batch_ci_poll_hint = (base, signature, pending, started, skips + 1)
         batch_diagnostic(q, "pending_ci_poll", base=base, outstanding=len(pending),
                          skippedScans=skips + 1, elapsedSeconds=int(age))
