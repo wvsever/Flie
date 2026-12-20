@@ -14,7 +14,7 @@ on:
     paths:
       - 'docs/legal-acquisition-reviewed-*.json'
       # Publisher changes must produce a fresh exact-main preparation.
-      - '.github/scripts/publish-reviewed-legal-import.py'
+      - '.github/scripts/*publish-reviewed-legal-import*.py'
       - '.github/workflows/legal-source-reviewed-import-publication.yml'
       - '.github/scripts/*prepare-reviewed-legal-import*.py'
       - '.github/scripts/*import-reviewed-legal-sources*.py'
