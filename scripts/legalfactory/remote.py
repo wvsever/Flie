@@ -865,6 +865,8 @@ def op_queue_build(ex, request, given):
 
 PREPARED_POOL_SESSION = "flie-prepared-review-pool"
 PREPARED_POOL_TARGET = 20
+PREPARED_POOL_MAX_TARGET = 40
+PREPARED_POOL_HISTORY = 32
 PREPARED_POOL_SECONDS = 480
 PREPARED_POOL_BYTES = 32 * 1024 * 1024
 PREPARED_POOL_MARKER = re.compile(r"[0-9]{8}T[0-9]{12}Z-(fr-[a-f0-9-]{36})\.json\Z")
@@ -903,7 +905,7 @@ def pool_latest(ex, base):
     manifest = json.loads(repair_bound_file(ex, receipt, f"{directory}/{names[0]}"))
     if (manifest != receipt.get("result") or manifest.get("baseCommit") != base
             or manifest.get("requestId") != rid or not isinstance(manifest.get("entries"), list)
-            or len(manifest["entries"]) > PREPARED_POOL_TARGET):
+            or len(manifest["entries"]) > PREPARED_POOL_MAX_TARGET):
         raise pool_refusal("prepared pool manifest differs from its accepted receipt")
     if manifest.get("asOf") != ex.now().date().isoformat():
         return None
@@ -926,15 +928,80 @@ def pool_latest(ex, base):
     return manifest
 
 
+def pool_compatible(ex, original, base):
+    """Allow reuse only for byte-identical legal inputs and explicit application-only changes."""
+    if not isinstance(original, str) or not protocol.COMMIT.fullmatch(original):
+        return False
+    if original == base:
+        return True
+    key = (original, base)
+    cache = getattr(ex, "_pool_compatibility", None)
+    if cache is None:
+        cache = ex._pool_compatibility = {}
+    if key not in cache:
+        ancestry = subprocess.run(["git", "merge-base", "--is-ancestor", original, base],
+                                  cwd=ex.root, env=git_env(), capture_output=True)
+        changed = subprocess.run(["git", "diff", "--name-only", "--no-renames", "-z", original, base],
+                                 cwd=ex.root, env=git_env(), capture_output=True)
+        allowed = (b"frontend/", b"backend/", b"database/", b"assets/")
+        cache[key] = (ancestry.returncode == 0 and changed.returncode == 0
+                      and all(p.startswith(allowed) for p in changed.stdout.split(b"\x00") if p))
+    return cache[key]
+
+
+def pool_current(ex, base):
+    """Prefer current manifest; otherwise search bounded compatible first-parent history."""
+    current = pool_latest(ex, base)
+    if current is not None:
+        return current
+    known = ex.store.names("prepared-pools")
+    if not known:
+        return None
+    ancestors = ex.git("rev-list", "--first-parent", "--max-count=" + str(PREPARED_POOL_HISTORY), base).splitlines()
+    for previous in ancestors[1:]:
+        if previous in known and pool_compatible(ex, previous, base):
+            manifest = pool_latest(ex, previous)
+            if manifest is not None:
+                return manifest
+    return None
+
+
+def pool_target(data, now):
+    """Two packages per distinct recent exclusive reviewer, bounded by time and payload limits."""
+    since = now - datetime.timedelta(hours=1)
+    sessions = {c["session"] for c in data["claims"]
+                if c.get("exclusiveLR7C") and c.get("role") == "REVIEWER"
+                and ((c.get("state") in claims.ACTIVE and claims._parse(c["expiresAt"]) > now)
+                     or claims._parse(c["claimedAt"]) >= since)}
+    return min(PREPARED_POOL_MAX_TARGET, max(PREPARED_POOL_TARGET, 2 * len(sessions)))
+
+
+def pool_available(ex, manifest, data):
+    """Read-only admission inventory; never replaces allocation-time checks."""
+    if not manifest or not manifest["entries"]:
+        return []
+    active = {m["id"] for c in data["claims"] if ex.live_claim_view(c, ex.now()) is not None
+              for m in c["members"]}
+    snap = ex.snapshot(False)
+    candidates = [e for e in manifest["entries"]
+                  if not active.intersection(m["id"] for m in e["package"]["members"])
+                  and all(snap["records"].get(m["id"], {}).get("digest") == m["digest"]
+                          for m in e["package"]["members"])]
+    wanted = {m["id"] for e in candidates for m in e["package"]["members"]}
+    covered = staged_lr7c_coverage(ex, snap, wanted)
+    return [e for e in candidates if not covered.intersection(m["id"] for m in e["package"]["members"])]
+
+
 def pool_prepared_reference(ex, base, entry):
     """Authenticate an original preparation, including when a refill carries it forward."""
     pack = entry["package"]
     rid = entry["preparedRequestId"]
     receipt = ex.stored_response(rid)
+    original = (receipt or {}).get("execution", {}).get("executorCommit")
     if (not receipt or receipt.get("requestId") != rid or receipt.get("sessionId") != PREPARED_POOL_SESSION
             or receipt.get("status") != "OK" or receipt.get("operation") != "queue.preparePool"
-            or receipt.get("execution", {}).get("executorCommit") != base
-            or receipt.get("result", {}).get("baseCommit") != base
+            or not pool_compatible(ex, original, base)
+            or receipt.get("result", {}).get("baseCommit") != original
             or receipt.get("result", {}).get("asOf") != ex.now().date().isoformat()
             or entry not in receipt.get("result", {}).get("entries", [])):
         raise pool_refusal("prepared package is not in its original accepted receipt")
@@ -946,13 +1013,14 @@ def pool_prepared_reference(ex, base, entry):
     nav = json.loads(repair_bound_file(ex, receipt, path("review-bundle-index.json")))
     prepared = review.get("preparation", {})
     bound = [f for f in receipt.get("files", []) if f.get("path") == path("review-bundle.md")]
-    if (prepared.get("baseCommit") != base or prepared.get("packageId") != pack["packageId"]
+    if (prepared.get("baseCommit") != original or prepared.get("packageId") != pack["packageId"]
             or {m["id"]: m["digest"] for m in review.get("members", [])} !=
             {m["id"]: m["digest"] for m in pack["members"]}
             or len(bound) != 1 or bound[0].get("sha256") != nav.get("sha256")
             or bound[0].get("bytes") != nav.get("bytes")):
         raise pool_refusal("prepared review membership, snapshot or navigation binding changed")
-    return {"requestId": rid, "packageId": pack["packageId"], "baseCommit": base,
+    return {"requestId": rid, "packageId": pack["packageId"], "baseCommit": original,
+            **({"allocationBaseCommit": base} if original != base else {}),
             "bundlePath": path("review-bundle.md"), "bundleSha256": nav["sha256"],
             "bundleBytes": nav["bytes"], "indexPath": path("review-bundle-index.json"),
             "reviewPath": path("review.json"), "contextPrefix": path("context/"),
@@ -961,14 +1029,14 @@ def pool_prepared_reference(ex, base, entry):
 
 
 def op_prepare_pool(ex, request, given):
-    p = params(given, optional={"target": integer(1, PREPARED_POOL_TARGET)})
+    p = params(given, optional={"target": integer(1, PREPARED_POOL_MAX_TARGET)})
     if request["sessionId"] != PREPARED_POOL_SESSION:
         raise invalid("shared pool preparation uses the dedicated Factory session")
     base = ex.member_base_commit()
     if request["baseCommit"] != base or ex.head() != base:
         raise Refusal("STALE", "PREPARATION_STALE", "rebuild the pool from current main")
     target = p.get("target", PREPARED_POOL_TARGET)
-    old = pool_latest(ex, base)
+    old = pool_current(ex, base)
     started = time.monotonic()
     _, queue_files = op_queue_build(ex, request, {"scope": "all", "size": 10, "maxSize": 10,
                                                  "includeRejected": True})
@@ -1063,11 +1131,11 @@ def op_next_prepared(ex, request, given):
         report("REPLAY")
         return again, {}
     base = ex.member_base_commit()
-    empty = {"claim": None, "leaseUsable": False, "poolStatus": "POOL_EMPTY",
+    empty = {"claim": None, "leaseUsable": False, "poolStatus": "POOL_EMPTY", "poolRefillSuggested": True,
              "fallback": {"operation": "queue.build", "parameters": {
                  "scope": "all", "size": 10, "maxSize": 10, "includeRejected": True, "prepareFirst": True}}}
     phase_started = time.monotonic()
-    manifest = pool_latest(ex, base)
+    manifest = pool_current(ex, base)
     phases["manifestSeconds"] = round(time.monotonic() - phase_started, 3)
     counts["poolPackages"] = len(manifest["entries"]) if manifest else 0
     if not manifest or not manifest["entries"]:
@@ -1094,6 +1162,12 @@ def op_next_prepared(ex, request, given):
     phases["coverageSeconds"] = round(time.monotonic() - phase_started, 3)
     counts["coveredPropositions"] = len(covered)
     counts["coveredPackagesSkipped"] = counts["digestPackagesSkipped"] = 0
+    eligible_count = sum(not covered.intersection(m["id"] for m in e["package"]["members"])
+                         and all(snap["records"].get(m["id"], {}).get("digest") == m["digest"]
+                                 for m in e["package"]["members"]) for e in candidates)
+    counts["eligiblePackages"] = eligible_count
+    target = pool_target(data, ex.now())
+    counts["targetPackages"] = target
     from . import quality
     for entry in candidates:
         pack = entry["package"]
@@ -1119,10 +1193,12 @@ def op_next_prepared(ex, request, given):
         view = ex.claim_view(led, pack["packageId"], request["sessionId"], led.last_fence)
         phases["ledgerSeconds"] = round(time.monotonic() - phase_started, 3)
         counts["allocatedPropositions"] = pack["size"] if view else 0
+        counts["remainingPackages"] = max(0, eligible_count - 1)
+        refill = counts["remainingPackages"] * 2 < target
         report("ALLOCATED" if view else "LEASE_UNUSABLE")
         return {"revision": revision, "fence": led.last_fence, "claim": view,
                 "leaseUsable": view is not None, "replayed": False, "poolStatus": "ALLOCATED",
-                "preparedReview": reference, "evidenceBindingBlockers": blockers}, {}
+                "poolRefillSuggested": refill, "preparedReview": reference, "evidenceBindingBlockers": blockers}, {}
     report("NO_ELIGIBLE_PACKAGE")
     return empty, {}
 
