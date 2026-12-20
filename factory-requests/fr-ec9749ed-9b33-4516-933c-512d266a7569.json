@@ -1,0 +1,2930 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ec9749ed-9b33-4516-933c-512d266a7569",
+  "sessionId": "chatgpt-20261220-lr7c-8d29b4",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 585,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-ab6382d4a3ca8860a33b056d",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-20261220-lr7c-8d29b4"
+      },
+      "baseCommit": "a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "startedAt": "2026-12-20T17:10:22Z",
+      "completedAt": "2026-12-20T18:03:31Z",
+      "assigned": [
+        "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+        "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+        "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+        "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+        "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+        "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+        "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+        "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+        "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+        "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+          "inputSha256": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "evidenceIds": [
+                "e2",
+                "e11"
+              ],
+              "explanation": "The 20-day certificate validity is asserted by RSZ guidance; Article 55 section 5 delegates the period to the King. The statutory invitation and one-month fallback are supported, but the binding validity instrument and current version have not been independently established.",
+              "proposedCorrection": "Locate and bind the implementing decree, then separate binding conditions from FAQ guidance and retain the statutory inclusive invoice boundary and amount-due base.",
+              "resolution": "OPEN",
+              "missingSource": "Royal decree fixing fiscal certificate validity under Recovery Code Article 55 section 5; current consolidation and amendments"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e2",
+                "e6",
+                "e10",
+                "e12"
+              ],
+              "explanation": "Several independently testable obligations and calculation conditions are bundled; guidance and statute must not be conflated.",
+              "proposedCorrection": "Split independent statutory steps and nonbinding guidance.",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "LOGIC",
+              "severity": "MAJOR",
+              "path": "/conditions/2",
+              "evidenceIds": [
+                "e5",
+                "e8",
+                "e9"
+              ],
+              "explanation": "An administrator preference cannot change the statutory inclusive threshold. The FAQ uses a strict threshold and VAT-exclusive invoice basis; the law does not expressly specify invoice VAT basis in section 5.",
+              "proposedCorrection": "Record guidance divergence and unresolved VAT basis without offering a company choice that overrides statute.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-15bee4ef2a912785b70b9baa",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-950a1d0cbbf0d17303d83c3b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-bb3b7b39b51fa15c5cb201df",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-09cd636441a49a7fcd17daae",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-0092b24d6492a5a0f04cfbbd",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-0efd8e5d3aecc5d521db4e14",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-ca666b97bb201a4a20e8cb9b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-3facccfc250e8073957717a1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Royal decree fixing fiscal certificate validity under Recovery Code Article 55 section 5; current consolidation and amendments"
+          ],
+          "notes": "Bounded reassessment: material findings remain open; no PASS, no claim of complete context or current temporal applicability."
+        },
+        {
+          "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+          "inputSha256": "f5d91e9ecfb8f9530d58100f73ad59ef9937666b32f25f887222a716c4bb9828",
+          "digestVersion": "2",
+          "disposition": "MERGE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "Article 30bis section 7/1 retention rule is materially the same as the proposition sourced from the inserting Act of 15 May 2024. The other record includes Article 204 commencement evidence; preserve both source bindings in one canonical treatment.",
+              "proposedCorrection": "Consolidate the overlapping retention records with the original amending act and current consolidation; independently establish commencement.",
+              "resolution": "OPEN",
+              "missingSource": "Actual royal decree under Article 204 and any later amendments; full current Article 30bis version"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/title",
+              "evidenceIds": [
+                "e2"
+              ],
+              "explanation": "The label future law is not verified for the assessment date; Article 204 allows commencement before 1 January 2027.",
+              "proposedCorrection": "Do not assert future or current force until commencement is verified.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-932230bae82cddc3a1f7442d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-af1069c8c6ad47cdba6ebd46",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-607c26f11d8a3271ab153e8c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-2c5f937d295b9ef02b8dfd34",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-2d116f1cb6561a70e0193a9f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Actual royal decree under Article 204 and any later amendments; full current Article 30bis version"
+          ],
+          "successorIds": [
+            "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e"
+          ],
+          "notes": "Bounded reassessment: material findings remain open; no PASS, no claim of complete context or current temporal applicability."
+        },
+        {
+          "propositionId": "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+          "inputSha256": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "The report to the King describes proposed suspension pending database availability; the text is explanatory and not the enacted suspension. Its report of a one-year period does not establish a binding interval.",
+              "proposedCorrection": "Classify as historical preparatory context and link the enacted programme law and actual lifting date before any legal-force claim.",
+              "resolution": "OPEN",
+              "missingSource": "Adopted programme law establishing and ending fiscal withholding suspension; historical applicable versions"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-189afc8ccc76624d88bdc10b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-1c7f16d32d3806bef7ad35ec",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-bfdb6a02625dc0f8e2a21399",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-aae736c5d95667989f3d3104",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-d988675a2a09a95dca765643",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Adopted programme law establishing and ending fiscal withholding suspension; historical applicable versions"
+          ],
+          "notes": "Bounded reassessment: material findings remain open; no PASS, no claim of complete context or current temporal applicability."
+        },
+        {
+          "propositionId": "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+          "inputSha256": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "Original Article 3 section 2 identifies registration commissions. The 2026 consolidation instead contains a meat-sector rule in Article 3, restored in 2015. The old registration procedure cannot support a present-day obligation.",
+              "proposedCorrection": "Mark historical-only in the operative scope and verify the exact repeal interval and Article 2 section 5 qualifications.",
+              "resolution": "OPEN",
+              "missingSource": "Full repeal/amendment chain of original Article 3 section 2 and original Article 2 section 5"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1970196a4b92568123f0d381",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-b4b412cdf72881d38420fedd",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-ba125c8a346a8813a4c243da",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-5e7b6fdc69fb80c7804dd495",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-589fa99b71948c71da8ea551",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Full repeal/amendment chain of original Article 3 section 2 and original Article 2 section 5"
+          ],
+          "notes": "Bounded reassessment: material findings remain open; no PASS, no claim of complete context or current temporal applicability."
+        },
+        {
+          "propositionId": "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+          "inputSha256": "80845479be9d32b3a2c5ae633facfda713235d65fd66fbad2f1c39550dfb106a",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "The parliamentary member's end-2025 operational expectation is correctly attributed, but is not a commencement rule. Article 15/1 insertion note says 1 July 2024; section 6 depends on database listing at payment, and RSVZ guidance gives 30 October 2026. These are different concepts.",
+              "proposedCorrection": "Keep only as attributed historical commentary; separate entry into force, actual database listing, and communicated operational date.",
+              "resolution": "OPEN",
+              "missingSource": "Any legally binding instrument setting or deferring operational commencement and current post-June-2026 amendment chain"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-75436baed82338201ac0123a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-448779aab39c9265d543089e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-d1fd1bc5f33efbce48d7361d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-b318df032fa7a5a808cf9e5c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-128cadafd96d426933a3f9ca",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-1240245f018e3618a0ddb72c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Any legally binding instrument setting or deferring operational commencement and current post-June-2026 amendment chain"
+          ],
+          "notes": "Bounded reassessment: material findings remain open; no PASS, no claim of complete context or current temporal applicability."
+        },
+        {
+          "propositionId": "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+          "inputSha256": "03a4c5a976f4e5e25c8705cef0506b45ae854061ca2ac9f568bdac875f11a7da",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "The original Article 1 definition is not the current Article 1. The consolidation shows replacement effective 1 September 2013 for security services; the present statutory references to VAT decree Article 20 section 2 also include ready-mixed concrete and agricultural exclusions.",
+              "proposedCorrection": "Explicitly scope the original definition to its historical version; link the replacement and current statutory scope without conflating them.",
+              "resolution": "OPEN",
+              "missingSource": "Complete historical applicability chain and current full statutory exceptions"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cf73224791fa23401e836c4a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-e66fe06fdaeab2b70c6c0a6d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-589fa99b71948c71da8ea551",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-8e32324d6420a081a27645cc",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-832fa2b5680f41fcc33433a2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Complete historical applicability chain and current full statutory exceptions"
+          ],
+          "notes": "Bounded reassessment: material findings remain open; no PASS, no claim of complete context or current temporal applicability."
+        },
+        {
+          "propositionId": "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+          "inputSha256": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "Original and consolidated Article 38 confirm the PC 124 derogation from 1 January 2008 through 31 May 2009. The transitional application is spent. The full historical PC 124 scope and corpus-wide uniqueness have not been independently resolved.",
+              "proposedCorrection": "Retain as explicitly historical, bind the operative PC 124 scope and review overlap with the consolidated version; no current rule activation.",
+              "resolution": "OPEN",
+              "missingSource": "Historical PC 124 scope instrument/version and complete semantic comparison against parallel records"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3c85a0304bc33e64fc0911be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-5389eafb9fed0852c2824c93",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-78f66be892dbd91170cfacaf",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-e7c80fe78423304a83701d7e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Historical PC 124 scope instrument/version and complete semantic comparison against parallel records"
+          ],
+          "notes": "Bounded reassessment: material findings remain open; no PASS, no claim of complete context or current temporal applicability."
+        },
+        {
+          "propositionId": "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+          "inputSha256": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "Original and consolidated Article 39 confirm written contracts dated before 1 June 2009, information before 1 August 2009, and works not completed before 1 October 2009. The deadline is spent. Historical Articles 30-31 and full semantic comparison still require review.",
+              "proposedCorrection": "Keep the explicit historical interval and bind the contemporaneous referenced information requirements and exclusions.",
+              "resolution": "OPEN",
+              "missingSource": "Complete historical Articles 30 and 31 and comparison of parallel historical propositions"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5389eafb9fed0852c2824c93",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-78f66be892dbd91170cfacaf",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-9674497521a564b369e80853",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-b10b1b65eda8deb8a7c67144",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-36eec66f7039f2e84b3645d6",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Complete historical Articles 30 and 31 and comparison of parallel historical propositions"
+          ],
+          "notes": "Bounded reassessment: material findings remain open; no PASS, no claim of complete context or current temporal applicability."
+        },
+        {
+          "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+          "inputSha256": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing/1",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "Article 203 inserts the three-year RSZ retention limit and Article 204 specifies commencement by decree no later than 1 January 2027. The actual commencement date and current applicable text have not been independently verified.",
+              "proposedCorrection": "Verify the Article 204 decree or default commencement and retain actor distinction; consolidate overlapping record from the 1969 Act with both sources.",
+              "resolution": "OPEN",
+              "missingSource": "Actual commencement instrument under Article 204 and current amended text"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e3ddb0a734da9870ca4be8e1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-2c5f937d295b9ef02b8dfd34",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-2d116f1cb6561a70e0193a9f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-10b21b47cc5244507bb995d3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-932230bae82cddc3a1f7442d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Actual commencement instrument under Article 204 and current amended text"
+          ],
+          "notes": "Bounded reassessment: material findings remain open; no PASS, no claim of complete context or current temporal applicability."
+        },
+        {
+          "propositionId": "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb",
+          "inputSha256": "bd73be210bcb0330c4714c56263673308c32e4da45528d3dd47f4ebcc012151e",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "evidenceIds": [
+                "e6"
+              ],
+              "explanation": "The report's blanket EUR 25,000 threshold is not the operative Article 31 exemption. Original Article 31 exempted only contractors using no subcontractor and only below EUR 25,000 excluding VAT. The consolidated Article 31 instead provides EUR 30,000 without subcontractor and EUR 5,000 with exactly one, effective 1 January 2014.",
+              "proposedCorrection": "Correct the operative conditions, distinguish explanatory report from legislation and explicitly date each version; do not activate the historical threshold.",
+              "resolution": "OPEN",
+              "missingSource": "Full historical and current Articles 30-31, statutory exceptions and amendments after the 2026 archive"
+            },
+            {
+              "id": "f2",
+              "code": "AUTHORITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e6",
+                "e13"
+              ],
+              "explanation": "The report to the King cannot independently establish an operative declaration obligation; its simplified threshold conflicts with the original operative provision.",
+              "proposedCorrection": "Bind operative statute and decree rather than promoting report language.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-189afc8ccc76624d88bdc10b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-599b4848b7d9479eb122ba17",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-5389eafb9fed0852c2824c93",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-78f66be892dbd91170cfacaf",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-36eec66f7039f2e84b3645d6",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            },
+            {
+              "passageId": "p-2846003fe10ab52a8ea7e457",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected archived excerpt or returned full passage; no independent current-law acceptance asserted."
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Full historical and current Articles 30-31, statutory exceptions and amendments after the 2026 archive"
+          ],
+          "notes": "Bounded reassessment: material findings remain open; no PASS, no claim of complete context or current temporal applicability."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.6
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.6
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "rsz-withholding-faq-invoice",
+          "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849"
+        },
+        {
+          "sourceId": "recovery-code-art-55",
+          "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+        },
+        {
+          "sourceId": "social-security-act-1969",
+          "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+        },
+        {
+          "sourceId": "royal-decree-2007-12-27-gazette",
+          "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+        },
+        {
+          "sourceId": "royal-decree-2007-12-27",
+          "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+        },
+        {
+          "sourceId": "chamber-55-3697-010",
+          "sourceSha256": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e"
+        },
+        {
+          "sourceId": "subcontracting-act-2024-05-15",
+          "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+        },
+        {
+          "sourceId": "royal-decree-38-1967",
+          "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+        },
+        {
+          "sourceId": "rsvz-withholding",
+          "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796"
+        },
+        {
+          "sourceId": "recovery-code-art-53",
+          "sourceSha256": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20"
+        },
+        {
+          "sourceId": "vat-royal-decree-1-art-20",
+          "sourceSha256": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+        }
+      ],
+      "notes": "Independent reassessment of the exact claimed digests. The delivered blind records themselves contain embedded historical review annotations; no clean blindness attestation or PASS is claimed. Some context passages are budget-truncated; findings distinguish historical text, guidance and current applicability. No proposition edits or acceptance promotion."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+        "propositionDigest": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "rsz-withholding-faq-invoice": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+          "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "chamber-55-3697-010": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e",
+          "subcontracting-act-2024-05-15": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+          "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+          "rsvz-withholding": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+          "recovery-code-art-53": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20",
+          "vat-royal-decree-1-art-20": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-lr7c-8d29b4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+        "resultSha256": "32a4c09e5c695535c85b9a8f50f0743e767b6f5d40fbe1fa9e011ab134c20293",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The 20-day certificate validity is asserted by RSZ guidance; Article 55 section 5 delegates the period to the King. The statutory invitation and one-month fallback are supported, but the binding validity instrument and current version have not been independently established.",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": [
+              "Royal decree fixing fiscal certificate validity under Recovery Code Article 55 section 5; current consolidation and amendments"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material context remains unresolved: Royal decree fixing fiscal certificate validity under Recovery Code Article 55 section 5; current consolidation and amendments",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": [
+              "Royal decree fixing fiscal certificate validity under Recovery Code Article 55 section 5; current consolidation and amendments"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited text supports bounded findings, but not a complete current-law verification.",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": [
+              "Royal decree fixing fiscal certificate validity under Recovery Code Article 55 section 5; current consolidation and amendments"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Current force not independently certified.",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": [
+              "Royal decree fixing fiscal certificate validity under Recovery Code Article 55 section 5; current consolidation and amendments"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Current applicability not certified; Royal decree fixing fiscal certificate validity under Recovery Code Article 55 section 5; current consolidation and amendments",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": [
+              "Royal decree fixing fiscal certificate validity under Recovery Code Article 55 section 5; current consolidation and amendments"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Combines invitation, certificate validity, fallback, calculation and cap.",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Corpus-wide comparison incomplete; no uniqueness attestation.",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": [
+              "Complete semantic comparison against current proposition corpus"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The 20-day certificate validity is asserted by RSZ guidance; Article 55 section 5 delegates the period to the King. The statutory invitation and one-month fallback are supported, but the binding validity instrument and current version have not been independently established.",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": [
+              "Royal decree fixing fiscal certificate validity under Recovery Code Article 55 section 5; current consolidation and amendments"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Invoice withholding workflow for construction payers.",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for cleaning.",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for maintenance.",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for logistics.",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for employment-agencies.",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for manufacturing.",
+            "reviewedScope": "Belgian fiscal withholding certificate at payment",
+            "evidenceRefs": [
+              "e2",
+              "e11"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "IMPLEMENTING_INSTRUMENT_MISSING"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "NON_ATOMIC"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "AMBIGUOUS_LOGIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+        "propositionDigest": "f5d91e9ecfb8f9530d58100f73ad59ef9937666b32f25f887222a716c4bb9828",
+        "digestVersion": "2",
+        "dependencyDigests": {
+          "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394"
+        },
+        "sourceDigests": {
+          "rsz-withholding-faq-invoice": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+          "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "chamber-55-3697-010": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e",
+          "subcontracting-act-2024-05-15": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+          "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+          "rsvz-withholding": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+          "recovery-code-art-53": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20",
+          "vat-royal-decree-1-art-20": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-lr7c-8d29b4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+        "resultSha256": "32a4c09e5c695535c85b9a8f50f0743e767b6f5d40fbe1fa9e011ab134c20293",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 30bis section 7/1 retention rule is materially the same as the proposition sourced from the inserting Act of 15 May 2024. The other record includes Article 204 commencement evidence; preserve both source bindings in one canonical treatment.",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Actual royal decree under Article 204 and any later amendments; full current Article 30bis version"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material context remains unresolved: Actual royal decree under Article 204 and any later amendments; full current Article 30bis version",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Actual royal decree under Article 204 and any later amendments; full current Article 30bis version"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited text supports bounded findings, but not a complete current-law verification.",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Actual royal decree under Article 204 and any later amendments; full current Article 30bis version"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Current force not independently certified.",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Actual royal decree under Article 204 and any later amendments; full current Article 30bis version"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Current applicability not certified; Actual royal decree under Article 204 and any later amendments; full current Article 30bis version",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Actual royal decree under Article 204 and any later amendments; full current Article 30bis version"
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One retention limit with alternative starting events.",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "OVERLAPPING",
+            "rationale": "Article 30bis section 7/1 retention rule is materially the same as the proposition sourced from the inserting Act of 15 May 2024. The other record includes Article 204 commencement evidence; preserve both source bindings in one canonical treatment.",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [],
+            "canonicalId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e"
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 30bis section 7/1 retention rule is materially the same as the proposition sourced from the inserting Act of 15 May 2024. The other record includes Article 204 commencement evidence; preserve both source bindings in one canonical treatment.",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Actual royal decree under Article 204 and any later amendments; full current Article 30bis version"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "RSZ retention is not the contractor's or Flie's retention duty.",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for cleaning.",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for maintenance.",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for logistics.",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for employment-agencies.",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for manufacturing.",
+            "reviewedScope": "RSZ declaration-of-works data retention",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "DUPLICATE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INCORRECT_TIMING"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+        "propositionDigest": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "rsz-withholding-faq-invoice": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+          "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "chamber-55-3697-010": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e",
+          "subcontracting-act-2024-05-15": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+          "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+          "rsvz-withholding": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+          "recovery-code-art-53": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20",
+          "vat-royal-decree-1-art-20": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-lr7c-8d29b4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+        "resultSha256": "32a4c09e5c695535c85b9a8f50f0743e767b6f5d40fbe1fa9e011ab134c20293",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The report to the King describes proposed suspension pending database availability; the text is explanatory and not the enacted suspension. Its report of a one-year period does not establish a binding interval.",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Adopted programme law establishing and ending fiscal withholding suspension; historical applicable versions"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material context remains unresolved: Adopted programme law establishing and ending fiscal withholding suspension; historical applicable versions",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Adopted programme law establishing and ending fiscal withholding suspension; historical applicable versions"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited text supports bounded findings, but not a complete current-law verification.",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Adopted programme law establishing and ending fiscal withholding suspension; historical applicable versions"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Current force not independently certified.",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Adopted programme law establishing and ending fiscal withholding suspension; historical applicable versions"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Current applicability not certified; Adopted programme law establishing and ending fiscal withholding suspension; historical applicable versions",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Adopted programme law establishing and ending fiscal withholding suspension; historical applicable versions"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Proposed suspension, database rationale and preservation of implementing provisions are distinct statements.",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Corpus-wide comparison incomplete; no uniqueness attestation.",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Complete semantic comparison against current proposition corpus"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The report to the King describes proposed suspension pending database availability; the text is explanatory and not the enacted suspension. Its report of a one-year period does not establish a binding interval.",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Adopted programme law establishing and ending fiscal withholding suspension; historical applicable versions"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical explanation only, not a current construction obligation.",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for cleaning.",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for maintenance.",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for logistics.",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for employment-agencies.",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for manufacturing.",
+            "reviewedScope": "2007 explanatory report on fiscal withholding suspension",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "AUTHORITY_MISMATCH"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+        "propositionDigest": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "rsz-withholding-faq-invoice": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+          "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "chamber-55-3697-010": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e",
+          "subcontracting-act-2024-05-15": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+          "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+          "rsvz-withholding": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+          "recovery-code-art-53": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20",
+          "vat-royal-decree-1-art-20": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-lr7c-8d29b4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+        "resultSha256": "32a4c09e5c695535c85b9a8f50f0743e767b6f5d40fbe1fa9e011ab134c20293",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Original Article 3 section 2 identifies registration commissions. The 2026 consolidation instead contains a meat-sector rule in Article 3, restored in 2015. The old registration procedure cannot support a present-day obligation.",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Full repeal/amendment chain of original Article 3 section 2 and original Article 2 section 5"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material context remains unresolved: Full repeal/amendment chain of original Article 3 section 2 and original Article 2 section 5",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Full repeal/amendment chain of original Article 3 section 2 and original Article 2 section 5"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited text supports bounded findings, but not a complete current-law verification.",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Full repeal/amendment chain of original Article 3 section 2 and original Article 2 section 5"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Current force not independently certified.",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Full repeal/amendment chain of original Article 3 section 2 and original Article 2 section 5"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Current applicability not certified; Full repeal/amendment chain of original Article 3 section 2 and original Article 2 section 5",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Full repeal/amendment chain of original Article 3 section 2 and original Article 2 section 5"
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single routing rule with alternatives by applicant category.",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Corpus-wide comparison incomplete; no uniqueness attestation.",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Complete semantic comparison against current proposition corpus"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Original Article 3 section 2 identifies registration commissions. The 2026 consolidation instead contains a meat-sector rule in Article 3, restored in 2015. The old registration procedure cannot support a present-day obligation.",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Full repeal/amendment chain of original Article 3 section 2 and original Article 2 section 5"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical registration procedure must not be applied to current onboarding.",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for cleaning.",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for maintenance.",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for logistics.",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for employment-agencies.",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for manufacturing.",
+            "reviewedScope": "Original contractor registration procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+        "propositionDigest": "80845479be9d32b3a2c5ae633facfda713235d65fd66fbad2f1c39550dfb106a",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "rsz-withholding-faq-invoice": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+          "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "chamber-55-3697-010": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e",
+          "subcontracting-act-2024-05-15": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+          "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+          "rsvz-withholding": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+          "recovery-code-art-53": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20",
+          "vat-royal-decree-1-art-20": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-lr7c-8d29b4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+        "resultSha256": "32a4c09e5c695535c85b9a8f50f0743e767b6f5d40fbe1fa9e011ab134c20293",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The parliamentary member's end-2025 operational expectation is correctly attributed, but is not a commencement rule. Article 15/1 insertion note says 1 July 2024; section 6 depends on database listing at payment, and RSVZ guidance gives 30 October 2026. These are different concepts.",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Any legally binding instrument setting or deferring operational commencement and current post-June-2026 amendment chain"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material context remains unresolved: Any legally binding instrument setting or deferring operational commencement and current post-June-2026 amendment chain",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Any legally binding instrument setting or deferring operational commencement and current post-June-2026 amendment chain"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited text supports bounded findings, but not a complete current-law verification.",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Any legally binding instrument setting or deferring operational commencement and current post-June-2026 amendment chain"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Current force not independently certified.",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Any legally binding instrument setting or deferring operational commencement and current post-June-2026 amendment chain"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Current applicability not certified; Any legally binding instrument setting or deferring operational commencement and current post-June-2026 amendment chain",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Any legally binding instrument setting or deferring operational commencement and current post-June-2026 amendment chain"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Two speakers and a projected operational date and revenue estimate.",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Corpus-wide comparison incomplete; no uniqueness attestation.",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Complete semantic comparison against current proposition corpus"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The parliamentary member's end-2025 operational expectation is correctly attributed, but is not a commencement rule. Article 15/1 insertion note says 1 July 2024; section 6 depends on database listing at payment, and RSVZ guidance gives 30 October 2026. These are different concepts.",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Any legally binding instrument setting or deferring operational commencement and current post-June-2026 amendment chain"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context for the withholding rollout, not a rule trigger.",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for cleaning.",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for maintenance.",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for logistics.",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for employment-agencies.",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for manufacturing.",
+            "reviewedScope": "Parliamentary expectation about self-employed social debt withholding",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "AUTHORITY_MISMATCH"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+        "propositionDigest": "03a4c5a976f4e5e25c8705cef0506b45ae854061ca2ac9f568bdac875f11a7da",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "rsz-withholding-faq-invoice": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+          "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "chamber-55-3697-010": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e",
+          "subcontracting-act-2024-05-15": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+          "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+          "rsvz-withholding": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+          "recovery-code-art-53": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20",
+          "vat-royal-decree-1-art-20": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-lr7c-8d29b4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+        "resultSha256": "32a4c09e5c695535c85b9a8f50f0743e767b6f5d40fbe1fa9e011ab134c20293",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The original Article 1 definition is not the current Article 1. The consolidation shows replacement effective 1 September 2013 for security services; the present statutory references to VAT decree Article 20 section 2 also include ready-mixed concrete and agricultural exclusions.",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Complete historical applicability chain and current full statutory exceptions"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material context remains unresolved: Complete historical applicability chain and current full statutory exceptions",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Complete historical applicability chain and current full statutory exceptions"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited text supports bounded findings, but not a complete current-law verification.",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Complete historical applicability chain and current full statutory exceptions"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Current force not independently certified.",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Complete historical applicability chain and current full statutory exceptions"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Current applicability not certified; Complete historical applicability chain and current full statutory exceptions",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Complete historical applicability chain and current full statutory exceptions"
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One cross-reference definition, although used by two instruments.",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Corpus-wide comparison incomplete; no uniqueness attestation.",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Complete semantic comparison against current proposition corpus"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The original Article 1 definition is not the current Article 1. The consolidation shows replacement effective 1 September 2013 for security services; the present statutory references to VAT decree Article 20 section 2 also include ready-mixed concrete and agricultural exclusions.",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Complete historical applicability chain and current full statutory exceptions"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical definition; current construction scope needs separate verified rules.",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for cleaning.",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for maintenance.",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for logistics.",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for employment-agencies.",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for manufacturing.",
+            "reviewedScope": "Original Article 1 construction-related definition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+        "propositionDigest": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "rsz-withholding-faq-invoice": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+          "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "chamber-55-3697-010": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e",
+          "subcontracting-act-2024-05-15": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+          "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+          "rsvz-withholding": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+          "recovery-code-art-53": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20",
+          "vat-royal-decree-1-art-20": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-lr7c-8d29b4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+        "resultSha256": "32a4c09e5c695535c85b9a8f50f0743e767b6f5d40fbe1fa9e011ab134c20293",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Original and consolidated Article 38 confirm the PC 124 derogation from 1 January 2008 through 31 May 2009. The transitional application is spent. The full historical PC 124 scope and corpus-wide uniqueness have not been independently resolved.",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Historical PC 124 scope instrument/version and complete semantic comparison against parallel records"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material context remains unresolved: Historical PC 124 scope instrument/version and complete semantic comparison against parallel records",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Historical PC 124 scope instrument/version and complete semantic comparison against parallel records"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited text supports bounded findings, but not a complete current-law verification.",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Historical PC 124 scope instrument/version and complete semantic comparison against parallel records"
+            ]
+          },
+          "legalForce": {
+            "value": "EXPIRED",
+            "rationale": "The express 2009 transitional interval or deadline is spent.",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "NOT_APPLICABLE",
+            "rationale": "Explicit transitional date elapsed; not a current operational obligation.",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Belgian construction contractor",
+              "jurisdiction": "BE",
+              "facts": [
+                "Assessment date 2026-12-20; historic 2009 interval elapsed"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single temporal scope derogation.",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Corpus-wide comparison incomplete; no uniqueness attestation.",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Complete semantic comparison against current proposition corpus"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Original and consolidated Article 38 confirm the PC 124 derogation from 1 January 2008 through 31 May 2009. The transitional application is spent. The full historical PC 124 scope and corpus-wide uniqueness have not been independently resolved.",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Historical PC 124 scope instrument/version and complete semantic comparison against parallel records"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical construction declaration scope only.",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for cleaning.",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for maintenance.",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for logistics.",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for employment-agencies.",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for manufacturing.",
+            "reviewedScope": "Article 38 historical declaration-of-works transitional period",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+        "propositionDigest": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "rsz-withholding-faq-invoice": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+          "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "chamber-55-3697-010": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e",
+          "subcontracting-act-2024-05-15": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+          "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+          "rsvz-withholding": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+          "recovery-code-art-53": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20",
+          "vat-royal-decree-1-art-20": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-lr7c-8d29b4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+        "resultSha256": "32a4c09e5c695535c85b9a8f50f0743e767b6f5d40fbe1fa9e011ab134c20293",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Original and consolidated Article 39 confirm written contracts dated before 1 June 2009, information before 1 August 2009, and works not completed before 1 October 2009. The deadline is spent. Historical Articles 30-31 and full semantic comparison still require review.",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Complete historical Articles 30 and 31 and comparison of parallel historical propositions"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material context remains unresolved: Complete historical Articles 30 and 31 and comparison of parallel historical propositions",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Complete historical Articles 30 and 31 and comparison of parallel historical propositions"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited text supports bounded findings, but not a complete current-law verification.",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Complete historical Articles 30 and 31 and comparison of parallel historical propositions"
+            ]
+          },
+          "legalForce": {
+            "value": "EXPIRED",
+            "rationale": "The express 2009 transitional interval or deadline is spent.",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "NOT_APPLICABLE",
+            "rationale": "Explicit transitional date elapsed; not a current operational obligation.",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Belgian construction contractor",
+              "jurisdiction": "BE",
+              "facts": [
+                "Assessment date 2026-12-20; historic 2009 interval elapsed"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Single deadline conditional on contract date and completion date.",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Corpus-wide comparison incomplete; no uniqueness attestation.",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Complete semantic comparison against current proposition corpus"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Original and consolidated Article 39 confirm written contracts dated before 1 June 2009, information before 1 August 2009, and works not completed before 1 October 2009. The deadline is spent. Historical Articles 30-31 and full semantic comparison still require review.",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Complete historical Articles 30 and 31 and comparison of parallel historical propositions"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical declaration deadline, not a current compliance requirement.",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for cleaning.",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for maintenance.",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for logistics.",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for employment-agencies.",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for manufacturing.",
+            "reviewedScope": "Article 39 historical catch-up declaration deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+        "propositionDigest": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "rsz-withholding-faq-invoice": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+          "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "chamber-55-3697-010": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e",
+          "subcontracting-act-2024-05-15": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+          "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+          "rsvz-withholding": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+          "recovery-code-art-53": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20",
+          "vat-royal-decree-1-art-20": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-lr7c-8d29b4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+        "resultSha256": "32a4c09e5c695535c85b9a8f50f0743e767b6f5d40fbe1fa9e011ab134c20293",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 203 inserts the three-year RSZ retention limit and Article 204 specifies commencement by decree no later than 1 January 2027. The actual commencement date and current applicable text have not been independently verified.",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Actual commencement instrument under Article 204 and current amended text"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material context remains unresolved: Actual commencement instrument under Article 204 and current amended text",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Actual commencement instrument under Article 204 and current amended text"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited text supports bounded findings, but not a complete current-law verification.",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Actual commencement instrument under Article 204 and current amended text"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Current force not independently certified.",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Actual commencement instrument under Article 204 and current amended text"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Current applicability not certified; Actual commencement instrument under Article 204 and current amended text",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Actual commencement instrument under Article 204 and current amended text"
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One retention limit with alternative starting events.",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Corpus-wide comparison incomplete; no uniqueness attestation.",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Complete semantic comparison against current proposition corpus"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 203 inserts the three-year RSZ retention limit and Article 204 specifies commencement by decree no later than 1 January 2027. The actual commencement date and current applicable text have not been independently verified.",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Actual commencement instrument under Article 204 and current amended text"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "RSZ processing context, not company retention.",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for cleaning.",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for maintenance.",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for logistics.",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for employment-agencies.",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for manufacturing.",
+            "reviewedScope": "RSZ declaration-of-works data retention under Article 203",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_TIMING"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb",
+        "propositionDigest": "bd73be210bcb0330c4714c56263673308c32e4da45528d3dd47f4ebcc012151e",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "rsz-withholding-faq-invoice": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+          "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "chamber-55-3697-010": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e",
+          "subcontracting-act-2024-05-15": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+          "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+          "rsvz-withholding": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+          "recovery-code-art-53": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20",
+          "vat-royal-decree-1-art-20": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-lr7c-8d29b4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+        "resultSha256": "32a4c09e5c695535c85b9a8f50f0743e767b6f5d40fbe1fa9e011ab134c20293",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The report's blanket EUR 25,000 threshold is not the operative Article 31 exemption. Original Article 31 exempted only contractors using no subcontractor and only below EUR 25,000 excluding VAT. The consolidated Article 31 instead provides EUR 30,000 without subcontractor and EUR 5,000 with exactly one, effective 1 January 2014.",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": [
+              "Full historical and current Articles 30-31, statutory exceptions and amendments after the 2026 archive"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material context remains unresolved: Full historical and current Articles 30-31, statutory exceptions and amendments after the 2026 archive",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": [
+              "Full historical and current Articles 30-31, statutory exceptions and amendments after the 2026 archive"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited text supports bounded findings, but not a complete current-law verification.",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": [
+              "Full historical and current Articles 30-31, statutory exceptions and amendments after the 2026 archive"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Current force not independently certified.",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": [
+              "Full historical and current Articles 30-31, statutory exceptions and amendments after the 2026 archive"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Current applicability not certified; Full historical and current Articles 30-31, statutory exceptions and amendments after the 2026 archive",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": [
+              "Full historical and current Articles 30-31, statutory exceptions and amendments after the 2026 archive"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Combines declaration content, actor, sector, threshold, exceptions and transition.",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Corpus-wide comparison incomplete; no uniqueness attestation.",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": [
+              "Complete semantic comparison against current proposition corpus"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The report's blanket EUR 25,000 threshold is not the operative Article 31 exemption. Original Article 31 exempted only contractors using no subcontractor and only below EUR 25,000 excluding VAT. The consolidated Article 31 instead provides EUR 30,000 without subcontractor and EUR 5,000 with exactly one, effective 1 January 2014.",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": [
+              "Full historical and current Articles 30-31, statutory exceptions and amendments after the 2026 archive"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Incorrect threshold would directly affect construction declaration workflow.",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for cleaning.",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for maintenance.",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for logistics.",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for employment-agencies.",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "Sector-specific relevance and exceptions not independently established for manufacturing.",
+            "reviewedScope": "Historical declaration-of-works report and Article 31 exemption",
+            "evidenceRefs": [
+              "e6"
+            ],
+            "missingSources": [
+              "Sector-specific actor, activity and exception analysis"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_QUANTITY"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "AUTHORITY_MISMATCH"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+  "createdAt": "2026-12-20T18:03:31Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
