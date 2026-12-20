@@ -205,6 +205,17 @@ class PolicyReload(unittest.TestCase):
 
 
 class DispatchDeduplication(unittest.TestCase):
+    def test_prepared_pool_wake_is_opt_in_for_worker_and_best_effort(self):
+        path = "/actions/workflows/legal-factory-prepared-pool.yml/dispatches"
+        with patch.dict(os.environ, {"FACTORY_PREPARED_POOL_WAKE": "false"}), patch.object(q, "api") as api:
+            q.wake_prepared_pool()
+            api.assert_not_called()
+        with patch.dict(os.environ, {"FACTORY_PREPARED_POOL_WAKE": "true"}), patch.object(q, "api") as api:
+            q.wake_prepared_pool()
+            api.assert_called_once_with("POST", path, {"ref": "main"})
+            api.side_effect = TimeoutError("unavailable")
+            q.wake_prepared_pool()  # a failed wake must not reverse the confirmed merge
+
     def test_unlisted_dispatch_receipt_suppresses_duplicate_until_expiry(self):
         clock = Mock(return_value=100)
         with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
