@@ -3,6 +3,7 @@ import hashlib
 import importlib.util
 import json
 import pathlib
+import subprocess
 import unittest
 from unittest.mock import patch
 
@@ -95,8 +96,16 @@ class PublicationTests(unittest.TestCase):
         source["title"] = "Long reviewed legislative title " * 5 + "with an apostrophe's meaning"
         source["url"] = "https://example.invalid/" + "long-path-" * 12
         entry = (m.render_registry_entry(source, index["archiveSha256"]) + "\n").encode()
-        self.assertIn(b"    title:\n", entry)
-        self.assertIn(b"    url:\n", entry)
+        # Prettier may deliberately keep an unbreakable URL on a long line.
+        # Test canonical formatting, not a particular line-breaking heuristic.
+        fixture = b"const sources = [\n" + entry + b"];\n"
+        formatted = subprocess.run(
+            [str(m.ROOT / "node_modules/.bin/prettier"), "--config",
+             str(m.ROOT / ".prettierrc"), "--parser", "typescript"],
+            input=fixture, stdout=subprocess.PIPE, check=True, timeout=30).stdout
+        self.assertEqual(formatted, fixture)
+        self.assertIn(b"with an apostrophe's meaning", entry)
+        self.assertIn(source["url"].encode(), entry)
         marker = b"  // Sources without a copy:"
         before = b"prefix\n" + marker + b"\nsuffix"
         after = before.replace(marker, entry + marker)
@@ -105,7 +114,7 @@ class PublicationTests(unittest.TestCase):
             m.verify_registry(before, after.replace(b"long-path-", b"evil-path-", 1),
                               {"act-a": source}, {"act-a": index})
         with self.assertRaisesRegex(ValueError, "UNEXPECTED_REGISTRY_INSERTION"):
-            m.verify_registry(before, after.replace(b"    url:\n", b"    url: "),
+            m.verify_registry(before, after.replace(b"    url:", b"     url:", 1),
                               {"act-a": source}, {"act-a": index})
 
     def test_index_digest_and_passage_binding(self):
