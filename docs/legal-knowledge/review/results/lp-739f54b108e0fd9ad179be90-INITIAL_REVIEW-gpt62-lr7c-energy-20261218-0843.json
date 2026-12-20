@@ -1,0 +1,713 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-739f54b108e0fd9ad179be90",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-energy-20261218-0843"
+  },
+  "baseCommit": "28450e21dab1aeb0252886b83266041d1f1cd6ba",
+  "startedAt": "2026-12-19T13:05:05Z",
+  "completedAt": "2026-12-19T13:18:42Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-05d995b0-6c8c-4c1a-85bf-cb99f9e58964",
+    "lk-5c0db9eb-6ef6-48bd-85d3-012799bd2550",
+    "lk-6699f1bd-cc2a-4a46-9015-48be24c1b750",
+    "lk-b1ba6d21-3858-4423-a87f-ff6061994dda",
+    "lk-bd494c1e-1e1e-4458-b88c-5827fbcb9bee",
+    "lk-be4fc285-33d0-483d-879f-bdf3d06389b1",
+    "lk-bf7c323d-eec8-49c5-b41d-4c62a506ff6a",
+    "lk-c2cafba2-c0b1-42ae-8f66-41ab199025fc",
+    "lk-d3d389f8-8484-45ca-9ce4-664d4dd12314",
+    "lk-e1a3e6ba-f94b-41fd-97fa-d426c0bdf121"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05d995b0-6c8c-4c1a-85bf-cb99f9e58964",
+      "inputSha256": "ebf231ba3e4e6b67525c5ddecfb760058beabfa2bc1476ec81c23485937dcaa1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Annual public disclosure and personal-data retention are independent obligations with different trigger facts and deadlines.",
+          "proposedCorrection": "Separate publication and retention in independent records without deleting history.",
+          "evidenceIds": ["e1", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current temporal and implementing evidence remains incomplete: Gazette amendment chain for Article 7.1.4; complete operative certificate validity and Article 7.1.5 eligibility context.",
+          "missingSource": "Gazette amendment chain for Article 7.1.4; complete operative certificate validity and Article 7.1.5 eligibility context.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73c4159b553688da0b29791b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-e3eaad15925407f74be605a1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-b43722a93b1a28ac88a30bc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-c3f28a66a581ec0339f014da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        }
+      ],
+      "unreadSources": [
+        "Gazette amendment chain for Article 7.1.4; complete operative certificate validity and Article 7.1.5 eligibility context.",
+        "Unexpanded material cross-references and exact applicable versions in the context bundle; full corpus semantic uniqueness not verified."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "attestation": {
+        "propositionSha256": "ebf231ba3e4e6b67525c5ddecfb760058beabfa2bc1476ec81c23485937dcaa1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment of the exact archived wording; The annual January deadline and retention period relative to expiry follow the archived wording, but they are two different legal duties; the data fields and certificate eligibility/validity context are not fully represented. Partial: the disclosure is limited to legal persons and statutory fields, while retention is limited to award-processing personal data; each needs its own predicate. Formal rejection retained. Material correction/split candidate only; LR7-D eligibility must be recomputed under current temporal, source, claim and acceptance gates."
+    },
+    {
+      "propositionId": "lk-5c0db9eb-6ef6-48bd-85d3-012799bd2550",
+      "inputSha256": "3a100c70fa0cda3776baafcc719590ebaf5fd62b204e4c0fa89ef9f9972d2c0e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The deadline must be reconciled with the separate certificate-year attribution rule in Article 7.1.13, which retains a May-to-April period in the archive; the proposition does not establish how the rules operate together.",
+          "proposedCorrection": "Bind both provisions and verify the operative transitional and attribution rules before deriving a calendar.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current temporal and implementing evidence remains incomplete: Authentic amendment and commencement evidence for Article 7.1.11(1), including the April-to-October change, and reconciliation with Article 7.1.13 and implementing procedures.",
+          "missingSource": "Authentic amendment and commencement evidence for Article 7.1.11(1), including the April-to-October change, and reconciliation with Article 7.1.13 and implementing procedures.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b9bf07febef307ac233e18d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-e21e2ce9d5e5c222a032ef91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-cbfa908e395a77df7fdf3e81",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-6fd57c7c437469d5a7faecf5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement evidence for Article 7.1.11(1), including the April-to-October change, and reconciliation with Article 7.1.13 and implementing procedures.",
+        "Unexpanded material cross-references and exact applicable versions in the context bundle; full corpus semantic uniqueness not verified."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "attestation": {
+        "propositionSha256": "3a100c70fa0cda3776baafcc719590ebaf5fd62b204e4c0fa89ef9f9972d2c0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment of the exact archived wording; The archived subsection expressly assigns the October deadline to non-network-operator prior-year registered access holders. The year attribution rule of Article 7.1.13 is a distinct unresolved timing dependency. Partial: deadline text is supported but attribution of a submission to year n is not established by that deadline alone. Formal rejection retained. Evidence/context reassessment first; no verified remediation eligibility."
+    },
+    {
+      "propositionId": "lk-6699f1bd-cc2a-4a46-9015-48be24c1b750",
+      "inputSha256": "e520b43da00a37fa21f17876616bad728adfd06bbaeeff64921bea823d9b8ee5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The base formula is correct as archived, but the limitation names only paragraphs 2/1 and 2/2; the Article 7.1.11/1 derogation and possible quota adjustment in paragraph 3 are material to an actual quota.",
+          "proposedCorrection": "Explicitly link the derogations and adjustment mechanisms; do not treat the base coefficient as the final obligation.",
+          "evidenceIds": ["e1", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current temporal and implementing evidence remains incomplete: Gazette versions and commencement for Article 7.1.11, Article 7.1.11/1 implementing conditions, any operative quota adjustment and successor version.",
+          "missingSource": "Gazette versions and commencement for Article 7.1.11, Article 7.1.11/1 implementing conditions, any operative quota adjustment and successor version.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e21e2ce9d5e5c222a032ef91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-cbfa908e395a77df7fdf3e81",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-4203c9bf685781684bb463ff",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-7642a14ea9868ffd34a363b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-be19ed68e151595c3c2366ea",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        }
+      ],
+      "unreadSources": [
+        "Gazette versions and commencement for Article 7.1.11, Article 7.1.11/1 implementing conditions, any operative quota adjustment and successor version.",
+        "Unexpanded material cross-references and exact applicable versions in the context bundle; full corpus semantic uniqueness not verified."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "attestation": {
+        "propositionSha256": "e520b43da00a37fa21f17876616bad728adfd06bbaeeff64921bea823d9b8ee5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment of the exact archived wording; The archived formula, MWh basis and 0.14 coefficient for the stated years are supported. The actual quota is qualified by consumption reductions and possible governmental adjustment; the formula is not a complete payable quota. Partial for actual calculation: reductions, potential quota adjustment and version boundaries remain open. Formal rejection retained. Evidence/context reassessment first; no verified remediation eligibility."
+    },
+    {
+      "propositionId": "lk-b1ba6d21-3858-4423-a87f-ff6061994dda",
+      "inputSha256": "2f71663f3ebcfd7c2b9096750f021218826bd39f606dd0caf3c1c9e61a5991bc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The combined claim conflates separate green electricity and cogeneration evaluation regimes with distinct ratios and follow-up duties.",
+          "proposedCorrection": "Split by regime, retaining separate threshold and proposal conditions.",
+          "evidenceIds": ["e1", "e3", "e4", "e6", "e8", "e10"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current temporal and implementing evidence remains incomplete: Authentic amendment/commencement history and any operative changes to both evaluation provisions; official implementing decisions where relevant.",
+          "missingSource": "Authentic amendment/commencement history and any operative changes to both evaluation provisions; official implementing decisions where relevant.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-883643dd6a8a7fb2e7bd4929",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-1b9bf07febef307ac233e18d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-e21e2ce9d5e5c222a032ef91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-4203c9bf685781684bb463ff",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-be19ed68e151595c3c2366ea",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-364c92f3c44f7c626007c6da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment/commencement history and any operative changes to both evaluation provisions; official implementing decisions where relevant.",
+        "Unexpanded material cross-references and exact applicable versions in the context bundle; full corpus semantic uniqueness not verified."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "attestation": {
+        "propositionSha256": "2f71663f3ebcfd7c2b9096750f021218826bd39f606dd0caf3c1c9e61a5991bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment of the exact archived wording; The thresholds, maximum evaluation frequency and publication duty are supported. Two regimes have distinct ratios, and only the green electricity regime has production subtarget evaluation; a generic trigger cannot replace either separately. Partial: each ratio has a different denominator and the green subtarget trigger requires additional follow-up; no automatic quota increase follows. Formal rejection retained. Material correction/split candidate only; LR7-D eligibility must be recomputed under current temporal, source, claim and acceptance gates."
+    },
+    {
+      "propositionId": "lk-bd494c1e-1e1e-4458-b88c-5827fbcb9bee",
+      "inputSha256": "ff1fd453365f87daa9c5333f2c09de3df6f56639337befe674df9d1cd9df5de6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The proposition does not explicitly identify Article 7.1.11/1 as a derogation from paragraph 2/1, or distinguish the separate paragraph 2/2 stationary-storage reduction.",
+          "proposedCorrection": "Bind the derogation and storage rule; preserve the distinction between the 47 percent eligible slices and other tiers.",
+          "evidenceIds": ["e1", "e2", "e3", "e9"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current temporal and implementing evidence remains incomplete: Article 1.1.3 closed-network definition and exact operative Article 7.1.11/1 procedures, Gazette amendments and commencement; current RSZ coding/registration rules.",
+          "missingSource": "Article 1.1.3 closed-network definition and exact operative Article 7.1.11/1 procedures, Gazette amendments and commencement; current RSZ coding/registration rules.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cbfa908e395a77df7fdf3e81",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-4203c9bf685781684bb463ff",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-be19ed68e151595c3c2366ea",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-7642a14ea9868ffd34a363b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        }
+      ],
+      "unreadSources": [
+        "Article 1.1.3 closed-network definition and exact operative Article 7.1.11/1 procedures, Gazette amendments and commencement; current RSZ coding/registration rules.",
+        "Unexpanded material cross-references and exact applicable versions in the context bundle; full corpus semantic uniqueness not verified."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "attestation": {
+        "propositionSha256": "ff1fd453365f87daa9c5333f2c09de3df6f56639337befe674df9d1cd9df5de6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment of the exact archived wording; The listed marginal percentages and slice boundaries match the archived paragraph. They are not percentages of the total invoice or whole consumption. The Article 7.1.11/1 derogation can displace the ordinary calculation. Partial for scenario calculations: closed-network conditions, statutory derogations and date-specific code applicability remain to be resolved. Formal rejection retained. Evidence/context reassessment first; no verified remediation eligibility."
+    },
+    {
+      "propositionId": "lk-be4fc285-33d0-483d-879f-bdf3d06389b1",
+      "inputSha256": "ef1b99ba4c08107ba404860a6022ccd8e05d4eb70d7a755ad6c1cb1c593a6184",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The permission omits Article 7.1.5(2) single-use restriction and paragraph 4 eligibility/acceptance conditions; possession of a certificate does not establish admissibility.",
+          "proposedCorrection": "Include the once-only rule and links to validity, acceptance conditions and respective obligation, preserving installation-specific restrictions.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current temporal and implementing evidence remains incomplete: Complete Gazette amendment chain and current certificate acceptance criteria under the Energiebesluit, including transitional eligibility and Article 7.1.13 attribution.",
+          "missingSource": "Complete Gazette amendment chain and current certificate acceptance criteria under the Energiebesluit, including transitional eligibility and Article 7.1.13 attribution.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d105bfb2ec6ed264d5da2a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-c3f28a66a581ec0339f014da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-706fe075820eaa65dd4b85c1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-6fd57c7c437469d5a7faecf5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        }
+      ],
+      "unreadSources": [
+        "Complete Gazette amendment chain and current certificate acceptance criteria under the Energiebesluit, including transitional eligibility and Article 7.1.13 attribution.",
+        "Unexpanded material cross-references and exact applicable versions in the context bundle; full corpus semantic uniqueness not verified."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "attestation": {
+        "propositionSha256": "ef1b99ba4c08107ba404860a6022ccd8e05d4eb70d7a755ad6c1cb1c593a6184",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment of the exact archived wording; Paragraph 1 supports use of each certificate class for the corresponding obligation. The broad permission omits the once-only rule and material eligibility limits from the same article. Partial: corresponding certificate type is necessary but not sufficient for admissible submission. Formal rejection retained. Material correction/split candidate only; LR7-D eligibility must be recomputed under current temporal, source, claim and acceptance gates."
+    },
+    {
+      "propositionId": "lk-bf7c323d-eec8-49c5-b41d-4c62a506ff6a",
+      "inputSha256": "71c7c52e393a2f293688ec790ba5b401c7ed7e426476e8faa7990c6492d1a904",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The proposition lacks the separate Article 7.1.13 certificate-year attribution rule, necessary before inferring an operational annual calendar.",
+          "proposedCorrection": "Verify both provisions, the April-to-October amendment and application rules; distinguish filing deadline from attribution.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current temporal and implementing evidence remains incomplete: Authentic Gazette amendment and commencement for Article 7.1.10(1), reconciliation of Article 7.1.13, implementing rules and successor version.",
+          "missingSource": "Authentic Gazette amendment and commencement for Article 7.1.10(1), reconciliation of Article 7.1.13, implementing rules and successor version.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3eaad15925407f74be605a1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-b43722a93b1a28ac88a30bc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-f8822928f778a2f1b90ab6be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-6fd57c7c437469d5a7faecf5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-1b9bf07febef307ac233e18d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette amendment and commencement for Article 7.1.10(1), reconciliation of Article 7.1.13, implementing rules and successor version.",
+        "Unexpanded material cross-references and exact applicable versions in the context bundle; full corpus semantic uniqueness not verified."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "attestation": {
+        "propositionSha256": "71c7c52e393a2f293688ec790ba5b401c7ed7e426476e8faa7990c6492d1a904",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment of the exact archived wording; The archived provision supports an October deadline for the specified access holder and refers to paragraph 2 or 4. Article 7.1.13 separately attributes submissions by a May-to-April period and must be reconciled. Partial: the exact deadline follows the archive but the applicable submission-year classification and final quota are not established. Formal rejection retained. Evidence/context reassessment first; no verified remediation eligibility."
+    },
+    {
+      "propositionId": "lk-c2cafba2-c0b1-42ae-8f66-41ab199025fc",
+      "inputSha256": "2deef083d5548a1ef8c18811eab4cf8304977c3a89e79366ec9bfc2a9cde98a9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record combines discretionary acceptance with separate procedural and cooperation-agreement duties.",
+          "proposedCorrection": "Separate the enabling power, applicable conditions and government obligations, without granting automatic market access.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current temporal and implementing evidence remains incomplete: Actual applicable Flemish implementing acceptance decisions, procedures and cooperation agreements, and authentic Gazette commencement/amendment chain.",
+          "missingSource": "Actual applicable Flemish implementing acceptance decisions, procedures and cooperation agreements, and authentic Gazette commencement/amendment chain.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e69c87bed115e03eaf5a9b3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-d00ed4922b22a0c7a23ed07e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-9394ff9534c4234b8c88a434",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        }
+      ],
+      "unreadSources": [
+        "Actual applicable Flemish implementing acceptance decisions, procedures and cooperation agreements, and authentic Gazette commencement/amendment chain.",
+        "Unexpanded material cross-references and exact applicable versions in the context bundle; full corpus semantic uniqueness not verified."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "attestation": {
+        "propositionSha256": "2deef083d5548a1ef8c18811eab4cf8304977c3a89e79366ec9bfc2a9cde98a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment of the exact archived wording; The enabling power, advice, market safeguards, possible reciprocity, rulemaking and cooperation agreement are supported. They do not establish that any particular external certificate is accepted. Partial: satisfaction of issuance and market safeguards plus an actual government decision is not established for any external certificate. Formal rejection retained. Material correction/split candidate only; LR7-D eligibility must be recomputed under current temporal, source, claim and acceptance gates."
+    },
+    {
+      "propositionId": "lk-d3d389f8-8484-45ca-9ce4-664d4dd12314",
+      "inputSha256": "699fd0f0cfd3bf87ee5d1b1b24ce80f522689f700d655063d7ca7a2d2c4c3a35",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The generic reference to reductions and adjustments does not explicitly bind the Article 7.1.11/1 derogation or paragraph 3/1 storage reduction. Applying the unadjusted base formula can overstate a quota.",
+          "proposedCorrection": "Bind the distinct reductions and government adjustment provisions before use; preserve the version limit.",
+          "evidenceIds": ["e2", "e3", "e5", "e6", "e7"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current temporal and implementing evidence remains incomplete: Authentic Gazette amendment chain and commencement for Article 7.1.10, operative reduction and adjustment decisions, Article 7.1.11/1 implementation and successor version.",
+          "missingSource": "Authentic Gazette amendment chain and commencement for Article 7.1.10, operative reduction and adjustment decisions, Article 7.1.11/1 implementation and successor version.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b43722a93b1a28ac88a30bc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-f8822928f778a2f1b90ab6be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-d030e7d678baa89435ee3b0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-883643dd6a8a7fb2e7bd4929",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-7642a14ea9868ffd34a363b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-1b9bf07febef307ac233e18d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette amendment chain and commencement for Article 7.1.10, operative reduction and adjustment decisions, Article 7.1.11/1 implementation and successor version.",
+        "Unexpanded material cross-references and exact applicable versions in the context bundle; full corpus semantic uniqueness not verified."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "attestation": {
+        "propositionSha256": "699fd0f0cfd3bf87ee5d1b1b24ce80f522689f700d655063d7ca7a2d2c4c3a35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment of the exact archived wording; The post-2013 base formula and 0.11 coefficient for 2026 and 2027 match the archive. They do not establish the final obligation or future legal force; the reductions and possible government adjustment must be accounted for. Partial for actual obligation: the base formula is supported but qualifying reductions and adjustments are not resolved. Formal rejection retained. Evidence/context reassessment first; no verified remediation eligibility."
+    },
+    {
+      "propositionId": "lk-e1a3e6ba-f94b-41fd-97fa-d426c0bdf121",
+      "inputSha256": "b276966849b79c8e7a16a9de0993afe3868fa166542a2b395cc054808121ac22",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The relative first deadline is supported, but the record has no bound commencement evidence for an actual reporting calendar.",
+          "proposedCorrection": "Verify the commencement provision and amendment/transitional history before deriving actual reporting dates.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current temporal and implementing evidence remains incomplete: Authentic commencement and amendment evidence for Article 7.1.14, including operative decree entry into force for the first report.",
+          "missingSource": "Authentic commencement and amendment evidence for Article 7.1.14, including operative decree entry into force for the first report.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff9a2e159d898716d8d29859",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-c4629310b02790b1635bee8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        },
+        {
+          "passageId": "p-7d14118ddba6c764bb3b670c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected in archived Factory review or shared context; no new extraction."
+        }
+      ],
+      "unreadSources": [
+        "Authentic commencement and amendment evidence for Article 7.1.14, including operative decree entry into force for the first report.",
+        "Unexpanded material cross-references and exact applicable versions in the context bundle; full corpus semantic uniqueness not verified."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "attestation": {
+        "propositionSha256": "b276966849b79c8e7a16a9de0993afe3868fa166542a2b395cc054808121ac22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment of the exact archived wording; The archived wording supports a triennial evaluation of effects and cost-effectiveness. It does not by itself establish the actual first reporting year or the current reporting cycle. Partial: recurrence is explicit, actual calendar origin is unknown. Formal rejection retained. Evidence/context reassessment first; no verified remediation eligibility."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 28450e21dab1aeb0252886b83266041d1f1cd6ba",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 28450e21dab1aeb0252886b83266041d1f1cd6ba",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.3
+    }
+  ],
+  "notes": "Independent LR7-C REASSESSMENT, not classification or final acceptance. Prior classification gate metadata was visible, so no blindness claim. Read all ten assigned records and listed review-bundle passages, and relevant shared context excerpts including the certificate attribution and special derogation provisions. Full material amendment/implementation coverage and corpus uniqueness remain unverified; contextRead=false. Public Vlaamse Codex cross-check of Articles 7.1.5, 7.1.10-7.1.14 and the CO2 pipeline decree Articles 90-91 is a research lead, not a digest-bound Gazette temporal attestation. No proposition changes, finding closure or retrieval promotion."
+}
