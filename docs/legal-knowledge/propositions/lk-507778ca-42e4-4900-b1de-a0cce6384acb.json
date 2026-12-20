@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-507778ca-42e4-4900-b1de-a0cce6384acb",
   "kind": "obligation",
   "title": "Ministerial decree of 20 May 2022 on energy-premium technical requirements, art. 2, 6° and 7° (historical, for applications before 1 July 2025): glazing rules as in 2025 including a dated photo; asbestos removal by a person with a valid simple-operations certificate under the Code on well-being at work, carried out under the OVAM code of good practice or by a contractor that is a member of the roofing asbestos charter, with the file stating the 30bis or FPS notification date for works from 1 October 2021 and the m² of asbestos roof, under-roof or facade material (including facade slates) removed, and, when roof or attic-floor insulation is combined with removing an asbestos roof or under-roof, proof of existing solar collectors or PV panels or a copy of the solar map report",
@@ -144,9 +144,10 @@
   ],
   "quantities": [],
   "limitations": [
-    "Archived Belgian Official Gazette text (original publication) of the ministerial decree of 20 May 2022 (SHA-256 bcfc65fa…); its amendments of 29 June 2022 and 15 April 2024 are not reflected. The decree is repealed by art. 6 of the ministerial decree of 26 June 2025 and, under art. 7 of that decree, only still applies to premium applications filed before 1 July 2025 (see the 2025 propositions of batch P1-106). Historical rule for older files only.",
-    "Differences found with the 2025 text: 2022 also covered facades and facade slates and required the solar-collector or PV proof (item 7, partly in passage p-efa8fc3f…); the 2025 text lists only roof and under-roof and has no item 7.",
+    "Archived Belgian Official Gazette text (original publication) of the ministerial decree of 20 May 2022 (SHA-256 bcfc65fa…); its amendments of 29 June 2022 (which does not change art. 2) and 15 April 2024 (whose art. 3 repealed art. 2, 7°, c), 7), the solar-proof item, from 3 May 2024 according to Justel) are archived; this record does not reflect the 2024 repeal, which the successors do. The decree is repealed by art. 6 of the ministerial decree of 26 June 2025 and, under art. 7 of that decree, only still applies to premium applications filed before 1 July 2025 (see the 2025 propositions of batch P1-106). Historical rule for older files only.",
+    "Differences found with the 2025 text: 2022 also covered facades and facade slates and required the solar-collector or PV proof (item 7, partly in passage p-efa8fc3f…); the 2025 text lists only roof and under-roof and has no item 7. Correction: item 7 was already repealed from 3 May 2024 by the decree of 15 April 2024, so it was no longer required for applications from that date; see successor lk-8e0e673a-e15a-46e5-b443-7ec53d79b31a.",
     "A premium file is the client's application; Flie could help the contractor keep the data its signed attestation must contain (dates, product, quantities, values, photos), but it must not file applications, decide eligibility or claim that a premium will be granted.",
+    "LR5 improvement 2026-12-15: split into lk-d9540f79-45fd-4e03-afb1-3a9fb7366135 (art. 2, 6°, glazing) and lk-8e0e673a-e15a-46e5-b443-7ec53d79b31a (art. 2, 7°, asbestos removal, with the 2024 repeal of the solar-proof item) after two blind Opus reviews (run-lr5-opus-w6-fefa-a and -b) found the record compound and stale; the original text is kept for history and must not be used.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -157,5 +158,13 @@
       "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 2, 6° (glazing) and art. 2, 7° (asbestos removal) of the ministerial decree of 20 May 2022, with the glazing part only summarised and the solar-proof item stated without its repeal of 3 May 2024; two blind Opus reviews (run-lr5-opus-w6-fefa-a and -b, 15 December 2026). Original meaning and history are kept.",
+    "successorIds": [
+      "lk-d9540f79-45fd-4e03-afb1-3a9fb7366135",
+      "lk-8e0e673a-e15a-46e5-b443-7ec53d79b31a"
+    ]
+  }
 }

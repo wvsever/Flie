@@ -1,0 +1,351 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9458bab9444f694aa8380976",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-fixA-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8df484f4cd6a8294068bbc6bfc7f2c7334e8a7a3",
+  "startedAt": "2026-12-17T00:02:25Z",
+  "completedAt": "2026-12-17T00:09:38Z",
+  "assigned": [
+    "lk-074fe988-cd5c-4047-b336-5cd8e2d577ad",
+    "lk-2883e80f-a651-4320-a35c-2b90d047ab52",
+    "lk-b26b467b-f51a-4e0f-978f-f44d2bac0208",
+    "lk-d8fcccb5-bbf6-47c4-9e2d-d7d8c8350519"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-074fe988-cd5c-4047-b336-5cd8e2d577ad",
+      "inputSha256": "2b140bb49ded38f66ad71db4d7d1934ece3904e03c337415e5d7472f6dfa706d",
+      "outputSha256": "32a31fe6ac2234c6a5ff03c36f9aacee0ac798cd93824190bd0618509dc173e9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus fa f1] The same 2015 regulation has a dedicated section IV.h 'Enlèvement du raccordement' (p-45a88d137e2c1dc772b70090) that the record omits: removal by the GRD on the owner's written request by registered letter after the GRD checks no URD still uses it, only the GRD or its mandated contractor may remove its part, and on the URD's request the disconnection and restoration costs in the property fall on the URD while removal costs fall on the owner. The record therefore states the demolition removal request without its form and gives an incomplete, partly different cost allocation (restoration costs on the owner under R.T. Gaz art. 106, § 2 versus on the URD under IV.h when the URD asks).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Cite IV.h: add the registered-letter written request by the owner, the GRD's check that no URD uses the connection, removal only by the GRD or its mandated contractor, and the IV.h cost split; note that where IV.h (restoration costs on the URD on its request) and R.T. Gaz art. 106, § 2 (on the owner) differ, the regulation says the R.T. Gaz prevails, and keep the cost outcome conditional.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived 2015 regulation: IV.h (p-45a88d13…, p-35bbc93d…) requires the owner's written request by registered letter and the GRD's check that no network user still uses the connection, reserves removal of the GRD's part to the GRD or its mandated contractor, puts removal costs on the owner and, where the URD asks for the removal, disconnection and restoration costs on the URD. Added as evidence e10-e14 with a form/execution condition and the cost split; section II (p-4dc92e21…, R.T. Gaz prevails in case of contradiction) added as e15; the restoration-cost outcome where the URD is not the owner is stated as UNKNOWN rather than resolved.",
+          "resolutionEvidence": [
+            "p-45a88d137e2c1dc772b70090",
+            "p-35bbc93d5b17bab22f5288a4",
+            "p-4dc92e217a8be2b61324c1d9",
+            "p-5f097187cb8879c0e15ce814"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus fa f2] Section II of the regulation says the URD alone is bound by and benefits from its obligations; the owner named in IV.f is reached contractually only where it is the URD (the binding R.T. Gaz art. 106 request is the owner's).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that under section II only the URD is bound by the contract term; the owner acts under R.T. Gaz art. 106.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Section II (p-eb910e8f…) says the URD is the only party bound by and benefiting from the regulation; the actor now says so and that the owner is reached through R.T. Gaz art. 106.",
+          "resolutionEvidence": ["p-eb910e8f94306d29c5629057"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus fb f1] The record joins the contractual IV.f removal request with the separate statutory art. 106 owner's right to request removal and cost rule; they are clearly labelled and closely linked, but art. 106 has a different trigger (no URD still using the connection).",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally keep art. 106 as a linked context condition only, or give it its own record if it is to be used independently.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Justified non-split: R.T. Gaz art. 106, § 1 (p-aba027f9…) is the binding rule for the same removal of a connection that IV.f and IV.h regulate contractually, and the regulation is subject to the R.T. Gaz (section II, p-4dc92e21…); keeping both in one record shows which text prevails. Recorded in the limitations.",
+          "resolutionEvidence": ["p-aba027f90bf1fa4111eebc13", "p-4dc92e217a8be2b61324c1d9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a34c5f3865d81d3f9c5fc697",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba027f90bf1fa4111eebc13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f097187cb8879c0e15ce814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2d32e84f6bf84734e08278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45a88d137e2c1dc772b70090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bbc93d5b17bab22f5288a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dc92e217a8be2b61324c1d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb910e8f94306d29c5629057",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "IV.h removal procedure and cost split, section II (R.T. Gaz prevails; only the URD bound) added; title and actor updated; restoration-cost outcome where the URD is not the owner stays UNKNOWN."
+    },
+    {
+      "propositionId": "lk-2883e80f-a651-4320-a35c-2b90d047ab52",
+      "inputSha256": "7bc9112d58254d2d4a9967ecd18eea515d2dd6e4bd5d9353c2c0201204199a51",
+      "outputSha256": "53e9897f716a8a8215c2ed7bb7087417b4ebfef4757abcf5d72c343346f9609b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus fa f1] The record joins the binding R.T. Gaz art. 57, § 2 duty (inform third parties engaged for works near the service line and impose the URD's obligations on them) with a contract-only duty in IV.e/IV.f to inform third parties of the connection installations on a change of real rights over the building or site such as a sale. The latter has a different trigger (property transfer), different addressees (acquirers, not contractors), a different and independently amendable instrument (operator conditions binding only the URD under section II) and no counterpart in the R.T. Gaz.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Keep this record for R.T. Gaz art. 57, § 2 with the IV.e/IV.f works-related information duty as its contract parallel; move the change-of-real-rights (sale) information duty into its own TECHNICAL_SPEC record citing IV.e and IV.f, addressed to the URD, linked by SPLIT_FROM.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: R.T. Gaz art. 57, § 2 (p-c7b48c9b…) covers only third parties the URD or owner engages for works near the service line; IV.e (p-5ccaeb58…) and IV.f (p-44045bdc…) add, as contract terms only, a duty to inform third parties on a change of real rights such as a property transfer. Split: lk-11f79795-1e62-4a6d-abf7-10dd1fcc5632 keeps art. 57, § 2 with the works-related contract parallel; lk-b7569466-97d7-4967-bd3e-31fdcd22b49d states the change-of-real-rights duty as TECHNICAL_SPEC, with the 2015 regulation's scope, R.T. Gaz arts. 87 and 90, § 1, section II (R.T. Gaz prevails, only the URD bound, transition clause). Both carry SPLIT_FROM; the original is lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-c7b48c9b59ea4edd87bccd7a",
+            "p-5ccaeb58e358f3b9c5117f1c",
+            "p-44045bdc49279b6316abd187",
+            "p-eb910e8f94306d29c5629057"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/authorityType",
+          "explanation": "[Opus fb f1] authorityType LEGISLATION although the record also carries contract-term conditions from the CWaPE-approved regulation; sibling records use MIXED.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set authorityType to MIXED for consistency.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Successor lk-11f79795-1e62-4a6d-abf7-10dd1fcc5632, which states contract terms beside art. 57, § 2, has authorityType MIXED; successor lk-b7569466-97d7-4967-bd3e-31fdcd22b49d (contract term only) is TECHNICAL_SPEC.",
+          "resolutionEvidence": ["p-c7b48c9b59ea4edd87bccd7a", "p-5ccaeb58e358f3b9c5117f1c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7b48c9b59ea4edd87bccd7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ccaeb58e358f3b9c5117f1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44045bdc49279b6316abd187",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-11f79795-1e62-4a6d-abf7-10dd1fcc5632",
+        "lk-b7569466-97d7-4967-bd3e-31fdcd22b49d"
+      ],
+      "notes": "Split into lk-11f79795-1e62-4a6d-abf7-10dd1fcc5632 (R.T. Gaz art. 57, § 2, MIXED) and lk-b7569466-97d7-4967-bd3e-31fdcd22b49d (IV.e/IV.f change-of-real-rights duty, TECHNICAL_SPEC); original kept as history with schemaVersion 1.2.0, lifecycle SPLIT and a split limitation. Predecessors lk-f04effd2 and lk-f7f01d06 (SPLIT) list it in successorIds."
+    },
+    {
+      "propositionId": "lk-b26b467b-f51a-4e0f-978f-f44d2bac0208",
+      "inputSha256": "189a32bbd701ac277687eef1a56a815f1d4cc1743b8e68562584b11a13e70a67",
+      "outputSha256": "b8295137c9ecea6f8197f6cbe79b5cfe1f4c182529503d435d1291443ad09df2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus fa f1] lk-d8fcccb5 (ACTIVE) states the same statutory rule: the Walloon gas decree art. 25ter, paras. 1-3 (daily flat-rate compensation for late connection, the same periods, EUR 25/50 indexed, claim within 30 calendar days, payment within 30 days, mediation within three months), only quoted from the ORES 2014 reproduction instead of the 2015 regulation for 250 m3(n)/h or more. Both records lead with art. 25ter of the decree, which the decree requires every connection regulation to reproduce, so they are a true duplicate of one statutory rule. This record is the better one to keep: it states the decree's current wording and indexed amounts as UNKNOWN, while lk-d8fcccb5 presents the 2014 reproduction and amounts as the rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "MERGE: keep lk-b26b467b as the record for art. 25ter; add lk-d8fcccb5's ORES 2014 passages as further evidence of the reproduced text and its mediation admissibility condition (written proof of a prior unsuccessful attempt with the GRD, art. 25ter, para. 3); mark lk-d8fcccb5 MERGED with lk-b26b467b as successor (MERGED_FROM).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: lk-d8fcccb5 quotes art. 25ter, §§ 1-3 and art. 25quinquies, § 2 of the Walloon gas decree as reproduced in the ORES 2014 regulation below 250 m³(n)/h (p-682bc5b0…, p-a74be6ea…, p-b610b178…, p-08355375…); each of its ten quotations occurs, apart from line breaks, in the 2015 reproduction cited here (p-2e944a9e…, p-e0b58464…, p-fa8d44db…), so both records state the same statutory rule. Kept lk-b26b467b (currency and indexed amounts UNKNOWN); carried over the ten ORES quotations as e15-e24, added the mediation admissibility condition and a MERGED_FROM edge; lk-d8fcccb5 is lifecycle MERGED with successorIds [lk-b26b467b].",
+          "resolutionEvidence": [
+            "p-682bc5b0c9a804e7902e3e51",
+            "p-a74be6ea03450246a1f0068f",
+            "p-b610b178119fc59f4aa2722f",
+            "p-2e944a9ed87b7f43c907e58d",
+            "p-e0b58464363151a10b6a2203"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus fa f2] The reproduced para. 3 makes a complaint to the regional mediation service admissible only with written proof of a prior unsuccessful attempt to obtain payment from the operator (passage p-e0b58464, lines 6-7); the record states the mediation deadline but not this condition.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the admissibility condition for the mediation complaint, quoted from p-e0b58464.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the condition from the reproduced § 3 (2015: p-e0b58464…, lines 6-7; ORES 2014: p-b610b178…): a mediation complaint is admissible only with written proof of a prior unsuccessful attempt to obtain payment from the operator.",
+          "resolutionEvidence": ["p-e0b58464363151a10b6a2203", "p-b610b178119fc59f4aa2722f"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus fb f1] ACTIVE record lk-d8fcccb5-bbf6-47c4-9e2d-d7d8c8350519 states the same statutory rule: art. 25ter of the Walloon gas decree of 19 December 2002 (daily flat-rate compensation for late connection, the 30/60 working-day and six-month periods, EUR 25/50, the 30-day claim and payment terms and the mediation referral), as reproduced in the ORES 2014 gas connection regulation. Both records state the decree's rule, not the operator conditions, so they are a true duplicate; lk-d8fcccb5 also states the amounts without the currency caveat this record has.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "MERGE: keep lk-b26b467b (decree-led, currency UNKNOWN, indexation, full-reparation cap, R.T. Gaz art. 85); add the ORES 2014 reproduction (p-682bc5b0…, p-a74be6ea…, p-b610b178…) as further evidence of the decree's wording and the admissibility condition (prior written attempt with the GRD), and mark lk-d8fcccb5 as MERGED into lk-b26b467b with a successor edge.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: lk-d8fcccb5 quotes art. 25ter, §§ 1-3 and art. 25quinquies, § 2 of the Walloon gas decree as reproduced in the ORES 2014 regulation below 250 m³(n)/h (p-682bc5b0…, p-a74be6ea…, p-b610b178…, p-08355375…); each of its ten quotations occurs, apart from line breaks, in the 2015 reproduction cited here (p-2e944a9e…, p-e0b58464…, p-fa8d44db…), so both records state the same statutory rule. Kept lk-b26b467b (currency and indexed amounts UNKNOWN); carried over the ten ORES quotations as e15-e24, added the mediation admissibility condition and a MERGED_FROM edge; lk-d8fcccb5 is lifecycle MERGED with successorIds [lk-b26b467b].",
+          "resolutionEvidence": [
+            "p-682bc5b0c9a804e7902e3e51",
+            "p-a74be6ea03450246a1f0068f",
+            "p-b610b178119fc59f4aa2722f",
+            "p-08355375c3f78cb4358ee995",
+            "p-2e944a9ed87b7f43c907e58d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e944a9ed87b7f43c907e58d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0b58464363151a10b6a2203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa8d44db2dd992aacfaf85fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69b6c227825ae11a7c2d0481",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f4535aed0dbe0fb866cf4f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8ad5994146243fbbb569fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eebd709ed0a82757b54595b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-682bc5b0c9a804e7902e3e51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a74be6ea03450246a1f0068f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b610b178119fc59f4aa2722f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08355375c3f78cb4358ee995",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Survivor of the merge: MERGED_FROM lk-d8fcccb5, ORES 2014 quotations carried over, mediation admissibility condition added, schemaVersion 1.2.0; decree's current wording and indexed amounts stay UNKNOWN."
+    },
+    {
+      "propositionId": "lk-d8fcccb5-bbf6-47c4-9e2d-d7d8c8350519",
+      "inputSha256": "f9ba919e6761fea4c38a27dd8307a505df54369f58f67eeb6df84e6b883ff819",
+      "outputSha256": "b57d7c3b65e4602bc1b4fd6ea23139a29d0607e4de08b9c3d5a74e950740d014",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-682bc5b0c9a804e7902e3e51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a74be6ea03450246a1f0068f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b610b178119fc59f4aa2722f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08355375c3f78cb4358ee995",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": ["lk-b26b467b-f51a-4e0f-978f-f44d2bac0208"],
+      "notes": "Retired as MERGED into lk-b26b467b (same art. 25ter rule; findings recorded on the survivor's item); schemaVersion 1.2.0, lifecycle and merge limitation added; content otherwise unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error; warnings only, none on the edited or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 8483 records, 2379 edges, 0 errors, 19 warnings, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w22/stage-fix/run-lr5-opus-w22-fixA-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
   "kind": "obligation",
   "title": "ASTRID Act of 8 June 1998 art. 22 (paragraphs added by Programme Act (I) 2006 art. 265): the owner of new large construction and infrastructure works (until 5 October 2018 the client, bouwheer) must install and maintain ASTRID radio coverage at its own cost when the safety commission requires it",
@@ -334,7 +334,17 @@
     "LR5 improvement 2026-12-11: the owner's action no longer includes submitting the works to the commission: art. 22 uses the passive and the royal decree of 25 July 2008 (art. 8, § 1, e17) has the permitting authority send the dossier; the decision route and the lapse without a timely decision (art. 9, e19 to e21) and the criteria of the royal decree of 15 December 2013, art. 1 (e22 to e25) are now conditions, and the limitation that the implementing decrees were not read is corrected.",
     "A prior revision was reviewed by Opus against the saved texts; the current revision is not independently approved or validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
     "External QA correction 2026-12-11 (GPT-6.2), issue #217: art. 8 § 2 condition is directly present in archived passage p-2070678e1514a4aed5aef86c and corroborated by FPS Interior's October 2023 consolidation, p. 2 (https://civieleveiligheid.be/sites/default/files/imported_files/2008-07-25kb_vi-iv_astrid_veiligheidscommissie._16-10-2023.pdf). Both Dutch and French reproductions of the original decree, NUMAC 2013000848, art. 1 § 2(3°), expressly show square metres (https://etaamb.openjustice.be/nl/koninklijk-besluit-van-15-december-2013_n2013000848 and https://etaamb.openjustice.be/fr/arrete-royal-du-15-decembre-2013_n2013000848). Art. 4 sets commencement on the first day of the third month after publication, i.e. 1 May 2014. Direct authentic Gazette retrieval failed; preserve archived e25 exactly and request authenticated source re-acquisition before factory acceptance. The 2023 official consolidation still uses bouwheer for procedural communications. This improvement is not an independent review or factory-ready approval. Boundary probes: authority inactive vs active; 150 vs 151 persons; 25 vs >25 m² with qualifying use; 2,500 vs >2,500 m²; no timely commission decision. No new proposition or executable rule.",
-    "Residual QA follow-up to PR #233 and merged PR #236: direct archived Article 4 evidence now supports the commencement condition; authentic Gazette verification remains open. No change to thresholds or procedural duties and no independent approval."
+    "Residual QA follow-up to PR #233 and merged PR #236: direct archived Article 4 evidence now supports the commencement condition; authentic Gazette verification remains open. No change to thresholds or procedural duties and no independent approval.",
+    "LR5 improvement 2026-12-15: split into lk-d472e5cd-0865-4e52-9c60-464f933204ae (owner's duty, with the criteria stated as strict thresholds and the dangerous-substance qualification of the royal decree of 11 January 1993), lk-5dd3dd5d-e394-43bc-8d68-1b5a85ba19c1 (permitting authority's dossier) and lk-b1deda27-253a-4c34-a6c2-53ce82f426a9 (commission's assessment and decision); this record is kept as the historical composite."
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the owner's conditional installation and maintenance duty (ASTRID Act art. 22), the permitting authority's dossier duty (royal decree of 25 July 2008, art. 8) and the safety commission's assessment and decision (art. 22 and royal decree art. 9), which have different actors and triggers; the GPT-6.2 final review of 14 December 2026 (lp-82faf003448614bb85573cf2) gave a SPLIT disposition. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-d472e5cd-0865-4e52-9c60-464f933204ae",
+      "lk-5dd3dd5d-e394-43bc-8d68-1b5a85ba19c1",
+      "lk-b1deda27-253a-4c34-a6c2-53ce82f426a9"
+    ]
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-6305034e-fb96-4463-b7ee-8eb6f5ce0925",
   "kind": "threshold",
   "title": "VLAREM II annex 1, classification list, rubrics 6.4 and 6.5 (version from 3 November 2026): a store of flammable liquids of 200 l to 50,000 l is class 3, except joint storage of less than 5 tonnes of gas oil, diesel, light heating oil and similar fuels at the residential function of a building used mainly as a dwelling; more than 50,000 l to 5,000,000 l is class 2 (VLAREBO A*) and more than 5,000,000 l class 1; a fuel dispensing installation for motor vehicles with at most 2 hoses is class 3 and any other class 2; liquid fuels without the GHS02 pictogram fall under rubric 6.4 instead of 17.3",
@@ -135,6 +135,7 @@
     "The classification list (annex 1 to VLAREM II, 'BIJLAGE 1. INDELINGSLIJST') is extracted as table rows separated by '|' (rubric | description | class | remarks | coordinator | environmental management system | VLAREBO); the passage index mechanically labels these rows 'Art. 5.59.1.2 §3', which is an extraction artefact and not the legal locator. Empty cells and row breaks were read from the extraction and must be checked in the authentic annex.",
     "Which flammable liquids fall under rubric 6.4 follows from the definition of 'brandbare vloeistoffen' in art. 1.1.2 (cited by many existing propositions on chapter 5.6, e.g. lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5); diesel carrying GHS02 is classified under rubric 17.3.2.1.1 instead (see the companion proposition). The sectoral conditions of chapter 5.6 and the separate annex-1 rubric source flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03 were not re-read here.",
     "Whether a classified installation of class 1 or 2 needs an environmental permit and one of class 3 a notification follows from the decree of 25 April 2014 and DABM, not from this passage; the class shown here is not by itself proof of permit status, and an existing permit may set other conditions.",
+    "LR5 improvement 2026-12-16: split into lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56 (rubric 6.4, with the residential exception, the art. 1.1.2 definition and the GHS02 routing) and lk-2b55a28b-46af-4faf-8613-1a159f6c636c (rubric 6.5); rows unchanged in the per-rubric source and the Codex copy of 13 December 2026. This record is kept as history and is no longer active.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -145,14 +146,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "2b31d78122cbf452db95b44a67d100c8e658938fc9e61c19c30ad8d8d3db6152",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: The classes of rubrics 6.4 and 6.5 match the classification list."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "The blind Opus initial reviews of package lp-532444defb52af1c39d4d0dc (sessions run-lr5-opus-w19-5324-a and run-lr5-opus-w19-5324-b, 16 December 2026) found a compound record joining two classification rubrics with different triggers (rubric 6.4 by storage capacity, rubric 6.5 by number of hoses). Original text kept.",
+    "successorIds": [
+      "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56",
+      "lk-2b55a28b-46af-4faf-8613-1a159f6c636c"
+    ]
   }
 }

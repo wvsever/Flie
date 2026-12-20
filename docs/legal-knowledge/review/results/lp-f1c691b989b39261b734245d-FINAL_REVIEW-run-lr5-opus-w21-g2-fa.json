@@ -1,0 +1,648 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f1c691b989b39261b734245d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-g2-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T21:53:50Z",
+  "completedAt": "2026-12-16T21:57:42Z",
+  "assigned": [
+    "lk-abdc208e-0c80-4400-9e0b-7ba2f8ea79d3",
+    "lk-d1226acd-0dfa-47c6-a05b-4ef74aba5ca0",
+    "lk-a6fd4c37-cd41-4003-b17d-ba7a3bf08360",
+    "lk-07b9dd7a-4908-456e-a626-19e753788037",
+    "lk-e0c401ac-6899-438f-8c1f-a7e8315d61ec",
+    "lk-75a415ed-3565-4c3f-98b9-d5b948fe8da9",
+    "lk-ff385896-bfb7-4140-8e74-ac8e9560855b",
+    "lk-50472125-f40c-4fac-849b-855fe40a869f",
+    "lk-d6519cd9-5b6b-4cf4-9b1b-0746765a2c6f",
+    "lk-67c6cd40-fa67-4f18-96ce-bde1be3473f1",
+    "lk-fe8d191a-c7a9-4b84-8dc0-a61d20e0956e",
+    "lk-795a4740-e72d-4e6d-9140-d53c55624b16",
+    "lk-35c189c4-bfe3-412e-9067-b9b62c06d464"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-abdc208e-0c80-4400-9e0b-7ba2f8ea79d3",
+      "inputSha256": "f108572a143980272862a33e0f93424ab2ea711bc3aa5202360a1843f7e8d8d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the entry into force of the Government decree of 8 September 2011 was not verified, but the archived Justel header (same source, brussels-cobat-194-2-notice-decree-2011-09-08) states 'Entrée en vigueur : 1 octobre 2011', publication 21 September 2011 with an erratum of 27 September 2011 for the annex, and shows no amending act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that the decree entered into force on 1 October 2011 per the archived Justel header (annex erratum M.B. 27 September 2011) and that the archived consolidation shows no amendment.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec2415b4a7d8b6a93bd51b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d336fe2f7faad4a977cfb256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-727d3b9a0ebc49ddabae7849",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbf7f5ceecd0dc9aff7a8ae6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e656cd7159e9f1de6127cefb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bcf474ee53daf30302e1a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a571f7a095f377980efdff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b200dcb18c0eac9bc6e38f6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004: equally authentic French text (not archived); amendments after 27 October 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f108572a143980272862a33e0f93424ab2ea711bc3aa5202360a1843f7e8d8d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Brussels construction contractor runs sites under planning permits whose notice must carry its contact details and site hours; the duty sits with the permit applicant.",
+        "blind": true
+      },
+      "notes": "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026) read for the cited article, its neighbours and the 2026 amendment notes (ORD 2026-06-18/03, BESL 2026-07-09/28, ORD 2026-10-22/01), none of which touches the cited article. Decree of 8 September 2011 read in full (arts. 1-8 and annex). Art. 194/2 first sentence, decree arts. 2-4 and title match the text; actor (applicant) is correct; the eight-day rule of decree art. 4 covers both the site opening and acts. No ACTIVE duplicate: lk-f550e5ce (decree art. 5) and the sibling split records cover different sentences."
+    },
+    {
+      "propositionId": "lk-d1226acd-0dfa-47c6-a05b-4ef74aba5ca0",
+      "inputSha256": "71bf1cf32ce6d537b433afb3245d3d3b468e1d79da71503b5fad6c9f3050850b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ec2415b4a7d8b6a93bd51b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d336fe2f7faad4a977cfb256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-727d3b9a0ebc49ddabae7849",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7847750ecea0de5632fed44c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2065c1bcfce6a88fde53529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-285c6a3bf0e9520ae1c7fbe7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004: equally authentic French text (not archived); amendments after 27 October 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "71bf1cf32ce6d537b433afb3245d3d3b468e1d79da71503b5fad6c9f3050850b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors running a Brussels permitted site are the people on site when art. 301 officers ask for the permit and file.",
+        "blind": true
+      },
+      "notes": "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026) read for the cited article, its neighbours and the 2026 amendment notes (ORD 2026-06-18/03, BESL 2026-07-09/28, ORD 2026-10-22/01), none of which touches the cited article. Art. 194/2 second sentence and art. 301 first paragraph quoted correctly; passive actor flagged as inference; timing tied to the posting period. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-a6fd4c37-cd41-4003-b17d-ba7a3bf08360",
+      "inputSha256": "57911b7912a97733c604f68ff127a6211c423e2b8874387b2a815eda4a37c210",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 12/2, first paragraph (passage p-03724212f03e227ac65f67d5, in force 1 September 2019) lets the Government allow other, in particular electronic, means for any communication for which the Code prescribes a registered letter. Whether the Government has done so for the art. 194/2 start notification was not checked; the record presents the registered letter as the only form. Art. 12/1 (counting of periods; due date moved to the next working day) is also not mentioned for the eight-day period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: art. 12/2 allows the Government to authorise electronic communication instead of a registered letter; any such implementing decree is not archived, so whether another form suffices stays unknown. Mention that art. 12/1 governs the counting of Code periods.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree of 8 September 2011 entered into force on 1 October 2011 per its archived Justel header and shows no amendment; the record says this was not verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the 1 October 2011 entry into force of the decree from the archived header.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec2415b4a7d8b6a93bd51b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d336fe2f7faad4a977cfb256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-727d3b9a0ebc49ddabae7849",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b200dcb18c0eac9bc6e38f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b5c353ecfd2ed65b4c763b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06a121faa000612c78a0f5c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004: equally authentic French text (not archived); amendments after 27 October 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "57911b7912a97733c604f68ff127a6211c423e2b8874387b2a815eda4a37c210",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The registered start notification eight days before works start bears on the start date a Brussels construction company can plan for a permitted site.",
+        "blind": true
+      },
+      "notes": "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026) read for the cited article, its neighbours and the 2026 amendment notes (ORD 2026-06-18/03, BESL 2026-07-09/28, ORD 2026-10-22/01), none of which touches the cited article. Art. 194/2 third sentence and decree art. 6 quoted and rendered correctly; actor is the permit holder; the eight-day period runs before the works start. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-07b9dd7a-4908-456e-a626-19e753788037",
+      "inputSha256": "be474185399056602df13ca374aeb65b6bb6d157ee19f1f045a9b077aa93b392",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59cd865bcd108f44ec8632ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30de0b0bf12fef96722a3583",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004: equally authentic French text (not archived); amendments after 27 October 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "be474185399056602df13ca374aeb65b6bb6d157ee19f1f045a9b077aa93b392",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire service conditions imposed in Brussels permits bind the works that construction companies carry out, although the duty is the authorities'.",
+        "blind": true
+      },
+      "notes": "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026) read for the cited article, its neighbours and the 2026 amendment notes (ORD 2026-06-18/03, BESL 2026-07-09/28, ORD 2026-10-22/01), none of which touches the cited article. Art. 193 first paragraph quoted correctly; actor (permitting authorities) and heritage exception correct; the art. 177 and 197/21 cross-references in the limitations were checked against the archived text. Art. 330 § 3 applies art. 193 (first paragraph included) to simplified regularisation permits, so no further exception. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-e0c401ac-6899-438f-8c1f-a7e8315d61ec",
+      "inputSha256": "dba193c731ec72628985e018153d16fd62a32115586aa6a4a2bab023ebc4c7a0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record lists only the Government's exemption, but art. 330 § 3, second paragraph (passage p-f088ab7783b911cb33ae949e, as replaced by ORD 2017-11-30/19, art. 230, in force 1 September 2019) applies art. 193 to applications for a simplified regularisation permit (acts and works carried out without a permit before 1 January 2000) 'met uitzondering van de vereiste om vóór elke bezetting over te gaan tot een controlebezoek'. For those permits the control visit before use does not apply. The exceptions list therefore misses a statutory exception in the same Code and overstates the rule's scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing art. 330 § 3, second paragraph: for a simplified regularisation permit under art. 330 § 3 (works carried out before 1 January 2000 without a required permit), the requirement of a control visit before any occupation does not apply; cite the passage p-f088ab7783b911cb33ae949e with an exact quote.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59cd865bcd108f44ec8632ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30de0b0bf12fef96722a3583",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004: equally authentic French text (not archived); amendments after 27 October 2026 (not archived)",
+        "Brussels Government decree exempting acts and works from the fire service control visit (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "dba193c731ec72628985e018153d16fd62a32115586aa6a4a2bab023ebc4c7a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Completed Brussels permitted works handed over by construction companies are subject to the fire service control visit before use.",
+        "blind": true
+      },
+      "notes": "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026) read for the cited article, its neighbours and the 2026 amendment notes (ORD 2026-06-18/03, BESL 2026-07-09/28, ORD 2026-10-22/01), none of which touches the cited article. Art. 193 second paragraph quoted correctly. The Government exemption decree for control visits is not archived (correctly kept unknown)."
+    },
+    {
+      "propositionId": "lk-75a415ed-3565-4c3f-98b9-d5b948fe8da9",
+      "inputSha256": "8ddc4c0cd2136e242fb714cc40f6b6405a2fda7aa1388cfcea71e62e547f430d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06397fea360307b5c3bd6279",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e03ba67e31b69b41b1189bc5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004: equally authentic French text (not archived); amendments after 27 October 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8ddc4c0cd2136e242fb714cc40f6b6405a2fda7aa1388cfcea71e62e547f430d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company must not treat a Brussels urban planning certificate as a permit to start works.",
+        "blind": true
+      },
+      "notes": "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026) read for the cited article, its neighbours and the 2026 amendment notes (ORD 2026-06-18/03, BESL 2026-07-09/28, ORD 2026-10-22/01), none of which touches the cited article. Art. 198 quoted correctly; arts. 199 to 205 read for context (procedure and effects in arts. 200-203 are not needed for this definition). No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-ff385896-bfb7-4140-8e74-ac8e9560855b",
+      "inputSha256": "d6f83ca9d85d16981b662fc6fca7eae4eba0b46e22eed2b764324f08dab6232e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ac4efe40d47e88d026e4c19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b431338dee4f067749534853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b0a1409dc6339dd6fad51e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004: equally authentic French text (not archived); amendments after 27 October 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d6f83ca9d85d16981b662fc6fca7eae4eba0b46e22eed2b764324f08dab6232e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption affects the permit procedure, and so the start date, of Brussels construction projects preceded by a certificate.",
+        "blind": true
+      },
+      "notes": "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026) read for the cited article, its neighbours and the 2026 amendment notes (ORD 2026-06-18/03, BESL 2026-07-09/28, ORD 2026-10-22/01), none of which touches the cited article. Art. 205 § 1 quoted correctly; condition (no new reasons) and the consultation committee counter-rule are correct. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-50472125-f40c-4fac-849b-855fe40a869f",
+      "inputSha256": "157c1ec72e8c71dcd3df2ac381d6f7b3d9a3c3edfeb130a776f445d0c8d34440",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The condition renders the art. 204 period as 'two years from the issue of the certificate'; for a mixed project art. 204 § 2 suspends that period until a final environmental certificate is obtained. The dependency record states this, but the condition here reads as an absolute two years.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add 'suspended for a mixed project until the final environmental certificate (art. 204 § 2)' to the condition, or refer to the dependency for the full period rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ac4efe40d47e88d026e4c19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b431338dee4f067749534853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b0a1409dc6339dd6fad51e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb946b9f231c98e6a3bf011",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d6519cd9-5b6b-4cf4-9b1b-0746765a2c6f": "9a7f21d4ea19469aea347d14e6801a0aa7f2519c0f78d6615e9027acdda8a785"
+      },
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004: equally authentic French text (not archived); amendments after 27 October 2026 (not archived)",
+        "Brussels Planning Code annexes A and B (not re-read)"
+      ],
+      "attestation": {
+        "propositionSha256": "157c1ec72e8c71dcd3df2ac381d6f7b3d9a3c3edfeb130a776f445d0c8d34440",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The impact-assessment exemption affects the permit procedure, and so the start date, of larger Brussels construction projects preceded by a certificate.",
+        "blind": true
+      },
+      "notes": "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026) read for the cited article, its neighbours and the 2026 amendment notes (ORD 2026-06-18/03, BESL 2026-07-09/28, ORD 2026-10-22/01), none of which touches the cited article. Art. 205 § 2 quoted correctly; the annex A/B counter-rule is stated as written. DEPENDS_ON lk-d6519cd9 bound at the bundle digest (recomputed with the review module). No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-d6519cd9-5b6b-4cf4-9b1b-0746765a2c6f",
+      "inputSha256": "9a7f21d4ea19469aea347d14e6801a0aa7f2519c0f78d6615e9027acdda8a785",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6fb946b9f231c98e6a3bf011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ac4efe40d47e88d026e4c19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b431338dee4f067749534853",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004: equally authentic French text (not archived); amendments after 27 October 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9a7f21d4ea19469aea347d14e6801a0aa7f2519c0f78d6615e9027acdda8a785",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The lapse of a Brussels urban planning certificate determines whether a construction project can still rely on it.",
+        "blind": true
+      },
+      "notes": "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026) read for the cited article, its neighbours and the 2026 amendment notes (ORD 2026-06-18/03, BESL 2026-07-09/28, ORD 2026-10-22/01), none of which touches the cited article. Art. 204 §§ 1 and 2 quoted correctly; the lapse, suspension and nullity for mixed projects are one validity rule of the certificate and are acceptably kept together. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-67c6cd40-fa67-4f18-96ce-bde1be3473f1",
+      "inputSha256": "0a9be76515c55148117a4435be0f4f0c3ee379ad2b7b4e1f3902405f16c49dd4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-06b38a4961eb1cb911c05dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7dea855dfa7d0dd96464403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fed7978f31fe427d9f5456b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5918e3c8f40623e8bc7a8c60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5bb04c112b26d30bf3c83ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e6f16d554f91c9b86144ce8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004: equally authentic French text (not archived); amendments after 27 October 2026 (not archived)",
+        "Government list of limited-duration acts and works under art. 102 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0a9be76515c55148117a4435be0f4f0c3ee379ad2b7b4e1f3902405f16c49dd4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Restoration duties after unpermitted works or an expired limited-duration permit concern Brussels construction sites.",
+        "blind": true
+      },
+      "notes": "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026) read for the cited article, its neighbours and the 2026 amendment notes (ORD 2026-06-18/03, BESL 2026-07-09/28, ORD 2026-10-22/01), none of which touches the cited article. Art. 305 § 1 first paragraph and art. 102 quoted correctly; scope limited to art. 102 permits and unpermitted works; the undefined 'responsible person' is kept open. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-fe8d191a-c7a9-4b84-8dc0-a61d20e0956e",
+      "inputSha256": "42d7049e976b225f6fb4ac066576e8652929b5f2412c7b01275b9dca8e7779b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-06b38a4961eb1cb911c05dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7dea855dfa7d0dd96464403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fed7978f31fe427d9f5456b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004: equally authentic French text (not archived); amendments after 27 October 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "42d7049e976b225f6fb4ac066576e8652929b5f2412c7b01275b9dca8e7779b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conformity works ordered against a permit holder whose works deviate from the permit concern Brussels construction sites.",
+        "blind": true
+      },
+      "notes": "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026) read for the cited article, its neighbours and the 2026 amendment notes (ORD 2026-06-18/03, BESL 2026-07-09/28, ORD 2026-10-22/01), none of which touches the cited article. Art. 305 § 1 second paragraph quoted correctly; actor is the permit holder. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-795a4740-e72d-4e6d-9140-d53c55624b16",
+      "inputSha256": "4c779369fd53e548f437c50a04903480a21817c4dc6d8ca0f31b934c0b81450c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The record joins the authority's power of ex officio execution (and sale of materials) with the offender's duty to repay the costs and the writ procedure. These are one consequence chain of art. 305 § 2 and the non-split is defensible, but the record does not state why it is not split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a limitation explaining the justified non-split (cost recovery is the direct consequence of the ex officio execution in the same paragraph).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06b38a4961eb1cb911c05dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7dea855dfa7d0dd96464403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fed7978f31fe427d9f5456b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b24d106a67b034a1497a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f574acc2775ecf08c3faaf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-554408c1a9d0ec0764ac821e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-67c6cd40-fa67-4f18-96ce-bde1be3473f1": "0a9be76515c55148117a4435be0f4f0c3ee379ad2b7b4e1f3902405f16c49dd4",
+        "lk-fe8d191a-c7a9-4b84-8dc0-a61d20e0956e": "42d7049e976b225f6fb4ac066576e8652929b5f2412c7b01275b9dca8e7779b7"
+      },
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004: equally authentic French text (not archived); amendments after 27 October 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4c779369fd53e548f437c50a04903480a21817c4dc6d8ca0f31b934c0b81450c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Ex officio execution and cost recovery are the consequence for a defaulting party, which may be a Brussels construction client or permit holder.",
+        "blind": true
+      },
+      "notes": "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026) read for the cited article, its neighbours and the 2026 amendment notes (ORD 2026-06-18/03, BESL 2026-07-09/28, ORD 2026-10-22/01), none of which touches the cited article. Art. 305 § 2 and art. 313/5 § 1, 2° quoted correctly. DEPENDS_ON lk-67c6cd40 and lk-fe8d191a bound at the bundle digests (recomputed with the review module). No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-35c189c4-bfe3-412e-9067-b9b62c06d464",
+      "inputSha256": "0ede9d14d2494978602bea8cfbb26a1911e97c080cfefb764e8f3a82509cb1c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59cd865bcd108f44ec8632ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004: equally authentic French text (not archived); amendments after 27 October 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0ede9d14d2494978602bea8cfbb26a1911e97c080cfefb764e8f3a82509cb1c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A works schedule attached to a Brussels permit binds the order and timing of the works the contractor executes.",
+        "blind": true
+      },
+      "notes": "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026) read for the cited article, its neighbours and the 2026 amendment notes (ORD 2026-06-18/03, BESL 2026-07-09/28, ORD 2026-10-22/01), none of which touches the cited article. Art. 192 first to third paragraphs quoted correctly; schedule optional, guarantees and revision are the mechanism of the same schedule rule (justified non-split); the fourth paragraph is in lk-bcea4619. No ACTIVE duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

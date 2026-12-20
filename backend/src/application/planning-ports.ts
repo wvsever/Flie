@@ -15,7 +15,15 @@ export interface Absence extends TimeRange {
    * working-time ledger counts it as rest granted. Changes no payroll kind.
    */
   readonly catchUpRest: boolean;
+  /**
+   * 'economic-unemployment': a day of "no work, economic reasons" (BC42 Part B, ADR 0064); set by
+   * a supervisor for the workers of their sites or by an administrator. 'other' for anything else.
+   */
+  readonly kind: AbsenceKind;
 }
+
+export const ABSENCE_KINDS = ['other', 'economic-unemployment'] as const;
+export type AbsenceKind = (typeof ABSENCE_KINDS)[number];
 
 export interface ScheduleRevision {
   readonly number: number;

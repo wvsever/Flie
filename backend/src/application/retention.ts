@@ -358,7 +358,8 @@ export async function sweepOldRecords(
       (plans?.revisions ?? 0) +
       (plans?.absenceRequests ?? 0) +
       (plans?.crewMessages ?? 0) +
-      (plans?.siteDiaryEntries ?? 0) >
+      (plans?.siteDiaryEntries ?? 0) +
+      (plans?.economicNotices ?? 0) >
       0 ||
     (workOrders?.workOrders ?? 0) > 0 ||
     (workOrders?.materials ?? 0) > 0 ||

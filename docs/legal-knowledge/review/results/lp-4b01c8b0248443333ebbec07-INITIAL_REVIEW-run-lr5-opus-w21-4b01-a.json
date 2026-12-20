@@ -1,0 +1,521 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4b01c8b0248443333ebbec07",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-4b01-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T20:46:40Z",
+  "completedAt": "2026-12-16T20:49:33Z",
+  "assigned": [
+    "lk-0184ac18-5f28-4a62-ba29-c091c6ba3957",
+    "lk-13e180eb-6e26-4309-a46a-b70024a7049e",
+    "lk-22eb521c-3aed-40cf-ba36-641d8dc01eea",
+    "lk-2a87b1a9-dcc4-4628-807a-84245eb11c35",
+    "lk-ae7bda90-71ef-4cf4-aadd-7320459958d5",
+    "lk-afe43b6f-01e9-4c94-866f-5a2b578bd34b",
+    "lk-ba18c6a4-7756-431e-a216-e2fc795e10c7",
+    "lk-dfb25206-479b-457b-a919-033f2ac779a9",
+    "lk-eb38a7bb-5d31-48ee-99b3-8de4dd9a837f",
+    "lk-feb5532c-6424-4219-b0a2-1fd10ea8a4d1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0184ac18-5f28-4a62-ba29-c091c6ba3957",
+      "inputSha256": "c2c4d4f89c3ef83da22a1df3b0c5f3ac38635c9309f15192379d9908e1f3206b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles at least five independently amendable rules with different actors and triggers: GRD ownership up to and including the meter (IV.a), the GRD/mandated-contractor monopoly on maintenance and placing, modifying, moving or removing its part (IV.b), the GRD monopoly on interventions and manoeuvres (IV.d and R.T. Gaz art. 55, par. 1), the URD's right to operate the valve downstream of the meter (IV.d last paragraph, R.T. Gaz art. 55, par. 3), the URD/landowner duty to keep the works usable and not damage them (IV.b) and the charging of manoeuvres to the URD (IV.d). The latter two are not conditions of the prohibition but separate obligations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into separate records: (a) R.T. Gaz art. 55, par. 1 and 3 (only the GRD intervenes on or operates the connection; URD valve exception; contract may derogate), with the CWaPE regulation IV.d as operator conditions; (b) ownership (IV.a, R.T. Gaz arts. 54, par. 2 and 137, par. 2); (c) works on the GRD-owned part only by the GRD or its mandated contractor (IV.b); (d) the URD/landowner duty not to damage or obstruct the connection (IV.b); (e) cost of manoeuvres at the URD's request (IV.d, R.T. Gaz art. 55, par. 2).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The action and title are drawn from the CWaPE-approved connection regulation of the GRDs (e1-e3), which by its own section II governs the relations between GRD and URD, is 'intégralement soumis au R.T. Gaz' and yields to it in case of contradiction; its binding force depends on the Walloon gas decree of 19 December 2002, which is not archived. The binding Government decree (R.T. Gaz of 12 July 2007, Wallex text in force from 21/08/2007) appears only as a 'condition' and an 'exception'. The binding text must lead; the regulation's legal force must stay UNKNOWN beyond what R.T. Gaz itself says.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e10", "e13", "e14"],
+          "proposedCorrection": "Lead the prohibition with R.T. Gaz art. 55, par. 1 (and par. 3 for the URD valve exception and contractual derogation); cite the CWaPE regulation as approved operator conditions between GRD and URD whose force under the gas decree of 19 December 2002 was not verified (source not archived).",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor 'anyone other than the network operator ..., including the grid user and contractors working on the site' overgeneralises the CWaPE regulation: its section II says the URD is the only party bound by and entitled to the obligations and rights of the regulation. A third-party contractor is reached only through R.T. Gaz art. 55, par. 1 (general wording) and art. 57, par. 2 (the URD or owner must inform contractors working near the connection and impose its own obligations on them), which the record does not cite.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e10"],
+          "proposedCorrection": "Limit the actor of the regulation-based rules to the URD (and the owner where the text names it); for contractors rely on R.T. Gaz art. 55, par. 1 and cite art. 57 (prior consultation with the GRD and information of contractors for works near the connection) as context or a separate record.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "R.T. Gaz art. 55, par. 4 (after an incident, emergency or safety-device action only the GRD may restore the supply) is in the same article and not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add art. 55, par. 4 as context in the manoeuvres record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b68bffc063dd15afea1d45d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2afc87f1e8032e8b89f5f487",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30c3cd3de582fa029e81e9ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5acc87c3e9270ea1aad17669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37703ac9ca0e77655c627255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-595e416f9183a80a7919511e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e846265266ea120f5f6d2e20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the organisation of the regional gas market (not archived): legal basis and force of CWaPE-approved connection regulations",
+        "ORES (4 September 2025) and RESA (25 November 2021) approved connection contracts for 250 m3(n)/h or more (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c2c4d4f89c3ef83da22a1df3b0c5f3ac38635c9309f15192379d9908e1f3206b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies working near or on large Walloon gas connections must not intervene on the GRD-owned connection; the rule reaches them through R.T. Gaz and the URD's obligations.",
+        "blind": true
+      },
+      "notes": "Verified against the CWaPE regulation PDF (sections II, IV.a-IV.d) and the Wallex R.T. Gaz text (arts. 54-57, 137). Quotes are accurate; the record is compound, the non-binding regulation leads and the actor is broader than the regulation's addressees."
+    },
+    {
+      "propositionId": "lk-13e180eb-6e26-4309-a46a-b70024a7049e",
+      "inputSha256": "956032b1e4675f92faf585ca64b4a25fccfca355ac5a0b8ef2acda6ddd9e5f09",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'1 October 2019 for the rest of the ordinance' is slightly too broad: the Justel note under art. 95 of the archived ordinance (brussels-public-road-works-ordinance-2018) records that arts. 84, 85, 86, 91, 2° and 95 entered into force on 25 March 2019 under art. 13 of the Government decree of 14 February 2019 (merchant compensation).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation that arts. 84-86, 91, 2° and 95 of the ordinance were already in force from 25 March 2019 under the decree of 14 February 2019, art. 13."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the art. 95 Justel note was 'read the same day by the sources step and not archived', while limitation 2 and the archived ordinance text (brussels-public-road-works-ordinance-2018) contain that note. Internal inconsistency.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State that the art. 95 note is in the archived Justel ordinance text and still reads 'op een later te bepalen datum'.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "956032b1e4675f92faf585ca64b4a25fccfca355ac5a0b8ef2acda6ddd9e5f09",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines which parts of the Brussels road-works ordinance bind contractors and clients carrying out sites on the public road.",
+        "blind": true
+      },
+      "notes": "Art. 49, par. 1 checked in the Gazette (both columns) and the Justel French decree; the deferred items and the FR/NL book numbering remark are accurate; Justel lists show no commencement decree for the deferred items."
+    },
+    {
+      "propositionId": "lk-22eb521c-3aed-40cf-ba36-641d8dc01eea",
+      "inputSha256": "4c42814229e82773c9c2e57e8e2247f70381698f2b06a774869a155a7894c3d8",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 3, second paragraph, of the same decree lets the administrators, in the site execution authorisation, grant derogations from the decree's requirements where road or site characteristics leave too little space for all user types, giving priority in the order active users, public transport, emergency and household-waste vehicles, other motor vehicles (Justel text of brussels-road-works-implementing-decree-2019-04-04, art. 3; Gazette passage p-beb6e2c8a3e25ba1809cd722). For a site under authorisation the corridor or diversion requirement of art. 38, par. 1 can thus be derogated from in the permit; the record states it without this exception.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception: in a site execution authorisation the administrator may derogate from art. 38 under art. 3 when space is lacking, giving priority first to active users; sites exempt from authorisation (art. 10) have no such route.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Annex 4, title III is said to be unreadable, but an OCR transcription of annexes 1 to 6 is archived (source brussels-roadworks-decree-2019-annexes-ocr) and was not used.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Read annex 4, title III in brussels-roadworks-decree-2019-annexes-ocr (not proofread) and record the corridor requirements as context or a linked record.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ba0fad098a0c94bdefe2224",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4c42814229e82773c9c2e57e8e2247f70381698f2b06a774869a155a7894c3d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out sites on the Brussels public road that interrupt pedestrian or cycle routes.",
+        "blind": true
+      },
+      "notes": "Wording of art. 38, par. 1 matches the Gazette and Justel; the art. 3 derogation in the same decree is missing."
+    },
+    {
+      "propositionId": "lk-2a87b1a9-dcc4-4628-807a-84245eb11c35",
+      "inputSha256": "8d02c34c160c5e622a010bde5f779da3092f222dcbb7bb256bb125de532ae5b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Ordinance art. 30, second paragraph (archived Dutch text) adds to the application file of cable, pipe and conduit managers evidence that the art. 11, par. 3 infrastructure-access procedure was followed.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add as a limitation or condition: for network managers the ordinance itself requires proof of the art. 11, par. 3 procedure in the file."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-652246d115230c01f58d55da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a120525edae776bfdc9b2b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8d02c34c160c5e622a010bde5f779da3092f222dcbb7bb256bb125de532ae5b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Impetrants (clients or contractors) applying for a Brussels site execution permit.",
+        "blind": true
+      },
+      "notes": "All seven items of par. 1 and five items of par. 2 match the Gazette and Justel text, including the taxi directorate or transport company opinion."
+    },
+    {
+      "propositionId": "lk-ae7bda90-71ef-4cf4-aadd-7320459958d5",
+      "inputSha256": "07e1412940c32111ae2eb985cdd53db3df8b2ca0ed082c3ec46bc884add36802",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 3, second paragraph, of the same decree lets the administrators, in the site execution authorisation, grant derogations from the decree's requirements where road or site characteristics leave too little space for all user types, giving priority in the order active users, public transport, emergency and household-waste vehicles, other motor vehicles (Justel text of brussels-road-works-implementing-decree-2019-04-04, art. 3; Gazette passage p-beb6e2c8a3e25ba1809cd722). The administrator can therefore, in the permit, derogate from the art. 36 prohibition, with public transport second in priority; the record presents the opinion procedure as the only exception.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 3 derogation as an exception for authorised sites, citing art. 3, and note that sites without authorisation have only the opinion procedure.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-681c50a4a9f7b687ecc81a1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-558dac9ec1ffc68b3dac5726",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "07e1412940c32111ae2eb985cdd53db3df8b2ca0ed082c3ec46bc884add36802",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and clients carrying out sites on the Brussels public road near public transport or waste-collection routes.",
+        "blind": true
+      },
+      "notes": "Text of art. 36 verified in Justel and Gazette (both columns); the ten-working-day lapse is correctly limited to the opinion requirement."
+    },
+    {
+      "propositionId": "lk-afe43b6f-01e9-4c94-866f-5a2b578bd34b",
+      "inputSha256": "85843b97974fef2d11f52f88b170a6d462b634b22e473abc3a3620cbf595e04d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Annexes 3-5 are called unreadable, but an OCR transcription is archived as brussels-roadworks-decree-2019-annexes-ocr.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Refer to brussels-roadworks-decree-2019-annexes-ocr (not proofread) for the annex requirements.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-29de35a79bb893bb79193cb3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "85843b97974fef2d11f52f88b170a6d462b634b22e473abc3a3620cbf595e04d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Impetrants executing sites on the Brussels public road.",
+        "blind": true
+      },
+      "notes": "Art. 25 wording matches; general duty correctly stated."
+    },
+    {
+      "propositionId": "lk-ba18c6a4-7756-431e-a216-e2fc795e10c7",
+      "inputSha256": "fbc86e79897a77866dab2746a6c0fd8320817c7cc062ada50adf7081836d4a78",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Annexes 3 and 4 are called unreadable, but an OCR transcription is archived as brussels-roadworks-decree-2019-annexes-ocr.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Refer to brussels-roadworks-decree-2019-annexes-ocr (not proofread) for the annex 3 and 4 obligations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3604488a2211f9f6d1f152ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d773254bb67ab25b2378959",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-beb6e2c8a3e25ba1809cd722",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fbc86e79897a77866dab2746a6c0fd8320817c7cc062ada50adf7081836d4a78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Permits issued to impetrants for Brussels road sites impose these obligations on them.",
+        "blind": true
+      },
+      "notes": "Art. 22 items 1-6 and the art. 3 reservation verified in Justel and Gazette."
+    },
+    {
+      "propositionId": "lk-dfb25206-479b-457b-a919-033f2ac779a9",
+      "inputSha256": "de53bcfb6d6000745f8f0c985149968c2931f34e49a2003a751267b8498eba82",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b40b529d52c61423ea5cf4d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00dbddcfad715157446d01e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b59cc1fb7c862513a3d485c3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "de53bcfb6d6000745f8f0c985149968c2931f34e49a2003a751267b8498eba82",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Procedural deadlines of authorities relevant to impetrants who request conciliation over a road-works permit.",
+        "blind": true
+      },
+      "notes": "Art. 43 periods (7, 20, 5 working days) verified; conciliation (ordinance Book V, art. 73) is in force, unlike the appeals book."
+    },
+    {
+      "propositionId": "lk-eb38a7bb-5d31-48ee-99b3-8de4dd9a837f",
+      "inputSha256": "9acf4059be05aa25f5c5fa93d19327d6da0576b529b4c3803d871a0b55af5834",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-411b7fe409af21d55216db6b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9acf4059be05aa25f5c5fa93d19327d6da0576b529b4c3803d871a0b55af5834",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Impetrants filing a site-execution declaration in Brussels.",
+        "blind": true
+      },
+      "notes": "Art. 23, par. 2 verified; the text names only the taxi directorate for both taxi ranks and stops, as the record notes."
+    },
+    {
+      "propositionId": "lk-feb5532c-6424-4219-b0a2-1fd10ea8a4d1",
+      "inputSha256": "1575619d670b1f66f929b6c48c16ae88e6b3e103f9333fff311ad2d8f1feac26",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 10, par. 2 is a separate exemption with different beneficiaries (Brussels Mobility road department, equivalent municipal and STIB services, counting elements) and different conditions (outside peak hours, lanes kept, traffic not interrupted); it is not an exception to the nine cumulative conditions of par. 1 but an independently amendable rule, and after the merge of lk-a9dccba6 it has no record of its own.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14", "e19", "e20", "e21", "e22", "e24", "e25"],
+          "proposedCorrection": "Move par. 2 to its own record (with its open question on the counting-elements item and on private contractors acting for those services) and keep this record to art. 10, par. 1.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-baf1bb067ede9ae91a286b66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85751883cfbf07f6cb100a2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60be872c9e76563170ff6942",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3a85acc87b83899076c7ec9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1575619d670b1f66f929b6c48c16ae88e6b3e103f9333fff311ad2d8f1feac26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and clients planning small sites on the Brussels public road.",
+        "blind": true
+      },
+      "notes": "The nine conditions of par. 1, the art. 38 cross-reference (par. 1, first paragraph, and par. 2) and the working-day definition are correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

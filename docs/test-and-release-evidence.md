@@ -19,9 +19,15 @@
 | [EV-e98d312a-70d7-4041-b144-86db7efcf012](test-and-release-evidence-details.md#ev-e98d312a-70d7-4041-b144-86db7efcf012) | Working with another company's crew |
 | [EV-e28486dc-ee38-47f8-a479-e5399065b5a4](test-and-release-evidence-details.md#ev-e28486dc-ee38-47f8-a479-e5399065b5a4) | Belgian crews working abroad |
 | [EV-922f6cb7-1b8d-4169-a303-07955bbf5f13](test-and-release-evidence-details.md#ev-922f6cb7-1b8d-4169-a303-07955bbf5f13) | Prior notice and safety coordination |
+| [EV-377ea40a-f1b0-427b-94b6-542d278b83c4](test-and-release-evidence-details.md#ev-377ea40a-f1b0-427b-94b6-542d278b83c4) | Ground works and utility plans |
 | [EV-195b5a6c-691a-4727-9054-635d1ec264db](test-and-release-evidence-details.md#ev-195b5a6c-691a-4727-9054-635d1ec264db) | Open ADRs accepted by the agent |
 | [EV-9e4825ea-c177-467e-a9a0-e2dd715c9347](test-and-release-evidence-details.md#ev-9e4825ea-c177-467e-a9a0-e2dd715c9347) | Fable review of the older legal wording |
 | [EV-45f9f156-15b4-400f-87aa-cd176fd8d870](test-and-release-evidence-details.md#ev-45f9f156-15b4-400f-87aa-cd176fd8d870) | Joint committee per staff group (BC29, first slice) |
+| [EV-20e5db37-fd53-4b7e-8c1e-9d35c3e09ae8](test-and-release-evidence-details.md#ev-20e5db37-fd53-4b7e-8c1e-9d35c3e09ae8) | Working hours from the work rules in planning (BC41, first slice) |
 | [EV-9dc75697-383f-44ae-a119-06dc4d8de17a](test-and-release-evidence-details.md#ev-9dc75697-383f-44ae-a119-06dc4d8de17a) | Permit reminders by e-mail |
 | [EV-5435765f-5c05-426d-a68e-f9958474f0f4](test-and-release-evidence-details.md#ev-5435765f-5c05-426d-a68e-f9958474f0f4) | Fable review of the rule check |
 | [EV-0c788ed0-ad0b-4b00-a676-0d53bc0e6ca3](test-and-release-evidence-details.md#ev-0c788ed0-ad0b-4b00-a676-0d53bc0e6ca3) | The owner's decisions on the Fable review's questions (items 179 to 190) |
+| [EV-13ca5cdf-784f-4a5d-a1b7-e550a78319cd](test-and-release-evidence-details.md#ev-13ca5cdf-784f-4a5d-a1b7-e550a78319cd) | Welcome record and workstation sheet (BC44, first slice) |
+| [EV-cef7a05c-3210-4126-918e-3e32140919b2](test-and-release-evidence-details.md#ev-cef7a05c-3210-4126-918e-3e32140919b2) | Itemised quotations (B1, first slice) |
+| [EV-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9](test-and-release-evidence-details.md#ev-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9) | Invoices: progress claims, credit notes and gap-free numbers (B3, first slice) |
+| [EV-08f9cfbe-01d9-49d9-9712-0bda7a444a51](test-and-release-evidence-details.md#ev-08f9cfbe-01d9-49d9-9712-0bda7a444a51) | Economic unemployment in PC 124: notice helper (BC42, Part A) |

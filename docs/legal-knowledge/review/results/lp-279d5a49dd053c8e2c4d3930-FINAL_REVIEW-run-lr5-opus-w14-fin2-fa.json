@@ -1,0 +1,1406 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-279d5a49dd053c8e2c4d3930",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-fin2-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "318573cc2eefd35c1cac0cbd7bf1ca64ff99ad11",
+  "startedAt": "2026-12-16T12:03:20Z",
+  "completedAt": "2026-12-16T12:08:12Z",
+  "assigned": [
+    "lk-3c3205df-d0b1-4d97-a559-66fc9e84750b",
+    "lk-3e3adc46-6620-4f99-834e-9c46680aa274",
+    "lk-4d050fd4-9b8c-4a36-8f2e-9654e47d0f76",
+    "lk-52e54d13-5186-4829-b12f-bd72434efa10",
+    "lk-5ba01963-a073-4e72-95b6-3ee57e77aa05",
+    "lk-6e09bd43-bdd9-45c7-ab8e-9228361e0b03",
+    "lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824",
+    "lk-7823248d-f82c-451b-a357-277e5dd9182c",
+    "lk-93840ebb-18f3-471a-9239-648fb316e55e",
+    "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a",
+    "lk-9f951b8b-0e76-472d-a2ee-a0c01df27704",
+    "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+    "lk-b6cf08f4-43aa-470e-bfcb-1f7b1e256f67",
+    "lk-b87ee22f-7f5d-447c-acac-074a01f82725",
+    "lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1",
+    "lk-fc92807d-2576-445a-a9fe-c919678c198a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3c3205df-d0b1-4d97-a559-66fc9e84750b",
+      "inputSha256": "1fbbe6077015c71791ebd475d5903730b368641ce4b862d439b2f1d9d0718f92",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-107ace6e3c66c1f716109fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07aba28dc0d33e9d4439f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072283fca7ba285c0ad65af6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48eab8d35c32d2956da2dc21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1fbbe6077015c71791ebd475d5903730b368641ce4b862d439b2f1d9d0718f92",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Ninth paragraph of art. 49, section 1, correctly counted and quoted; six-day sanction correctly limited to the fourth and fifth paragraphs; unknown entry into force and missing-council case kept as limitations."
+    },
+    {
+      "propositionId": "lk-3e3adc46-6620-4f99-834e-9c46680aa274",
+      "inputSha256": "bf535d90cb9874c5247365aea334e9b02e4e45e6db027231c36f233044d35f6d",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The binding claim (art. 50, first and second paragraphs: bad weather suspends the contract insofar as work becomes impossible and the worker was told not to report; the King may define bad weather) duplicates the live record lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1, which states the same paragraphs with the same quotation and also carries the art. 51bis prerequisite. Two live records for one binding rule can diverge on later amendment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Merge into lk-c864a32d: keep the E29 direct-causal-link test and the force-majeure example there (or in a guidance-only record DEPENDS_ON lk-c864a32d) labelled as INSTRUCTION, and mark this record superseded/merged.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title states that bad weather suspends the contract 'only insofar as' work is impossible and the worker was told, but art. 51bis adds a cumulative prerequisite (all full compensatory rest days granted; postponement while art. 20bis Labour Act average is exceeded). The record delegates that prerequisite to lk-c158fddb-cc9f-4ff8-8615-b082d706c479, which now has lifecycle state SPLIT (historical); its DEFINES relationship and the out-of-scope limitation therefore point to a retired record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "If the record is kept, add the art. 51bis condition (or DEPENDS_ON lk-f7cb768c) and drop 'only', and retarget the DEFINES link and limitation from lk-c158fddb to its successors (lk-c864a32d, lk-52e54d13) and to lk-676e6a33 / lk-56619d5f.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ee73e4e6a6b4cb7f9a309bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4db2647c73d9e8a612fd5f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f8b176d38b7634e7e44e4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bf535d90cb9874c5247365aea334e9b02e4e45e6db027231c36f233044d35f6d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Duplicate of the art. 50 successor record and still linked to the split predecessor; guidance correctly labelled."
+    },
+    {
+      "propositionId": "lk-4d050fd4-9b8c-4a36-8f2e-9654e47d0f76",
+      "inputSha256": "821e89c2d78c9bc3de842a96a046b73ef4f7b9d9d02ef7737217717bf9b68adf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-44faf1e9410006f5b021f06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99cb6f76546bb550f447f382",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6181108e8766bb6c8fe7cd24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5992b3545b9b89970a0c231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010dd0236a64d9c09a98dfc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea12490a08480f257e205d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c32fb329a34283647e0ab8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-629c0ca711e62f962f1efa17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed711ae820276c04beac6130",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "821e89c2d78c9bc3de842a96a046b73ef4f7b9d9d02ef7737217717bf9b68adf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 99, 3 leads correctly; art. 74, section 1 exception and art. 28, section 3, 3 (emptied by the Act of 18 July 2025 from 1 March 2026) verified; E21 wording labelled guidance. Suggested survivor for the twin lk-7313b2b6 (see that item)."
+    },
+    {
+      "propositionId": "lk-52e54d13-5186-4829-b12f-bd72434efa10",
+      "inputSha256": "daeeefac6bb48fad65df7daede092cb8a93de8e598972e48ca2f2b16e967980e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-107ace6e3c66c1f716109fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07aba28dc0d33e9d4439f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072283fca7ba285c0ad65af6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48eab8d35c32d2956da2dc21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "daeeefac6bb48fad65df7daede092cb8a93de8e598972e48ca2f2b16e967980e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Resumption warning quoted exactly; passive wording and actor inference disclosed; no form or deadline invented."
+    },
+    {
+      "propositionId": "lk-5ba01963-a073-4e72-95b6-3ee57e77aa05",
+      "inputSha256": "119538ffa5966bae2221985e6e967a7897b48890a1b360da7ab21c8fcc06cf99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The legal-force limitation says no binding text supports item (3) (usual inactivity days). Art. 99, 3 of the same decree counts only the loss of a full working day 'as set by the worker's normal schedule', so a day outside the normal schedule yields no hours of P; that binding basis could be cited for item (3) as a reading.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. 99, 3 (p-09073563713e41f1113ce950) as a possible binding basis for item (3), labelled as this record's reading.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea12490a08480f257e205d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9e0d9e7c15c333cbc355a35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7957e4052cbcde3a8e9c21c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35347c55252aeb07af5a9e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a720149dbb3562e262ba60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-642f10cfc4578c5f1d10b986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf30d417bb184a66a5246af7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8beaf8bb54f8208a2d809b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b339fa4ead9d3403e6bd58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a3a0aea0b02f5cc1199aad9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa5a941b4d0181223921aff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cf60ef4f2ddbcda23b67295",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "119538ffa5966bae2221985e6e967a7897b48890a1b360da7ab21c8fcc06cf99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Arts. 44 and 46 lead; art. 13 of the 1974 decree and the 1999 normal-wage decree verified; guidance labelled. Overlaps the general art. 46 record lk-82be730d as an applied synthesis; acceptable."
+    },
+    {
+      "propositionId": "lk-6e09bd43-bdd9-45c7-ab8e-9228361e0b03",
+      "inputSha256": "26bd2c2441e8c36dab4fac6edaa62276ead514978b78685d34bd8bdd3f30b521",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The art. 51bis condition states only the compensatory-rest prerequisite of its first paragraph; the second paragraph (suspension postponed while, under art. 20bis of the Labour Act, the worker's hours exceed the average weekly working time) is omitted, although the sibling lk-c864a32d states it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the art. 51bis second-paragraph postponement to the condition, as in lk-c864a32d.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-107ace6e3c66c1f716109fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07aba28dc0d33e9d4439f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072283fca7ba285c0ad65af6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48eab8d35c32d2956da2dc21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "26bd2c2441e8c36dab4fac6edaa62276ead514978b78685d34bd8bdd3f30b521",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "First to third paragraphs of art. 49, section 1 stated correctly; seven-day unit left unknown.",
+      "dependencyDigests": {
+        "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219": "96abb5f38bf529dbccb76d1e51f3804e70864345db63941577371694e20bb617"
+      }
+    },
+    {
+      "propositionId": "lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824",
+      "inputSha256": "378d3555c3ba6287b0594e3dcbf9fb3a94092e866c79434d2dd89bee37881e8a",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The binding action (art. 99, 3: only the loss of a full working day under the normal schedule counts for P, unless art. 74, section 1 derogates) and the art. 74 exception are the same claims, with the same quotations, as live record lk-4d050fd4-9b8c-4a36-8f2e-9654e47d0f76; the limitation calls it a twin. Art. 99, 3 is not cause-specific, so two records hold one binding rule and differ only in the RVA leaflet cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Merge into lk-4d050fd4 (generalised to all temporary unemployment), adding the E29 interrupted-day wording as labelled guidance; mark this record merged.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The conditions restate the 1981 decree's interrupted-day wage (art. 1bis) and the half-wage with subsistence-fund complement (art. 2), which are not conditions of art. 99, 3 and are held in lk-368b19e2 and lk-c22ab872.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Replace the restatement with a reference to those records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44faf1e9410006f5b021f06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99cb6f76546bb550f447f382",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6181108e8766bb6c8fe7cd24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5992b3545b9b89970a0c231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010dd0236a64d9c09a98dfc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea12490a08480f257e205d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9e0d9e7c15c333cbc355a35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7957e4052cbcde3a8e9c21c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8beaf8bb54f8208a2d809b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9dcd3047ed98ece95fd9a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cf60ef4f2ddbcda23b67295",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "378d3555c3ba6287b0594e3dcbf9fb3a94092e866c79434d2dd89bee37881e8a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Binding text correct but duplicates the art. 99, 3 twin record."
+    },
+    {
+      "propositionId": "lk-7823248d-f82c-451b-a357-277e5dd9182c",
+      "inputSha256": "21bbba8f648f9248582380421fce86b1b1d13e286a1f107a55ebb04be5c2891e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-107ace6e3c66c1f716109fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07aba28dc0d33e9d4439f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072283fca7ba285c0ad65af6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48eab8d35c32d2956da2dc21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree setting the conditions of the RVA director's refusal (art. 49, section 1, sixth paragraph): not identified in legal-sources/"
+      ],
+      "attestation": {
+        "propositionSha256": "21bbba8f648f9248582380421fce86b1b1d13e286a1f107a55ebb04be5c2891e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Sixth and seventh paragraphs and their amendment dates verified; implementing royal decree for the refusal not found in the archive and left unknown."
+    },
+    {
+      "propositionId": "lk-93840ebb-18f3-471a-9239-648fb316e55e",
+      "inputSha256": "55afcc46a9bac67f74627cb0ebd1c04f99f1df36fb86dec8772194feabdf5796",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ac6a5c83c6e711fb917beb0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbe8f50729c751c6e899bbb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ed820d177a7af60da274bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88dc21c9f1afd68c8a069119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49882846ac00eaedca2f03d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3019e6e016934a4af25ffb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f273a14f3dcaf03d81b62f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69425b5636551174b110db5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-637d76a352a16fd09b16a8c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9da2fa795c9dced0061bb348",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05e73db9aed7743d13a7601d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Current RSZ/ONSS DIMONA instructions (not archived)"],
+      "attestation": {
+        "propositionSha256": "55afcc46a9bac67f74627cb0ebd1c04f99f1df36fb86dec8772194feabdf5796",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Leaflet E21 addresses construction employers; the record limits the instruction to the ended transition and PC 327 and leaves current applicability unknown.",
+        "blind": true
+      },
+      "notes": "Guidance-only record bounded to E21's paper-card section; transition dates of the royal decree of 9 July 2024 and art. 5 of the DIMONA decree verified; post-transition practice kept unknown. The archived later copy of E21 (rva-infosheet-e21-construction-economic-causes) carries the same 18 March 2025 update."
+    },
+    {
+      "propositionId": "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a",
+      "inputSha256": "3aa6f8975abb8f266be9f583c5e26e798f7586ae813b53579b3a4b40612d40c0",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The binding action (art. 137, section 1, 2, b and art. 138bis, section 1: monthly temporary-unemployment certificate, electronic transmission, immediate copy to the worker) duplicates live records lk-fc475247-8bca-4fc1-9851-6c55a7740ae9 (same rule, also with leaflet E29 calling it ASR scenario 5) and lk-c4d671b9-0414-42a5-8ad3-53e2c7f576c4 (same rule with E21). The record links to neither.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e13", "e14"],
+          "proposedCorrection": "Merge into lk-fc475247 (keeping the code 5.2 and one-ASR-per-month guidance there, labelled), or reduce this record to the E29/T79 guidance with DEPENDS_ON lk-fc475247; record the merge edge.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b9ae8025705010d443c2273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557ab57ebb49a58375857ce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba5839325e790f008a2bc06b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef02f57890546e6dcefb4705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8aa990b25ee391b40ffc84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d0583eb0d463241ceed67e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27ed32f6dd14c9cd6dd0c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea09e9f3f7c411ac05b9cfd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05c6a2eb389e35a2ba2bd8c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d35827c6b2e802af8e9836b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Act of 24 February 2003 on electronic communication (not archived)"],
+      "attestation": {
+        "propositionSha256": "3aa6f8975abb8f266be9f583c5e26e798f7586ae813b53579b3a4b40612d40c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Law correctly read (arts. 137 and 138bis verified in full) but duplicates existing certificate records."
+    },
+    {
+      "propositionId": "lk-9f951b8b-0e76-472d-a2ee-a0c01df27704",
+      "inputSha256": "415313ca5a410d768287cfc8585368888415bb66edcc38ec1ef3fd20124ff592",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f9920b1d692f59a3ec504fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-107ace6e3c66c1f716109fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07aba28dc0d33e9d4439f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072283fca7ba285c0ad65af6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48eab8d35c32d2956da2dc21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "415313ca5a410d768287cfc8585368888415bb66edcc38ec1ef3fd20124ff592",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Fourth, fifth and eighth paragraphs verified; keeping both notices together is justified by the single shared sanction; royal decree of 14 November 2011, art. 1, second paragraph, alternative verified."
+    },
+    {
+      "propositionId": "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+      "inputSha256": "6e480fc2f848adeb3723d56b5c42dac6b2a3d88e3387994ce8089519952a23cc",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The binding action and quantity (art. 51, section 7, third paragraph: normal wage for the days actually suspended, only before a late communication; royal decree of 3 May 1999, art. 1: seven days normal wage then capped) duplicate the live record lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0, whose title states the same rule and the same E21 guidance point. This record does not link to it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e8", "e15", "e16", "e17", "e18", "e21"],
+          "proposedCorrection": "Merge into lk-e252f0ce, carrying over the art. 1ter lateness reading, the conflict-37 note and the labelled guidance figures; mark this record merged.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c36f097ca6fb5f13213b3db0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f52595bd97801c2af40b214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01cf067b73faa0c2a08d2e3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24ff689884090c6293b2da58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d16087473c60ef80c6e9091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-524144880a6043c368bc9a6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3624729bfc897cf1b9fdc2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1284fecd2c3c20e13fb78f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f43e47e11619447b8acc12d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ae2e016edb0232bc65faaac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6b76ed41ce718d7db95f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe0fea9da9f85170e17e22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad04da36f1ab1ed76026bcbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6e480fc2f848adeb3723d56b5c42dac6b2a3d88e3387994ce8089519952a23cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Binding texts correctly lead and guidance figures are labelled, but the rule is already held by lk-e252f0ce."
+    },
+    {
+      "propositionId": "lk-b6cf08f4-43aa-470e-bfcb-1f7b1e256f67",
+      "inputSha256": "816d10914b54fc9d02a0ff4c7b0f256ece7f239d3fa42835a618b143cbc9cef4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8fc32d3a07b756e99463e99a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eb4836635779f3cbf047c73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c32fb329a34283647e0ab8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9607fbe840456fc2f8e159e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-196dc0018b5d52c865b674d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9ae8025705010d443c2273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557ab57ebb49a58375857ce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddad8ff3baf7756a324d0fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bd06f56040565c07efd725f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e04a92885deedab6ceea2b3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-004a668fe9eaa50f9aba4cb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a2f32fae52d9407e3dc0b94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbed162168a88bd458e9c8fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1227ba34fd1e606b27a14da0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Act of 24 February 2003 on electronic communication (not archived)"],
+      "attestation": {
+        "propositionSha256": "816d10914b54fc9d02a0ff4c7b0f256ece7f239d3fa42835a618b143cbc9cef4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Agency-as-employer reading disclosed as a reading of arts. 7 and 8 of the Act of 24 July 1987; E21 points labelled guidance; distinct agency-worker scope justifies a separate record."
+    },
+    {
+      "propositionId": "lk-b87ee22f-7f5d-447c-acac-074a01f82725",
+      "inputSha256": "38f089c9df5d3b4ccc5796d33c254ffcaf2560197802748b5bec0f64946e93ea",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The binding action, timing and cancellation condition (art. 1ter of the royal decree of 14 November 2011: first day or next working day; in advance at the earliest the fifth working day before; cancellation window) are the content of live record lk-3b38bf97-6164-4dc3-b0e3-48763abd4a35 ('art. 1ter ... or up to five working days earlier, with a cancellation window'), which this record names only as related. Only the E21 'premature counts as none' consequence is distinct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Merge the binding content into lk-3b38bf97 and keep here (or there) only the E21 premature-communication consequence as labelled guidance with DEPENDS_ON lk-3b38bf97.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-adc99e681fb677fe9434cb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5a6beed7ad5c0ef5fe03b73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fda79f093db22b6cfdd918e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb0a4d615f797411e7b73f28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e394a853d1b4101fa69f29bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f684ecab8236f9d7563090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc7a9dc33bbf7e97198f1e58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "38f089c9df5d3b4ccc5796d33c254ffcaf2560197802748b5bec0f64946e93ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 1ter correctly read and the 2012 repeal of the PC 124 decree verified; duplicates the art. 1ter record."
+    },
+    {
+      "propositionId": "lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1",
+      "inputSha256": "9ed6fa3af1b41aaa3e2ec02c3aa234e305242f9dfdcd3aad68e94803bef8a12c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says lk-3e3adc46 states the first paragraph 'together with the content of the RVA communication'; lk-3e3adc46 no longer holds the communication content. The two records duplicate each other (finding on lk-3e3adc46).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the note once lk-3e3adc46 is merged into this record.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-107ace6e3c66c1f716109fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07aba28dc0d33e9d4439f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072283fca7ba285c0ad65af6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48eab8d35c32d2956da2dc21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9ed6fa3af1b41aaa3e2ec02c3aa234e305242f9dfdcd3aad68e94803bef8a12c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 50, first and second paragraphs, and both paragraphs of art. 51bis stated correctly; suggested survivor for lk-3e3adc46.",
+      "dependencyDigests": {
+        "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219": "96abb5f38bf529dbccb76d1e51f3804e70864345db63941577371694e20bb617"
+      }
+    },
+    {
+      "propositionId": "lk-fc92807d-2576-445a-a9fe-c919678c198a",
+      "inputSha256": "263da77d7ae8339b8aab421dd34015f704f4a011625c650eb9c850234b3b166d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-107ace6e3c66c1f716109fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07aba28dc0d33e9d4439f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072283fca7ba285c0ad65af6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48eab8d35c32d2956da2dc21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "263da77d7ae8339b8aab421dd34015f704f4a011625c650eb9c850234b3b166d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker temporary-unemployment rules of the Employment Contracts Act apply to construction (PC 124) employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Paragraph count verified (eighth paragraph refers to the fourth and fifth, so the seventh is 'In dat geval'); literal cross-reference reading disclosed; exemption verified.",
+      "dependencyDigests": {
+        "lk-5773e314-e4ff-483e-a247-4d7e4060ecfb": "a0162e8244fb2f8f8ec53191ed20c85f2e8cbd79f799e341e32cbb98ce51b9bc",
+        "lk-7823248d-f82c-451b-a357-277e5dd9182c": "21bbba8f648f9248582380421fce86b1b1d13e286a1f107a55ebb04be5c2891e"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.7,
+      "detail": "run once by the orchestrator at 318573cc2eefd35c1cac0cbd7bf1ca64ff99ad11 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.1,
+      "detail": "run once by the orchestrator at 318573cc2eefd35c1cac0cbd7bf1ca64ff99ad11 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 41
+  }
+}

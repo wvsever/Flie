@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bc3695b3a9f059f4a6809ea6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-fw-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e3eabcf4455055e4b5f1773e5fd6c779a3ab3947",
+  "startedAt": "2026-12-16T22:50:14Z",
+  "completedAt": "2026-12-16T22:54:05Z",
+  "assigned": [
+    "lk-8aea765c-fc7d-472a-a8ac-382f32afd595",
+    "lk-3952a88c-5694-4e8d-ad71-0283ff75b183",
+    "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; only pre-existing version warnings for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w21/stage-fix/run-lr5-opus-w21-fw-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8aea765c-fc7d-472a-a8ac-382f32afd595",
+      "inputSha256": "ad6bbe83aed5824587621b0d76670c0e556c44f82fbea7d14ba43f1e359d998a",
+      "outputSha256": "3acb4c8565f6263ccb7bd29b970cc0d91fd515d4f7daa6965da624297909cbdd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "[Opus a f1] The exception glosses decree art. 20, 2° ('Respecter les exigences énoncées à l'article 38, § 1er, alinéa 1er, et § 2') as compliance with 'a bypass corridor or diversion where the worksite interrupts an active users' route'. In the archived decree, art. 38, § 1, first paragraph, requires only a bypass corridor meeting annex 4, title III; the diversion of cyclists to the carriageway and other active users to the opposite pavement is the fallback of § 1, third paragraph, which art. 20 does not reference. The gloss widens the exemption from Commission advice to worksites that only divert active users, which changes which decision period of art. 36, § 1 applies. The title correctly cites the paragraph; the exception text (repeated nowhere else) is wrong. lk-d5e7414b states the condition correctly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e13"],
+          "proposedCorrection": "Replace '(a bypass corridor or diversion where the worksite interrupts an active users' route)' by '(where the worksite interrupts a route for active users, a bypass corridor meeting annex 4, title III; a diversion under art. 38, § 1, third paragraph, does not meet this condition, which refers only to the first paragraph)', and add a quotation of decree art. 38, § 1, first paragraph, as evidence.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed in the archived decree of 4 April 2019 (passage p-c3c60b9aabb1c152eaa64e1c): art. 38, § 1, first paragraph requires a bypass corridor meeting annex 4, title III; the diversion ('la circulation est déviée') is the third-paragraph fallback, which art. 20, 2° does not cite. The gloss now says so and art. 38, § 1, first paragraph is quoted as e15.",
+          "resolutionEvidence": ["e13", "e15", "p-c3c60b9aabb1c152eaa64e1c"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] Decree art. 20, 2° requires compliance with art. 38, § 1, first paragraph, and § 2. The first paragraph of § 1 only requires a bypass corridor meeting annex 4, title III where the worksite interrupts an active users' route; the diversion of active users is the fallback in the third paragraph of § 1, which art. 20 does not reference. The parenthetical gloss 'a bypass corridor or diversion' therefore reads the exemption slightly wider than the text. Title and the cited paragraph numbers are correct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Replace the gloss with: '(where the worksite interrupts an active users' route, a bypass corridor meeting annex 4, title III is set up; the diversion of art. 38, § 1, third paragraph is not referenced)'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same correction as f1.",
+          "resolutionEvidence": ["e13", "e15"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus a f2] The exception restates decree art. 20 (held in lk-d5e7414b) but no relationship links the two records; a DEPENDS_ON or EXCEPTION_TO edge from lk-d5e7414b would keep them in step.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add a relationship linking lk-d5e7414b-f491-4da3-b8a9-2c336aa4b0f4 (decree art. 20) to this record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "DEPENDS_ON edge to lk-d5e7414b-f491-4da3-b8a9-2c336aa4b0f4 (decree art. 20) added with evidence e9 and e13; the edge sits on this record because lk-d5e7414b is not assigned.",
+          "resolutionEvidence": ["e9", "e13"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus b f2] The exception restates decree art. 20, which is held by the ACTIVE record lk-d5e7414b-f491-4da3-b8a9-2c336aa4b0f4; the record names it only in text and has no EXCEPTION_TO or DEPENDS_ON edge to it. Not a duplicate: this record's main rule is the art. 32 referral scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e13"],
+          "proposedCorrection": "Add a relationship to lk-d5e7414b (the art. 20 exemption record) with evidence e9 and e13, binding its digest at the next review.",
+          "resolutionNote": "Same as f3.",
+          "resolutionEvidence": ["e9", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f93f5f984e8e53e403abd40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f773d022229985e093024b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d5e7414b-f491-4da3-b8a9-2c336aa4b0f4": "0d3699d9e2f95e19cef170ea2f15118d7b33ec3646a00f060fccc9ffc0f9b2b0"
+      },
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/034 and 2020/048 on an exceptional regime for execution permits (listed by Justel, not archived)",
+        "French text of the Brussels ordinance of 3 May 2018 (not archived; Dutch Justel text read)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: decree art. 20, 2° gloss corrected (bypass corridor only; the diversion fallback of art. 38, § 1, third paragraph does not meet the exemption condition); art. 38, § 1, first paragraph quoted (e15); DEPENDS_ON lk-d5e7414b added; review null."
+    },
+    {
+      "propositionId": "lk-3952a88c-5694-4e8d-ad71-0283ff75b183",
+      "inputSha256": "36e4da113147abe418d537472e32e1918b7b753859ad941eb6bebf515e973ca8",
+      "outputSha256": "e47c179a19e571e6f62ba62890399cd1e0d742434a13ad1f27203a59150fe8f0",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] Ordinance art. 4 ('Berekening van de termijnen', archived Justel text) provides that, absent a contrary provision, periods under the ordinance are computed in working days counted from the validation in the information system of the step concerned; the record states the working-day unit but not this counting rule, which fixes the start event of the periods. Worth adding for a deadline record; not blocking because the articles quoted name their own start points.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation quoting ordinance art. 4: absent a contrary provision, periods are computed in working days from the validation in the information system of the step concerned.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Ordinance art. 4 (passage p-dc724b7ba77b8e2727b468c1) quoted as e7 and stated in the quantities claim, with the note that art. 36, § 1 names its own start events.",
+          "resolutionEvidence": ["e7"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] The second condition states art. 36, § 3 (the road manager gives reasons for the decision in the light of the Commission's advice), which is a separate duty in a separate paragraph rather than a condition of the decision periods of § 1. It does not change the periods, so it is not blocking.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 36, § 3 statement to a limitation as context, or to its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The art. 36, § 3 duty to give reasons moved from the conditions to a context limitation that keeps its quotation; evidence e3, which supported only that condition, was removed because the check rejects unused evidence."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The second condition states the duty to give reasons in the light of the Commission's advice, which is art. 36, § 3, while the title and scope are limited to art. 36, § 1. It is a separate (small) duty of the same actor rather than a condition of the decision period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 36, § 3 reasoning duty to a limitation note (or name § 3 in the title), so the conditions only hold what determines the § 1 period.",
+          "resolutionNote": "Same as f2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc724b7ba77b8e2727b468c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-582adf48-2868-4479-8889-d0ddd9e9845c": "7b8f60d65d2abd4fc570f3d3f34bc2b5d3150796ca5b36a384e2f6d30868b3bd",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "3acb4c8565f6263ccb7bd29b970cc0d91fd515d4f7daa6965da624297909cbdd",
+        "lk-ef39a076-254d-4aa7-875f-ca1915f10af8": "db13eb8cf1eafaf17eface2d1b892fe5ee615b515aa3f1d9d9ae11b7a4e1325a"
+      },
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/034 and 2020/048 on an exceptional regime for execution permits (listed by Justel, not archived)",
+        "French text of the Brussels ordinance of 3 May 2018 (not archived; Dutch Justel text read)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: art. 4 counting rule added; art. 36, § 3 moved to a context limitation; periods unchanged; review null."
+    },
+    {
+      "propositionId": "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93",
+      "inputSha256": "af09d583ca333f7dee583df80077771354615bf9a5dc58b0df5cdecc5723eb39",
+      "outputSha256": "6534fd0463969db584dff7a5aa8edffde062513a551e4780c27dce2cf4afb5b3",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus a f1] The 'Context' limitation still lists the split record lk-f86f7b55 as a step of the procedure (with its successors in brackets), while the sibling records list only the successors; harmless but inconsistent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "List lk-8aea765c, lk-1d94110c and lk-ef39a076 directly instead of the split lk-f86f7b55.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Context note now lists lk-8aea765c (art. 32), lk-1d94110c (art. 33) and lk-ef39a076 (arts. 34-35) directly; lk-f86f7b55 lifecycle is SPLIT with these successors."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3952a88c-5694-4e8d-ad71-0283ff75b183": "e47c179a19e571e6f62ba62890399cd1e0d742434a13ad1f27203a59150fe8f0",
+        "lk-ef39a076-254d-4aa7-875f-ca1915f10af8": "db13eb8cf1eafaf17eface2d1b892fe5ee615b515aa3f1d9d9ae11b7a4e1325a",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "3acb4c8565f6263ccb7bd29b970cc0d91fd515d4f7daa6965da624297909cbdd"
+      },
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/034 and 2020/048 on an exceptional regime for execution permits (listed by Justel, not archived)",
+        "French text of the Brussels ordinance of 3 May 2018 (not archived; Dutch Justel text read)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: stale context pointer to the split lk-f86f7b55 replaced by its successors; actor wording unchanged; review null."
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

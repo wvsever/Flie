@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a2a114e3-a0bc-4a78-bc64-ae9740ef35fc",
   "kind": "obligation",
   "title": "Materials Decree art. 33/10 § 3 (version from 20 July 2024): an asbestos inventory is drawn up by an asbestos inventory expert (art. 33/16) under an inspection protocol; the owner reports encapsulated or covered asbestos materials it knows or should know of, gives the expert a declaration on honour that it knows of no other, and opens the property so that the expert can safely make a complete inventory; the government may let an employer's internal prevention adviser or environmental coordinator do the inventory for the employer's own workplace",
@@ -70,6 +70,7 @@
   "limitations": [
     "Archived Codex Vlaanderen open-data consolidation of the Materials Decree of 23 December 2011 (SHA-256 5775fd24…); art. 33/10 § 3 is shown in its version from 20 July 2024. Each quoted article appears in one version with no end date in the archive; whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "Art. 33/16 (recognition of the inventory expert) and the inspection protocol were not read. A construction company that is not itself a recognised inventory expert cannot draw up the inventory under this paragraph.",
+    "LR5 improvement 2026-12-15: split into lk-c0691675-1842-43b6-b654-88eb065a6d69 (expert and inspection protocol, with the internal-adviser route under VLAREMA art. 5.4.11), lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8 (owner's report and declaration on honour) and lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b (owner's access duty, reasonable and proportionate) after two blind Opus initial reviews (run-lr5-opus-w5-9ce7-a and -b, package lp-9ce79074794b7f90bf5e5716). This record is kept unchanged for history; use the successors.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -86,14 +87,14 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740",
-    "propositionSha256": "79c9e8807fef3cc592b0f659c4512650aebc30b1d644d79bdd0dc72c6826dd2d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 33/10 was read in full; who draws up the inventory, the owner's report and declaration on honour, the access duty and the power on internal prevention advisers match § 3. It applies to a company as owner of its buildings and as employer of the workplace concerned."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the expert's protocol duty, the owner's reporting and declaration duty, the owner's access duty and an enabling power; two blind Opus initial reviews (run-lr5-opus-w5-9ce7-a and -b, package lp-9ce79074794b7f90bf5e5716) found two actors and independently amendable rules. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+      "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8",
+      "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b"
+    ]
   }
 }

@@ -1,0 +1,691 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-883a22178c7de68e96c5cc05",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-883a-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2c34eac2223138238beb5168c694bb3c7e12ad1a",
+  "startedAt": "2026-12-16T10:59:31Z",
+  "completedAt": "2026-12-16T11:03:20Z",
+  "assigned": [
+    "lk-239ef910-a276-42d1-b3d0-3e7ecca437af",
+    "lk-3e3adc46-6620-4f99-834e-9c46680aa274",
+    "lk-58ca35b1-d8ef-4aee-bdc6-06310b9170c4",
+    "lk-5ba01963-a073-4e72-95b6-3ee57e77aa05",
+    "lk-5c095a4f-c905-4744-905b-68863fbc7e0e",
+    "lk-5ffdc8d9-7af6-4c84-8ce8-3cdef3925155",
+    "lk-676e6a33-8214-49d1-9862-c32ffbc7903c",
+    "lk-72bdc899-757e-42dc-acfe-8dafe5f8f375",
+    "lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824",
+    "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-239ef910-a276-42d1-b3d0-3e7ecca437af",
+      "inputSha256": "0139204fcf1a50948a38f8e4e08ee41660ae1ed74586b8826c09ac311e176377",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins at least three independently amendable rules with different legal bases: the guaranteed daily wage for a day interrupted by bad weather (art. 27 Employment Contracts Act and art. 1bis/2 of the royal decree of 16 December 1981), the permission to send the communication on the guaranteed-wage day when the next day is certain to be lost, and the monthly validity / next-month deadline of the communication.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) the next-month communication timing, (b) the early communication on the guaranteed-wage day, and leave the guaranteed daily wage to the existing royal-decree-1981 records (link them).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "The binding timing rule is archived and must lead: art. 50, third paragraph, Employment Contracts Act (first day of actual suspension in each calendar month, communicated immediately) and art. 1bis of the royal decree of 14 November 2011 (rva-communications-royal-decree-2011: on the first day of actual suspension in each calendar month or the following working day, or the preceding working day if certain). The leaflet's 'at the latest on the 2nd working day of that month' is only correct when the suspension continues on the first working day of the new month; the decree ties the deadline to the first actual suspension day in that month. The limitation says these texts were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Lead with art. 50 third paragraph and art. 1bis of the royal decree of 14 November 2011: in each calendar month the communication is due on the first day of actual suspension or the next working day (or the preceding working day when certain). State the leaflet's '2nd working day' only as the RVA example for bad weather continuing from the first working day.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "In construction the wage for an interrupted day follows art. 1bis of the royal decree of 16 December 1981, and art. 2 lets the employer pay half of the normal wage for the unworked hours when the Fund pays the complement; 'guaranteed daily wage' without this is imprecise.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Point to art. 1bis and art. 2 of the royal decree of 16 December 1981 instead of restating the wage duty.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41f0efbc4df12e0456c37f51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74474ce5c59477fc2d4308b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-455845fada78637380d28b52",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0139204fcf1a50948a38f8e4e08ee41660ae1ed74586b8826c09ac311e176377",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of manual construction workers (PC 124) or their employer in Belgium.",
+        "blind": true
+      },
+      "notes": "Compound; binding art. 50 and royal decree of 14 Nov 2011 art. 1bis archived but not used; '2nd working day' overgeneralised."
+    },
+    {
+      "propositionId": "lk-3e3adc46-6620-4f99-834e-9c46680aa274",
+      "inputSha256": "87cec10c140ea9145cd19c5ba9c0f2a7faa090a5f8f3b18444b499a156140f31",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 50, first paragraph, Employment Contracts Act (archived) suspends the contract for bad weather only insofar as the work becomes impossible AND on condition that the worker was told not to report for work; the record omits the notification condition, and art. 3 of the royal decree of 16 December 1981 (employer or its delegate decides whether bad weather causes suspension) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the statutory conditions from art. 50, first paragraph (work impossible; worker notified not to report) and note art. 3 of the royal decree of 16 December 1981; keep the RVA's direct-causation test and the force-majeure example as guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The binding definition is archived and must lead: art. 50 of the Employment Contracts Act and art. 1bis, 5° to 7°, of the royal decree of 14 November 2011 (communication must state the kind of bad weather, the work in progress and why it is impossible). The record rests only on leaflet E29 and says the statute was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite art. 50 Employment Contracts Act and art. 1bis of the royal decree of 14 November 2011 as the lead evidence; keep E29 as guidance for the direct-causal-link test and examples.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ee73e4e6a6b4cb7f9a309bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4db2647c73d9e8a612fd5f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f8b176d38b7634e7e44e4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "87cec10c140ea9145cd19c5ba9c0f2a7faa090a5f8f3b18444b499a156140f31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of manual construction workers (PC 124) or their employer in Belgium.",
+        "blind": true
+      },
+      "notes": "Definition consistent with art. 50 but omits the worker-notification condition and does not cite the archived statute."
+    },
+    {
+      "propositionId": "lk-58ca35b1-d8ef-4aee-bdc6-06310b9170c4",
+      "inputSha256": "2acc20543077886acebdb49f79917aabd866dadd0642afa63ef28be9c25ec06b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines the worker's monthly control-card duty in construction, the employer's end of the paper-card duty, the month-end sending rule, the expired 2025 transitional regime and the revocation procedure: different actors, triggers and sources.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e6", "e13"],
+          "proposedCorrection": "Split: (a) worker duty (construction) to keep the electronic card from the first day of each month; (b) employer no longer bound to deliver paper cards since 1 January 2025 (decree wording); (c) month-end sending; keep the expired transition as historical note.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The construction-specific rule that workers must keep the control card every month even without suspension is binding text in art. 71, sixth paragraph, of the unemployment royal decree of 25 November 1991 (archived; the PC 124 derogation inserted by the royal decree of 31 May 2009), and art. 71 frames these duties as conditions for receiving benefits ('Om uitkeringen te kunnen genieten'), with art. 71ter, § 4, requiring the electronic application for temporarily unemployed workers. The record states the duty from the leaflet only, as an unconditional 'must', and words the employer side as a prohibition ('may no longer issue') where the decree says the employer is no longer bound.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e11", "e16"],
+          "proposedCorrection": "Lead with art. 71 (first and sixth paragraphs) and art. 71ter, § 4, of the royal decree of 25 November 1991 as benefit conditions; state the employer side in the decree's wording; keep the leaflet's prohibition wording and the revocation form as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The art. 7 transitional paper-card regime ended on 30 June 2025 or at the latest on 31 December 2025; at the review date it is historical and should be marked as such rather than as a current condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e17"],
+          "proposedCorrection": "Mark the transition as expired history.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ffb5255801e443eb5c5b9d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abafb40a2209717c34271210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fdcdf90640109a55df1fce4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3d3f651e9cf1d40bd62d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498ce041f338fe5296ad8de3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9bb41f7d2dc08ffc6be9322",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6189440733cb90049faa1a93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9751d0a51633fe1f252ccadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6022aee4de900ae6d242bb4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61292c06fad2226bc6f4697f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295a6f0470d923c044599f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e098df50599688f92a6bead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d48b25fa138422896be386c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2acc20543077886acebdb49f79917aabd866dadd0642afa63ef28be9c25ec06b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of manual construction workers (PC 124) or their employer in Belgium.",
+        "blind": true
+      },
+      "notes": "Compound; art. 71 sixth paragraph and art. 71ter s.4 of the RD of 25 Nov 1991 are the binding basis."
+    },
+    {
+      "propositionId": "lk-5ba01963-a073-4e72-95b6-3ee57e77aa05",
+      "inputSha256": "89c2d3a41c8b18e385181b5fa2515b8c56b830ccc1a4d16ba75f46208328865d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The 'exception' is not an exception to the non-declaration rule but a separate rule, and its binding text is archived and was not read: art. 13 of the royal decree of 18 April 1974 (royal-decree-1974-04-18) keeps the holiday wage due for a public holiday coinciding with an unemployment day under arts. 49 to 51 (§ 1) and limits the wage owed to gross pay less the social-security contributions of art. 38, § 2, of the Act of 29 June 1981 for the 1st to 9th holiday from the 26th, 51st, ... 226th day of temporary unemployment in the calendar year (31st ... 271st in a six-day regime) (§ 2). The leaflet's 'reduction of social contributions' paraphrase is vaguer than and partly different from the decree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Remove the exception; cite art. 13, § 1, of the royal decree of 18 April 1974 for the holiday wage, and record § 2 (with its day thresholds) in its own record or as a linked limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The binding texts behind the listed days are archived and should lead: art. 27 Employment Contracts Act and art. 1bis of the royal decree of 16 December 1981 (wage for the interrupted day), art. 50, last paragraph, with the royal decree of 3 May 1999 (normal wage for 7 days, then capped, when the communication is missing or late), and art. 13 of the royal decree of 18 April 1974. The record relies only on leaflet E29.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the binding provisions as lead evidence and present 'may not declare in the ASR' as the RVA's form practice following from them.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cf60ef4f2ddbcda23b67295",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "89c2d3a41c8b18e385181b5fa2515b8c56b830ccc1a4d16ba75f46208328865d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of manual construction workers (PC 124) or their employer in Belgium.",
+        "blind": true
+      },
+      "notes": "Holiday rule is art. 13 RD 18 Apr 1974; 'exception' is a separate rule; binding texts archived."
+    },
+    {
+      "propositionId": "lk-5c095a4f-c905-4744-905b-68863fbc7e0e",
+      "inputSha256": "45b7214806e7b7d0e5acf32c84bde985175c78c04df2361907d1efd2c91ab94d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The binding rule is archived: art. 34 of the ministerial decree of 26 November 1991 ('moet na de eerste drie maanden ingeschreven zijn'), first sentence amended by art. 197 of the Programme Act of 18 July 2025 from 1 March 2026; second sentence: two consecutive weeks of full resumption interrupt ('stuit') the three months. The record's evidence is the leaflet only; the decree appears only in a limitation note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Lead with art. 34 of the ministerial decree of 26 November 1991 as in force from 1 March 2026 (cite the Justel amendment marker); keep E29 as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "'Previously such workers were exempt' rests on the leaflet alone and is contradicted in form by the archive: art. 34 already existed from 1 September 2022 (MB 2022-09-09) and its earlier wording is not archived, so what applied before 1 March 2026 is unknown, not 'exempt'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Delete 'previously such workers were exempt' or state that the wording before 1 March 2026 is unknown.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-498ce041f338fe5296ad8de3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9bb41f7d2dc08ffc6be9322",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3885de1362b61c73ddb90346",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Wording of art. 34 of the ministerial decree of 26 November 1991 before 1 March 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "45b7214806e7b7d0e5acf32c84bde985175c78c04df2361907d1efd2c91ab94d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of manual construction workers (PC 124) or their employer in Belgium.",
+        "blind": true
+      },
+      "notes": "Art. 34 MB 1991 archived and must lead; 'previously exempt' unsupported."
+    },
+    {
+      "propositionId": "lk-5ffdc8d9-7af6-4c84-8ce8-3cdef3925155",
+      "inputSha256": "66a14853a19dab563083301b5a10ecaa4e16d126d377be8fbe5c7f033fdfdbc0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The form formalities (site address in the communication, ASR reason and training dates, blank control-card box) are separate procedural duties bundled as one condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Optionally move the formalities to their own procedure record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The PC 124 training agreement is archived (pc124-training-cao-2021-binding-royal-decree-2022-10-07, title III, chapter III, arts. 33-34; extended by the CAO of 5 February 2026 made binding 27 August 2026), but it governs Constructiv's refund and the training premium, not the unemployment benefit, the 4-week cap or the 1 December-31 March window; the binding basis of the benefit side remains unread. The 'mandatory week of work resumption' is not explained.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention the CAO as the sector framework and keep the benefit-side basis as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47f8b176d38b7634e7e44e4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f5931b4d355a7a1ea494416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba5839325e790f008a2bc06b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Binding basis of bad-weather unemployment benefits during programmed winter training (4-week cap, 1 December-31 March): not identified in legal-sources/"
+      ],
+      "attestation": {
+        "propositionSha256": "66a14853a19dab563083301b5a10ecaa4e16d126d377be8fbe5c7f033fdfdbc0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of manual construction workers (PC 124) or their employer in Belgium.",
+        "blind": true
+      },
+      "notes": "Guidance-only record, correctly labelled; benefit-side binding basis not archived."
+    },
+    {
+      "propositionId": "lk-676e6a33-8214-49d1-9862-c32ffbc7903c",
+      "inputSha256": "c7f45da0f6b94cc6f127fd67257d2ccc80b48bc0fe159c788b36a748082e24d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action states RVA practice as the employer's obligation although the archived binding text differs: art. 50, last paragraph, Employment Contracts Act limits the wage duty on late compliance to the period preceding the communication, while the leaflet ends it on the day before the RVA-accepted start (the working day before sending), which can be one working day earlier. The record notes the difference in a limitation but keeps the guidance reading as the rule; under D-047877e9 the instrument in force is the default.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Lead with art. 50, last paragraph: on late communication normal wage (royal decree of 3 May 1999, normal-wage-bad-weather-royal-decree-1999-05-03: 7 days normal wage, then capped at the benefit ceiling) is owed for the period preceding the communication; present the RVA acceptance from the working day before sending as guidance, and record the one-day difference once in the open-question register.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The 7-day normal wage then capped wage is binding text in art. 1 of the royal decree of 3 May 1999 (archived) and should cite it rather than leaflet T66.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Cite art. 1 of the royal decree of 3 May 1999.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e076038a353ee8d1ba96128b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b650332081dddd908632581",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ffb5255801e443eb5c5b9d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c7f45da0f6b94cc6f127fd67257d2ccc80b48bc0fe159c788b36a748082e24d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of manual construction workers (PC 124) or their employer in Belgium.",
+        "blind": true
+      },
+      "notes": "Guidance reading stated as rule though art. 50 last paragraph differs by up to one working day."
+    },
+    {
+      "propositionId": "lk-72bdc899-757e-42dc-acfe-8dafe5f8f375",
+      "inputSha256": "ac46f847fe007966c03d57574cf209d9d9e435633142c3e7f85f68c546a91324",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The rule is binding text in art. 51bis Employment Contracts Act (archived): suspension under arts. 49, 50 and 51 is possible only once the worker has been granted all full days of compensatory rest under arts. 16 and 26bis of the Labour Act and art. 11 of the Public Holidays Act, and must be postponed while, under art. 20bis Labour Act, performance exceeds the average weekly working time. The record is evidenced by the leaflet only, frames it as a worker duty ('the worker must first exhaust') under an employer actor, and mentions art. 51bis only in a later limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Lead with art. 51bis (both paragraphs) as a condition on the employer's suspension; keep the working-time-reduction exemption as RVA guidance (not in art. 51bis).",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cf60ef4f2ddbcda23b67295",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ac46f847fe007966c03d57574cf209d9d9e435633142c3e7f85f68c546a91324",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of manual construction workers (PC 124) or their employer in Belgium.",
+        "blind": true
+      },
+      "notes": "Art. 51bis archived; record should lead with it as a condition on suspension."
+    },
+    {
+      "propositionId": "lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824",
+      "inputSha256": "ad2b78dbb3a282c3bfa56010794af0f68d06afdae9daf8b4ff1afcf75608ac66",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The second half (no unemployment for the remaining hours of an interrupted day) follows from art. 1bis of the royal decree of 16 December 1981 (wage due as if the day had been completed); citing it would anchor the guidance. No binding text for the general full-day rule was found in the archive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add art. 1bis of the royal decree of 16 December 1981 as supporting evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cf60ef4f2ddbcda23b67295",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Binding text for the full-working-day-only rule (not found in legal-sources/)"
+      ],
+      "attestation": {
+        "propositionSha256": "ad2b78dbb3a282c3bfa56010794af0f68d06afdae9daf8b4ff1afcf75608ac66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of manual construction workers (PC 124) or their employer in Belgium.",
+        "blind": true
+      },
+      "notes": "Correctly labelled guidance; consistent with RD 16 Dec 1981 art. 1bis."
+    },
+    {
+      "propositionId": "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a",
+      "inputSha256": "d6356d79478d99a331327c2171290a1a642c234fddc4d1e2a44ea9349cc2d930",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The employer's monthly duty is binding text in art. 137, § 1, 2°, b), of the unemployment royal decree of 25 November 1991 (archived): on its own initiative, after the month, the employer gives a worker suspended under arts. 49, 50, 51 or 77/4 a 'bewijs van tijdelijke werkloosheid' stating the hours of unemployment. The record states the duty from leaflets E29/T79 only; ASR scenario 5, code 5.2 and the one-ASR-per-month rule are the electronic form practice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Lead with art. 137, § 1, 2°, b), and present ASR scenario 5, the portal or batch channel, code 5.2 and the one-ASR-per-month rule as RVA form guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba5839325e790f008a2bc06b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef02f57890546e6dcefb4705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8aa990b25ee391b40ffc84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d0583eb0d463241ceed67e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27ed32f6dd14c9cd6dd0c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea09e9f3f7c411ac05b9cfd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05c6a2eb389e35a2ba2bd8c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d35827c6b2e802af8e9836b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d6356d79478d99a331327c2171290a1a642c234fddc4d1e2a44ea9349cc2d930",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of manual construction workers (PC 124) or their employer in Belgium.",
+        "blind": true
+      },
+      "notes": "Art. 137 s.1 2 b) RD 25 Nov 1991 is the binding basis; ASR details are form guidance."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.5,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.7,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  }
+}

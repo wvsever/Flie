@@ -1,0 +1,1505 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d2ec6cd085150e6a89d37063",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-dmg-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4d795388e20117b06ffa16db3c106aaeda53d12",
+  "startedAt": "2026-12-16T23:54:23Z",
+  "completedAt": "2026-12-16T23:58:22Z",
+  "assigned": [
+    "lk-0a232fe4-28ff-4dce-aa12-a914f6ffed8c",
+    "lk-1015fa80-5443-4439-a623-b19af3b2eef6",
+    "lk-22013a5e-dc94-46c1-9dc4-3b3a3be4705e",
+    "lk-28f60ca7-c8c5-4869-b55e-db02b3cbf9b7",
+    "lk-3b0fde02-f42e-4f99-bccc-a708d5319ed9",
+    "lk-654558d4-edb0-4cee-9d54-bb744c272519",
+    "lk-d9bbe379-c7dc-4687-abed-c9e396110e54",
+    "lk-f41505b0-5674-4956-babe-02597df3733a",
+    "lk-2b0e8be6-a256-4ab1-98bf-25f7f645ce4f",
+    "lk-9a3a2141-b7c4-43ca-9642-67ce3b185966",
+    "lk-d1587fbb-70c1-4ee0-bcbd-9a35a172be20",
+    "lk-f5d0c37e-1ee0-46ce-a961-d19a352de381",
+    "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0a232fe4-28ff-4dce-aa12-a914f6ffed8c",
+      "inputSha256": "f0e69d8cc945e3ca7944bb46de8bfc7badd07d0aa312ca29a95e3564e0fa15de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "explanation": "Cross-reference points to lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b, which is now lifecycle SPLIT; the rule is held by its active successor(s).",
+          "proposedCorrection": "Replace the reference with the active successors lk-1a35d7fc (art. 15.5.1) and lk-d1587fbb, lk-9a3a2141, lk-f5d0c37e, lk-2b0e8be6 (arts. 15.5.3-15.5.6).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b7c11d959b1d6f6c939938a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8043a0713a358615e88360d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef0a2fc8be6070b3ea5f655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e46b762ef853fcedab33aa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94c2ba74a141ed98720bb292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f402bc1b7dd061ccf85644",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de2e9b25d86af416c5f19ab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f72917296bd1e1975eae4132",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-434f30a6359a6ae9de527234",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-310b6b5506feeefdaa265982",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97417583151a27219344547c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f0b68fce14e9d94add07b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ded415877b7255fbe9e1c9e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe036e9f98b719c89ee54579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9e197bc64bd17b0fb5635b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b92c6d0a0a391cd1fa09e75",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd"
+      },
+      "unreadSources": [
+        "Government implementing rules on cost determination and recovery under DABM art. 15.8.17 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f0e69d8cc945e3ca7944bb46de8bfc7badd07d0aa312ca29a95e3564e0fa15de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out an annex IV activity (waste management, dangerous substances, permit-bound water abstraction) is an operator from whom the Flemish authority can recover title XV costs.",
+        "blind": true
+      },
+      "notes": "Arts. 15.8.12-15.8.16 verified against the archived Codex text (15.8.12, 15.8.13, 15.8.16 from 2007-04-30; 15.8.14 from 2024-07-20; 15.8.15 from 2009-02-14); no future versions listed. Recovery claim, writ, privilege/mortgage, five-year term and waiver are one coherent authority recovery procedure. Only a stale cross-reference."
+    },
+    {
+      "propositionId": "lk-1015fa80-5443-4439-a623-b19af3b2eef6",
+      "inputSha256": "5955e66ca0831ce98a1ea96c169dea917fa957882fb61eb17a098e8c0fd033ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "explanation": "Cross-reference points to lk-7a0621fc-f21b-4e7d-9d3a-2c5f1bb106db and lk-74e7d3a0-6aef-4e8f-baf3-ff2ad00f11f6, which is now lifecycle SPLIT; the rule is held by its active successor(s).",
+          "proposedCorrection": "Replace the reference with the active successors lk-a05e51a6 (16.6.2), lk-ca9dc713 (16.6.3), lk-c2a6263a (16.6.3ter), lk-8fc31a2b and lk-804d6d04 (16.6.3quater), lk-2787c4a1 (16.6.3quinquies).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2/text",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "explanation": "Art. 16.1.3, § 4 (from 1 April 2026) treats non-compliance with art. 16.1.1, § 1, 5°/2 and 20° as an infringement, but its second paragraph empowers the Flemish Government to regulate the end of that rule (buitenwerkingtreding); the record presents § 4 without that sunset power.",
+          "proposedCorrection": "Add that the Government may end the effect of art. 16.1.3, § 4, first paragraph, after which those breaches would fall back under the criminal offence of art. 16.6.1, § 1 unless listed as infringements.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1c660e22ce3d3c3527227e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9072a336390926a0049ebc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-902f0ae6dbff0e427b1b9c47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd1e0305ef2e03414f702e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6130cb0bf16b3b3756a8c3b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e741039a1f63c29dcdcc0749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e5e6dcfd1712c26cac941f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd9895ec43c0ff1a8919df6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18f7012c02dd98eb36529b3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3376743d25e79b5f130537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f57555692c3b45047a697455",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9295eb383e02ba79cbfd7613",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-065ee08b19c7a23df7637018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf1097ce8b543e91d5e7451",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02d59f5e8d7291bcbd58ad9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b6696bfc95224bb78290dae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22c0d7744f0220cf24670c7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-310b6b5506feeefdaa265982",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97417583151a27219344547c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-102d255d77c45089769cc6e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d059c3ee5c305f964402c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93ad8555336ac0ef889b6e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-204f9c963b228cb7009ace00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2937b15b29773974deedcfc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1753516f9f93882a6a5cd4fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023",
+        "Omgevingshandhavingsbesluit annex 1 list of infringements (only via lk-b35272e3)"
+      ],
+      "attestation": {
+        "propositionSha256": "5955e66ca0831ce98a1ea96c169dea917fa957882fb61eb17a098e8c0fd033ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Breaches of Flemish environmental rules (VLAREM, materials decree, soil decree) by a construction company on its sites or depots are punishable under this general offence.",
+        "blind": true
+      },
+      "notes": "Art. 16.6.1 § 1 (from 2026-04-01) ranges and exclusions 1°-6° verified; special ranges of 16.6.2, 16.6.3, 16.6.3ter-quinquies (from 2018-07-12) correct; art. 16.1.1 (from 2026-12-03) lists 5°/2 and 20°. DABM ranges are read as set by the decree, consistent with the wave instruction; the record flags the Criminal Code question as unexamined. No active duplicate (parent lk-97ada61c is SPLIT)."
+    },
+    {
+      "propositionId": "lk-22013a5e-dc94-46c1-9dc4-3b3a3be4705e",
+      "inputSha256": "d01d5ab1d2a6e2ff7cbba5bdd245439e204a52d4816d6b04944ed3967178f419",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "explanation": "Cross-reference points to lk-7a0621fc-f21b-4e7d-9d3a-2c5f1bb106db and lk-74e7d3a0-6aef-4e8f-baf3-ff2ad00f11f6, which is now lifecycle SPLIT; the rule is held by its active successor(s).",
+          "proposedCorrection": "Replace the reference with the active successors lk-a05e51a6, lk-ca9dc713, lk-c2a6263a, lk-8fc31a2b, lk-804d6d04 and lk-2787c4a1.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-902f0ae6dbff0e427b1b9c47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1c660e22ce3d3c3527227e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9072a336390926a0049ebc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9295eb383e02ba79cbfd7613",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-065ee08b19c7a23df7637018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf1097ce8b543e91d5e7451",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a4d481b0eb47d8cf9f8d15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1015fa80-5443-4439-a623-b19af3b2eef6": "5955e66ca0831ce98a1ea96c169dea917fa957882fb61eb17a098e8c0fd033ae"
+      },
+      "unreadSources": [
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023 (procedure for administrative prosecution, art. 28)"
+      ],
+      "attestation": {
+        "propositionSha256": "d01d5ab1d2a6e2ff7cbba5bdd245439e204a52d4816d6b04944ed3967178f419",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that commits an environmental offence may be prosecuted administratively and fined under this range.",
+        "blind": true
+      },
+      "notes": "Art. 16.6.5 (from 2026-04-01) verified; 'deze afdeling' is chapter VI, afdeling I Misdrijven (arts. 16.6.1-16.6.5) per the archived table of contents, which also covers the art. 16.6.1, § 2 offences ('such as' wording keeps the list open). Infringements of afdeling II (art. 16.6.6, EUR 50-400,000) correctly kept apart."
+    },
+    {
+      "propositionId": "lk-28f60ca7-c8c5-4869-b55e-db02b3cbf9b7",
+      "inputSha256": "ca91fa004181587c2e3d0204baefabefeadc8e9655a68726cc5d78b879773d24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "explanation": "Cross-reference points to lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b, which is now lifecycle SPLIT; the rule is held by its active successor(s).",
+          "proposedCorrection": "Replace the reference with lk-1a35d7fc (art. 15.5.1) and the defence records lk-d1587fbb, lk-9a3a2141, lk-f5d0c37e, lk-2b0e8be6.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea9511064bca33ee90bae166",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b81c2a4010576ad01c9ee1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20cc7c1f69aa6668b1f5a6ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4cd3768ad0727ae8fb00c64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a92a117c4350f46b13fabe75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9e197bc64bd17b0fb5635b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b92c6d0a0a391cd1fa09e75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f0b68fce14e9d94add07b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ded415877b7255fbe9e1c9e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe036e9f98b719c89ee54579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32602ec73e18d0a88a2847b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60c072f2d1c399733f7ec6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f871129e792b5d551aa9890",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66141f022ed68bda21fc7402",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3103376ea0b3108c501eeabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd7de6f0eb686c0394a477d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67d38bbbe2cfe71506e24860",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ddfc217f20cc93e0caa41b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-713aefa0769ee03822baa11c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c5b43377ccbfbb8879a13bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f41505b0-5674-4956-babe-02597df3733a": "102eba25780cf276b640b2c1e47fb5171afb60a5917e43d2355b6448a1baa02b"
+      },
+      "unreadSources": [
+        "Directive 2004/35/EC (Environmental Liability Directive, not archived)",
+        "Soil Decree of 27 October 2006 (soil damage handled there, not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "ca91fa004181587c2e3d0204baefabefeadc8e9655a68726cc5d78b879773d24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies handling dangerous substances, waste or permit-bound dewatering can be operators facing an imminent threat of environmental damage on a site.",
+        "blind": true
+      },
+      "notes": "Arts. 15.2.1-15.2.2 (from 2007-04-30), scope art. 15.1.2 and all exclusions of art. 15.1.6 §§ 1-7 verified; art. 15.2.3 with empty Codex date correctly not used as evidence. Prevent-and-inform duties in one chapter-II record is a justified non-split. No active duplicate (parent lk-8efb29d3 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-3b0fde02-f42e-4f99-bccc-a708d5319ed9",
+      "inputSha256": "e0495d7c184d79a584adf8f36cd6d7755c11dce4db6f7f5c2e9efd46ad7676ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "explanation": "Cross-reference points to lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b, which is now lifecycle SPLIT; the rule is held by its active successor(s).",
+          "proposedCorrection": "Replace the reference with lk-1a35d7fc (art. 15.5.1) and the defence records lk-d1587fbb, lk-9a3a2141, lk-f5d0c37e, lk-2b0e8be6.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee6fce51584da1f98b53ecf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39b6617e7acff04c999b57e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d199f264b09979554c1f9141",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8dc7671ee449e365286bd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4998e5b5c22a435f19a509",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a92a117c4350f46b13fabe75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e197bc64bd17b0fb5635b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f0b68fce14e9d94add07b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ded415877b7255fbe9e1c9e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe036e9f98b719c89ee54579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32602ec73e18d0a88a2847b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60c072f2d1c399733f7ec6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b92c6d0a0a391cd1fa09e75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f871129e792b5d551aa9890",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66141f022ed68bda21fc7402",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3103376ea0b3108c501eeabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd7de6f0eb686c0394a477d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67d38bbbe2cfe71506e24860",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ddfc217f20cc93e0caa41b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-713aefa0769ee03822baa11c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea9511064bca33ee90bae166",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b81c2a4010576ad01c9ee1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c5b43377ccbfbb8879a13bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f41505b0-5674-4956-babe-02597df3733a": "102eba25780cf276b640b2c1e47fb5171afb60a5917e43d2355b6448a1baa02b"
+      },
+      "unreadSources": [
+        "Directive 2004/35/EC (Environmental Liability Directive, not archived)",
+        "Soil Decree of 27 October 2006 (soil damage handled there, not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "e0495d7c184d79a584adf8f36cd6d7755c11dce4db6f7f5c2e9efd46ad7676ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company whose annex IV activity causes environmental damage on a site is the operator who must notify, contain and remediate.",
+        "blind": true
+      },
+      "notes": "Art. 15.3.1 1°-3° and art. 15.3.3 (from 2007-04-30), definition of milieuschade (15.1.1, 1°, from 2024-07-20), scope and art. 15.1.6 exclusions verified. The after-damage duties of one article list plus the proposal duty are kept together as one chapter-III duty set; acceptable. No active duplicate."
+    },
+    {
+      "propositionId": "lk-654558d4-edb0-4cee-9d54-bb744c272519",
+      "inputSha256": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "explanation": "Cross-reference points to lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b, which is now lifecycle SPLIT; the rule is held by its active successor(s).",
+          "proposedCorrection": "Replace the reference with lk-d1587fbb (15.5.3), lk-9a3a2141 (15.5.4), lk-f5d0c37e (15.5.5), lk-2b0e8be6 (15.5.6) and lk-1a35d7fc (15.5.1).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "explanation": "For the third-party defence art. 15.5.1, § 4 requires the operator first to recover the costs from the third party and only then to use the reimbursement procedure for the unrecoverable part; the exception summary omits this (it is stated in lk-d1587fbb).",
+          "proposedCorrection": "Add 'after first seeking recovery from the third party (art. 15.5.1, § 4)' to the art. 15.5.3 summary or point to lk-d1587fbb.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84b500804b759f9b1d6946dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c84a2676f0a9e39de9162b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-848391baee0d4e4cfa2c5c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9e197bc64bd17b0fb5635b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b92c6d0a0a391cd1fa09e75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94c2ba74a141ed98720bb292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1669313298e3d3c4c3588036",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5e6b5156f425cb875d2eef1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd44dcca16973d502c7c6472",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59bb6696e5096f51df3497eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9079e25b415a787c174b1592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4cd6ded2ea994efaff6efb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b8e17f261b2201c1aced839",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32602ec73e18d0a88a2847b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60c072f2d1c399733f7ec6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a92a117c4350f46b13fabe75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f871129e792b5d551aa9890",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66141f022ed68bda21fc7402",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3103376ea0b3108c501eeabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd7de6f0eb686c0394a477d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67d38bbbe2cfe71506e24860",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ddfc217f20cc93e0caa41b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-713aefa0769ee03822baa11c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea9511064bca33ee90bae166",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b81c2a4010576ad01c9ee1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c5b43377ccbfbb8879a13bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f41505b0-5674-4956-babe-02597df3733a": "102eba25780cf276b640b2c1e47fb5171afb60a5917e43d2355b6448a1baa02b"
+      },
+      "unreadSources": [
+        "Directive 2004/35/EC (Environmental Liability Directive, not archived)",
+        "Soil Decree of 27 October 2006 (soil damage handled there, not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is the operator of an annex IV activity bears the costs of title XV measures and may be jointly liable with other contractors on the same site.",
+        "blind": true
+      },
+      "notes": "Arts. 15.4.1-15.4.2 (from 2007-04-30), cost definition 15.1.1, 30° (from 2024-07-20), arts. 15.5.1-15.5.6 and the soil-damage exclusion of 15.5.2 verified. Defences are summarised as exceptions with pointers, not duplicated as main rules."
+    },
+    {
+      "propositionId": "lk-d9bbe379-c7dc-4687-abed-c9e396110e54",
+      "inputSha256": "61318dd12f194f9513f6303d692a91fb5b8c8a13718195e935fd8145dab16ac9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "explanation": "Art. 4.3.1, second paragraph (version from 1 December 2025) provides that no environmental impact assessment is required for projects or project parts serving solely defence, or solely the response to civil emergencies, where the Flemish Government decides case by case that applying it would harm those purposes. The record lists the § 2 exclusions and the § 5 exemption of art. 4.3.3 but not this exclusion.",
+          "proposedCorrection": "Add the art. 4.3.1, second paragraph exclusion (defence and civil-emergency projects, by case-by-case Government decision) to the exceptions, citing the archived art. 4.3.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68782345536359bb2f246f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5725a1881333b08c14e3583f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-467f1ded04ae9e7f17312c8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ae73666066995d1fc672ade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d24fcfaa16c1da41bc0ba84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75f08e83912105689ac9646d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5175327560d713f95d8266a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de2e9b25d86af416c5f19ab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-575ea860e4cdf895a5a35dbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c50f021eedd780678b0a01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b246da19dfac07a10bb1ebc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59f859b0298aff4880deedf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f963058112957857a9a389b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fce686caa8ab9688db4b83b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3a5ed1f0f1dbe57e8c26e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f7eb71abf47de634b01e0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c005a972d0fd4a75467277b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8f42dbb924a335671f2b916",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 24 October 2025 implementing DABM title IV (annexes 1 and 2 with the designated project categories; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "61318dd12f194f9513f6303d692a91fb5b8c8a13718195e935fd8145dab16ac9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that itself applies for a permit for a designated project (for example its own depot or as developer) is the initiator who must screen or have an assessment made.",
+        "blind": true
+      },
+      "notes": "Art. 4.3.3 (version 2026-04-06 to 2099-12-31; next listed version 2100-01-01 not current), art. 4.3.6 (from 2026-08-20) incl. 90-day decision and extension, and art. 4.1.1, 5°, d) (2025-12-01 to 2029-05-31) verified. The decree of 10 July 2026 does not touch these articles in the consolidated text. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-f41505b0-5674-4956-babe-02597df3733a",
+      "inputSha256": "102eba25780cf276b640b2c1e47fb5171afb60a5917e43d2355b6448a1baa02b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "explanation": "The archived Codex lists a later version of annex IV under 'TOEKOMSTIGE ARTIKELVERSIES' with an empty start date ('BIJLAGE IV. (vanaf )'); it differs only in item 12 (Waste Shipment Regulation (EU) 2024/1157 instead of 1013/2006). The record says annex IV 'in this version applies from 29 January 2017' without mentioning that listed later version.",
+          "proposedCorrection": "Add that a later annex IV version with an unstated start date updates item 12 to Regulation (EU) 2024/1157; items 2, 6, 7 and 8 relied on are unchanged.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "explanation": "The statement that 'op het terrein van de onderneming' qualifies only transport, so that use and storage of dangerous substances on a client's site are covered, is a grammatical interpretation (consistent with 'onsite transport' in the ELD, which was not archived); it is stated as text in the condition, with the reasoning only in the limitations.",
+          "proposedCorrection": "Mark the reading in the condition as an interpretation of item 7 not confirmed against Directive 2004/35/EC.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c4998e5b5c22a435f19a509",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a92a117c4350f46b13fabe75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e197bc64bd17b0fb5635b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b92c6d0a0a391cd1fa09e75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32602ec73e18d0a88a2847b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60c072f2d1c399733f7ec6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14435c3b484039bb418fd86c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eeba5e6163e10c7008a7ec7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cce28d2594bfaf377be635f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f871129e792b5d551aa9890",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c5b43377ccbfbb8879a13bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66141f022ed68bda21fc7402",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67d38bbbe2cfe71506e24860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ddfc217f20cc93e0caa41b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3103376ea0b3108c501eeabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd7de6f0eb686c0394a477d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-713aefa0769ee03822baa11c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea9511064bca33ee90bae166",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b81c2a4010576ad01c9ee1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Directive 2004/35/EC (Environmental Liability Directive, not archived)",
+        "Soil Decree of 27 October 2006 (soil damage handled there, not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "102eba25780cf276b640b2c1e47fb5171afb60a5917e43d2355b6448a1baa02b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies manage waste, store and use dangerous substances and fuels and dewater under permit, which can fall under annex IV of title XV.",
+        "blind": true
+      },
+      "notes": "Arts. 15.1.1 (from 2024-07-20), 15.1.2, 15.1.5, 15.1.6 (from 2007-04-30) and annex IV (from 2017-01-29) verified. §§ 2-3 and 5-6 of art. 15.1.6 are only pointed to lk-28f60ca7, acceptable for a scope record. No active duplicate."
+    },
+    {
+      "propositionId": "lk-2b0e8be6-a256-4ab1-98bf-25f7f645ce4f",
+      "inputSha256": "b4d75a6689dc9e63adb696e0f3f6581f786f21c7a1f7e1e22f47f7028b21ca98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32602ec73e18d0a88a2847b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60c072f2d1c399733f7ec6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67d38bbbe2cfe71506e24860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ddfc217f20cc93e0caa41b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5e6b5156f425cb875d2eef1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd44dcca16973d502c7c6472",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84b500804b759f9b1d6946dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c84a2676f0a9e39de9162b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-848391baee0d4e4cfa2c5c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1669313298e3d3c4c3588036",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9079e25b415a787c174b1592",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea4cd6ded2ea994efaff6efb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b8e17f261b2201c1aced839",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d",
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd"
+      },
+      "unreadSources": [
+        "Soil Decree of 27 October 2006 (soil damage excluded from chapter V, not read)",
+        "Directive 2004/35/EC (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b4d75a6689dc9e63adb696e0f3f6581f786f21c7a1f7e1e22f47f7028b21ca98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is an operator under title XV may invoke this state-of-knowledge defence for remedial costs.",
+        "blind": true
+      },
+      "notes": "Art. 15.5.6 (from 2007-04-30) verified: cumulative no-fault and state-of-knowledge proof, remedial measures only, not for soil damage (15.5.2), via the 90-day procedure of 15.5.1. EXCEPTION_TO lk-654558d4 and DEPENDS_ON lk-1a35d7fc digests bound."
+    },
+    {
+      "propositionId": "lk-9a3a2141-b7c4-43ca-9642-67ce3b185966",
+      "inputSha256": "11d283d0b52566bc679f48be7fe4f62a8b647c347c404b200d4a96930d211e74",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32602ec73e18d0a88a2847b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60c072f2d1c399733f7ec6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67d38bbbe2cfe71506e24860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ddfc217f20cc93e0caa41b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5e6b5156f425cb875d2eef1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd44dcca16973d502c7c6472",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84b500804b759f9b1d6946dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c84a2676f0a9e39de9162b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-848391baee0d4e4cfa2c5c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1669313298e3d3c4c3588036",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59bb6696e5096f51df3497eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9079e25b415a787c174b1592",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d",
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd"
+      },
+      "unreadSources": [
+        "Soil Decree of 27 October 2006 (soil damage excluded from chapter V, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "11d283d0b52566bc679f48be7fe4f62a8b647c347c404b200d4a96930d211e74",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that causes damage while following a compulsory public-authority order (for example on public works) may invoke this defence.",
+        "blind": true
+      },
+      "notes": "Art. 15.5.4 (from 2007-04-30) verified, including the own-emission exception and soil exclusion. Dependencies bound."
+    },
+    {
+      "propositionId": "lk-d1587fbb-70c1-4ee0-bcbd-9a35a172be20",
+      "inputSha256": "d6fe021fa18038872570bde2b620b76959ecab29124c7a6178159da0bf445225",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32602ec73e18d0a88a2847b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60c072f2d1c399733f7ec6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67d38bbbe2cfe71506e24860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ddfc217f20cc93e0caa41b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5e6b5156f425cb875d2eef1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd44dcca16973d502c7c6472",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84b500804b759f9b1d6946dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c84a2676f0a9e39de9162b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-848391baee0d4e4cfa2c5c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1669313298e3d3c4c3588036",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59bb6696e5096f51df3497eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fcbfc48407c538132180441",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d",
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd"
+      },
+      "unreadSources": [
+        "Soil Decree of 27 October 2006 (soil damage excluded from chapter V, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "d6fe021fa18038872570bde2b620b76959ecab29124c7a6178159da0bf445225",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "On multi-contractor sites the third-party defence and its exclusion of appointees and performing agents matter for main contractors.",
+        "blind": true
+      },
+      "notes": "Art. 15.5.3 and 15.5.1 § 4 (from 2007-04-30) verified; the subcontractor reading is correctly flagged as interpretation. Dependencies bound."
+    },
+    {
+      "propositionId": "lk-f5d0c37e-1ee0-46ce-a961-d19a352de381",
+      "inputSha256": "ff11b25eeb7c9a4944540a6a94b5db968a90552eb4963f6b69637f19ece8050a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32602ec73e18d0a88a2847b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60c072f2d1c399733f7ec6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67d38bbbe2cfe71506e24860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ddfc217f20cc93e0caa41b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5e6b5156f425cb875d2eef1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd44dcca16973d502c7c6472",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84b500804b759f9b1d6946dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c84a2676f0a9e39de9162b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-848391baee0d4e4cfa2c5c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1669313298e3d3c4c3588036",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59bb6696e5096f51df3497eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9079e25b415a787c174b1592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4cd6ded2ea994efaff6efb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d",
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd"
+      },
+      "unreadSources": [
+        "Soil Decree of 27 October 2006 (soil damage excluded from chapter V, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "ff11b25eeb7c9a4944540a6a94b5db968a90552eb4963f6b69637f19ece8050a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating under an environmental permit may invoke the permit defence for remedial costs where the permit implements an annex IV measure.",
+        "blind": true
+      },
+      "notes": "Art. 15.5.5 (from 2007-04-30) verified: cumulative no-fault and express permit compliance, permit as applicable on the date of the event, remedial measures only, soil excluded. Dependencies bound."
+    },
+    {
+      "propositionId": "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0",
+      "inputSha256": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "explanation": "Cross-reference points to lk-be47b4a6-056a-4047-b7de-85332da2b5f4, which is now lifecycle SPLIT; the rule is held by its active successor(s).",
+          "proposedCorrection": "Replace the reference with lk-654558d4-edb0-4cee-9d54-bb744c272519 (arts. 15.4.1-15.4.2).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-848391baee0d4e4cfa2c5c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1669313298e3d3c4c3588036",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fcbfc48407c538132180441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5e6b5156f425cb875d2eef1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd44dcca16973d502c7c6472",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c84a2676f0a9e39de9162b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Soil Decree of 27 October 2006 (soil damage excluded from chapter V, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator construction company that wants reimbursement of title XV costs under a defence must use this 90-day registered-letter procedure.",
+        "blind": true
+      },
+      "notes": "Art. 15.5.1 §§ 1-4 (from 2007-04-30) verified: 90-day forfeiture term, 60-day decision, Minafonds credit limit, third-party recourse first; soil excluded (15.5.2). No relationships needing digests."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

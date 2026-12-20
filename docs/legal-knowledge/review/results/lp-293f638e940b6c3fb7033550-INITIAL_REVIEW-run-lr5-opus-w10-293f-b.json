@@ -1,0 +1,692 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-293f638e940b6c3fb7033550",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-293f-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "670cca295e92276c4ad784e79f9d66b19d287b8e",
+  "startedAt": "2026-12-16T03:08:26Z",
+  "completedAt": "2026-12-16T03:11:41Z",
+  "assigned": [
+    "lk-7194b290-db3b-4958-a76d-b9f5a94aa089",
+    "lk-90eb83fd-6c7a-4222-8140-c5cf29fd7b19",
+    "lk-d96207e3-47d8-42da-b8e7-db575758c725",
+    "lk-da3115be-7ccf-4538-b9ff-1d31323a2f15",
+    "lk-dc04cf35-9863-4808-8bd2-bf47e087581e",
+    "lk-e0725af2-ec2d-4281-a50c-d75289a66a8b",
+    "lk-eff63446-0ece-49de-ba12-e35e7a7cf48b",
+    "lk-fbf291b9-9e19-4d46-b6c9-bba040904668",
+    "lk-fe67b449-e9ee-426a-8b0c-4581ce95657b",
+    "lk-ff8353eb-d786-4c3f-afae-d46744de8718"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7194b290-db3b-4958-a76d-b9f5a94aa089",
+      "inputSha256": "75a16f0543345771f63fa89056155b2fcfa81f7c7604c9a9361c8a674b9a8ccc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins the substantive subsidy entitlement of art. 5.47/1 § 3 (discretionary ministerial subsidy within budget credits, 30% of market rent, 27 years running from the first lease, project types) with the separate application procedures of § 4 (application in principle for an unbuilt project, then a definitive application within five years), § 5 (direct definitive application for a fully habitable project) and § 6 (EPC at construction). These have different triggers and documents and are independently amendable; e.g. the six-year permit age applies only to the § 4 application in principle and only to new build, rebuild, partial rebuild and major energy renovation, not to the § 5 application or to a grondige renovatie.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) the § 3 subsidy entitlement (30% of market rent under the art. 5.111 estimation model, 27 years from the entry into force of the first lease, eligible project types, letting under part 10, within budget credits, annual indexation) and (b) the application documents per track (§ 4 in principle plus definitive application within five years; § 5 completed project; § 6 EPC at construction), stating the six-year permit limit only for the § 4 application in principle and the listed project types.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The 27-year term runs from the entry into force of the first lease concluded for a dwelling of the project; the record states the term without its start.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add 'counted from the entry into force of the first lease between the housing company and a tenant of a conventioned dwelling of the project'."
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The definitive application under § 4 is filed 'bij het agentschap' without the text naming the Projectportaal; only the application in principle (§ 4) and the § 5 application are expressly made via the Projectportaal.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Say the § 4 application in principle and the § 5 application go through the Projectportaal."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-604611f2af038687e2c91510",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dd752881562e2fb4969e3d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2cd5d1f368c7139696587d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05528fb9d30e33cb8802c28a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68982e5d1b88febc895be375",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe03cd4569d24403cd5ed74b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energiebesluit van 19 november 2010 (definitions in art. 1.1.1 § 2, 46/2°, 47/2°, 50°, 110° and art. 9.2.11 EPC at construction)",
+        "Vlaamse Codex Wonen van 2021 art. 4.42 and art. 5.111 (only partially relevant)"
+      ],
+      "attestation": {
+        "propositionSha256": "75a16f0543345771f63fa89056155b2fcfa81f7c7604c9a9361c8a674b9a8ccc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The addressee is the social housing company (woonmaatschappij); a construction contractor is only indirectly concerned as the producer of the provisional-acceptance record.",
+        "blind": true
+      },
+      "notes": "Text and version (ID 1530695 from 26 September 2025, no end date and no future version in the archived Codex JSON) verified; quotes match. Compound record: entitlement plus three application tracks."
+    },
+    {
+      "propositionId": "lk-90eb83fd-6c7a-4222-8140-c5cf29fd7b19",
+      "inputSha256": "b0df470c432546e2de0981a9f8cb3ad078206c1315b641660462c421ddc1c00d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The permit item in § 1, 3° and § 2, 3° also covers partial rebuild (gedeeltelijke herbouw); the title lists only new build, rebuild and major energy renovation. The application also requires further items (project description, market-rent elements, intention agreement in § 1, main lease agreements in the definitive applications) not listed; the limitation on empty arrays bounds this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add partial rebuild to the permit item, and say the list of documents is not exhaustive."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The 14-day completeness rule is stated once but applies separately to the application in principle and the definitive application, each followed by a two-month ministerial decision; acceptable as summary.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e326c1bd5b693c3d3e1a7473",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f0faca7d8e843940af516c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a38ab5b782c8adc9ee7252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6664160ac24388cf20e44292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eecb88b83751e1795ac4f036",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed4cf9ee49fe549d2120c0ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64afa111a91bbdd89e1196ea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Energiebesluit van 19 november 2010 (definitions referred to)"],
+      "attestation": {
+        "propositionSha256": "b0df470c432546e2de0981a9f8cb3ad078206c1315b641660462c421ddc1c00d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as private initiator (developer) of social or conventioned rental housing in Flanders is the addressee, and as contractor it produces the provisional-acceptance deed the initiator must file.",
+        "blind": true
+      },
+      "notes": "Art. 5.47/4 version 1514913 from 30 August 2024 is current in the archived Codex JSON (no end date, no future version). Quotes and logic of the two tracks are correct."
+    },
+    {
+      "propositionId": "lk-d96207e3-47d8-42da-b8e7-db575758c725",
+      "inputSha256": "af38e3514d79fe769eafedd1ad8eb9146e6eb012118b6a5b8c37f5c9ca00486c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. XVI.4 § 3 applies to every undertaking whose consumer dispute is not resolved within a reasonable time under art. XVI.3, not only to undertakings bound to out-of-court resolution: it must state whether it is bound or willing to use out-of-court resolution, name the competent entity and whether it is qualified, and otherwise give the Consumer Ombudsman's details. The title ('An undertaking bound to ... must say so ... and when a complaint stays unresolved must ...') restricts the § 3 duty to bound undertakings, so a construction firm not bound to ADR would wrongly conclude it owes no written notice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) § 1-2: an undertaking bound to out-of-court resolution informs consumers clearly, with how to obtain details and the qualified entity's contact details and website, repeated where applicable on its website and in its general terms; and (b) § 3: any undertaking, when a consumer dispute is not resolved within a reasonable time under art. XVI.3, on its own initiative gives in writing or on another durable medium the §§ 1-2 information and states whether it is bound or willing to use ADR, with the competent entity, whether it is qualified and, if not, the Consumer Ombudsman's contact details. Keep the § 4 proof duty as a note.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "'No platform link is owed' after the repeal of Regulation 524/2013 is an inference; the archived Code still cites art. 14. Keep it as a limitation, not a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e12"],
+          "proposedCorrection": "Move to limitations and phrase as an interpretation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dac090bb612c628e4e235156",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83418f0ad020a68b910c4bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51a9e6359ff32a10e3ddfc7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ff5ea5724839653ba6ff32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751f1b223270e64b59ee7bdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4217a5e6c544dd383cec162f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6e6bd6be906efe8845d61a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "af38e3514d79fe769eafedd1ad8eb9146e6eb012118b6a5b8c37f5c9ca00486c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or renovation firm contracting with private consumers is an undertaking under Book XVI.",
+        "blind": true
+      },
+      "notes": "Art. XVI.4 checked in the archived Code (last amended 2017, no later footnote); Regulation (EU) 2024/3228 arts. 1-2 checked."
+    },
+    {
+      "propositionId": "lk-da3115be-7ccf-4538-b9ff-1d31323a2f15",
+      "inputSha256": "df440c84c93795749e2e269b372581f5f912bfa70291e183f83c3e6c30751811",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The second subparagraph of § 2 (a consumer contract may be interpreted in the light of directly related commercial practices) is an interpretation aid, not a condition of the drafting duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move it to a note or the action text."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-deed8164f9f003587f4de70f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fed95d4f430412551d168b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da1049eedbb8f3a7c2acdaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df440c84c93795749e2e269b372581f5f912bfa70291e183f83c3e6c30751811",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Written quotations and general terms used by a construction company with private customers are consumer contract terms.",
+        "blind": true
+      },
+      "notes": "Art. VI.37 checked in the archived Code; no amendment since insertion; clarity duty and contra proferentem rule with the Book XVII injunction exception correctly stated."
+    },
+    {
+      "propositionId": "lk-dc04cf35-9863-4808-8bd2-bf47e087581e",
+      "inputSha256": "46b62a0ee0d312e72848b3a269a569b64f019ef2c2c29f301f90640a2052f42c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The sanction 'not bound' attaches to 'dit lid', the second subparagraph of § 2 (express acknowledgement and button label); the record's 'these requirements' after an action that also includes the first subparagraph (drawing attention to the information) could be read as extending the sanction to it. The sanction is a consequence, not an exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State that the consumer is not bound if the acknowledgement or button-label requirement is not met, as a consequence."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Since 27 September 2026 (Act of 22 July 2026, art. 9) § 2 also refers to art. VI.45 § 1, 22° (commercial durability guarantee label); the action lists only the 1°, 5°, 15° and 16° items. Since 14 August 2026 the article sits in section 2 (distance contracts not concerning financial services, art. VI.44/4).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the 22° item and the section scope."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b486450fa2c0652d6ea10fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c4804c10787c0c09983f33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-048ca0d4969ab32f1fcc952e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "46b62a0ee0d312e72848b3a269a569b64f019ef2c2c29f301f90640a2052f42c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies if a construction company lets private customers order or accept a paid offer online; the archived distance-contract chapter contains no exclusion for construction contracts.",
+        "blind": true
+      },
+      "notes": "Art. VI.46 and VI.45 checked in the archived Code including 2026 amendments."
+    },
+    {
+      "propositionId": "lk-e0725af2-ec2d-4281-a50c-d75289a66a8b",
+      "inputSha256": "ebee4d60beade96ea7a1979d67ef2323579b02ab02cfa2865556b3f3f6e48fdd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "For 1°, prior express consent and acknowledgement are required only where the contract places a payment obligation on the consumer; the action presents them as unconditional.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Add 'where the contract involves a payment obligation'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-04f1b9c25fbed2fedd643c08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53853f18702b433692b4f396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe2aa6032ca0a5d40d3e9fea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ebee4d60beade96ea7a1979d67ef2323579b02ab02cfa2865556b3f3f6e48fdd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Distance contracts for repairs, maintenance or made-to-measure goods with private customers are common for construction and renovation firms.",
+        "blind": true
+      },
+      "notes": "Art. VI.53 checked (last amended 2022). The limitation that the distance-contract list has no construction item, unlike art. VI.73, 14°, is correct; the chapter scope articles VI.44/2 and VI.44/4 contain no construction exclusion. A selective exception list of one article is acceptable as one exception record."
+    },
+    {
+      "propositionId": "lk-eff63446-0ece-49de-ba12-e35e7a7cf48b",
+      "inputSha256": "88d40f1e8970eade83209ee5b2084b91e2010a17ead39d77c90befd3b87c68b6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines two penalty articles with different levels and offences (art. XV.77 level 2: unregistered KBO activity or establishment unit, knowingly false KBO request, breaches of arts. III.74-III.77 and III.81; art. XV.78 level 3: activity after refusal or deletion), each independently amendable; XV.78 is placed under 'conditions' although it is a separate offence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Split into separate records for XV.77 (perhaps grouped by KBO registration offences versus information-duty breaches) and XV.78, each linked to the obligation it sanctions.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The fine ranges are presented as the applicable amounts (EUR 26-10,000 / 26-25,000) without the general criminal-law reading. From 1 September 2026 Criminal Code Book I art. 78 § 1 (Act of 29 February 2024) governs penalties in special laws not expressed as Criminal Code levels 1-8: a maximum fine above EUR 25 is read as a level-1 penalty and the minimum and maximum special-law amounts are multiplied by 8, while for facts before entry into force the opdeciemen of the Act of 5 March 1952 apply. Art. XV.69 makes Book I of the Criminal Code applicable. The record says only that the surcharge multiplier was not checked, so the amounts are stale/incomplete for facts from 1 September 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "State the XV.70 amounts as the base amounts and add: for facts from 1 September 2026, read under Criminal Code art. 78 (amounts x 8, level-1 Criminal Code penalty); for earlier facts, plus opdeciemen; whether the turnover-based ceiling survives the conversion is unknown. Drop the 'not checked' wording.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "XV.78 2° (continuing a prohibited activity three days after a final judgment) and the sealing measure are omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ee5255265893412c20fad10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9100c36f23c18fa73bb439f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21ac27d6fb1bbf52375d036e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e077bc5c3297e02887ebf28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf1b7c17010c3a6f2ba98d78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b844882c0869616b4a7374e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3212e2bc6c3863da6aea2233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00b4f282c2ab4d0867afe357",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-409edcbf7e062856dc7ad7db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44641bc4b9ac36fbd24eb59b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60e437bbe9db01a9118aaf24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bab0aa799dbf90193488db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71dcf1325456ea3fb3f61659",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "88d40f1e8970eade83209ee5b2084b91e2010a17ead39d77c90befd3b87c68b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian construction company is a KBO-registrable undertaking bound by the information duties of arts. III.74 ff.",
+        "blind": true
+      },
+      "notes": "XV.70, XV.77, XV.78 checked in the archived Code; Criminal Code Book I art. 78 read in the archived introduction Act of 29 February 2024 (entry into force 1 September 2026)."
+    },
+    {
+      "propositionId": "lk-fbf291b9-9e19-4d46-b6c9-bba040904668",
+      "inputSha256": "c28cdd5846cdbdcec4de5667ff128c53fa44f8a682bacba0e7aaa6afc83c2778",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor example (site staff receiving materials from a carrier) is the main construction case, yet whether domestic road haulage is governed by Title 4 of Book X or by the Road Haulage Act of 15 July 2013 / CMR is not established; the limitation says so, but the actor text should be hedged accordingly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'if the delivery is a contract of carriage governed by Title 4 of Book X' to the actor text."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The third subparagraph (when the carrier points out damage or partial loss at delivery, the consignee must immediately allow inspection) is omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5328bcd4f3cf5cd8b1f8b62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46630e795877f465f9b9234d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5466b2c4795067f9c8ec6b9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dc6aa52f053ef219d476b3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-929d97b4baf2d35ebd6b523a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0835eda27c306e9750c28c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 15 July 2013 on road haulage", "CMR Convention of 19 May 1956"],
+      "attestation": {
+        "propositionSha256": "c28cdd5846cdbdcec4de5667ff128c53fa44f8a682bacba0e7aaa6afc83c2778",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies routinely take delivery of materials and equipment carried by third parties.",
+        "blind": true
+      },
+      "notes": "Art. X.47 wording, deadlines and exceptions correctly stated; X.49-X.50 read for context."
+    },
+    {
+      "propositionId": "lk-fe67b449-e9ee-426a-8b0c-4581ce95657b",
+      "inputSha256": "618771bd1c6517f0b1d6037f6d440f8b80e05b3f75a621f2c23ca05463d2c4ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ccea8b01b203f0ed203fa1e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-590e22e59a606ad65bc2e0cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216ad7a63a589f8342d6f417",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "618771bd1c6517f0b1d6037f6d440f8b80e05b3f75a621f2c23ca05463d2c4ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that use sector model terms, and their federations, can be joint defendants in an injunction against unfair terms.",
+        "blind": true
+      },
+      "notes": "Art. XVII.12 checked; accurate procedural reference record with bounded timing note."
+    },
+    {
+      "propositionId": "lk-ff8353eb-d786-4c3f-afae-d46744de8718",
+      "inputSha256": "9812ba3a589a57802428158b35651bb4408ba92a325ece574db9adc66ee61f61",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. VI.73, 14° excludes the withdrawal right for off-premises contracts concerning the construction of new buildings and the substantial conversion of existing buildings. For those contracts there is no withdrawal period, so the express-request-on-durable-medium rule of art. VI.65 § 2, second subparagraph, and the no-cost consequence of art. VI.71 § 4 do not bite. This is the core construction case and the record (and its Flie note on recording a private customer's request to start work) omits it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add an exception: no withdrawal right, hence no express-request requirement or VI.71 § 4 consequence, for off-premises contracts concerning the construction of new buildings and substantial conversion of existing buildings (art. VI.73, 14°); other renovation and repair contracts remain covered.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Three independently amendable duties of art. VI.65 (§ 1 information on paper or durable medium; § 2 first subparagraph copy or confirmation of the contract; § 2 second subparagraph express request and acknowledgement before services start in the withdrawal period) are combined with the art. VI.71 § 4 cost consequence of another article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into a VI.65 § 1-2 information/copy record and a record on starting services during the withdrawal period (VI.65 § 2 second subparagraph with the VI.71 §§ 3-4 consequences).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "VI.71 § 4, 1° also frees the consumer from costs where the enterprise failed to give the withdrawal information of art. VI.64 § 1, 7° and 9°; and under § 3 a consumer who made the express request and then withdraws pays a proportionate amount.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1573eae39ef6933e42bf803b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19a6cad51a92b5b1c757de61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb21379f0360e6394b80a747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726448d68da9af4d4b143b3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92adad804eed7cc165cff70c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9705091efaebe8b9f3f9b9b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9812ba3a589a57802428158b35651bb4408ba92a325ece574db9adc66ee61f61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation and repair contracts signed at a private customer's home are off-premises contracts of construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. VI.64-VI.73 read in the archived Code, including VI.66 scope and VI.73, 14°."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

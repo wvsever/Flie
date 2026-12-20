@@ -1,0 +1,605 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8e82886ed47836756fa00fdc",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-c4d42-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "69728a8a34c71a69fe39c830f41813adb5e52811",
+  "startedAt": "2026-12-16T03:47:29Z",
+  "completedAt": "2026-12-16T03:49:20Z",
+  "assigned": [
+    "lk-a39828f4-af4d-49b4-be29-7108b916d043",
+    "lk-a6ab22c9-372e-469f-a419-cbd6e3443e6c",
+    "lk-ad379fce-39a7-4e75-b089-98630dc667ff",
+    "lk-b3e7455d-b062-4440-9962-3e5976d85438",
+    "lk-b750693a-dd78-4f85-89b3-6fffb29d3487",
+    "lk-c0ad2a63-0e07-4d10-b514-83e92916007a",
+    "lk-e3772934-8cbf-4b26-bbe1-31f868ed78f6",
+    "lk-ef01f884-4918-4447-8d44-9046bfe80aad",
+    "lk-fff11bed-2690-4dfa-be5a-f2077173a45a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a39828f4-af4d-49b4-be29-7108b916d043",
+      "inputSha256": "a855e65e70886324c1a961fb3675a0a5fe2db525e7567bcd31b6faf19f65c657",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 42 § 3, first paragraph, 1° (archived consolidated text, passage p-c7bd38f441d73d5ca1e2c447) provides that, unless the contract documents provide otherwise, art. 69 on optional exclusion grounds does not apply to the negotiated procedure without prior publication for contracts whose estimated value is below the relevant EU publication threshold. This cross-referenced derogation is missing, so the record overstates where the authority's power to exclude under art. 69 applies, notably for the small public works contracts most relevant to construction SMEs.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception quoting art. 42 § 3: unless the contract documents provide otherwise, art. 69 does not apply to the negotiated procedure without prior publication for contracts below the EU publication threshold; reflect it in the title and add the art. 42 passage as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says the three-year period runs since 31 May 2022 from the sanctioning decision without saying this applies only to grounds 1°, 3°, 4°, 8° and 9°; the timing entry states it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Add 'for grounds 1°, 3°, 4°, 8° and 9°' in the title.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd92ecc085d585d5e7f887f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2bad6f675c139df59307d7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05ef94cff7628ce3e4929b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 18 May 2022 amending the Public Procurement Act (not archived)"],
+      "attestation": {
+        "propositionSha256": "a855e65e70886324c1a961fb3675a0a5fe2db525e7567bcd31b6faf19f65c657",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts under the 2016 Act and may face product-liability claims for products they supply; the records state these rules with their scope limits.",
+        "blind": true
+      },
+      "notes": "Art. 69 text, art. 92 value exclusion, 2022 insertion and its commencement verified against the archived consolidated text; art. 42 § 3 derogation missing."
+    },
+    {
+      "propositionId": "lk-a6ab22c9-372e-469f-a419-cbd6e3443e6c",
+      "inputSha256": "328ddaec1886d8fa712aa5f931900987d06f5c243a25d17c509f8ca79f55675c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "§ 5 detailed rules are said not to be read although the award royal decree of 18 April 2017 is archived; a check of its variant and option provisions would close this gap.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Check the royal decree of 18 April 2017 for rules on variants and options and cite or state them as limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cda5f74c0b8fef50791ab0ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9abcd22fc5d0bfd4073946e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94fedc8845b0b4ffbf8cc5b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "328ddaec1886d8fa712aa5f931900987d06f5c243a25d17c509f8ca79f55675c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts under the 2016 Act and may face product-liability claims for products they supply; the records state these rules with their scope limits.",
+        "blind": true
+      },
+      "notes": "Art. 56 § 1 statement rule, consequence of no statement, free variants/options and link to subject verified; art. 92 exclusion correct."
+    },
+    {
+      "propositionId": "lk-ad379fce-39a7-4e75-b089-98630dc667ff",
+      "inputSha256": "ebb791dc4d9064108f8c958e2f65c689ff59c24507a08601c7b2f40424de0446",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b240f044288134b19f3fa1c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-783b4a8e8adaef0e499da8c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0be882d220ff3cb7966bc0dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b0bce031c923b5792abc4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96ff6c9a6f88198736ed9d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96226db47a06e49498ca210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d43bf0f1762780be6be881a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ebb791dc4d9064108f8c958e2f65c689ff59c24507a08601c7b2f40424de0446",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts under the 2016 Act and may face product-liability claims for products they supply; the records state these rules with their scope limits.",
+        "blind": true
+      },
+      "notes": "Art. 136 § 1 first and second paragraphs, art. 94 personal scope and art. 162 exclusion verified; the record correctly avoids asserting the art. 56 no-statement consequence for title 3."
+    },
+    {
+      "propositionId": "lk-b3e7455d-b062-4440-9962-3e5976d85438",
+      "inputSha256": "b55f5896011f7f550c3da54d06e8ad77ad3e4d5e3271cece0c769f41f4e23c2f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d591b4c49667cc6cd7950339",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ec2c6943de8f28fad51c02b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d8a029233aa29041b5e207c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ef38ee7b5d23f007d509644",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d39cc9d5e81be601ff9c9f6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0228f5998925ef0cbc3c5197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7199f9690d2156e84e18a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9774902de9b36336a57ae4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4c3dd55909ca060177d01dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ed078248242cd5ccd890895",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ab80b44cc05ab2c2753d33c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["belgian-product-liability-transposition-2024-2853"],
+      "attestation": {
+        "propositionSha256": "b55f5896011f7f550c3da54d06e8ad77ad3e4d5e3271cece0c769f41f4e23c2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts under the 2016 Act and may face product-liability claims for products they supply; the records state these rules with their scope limits.",
+        "blind": true
+      },
+      "notes": "Art. 10(1)-(5), art. 2(1), art. 21 and art. 22(1) verified against the EUR-Lex Dutch text; Book 6 art. 6.47 quoted correctly; non-transposition held as unknown and the directive is not stated as horizontally applicable."
+    },
+    {
+      "propositionId": "lk-b750693a-dd78-4f85-89b3-6fffb29d3487",
+      "inputSha256": "a81fa8bbb4c8069cf62f823e037585547e71371efa384e43c1718fe2fc269c5a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The contracting authority's separate duty to state in the contract documents whether variants may be submitted only together with a base tender (art. 56 § 2, second paragraph, first sentence) is filed as a condition of the tenderer's prohibition on submitting options without a base tender or variant. The option prohibition does not depend on that statement about variants ('Opties kunnen evenwel niet...'); it is a distinct actor's independently amendable duty, so the record joins two rules and gives the option prohibition a false prerequisite.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Remove the variants statement from conditions and the title (state it in its own record or as a limitation), leaving the tenderer's prohibition on options without a base tender or variant, the mention in the contract documents and the art. 92 value exclusion.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cda5f74c0b8fef50791ab0ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9abcd22fc5d0bfd4073946e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94fedc8845b0b4ffbf8cc5b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a81fa8bbb4c8069cf62f823e037585547e71371efa384e43c1718fe2fc269c5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts under the 2016 Act and may face product-liability claims for products they supply; the records state these rules with their scope limits.",
+        "blind": true
+      },
+      "notes": "Quotations verified; the option prohibition itself and the art. 92 exclusion are correct."
+    },
+    {
+      "propositionId": "lk-c0ad2a63-0e07-4d10-b514-83e92916007a",
+      "inputSha256": "f077b31112d234b09660174dc211c063135272c11bd4a777b1b10379e857ad31",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Where art. 42 § 3 disapplies art. 69 (negotiated procedure without prior publication below the EU threshold, unless the documents provide otherwise), no optional ground can be invoked and § 3 has no field; worth a limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a limitation referring to art. 42 § 3, first paragraph, 1°.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2bad6f675c139df59307d7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05ef94cff7628ce3e4929b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fda56fc67e1bde69dc46bd2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 18 May 2022 amending the Public Procurement Act (not archived)"],
+      "attestation": {
+        "propositionSha256": "f077b31112d234b09660174dc211c063135272c11bd4a777b1b10379e857ad31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts under the 2016 Act and may face product-liability claims for products they supply; the records state these rules with their scope limits.",
+        "blind": true
+      },
+      "notes": "Art. 70 § 3, its documents derogation and the fallback, 2022 insertion and art. 92 exclusion verified."
+    },
+    {
+      "propositionId": "lk-e3772934-8cbf-4b26-bbe1-31f868ed78f6",
+      "inputSha256": "c8738d532a8ed450496f897486bd7589f997a62f4e7c9a1d6525b5be2f407324",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b240f044288134b19f3fa1c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-783b4a8e8adaef0e499da8c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0be882d220ff3cb7966bc0dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b0bce031c923b5792abc4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96ff6c9a6f88198736ed9d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96226db47a06e49498ca210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d43bf0f1762780be6be881a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c8738d532a8ed450496f897486bd7589f997a62f4e7c9a1d6525b5be2f407324",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts under the 2016 Act and may face product-liability claims for products they supply; the records state these rules with their scope limits.",
+        "blind": true
+      },
+      "notes": "Art. 136 § 3 and art. 94/162 scope verified."
+    },
+    {
+      "propositionId": "lk-ef01f884-4918-4447-8d44-9046bfe80aad",
+      "inputSha256": "c172f85ebfffe790be558332317fb52788c1a327d2ce8822bc20326ac01aa48e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5f41fa8422dc67eddeb7affe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b240f044288134b19f3fa1c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-783b4a8e8adaef0e499da8c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b0bce031c923b5792abc4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96ff6c9a6f88198736ed9d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96226db47a06e49498ca210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d43bf0f1762780be6be881a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c172f85ebfffe790be558332317fb52788c1a327d2ce8822bc20326ac01aa48e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts under the 2016 Act and may face product-liability claims for products they supply; the records state these rules with their scope limits.",
+        "blind": true
+      },
+      "notes": "Art. 135 first and third paragraphs, art. 94/162 scope verified; extension clauses rightly left to the sibling record."
+    },
+    {
+      "propositionId": "lk-fff11bed-2690-4dfa-be5a-f2077173a45a",
+      "inputSha256": "e6ca07c2efb756d99093f2963599bc8559dbb3e280c2c348f894557169158211",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The court powers of art. 9(5) and (6) (confidentiality measures, accessible presentation) are ancillary powers of the court, not prerequisites of the disclosure duty; acceptable as a justified non-split but better filed as limitations or notes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move the art. 9(5)-(6) court powers from conditions to limitations.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8de4d2539b3e4cccc7f6d96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d591b4c49667cc6cd7950339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ec2c6943de8f28fad51c02b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7199f9690d2156e84e18a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9774902de9b36336a57ae4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4c3dd55909ca060177d01dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ed078248242cd5ccd890895",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ab80b44cc05ab2c2753d33c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["belgian-product-liability-transposition-2024-2853"],
+      "attestation": {
+        "propositionSha256": "e6ca07c2efb756d99093f2963599bc8559dbb3e280c2c348f894557169158211",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts under the 2016 Act and may face product-liability claims for products they supply; the records state these rules with their scope limits.",
+        "blind": true
+      },
+      "notes": "Art. 9(1), (3)-(7), art. 2(1), art. 21, art. 22(1) verified; recital 42 kept as interpretive only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.6,
+      "detail": "run once by the orchestrator at 69728a8a34c71a69fe39c830f41813adb5e52811 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 69728a8a34c71a69fe39c830f41813adb5e52811 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

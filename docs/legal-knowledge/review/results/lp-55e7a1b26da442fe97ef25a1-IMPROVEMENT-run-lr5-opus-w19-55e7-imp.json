@@ -1,0 +1,486 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-55e7a1b26da442fe97ef25a1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-55e7-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "56737b2c03c0b5fcdd5035aaef0c069936a91cdf",
+  "startedAt": "2026-12-16T17:49:25Z",
+  "completedAt": "2026-12-16T17:58:08Z",
+  "assigned": [
+    "lk-15e067d6-aac1-4b3b-8033-62330dffb7f4",
+    "lk-1d08c8ca-793d-4a58-ade5-2218425828df",
+    "lk-f62dcc4d-c964-417d-a245-760779bbb859",
+    "lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb",
+    "lk-f96e99c2-af3c-4b0f-9f93-6bd0df5479a4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-15e067d6-aac1-4b3b-8033-62330dffb7f4",
+      "inputSha256": "2563d067b9cd9f3577903e4199b66a8b61e613d98f85765f8d336df25e499d48",
+      "outputSha256": "51f5ac006870cd1e2045dab0c5be708d3c6f3a830c1871aaf63831e8056add30",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] The record joins three independently amendable laboratory duties: the art. 49 duty to mark reports with the recognition logo and the recognised/non-recognised scope, the art. 49 duty to keep reports for at least five years, and the separate art. 50, § 1 duty (different article, wording from 5 September 2016) to keep the underlying sampling and analysis data, in a checkable form, for at least three years. The retention duties are separate obligations with their own object and period but are placed under /timing of the marking duty, as if they were deadlines of that action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) art. 49 marking of reports (logo, recognised versus non-recognised scope); (b) art. 49 retention of reports and other documents for at least five years, available to the competent division and the reference laboratory; (c) art. 50, § 1 keeping of all useful sampling, measurement, test and analysis data so that process and results can be checked, for at least three years. Link them with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-5b851df6-f271-4151-9f1b-afcb4aca9c53 (art. 49 marking), lk-28e325e8-cafb-4e95-b49d-65342ba0d1e1 (art. 49 five-year retention) and lk-fdc46a93-3bcf-418c-a595-e948a00606d7 (art. 50, para. 1 three-year data retention), each with its own wording date; verified in the archived VLAREL art. 49 (from 2021-07-10) and art. 50 (from 2016-09-05).",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "e5",
+            "p-9721f385ca54db1d26de835a",
+            "p-1af57f3051fc717d3181d90c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Art. 50, § 2 (minimum content of each report, including the subcontracting rule for labs under art. 6, 5°, e) and f)) sits next to the cited text and is the provision a construction company most directly sees in a report; the record does not point to it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Mention art. 50, § 2 in limitations or a sibling record.",
+          "resolutionNote": "Successors lk-5b851df6-f271-4151-9f1b-afcb4aca9c53 and lk-fdc46a93-3bcf-418c-a595-e948a00606d7 point to the existing record lk-a0a759a6-0755-47bd-8239-9e98f5d5527b, which states art. 50, para. 2 report content and art. 53 outsourcing; not restated to avoid a duplicate.",
+          "resolutionEvidence": ["p-82bf3045af04f4191d993bec"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins three independently amendable consequences from two articles with different version dates: (1) the recognition logo and recognised/non-recognised statement on reports (art. 49, first and second sentences, from 10 July 2021), (2) five-year retention of reports and documents (art. 49, third sentence), and (3) three-year retention of the underlying sampling, measurement and analysis data in a checkable form (art. 50, § 1, from 5 September 2016). Retention is presented under 'timing' though it is a separate duty, and no justification for the non-split is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into a labelling record (art. 49, first two sentences) and a retention record per article (art. 49, third sentence; art. 50, § 1), each with its own version date; link them as siblings.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: split into lk-5b851df6-f271-4151-9f1b-afcb4aca9c53, lk-28e325e8-cafb-4e95-b49d-65342ba0d1e1, lk-fdc46a93-3bcf-418c-a595-e948a00606d7.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "e5",
+            "p-9721f385ca54db1d26de835a",
+            "p-1af57f3051fc717d3181d90c"
+          ]
+        }
+      ],
+      "notes": "Split (both reviewers SPLIT) into lk-5b851df6-f271-4151-9f1b-afcb4aca9c53, lk-28e325e8-cafb-4e95-b49d-65342ba0d1e1, lk-fdc46a93-3bcf-418c-a595-e948a00606d7; original kept with lifecycle SPLIT, review set to null.",
+      "passages": [
+        {
+          "passageId": "p-9721f385ca54db1d26de835a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1af57f3051fc717d3181d90c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0742bf4b13ffe39e5225459",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-5b851df6-f271-4151-9f1b-afcb4aca9c53",
+        "lk-28e325e8-cafb-4e95-b49d-65342ba0d1e1",
+        "lk-fdc46a93-3bcf-418c-a595-e948a00606d7"
+      ]
+    },
+    {
+      "propositionId": "lk-1d08c8ca-793d-4a58-ade5-2218425828df",
+      "inputSha256": "1e06d1a918ced9fe02b710371b44ee6da763495ff1c976192bb6fca81f1ffa8a",
+      "outputSha256": "4715c16d6c3b2d75b7b0ccb12ed7a250093dba28683d357c8b51c5824b4a1b78",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] Besides the signing rule of art. 53/4, § 1 (with the grant of authority in § 2 as its condition), the record carries the art. 53/4, § 3 sanction mechanism, which has a different actor (the head of OVAM's soil management division), a different trigger (a serious error or repeated errors) and a different consequence (an obligation to sit the module exam within one year, failing which the signing authority lapses by law), and the art. 53/3, § 1, 10° recognition-use requirement that the expert has at least one such signer (a separate article, wording from 23 January 2025). These are independently amendable rules; the § 3 sanction is moreover placed under /timing as if it were a deadline of the signing duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Keep this record for art. 53/4, §§ 1-2 (reports of a type 1 / type 2 expert are signed by at least one person holding module 1 / module 2 signing authority granted on request by the head of the soil management division). Move art. 53/4, § 3 (exam order within one year after a serious or repeated error, lapse by law, notification via the expert's address) and art. 53/3, § 1, 10° (the expert must have at least one such signer) to their own records, linked by successor or DEPENDS_ON edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-166e4e98-fca7-4c1b-b4de-4484e3ec2aff (art. 53/4, paras 1-2 signing rule and grant), lk-b29d89b2-c503-4217-a7c3-b29039257494 (art. 53/4, para. 3 exam order, lapse and notification) and lk-2908c1f7-0be6-4230-9760-ae1c0b22323c (art. 53/3, para. 1, 10 usage requirement, from 2025-01-23); verified in the archived VLAREL text. Reviewers differ on keeping 10 with the signing rule; it is a separate article with its own wording date and is split, following reviewer a.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "p-bba54f7b5435db6a4d364188",
+            "p-f921c29a4d0cd91561fbcd8a",
+            "p-3fc569c64ec3090ecc83d8da",
+            "p-b6f058103c3f2bbe9f2f64e5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] VLAREL art. 53/4 rights acquired under former VLAREBO art. 36, 6° were transitional only until 31 December 2017 (transitional provisions in VLAREL); the record is silent on this expired transition. Not material today but worth a note.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add a limitation that the transitional signing authority by law expired on 31 December 2017.",
+          "resolutionNote": "lk-166e4e98-fca7-4c1b-b4de-4484e3ec2aff now states in timing that the transitional signing authority by law under former VLAREBO art. 36, 6 (VLAREL arts. 103/2 and 103/3) ran until 31 December 2017 at the latest and no longer applies, quoting both articles.",
+          "resolutionEvidence": ["p-b53e1afb2c75ab96cbc14ece", "p-f7303587a0275ae8a3cf6602"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] Art. 53/4, § 3 is a separate sanction regime with a different actor (head of OVAM's soil management division), trigger (finding of a serious error or repeated errors) and consequence (exam within one year, lapse of signing authority by law); it is independently amendable from the signing duty of § 1 and the grant of § 2, and the 'at least one signer' duty of the expert sits in art. 53/3, § 1, 10° (from 23 January 2025). The record bundles them without justification.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Keep the signing rule (art. 53/4, § 1, with § 2 as the definition of the authority and art. 53/3, § 1, 10°) and move § 3 (exam obligation, lapse, notification to the expert and the signer at the expert's address) into its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: split into lk-166e4e98-fca7-4c1b-b4de-4484e3ec2aff, lk-b29d89b2-c503-4217-a7c3-b29039257494, lk-2908c1f7-0be6-4230-9760-ae1c0b22323c.",
+          "resolutionEvidence": ["e7", "e8", "p-3fc569c64ec3090ecc83d8da"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] Art. 53/4, § 3, third sentence (the division notifies the decision to the expert and the signer, at the expert's address) is not reflected.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the notification sentence to the § 3 record.",
+          "resolutionNote": "lk-b29d89b2-c503-4217-a7c3-b29039257494 quotes and states the art. 53/4, para. 3, third paragraph notification to the expert and the signer at the expert's address.",
+          "resolutionEvidence": ["p-3fc569c64ec3090ecc83d8da"]
+        }
+      ],
+      "notes": "Split (both reviewers SPLIT) into lk-166e4e98-fca7-4c1b-b4de-4484e3ec2aff, lk-b29d89b2-c503-4217-a7c3-b29039257494, lk-2908c1f7-0be6-4230-9760-ae1c0b22323c; original kept with lifecycle SPLIT, review set to null. Unassigned lk-87b6d2f8-922e-425d-a848-492856161abf mentions this original in a limitation for 10 (now lk-2908c1f7-0be6-4230-9760-ae1c0b22323c).",
+      "passages": [
+        {
+          "passageId": "p-bba54f7b5435db6a4d364188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f921c29a4d0cd91561fbcd8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6f058103c3f2bbe9f2f64e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14491bafda3391d2d3bff9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fc569c64ec3090ecc83d8da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6108a3b54a9478f672146a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12ac68192c4242feb91982df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b53e1afb2c75ab96cbc14ece",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7303587a0275ae8a3cf6602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91db95012c8ec3f0330593ff",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-166e4e98-fca7-4c1b-b4de-4484e3ec2aff",
+        "lk-b29d89b2-c503-4217-a7c3-b29039257494",
+        "lk-2908c1f7-0be6-4230-9760-ae1c0b22323c"
+      ]
+    },
+    {
+      "propositionId": "lk-f62dcc4d-c964-417d-a245-760779bbb859",
+      "inputSha256": "c7789d36b72e2f78d2f3457e1551d4a03b77ef1b87c2fdba4c0bd46a66000727",
+      "outputSha256": "75b04bbe323393237a6c3aa360ddd8c81e75bc5617bb2361cd53ff60d579b0af",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The record states that an installation matching this historical Annex I rubric, operated since before 1 June 2015, is a category B risk installation with an exploratory soil investigation duty at transfer, closure, bankruptcy and every ten years, and leaves /exceptions empty. VLAREBO art. 21, second paragraph (wording in force from 12 February 2024), which sets the list that Annex I implements, excludes from the notion of risk installation for the Soil Decree and VLAREBO: installations closed before 11 February 1946, temporary installations and activities (DABM art. 5.1.1, 11°), mobile or movable installations or activities (DABM art. 5.1.1, 10°), the use of waste for a functional paving on existing soil, and installations covered by a remediation project conformity certificate. The temporary and mobile exclusions are directly relevant to installations on construction sites. Annex I footnote (4) also makes the explanations, remarks and exceptions of the VLAREM I classification list as in force on 31 May 2015 apply to each rubric; that list is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add the VLAREBO art. 21, second paragraph exclusions as exceptions (citing that article), state that the rubric exceptions of the VLAREM I list as in force on 31 May 2015 apply under footnote (4) and are not archived (UNKNOWN), and give art. 21, first paragraph, 1° as the legal basis of the pre-1 June 2015 condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREBO art. 21 (version 1494946, from 2024-02-12, the only archived version): the five art. 21, second paragraph exclusions are added as an exception with quotations; art. 21, first paragraph, 1 and 2 are quoted as the basis of the pre-1 June 2015 condition; Annex I footnotes (1) and (4) are quoted and the VLAREM I list as in force on 31 May 2015, which is not archived, is marked unknown. Same fix as the twin record lk-1516d83e-492d-4910-a844-fc92dc83624e.",
+          "resolutionEvidence": [
+            "e8",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e7",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-4b62adab5e717eb82d53e244"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] The timing comes only from the Annex I legend. The operative periodic schedule for category B is VLAREBO art. 61 (first investigation by fixed dates or within six or ten years after operation starts, then every ten years), and art. 64 sets transfer cases where no new investigation is needed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Reference art. 61 for the periodic schedule and art. 64 for transfer exemptions, or link the records that cover them.",
+          "resolutionNote": "A limitation now says the legend does not set the due date and references the category B schedule of art. 61 (lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a) and the art. 64 transfer cases (lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad), which already state them.",
+          "resolutionEvidence": ["p-30d19601cf2c99135f1bf068", "p-7070783f5b21753df632941f"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] VLAREBO art. 21, second paragraph (version from 12 February 2024, the article Annex I implements) excludes from the risk-installation concept for the Soil Decree and VLAREBO: 1° installations closed before 11 February 1946, 2° temporary installations and activities (DABM art. 5.1.1, 11°), 3° mobile or movable installations (DABM art. 5.1.1, 10°), 4° use of waste for a functional paving on existing soil, 5° installations within soil remediation works covered by the conformity certificate. The record states an investigation duty from the legend with exceptions [] and no mention of these exclusions; temporary and mobile installations are typical on construction sites, so the record would misclassify excluded installations (negative scenario missing).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception citing VLAREBO art. 21, second paragraph (exact quotation of points 1° to 5°) and a negative scenario (e.g. a temporary or mobile installation, or one closed before 11 February 1946, is not a risk installation); keep the condition that operation began before 1 June 2015 (art. 21, first paragraph, 1°).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREBO art. 21 (version 1494946, from 2024-02-12, the only archived version): the five art. 21, second paragraph exclusions are added as an exception with quotations; art. 21, first paragraph, 1 and 2 are quoted as the basis of the pre-1 June 2015 condition; Annex I footnotes (1) and (4) are quoted and the VLAREM I list as in force on 31 May 2015, which is not archived, is marked unknown. Same fix as the twin record lk-1516d83e-492d-4910-a844-fc92dc83624e.",
+          "resolutionEvidence": [
+            "e8",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e7",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-4b62adab5e717eb82d53e244"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The legend's 'every ten years' is restated alone; VLAREBO art. 61 (category B) sets a first-investigation schedule (before 31 December 2011 / 31 December 2015, or within six or ten years of starting operation) before the ten-yearly cycle, and Soil Decree art. 33 is the legal basis. The record gives only the legend.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite VLAREBO art. 61 for the periodic schedule or state that the first-investigation deadlines are not covered.",
+          "resolutionNote": "A limitation now says the legend does not set the due date and references the category B schedule of art. 61 (lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a) and the art. 64 transfer cases (lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad), which already state them.",
+          "resolutionEvidence": ["p-30d19601cf2c99135f1bf068", "p-7070783f5b21753df632941f"]
+        }
+      ],
+      "notes": "Art. 21 exclusions, basis of the pre-1 June 2015 condition, Annex I footnotes and art. 61/64 references added.",
+      "passages": [
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb",
+      "inputSha256": "b6ab26ff4dfcfd25b1ed5d05bc260c70f7eb9aef203fb1338d909491a3ec7549",
+      "outputSha256": "04f6f1b065d4207c3677afbbeb513debaecaafea3147aeae862914cdfbb76b3e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The record states that an installation matching this historical Annex I rubric, operated since before 1 June 2015, is a category B risk installation with an exploratory soil investigation duty at transfer, closure, bankruptcy and every ten years, and leaves /exceptions empty. VLAREBO art. 21, second paragraph (wording in force from 12 February 2024), which sets the list that Annex I implements, excludes from the notion of risk installation for the Soil Decree and VLAREBO: installations closed before 11 February 1946, temporary installations and activities (DABM art. 5.1.1, 11°), mobile or movable installations or activities (DABM art. 5.1.1, 10°), the use of waste for a functional paving on existing soil, and installations covered by a remediation project conformity certificate. The temporary and mobile exclusions are directly relevant to installations on construction sites. Annex I footnote (4) also makes the explanations, remarks and exceptions of the VLAREM I classification list as in force on 31 May 2015 apply to each rubric; that list is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add the VLAREBO art. 21, second paragraph exclusions as exceptions (citing that article), state that the rubric exceptions of the VLAREM I list as in force on 31 May 2015 apply under footnote (4) and are not archived (UNKNOWN), and give art. 21, first paragraph, 1° as the legal basis of the pre-1 June 2015 condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREBO art. 21 (version 1494946, from 2024-02-12, the only archived version): the five art. 21, second paragraph exclusions are added as an exception with quotations; art. 21, first paragraph, 1 and 2 are quoted as the basis of the pre-1 June 2015 condition; Annex I footnotes (1) and (4) are quoted and the VLAREM I list as in force on 31 May 2015, which is not archived, is marked unknown. Same fix as the twin record lk-1516d83e-492d-4910-a844-fc92dc83624e.",
+          "resolutionEvidence": [
+            "e8",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e7",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-4b62adab5e717eb82d53e244"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] The timing comes only from the Annex I legend. The operative periodic schedule for category B is VLAREBO art. 61 (first investigation by fixed dates or within six or ten years after operation starts, then every ten years), and art. 64 sets transfer cases where no new investigation is needed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Reference art. 61 for the periodic schedule and art. 64 for transfer exemptions, or link the records that cover them.",
+          "resolutionNote": "A limitation now says the legend does not set the due date and references the category B schedule of art. 61 (lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a) and the art. 64 transfer cases (lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad), which already state them.",
+          "resolutionEvidence": ["p-30d19601cf2c99135f1bf068", "p-7070783f5b21753df632941f"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] VLAREBO art. 21, second paragraph (version from 12 February 2024, the article Annex I implements) excludes from the risk-installation concept for the Soil Decree and VLAREBO: 1° installations closed before 11 February 1946, 2° temporary installations and activities (DABM art. 5.1.1, 11°), 3° mobile or movable installations (DABM art. 5.1.1, 10°), 4° use of waste for a functional paving on existing soil, 5° installations within soil remediation works covered by the conformity certificate. The record states an investigation duty from the legend with exceptions [] and no mention of these exclusions; temporary and mobile installations are typical on construction sites, so the record would misclassify excluded installations (negative scenario missing).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception citing VLAREBO art. 21, second paragraph (exact quotation of points 1° to 5°) and a negative scenario (e.g. a temporary or mobile installation, or one closed before 11 February 1946, is not a risk installation); keep the condition that operation began before 1 June 2015 (art. 21, first paragraph, 1°).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREBO art. 21 (version 1494946, from 2024-02-12, the only archived version): the five art. 21, second paragraph exclusions are added as an exception with quotations; art. 21, first paragraph, 1 and 2 are quoted as the basis of the pre-1 June 2015 condition; Annex I footnotes (1) and (4) are quoted and the VLAREM I list as in force on 31 May 2015, which is not archived, is marked unknown. Same fix as the twin record lk-1516d83e-492d-4910-a844-fc92dc83624e.",
+          "resolutionEvidence": [
+            "e8",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e7",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-4b62adab5e717eb82d53e244"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The legend's 'every ten years' is restated alone; VLAREBO art. 61 (category B) sets a first-investigation schedule (before 31 December 2011 / 31 December 2015, or within six or ten years of starting operation) before the ten-yearly cycle, and Soil Decree art. 33 is the legal basis. The record gives only the legend.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite VLAREBO art. 61 for the periodic schedule or state that the first-investigation deadlines are not covered.",
+          "resolutionNote": "A limitation now says the legend does not set the due date and references the category B schedule of art. 61 (lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a) and the art. 64 transfer cases (lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad), which already state them.",
+          "resolutionEvidence": ["p-30d19601cf2c99135f1bf068", "p-7070783f5b21753df632941f"]
+        }
+      ],
+      "notes": "Art. 21 exclusions, basis of the pre-1 June 2015 condition, Annex I footnotes and art. 61/64 references added; the rubric's own exclusion of temporary storage at the place of production stays in the actor text.",
+      "passages": [
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f96e99c2-af3c-4b0f-9f93-6bd0df5479a4",
+      "inputSha256": "83ac42f9eb32e3d57bc3f96a89b50272e82e73cb12d6c2271013df794b8a8a30",
+      "outputSha256": "7fba8b4140242c5ad6abee6ca785b83230f315442fad437c030c3ba9aa1af3b8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] VLAREBO art. 82 (in force from 1 June 2008, unchanged) states that the art. 81 notification duty does not apply to owners and users whose dated and signed consent, or dated and signed objections or comments, are included in the remediation project. The record lists only the co-ownership derogation, so it overstates who OVAM must notify and who gets the 30-day objection window. Owners or users who signed consent, for example a contractor that is a user of the land, get no notice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add as an exception (VLAREBO art. 82): no notification to owners and users whose dated and signed consent or objections/comments are included in the remediation project.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREBO art. 82 (version 1106139, in force from 2008-06-01, no later version): added as an exception with its quotation. Reviewer b passed the record without considering art. 82; the binding text decides for reviewer a.",
+          "resolutionEvidence": ["e6", "p-d25cd3f70b4dbbe9a3fa3f21"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The parallel public-inquiry and advice route of arts. 83-86 (permit-requiring installations or works, project-MER or safety report, 30-day posting by the mayor, versions from 2025-12-01 for arts. 85-86) is not mentioned. The 30-day comment period runs from receipt of the notification, not from the notification itself.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Say 'within 30 days of receipt of the notification' and point to arts. 83-86 in limitations.",
+          "resolutionNote": "Timing now reads 'within thirty days of receipt of the notification' as art. 81 says; a limitation references the arts. 83-86 advice and public-inquiry route (arts. 85-86 versions from 2025-12-01) as not covered.",
+          "resolutionEvidence": ["e4", "p-d4d76ff88a70c20acd83373a", "p-705838911676df81f79b59bf"]
+        }
+      ],
+      "notes": "Art. 82 exception added; objection period wording aligned with art. 81; arts. 83-86 referenced.",
+      "passages": [
+        {
+          "passageId": "p-2ca687835df7a3441098758f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d25cd3f70b4dbbe9a3fa3f21",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8224 propositions; ENDS_SOON warnings for lk-1d08c8ca and its three successors (art. 4, para. 1, 31 quoted from the version ending 2026-12-31; same wording in the 2027 version, stated in limitations)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w19/stage-imp/run-lr5-opus-w19-55e7-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 44
+  }
+}

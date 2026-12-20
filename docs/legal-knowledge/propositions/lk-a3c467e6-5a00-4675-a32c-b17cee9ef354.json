@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a3c467e6-5a00-4675-a32c-b17cee9ef354",
   "kind": "prohibition",
-  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 133: a connection may only be embedded (built into walls or floors) with the DSO's authorisation and must then be effectively protected and remain inspectable at all times",
+  "title": "HISTORICAL (repealed from 1 April 2024 by Brugel decision 259): Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 133 (section 6.4, use and maintenance of low-voltage connections): a low-voltage connection may only be embedded (built into walls or floors) with the DSO's authorisation and must then be effectively protected and remain inspectable at all times",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -15,6 +15,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 133. Le raccordement ne peut être encastré qu'avec l'autorisation du gestionnaire du réseau\nde distribution et doit, dans ce cas, être efficacement protégé. Son contrôle doit être possible à tout\nmoment."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-1556ef65dc92e5fa20a09dad",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Section 6. 4. Utilisation et entretien de raccordements en basse tension"
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-7a95581f99253ed223ead086",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La présente décision entre en vigueur le 1er janvier 2019, à l’exception de l’article 267ter du\nrèglement technique électricité, qui entrera en vigueur à une date décidée par BRUGEL."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a",
+      "passageId": "p-17d2836c3b9426565496717f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 2 : D’abroger toutes les précédentes versions des règlements techniques et de les\nremplacer par celui-ci dès son entrée en vigueur ;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a",
+      "passageId": "p-1b89c597002ad74e646eaa96",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 3 : Que le règlement technique entre en vigueur le 1er avril 2024 ;"
     }
   ],
   "actor": {
@@ -25,13 +65,25 @@
     "text": "Do not embed the connection in walls or floors without the DSO's authorisation; if authorised, protect it and keep it inspectable.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Applies to low-voltage connections: art. 133 sits in section 6.4 on the use and maintenance of low-voltage connections.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Historical: this wording applied from 1 January 2019 until 31 March 2024; it was repealed with effect from 1 April 2024 by Brugel decision 259 (arts. 2-3).",
+      "evidenceIds": ["e3", "e4", "e5"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, adopted under the electricity ordinance of 19 July 2001 (not archived); the decision enters into force on 1 January 2019 (e3). Whether Brugel decision 136 of 17 June 2020 changed this article before its repeal was not checked (the amending text is not archived).",
     "Art. 208 applies the same rule to meters (separate proposition).",
+    "LR5 improvement 2026-12-16: scope narrowed to low-voltage connections from the section heading (e2), after a review finding.",
+    "LR5 improvement 2026-12-16: made historical after two blind reviews (package lp-c89b78f691d7b90aeb48fdb8). Brugel decision 259 of 21 February 2024 (archived decision text) repeals all previous versions of the electricity technical regulations and replaces them with the new regulation from its entry into force, which it sets on 1 April 2024 (arts. 2-3, e4, e5); the decision and the new regulation were published in the Belgian Gazette of 18 March 2024 (archived as brussels-electricity-technical-regulation-2024-gazette, whose regulation pages have no usable text layer). This 2018 wording therefore applied from 1 January 2019 until 31 March 2024 only. In Sibelga's unofficial coordinated version at 1 April 2026 (brussels-electricity-technical-regulation-coordinated-2026-04-01, SECONDARY, not binding) the same wording appears as art. 3.81. The binding 2024 wording, as later amended (Brugel decisions 305 of 2024 and 380 of 2026), stays UNKNOWN here until an authoritative text version is archived; no successor record is created and none may be inferred from this historical wording.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -42,5 +94,24 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2019-01-01",
+      "evidenceIds": ["e3"],
+      "note": "Brugel decision 80 enters into force on 1 January 2019 (except electricity art. 267ter); the approved electricity regulation applies from then."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2024-04-01",
+      "evidenceIds": ["e4", "e5"],
+      "note": "Exclusive. Brugel decision 259 arts. 2-3 repeal all previous versions of the electricity technical regulations and replace them with the new regulation in force on 1 April 2024."
+    },
+    "verifiedOn": "2026-12-16"
+  },
+  "lifecycle": {
+    "state": "HISTORICAL",
+    "reason": "Repealed from 1 April 2024 by Brugel decision 259 arts. 2-3; in Sibelga's unofficial coordination the same wording appears as art. 3.81; the 2024 wording stays UNKNOWN until an authoritative text version is archived"
+  }
 }

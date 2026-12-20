@@ -1,0 +1,761 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5aed5e84c740c0fc6295e401",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-5aed-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9a892b031b7ebd7a4a51311b949bdfd1e7fc328d",
+  "startedAt": "2026-12-15T22:53:03Z",
+  "completedAt": "2026-12-15T23:05:59Z",
+  "assigned": [
+    "lk-0d248a2a-d1b9-4868-b39b-107d4dcc7081",
+    "lk-0fe14d8b-0acf-4175-b6b9-23524c64c44e",
+    "lk-88cd17b8-af1b-4376-9920-c7f5c3916a5c",
+    "lk-93286b32-1176-41db-aac3-28ccd3a8aab5",
+    "lk-e0c3e9b5-0436-4135-9d36-bc5bde1cca36",
+    "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0d248a2a-d1b9-4868-b39b-107d4dcc7081",
+      "inputSha256": "41c3c6151c2801beaaeb0d60f38bbc080e8fe5323535100ded3f75b2b0cc5249",
+      "outputSha256": "c6f2beae36a342c033533420f72a91a3db1d57dfcf464f79230f3cbd52fe2d6f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-a f1] The record bundles at least three independently amendable consequences of different articles with distinct triggers: the distance table of art. 3 (tanks, valves/pumps/filling openings, buried tanks, screen reduction), the five-yearly examination by an approved body of art. 14.1, and the smoking and fire ban of art. 20.1, plus the Flemish force conflict. Each can change separately and has its own actor duty and exceptions (e.g. art. 14 has its own ten-yearly safety-valve rule and art. 20.4 its own 3,000 l relief).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e8", "e10", "e12", "e13"],
+          "proposedCorrection": "Split into separate propositions: (1) art. 3 minimum distances and screen reduction; (2) art. 14.1 periodic examination by an approved body; (3) art. 20.1 fire/smoking ban in the zone; keep the force conflict (Q-1b9e957f) as a shared limitation or a separate status record linked from each successor.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-450af39c-6852-46d6-8294-c301b6a7ba6f (art. 3 distances, 3 m3 relief, screen reductions), lk-d0bb847d-36cd-407d-b205-507bff6fc8a4 (art. 14 examination and report keeping) and lk-b2625f26-9581-4397-8690-f15f005f7931 (art. 20.1 fire, smoking and sewer bans, DEPENDS_ON the art. 3 record); each carries the force conflict of Q-1b9e957f unchanged as a shared limitation and condition, so no separate status record was needed.",
+          "resolutionEvidence": [
+            "p-66870b159597b3324ef2cdf4",
+            "p-d5f37e2d4ed93861ec100a29",
+            "p-317fb19b22a40ed929bd5c13"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-a f2] The cited title passage p-e3db9eea53d5bffd15504b3f also contains NOTA 2: 'Opgeheven voor het Waalse Gewest wat betreft de inrichtingen bedoeld in artikel 2, 14° door BWG 2005-07-07/41, art. 41'. The record has jurisdiction BE but discusses only the Flemish force conflict and says nothing about the Walloon (partial) repeal or about Brussels, so a reader in Wallonia would take the decree as applicable there.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Walloon repeal note (scope limited to installations of art. 2, 14° of the 2005 Walloon decree, which is not archived and stays unknown) to the currency limitation, and state that force in the Brussels-Capital Region was not verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: the title passage holds '(NOTA 2 : Opgeheven voor het Waalse Gewest wat betreft de inrichtingen bedoeld in artikel 2, 14° door BWG 2005-07-07/41, art. 41)'. Each successor quotes it as a condition and adds a limitation that the Walloon decree of 7 July 2005 is not archived, so the installations covered stay unknown, and that force in the Brussels-Capital Region was not verified.",
+          "resolutionEvidence": ["p-e3db9eea53d5bffd15504b3f"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-a f3] The 3 m relief for total capacity up to 3 m3 also applies to valves and filling openings of above-ground tanks (art. 3.2.2, second paragraph) and of buried tanks (art. 3.3.2), and buried-tank valve distances may also be reduced by a screen; the record states the relief only for above-ground tanks. Art. 1.2 also excludes stores in operation at entry into force (save art. 22), which is not listed as an exclusion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e11"],
+          "proposedCorrection": "Extend the exception to valves and filling openings (above-ground and buried) up to 3 m3 and note the art. 1.2 exclusion of pre-1969 stores.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in art. 3.2.2, second paragraph, and art. 3.3.2, second and third paragraphs (KB 21-08-1970): the 3 m relief up to 3 m3 covers valves and filling openings of above-ground and buried tanks, and buried-tank valve distances may be reduced by a screen. Both are exceptions in the art. 3 successor; the art. 1.2 exclusion of stores in operation in 1969 (save art. 22) is an exception in every successor.",
+          "resolutionEvidence": [
+            "p-66870b159597b3324ef2cdf4",
+            "p-68661e46b6395680f64f2357",
+            "p-d14bd99104259c8a2038d821"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f1] One record bundles independently amendable rules of the 1968 decree with different triggers and consequences: the separation distances of art. 3 (above-ground and buried tanks, valves and filling openings, screen reduction), the periodic examination by an approved body of art. 14.1, and the fire, smoking and sewer bans in the zone of art. 20.1, plus the force conflict for Flanders. Each of art. 3, 14 and 20 was amended separately (KB 21-08-1970, KB 01-10-1969, KB 13-09-1976, KB 17-06-1997).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e8", "e10", "e12", "e13"],
+          "proposedCorrection": "Split into (a) art. 3 distances with the screen derogation, (b) art. 14 periodic examination and report keeping, (c) art. 20.1 bans in the zone; keep the force conflict (Q-1b9e957f) as a shared limitation or a separate status record that each successor links to.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-450af39c-6852-46d6-8294-c301b6a7ba6f (art. 3 distances, 3 m3 relief, screen reductions), lk-d0bb847d-36cd-407d-b205-507bff6fc8a4 (art. 14 examination and report keeping) and lk-b2625f26-9581-4397-8690-f15f005f7931 (art. 20.1 fire, smoking and sewer bans, DEPENDS_ON the art. 3 record); each carries the force conflict of Q-1b9e957f unchanged as a shared limitation and condition, so no separate status record was needed. The successors quote the amendment markers of each article (KB 21-08-1970, KB 01-10-1969, KB 13-09-1976, KB 1997-06-17/46).",
+          "resolutionEvidence": [
+            "p-66870b159597b3324ef2cdf4",
+            "p-68661e46b6395680f64f2357",
+            "p-d5f37e2d4ed93861ec100a29",
+            "p-317fb19b22a40ed929bd5c13"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f2] The 3 m reduction for a total capacity of at most 3 m3 also applies to valves and filling openings of above-ground tanks (art. 3.2.2, second paragraph) and of buried tanks (art. 3.3.2, second paragraph); the record states it only for the tanks, so the title's flat 5 m for valves, pumps and filling openings overstates the distance for small stores.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add that up to 3 m3 total capacity valves and filling openings keep only 3 m from public roads and neighbouring property (art. 3.2.2 and 3.3.2).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed; the art. 3 successor states the 3 m relief for valves and filling openings of above-ground (art. 3.2.2) and buried tanks (art. 3.3.2) up to 3 m3 total capacity, and its title no longer gives a flat 5 m for small stores.",
+          "resolutionEvidence": ["p-66870b159597b3324ef2cdf4", "p-68661e46b6395680f64f2357"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f3] Art. 1.2 excludes stores already in operation when the decree came into force (1969), subject to art. 22; the record's scope statement omits this exclusion (it is only mentioned as 'read and not quoted').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Name the art. 1.2 exclusion of stores in operation on 27 January 1969 (except art. 22) in the scope or exceptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed; every successor quotes art. 1.2 (stores in operation at entry into force on 27 January 1969 under title I permits, or then unclassified before 15 October 1968) as an exception, with the art. 22 transitional rules that bring them back under arts. 3, 14.1 and 20.",
+          "resolutionEvidence": ["p-d14bd99104259c8a2038d821", "p-933a343417adf18dbf1dfe5e"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f4] Art. 14.1 makes five years the outer limit: examinations take place before the term set by the approved body at the previous examination, and also after any major repair or at the request of the supervising official. 'The five-yearly examination is the periodic term' understates this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "State 'at least every five years, before the term set by the body at the previous examination, and after major repair or on request of the supervising official'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed; the art. 14 successor states 'at least every five years, and before the term the approved body set at the previous examination', plus after every major repair and on request of the supervising official, the ten-year safety-valve rule and the report that sets the next term.",
+          "resolutionEvidence": ["p-d5f37e2d4ed93861ec100a29"]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/3",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f5] The claim that art. 17 is repealed for pressure equipment 'per the same note' is not supported by a quote; e14 is the note on art. 4 only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Quote the art. 17 note or drop the reference to art. 17.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "The art. 17 note exists (passage p-a7dbb2c39d0a3da0f23b6d98 carries the same pressure-equipment repeal note), but the claim is not needed for the successors: arts. 3, 14 and 20 carry no such note. Each successor states this in a limitation naming the passages of the notes on arts. 4, 8 and 17; the art. 14 successor quotes the art. 8 note because the approved body is defined by reference to art. 8.1.",
+          "resolutionEvidence": [
+            "p-a7dbb2c39d0a3da0f23b6d98",
+            "p-4d4c80ca941835bec8463dd9",
+            "p-d179bea2e7537aee78a15f10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3db9eea53d5bffd15504b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14bd99104259c8a2038d821",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66870b159597b3324ef2cdf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68661e46b6395680f64f2357",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58cbce783ed140905f68ff31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d4c80ca941835bec8463dd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d179bea2e7537aee78a15f10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5f37e2d4ed93861ec100a29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dbb2c39d0a3da0f23b6d98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-317fb19b22a40ed929bd5c13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-933a343417adf18dbf1dfe5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93862a223fc1d2c7fb98ea3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304a561dec5f70b44a79ab95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ee5bea83819e35782dc601c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-607462343e60e67737f3e081",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9328a5e29bf5cb573afa4327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44a6f07fcfad003b772d4dce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-450af39c-6852-46d6-8294-c301b6a7ba6f",
+        "lk-d0bb847d-36cd-407d-b205-507bff6fc8a4",
+        "lk-b2625f26-9581-4397-8690-f15f005f7931"
+      ],
+      "unreadSources": [
+        "Walloon decree of 7 July 2005 (BWG 2005-07-07/41), art. 2, 14° and art. 41 (not archived)",
+        "Justel consolidation of the royal decree of 21 October 1968 after its text update of 28 July 2005",
+        "Publication of Council of State judgment no. 52.260 in the Official Gazette (not shown by the archived texts)",
+        "General regulation for labour protection, art. 53 (not archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "Split into three atomic successors (arts. 3, 14, 20.1); each adds the Walloon repeal note, art. 1.2 exclusion, art. 22 transitional rules and art. 23 derogations and keeps the Flemish force conflict unsettled. Eight unassigned records cite this ID in limitation text only (no typed edges)."
+    },
+    {
+      "propositionId": "lk-0fe14d8b-0acf-4175-b6b9-23524c64c44e",
+      "inputSha256": "b8320bc2c6839128d74d4feff61d6043febe24458a0310bff792a7ec5f2cff65",
+      "outputSha256": "ca5663296a5a64ece96da62ecc02bc18a79084c07c18840bc997f7022d55df03",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-a f1] The title cites art. 34.1 but the penalty clause on accessibility and nuisance limitation is in art. 34.3 (as the conditions correctly say).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Replace '34.1' with '34.3' in the title.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Confirmed: the heading is '34.3. Overtreden van de afspraken inzake veiligheid en minder hinder'. The art. 34.3 successor lk-d2bd44e8-8330-43c5-ad73-cf70c7dc41d3 cites 34.3 and quotes the heading; the original's title stays as history and its new limitation records the error.",
+          "resolutionEvidence": ["p-2d969d5facbffdab07e45ea5", "p-28cec38bca482112ca74ff2b"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-a f2] Four articles with distinct triggers are combined; acceptable because actor and consequence are identical, but the record should state the justified non-split and its overlap with lk-93286b32 (art. 41).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e7"],
+          "proposedCorrection": "Add a limitation explaining why the four triggers are kept together.",
+          "resolutionNote": "Reviewer b's split was applied instead of a justified non-split: Split into lk-42f42834-9bef-4f37-bbb7-3eda2ac216fe (art. 26.4, per day), lk-0d710966-0c00-4a5b-813d-000249f9176f (art. 30), lk-d2bd44e8-8330-43c5-ad73-cf70c7dc41d3 (art. 34.3) and lk-58dd5299-9084-49d6-baf4-a9c6faec4a85 (art. 41, per day; DEPENDS_ON the art. 41 execution-term record lk-0f453106-66f7-43a4-b70f-4da9ad8a42c9), each with its own trigger and the shared commitment to apply and prove the penalties.",
+          "resolutionEvidence": [
+            "p-b7a89f0c957dd015d5487809",
+            "p-2423092d1cfc36ffc3be8a5e",
+            "p-28cec38bca482112ca74ff2b",
+            "p-6de29d516c5dff88767ae988"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f1] Four separate articles (26.4 information duties, 30 working hours and site transport, 34.3 accessibility and nuisance, 41 execution term) each impose their own penalty-clause duty with a different trigger and, in arts. 26.4 and 41, a per-day basis; each is independently amendable and sits with different City sanctions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e6", "e7"],
+          "proposedCorrection": "Split into one record per article (26.4, 30, 34.3, 41), each with its trigger, its per-day basis where the article says so, and the shared commitment to apply the penalties and prove it on request.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-42f42834-9bef-4f37-bbb7-3eda2ac216fe (art. 26.4, per day), lk-0d710966-0c00-4a5b-813d-000249f9176f (art. 30), lk-d2bd44e8-8330-43c5-ad73-cf70c7dc41d3 (art. 34.3) and lk-58dd5299-9084-49d6-baf4-a9c6faec4a85 (art. 41, per day; DEPENDS_ON the art. 41 execution-term record lk-0f453106-66f7-43a4-b70f-4da9ad8a42c9), each with its own trigger and the shared commitment to apply and prove the penalties.",
+          "resolutionEvidence": [
+            "p-b7a89f0c957dd015d5487809",
+            "p-2423092d1cfc36ffc3be8a5e",
+            "p-28cec38bca482112ca74ff2b",
+            "p-6de29d516c5dff88767ae988"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f2] The title cites art. 34.1 while the cited passage and the condition are art. 34.3 ('Overtreden van de afspraken inzake veiligheid en minder hinder').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Replace 34.1 by 34.3 in the title.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Confirmed: the heading is '34.3. Overtreden van de afspraken inzake veiligheid en minder hinder'. The art. 34.3 successor lk-d2bd44e8-8330-43c5-ad73-cf70c7dc41d3 cites 34.3 and quotes the heading; the original's title stays as history and its new limitation records the error.",
+          "resolutionEvidence": ["p-2d969d5facbffdab07e45ea5", "p-28cec38bca482112ca74ff2b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2423092d1cfc36ffc3be8a5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d969d5facbffdab07e45ea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28cec38bca482112ca74ff2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6de29d516c5dff88767ae988",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-42f42834-9bef-4f37-bbb7-3eda2ac216fe",
+        "lk-0d710966-0c00-4a5b-813d-000249f9176f",
+        "lk-d2bd44e8-8330-43c5-ad73-cf70c7dc41d3",
+        "lk-58dd5299-9084-49d6-baf4-a9c6faec4a85"
+      ],
+      "unreadSources": [
+        "Later amendments of the Ghent NINF regulation after its approval of 25 January 2021 and the entry-into-force decision for chapter III (not archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "Split into four penalty-clause successors (arts. 26.4, 30, 34.3, 41)."
+    },
+    {
+      "propositionId": "lk-88cd17b8-af1b-4376-9920-c7f5c3916a5c",
+      "inputSha256": "2dc1060304ca353bc31aadeeb8a9d90e79e0dcc446163c40609896ca8bf19c15",
+      "outputSha256": "01f8e7909e4b8ac4778f04626fbad0f1c39075822a4214850884b992541d75d4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-a f1] The kind is 'obligation' but art. 27 makes the state-of-place report optional ('kan'); the binding parts are conditional (if made, if the City is invited) and the main legal effect is the presumption of good condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e8", "e10"],
+          "proposedCorrection": "Use a kind that reflects an optional procedure with a presumption (or state in the title that the report itself is optional and the presumption is the consequence).",
+          "resolutionNote": "The schema has no permission kind (obligation, prohibition, exception, definition, deadline, threshold, financial, amendment, reference). The optional-report successor uses 'deadline' and says in title and action that the report is optional and only its form and timing bind; the presumption successor uses 'definition', as other legal presumptions in the corpus do.",
+          "resolutionEvidence": ["p-c780b2026f51ef4f22db87f0"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f1] The record combines an optional state-of-place procedure (form, timing, invitation of the City at least one week ahead, hand-over before the works start, definition of 'contradictory') with a distinct legal consequence: when works start without a contradictory report or dated images accepted by all, the site zone is presumed to have been in good condition (category 3: same condition as the surrounding domain). The presumption has a different trigger and consequence and is the part that binds a contractor in practice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e10", "e11"],
+          "proposedCorrection": "Split into (a) the optional state-of-place report and its form and timing, and (b) the presumption of good condition when no contradictory report or accepted dated images exist.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-b43b6694-3a1c-41dc-802e-7b80192a3d37 (optional report: form, timing, invitation at least 1 week ahead, hand-over before the works start) and lk-f4485451-7633-4a6a-ab4f-86aea44916d0 (presumption of good condition, category 3 variant, and the meaning of 'contradictory' that triggers it).",
+          "resolutionEvidence": ["p-c780b2026f51ef4f22db87f0", "p-80555a0ddae329c320c2d636"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f2] Kind 'obligation' for a provision whose core act is permissive ('kan ... opstellen'); only the form and timing apply if a report is made.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use a permission kind for the report record, and a rule or presumption kind for the presumption record.",
+          "resolutionNote": "The schema has no permission kind (obligation, prohibition, exception, definition, deadline, threshold, financial, amendment, reference). The optional-report successor uses 'deadline' and says in title and action that the report is optional and only its form and timing bind; the presumption successor uses 'definition', as other legal presumptions in the corpus do.",
+          "resolutionEvidence": ["p-c780b2026f51ef4f22db87f0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c780b2026f51ef4f22db87f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-b43b6694-3a1c-41dc-802e-7b80192a3d37",
+        "lk-f4485451-7633-4a6a-ab4f-86aea44916d0"
+      ],
+      "unreadSources": [
+        "Later amendments of the Ghent NINF regulation after its approval of 25 January 2021 and the entry-into-force decision for chapter III (not archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "Split into the optional report procedure and the presumption of good condition."
+    },
+    {
+      "propositionId": "lk-93286b32-1176-41db-aac3-28ccd3a8aab5",
+      "inputSha256": "8dca197cce85b52493e87163158a3ceb99c349c7cba1a8c1925ce1b5164e576a",
+      "outputSha256": "4acfb076e8bcfbf8aadc468682b46075761f1f54765b798d4692e82333d8665a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-a f1] Art. 35 (significant changes need the City's agreement; road-safety changes reported directly) and art. 41 (execution term in the signalling permit, consultation, City decides on extension) are distinct rules with different triggers. The record's first condition 'Applies to category 1 and 2 works and specific works (art. 35)' is the heading of art. 35 only; art. 41 has no such limitation, so the combined record wrongly narrows the execution-term rule to category 1 and 2 and specific works.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Split into (1) art. 35 significant changes, limited to category 1 and 2 and specific works, and (2) art. 41 execution term, without the category limitation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: 'Voor werken van categorie 1 en 2 en specifieke werken:' heads art. 35 only. Split into lk-06b8670c-03ea-412a-96c5-414137cff710 (art. 35, limited to category 1 and 2 and specific works) and lk-0f453106-66f7-43a4-b70f-4da9ad8a42c9 (art. 41, which states that it sets no category limitation).",
+          "resolutionEvidence": ["p-7e1a362b8fecd53ff19d749e", "p-6de29d516c5dff88767ae988"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-a f2] The action 'keep to the execution term set in the signalling permit' is an inference; the only express execution duty in art. 41 is on the contractor ('De aannemer voert zo snel mogelijk en binnen de afgesproken termijn de werken uit') for City-led works, which is the provision most relevant to a construction company and is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "In the art. 41 successor, state the contractor's duty for works with the City as builder and mark the client's duty to meet the permit date as implied.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: 'De aannemer voert zo snel mogelijk en binnen de afgesproken termijn de werken uit om de uitvoeringstermijn en de hinder te beperken.' The art. 41 successor lk-0f453106-66f7-43a4-b70f-4da9ad8a42c9 quotes it in actor and action and states that the client's duty to meet a permit date is implied by the City's power to impose it.",
+          "resolutionEvidence": ["p-6de29d516c5dff88767ae988"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f1] Two articles with different triggers are merged: art. 35 (significant changes during execution need the City's agreement, road-safety changes reported directly) and art. 41 (execution term set in the signalling permit, consultation, terms for City-led works, extension decided by the City). The condition 'category 1 and 2 and specific works' belongs to art. 35 only, but the record's structure lets it read as limiting art. 41 too.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Split into an art. 35 record (limited to category 1, 2 and specific works) and an art. 41 record (no such limitation stated).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: 'Voor werken van categorie 1 en 2 en specifieke werken:' heads art. 35 only. Split into lk-06b8670c-03ea-412a-96c5-414137cff710 (art. 35, limited to category 1 and 2 and specific works) and lk-0f453106-66f7-43a4-b70f-4da9ad8a42c9 (art. 41, which states that it sets no category limitation).",
+          "resolutionEvidence": ["p-7e1a362b8fecd53ff19d749e", "p-6de29d516c5dff88767ae988"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f2] Art. 41 also states that the contractor executes the works as quickly as possible and within the agreed term to limit the execution period and nuisance; this contractor duty, the part most relevant to a construction company, is not captured.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the contractor's duty of art. 41 (second paragraph) in the art. 41 successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: 'De aannemer voert zo snel mogelijk en binnen de afgesproken termijn de werken uit om de uitvoeringstermijn en de hinder te beperken.' The art. 41 successor lk-0f453106-66f7-43a4-b70f-4da9ad8a42c9 quotes it in actor and action and states that the client's duty to meet a permit date is implied by the City's power to impose it.",
+          "resolutionEvidence": ["p-6de29d516c5dff88767ae988"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e1a362b8fecd53ff19d749e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6de29d516c5dff88767ae988",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d2ee2828bee1ad8d386320a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e99c37bf6ca6f947fc35e56d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-06b8670c-03ea-412a-96c5-414137cff710",
+        "lk-0f453106-66f7-43a4-b70f-4da9ad8a42c9"
+      ],
+      "unreadSources": [
+        "Later amendments of the Ghent NINF regulation after its approval of 25 January 2021 and the entry-into-force decision for chapter III (not archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "Split into art. 35 (category-limited) and art. 41 (no category limitation, contractor duty added)."
+    },
+    {
+      "propositionId": "lk-e0c3e9b5-0436-4135-9d36-bc5bde1cca36",
+      "inputSha256": "6d682866900901258ea34ff09eb3d9c663eab8169da748fbdc7c56c5016092cf",
+      "outputSha256": "245d8d8c246262a2e7e9ce1445309f195626bdb623f57c934e27bc056e6b5c4a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-a f1] The record merges four independently amendable rules with distinct triggers and deadlines: GIPOD end-of-works notice and final check (art. 42), provisional acceptance with tacit agreement after 2 weeks (art. 43), guarantee periods of four months or two years with their City-co-client exclusion (art. 44), and the 2-month notice and 1-month remark window before final acceptance (art. 45). The art. 44 exclusion applies to one part only, which a single record cannot express cleanly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e6", "e9", "e10", "e11", "e15", "e16"],
+          "proposedCorrection": "Split into one proposition per article (42, 43, 44, 45), each with its own timing, and keep the art. 44 exclusion on the guarantee-period record only.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-9d302ff5-cd6b-4cbb-91a9-64dc2a0e6bbf (art. 42), lk-36d0d842-76b1-4126-86a3-c2c2d9b61050 (art. 43), lk-95425184-4d2b-400d-8c96-aac83b372335 (art. 44, DEPENDS_ON art. 43) and lk-4c6ac52d-e72c-4519-9c56-7578e4d948d0 (art. 45, DEPENDS_ON art. 44), each with its own timing; the City-(co-)client exclusion sits on the art. 44 record only.",
+          "resolutionEvidence": [
+            "p-473262deed4be2bba04bb28b",
+            "p-3e61319e3e1fd3cf2be8774a",
+            "p-e7ee5e766185cffe91d25eb0",
+            "p-1e110d704d3e559aaf3d3c72"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-a f2] Art. 43 also provides that if provisional acceptance is refused, partial or with remarks, the client informs its contractor through the minutes with the remaining works and planning, must remedy within a term agreed with the City, failing which the City may act ex officio at the client's cost; this is relevant to a contractor and not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Include these consequences in the art. 43 successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in art. 43, third paragraph; the art. 43 successor lk-36d0d842-76b1-4126-86a3-c2c2d9b61050 states that on refusal, partial acceptance or remarks the client informs its contractor through the minutes of the remaining works and their planning, remedies within a term agreed with the City, failing which the City may act ex officio at the client's cost.",
+          "resolutionEvidence": ["p-3e61319e3e1fd3cf2be8774a"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f1] Four articles (42 end of works and final check, 43 provisional acceptance, 44 guarantee period, 45 final acceptance) with different triggers, deadlines and consequences are combined in one deadline record; each deadline (immediately in GIPOD, next working day, 2 weeks tacit agreement, 4 months or 2 years guarantee, 2 months notice, 1 month) is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e8", "e11", "e15"],
+          "proposedCorrection": "Split into one record per article (42, 43, 44, 45); add in the art. 43 record that on refusal or remarks the client informs its contractor through the minutes of the remaining works and planning.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-9d302ff5-cd6b-4cbb-91a9-64dc2a0e6bbf (art. 42), lk-36d0d842-76b1-4126-86a3-c2c2d9b61050 (art. 43), lk-95425184-4d2b-400d-8c96-aac83b372335 (art. 44, DEPENDS_ON art. 43) and lk-4c6ac52d-e72c-4519-9c56-7578e4d948d0 (art. 45, DEPENDS_ON art. 44), each with its own timing; the City-(co-)client exclusion sits on the art. 44 record only. The art. 43 record states the duty to inform the contractor through the minutes.",
+          "resolutionEvidence": [
+            "p-473262deed4be2bba04bb28b",
+            "p-3e61319e3e1fd3cf2be8774a",
+            "p-e7ee5e766185cffe91d25eb0",
+            "p-1e110d704d3e559aaf3d3c72"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f2] The exclusion of works where the City is (co-)client appears under the heading 'Interpretatieve nota Stad Gent' in art. 44; the record states it as an exception without noting that it is a Ghent interpretative note rather than the reproduced Code text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Note that the exclusion is part of the Ghent interpretative note on art. 44.",
+          "resolutionNote": "Confirmed: the exclusion is printed under 'Interpretatieve nota Stad Gent' in art. 44. The art. 44 successor lk-95425184-4d2b-400d-8c96-aac83b372335 quotes that heading and states the exclusion as a Ghent interpretative note, which the regulation says binds in Ghent.",
+          "resolutionEvidence": ["p-e7ee5e766185cffe91d25eb0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-473262deed4be2bba04bb28b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e61319e3e1fd3cf2be8774a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ee5e766185cffe91d25eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e110d704d3e559aaf3d3c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d2ee2828bee1ad8d386320a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-9d302ff5-cd6b-4cbb-91a9-64dc2a0e6bbf",
+        "lk-36d0d842-76b1-4126-86a3-c2c2d9b61050",
+        "lk-95425184-4d2b-400d-8c96-aac83b372335",
+        "lk-4c6ac52d-e72c-4519-9c56-7578e4d948d0"
+      ],
+      "unreadSources": [
+        "Later amendments of the Ghent NINF regulation after its approval of 25 January 2021 and the entry-into-force decision for chapter III (not archived)",
+        "SB 250 standard specifications for road works (not archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "Split into one successor per article 42 to 45 with dependency edges 45 -> 44 -> 43."
+    },
+    {
+      "propositionId": "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+      "inputSha256": "4b0ddb1c577382e4ae08e9f82aebe0c3e3d599f5ce9c4b4149f655492fc10742",
+      "outputSha256": "a7a684844e5e99fd236417f77b41930108453d5fed94b5e273a4b27d86e0449b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-a f1] The same article (passage p-924f69bc071cf068795c0e01) contains rules that change how the limits apply, all omitted while exceptions is empty: heavily soiled paper, cardboard and plastics count as non-recyclable and may remain in residual waste (1°); from 1 January 2023 the limits must be met and apply to all waste in bags; where post-sorting occurs the limits apply to the waste after the last sorting step, and if the sorter cannot show this, to all waste on the site (3°); size reduction before sorting is restricted and reduction only to meet piece-size limits is prohibited (2°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the heavily-soiled exception and the bag, post-sorting and size-reduction conditions, citing p-924f69bc071cf068795c0e01, and correct the action to say that the limits apply to the output of the last sorting step.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in the version from 1 July 2024 (p-924f69bc071cf068795c0e01). Added, with new quotations e5 to e12: the exception for heavily soiled paper, cardboard and plastics (point 1°); the bag rule and the freedom to post-sort from 1 January 2023; the limits on the output of the last sorting step, or on all waste on the site if that cannot be shown (point 3°); the shredding restrictions and the ban on shredding only to meet piece-size limits (point 2°). The action now states where the limits apply.",
+          "resolutionEvidence": ["p-924f69bc071cf068795c0e01"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-a f2] The landfill ban on sorting residue (point 4°, referring to art. 4.5.1) is a separate rule, not a condition of the batch threshold, and appears in the title as an add-on.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the sorting-residue landfill ban to a separate proposition or a limitation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The point 4° landfill ban on sorting residue is removed from the title and kept in conditions only with the explicit label 'separate rule in the same article, not a condition of the limits'; VLAREMA art. 4.5.1 is covered by lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55.",
+          "resolutionEvidence": ["p-924f69bc071cf068795c0e01"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-a f3] The title says 'at most three pieces each of ... EPS and hard plastics'; point l) sets one combined limit of three pieces of EPS and recyclable hard plastics together.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say 'three pieces of EPS and recyclable hard plastics together'.",
+          "resolutionNote": "Confirmed: point l) sets one limit of three pieces of EPS and recyclable hard plastics together; title and quantities now say so.",
+          "resolutionEvidence": ["p-924f69bc071cf068795c0e01"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f1] The same article sets rules that change how the limits are counted and are missing: heavily soiled paper, cardboard and plastics count as non-recyclable and may remain in residual waste sent to incineration (point 1° of the rules valid before and after 1 January 2023); when post-sorting takes place the limits apply to the waste after the last sorting step, or to all waste on the site if that step cannot be shown (3°); from 1 January 2023 the limits apply to all waste in bags; shredding before sorting is restricted (2°). With 'exceptions: []' the record reads as if every piece counts regardless.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the heavily soiled paper and plastics exception, the post-sorting application point and the bag rule; mention the shredding restriction.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in the version from 1 July 2024 (p-924f69bc071cf068795c0e01). Added, with new quotations e5 to e12: the exception for heavily soiled paper, cardboard and plastics (point 1°); the bag rule and the freedom to post-sort from 1 January 2023; the limits on the output of the last sorting step, or on all waste on the site if that cannot be shown (point 3°); the shredding restrictions and the ban on shredding only to meet piece-size limits (point 2°). The action now states where the limits apply.",
+          "resolutionEvidence": ["p-924f69bc071cf068795c0e01"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f2] The ban on landfilling sorting (screen) residue of business residual waste (4°) is a separate rule with a different consequence (landfill ban under art. 4.5.1) and is not a condition of the 10 m3 composition limits.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the sorting-residue landfill ban to its own record or to limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The point 4° landfill ban on sorting residue is removed from the title and kept in conditions only with the explicit label 'separate rule in the same article, not a condition of the limits'; VLAREMA art. 4.5.1 is covered by lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55.",
+          "resolutionEvidence": ["p-924f69bc071cf068795c0e01"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-lr5-opus-w6-5aed-b f3] This version ends on 31 December 2026; the note that the version from 1 January 2027 (1499469) is 'not in the passage index' is stale: the generated index now lists passages p-b89f15a35ffbb4a6597f2f42, p-3d8456abaa8336fc05973f24 and p-6d333ff0fb01c53658f39aed for it.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Update the note and link or create the record for the version from 1 January 2027.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The stale note is replaced: the version from 1 January 2027 (Codex 1499469) is in the passage index (p-b89f15a35ffbb4a6597f2f42, p-3d8456abaa8336fc05973f24, p-6d333ff0fb01c53658f39aed) and adds points s) and t). No record for that version exists and creating one is outside this assignment; the limitation says one is needed before 1 January 2027.",
+          "resolutionEvidence": ["p-3d8456abaa8336fc05973f24"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02e9ea97f5d2d17760d511ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924f69bc071cf068795c0e01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b89f15a35ffbb4a6597f2f42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d8456abaa8336fc05973f24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d333ff0fb01c53658f39aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREMA art. 5.5.4.4 after the version from 1 January 2027 (Codex 1499469) and its Belgian Official Gazette publication"
+      ],
+      "dependencyDigests": {},
+      "notes": "Corrected in place: counting rules and soiled-material exception of the same article added; EPS and hard plastics limit fixed; 2027 note updated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10,
+      "detail": "exit 0, no errors; version-status warnings only (lk-effb53c3 ENDS_SOON, quoted version ends 2026-12-31); none for the 15 new successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7355 records, 872 edges: 0 errors, 13 warnings (none for the assigned records or successors), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 54
+  }
+}

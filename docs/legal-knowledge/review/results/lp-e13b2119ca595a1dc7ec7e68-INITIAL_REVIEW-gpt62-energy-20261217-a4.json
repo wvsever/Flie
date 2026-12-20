@@ -1,0 +1,284 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e13b2119ca595a1dc7ec7e68",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-energy-20261217-a4"
+  },
+  "baseCommit": "067f3f23d36323452820746a1f7c5063b7d03034",
+  "startedAt": "2026-12-17T22:08:38Z",
+  "completedAt": "2026-12-17T22:08:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-10f91ce2-b58d-4511-916a-9551bf1ba705",
+    "lk-5495a8b9-7ef7-4558-99d8-a83b882f7860",
+    "lk-66b80789-25c0-4b25-a6f5-d240c5e21298",
+    "lk-71b95b89-20dc-42cc-97f6-51942246b17b",
+    "lk-aa25d240-0e61-4c64-8534-72c82f2134ac"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-10f91ce2-b58d-4511-916a-9551bf1ba705",
+      "inputSha256": "27f9c3daae0ca9bd09566f149d209a032e23a4b5f08fcf69c127f49e56b48fcf",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 15.3.5/26 §4 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The structured summary references specified consumption categories without preserving the four distinct categories and their conditions; the precise conditional reporting scope cannot be reconstructed from the record alone.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0c73f3d70dcf3720ce7d447",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941510d17c9a4eb80cb6165",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c5c2cc678f5d39ace7316be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 15.3.5/26 §4 as of 2026-12-17",
+        "Current Government decisions under 12.2.1, VEKA form, actual consumption and category data; adjacent excerpt ends with ellipsis"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "Until Government establishes hydrogen obligations under 12.2.1, consumers with annual use strictly greater than 18 TJ must report through VEKA electronic form before 1 April each year: prior-year consumption overall and per withdrawal point, purity, energetic/non-energetic split, and where applicable and data available, quantities meeting four categories: specified steam methane conversion facilities with Commission innovation-fund decision published before 20 November 2023 and 70% average annual GHG reduction; intermediate conventional transport fuel/biofuel use; decarbonized industrial residual gas replacing its source gas; industrial byproduct or derived byproduct hydrogen. Producer §3 has distinct fields and availability condition; no generic construction obligation. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-5495a8b9-7ef7-4558-99d8-a83b882f7860",
+      "inputSha256": "00ba29152d9feb6c72320dd59c8d19e47be468d9e7b7f46967119b8dcebe6b1d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.31 §5 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c1deba462bec5b43d6047f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9635a8fa0ba191f566d7932c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-497edb20c37c846feb0fc88a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.31 §5 as of 2026-12-17",
+        "Current §§1–4, actual amendment decision and procedural constraints"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "Regulator may on own initiative amend tariff methodology at any time during the regulatory period, derogating from §§1–2 deadlines. §4 separately requires publication of methodology and consultation/decision documents subject to confidentiality; subsequent provision requires operators to submit tariff proposals using methodology. This is not a general power to retroactively adjust tariffs or an operator entitlement. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-66b80789-25c0-4b25-a6f5-d240c5e21298",
+      "inputSha256": "17c181b9ff02a48011f31816f3b91f7419472d70cef7278758173b9232cc859a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.31 §1 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The summary omits mandatory invitation particulars and the minutes' required arguments and points of agreement/disagreement.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-faaf29bd1634f5acb0096dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f923faa33997c35783be8696",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85a78863f96d5753edcbbc39",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.31 §1 as of 2026-12-17",
+        "Current agreed/fallback procedure, public consultation under §2 and actual invitations and minutes"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "Regulator drafts tariff methodology after structured documented transparent operator consultation; procedure agreed with operators, or at minimum fallback: sends invitation to operators, publishes invitation and agenda documents on website at least eight days before meeting, specifying place/date/time/agenda; draft minutes include parties' arguments and points of agreement/disagreement, sent for approval to attendees within eight days after meeting. §2 distinct public consultation gives all interested parties at least 45 days and requires reasoned report within 45 days after close. No generic contractor consultation right. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-71b95b89-20dc-42cc-97f6-51942246b17b",
+      "inputSha256": "0cb445025329f74a62d3a59c82773e97ef8a7530c11cddaffc729d48c5dae3b3",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 15.3.5/26 §3 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The summary fails to retain the distinction that data availability expressly qualifies category (b) only for producers, whereas applicability qualifies all four categories.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83bd8d66b02d7164efbc8af2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0c73f3d70dcf3720ce7d447",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7941510d17c9a4eb80cb6165",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 15.3.5/26 §3 as of 2026-12-17",
+        "Current 12.2.1 implementing obligations, VEKA form, production measurements and category evidence"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "Until 12.2.1 hydrogen obligations are established, producers with annual production strictly greater than 18 TJ must report before 1 April through VEKA form: installation address, prior-year production and capacity, quantities injected per injection point, purity, energy sources, quantity with carbon capture and geological storage, on-site consumption, and applicable category quantities. Category (a) specified steam methane conversion with pre-20 November 2023 published Commission innovation-fund decision and 70% average annual GHG reduction, (b) fuel intermediate where data available, (c) industrial residual gas decarbonization replacing source gas, (d) industrial byproduct hydrogen. Data availability expressly qualifies only (b), unlike consumer §4 where it qualifies all category quantities. Small-scale storage §2 is distinct. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-aa25d240-0e61-4c64-8534-72c82f2134ac",
+      "inputSha256": "684dd6821a4d3edeed708f8d62a33a3d26eeae2bf067501ebe0d84df363c75fa",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+          "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.23 §2 as of 2026-12-17",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65ae929f04e78370c3b46753",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b2c95046670002285af0e04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5f6bb7c19b6c336645e7c0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.23 §2 as of 2026-12-17",
+        "Current §1 easement, safety evidence, applicable environmental/tree removal authorization and operator role"
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "dependencyDigests": {},
+      "notes": "Operator may uproot existing trees or plantings only if safety makes §1 points 3–4 easement rights insufficient: cutting branches close to overhead electrical lines where short circuit or damage possible; shortening roots near underground electrical lines/gas pipes where damage possible. §§3–3/1 separate delegated public-utility rights for private property. Not a general contractor tree removal permission; separate heat/cold network rule concerns different statutory actor and infrastructure. Full additional context and current application remain unverified; no PASS or retrieval promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 067f3f23d36323452820746a1f7c5063b7d03034",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 067f3f23d36323452820746a1f7c5063b7d03034",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.4
+    }
+  ],
+  "notes": "Independent bounded review of assigned archive passages. Additional context, authentic current versions and corpus-wide uniqueness unverified."
+}

@@ -86,9 +86,12 @@ def _load_results(root):
 def _index_results(entries):
     by_id = collections.defaultdict(list)
     for name, result in entries:
-        base = {"reference": f"{queue.RESULTS}/{name}", "actor": result["actor"], "phase": result["phase"],
+        base = {"reference": f"{queue.RESULTS}/{name}", "resultSha256": queue.sha(result),
+                "actor": result["actor"], "phase": result["phase"],
                 "protocolVersion": result["protocolVersion"], "schemaVersion": result["schemaVersion"],
                 "policyVersion": result.get("policyVersion", "UNKNOWN"), "completedAt": result["completedAt"]}
+        if "remediationClaim" in result:
+            base["remediationClaim"] = result["remediationClaim"]
         for item in result["items"]:
             by_id[item["propositionId"]].append({**base, "item": item})
         for item in result["blocked"]:

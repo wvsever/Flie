@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1847805e-d13d-44cb-bb83-277580d94170",
   "kind": "obligation",
   "title": "Filling of quarries, excavations and other pits, repair of affected slopes (VLAREM II art. 5.60.8): the operator repairs affected final slopes or plot boundaries as soon as possible and reports every repair of an actual instability of more than 250 m³ that affected a final slope or the plot boundary within 24 hours by fax, e-mail or letter to the environmental enforcement division and the natural resources division",
@@ -112,6 +112,7 @@
     }
   ],
   "limitations": [
+    "LR5 improvement 2026-12-16: split into lk-647c24e7-b2bd-44ff-b77d-dc8fc1883d63 (repair as soon as possible) and lk-aef1fabd-f284-4735-81d5-68bd971e105f (24-hour notice of repairs of actual instabilities above 250 m³), each with the rubric 60 scope and its exclusions; the 250 m³ threshold qualifies only the notice duty.",
     "Research package rq-d604c0ca7e5d103f1112413fb55abbf7 (flemish-vlarem-ii-1995). Assigned passages p-f5025b86828b8bc26ada89cd; context passages p-28136c51a8ff752e516df673. Phase 2 (9 December 2026) added the rubric 60 thresholds from the per-rubric source (p-ed608898a619ca194c9ecd1c) as a scope condition.",
     "Force (P1-079 phase 2, 9 December 2026): the Codex Vlaanderen consolidation on 9 December 2026 shows this version of art. 5.60.8 (from 4 October 2014) as current, with no later or future version; Official Gazette amending decrees not read, and the authentic Gazette text was not checked.",
     "Art. 5.60.1 (scope of chapter 5.60, context passage p-28136c51a8ff752e516df673): Codex gives no start date for its version (the archive shows '(vanaf )'); Codex on 9 December 2026 shows that version as current with no later or future version, so from when the scope wording applies is unknown.",
@@ -128,14 +129,13 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "ab64a6869eabf19fbadc507ea422227aa71d2edbb1da316832cdd9c5fa304702",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 5.60.8 and 5.60.1 with rubric 60 read; quote for depth before first filling added; contractors may fill pits."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound of the repair duty and the 24-hour notice duty of VLAREM II art. 5.60.8, which have different triggers and timing.",
+    "successorIds": [
+      "lk-647c24e7-b2bd-44ff-b77d-dc8fc1883d63",
+      "lk-aef1fabd-f284-4735-81d5-68bd971e105f"
+    ]
   }
 }

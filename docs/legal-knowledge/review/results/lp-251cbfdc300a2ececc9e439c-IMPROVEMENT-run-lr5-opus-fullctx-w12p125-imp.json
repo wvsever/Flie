@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-251cbfdc300a2ececc9e439c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w12p125-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c2345a30455c1a03a68e82f174362917abd4e3c6",
+  "startedAt": "2026-12-15T21:46:44Z",
+  "completedAt": "2026-12-15T21:48:13Z",
+  "assigned": ["lk-ed6caa74-1fba-4b8b-a4b3-dd548df5523b"],
+  "items": [
+    {
+      "propositionId": "lk-ed6caa74-1fba-4b8b-a4b3-dd548df5523b",
+      "inputSha256": "da40b59b27bd8471237a70317cd7687679f3cc6079ca035cd04ca154728dbbc3",
+      "outputSha256": "0318166d4cd7237fdd49612cb2e36ae4ca9b841dbba6c53d5c062f2b056735ea",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-fullctx-w12p125-a] Art. 16 executes Welfare Act art. 31sexies, § 2, whose section applies only to sites with works of at least EUR 500,000 excl. VAT (art. 31bis, § 2); the record had no condition or dependency on that threshold, so title and actor read as a duty on every site. Sibling art. 15 record lk-b4d9917a carries the condition and a DEPENDS_ON edge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a condition quoting Welfare Act art. 31bis, § 2, first paragraph, state it in the title, and add a DEPENDS_ON relationship to lk-35dba91e-200a-4627-ae4d-00bff61477f4 with its current digest.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived consolidated Welfare Act (art. 31bis, § 2, passage p-d03fc06e3dd6188a0260f476): the section containing art. 31sexies applies only to temporary or mobile sites with works of at least EUR 500,000 excl. VAT (amount set by KB 2016-02-15, changeable by the King). Quoted as e6, added as a condition and in the title, and bound with a DEPENDS_ON edge to lk-35dba91e, mirroring the art. 15 sibling lk-b4d9917a.",
+          "resolutionEvidence": ["e6", "p-d03fc06e3dd6188a0260f476"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-fullctx-w12p125-b] No scope condition for the EUR 500,000 threshold of art. 31bis, § 2 and no DEPENDS_ON edge to lk-35dba91e, unlike sibling lk-b4d9917a; could lead to over-application on smaller sites.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a condition quoting art. 31bis, para. 2 (p-d03fc06e3dd6188a0260f476) and a DEPENDS_ON relationship to lk-35dba91e-200a-4627-ae4d-00bff61477f4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as f1.",
+          "resolutionEvidence": ["e6", "p-d03fc06e3dd6188a0260f476"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e8ae3f48a88e0b23afd6aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-35dba91e-200a-4627-ae4d-00bff61477f4": "84a7afa7f0221867da8a9f93602195d8a88db6191a808759364c4cf5bd02e5f9"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: added EUR 500,000 scope condition (art. 31bis, § 2, e6) to conditions and title, DEPENDS_ON lk-35dba91e; formal review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

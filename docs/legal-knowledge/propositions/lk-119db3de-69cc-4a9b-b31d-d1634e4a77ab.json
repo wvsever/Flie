@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-119db3de-69cc-4a9b-b31d-d1634e4a77ab",
   "kind": "threshold",
   "title": "Public contracts, financial-capacity selection (royal decree of 18 April 2017 on award in the classic sectors, art. 67 §§ 2-5 and annex 11, original 2017 text): the contracting authority may ask for information on the annual accounts such as the ratio of assets to liabilities (taken into account only if the documents state transparent, objective, non-discriminatory methods and criteria), may require a minimum annual turnover, in principle not more than twice the estimated contract value unless duly justified by special risks and reasoned, may require an appropriate level of professional-risk insurance, and where a bank declaration is used the model of annex 11 must be used; for contracts in lots the rule applies per lot, with a possible turnover requirement for groups of lots performed at the same time",
@@ -283,7 +283,8 @@
     "Art. 67 § 1, last paragraph (read as context, not claimed): an economic operator that for valid reasons cannot produce the references asked may prove its economic and financial standing by other documents the contracting authority considers suitable. The rules of § 3 on framework agreements and dynamic purchasing systems are not claimed either.",
     "The annex 11 model was read in the French text only (the bank states that the declaration implies no commitment for the future); the Dutch annex page was not checked. The index labels the passages of art. 67 §§ 4-5 'Art. 164' because of a cross-reference.",
     "Whether the provision applies to a given contract (procedure, estimated value, contract documents that derogate) was not verified.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16: split into atomic successors after two blind Opus initial reviews (run-lr5-opus-w10-7726-a and -b, package lp-7726779041806b27608dcd0e) found this record compound: lk-32a62d3e-813a-4a86-b0ed-78239200cf75 (art. 67 § 3 turnover cap with § 5 lots, held once together with lk-65bdd30f-c9a8-4c07-acb9-ec74aada35e4); lk-e119f21d-dbe5-43ed-b887-67f5478ca4e3 (art. 67 § 2, assets/liabilities ratio); lk-80dcf7fd-ca07-43ff-bebf-de2257cececa (art. 67 § 4, first paragraph, insurance level); lk-e75dc471-f4ea-4914-8bb8-41adb237c9a5 (art. 67 § 4, second paragraph, annex 11 bank declaration model). Each successor names the art. 4 § 3 exclusion of low-value contracts and the art. 93 exception, and the art. 67 § 1 alternative proof is an exception there. The earlier formal review bound the previous digest and is cleared. This record keeps its text, evidence and history; read the successors for the current rule."
   ],
   "secondOpinions": [
     {
@@ -299,14 +300,15 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "9ed506e76d06408a724114257e97a70f464d48b374f350ceebae4513b07a0bdf",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 67 in full, art. 93 and the French model of annex 11; the asset-liability ratio, the turnover cap of twice the estimated value, insurance, the bank declaration model and the lots rule are as stated; the art. 93 exception and the duty to state reasons were added. The Dutch wording was compared with the Justel consolidation to 14 January 2026 and is the same. It applies to a company that tenders for public contracts in the classic sectors."
-  }
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the independently amendable rules of art. 67 §§ 2-5 of the royal decree of 18 April 2017 (assets/liabilities ratio, turnover cap, insurance level, bank declaration model, lots), with the turnover cap also claimed by lk-65bdd30f-c9a8-4c07-acb9-ec74aada35e4; two blind Opus initial reviews (run-lr5-opus-w10-7726-a and -b, package lp-7726779041806b27608dcd0e) asked for a split. Original meaning kept unchanged.",
+    "successorIds": [
+      "lk-32a62d3e-813a-4a86-b0ed-78239200cf75",
+      "lk-e119f21d-dbe5-43ed-b887-67f5478ca4e3",
+      "lk-80dcf7fd-ca07-43ff-bebf-de2257cececa",
+      "lk-e75dc471-f4ea-4914-8bb8-41adb237c9a5"
+    ]
+  },
+  "review": null
 }

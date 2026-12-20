@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-0b160003-b110-4e16-8016-000000004aa5",
   "kind": "obligation",
-  "title": "Soil procedure proof of fee payment",
+  "title": "Soil Decree art. 162 § 9: where the Flemish Government has set a fee under §§ 1 to 7, proof of payment must accompany, on pain of inadmissibility, the listed soil investigation reports and remediation projects (2°), the request of § 2 or the applications of §§ 3 to 6 (3°) and the appeal of § 7 (4°)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
   "evidence": [
@@ -45,22 +45,51 @@
       "versionStart": "2026-04-01",
       "versionEnd": "2999-12-31",
       "quote": "4° bij het beroep, vermeld in § 7."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-c09dd3ba1121843ccd952a79",
+      "versionId": "1507022",
+      "versionStart": "2026-04-01",
+      "versionEnd": "2999-12-31",
+      "quote": "De Vlaamse Regering kan de beoordeling van een verslag van oriënterend bodemonderzoek, een verslag van site-onderzoek,"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-b8fefd182c78887cd67abab8",
+      "versionId": "1507022",
+      "versionStart": "2026-04-01",
+      "versionEnd": "2999-12-31",
+      "quote": "De Vlaamse Regering kan de beoordeling van een beroep, vermeld in artikelen 146 en 153, afhankelijk stellen van de betaling van een retributie."
     }
   ],
   "actor": {
-    "text": "Person filing covered report, request or appeal",
+    "text": "Whoever submits a document, request, application or appeal listed in § 9 (the text is in the passive and names no actor).",
     "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
   "action": {
-    "text": "When government fixes fee under paragraphs 1–7, attach proof of payment to listed investigation reports, remediation project documents, requests and appeals on pain of inadmissibility.",
+    "text": "Attach proof of payment of the fee, on pain of inadmissibility: (2°) to the report of exploratory soil investigation, the report of descriptive soil investigation, the report of combined exploratory and descriptive soil investigation, the report of additional investigation, the soil remediation project, the limited soil remediation project, the supplemented or amended soil remediation project and the final evaluation investigation; (3°) to the request mentioned in § 2 or the application mentioned in §§ 3 to 6; (4°) to the appeal mentioned in § 7. Point 1° is repealed.",
     "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Only where the Flemish Government has actually set a fee in the case concerned under §§ 1 to 7; those paragraphs only empower it to do so ('kan').",
+      "evidenceIds": ["e1", "e5", "e6"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Draft reading of archived Article 162. (Codex version 1507022; publisher start 2026-04-01T00:00:00, end 2999-12-31T00:00:00). The publisher dates are not a verified effective period.",
+    "Section 2 also names the report of site investigation (verslag van site-onderzoek), but § 9, 2° does not list it; whether proof of payment must accompany a site-investigation report is not settled by the text and is not inferred here. Section 9, 3° refers literally to 'het verzoek, vermeld in § 2', although § 2 concerns the assessment of reports; the cross-reference is kept as written.",
+    "Whether, for which documents and at what amount the Flemish Government has actually set fees (for example in VLAREBO) is not established in this record; no proof duty follows where no fee is set. The fee owed for ex officio action by OVAM (§ 8) is a different rule and is not covered by § 9; the Government's power for exemption requests is in lk-0b160003-b110-4e16-8016-000000004a9f.",
+    "Future version: the archive holds a future version 1429136 of art. 162 with a Codex placeholder start date (3000-01-01); its § 9 is the same, but its § 7 refers only to the appeal of art. 146 (not art. 153) and its § 8 cites other enforcement provisions. Its commencement is unknown and it is not applied here.",
+    "LR5 improvement 2026-12-16: a GPT-6.2 initial review (chatgpt-p1-016-20261213-1923) found the 'listed' documents unspecified; the § 9 items are now enumerated, the conditional nature (fee actually set) is a condition, and the § 2 / § 9 site-investigation gap and the future version are recorded. Quotations checked against the archived Codex text (version 1507022, from 1 April 2026).",
     "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required."
   ],
   "review": null

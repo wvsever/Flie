@@ -1,0 +1,469 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9fa2f91cd47299f1236fbad3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-874a-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610",
+  "startedAt": "2026-12-16T08:50:23Z",
+  "completedAt": "2026-12-16T08:52:04Z",
+  "assigned": [
+    "lk-14e15a24-80f2-46ad-8d37-bff91e133bfd",
+    "lk-2ad3be53-a61f-4bc4-802d-704827eb38d3",
+    "lk-42219bf6-cf67-457f-bebb-eeda2761fd3c",
+    "lk-58d808ed-ff63-462d-a0fd-f22b479706be",
+    "lk-6d54e53b-c7bf-4d7b-80a9-933101317647",
+    "lk-954eea35-8731-4c13-9971-9549ea222c8f",
+    "lk-eee8de63-8b81-4e96-b771-ed0637bd804f",
+    "lk-ffc79b7a-36a1-4b4b-a7f1-852e42c37021"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-14e15a24-80f2-46ad-8d37-bff91e133bfd",
+      "inputSha256": "6aa22f3ae0256754d5fadb5efda752f94c87e26ee466c82fa2fff0abfb0b3ecb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record joins two actors with different triggers and consequences: the occupational physician's derogations of art. I.4-32, §§ 2 and 3 (after an unusual interim result, or for specific situations, each motivated in a signed document) and the medical social inspector's power under § 4, which also covers adapting the content and timing of complementary acts, a consequence that is not a frequency derogation. The protocol requires a distinct actor to get its own record, and no justification for the non-split is given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e7"],
+          "proposedCorrection": "Split § 4 (medical social inspector may impose a higher frequency or adapt the content and timing of complementary acts) into its own record with an EXCEPTION_TO edge to lk-31b3de92; keep §§ 2 and 3 (physician raises the frequency, motivated in a signed document) here, or split them by trigger, and state why any grouping is kept.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-feeb96f57e1fc807057b47d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cdaf297960b780ba2c8398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c0052a3dd4d3e67ad3d1b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ff6a29780dc041bb94340f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c91bbd6631bd448a4cfb83a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de461527ff030cc0d5f9a92b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983": "91d5d7750a94587a0545e83df6a50e40853c581a3365d1335183ce96be1aa8b9"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6aa22f3ae0256754d5fadb5efda752f94c87e26ee466c82fa2fff0abfb0b3ecb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian employers, including construction companies, are within the Code on well-being at work and the Wage Protection Act; the rule applies to them when its trigger is met.",
+        "blind": true
+      },
+      "notes": "Quotes and §§ 2-4 content verified against archived art. I.4-32 (KB 14 May 2019, in force 21 June 2019; no later marker). EXCEPTION_TO target digest verified. Joins two actors."
+    },
+    {
+      "propositionId": "lk-2ad3be53-a61f-4bc4-802d-704827eb38d3",
+      "inputSha256": "e2f79f7ba3b4bd1e34af19010700651958a049882ef782e4b875b335e1e9839d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. VI.1-14, second paragraph, applies art. VI.1-18, third and fourth paragraphs, where the workers' representatives in the Committee contest the slight-risk result; the exception does not mention this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add to the VI.1-14 exception that a contested slight-risk result is handled under art. VI.1-18, third and fourth paragraphs (not stated here).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d3daaf80c2ad935e4bc24e58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d10af1365064075f10b739fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f32f9af6e007a9277d34506",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b2b9e6c44b5df1da858196e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-076db34b10e8c097ef805278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd6fe646ac7e3baeccbf39c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-125b8221103a463db0ed2b7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c383ec9a53865e4d5f9c24d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47958023bd3d7e37e64a6fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb446d9983ddbdc858c89cf8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e2f79f7ba3b4bd1e34af19010700651958a049882ef782e4b875b335e1e9839d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian employers, including construction companies, are within the Code on well-being at work and the Wage Protection Act; the rule applies to them when its trigger is met.",
+        "blind": true
+      },
+      "notes": "Art. VI.1-37 and VI.1-14 verified in the archived Code; chapter IX heading precedes VI.1-37; biomonitoring sentence KB 16 Nov 2023 in force 14 Dec 2023."
+    },
+    {
+      "propositionId": "lk-42219bf6-cf67-457f-bebb-eeda2761fd3c",
+      "inputSha256": "b6223de1926bc4ad2175a903f6270646098af6024bcbc72a9c461b173610957a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-72c493d192676a8f37e35596",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89e860f50072edaff5d037cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cb14f4490bac2715001a47c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ff6a29780dc041bb94340f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c91bbd6631bd448a4cfb83a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de461527ff030cc0d5f9a92b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8704336d2f9d51d15d0b2191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-836a02cbd6f57e985bee5f73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb82c00554ee8dcece5bfe62",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6223de1926bc4ad2175a903f6270646098af6024bcbc72a9c461b173610957a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian employers, including construction companies, are within the Code on well-being at work and the Wage Protection Act; the rule applies to them when its trigger is met.",
+        "blind": true
+      },
+      "notes": "Art. VIII.1-6 (KB 19 March 2024, in force 25 May 2024) and art. I.4-1 § 2, 3°, b) verified; narrowed trigger is correct."
+    },
+    {
+      "propositionId": "lk-58d808ed-ff63-462d-a0fd-f22b479706be",
+      "inputSha256": "79a92accd31d6eb8ccae75c6a99aa4a08bbb8646dab003fec61cc98bef964bca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-daf4d9b19afc56b01a79c150",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c7653b30a5a60bb8d515d90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-777fb6514578df9cc50e45a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad6a99e196695e2692ab37d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76657260942f455ee2aa99c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e22b8b97-01bc-4805-9ee9-706540ab60cd": "eae875cdee1558e8b0f3f20ac9793a1b27c315961c8fc8d1a831dd1231a51146"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "79a92accd31d6eb8ccae75c6a99aa4a08bbb8646dab003fec61cc98bef964bca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian employers, including construction companies, are within the Code on well-being at work and the Wage Protection Act; the rule applies to them when its trigger is met.",
+        "blind": true
+      },
+      "notes": "Art. 35/11 verified in archived Wage Protection Act; Act of 15 May 2024 replaces only art. 35/8 (art. 158) in this section, checked in the archived act. DEPENDS_ON digest verified."
+    },
+    {
+      "propositionId": "lk-6d54e53b-c7bf-4d7b-80a9-933101317647",
+      "inputSha256": "c16543f4ede15e53050fc9a782f1a2294e87cef9449c356ee1dc7e7aef9c6930",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-859d69ca649acc50257abb0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c10238ebbe50b3d77a2d592c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8e4aea47d81629084f67a13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c16543f4ede15e53050fc9a782f1a2294e87cef9449c356ee1dc7e7aef9c6930",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian employers, including construction companies, are within the Code on well-being at work and the Wage Protection Act; the rule applies to them when its trigger is met.",
+        "blind": true
+      },
+      "notes": "Art. VII.1-68 verified; the paraphrase of art. VII.1-59 (vaccinating doctors ask about recent vaccinations and check contra-indications) matches the archived text."
+    },
+    {
+      "propositionId": "lk-954eea35-8731-4c13-9971-9549ea222c8f",
+      "inputSha256": "c57cdb017a4ad3921e75047af7a8f2106b8e74da2ca6a5d7274e030e8b91339f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aea4887fe9eb822efa3d7e31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d70f5c9d11185ed71d61ddcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f132e517411d13cc3f2d94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1ea3b821-078f-4b27-b2f3-d58f1c8b7109": "ba84b50055ce251ffe0bcee2da8f0667a2ba8351695826c7010b798b96c7635c",
+        "lk-6d54e53b-c7bf-4d7b-80a9-933101317647": "c16543f4ede15e53050fc9a782f1a2294e87cef9449c356ee1dc7e7aef9c6930"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c57cdb017a4ad3921e75047af7a8f2106b8e74da2ca6a5d7274e030e8b91339f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian employers, including construction companies, are within the Code on well-being at work and the Wage Protection Act; the rule applies to them when its trigger is met.",
+        "blind": true
+      },
+      "notes": "Art. VII.1-64 definitions and ranges verified; DEFINES targets' digests verified."
+    },
+    {
+      "propositionId": "lk-eee8de63-8b81-4e96-b771-ed0637bd804f",
+      "inputSha256": "1c474f727929c8db95e05e172902b0a8d1c6c6cb7f3996dc9ac7deee7766676b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daf4d9b19afc56b01a79c150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c7653b30a5a60bb8d515d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad6a99e196695e2692ab37d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76657260942f455ee2aa99c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e22b8b97-01bc-4805-9ee9-706540ab60cd": "eae875cdee1558e8b0f3f20ac9793a1b27c315961c8fc8d1a831dd1231a51146"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c474f727929c8db95e05e172902b0a8d1c6c6cb7f3996dc9ac7deee7766676b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian employers, including construction companies, are within the Code on well-being at work and the Wage Protection Act; the rule applies to them when its trigger is met.",
+        "blind": true
+      },
+      "notes": "Art. 35/10 and art. 35/7 definitions verified; no written-declaration defence in 35/10, correctly limited. DEPENDS_ON digest verified."
+    },
+    {
+      "propositionId": "lk-ffc79b7a-36a1-4b4b-a7f1-852e42c37021",
+      "inputSha256": "bea5399a2054d346ec6ca4c80b09ca4f5201908115396ff2afc9c737bb5db6c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-feeb96f57e1fc807057b47d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cdaf297960b780ba2c8398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c0052a3dd4d3e67ad3d1b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ff6a29780dc041bb94340f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c91bbd6631bd448a4cfb83a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de461527ff030cc0d5f9a92b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bea5399a2054d346ec6ca4c80b09ca4f5201908115396ff2afc9c737bb5db6c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian employers, including construction companies, are within the Code on well-being at work and the Wage Protection Act; the rule applies to them when its trigger is met.",
+        "blind": true
+      },
+      "notes": "Art. I.4-32 § 6 verified; art. I.2-12, 5° (KB 14 Aug 2021, in force 1 Jan 2022) verified as stated in the limitation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.2,
+      "detail": "run once by the orchestrator at aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 28
+  }
+}

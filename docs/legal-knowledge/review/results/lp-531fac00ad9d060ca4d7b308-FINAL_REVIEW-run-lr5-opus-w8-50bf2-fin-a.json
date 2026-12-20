@@ -1,0 +1,566 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-531fac00ad9d060ca4d7b308",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-50bf2-fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6e8f8012d237eed27dd6f0238c4099937a9f1e4d",
+  "startedAt": "2026-12-16T01:41:45Z",
+  "completedAt": "2026-12-16T01:44:09Z",
+  "assigned": [
+    "lk-9f041e57-2cd4-41f0-8d60-640eb022db1f",
+    "lk-364d3c02-e912-4729-9600-7060c87dc037",
+    "lk-8f515fb6-8b86-4de3-8442-93f8ddaaf724",
+    "lk-b28fdabd-91ce-4cf5-bf47-0416f11ad32a",
+    "lk-dcb66e9f-d22b-458c-90e9-b66d22251d19",
+    "lk-9329593c-79cb-4aff-a6fc-36ecdd13a87c",
+    "lk-eb86857d-558c-4fb4-8c43-9fe9649da95b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9f041e57-2cd4-41f0-8d60-640eb022db1f",
+      "inputSha256": "bcb730cb017ce78f31e67736d8e0733be6288b5c02bf37120a5c4dd121e4a1c7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. VII.1-18 (as replaced by the royal decree of 6 October 2024, in force 31 October 2024), in the same title, provides that where the risk analysis shows the work does not involve a deliberate intention to work with or use a biological agent but may cause unintentional exposure, the employer applies arts. VII.1-10 to VII.1-13 (the exposed-worker list and its retention) unless the risk assessment shows this is not necessary. Construction exposure (sewer, waste-water installations, contaminated demolition), which the record itself names as its relevance, is unintentional exposure, so whether a list exists and must be kept at all depends on this exception. The record's exceptions are empty and its condition presents the list duty as applying to every worker exposed to a group 3 or 4 agent.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception citing art. VII.1-18, first paragraph (passage p-edf28d32bf0df7f72e2dab72): for work involving only unintentional exposure, arts. VII.1-10 to VII.1-13 apply unless the risk assessment shows they are not necessary; note in limitations that construction exposure is normally of this kind.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The quantity states as fact that agents marked D are kept thirty years under art. VII.1-11, second paragraph, while the limitations correctly say that reading note D as flagging the art. VII.1-11 cases is an interpretation; the note itself only says 'longer than ten years'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Phrase the first quantity as: note D requires more than ten years; read with art. VII.1-11, second paragraph, this is presumably thirty years (interpretation).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title restates the whole of art. VII.1-11 (both retention periods and the keeping place), which is the content of the dependency lk-d30a1b50; the record's own rule is only the annex note D.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Shorten the title to note D and refer to lk-d30a1b50 for the art. VII.1-11 periods.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01311236219cf1a29236daf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9975648468976dfda83dc37e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-574ab198184a62b6cc9ca565",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a7c418b2750113797b2d824",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da06249398f2b0290dc7ce3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-939f778ab5a640532927e9c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4953087724ae13c214291915",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d30a1b50-7558-4de1-9d41-7b0b88db4b76": "bacf4982a20e04f21ce01a2a1f5b964bfeef87fb4d8ddea1ce07ce585df84e8b"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bcb730cb017ce78f31e67736d8e0733be6288b5c02bf37120a5c4dd121e4a1c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title VII.1 applies to any work where workers are or may be exposed to biological agents, which includes construction work such as sewer, waste-water or contaminated demolition work.",
+        "blind": true
+      },
+      "notes": "Quotes verified against the archived Codex (text updated to 3 June 2026). Art. VII.1-18 unintentional-exposure exception missing; dependency digest bound."
+    },
+    {
+      "propositionId": "lk-364d3c02-e912-4729-9600-7060c87dc037",
+      "inputSha256": "d62df34223f23ab70682ada1388dbb405ef422d11055788cb003a201dc9c20b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-72f858379ebd54c048069198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07c143c6f40d39fe27c78851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c19927a12833de2901fe94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017 amending the royal decree of 14 January 2013 (transitional provisions)"
+      ],
+      "attestation": {
+        "propositionSha256": "d62df34223f23ab70682ada1388dbb405ef422d11055788cb003a201dc9c20b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts of EUR 30,000 or more placed by Belgian contracting authorities fall within the decree, so the rule reaches a construction contractor performing such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 20, first sentence, quoted and read correctly; scope arts. 5, 6 and derogation art. 9 checked in the archived consolidation (updated to 16 September 2024). Second sentence correctly left out."
+    },
+    {
+      "propositionId": "lk-8f515fb6-8b86-4de3-8442-93f8ddaaf724",
+      "inputSha256": "6c8eff865a7646e70cee53755a9ee40bc12f4f0d9b293d95d392c83b7cdd0e9d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4477ef7fd71466da1de0d397",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f858379ebd54c048069198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07c143c6f40d39fe27c78851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017 amending the royal decree of 14 January 2013 (transitional provisions)"
+      ],
+      "attestation": {
+        "propositionSha256": "6c8eff865a7646e70cee53755a9ee40bc12f4f0d9b293d95d392c83b7cdd0e9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts of EUR 30,000 or more placed by Belgian contracting authorities fall within the decree, so the rule reaches a construction contractor performing such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 19 § 1 (first, second, fourth and fifth paragraphs) and § 2 first sentence read correctly; grouping of default rule, designs exception, licence and non-invocability is one allocation rule with the same parties. Scope and art. 9 checked."
+    },
+    {
+      "propositionId": "lk-b28fdabd-91ce-4cf5-bf47-0416f11ad32a",
+      "inputSha256": "1db4fb33c3bd500213ec49fa8e7a0d6123194ab3472bb8e43b5f982dbb7b4396",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3f09a888d8c27f78b560df0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69caf12d51d45a23f170f7ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4478b77541cf4ed08354d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017 amending the royal decree of 14 January 2013 (transitional provisions)"
+      ],
+      "attestation": {
+        "propositionSha256": "1db4fb33c3bd500213ec49fa8e7a0d6123194ab3472bb8e43b5f982dbb7b4396",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts of EUR 30,000 or more placed by Belgian contracting authorities fall within the decree, so the rule reaches a construction contractor performing such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 23, third paragraph, quoted in full and read correctly; art. 9 § 4 derogation regime correctly stated (art. 23 not in art. 9 § 1)."
+    },
+    {
+      "propositionId": "lk-dcb66e9f-d22b-458c-90e9-b66d22251d19",
+      "inputSha256": "d1bb937c49e46bf08152932d691228ca7dd6aa2a519f39897c7d8b85172de480",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3f09a888d8c27f78b560df0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69caf12d51d45a23f170f7ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4478b77541cf4ed08354d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-558f45c8982da0e896bf2c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6a7e4efb9c41698ea67a836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98f575015fb5ebda644d1dba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 18 June 2017 on public procurement in the fields of defence and security (art. 18)",
+        "Royal decree of 22 June 2017 amending the royal decree of 14 January 2013 (transitional provisions)"
+      ],
+      "attestation": {
+        "propositionSha256": "d1bb937c49e46bf08152932d691228ca7dd6aa2a519f39897c7d8b85172de480",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts of EUR 30,000 or more placed by Belgian contracting authorities fall within the decree, so the rule reaches a construction contractor performing such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 23, fourth paragraph, read correctly; art. 30 of the classic-sectors award decree and art. 38 of the special-sectors decree checked in the archive and match the description."
+    },
+    {
+      "propositionId": "lk-9329593c-79cb-4aff-a6fc-36ecdd13a87c",
+      "inputSha256": "1840ddd915072f492a861125d0cf3f4df97d1ec93247e4d8b596db37efc316b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the consolidation date of the archived Code of Economic Law is not recorded, but its Justel title block reads 'tekstbijwerking tot 04-08-2026'; the amended articles III.15, III.18, III.21 and III.29 show no later amendment in that consolidation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the archived Code of Economic Law consolidation is updated to 4 August 2026 and shows no later change to the amended provisions.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32de81438d077ea09ae78c5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05ed469a1c177d64c9678e04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-251a10bf29056645443db409",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1820897ac300fb643116e4ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7043d9dea75fdcabad26bf39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9456777709dcfcc56f039770",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2782542af267046fd61f838d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18689bb15bad5ab56a05b439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f53c647e1c999a1d226d1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50fbcb5aeb4e0ca6e6987f58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6721d40cf481df6f8967fce5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afd05f452471a9b2987b6764",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1840ddd915072f492a861125d0cf3f4df97d1ec93247e4d8b596db37efc316b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies registered in the KBO that have working partners or helpers are the registered entities whose KBO data these amendments extend.",
+        "blind": true
+      },
+      "notes": "Arts. 72 to 77 of the Programme Act and the consolidated Code of Economic Law checked; amendment record for one instrument and one purpose, acceptable as one record."
+    },
+    {
+      "propositionId": "lk-eb86857d-558c-4fb4-8c43-9fe9649da95b",
+      "inputSha256": "004026e69aa404c9b709fb42b5c2f42d923c8c3294526edf03a48d357ac00854",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the amending Act of 30 May 2026 is not archived, but it is (legal-sources programme-act-2026-05-30-justel.html and programme-act-2026.html, Programmawet of 30 May 2026, published 1 June 2026); its art. 144 makes exactly the two changes the record describes, and no specific entry-into-force clause in title 8 conflicts with the consolidated date of 11 June 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 144 of programme-act-2026-05-30-justel directly as evidence and remove the statement that the amending Act is not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The RSVZ's own registration power where the company or self-employed person failed to report (third paragraph added in 2026) is a separate rule with its own trigger; acceptable inside an amendment-history record but worth a separate rule record if Flie relies on it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally record the 2026 registration power as its own proposition and keep this record as the amendment history.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c7e2fe3480e3f5880bc0977",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32de81438d077ea09ae78c5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05ed469a1c177d64c9678e04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0609055748760742e101aa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4fc40376c422faa2f6e736c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8be4ee60f8c7b342527c3b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9456777709dcfcc56f039770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "004026e69aa404c9b709fb42b5c2f42d923c8c3294526edf03a48d357ac00854",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies and self-employed contractors with working partners or helpers are the persons whose reported data the RSVZ may access and, failing a report, register itself.",
+        "blind": true
+      },
+      "notes": "Art. 71 of the Programme Act and consolidated art. 23bis/3 of royal decree no. 38 read; art. 144 of the archived Programme Act of 30 May 2026 confirms the 2026 amendment."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.8,
+      "detail": "run once by the orchestrator at 6e8f8012d237eed27dd6f0238c4099937a9f1e4d for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 6e8f8012d237eed27dd6f0238c4099937a9f1e4d for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

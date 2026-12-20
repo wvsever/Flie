@@ -1,0 +1,1114 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-547802ad427d07de5bda2105",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-d69a1-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1b2ed785fbbbb78d9a5906935fa6437a9c8a5694",
+  "startedAt": "2026-12-16T02:43:18Z",
+  "completedAt": "2026-12-16T02:45:12Z",
+  "assigned": [
+    "lk-143f7fe4-3b4a-428f-930f-9fa8f95b5152",
+    "lk-4b7be1c4-6676-4c85-9669-c579b9976192",
+    "lk-5161c42c-df55-4f2a-af16-0acd47443e5b",
+    "lk-03d132e7-febe-4740-850a-e89feb69b50d",
+    "lk-26888aa6-5a4b-4167-976b-6e9d25229ac8",
+    "lk-f2f2db2d-73a2-4fc9-9f78-1d19d633b4de",
+    "lk-1bb46595-425b-44cd-83ff-8733b86602a5",
+    "lk-49709833-f809-44e9-a109-44755655e473",
+    "lk-b320c07b-4674-4d3d-b469-9753a509f8ca",
+    "lk-cc61c20d-697e-48ac-805d-3ee646eaa737",
+    "lk-18ec199d-3035-43fc-953f-5f0ac69c7b6e",
+    "lk-e6b18162-d21b-457c-bafa-e803e5eadae7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-143f7fe4-3b4a-428f-930f-9fa8f95b5152",
+      "inputSha256": "ab1b9b19878813a3015b45c3c30c3bb8475d351651913b090188548f6463d709",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a571be4ebc1a08e312fe59a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74dae1394d56495c60025c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f464f2ad8c2e51198b321e2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2199aa6097834e650b951ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c00951969349a16f17e7f6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36b57e2f94c4abc5d1212219",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9848e371f8f60d5de4451a24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ff36f887d2defd40a114bf1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8718c8b43b843c70c353a305",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-331f03d8dcb6e68a068f26e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00afadbcf2d9573eaca4c209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1988f30e799199b367448bff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments after the archived consolidated texts (Act of 20 March 1991 after 6 October 2017; royal decree of 26 September 1991 after 26 April 2024) and regional implementing rules"
+      ],
+      "attestation": {
+        "propositionSha256": "ab1b9b19878813a3015b45c3c30c3bb8475d351651913b090188548f6463d709",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractor recognition governs which construction undertakings may perform Belgian public works contracts and concessions.",
+        "blind": true
+      },
+      "notes": "RD art. 2 amounts (EUR 75,000 categories / EUR 50,000 subcategories, excl. VAT) and Act art. 3 first paragraph 1°/2° and art. 5 match the archived texts; the 2016 repeal of art. 2 second paragraph and the 2002 euro amounts are correct; below-threshold branch and arts. 6, 11, 21 are left to lk-72cbedfd."
+    },
+    {
+      "propositionId": "lk-4b7be1c4-6676-4c85-9669-c579b9976192",
+      "inputSha256": "2baf96e512fc7a3e2ee7c90749782bc777b4a0d53fc9df5b40d03e09f517e6c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The art. 21 derogation is stated without its scope: Act art. 21 allows it only for works ordered by a legal person and subsidised or directly financed for at least 25% (by the federal Ministers or Community and Regional Governments), or for certain non-subsidised provincial and municipal works (by the provincial governor).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add to the exception that an art. 21 derogation is only available for works subsidised or directly financed for at least 25% by public bodies, or for the local works of art. 21, second paragraph, through the provincial governor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c00951969349a16f17e7f6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36b57e2f94c4abc5d1212219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-328b055768ac116ca7d63218",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8718c8b43b843c70c353a305",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-508af4e2c83fa81282679c38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac96d144eae27292c05ad57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85ea68078574425bbafe21d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a571be4ebc1a08e312fe59a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74dae1394d56495c60025c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f464f2ad8c2e51198b321e2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de2139ba5a4db14f4cfe70c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02c2829138fa8c110a85be7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c925f6d8570fc42d0114fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08ff6418dada1460eb3b1e90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6dfdc9a07772c9b67eb1559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf225df84fb0510167c53ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-331f03d8dcb6e68a068f26e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00afadbcf2d9573eaca4c209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1988f30e799199b367448bff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments after the archived consolidated texts (Act of 20 March 1991 after 6 October 2017; royal decree of 26 September 1991 after 26 April 2024) and regional implementing rules"
+      ],
+      "attestation": {
+        "propositionSha256": "2baf96e512fc7a3e2ee7c90749782bc777b4a0d53fc9df5b40d03e09f517e6c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractor recognition governs which construction undertakings may perform Belgian public works contracts and concessions.",
+        "blind": true
+      },
+      "notes": "RD art. 3 §§ 1, 2, 4 and 5 amounts and rules verified, as replaced by RD 14 April 2024 in force 1 June 2024; Act art. 11 § 2 exception correct."
+    },
+    {
+      "propositionId": "lk-5161c42c-df55-4f2a-af16-0acd47443e5b",
+      "inputSha256": "abaf0521927f49a21a0550d4c481661c1161a046b1e39c727c1d8b93752951fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The art. 21 derogation is stated without its scope: Act art. 21 allows it only for works subsidised or directly financed for at least 25% by public bodies, or for certain non-subsidised provincial and municipal works through the provincial governor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Add the scope of Act art. 21 (works subsidised or directly financed for at least 25%; local works through the provincial governor) to the derogation exception.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8718c8b43b843c70c353a305",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-508af4e2c83fa81282679c38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac96d144eae27292c05ad57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c00951969349a16f17e7f6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36b57e2f94c4abc5d1212219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-328b055768ac116ca7d63218",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08ff6418dada1460eb3b1e90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6dfdc9a07772c9b67eb1559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf225df84fb0510167c53ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbcf97b309a5a6409deff756",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae957a06709db2e312281a4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7aa5aadf9dd7bfc397dc7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85ea68078574425bbafe21d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-331f03d8dcb6e68a068f26e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00afadbcf2d9573eaca4c209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1988f30e799199b367448bff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments after the archived consolidated texts (Act of 20 March 1991 after 6 October 2017; royal decree of 26 September 1991 after 26 April 2024) and regional implementing rules"
+      ],
+      "attestation": {
+        "propositionSha256": "abaf0521927f49a21a0550d4c481661c1161a046b1e39c727c1d8b93752951fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractor recognition governs which construction undertakings may perform Belgian public works contracts and concessions.",
+        "blind": true
+      },
+      "notes": "RD art. 3 § 3 caps for classes 1 to 8 and the temporary-association share rule verified; art. 17, 4° derogation and the 'artikel 2, § 3' mismatch correctly noted."
+    },
+    {
+      "propositionId": "lk-03d132e7-febe-4740-850a-e89feb69b50d",
+      "inputSha256": "563add0c4c42c094caebdc931d7a9e201968dc55b6eaf82295619f9d8a1fb409",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ebb96ac5c5359e1571309500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-826ae96ab9d25aa5cd41b4b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0a266343abd6afa6d9b822",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-168b4b9c288fab35914b8126",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-724a1bf60705991c46c92fdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-262cbfc2fab9e81edf76a41a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06cedb3442666e61e1f6fd53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a57efface76bf43c406567c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5357f5f273f1ed150a3a9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13fcade8acad9fdee905eee0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1dd38d35ed66edd614b3662",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7debcc4314a2cdfe777b171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9457acfa69adee083032e723",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffca22e0c15409f9dae53e02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d063a65b31413a55334accb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b1feb04a2e069a7a8e00d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db899ad4c36b827fe0646db1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19397f7c7aa60d6ee3720b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d14c5532c4f22a0ea69cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa9e0b3ea3f0898df2b6c815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb40b1a7d871f741e636fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd67ca4c9a72d6ff4e30691c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0be1452dfaa329f9d3d0c29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20522f99cb9a08f432a5e6e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce6faf3e7b18a755a08e4163",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree no. 257 of 12 March 1936 (management fee), not archived",
+        "Any later act expressly repealing the ministerial decree of 23 January 1937 (none found in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "563add0c4c42c094caebdc931d7a9e201968dc55b6eaf82295619f9d8a1fb409",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree addresses contractors of public works lodging many securities; its current force is stated as unknown in the record.",
+        "blind": true
+      },
+      "notes": "1937 decree arts. 1, 2 and 7 verified; repeal dates of the 1934 decree (1 September 2018) and RD no. 150 (1 January 2019) under 2018 Act arts. 26 and 31, art. 30 savings clause and RD 4 May 2020 art. 1 correctly read; current force rightly left unknown."
+    },
+    {
+      "propositionId": "lk-26888aa6-5a4b-4167-976b-6e9d25229ac8",
+      "inputSha256": "e5cc93dbc05cc3e62ac3eb111415ce27050b91aea6cd7ff3de5fa475e24ba824",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-168b4b9c288fab35914b8126",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526c7daf9678e161ce01c732",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f819cf696e0ff283be2e6c38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-724a1bf60705991c46c92fdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-262cbfc2fab9e81edf76a41a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a57efface76bf43c406567c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5357f5f273f1ed150a3a9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13fcade8acad9fdee905eee0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06cedb3442666e61e1f6fd53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1dd38d35ed66edd614b3662",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7debcc4314a2cdfe777b171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9457acfa69adee083032e723",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffca22e0c15409f9dae53e02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d063a65b31413a55334accb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b1feb04a2e069a7a8e00d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db899ad4c36b827fe0646db1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19397f7c7aa60d6ee3720b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d14c5532c4f22a0ea69cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa9e0b3ea3f0898df2b6c815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb40b1a7d871f741e636fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd67ca4c9a72d6ff4e30691c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0be1452dfaa329f9d3d0c29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20522f99cb9a08f432a5e6e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce6faf3e7b18a755a08e4163",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree no. 257 of 12 March 1936 (management fee), not archived",
+        "Any later act expressly repealing the ministerial decree of 23 January 1937 (none found in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "e5cc93dbc05cc3e62ac3eb111415ce27050b91aea6cd7ff3de5fa475e24ba824",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree addresses contractors of public works lodging many securities; its current force is stated as unknown in the record.",
+        "blind": true
+      },
+      "notes": "1937 decree arts. 4 to 6 verified (deed in duplicate, transmission with the administration's document, fee 1 franc per mille, quarterly statement on the 5th, refusal on non-payment); force rightly unknown. Art. 6 also exempts the global deposit itself from the fee; not stated but not misleading."
+    },
+    {
+      "propositionId": "lk-f2f2db2d-73a2-4fc9-9f78-1d19d633b4de",
+      "inputSha256": "683426767083bfe69b7a29ad12b3406f1e3a53039bdd0d36937c47f8f539ad3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c0a266343abd6afa6d9b822",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-168b4b9c288fab35914b8126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526c7daf9678e161ce01c732",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a57efface76bf43c406567c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5357f5f273f1ed150a3a9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13fcade8acad9fdee905eee0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06cedb3442666e61e1f6fd53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1dd38d35ed66edd614b3662",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7debcc4314a2cdfe777b171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9457acfa69adee083032e723",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffca22e0c15409f9dae53e02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d063a65b31413a55334accb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b1feb04a2e069a7a8e00d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db899ad4c36b827fe0646db1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19397f7c7aa60d6ee3720b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d14c5532c4f22a0ea69cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa9e0b3ea3f0898df2b6c815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb40b1a7d871f741e636fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd67ca4c9a72d6ff4e30691c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0be1452dfaa329f9d3d0c29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20522f99cb9a08f432a5e6e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce6faf3e7b18a755a08e4163",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree no. 257 of 12 March 1936 (management fee), not archived",
+        "Any later act expressly repealing the ministerial decree of 23 January 1937 (none found in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "683426767083bfe69b7a29ad12b3406f1e3a53039bdd0d36937c47f8f539ad3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree addresses contractors of public works lodging many securities; its current force is stated as unknown in the record.",
+        "blind": true
+      },
+      "notes": "1937 decree art. 3 verified (10% fall or undertakings above the deposit, additional security without delay); force rightly unknown."
+    },
+    {
+      "propositionId": "lk-1bb46595-425b-44cd-83ff-8733b86602a5",
+      "inputSha256": "de1b8883511c5c4e0e9b54536065bcb62e7412e0a87e59ec63fce53c0fe40acc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b6b5902ac6a23ffc8b49a1e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1eab5f609f98d9523fed48d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7024cb37cdfd8330dec47007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-901eff2d04ef0ab75e43371b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af677fd2f0d4e39082b1f885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-359d3f7ba3a7f0a5a1e21eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2072a3430700ab2f90fbd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f78f05881d1665754597b3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b1feb04a2e069a7a8e00d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db899ad4c36b827fe0646db1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19397f7c7aa60d6ee3720b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9457acfa69adee083032e723",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffca22e0c15409f9dae53e02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d063a65b31413a55334accb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b00bce8af92556fc6b7f1845",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d14c5532c4f22a0ea69cfc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 5 July 2022, arts. 47 to 49 (amending arts. 6 to 9 of the Act of 11 July 2018), not archived",
+        "Ministerial decree setting the consignment data, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "de1b8883511c5c4e0e9b54536065bcb62e7412e0a87e59ec63fce53c0fe40acc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies lodge procurement and Breyne securities with the Deposit and Consignment Office.",
+        "blind": true
+      },
+      "notes": "2018 Act arts. 2 to 4, 27, 30 and 31 verified against the consolidated text updated to 1 June 2026."
+    },
+    {
+      "propositionId": "lk-49709833-f809-44e9-a109-44755655e473",
+      "inputSha256": "de5bbf6c3a042a3a126f4f0434346f0bde7e68e9a3bdf55a86e662e97e7907ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af677fd2f0d4e39082b1f885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d93a43e4e645f3ac39608c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff2e0daa43fa2535efeb9725",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f67f3b177ea4c07e8f4e376",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b1feb04a2e069a7a8e00d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db899ad4c36b827fe0646db1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19397f7c7aa60d6ee3720b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-359d3f7ba3a7f0a5a1e21eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2072a3430700ab2f90fbd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f78f05881d1665754597b3b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 5 July 2022, arts. 47 to 49 (amending arts. 6 to 9 of the Act of 11 July 2018), not archived",
+        "Ministerial decree setting the consignment data, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "de5bbf6c3a042a3a126f4f0434346f0bde7e68e9a3bdf55a86e662e97e7907ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies lodge procurement and Breyne securities with the Deposit and Consignment Office.",
+        "blind": true
+      },
+      "notes": "2018 Act arts. 6 and 7 § 1 verified; the pending 2022 amendment of arts. 6 to 9 (header note, not shown in the consolidated text) is correctly stated as unknown."
+    },
+    {
+      "propositionId": "lk-b320c07b-4674-4d3d-b469-9753a509f8ca",
+      "inputSha256": "6ce027e1a1843d746d05374e4b05d5cca55deb4dbeab083514bd42e63f38267a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3261628e25949354857b6a51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cba5e85b551af5b254506f79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e30be990166559ed58b217",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afc0b94476bae9a603f22682",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3368aaae446aa55cc75a87c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98e6d441fd8962fda9f02fc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-359d3f7ba3a7f0a5a1e21eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2072a3430700ab2f90fbd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f78f05881d1665754597b3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b1feb04a2e069a7a8e00d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db899ad4c36b827fe0646db1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19397f7c7aa60d6ee3720b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9457acfa69adee083032e723",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffca22e0c15409f9dae53e02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d063a65b31413a55334accb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b00bce8af92556fc6b7f1845",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 5 July 2022, arts. 47 to 49 (amending arts. 6 to 9 of the Act of 11 July 2018), not archived",
+        "Ministerial decree setting the consignment data, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "6ce027e1a1843d746d05374e4b05d5cca55deb4dbeab083514bd42e63f38267a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies lodge procurement and Breyne securities with the Deposit and Consignment Office.",
+        "blind": true
+      },
+      "notes": "2018 Act art. 11 (three refusal grounds, fourth repealed 2019, 2022 wording) and art. 16 second paragraph verified."
+    },
+    {
+      "propositionId": "lk-cc61c20d-697e-48ac-805d-3ee646eaa737",
+      "inputSha256": "02a40abc98afb80e44a0eb34880c8da185cd9883e3c543d997e5d696375b34b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cba5e85b551af5b254506f79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9e30be990166559ed58b217",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a03325d508cc6fceff94fbeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-359d3f7ba3a7f0a5a1e21eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2072a3430700ab2f90fbd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f78f05881d1665754597b3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b1feb04a2e069a7a8e00d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db899ad4c36b827fe0646db1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19397f7c7aa60d6ee3720b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9457acfa69adee083032e723",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffca22e0c15409f9dae53e02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d063a65b31413a55334accb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b00bce8af92556fc6b7f1845",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 5 July 2022, arts. 47 to 49 (amending arts. 6 to 9 of the Act of 11 July 2018), not archived",
+        "Ministerial decree setting the consignment data, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "02a40abc98afb80e44a0eb34880c8da185cd9883e3c543d997e5d696375b34b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies lodge procurement and Breyne securities with the Deposit and Consignment Office.",
+        "blind": true
+      },
+      "notes": "2018 Act art. 12 as amended in 2022 verified; link to the Breyne proof left open correctly."
+    },
+    {
+      "propositionId": "lk-18ec199d-3035-43fc-953f-5f0ac69c7b6e",
+      "inputSha256": "6e60205cb12cc0372a4fbd54014f2cffd0bd61f20c7cf42fd636c1024c20d86a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-508af4e2c83fa81282679c38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ac96d144eae27292c05ad57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92598d9f750e21c66ac1dd3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0475991d20727321c4f6f28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c57399be7bde42f5907c3027",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be7e6fcff6f04f3d601b5f2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0553a9cc573c3bfb6a5e253c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff164d8074d62e4acf13a10a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-666577e63d7e449bc4c99199",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments after the archived consolidated texts (Act of 20 March 1991 after 6 October 2017; royal decree of 26 September 1991 after 26 April 2024) and regional implementing rules"
+      ],
+      "attestation": {
+        "propositionSha256": "6e60205cb12cc0372a4fbd54014f2cffd0bd61f20c7cf42fd636c1024c20d86a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractor recognition governs which construction undertakings may perform Belgian public works contracts and concessions.",
+        "blind": true
+      },
+      "notes": "Act art. 8 §§ 1, 3, 4 and RD arts. 6 and 7 verified; Minister/Regional Government discrepancy correctly flagged."
+    },
+    {
+      "propositionId": "lk-e6b18162-d21b-457c-bafa-e803e5eadae7",
+      "inputSha256": "fa34ca581aac3ae3911127e4506486543c51906dff32be1ada9e99dc7ce3794f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ff36f887d2defd40a114bf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8718c8b43b843c70c353a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-508af4e2c83fa81282679c38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be7e6fcff6f04f3d601b5f2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe96f066bd28f4407b21c67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae76a9d0b8b29846e7b88656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2267a783a5387a297e33beb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0475991d20727321c4f6f28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c57399be7bde42f5907c3027",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-72cbedfd-296f-461a-b03d-e19fd31ab7a6": "71decadade5944634acf8bb6e0788d2a46ac7fba87c4c7a0d7cb6af3188441b0"
+      },
+      "unreadSources": [
+        "Amendments after the archived consolidated texts (Act of 20 March 1991 after 6 October 2017; royal decree of 26 September 1991 after 26 April 2024) and regional implementing rules"
+      ],
+      "attestation": {
+        "propositionSha256": "fa34ca581aac3ae3911127e4506486543c51906dff32be1ada9e99dc7ce3794f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractor recognition governs which construction undertakings may perform Belgian public works contracts and concessions.",
+        "blind": true
+      },
+      "notes": "Act art. 6 and RD art. 8 verified; EXCEPTION_TO lk-72cbedfd consistent with that record's exceptions; dependency digest recomputed with scripts/legal-review.py proposition_digest and matches."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.2,
+      "detail": "run once by the orchestrator at 1b2ed785fbbbb78d9a5906935fa6437a9c8a5694 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 1b2ed785fbbbb78d9a5906935fa6437a9c8a5694 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

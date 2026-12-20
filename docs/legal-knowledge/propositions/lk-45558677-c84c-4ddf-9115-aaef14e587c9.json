@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-45558677-c84c-4ddf-9115-aaef14e587c9",
   "kind": "reference",
   "title": "The president of the court of first instance, sitting as in summary proceedings, can find unlawful processing and order it to stop, including for data kept longer than permitted; the data subject or the supervisory authority brings the claim (Privacy Act arts. 209, 211 and 212)",
@@ -116,6 +116,7 @@
     "Research package rq-aedf5414a3c32a111bec324c59ad8f66 (p-1779c44e5c9d337d63b85dd6, p-119221a0f12afff665899838, p-efb5e7fc6e2442d4d3738393). Art. 216 (p-810a48d443817788bdf19ef1) lies outside the batch and is cited as context.",
     "Archived Justel consolidated text of the Act of 30 July 2018 on the protection of natural persons with regard to the processing of personal data (privacy-act-2018, LEGISLATION; Justel header: published 5 September 2018, text updated to 2 April 2026). Regulation (EU) 2016/679 (GDPR), to which the Act refers, was not read for this proposition. The extraction replaces some characters with placeholders.",
     "Procedural; art. 211 § 1 refers to arts. 1034ter to 1034sexies of the Judicial Code (not read). For Flie: the action covers data kept beyond the permitted period, which is why Flie's retention jobs (REL1) matter; Flie does not determine the permitted periods. Not legal advice. Whether a particular Flie feature meets the GDPR and this Act is for the company as controller and its advisor to assess.",
+    "LR5 improvement 2026-12-16: split into lk-99b692b6-083c-4646-b092-4616c441d3f7 (cessation action, art. 209, with standing and form under art. 211, §§ 1 and 3, the art. 210 exception and art. 219), lk-ba0a34bc-97a1-48f7-ad5d-bd4229fdf3dc (venue, art. 211, § 2, with the Brussels rule), lk-e550afa5-7e37-4ec5-af33-cbb38dd7b43a (international jurisdiction, art. 212, with its saving clause and case 2°) and lk-56a3a561-77c3-4583-8142-9fce101c9ece (damages, art. 216) after blind Opus reviews run-lr5-opus-w8-3adb-a and -b found the record compound; this original omits art. 210, the art. 212 saving clause and the Brussels venue rule and lists art. 212 and art. 216 as conditions. Its text is kept for history and must not be used.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -126,14 +127,15 @@
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "3644a5fe898bdf39b95c3701f211fd141c5c688450562a25d1b0dd2f02211fd2",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Privacy act provision quoted and read correctly."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the cessation action of Privacy Act art. 209 with venue (art. 211, § 2), international jurisdiction (art. 212) and damages (art. 216), the last two stated as conditions of the cessation order although they are not; blind Opus initial reviews run-lr5-opus-w8-3adb-a (SPLIT) and -b, 16 December 2026. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-99b692b6-083c-4646-b092-4616c441d3f7",
+      "lk-ba0a34bc-97a1-48f7-ad5d-bd4229fdf3dc",
+      "lk-e550afa5-7e37-4ec5-af33-cbb38dd7b43a",
+      "lk-56a3a561-77c3-4583-8142-9fce101c9ece"
+    ]
   }
 }

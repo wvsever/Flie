@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-64532bee-ebd3-4ccb-9f8b-ce7e90e98aba",
+  "kind": "deadline",
+  "title": "Brussels road works ordinance art. 82 § 3: no administrative decision imposing a fine may be taken more than five years after the facts of the infringement; the invitation to the offender to submit defences interrupts the limitation and starts a new period of the same length",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-96d3175ceddcc2a727518b63",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De administratieve beslissing die de administratieve boete oplegt, kan niet meer worden genomen vijf jaar na het feit van de overtreding."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-96d3175ceddcc2a727518b63",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De uitnodiging aan de overtreder om de in � 2, eerste lid bedoelde verdedigingsmiddelen voor te stellen binnen de in dat eerste lid bedoelde termijn, onderbreekt het verloop van de verjaring. Deze daad doet een nieuwe termijn ingaan van gelijke duur."
+    }
+  ],
+  "actor": {
+    "text": "The sanctioning official (art. 82 § 1); the offender may rely on the limitation.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "No decision imposing an administrative fine may be taken after the limitation period has run.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Five years from the facts of the infringement.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The invitation to submit defences under § 2, first paragraph, interrupts the limitation; a new five-year period starts.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Justel consolidation (Dutch text) of the Brussels ordinance of 3 May 2018 on road works sites (bouwplaatsen op de openbare weg; SHA-256 4b17bfff…) and archived French Justel text of the implementing decree of the Brussels Government of 4 April 2019 (SHA-256 a66d566b…). Amendments after the archive date and the text in force on 16 December 2026 were not verified.",
+    "Entry into force: art. 49, § 1 of the archived implementing decree of 4 April 2019 puts the ordinance in force on 1 October 2019 except for listed provisions (Book II title 4 on coordination, the delegation subsection, arts. 45 and 62, Book VI on appeals, art. 80, § 4, second paragraph, and part of art. 91); art. 82 (Book VII, sanctions) is not among them.",
+    "LR5 improvement 2026-12-16: split from lk-6343b0bb-38aa-4515-a593-1b54bf0b67c0, which two blind Opus initial reviews (run-lr5-opus-w21-f64c-a and -b, package lp-f64cc47fcd1d3a09e15da830, 16 December 2026) found joined independently amendable rules with different actors, triggers or consequences; this record states art. 82, § 3 (five-year limitation and its interruption) only, re-read in the archived text.",
+    "The extracted Justel text replaces some characters (§, °, diacritics) with U+FFFD; quotations keep the extracted characters. Check wording against the authentic Moniteur belge publication or the other language version.",
+    "Research proposition only, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-6343b0bb-38aa-4515-a593-1b54bf0b67c0",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Atomic successor: art. 82, § 3 (five-year limitation with interruption)."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-2bca9bb8-9d62-4799-bf80-dc71f1478ff2",
+      "evidenceIds": ["e2"],
+      "note": "The interrupting act is the invitation to submit defences of art. 82 § 2, stated in the target."
+    }
+  ],
+  "review": null
+}

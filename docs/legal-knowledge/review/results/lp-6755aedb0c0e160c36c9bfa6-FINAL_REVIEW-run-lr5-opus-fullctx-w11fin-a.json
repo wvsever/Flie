@@ -1,0 +1,502 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6755aedb0c0e160c36c9bfa6",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w11fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1896a0fec89759a075d3c64661684a3bdece2d24",
+  "startedAt": "2026-12-15T21:39:34Z",
+  "completedAt": "2026-12-15T21:42:05Z",
+  "assigned": [
+    "lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a",
+    "lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd",
+    "lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87",
+    "lk-2551526e-3b3f-4686-8dfe-486144fecdae"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a",
+      "inputSha256": "f2d00ab86ead267f27684e641b40ce8202ae19a74821d24d5b3426b9a5ee67f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The limitation says it was not checked whether art. 92 of the Act excludes art. 78 for limited-value contracts, and the exception stresses that art. 78 'is not excluded by this provision'. The archived Act answers the point: art. 92 subjects contracts with an estimated value below EUR 30,000 exclusively to title 1 (except arts. 12/2 to 12/8 and 14), the scope provisions of chapter 1 of title 2 and art. 165, § 2; art. 78 (chapter 4 of title 2) therefore does not apply to them. Not material for a tenderer's conduct (no formal selection applies to such contracts), but the open limitation and the wording invite a wrong reading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Replace the last clause of exception 2 with: 'art. 92 of the Act itself limits contracts with an estimated value below EUR 30,000 to title 1 (except arts. 12/2 to 12/8 and 14), chapter 1 of title 2 and art. 165, § 2, so art. 78 does not apply to them either'; cite public-procurement-act-2016 Art. 92 (p-a87745043ee071a5a07da9ba) and drop the corresponding 'not checked' limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7d24fd69c20041bfe9d5698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdbf943c15acaf6f12a06d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff9db88ad678df660ad612b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1abbbe8eba569f4e9c555b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e2472f6449727724a0f92d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba4b37dde6bdfced1c23de8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3b8c2acc112715b69d320d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd3872d580ca33f148430de1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e99bbc5f-3b0e-4d4b-a52d-145580f4c68e": "340d4ec22c2182952d59e98956f76453a973822ec71df531c32ab47f0acee649"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f2d00ab86ead267f27684e641b40ce8202ae19a74821d24d5b3426b9a5ee67f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts in the classic sectors and rely on subcontractors' or group companies' capacities under art. 78 and RD art. 73.",
+        "blind": true
+      },
+      "notes": "Correction verified against Act art. 78 and RD 18 April 2017 arts. 4 and 73 (archived text): resource proof, performance requirement for qualifications/experience, mandatory and optional replacement with non-selection, statement of part and entities (applies regardless of ESPD; only the ESPD answer depends on it), joint liability conditions and critical tasks are all accurate. Only open point: Act art. 92 excludes art. 78 below EUR 30,000 (MINOR)."
+    },
+    {
+      "propositionId": "lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd",
+      "inputSha256": "534bb3f906dc14b97082503c789723d396aea81f7f074f5435173bb8781d566f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/5",
+          "explanation": "The new binding-basis condition says the employer obligations borne by the user include 'delivering to the workers a registration means (art. 31sexies, § 2)'. The cited passage p-8e9bd7ac6be1801242e271d9 itself contains a last paragraph of § 2, added by art. 127, 3° of the Programme Act of 30 May 2026 (Justel marker [3], in force 1 January 2027 per art. 129 and art. 8 of the royal decree of 16 September 2026): where the registration means used on the site is the social security online application, every person presenting on the site must, in derogation from the preceding paragraphs, have a registration means of their own. From 1 January 2027 a user undertaking relying on Checkinatwork/the online application therefore no longer bears a statutory duty to supply the agency worker's registration means, contrary to the condition and to RSZ's guidance quoted in condition 3 (which the record presents without noting that it diverges from the law in force from that date). Missing derogation in the very passage cited; a company would act on the stated duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Add to condition 5: 'From 1 January 2027 (Programme Act of 30 May 2026, art. 127, 3°; art. 129; royal decree of 16 September 2026, art. 8), where the registration means used on the site is the social security online application, every person presenting on the site must have a registration means of their own, in derogation from the employer's (and therefore the user's) duty to deliver it.' Quote the paragraph 'Wanneer het registratiemiddel dat op de bouwplaats wordt gebruikt de onlineapplicatie van de sociale zekerheid is, ...' from p-8e9bd7ac6be1801242e271d9 with its [3] footnote; note in condition 3 that RSZ's statement that the user must make the registration means available is guidance that, for the online application, differs from the law from 1 January 2027; link lk-47f4364c-db3f-4846-b262-8988321a843c.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says art. 19 of the Act of 24 July 1987 on temporary work is not archived and was not read. It is archived (temporary-work-act-1987, Art. 19, p-fc06f506f0299ed63b7d6473): during the assignment the user is responsible for applying the provisions on regulation and protection of work at the workplace, including health and safety of workers. Stale limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Replace the limitation's statement on art. 19 with a short summary of the archived art. 19, first and second paragraphs (temporary-work-act-1987, p-fc06f506f0299ed63b7d6473), keeping the implementing royal decrees as not read.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38872d2e908bcb3b8ed23e19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ece70ab99569aedae306df63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04c412ac08a22063bc698f3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-487602b358727ca124d4c4dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfa84f645166527572e18812",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3a1b710f41ddb664565ce87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf05d542fc380a6c0278a3ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1150bcaaffdd114b7255fb08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8d11dd9ba88f9340595c091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddac79f3e0d35030fcc88b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbd65c389457370263d6b869",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8570e9f1a7a71062027cf3ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-704ad14f90013fc9041292c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df8753d33f184739255ac32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b110ea43f6575c2a46fbc045",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9373eed659b2de95b7ed0bdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ea66b0ef22f0889aa2ba239",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-759e811ed8ffedaf490a8bdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "534bb3f906dc14b97082503c789723d396aea81f7f074f5435173bb8781d566f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies using agency workers on registration-scope sites bear the presence-registration duties of the employer under Welfare Act art. 31octies.",
+        "blind": true
+      },
+      "notes": "Art. 31octies basis and the RSZ guidance quotes verified. The correction omits the 2027 online-application derogation in art. 31sexies, § 2 (same cited passage), so the stated user duty to deliver the registration means is incomplete from 1 January 2027."
+    },
+    {
+      "propositionId": "lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87",
+      "inputSha256": "708e06c25ed97c638fdbc1de717c7ea6a3a2f7a3e13955896510f619fbd6bff4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6154398cd81386848247801c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaf117bae389eaad25c77925",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6de65862102a389aaa66c25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d616d226fa12353566d1ab2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6022d6527defab1c947d7bf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dfa727febf574a53032dc63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2d5860fa9e4739d2bb0668",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe9d97a5a9be092557970fc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c7148898fa1096b613572df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-971fc297d1ed247a2000ce8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f28e9376a85a3ca085e3fd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287fe3173ff59e845a0b5e40",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "708e06c25ed97c638fdbc1de717c7ea6a3a2f7a3e13955896510f619fbd6bff4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction-related cleaning (e.g. builders' cleaning before or after renovation) by a Belgian company for a third party under a declaration of works falls in the CIaO regime of the Programme Act of 26 December 2022.",
+        "blind": true
+      },
+      "notes": "Correction verified: art. 38 first paragraph (art. 23, 1° persons: start, end and breaks) and second paragraph as replaced by the Act of 16 March 2026, art. 60 (art. 23, 2° and 3° natural persons: arrival and departure), Justel in force 11 April 2026; art. 24, § 1 wording, RD 15 May 2024 art. 13 and art. 48 tension correctly recorded; art. 47 exclusion from the Welfare Act section confirmed. Programme Act of 30 May 2026 does not amend the cleaning chapter. No new error."
+    },
+    {
+      "propositionId": "lk-2551526e-3b3f-4686-8dfe-486144fecdae",
+      "inputSha256": "d1516bbde508a08176d10bf799389638be3a0dfeba2f3c180f7355647a91611c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition describes art. 31sexies, § 2 as making 'the employer' responsible for delivering the registration means (sanctioned under item 11°) without noting Welfare Act art. 31octies: for agency workers the presence-registration obligations resting on the employer are borne by the user (art. 19 of the Act of 24 July 1987). A construction company using agency workers could read item 11° as the agency's exposure only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e26"],
+          "proposedCorrection": "Add after the art. 31sexies, § 2 summary: 'for agency workers these employer obligations are borne by the user undertaking (Welfare Act art. 31octies, p-47634b600e5998c07f35c260; see lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd)'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66c5e3de4728d1292c11773a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-621a99075fc591780ef6e9cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d77c0e52bdc7abce03cc72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c642a0746a68a49f06dbb14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-003709fc1eb89b6a2cc393ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a8f45901d2b6dd94223209b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08e7192b9c52777d0f568d10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06a50aa47a73d628a4081a40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b23182f24e79625c7b15d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7afb3b54ec56f29da1ac85f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce0ffc083ee50d5236494c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47238a5ef17df6a6de24514b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4507aefd9b2661495eef0229",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91c7af8b7b9eb5b1af06f69c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d1516bbde508a08176d10bf799389638be3a0dfeba2f3c180f7355647a91611c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction contractors, subcontractors and employers on temporary or mobile sites are the addressees of Social Penal Code art. 132, items 3° to 11°.",
+        "blind": true
+      },
+      "notes": "Art. 132 items 1° to 12°, fine multiplication, level 4 and arts. 106-107 verified against the PDF extract; 2027 amendments by Programme Act 2026 arts. 124-130 and RD 16 September 2026 art. 8 verified, including the online-application derogation and the unresolved § 3 reference. Art. 31bis threshold unchanged by the 2026 texts. Only an actor-transfer note (art. 31octies) is missing (MINOR)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 8.0,
+      "detail": "run once by the orchestrator at 1896a0fec89759a075d3c64661684a3bdece2d24 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at 1896a0fec89759a075d3c64661684a3bdece2d24 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

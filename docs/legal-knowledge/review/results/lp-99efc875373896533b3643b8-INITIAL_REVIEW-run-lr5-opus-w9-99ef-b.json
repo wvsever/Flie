@@ -1,0 +1,488 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-99efc875373896533b3643b8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-99ef-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82",
+  "startedAt": "2026-12-16T02:13:48Z",
+  "completedAt": "2026-12-16T02:16:32Z",
+  "assigned": [
+    "lk-af0d49c6-b8ab-4955-ae9a-81c826d25305",
+    "lk-b10e8ecf-34db-487d-bd1c-4c3142efb93c",
+    "lk-b44c371c-9b96-4f90-bd7f-118fcb32e420",
+    "lk-b4ca03c1-8c63-4e31-b389-fcb01e01e7cb",
+    "lk-b8d14490-bbca-47bc-9537-ff4cd8117cc7",
+    "lk-bb36c7ce-d4e2-461e-8f41-17a3921e78be",
+    "lk-bfc3841a-a46f-4e47-928b-824b4d083c39",
+    "lk-c1db1e2b-84e8-4547-9bf8-e01862392425",
+    "lk-c2893cd9-dc89-4fc6-9344-1278f41ee3bc",
+    "lk-cc236136-87c2-4939-ae54-49b0db80ec77"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-af0d49c6-b8ab-4955-ae9a-81c826d25305",
+      "inputSha256": "672ac38943752e3106f796dc30f25ff509ba1b2b8b84522c64ecc75f4ef9a443",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "New art. 5.80 first paragraph makes the risk rule suppletive ('Tenzij anders bepaald door de partijen'); for consumer sales Book 7 art. 7.2.19 par. 2 sets a mandatory risk-passing moment. The record only alludes to 'agreement terms' in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions: parties may agree otherwise (art. 5.80 first paragraph); for B2C sales of shipped goods art. 7.2.19 par. 2 governs risk passing.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Act art. 7 is not among the articles brought forward by art. 50 second paragraph, so it applies from 1 September 2027. Until then archived Book 5 art. 5.80 provides the opposite (risk follows transfer of ownership; creditor still owes the price). Art. 49 transition expressly covers Book 7 only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the 1 September 2027 date and that current art. 5.80 keeps the buyer liable for the price until then; note that art. 49 does not expressly govern Book 5 amendments.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9018335caad3884ba01affb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebfe24441a9f734d245d20f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7945411e2336a4bb984c1704",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "672ac38943752e3106f796dc30f25ff509ba1b2b8b84522c64ecc75f4ef9a443",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Risk of loss before delivery applies to a construction company's purchases and sales of materials and goods.",
+        "blind": true
+      },
+      "notes": "Quote matches act art. 7 and consolidated text; future rule correctly flagged as not current. Kind 'exception' is loose but harmless."
+    },
+    {
+      "propositionId": "lk-b10e8ecf-34db-487d-bd1c-4c3142efb93c",
+      "inputSha256": "e0e88434a4bb81d6c7d410a66b2c6bee4936ca000946daa0e988f3a8c2f3d8f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The same instrument (Act of 22 July 2026 art. 14, with art. 50 second paragraph) already inserted the one-time one-year repair extension into old Civil Code art. 1649quater par. 1 from the tenth day after publication (published 23 September 2026). The record presents the repair extension only as a Book 7 rule commencing 1 September 2027, which misstates its currency for consumer sales today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add timing/limitation: for sales governed by old art. 1649quater, the one-year extension when the buyer chooses repair applies since the tenth day after publication of the Act (art. 14 and art. 50 second paragraph); art. 7.2.50 takes over from 1 September 2027 for acts after that date (art. 49). The archived old Civil Code copy predates this insertion.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Scope condition (sale of a consumptiegoed, i.e. movable tangible good, by an undertaking to a consumer; art. 7.2.38-7.2.39, including goods to be manufactured) is not stated as a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 7.2.39 scope as a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2cd9d0ddcc634f5eb610801b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-390e0805b7582151bd7f8986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b0d5fd79f5cf80f1d7f60d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e0e88434a4bb81d6c7d410a66b2c6bee4936ca000946daa0e988f3a8c2f3d8f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction and installation firms sell and install consumer goods for private customers.",
+        "blind": true
+      },
+      "notes": "Quotes match consolidated Book 7 art. 7.2.50; open point is currency of the repair extension via act art. 14."
+    },
+    {
+      "propositionId": "lk-b44c371c-9b96-4f90-bd7f-118fcb32e420",
+      "inputSha256": "689cdae03a0e3f903d2c3cceb5c2060033c98de5e03deef7d9a2052d1548c303",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 7.4.57 par. 2 second paragraph excludes the art. 7.4.18 reasonable-notification period for these defects, and art. 7.4.55 limits the section to contracts for construction, transformation or demolition of immovable works and related intellectual services. Neither is recorded; the 1 September 2027 date and art. 49 transition are only referred to generically.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 7.4.55 scope, the non-application of art. 7.4.18, and the date 1 September 2027 with art. 49 (old art. 1792/2270 regime for earlier contracts).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc726d5a521de62433b65c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-445062ffc3c241e10f29c820",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-089691fc0aea0c77499c8133",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "689cdae03a0e3f903d2c3cceb5c2060033c98de5e03deef7d9a2052d1548c303",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Ten-year liability for stability defects of immovable works directly concerns building contractors.",
+        "blind": true
+      },
+      "notes": "Quote and period match consolidated text; no present applicability claimed."
+    },
+    {
+      "propositionId": "lk-b4ca03c1-8c63-4e31-b389-fcb01e01e7cb",
+      "inputSha256": "5ad0aa363e1d0dd3bcea3ad75130802b340b127a468db4c2a4cbe55b3aff38d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record bundles subrogation of the acquirer, the contractual-eviction window, the eviction indemnity and the repurchase-clause bar; coherent within one article but could be split for executable use.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally split subrogation from the contractual eviction conditions.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Limitation mentions regional lease regimes but not the federal commercial-lease rules, which have their own alienation rules; Book 7 is suppletive (art. 7.1.1).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention special lease statutes (commercial lease, regional residential lease, farm lease) as possibly prevailing; not archived here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-095c4d6669e91eebad7934ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d73d1b2f6c1ef951f0ee4f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9422de6dc9e1422e0baed3e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commercial lease law and regional residential lease decrees (not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "5ad0aa363e1d0dd3bcea3ad75130802b340b127a468db4c2a4cbe55b3aff38d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies lease depots, offices and yards whose sale affects their lease.",
+        "blind": true
+      },
+      "notes": "Quotes and quantities match consolidated art. 7.3.39."
+    },
+    {
+      "propositionId": "lk-b8d14490-bbca-47bc-9537-ff4cd8117cc7",
+      "inputSha256": "695b5748f25470f366d70e72825ab2afd4d5605f43373bf96820f91b179ca202",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Commencement is described generically; the date is 1 September 2027 and art. 49 keeps prior rules for earlier contracts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State 1 September 2027 and art. 49.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-445062ffc3c241e10f29c820",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-665d269422dd94f5d25862ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc726d5a521de62433b65c05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "695b5748f25470f366d70e72825ab2afd4d5605f43373bf96820f91b179ca202",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Acceptance of building works and its effect on architect services concerns construction projects.",
+        "blind": true
+      },
+      "notes": "Quote matches consolidated art. 7.4.56 second paragraph; scope art. 7.4.55 read."
+    },
+    {
+      "propositionId": "lk-bb36c7ce-d4e2-461e-8f41-17a3921e78be",
+      "inputSha256": "3be2e1dab9141abc2bf1daece4631a0b6a8bc65c55b3caa1462044940eff4d66",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 7.3.41 excludes nine enumerated lease provisions; the record cites only three (7.3.2, 7.3.27, 7.3.39) and omits 7.3.28, 7.3.30, 7.3.34 first paragraph, 7.3.36, 7.3.37 and 7.3.38. A user could wrongly apply, e.g., the free sub-letting rule of 7.3.38 or tacit renewal of 7.3.34 to a loan for use. The list is short, closed and fully in the cited passage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List all nine excluded provisions (7.3.2, 7.3.27, 7.3.28, 7.3.30, 7.3.34 first paragraph, 7.3.36, 7.3.37, 7.3.38, 7.3.39) with quotes, plus the exclusion of price rules.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The record states an application-by-analogy rule, not a definition (the definition is art. 7.3.40).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use kind reference or rule-type appropriate to cross-application.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eec86ca456dfb4619f95672c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9422de6dc9e1422e0baed3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fc166a33c43364f71e7d2a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3be2e1dab9141abc2bf1daece4631a0b6a8bc65c55b3caa1462044940eff4d66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Free loan of equipment or premises between construction firms falls under bruikleen.",
+        "blind": true
+      },
+      "notes": "Quoted fragments accurate; incompleteness of a closed list is the blocking point."
+    },
+    {
+      "propositionId": "lk-bfc3841a-a46f-4e47-928b-824b4d083c39",
+      "inputSha256": "cbfd6189867145fb04bc3f60ad0348e386041a172db2ab2c1751c240daf3023e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f7e9b60c62cd93d9307a9e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1828c98c081b0c5167746da2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b59a146b41a7da63a795622a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cbfd6189867145fb04bc3f60ad0348e386041a172db2ab2c1751c240daf3023e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Services contracts (aanneming) are the core contracts of construction companies.",
+        "blind": true
+      },
+      "notes": "Matches consolidated art. 7.4.4; limitations correctly exclude employment status and notice periods."
+    },
+    {
+      "propositionId": "lk-c1db1e2b-84e8-4547-9bf8-e01862392425",
+      "inputSha256": "feabb3a824b99b220f8e505aa6f5e2ac3a09d7ce1eedbc093db844930610b25c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c179fab95651a0fc1fd64e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4827de633bf5579a68ec23f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f1dff88775f336b58eaa5a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "feabb3a824b99b220f8e505aa6f5e2ac3a09d7ce1eedbc093db844930610b25c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies buy and sell goods and land subject to eviction warranty.",
+        "blind": true
+      },
+      "notes": "Matches consolidated art. 7.2.24; art. 7.2.20 scope of own act and third-party acts read."
+    },
+    {
+      "propositionId": "lk-c2893cd9-dc89-4fc6-9344-1278f41ee3bc",
+      "inputSha256": "56c10a46bca930ebd8d7c812b2b1dabf2d9c89371aa4d2b75cf7dc9e6d1b8fa1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3e0b1cbc6f6c2cbf470b0069",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-404ab805486f278249b6f02d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-635eba51d4c740418be4a517",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "56c10a46bca930ebd8d7c812b2b1dabf2d9c89371aa4d2b75cf7dc9e6d1b8fa1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Settlements of construction disputes with clients and subcontractors are common.",
+        "blind": true
+      },
+      "notes": "Matches consolidated art. 7.7.16; two closely related paragraphs kept together acceptably."
+    },
+    {
+      "propositionId": "lk-cc236136-87c2-4939-ae54-49b0db80ec77",
+      "inputSha256": "ea9cf51abd793a519214a4c21224e78afe5a2017a593e64d0587e8c9471420f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e1e981b9a600b87fbeb7f532",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf5e6c435c95b6909f8f205e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d73d1b2f6c1ef951f0ee4f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ea9cf51abd793a519214a4c21224e78afe5a2017a593e64d0587e8c9471420f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies lease immovable premises.",
+        "blind": true
+      },
+      "notes": "Matches consolidated art. 7.3.37, mandatory for both parties."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.1,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

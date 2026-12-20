@@ -1,0 +1,424 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1f9e39bd17a4f77e9925696e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-3275dep-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a398f3a9cafbd58ca0d1f10c78db7e7b6bc39c4d",
+  "startedAt": "2026-12-15T23:25:29Z",
+  "completedAt": "2026-12-15T23:31:34Z",
+  "assigned": [
+    "lk-ee62cb3a-f326-47d0-8b3c-314e4649cc38",
+    "lk-f7addf79-5743-4b09-b250-dbf2cb71dd60",
+    "lk-11769f61-fe07-4775-bbb1-9f240afa38a9"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-ee62cb3a-f326-47d0-8b3c-314e4649cc38",
+      "inputSha256": "68a35fe37400fe1a8dcb263f5ec973d8720b58e2b12810df5b4d71262dc4bf5c",
+      "outputSha256": "d226f920c71347feffc91ef7a403ac049ab8aa0302f09f0332ae0c44ba38e983",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title limits the rule to tanks 'that are not existing tanks (art. 5.17.4.3.19)' and the exceptions say the distance rules do not apply to existing tanks. But art. 5.17.4.3.19 § 7 (context passage p-547f0786e1f04932729c69b5, same version from 6 December 2026) states that, in derogation from § 5, existing tanks that are not part of a tank park comply by 1 January 2003 with arts. 5.17.3.6, 5.17.3.7 and 5.17.3.8 as applicable before 1 June 2015. Those are the predecessors of the bund and spacing articles (compare art. 5.17.4.3.20 § 4, which lists arts. 5.17.4.3.1, 5.17.4.3.6, 5.17.4.3.7 and 5.17.4.3.8 for the parallel case), and art. 3.2.3.3 names art. 5.17.4.3.8 among the CLP-adaptation rules applicable to existing storage from 1 June 2018. The pre-2015 text is not archived, so whether existing stand-alone tanks are bound by an equivalent spacing rule is unknown, but the record presents them as excluded. For a depot with an old stand-alone fuel tank, the most common construction case, this could wrongly hide the rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Remove 'that are not existing tanks (art. 5.17.4.3.19)' from the title or qualify it; add art. 5.17.4.3.19 § 7 as a counter-exception quoting its text: existing tanks not part of a tank park had to comply by 1 January 2003 with former arts. 5.17.3.6-5.17.3.8 (pre-1 June 2015 text not archived, content unknown); state that whether the spacing of art. 5.17.4.3.8 binds existing stand-alone tanks is unresolved, alongside the existing note on art. 3.2.3.3; add the old articles to unread sources.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREM II text line 49109: art. 5.17.4.3.19 § 7 (version from 6 December 2026) requires existing tanks not part of a tank park to comply by 1 January 2003 with arts. 5.17.3.6-5.17.3.8 'zoals van toepassing vóór 1 juni 2015'. Title reworded; § 7 added as a quoted counter-exception and timing item; whether an equivalent spacing rule binds existing stand-alone tanks is stated as unknown; the pre-2015 articles are listed as not read.",
+          "resolutionEvidence": ["p-547f0786e1f04932729c69b5", "p-7e83b987aeafc0ebd7c0dbaf"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus b f1] The record presents existing tanks (art. 5.17.4.3.19) as outside the spacing rule, but omits § 5 and § 7 of the same article (version from 6 December 2026, VLAREM II lines 49098-49109). § 5 requires existing tanks to meet this chapter by 1999-2006, except for the construction and placing of tanks and the bund of tank parks. § 7 requires existing tanks that are not part of a tank park to comply by 1 January 2003 with arts. 5.17.3.6, 5.17.3.7 and 5.17.3.8 'zoals van toepassing vóór 1 juni 2015'. Likewise art. 5.17.4.3.20 § 7, second subparagraph (line 24049), requires tanks permitted under the pre-2015 rubrics that are not part of a tank park to keep complying with old arts. 5.17.3.1 and 5.17.3.6-5.17.3.8. Those pre-2015 texts, which may hold an equivalent spacing rule, are not archived. A depot's stand-alone diesel tank in a bund, the typical construction-company case, is exactly the non-tank-park case. The title's unconditional exemption is therefore not supported, and the record also omits the § 7 transitional regime for pre-2015 permitted tanks.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e11", "e13"],
+          "proposedCorrection": "Cite art. 5.17.4.3.19 §§ 5 and 7 and art. 5.17.4.3.20 § 7 (both subparagraphs). State that existing tanks and pre-2015 permitted tanks that are not part of a tank park must comply with arts. 5.17.3.1 and 5.17.3.6-5.17.3.8 as applicable before 1 June 2015, whose content is not archived and therefore unknown. Add those old articles to the unread sources. Reword the title so that it does not say existing tanks are unconditionally outside the spacing requirement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 5.17.4.3.19 § 5 (lines 49096-49105) and § 7 (line 49109), and art. 5.17.4.3.20 § 7 both subparagraphs (lines 24047-24049). All three are now quoted (e15-e19); the title no longer presents existing tanks as unconditionally exempt; the pre-1 June 2015 arts. 5.17.3.1 and 5.17.3.6-5.17.3.8 are recorded as not archived and unknown; whether § 4 of art. 5.17.4.3.20 reaches § 7 tanks is left unsettled.",
+          "resolutionEvidence": [
+            "p-ca8ab011699a36bf880a2977",
+            "p-547f0786e1f04932729c69b5",
+            "p-5a4d8e12a56114b773aeb567"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus b f2] For group 3 the 2026 version of art. 5.17.4.3.19 § 2 refers to tanks permitted 'op datum van inwerkingtreding van dit besluit'. The record turns this into 'when VLAREM II entered into force', which the text does not say; the underground counterpart (art. 5.17.4.2.11 § 2) uses 1 May 1999.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Quote the wording neutrally ('on the date of entry into force of this decree') and note that the decree meant is not identified in the consolidation.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The group-3 reference is now quoted as 'op datum van inwerkingtreding van dit besluit' with the note that the consolidation does not identify the decree.",
+          "resolutionEvidence": ["p-c9a210e837452422877c7c3c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e858d5b219a3617c4b51628",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee8dada5cebd4daac655f77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149f67a94539ff1cf9090106",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f57fe74be19f2c7f4a4ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d1b6525b1e1bc812229b220",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36ab3397f2e3e03026f3bc4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette text of the 6 December 2026 version of art. 5.17.4.3.19",
+        "Official Gazette text of the amending decree behind the 6 December 2026 version of art. 5.17.4.3.19",
+        "VLAREM II arts. 5.17.3.1, 5.17.3.6, 5.17.3.7 and 5.17.3.8 as applicable before 1 June 2015 (referred to by art. 5.17.4.3.19 § 7 and art. 5.17.4.3.20 § 7; not archived)",
+        "VLAREM II arts. 5.17.3.6, 5.17.3.7 and 5.17.3.8 as applicable before 1 June 2015 (referred to by art. 5.17.4.3.19 § 7; not archived)"
+      ],
+      "notes": "Title, exceptions and timing corrected for art. 5.17.4.3.19 §§ 5 and 7 and art. 5.17.4.3.20 § 7; group-3 date quoted neutrally."
+    },
+    {
+      "propositionId": "lk-f7addf79-5743-4b09-b250-dbf2cb71dd60",
+      "inputSha256": "d31f601ff26c8a72c939602641ccb6bf3cf2773db35d1eef104e46ddf228d540",
+      "outputSha256": "580476c46945d9f96260b0b3bfdd09f4d892119040ea5677112cf4c262051fde",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines two separate, independently amendable articles with different subject matter: art. 5.17.4.2.1 (protection against damage and corrosion, ban on group 1 tanks under buildings, siting distances, uplift protection) and art. 5.17.4.2.3 (vent pipe outlet, nuisance rule for group 2, flame arresters for group 1). Each has its own exceptions (1 m plot distance for group 2 outside dispensing installations; vent rule not applicable to group 2 outside vehicle fuel installations). The protocol requires independently amendable consequences in separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Split into (a) art. 5.17.4.2.1 siting and protection (§§ 1-4, with the group 2 plot-distance exception) and (b) art. 5.17.4.2.3 vent pipes and flame arresters (§§ 1-3, with the group 2 nuisance rule), each keeping the existing-tank and 2015-classification exceptions; retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-76060f03-883a-4f24-96fe-74e1a75214ec (art. 5.17.4.2.1 §§ 2-3, ban under buildings and distances, group 2 1 m exception), lk-d902d2a4-18d7-410d-9e14-4136b50172b3 (art. 5.17.4.2.1 §§ 1 and 4, protection and uplift) and lk-ad103d66-5e0a-4c98-8d81-5466b31836f5 (art. 5.17.4.2.3, vent pipes, group 2 nuisance rule and flame arresters); each states scope art. 5.17.4.1.1, the transport exclusion of art. 5.17.4.1.2 § 2, and arts. 5.17.4.2.11 and 5.17.4.2.12 (incl. § 6). Original marked SPLIT; successors carry SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-188b0e9bbc75f28e172a96a6",
+            "p-081121418aa46f00af66e30a",
+            "p-0676973571faf7f030b0db12",
+            "p-4f1d3b51e3592d302c7c675f",
+            "p-2feab78aec65e01d76dafc70",
+            "p-3f4f13bac2b517e2a2012906",
+            "p-7092cbc74343af72c257c494"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The title says the rules concern tanks 'that are not existing tanks (art. 5.17.4.2.11) or tanks first classified on 1 June 2015', while the last limitation says it is not settled whether the protection, uplift, vent and flame-arrester rules are construction and installation rules covered by those exemptions. The title states as settled what the record leaves open.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e20", "e22"],
+          "proposedCorrection": "In the successor records, apply the existing-tank and 2015-classification exemptions without qualification only to the distance and ban rules, and mark their application to the protection, vent and flame-arrester rules as unresolved.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "In the successors the existing-tank and 2015-classification exemptions are stated without qualification only for the ban and distance rules (lk-76060f03-883a-4f24-96fe-74e1a75214ec); for protection/uplift (lk-d902d2a4-18d7-410d-9e14-4136b50172b3) and vents/flame arresters (lk-ad103d66-5e0a-4c98-8d81-5466b31836f5) their reach is stated as unsettled.",
+          "resolutionEvidence": ["p-477abe92d5c5e8c01d510586", "p-80a4ef91bec1c10aedb66767"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins two articles with different subjects in one obligation. Art. 5.17.4.2.1 covers siting: protection against damage and corrosion, the group 1 ban under buildings, distances to plot boundaries, cellars, walls and other tanks, and anchoring against uplift. Art. 5.17.4.2.3 covers vent pipes: outlet height and distance, the ban under overhangs, water ingress, the group 2 nuisance alternative and group 1 flame arresters. These are independently amendable requirements with different triggers and their own exceptions. The record itself says the existing-tank exemption (art. 5.17.4.2.11 § 3) clearly covers the distance and ban rules, while it is unsettled whether it covers the protection, uplift, vent and flame-arrester rules. A combined record cannot state that differing exception reach per claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8", "e20"],
+          "proposedCorrection": "Split into successor records with SPLIT_FROM edges: (a) art. 5.17.4.2.1 §§ 2-3, the group 1 ban under buildings and the distances, with the existing-tank and 2015 exemptions stated as applying to these distance and ban rules; (b) art. 5.17.4.2.1 §§ 1 and 4, protection against damage, corrosion and uplift; (c) art. 5.17.4.2.3, vent pipes and flame arresters. In (b) and (c), state as unsettled whether arts. 5.17.4.2.11 § 3 and 5.17.4.2.12 § 1 exempt existing tanks.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split along the proposed three-way line into lk-76060f03-883a-4f24-96fe-74e1a75214ec, lk-d902d2a4-18d7-410d-9e14-4136b50172b3 and lk-ad103d66-5e0a-4c98-8d81-5466b31836f5; (b) and (c) state as unsettled whether arts. 5.17.4.2.11 § 3 and 5.17.4.2.12 § 1 exempt existing and newly classified tanks.",
+          "resolutionEvidence": [
+            "p-081121418aa46f00af66e30a",
+            "p-0676973571faf7f030b0db12",
+            "p-188b0e9bbc75f28e172a96a6",
+            "p-4f1d3b51e3592d302c7c675f",
+            "p-0cbae62d7d4799dc5c4d23f5",
+            "p-477abe92d5c5e8c01d510586"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fee2f6996f72f27854259829",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16ca438af7bda20adcfe51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-188b0e9bbc75f28e172a96a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-081121418aa46f00af66e30a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0676973571faf7f030b0db12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f1d3b51e3592d302c7c675f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4acc2d03097c79794222a8fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f4f13bac2b517e2a2012906",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7092cbc74343af72c257c494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57bd58de6c89a0dc0bd54b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cbae62d7d4799dc5c4d23f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2feab78aec65e01d76dafc70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8de4c898266316b00a8a4a4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db6330df5d8a3ab65656449",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f77494570b7ecff5f758a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cb2363e2a5488d89690daa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b060f0419df5983a00f32827",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette amending decree behind the 1 June 2015 versions of VLAREM II arts. 5.17.4.2.1 and 5.17.4.2.3 (force rests on the Codex consolidation)"
+      ],
+      "notes": "Split into three atomic successors; no other proposition has a typed relationship to this record.",
+      "successorIds": [
+        "lk-76060f03-883a-4f24-96fe-74e1a75214ec",
+        "lk-d902d2a4-18d7-410d-9e14-4136b50172b3",
+        "lk-ad103d66-5e0a-4c98-8d81-5466b31836f5"
+      ]
+    },
+    {
+      "propositionId": "lk-11769f61-fe07-4775-bbb1-9f240afa38a9",
+      "inputSha256": "2f6ced3dbb42c1a7cce9f4c28522e4c0cc68f6f3c6ad1f558e208ee795c455f9",
+      "outputSha256": "8693f582c9978491c702306cb223a30e5e7282d5dc5d20589fc122488ba40248",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 6.4.1/5/2 § 6 (same version) provides that, in derogation from §§ 1 to 4, the premium is not granted to a customer belonging to a target group for which the Flemish Government has finally approved an energy policy agreement ('energiebeleidsovereenkomst') that the customer has not signed or does not comply with. This eligibility exclusion applies to the § 3 asbestos-PV premium but is neither stated nor mentioned in the limitations. § 5 also caps every individual premium of § 3 at the invoice amount excluding VAT.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception quoting art. 6.4.1/5/2 § 6: the premium is not granted to a customer of a target group with a finally approved energy policy agreement that it has not signed or does not comply with. Optionally add the § 5 cap at the invoice amount excluding VAT.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in version 1536374: § 6 ('In afwijking van paragraaf 1, 2, 3 en 4 wordt de premie niet verleend aan een afnemer ... energiebeleidsovereenkomst ... niet heeft ondertekend of niet naleeft') added as a quoted exception, and the § 5 cap at the invoice amount excluding VAT added to quantities; in version 1545977 both paragraphs name only § 3, same effect.",
+          "resolutionEvidence": ["p-fa7ad6633199bd06ae42b8c3", "p-edad1bc0abe1444ce5601f50"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus a f2] Payment is possible only after the new PV installation is notified to the distribution system operator within three months after it is commissioned, and commissioning is dated no earlier than the first asbestos-removal invoice (§ 3, sixth paragraph, same passage as e7). The record gives only the outer dates and the two-year window after activation. The activation request must also include an advance or final invoice covering at least 10 % of the removal and disposal cost (fifth paragraph, 3°); the title mentions the invoice but not the 10 % minimum. A missed three-month notification makes the premium unpayable, which is a material deadline for the contractor-investor workflow.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e5"],
+          "proposedCorrection": "Add to timing: the PV installation is notified to the DSO or its operating company within three months after commissioning, with commissioning dated no earlier than the first removal invoice. Add to conditions: the activation request includes the completed form, the signed quote or order and an advance or final invoice for at least 10 % of the total removal and disposal cost, dated from 1 January 2022 and at most two years before the request (with the sector-protocol variant).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in § 3 (version 1536374): payment only after notification of the new PV installation within three months after commissioning, commissioning dated no earlier than the first removal invoice (added to timing and title); activation request contents incl. the 10 % invoice minimum and the sector-protocol variant added to conditions and exceptions.",
+          "resolutionEvidence": ["p-7c2021450c2127cb06af7d50"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The sector-protocol derogation is given only for the quote or order (fifth subparagraph, 2°) and the payment-request invoice. The parallel derogation from the fifth subparagraph, 3°, which allows an advance or final invoice for removal only, is left out, as are the conditions that the activation invoice covers at least 10 % of the total cost and that the PV installation is registered within three months of commissioning.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e14"],
+          "proposedCorrection": "Add: the activation request includes an advance or final invoice for at least 10 % of the total removal and disposal cost; for sector-protocol participants an invoice for removal only suffices; and the PV installation is registered with the operator within three months of commissioning.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The sector-protocol derogation from the fifth paragraph, 3° (invoice for removal only, at least 10 %), the 10 % activation-invoice condition and the three-month notification after commissioning are now stated with quotes.",
+          "resolutionEvidence": ["p-7c2021450c2127cb06af7d50"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a0a3b769c70f93de90eae32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c2021450c2127cb06af7d50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e977e0d0df80eaa28381df0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ee632c088e7f88e8190f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending decrees behind versions 1536374 and 1545977 of Energiebesluit art. 6.4.1/5/2 (force rests on the Codex consolidation)",
+        "Decrees amending Energiebesluit art. 6.4.1/5/2 § 3 after 4 February 2022 (transitional treatment not established)",
+        "Energiebesluit art. 6.4.1/6 and following (general premium rules) were not assessed for this record"
+      ],
+      "notes": "Added § 6 exclusion, § 5 invoice cap, activation-request contents (10 % invoice, sector-protocol variant) and the three-month PV notification after commissioning."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7475 propositions valid; only pre-existing date warnings (incl. ENDS_SOON for lk-11769f61, 2027 version compared)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

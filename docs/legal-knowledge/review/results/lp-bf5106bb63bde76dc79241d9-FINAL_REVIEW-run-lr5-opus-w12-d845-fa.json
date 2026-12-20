@@ -1,0 +1,967 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bf5106bb63bde76dc79241d9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-d845-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "963384f322ef052c0b8872c9173ffa41a8906323",
+  "startedAt": "2026-12-16T07:30:22Z",
+  "completedAt": "2026-12-16T07:33:55Z",
+  "assigned": [
+    "lk-2661e5c8-284c-4221-b5c9-821a9f479f04",
+    "lk-2d87b730-d26c-4be5-90e3-dd942da75b56",
+    "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+    "lk-5836ab96-944c-4f00-8da7-069544cccaee",
+    "lk-63e7d908-4aab-472d-a92b-fd156b86a1a9",
+    "lk-6bccbf7d-2890-4358-8016-26daeeaeece4",
+    "lk-cceced12-5043-4f13-8c67-58632b23ab63",
+    "lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468",
+    "lk-2542192b-616d-48ce-aa0a-c893107bb971"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2661e5c8-284c-4221-b5c9-821a9f479f04",
+      "inputSha256": "b4f546f54dc61a3d86de625f5f685178debc8d72b8b9e85c30cd8f6d92ee49b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says the party 'escapes the § 1 penalty ... with the written declaration ... alone'. Under art. 12/4, § 1, seventh paragraph it is still punished on proven prior knowledge, and § 1 does not reach a natural-person principal acting for exclusively private purposes; these limits are stated in lk-4f9e9e77 but not here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Add: 'subject to the prior-knowledge rule of § 1, seventh paragraph (record lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e)'."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The archived Codex JSON of the decree of 4 September 2026 gives the Gazette date (BSDatum 2026-10-06) and start date 2026-10-16 for every article; the record says the Gazette publication was not read. The 16 October date is the tenth day after that publication, which corroborates it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Cite the archived BSDatum 6 October 2026 together with the 16 October 2026 start date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a238f423b0536478a5aa5230",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-433c767615bfc25c251aabfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d585e418e35e2c84c2c4023e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef676b2ea64de4f81607ef58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d5f3c68138073aadf9aa48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7d96bbf0b5867d464604d0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9947f33c55b16efd6543dbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bf9b0d4b847b8a67d89ca2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb433e28e1afc5f13f6b8593",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ff8ba31df6de1d43363d572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df35b6ce57769d8b2c0785d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e2c76e5a7c6a910761d0bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61192a52ebb98aa7acc054ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette of 6 October 2026 (decree of 4 September 2026, authentic publication)",
+        "Royal decree of 27 December 2007 art. 31 after 18 February 2026 (Justel copy date)"
+      ],
+      "attestation": {
+        "propositionSha256": "b4f546f54dc61a3d86de625f5f685178debc8d72b8b9e85c30cd8f6d92ee49b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies acting as principal, contractor or subcontractor on Flemish-Region worksites fall within art. 12/4 of the Act of 30 April 1999 (Flemish Region) and the risk activity of art. 79/3, 1° of the 2018 decree.",
+        "blind": true
+      },
+      "notes": "Verified art. 79/3, 1° and 3° (Codex version 1550948 from 16 Oct 2026, BS 6 Oct 2026), art. 12/4, § 1 second paragraph and the 19 June 2026 power to add conditions, RD 27 Dec 2007 art. 31, art. 30bis § 9 third paragraph and Programme Act 2022 art. 22, 2°. Threshold rule correct; guidance kept as corroboration."
+    },
+    {
+      "propositionId": "lk-2d87b730-d26c-4be5-90e3-dd942da75b56",
+      "inputSha256": "10547e9c14794e64ac241fe40a051ad4e0a3734d82fb46ab6291929ee7dd5b2c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Book I of the Criminal Code (Act of 29 February 2024, in force 1 September 2026, art. 38) is archived and art. 78, § 1 reads a special-law penalty with a three-year maximum as a level-2 penalty with the minimum and maximum fine multiplied by 8 for facts from 1 September 2026 (surcharges for earlier facts), and Flemish art. 16 of the Act makes Book 1 of the Criminal Code applicable to these offences. The record states the nominal EUR 600 to 6,000 as the penalty and declares the art. 78 effect 'not established and unknown', although the archived text settles it, as the sibling record lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468 does for the same penalty scale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the penalty as: nominal special-law penalty six months to three years and/or EUR 600 to 6,000 (multiplied per foreign national, capped at 100x the maximum); for facts from 1 September 2026 read under Criminal Code art. 78, § 1, 7° and second paragraph as a level-2 penalty with fines of EUR 4,800 to 48,000 per foreign national and no heavier penalty than the special law (art. 78, § 6); for earlier facts the fine is increased by the surcharges in force at the time. Keep only the interaction of the 100x cap with the x8 multiplication and any administrative-fine alternative as unknown, and cite criminal-code-book-1-introduction-act-2024-02-29 (art. 78, art. 38) and foreign-workers-act-1999 art. 16_VLAAMS_GEWEST.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-343c942157cccce7dcb8b0ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37f8b49758cc49080abc85b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e": "7cd688d57d4d49403d202a71dd1b24436ecd0b8034dd6533d47dbfedaae6777b"
+      },
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (not archived; known only from Justel)",
+        "Flemish decree of 30 April 2004 on social-law supervision (administrative fines)"
+      ],
+      "attestation": {
+        "propositionSha256": "10547e9c14794e64ac241fe40a051ad4e0a3734d82fb46ab6291929ee7dd5b2c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is usually the contractor of a private natural-person principal; the rule defines that client's exposure and is relevant context for Flemish private works.",
+        "blind": true
+      },
+      "notes": "§ 3 and § 1 last paragraph verified against the Justel 'TOEKOMSTIG RECHT' version (decree of 27 June 2025 noted in force 1 Jan 2026); earlier § 3, 1° wording verified. Only the penalty reading under the new Criminal Code blocks."
+    },
+    {
+      "propositionId": "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+      "inputSha256": "7cd688d57d4d49403d202a71dd1b24436ecd0b8034dd6533d47dbfedaae6777b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Book I of the Criminal Code (Act of 29 February 2024, in force 1 September 2026, art. 38) is archived and art. 78, § 1 reads a special-law penalty with a three-year maximum as a level-2 penalty with the minimum and maximum fine multiplied by 8 for facts from 1 September 2026 (surcharges for earlier facts), and Flemish art. 16 of the Act makes Book 1 of the Criminal Code applicable to these offences. The record states the nominal EUR 600 to 6,000 as the penalty and declares the art. 78 effect 'not established and unknown', although the archived text settles it, as the sibling record lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468 does for the same penalty scale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e23"],
+          "proposedCorrection": "State the penalty as: nominal special-law penalty six months to three years and/or EUR 600 to 6,000 (multiplied per foreign national, capped at 100x the maximum); for facts from 1 September 2026 read under Criminal Code art. 78, § 1, 7° and second paragraph as a level-2 penalty with fines of EUR 4,800 to 48,000 per foreign national and no heavier penalty than the special law (art. 78, § 6); for earlier facts the fine is increased by the surcharges in force at the time. Keep only the interaction of the 100x cap with the x8 multiplication and any administrative-fine alternative as unknown, and cite criminal-code-book-1-introduction-act-2024-02-29 (art. 78, art. 38) and foreign-workers-act-1999 art. 16_VLAAMS_GEWEST.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a238f423b0536478a5aa5230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-433c767615bfc25c251aabfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8048b88b1fe9b1be568ec636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5daacee392cb0136b01ba6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-417a0569b52892b1dab493fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1348218fa7fa61b9042e0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99a7a43b7f2312bb13699388",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d585e418e35e2c84c2c4023e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef676b2ea64de4f81607ef58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d5f3c68138073aadf9aa48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f544342d50d21fece20ff34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09067feb4c0bcbacd3f64e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc7e09db768841fb7e6fe44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ff8ba31df6de1d43363d572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df35b6ce57769d8b2c0785d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e2c76e5a7c6a910761d0bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (not archived; known only from Justel)",
+        "Flemish decree of 30 April 2004 on social-law supervision (administrative fines)"
+      ],
+      "attestation": {
+        "propositionSha256": "7cd688d57d4d49403d202a71dd1b24436ecd0b8034dd6533d47dbfedaae6777b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies acting as principal, contractor or subcontractor on Flemish-Region worksites fall within art. 12/4 of the Act of 30 April 1999 (Flemish Region) and the risk activity of art. 79/3, 1° of the 2018 decree.",
+        "blind": true
+      },
+      "notes": "Conditions, risk-sector limitation, prior-knowledge rule, private-principal exclusion and timing (1 Jan 2026; 19 Jul 2026 amendment; 16 Oct 2026 narrowing) all verified against the Act and the 2018 decree. Only the penalty reading blocks."
+    },
+    {
+      "propositionId": "lk-5836ab96-944c-4f00-8da7-069544cccaee",
+      "inputSha256": "0ecf90874a1a436b95ba90991306d752f5dacf91f21443ab7c19e92676aa6c21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8048b88b1fe9b1be568ec636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5daacee392cb0136b01ba6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24c93b949bf46e1220630434",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f712f823b504f7509df339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df35b6ce57769d8b2c0785d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e2c76e5a7c6a910761d0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61192a52ebb98aa7acc054ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f291f190a193d62d74858cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ff8ba31df6de1d43363d572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79f0f7668a59f1d4c16af349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3650ac01364fd62518bbbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4772b98c8efc917e6930d370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Flemish decree of 27 June 2025 (not archived; known only from Justel)"],
+      "attestation": {
+        "propositionSha256": "0ecf90874a1a436b95ba90991306d752f5dacf91f21443ab7c19e92676aa6c21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies acting as principal, contractor or subcontractor on Flemish-Region worksites fall within art. 12/4 of the Act of 30 April 1999 (Flemish Region) and the risk activity of art. 79/3, 1° of the 2018 decree.",
+        "blind": true
+      },
+      "notes": "Sixth paragraph of art. 12/4, § 1 (Justel version from 1 Jan 2026) and art. 79/2, second paragraph (Codex version 1504549 from 1 Jan 2026) verified; commencement chain (26 Apr 2024 art. 2 as amended 20 Dec 2024; 24 Oct 2025 art. 6) verified; the wording gap on the principal in the reporting sentence is correctly flagged."
+    },
+    {
+      "propositionId": "lk-63e7d908-4aab-472d-a92b-fd156b86a1a9",
+      "inputSha256": "068dd1835ce82fb744e6a938d5f0697735017d2db308a37b5bee7fb71a85c70c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24c93b949bf46e1220630434",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f712f823b504f7509df339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f291f190a193d62d74858cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ff8ba31df6de1d43363d572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df35b6ce57769d8b2c0785d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93b5afb094bb53ead2422728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51bf827e066fae7a8796759e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f882754dde995e535a26d74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0288165fbfaeb1d607c4a55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "068dd1835ce82fb744e6a938d5f0697735017d2db308a37b5bee7fb71a85c70c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies acting as principal, contractor or subcontractor on Flemish-Region worksites fall within art. 12/4 of the Act of 30 April 1999 (Flemish Region) and the risk activity of art. 79/3, 1° of the 2018 decree.",
+        "blind": true
+      },
+      "notes": "Art. 79/2 (version 1504549 from 1 Jan 2026, unchanged by the decree of 4 Sep 2026) and art. 79/1 opening (version 1550946 from 16 Oct 2026) verified; framed correctly as the way to meet the due-diligence condition; assistance limited to first-paragraph tasks."
+    },
+    {
+      "propositionId": "lk-6bccbf7d-2890-4358-8016-26daeeaeece4",
+      "inputSha256": "b62d10deaa3b668fd0bbb940fb5ab35e5f33d6082cee27114299b4c47e9921bf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Book I of the Criminal Code (Act of 29 February 2024, in force 1 September 2026, art. 38) is archived and art. 78, § 1 reads a special-law penalty with a three-year maximum as a level-2 penalty with the minimum and maximum fine multiplied by 8 for facts from 1 September 2026 (surcharges for earlier facts), and Flemish art. 16 of the Act makes Book 1 of the Criminal Code applicable to these offences. The record states the nominal EUR 600 to 6,000 as the penalty and declares the art. 78 effect 'not established and unknown', although the archived text settles it, as the sibling record lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468 does for the same penalty scale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "State the penalty as: nominal special-law penalty six months to three years and/or EUR 600 to 6,000 (multiplied per foreign national, capped at 100x the maximum); for facts from 1 September 2026 read under Criminal Code art. 78, § 1, 7° and second paragraph as a level-2 penalty with fines of EUR 4,800 to 48,000 per foreign national and no heavier penalty than the special law (art. 78, § 6); for earlier facts the fine is increased by the surcharges in force at the time. Keep only the interaction of the 100x cap with the x8 multiplication and any administrative-fine alternative as unknown, and cite criminal-code-book-1-introduction-act-2024-02-29 (art. 78, art. 38) and foreign-workers-act-1999 art. 16_VLAAMS_GEWEST.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37f8b49758cc49080abc85b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (not archived; known only from Justel)",
+        "Flemish decree of 30 April 2004 on social-law supervision (administrative fines)"
+      ],
+      "attestation": {
+        "propositionSha256": "b62d10deaa3b668fd0bbb940fb5ab35e5f33d6082cee27114299b4c47e9921bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies acting as principal, contractor or subcontractor on Flemish-Region worksites fall within art. 12/4 of the Act of 30 April 1999 (Flemish Region) and the risk activity of art. 79/3, 1° of the 2018 decree.",
+        "blind": true
+      },
+      "notes": "§ 2 wording from 1 Jan 2026 and the earlier § 2 / § 3, 2° wording verified against Justel. Only the penalty reading under the new Criminal Code blocks."
+    },
+    {
+      "propositionId": "lk-cceced12-5043-4f13-8c67-58632b23ab63",
+      "inputSha256": "142347f599f5cdbe887b1f5269a540bbfe91002dd35b181e71aa01ae1845311f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'the penalties of art. 12/4 are legally available for infringements from that date' could be read as if art. 12/4 penalties did not exist before 2026; art. 12/4 has applied since 1 January 2017 in its earlier form (written declaration only). What started on 1 January 2026 is the new set of conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Say 'the new art. 12/4 conditions apply to infringements from that date; the earlier art. 12/4 regime (in force since 1 January 2017) applied before'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-417a0569b52892b1dab493fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1348218fa7fa61b9042e0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99a7a43b7f2312bb13699388",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941ec891cf6f6f2b3df6a34b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79f0f7668a59f1d4c16af349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3650ac01364fd62518bbbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4772b98c8efc917e6930d370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ff8ba31df6de1d43363d572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df35b6ce57769d8b2c0785d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e2c76e5a7c6a910761d0bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61192a52ebb98aa7acc054ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Flemish decree of 27 June 2025 (not archived; known only from Justel)"],
+      "attestation": {
+        "propositionSha256": "142347f599f5cdbe887b1f5269a540bbfe91002dd35b181e71aa01ae1845311f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies acting as principal, contractor or subcontractor on Flemish-Region worksites fall within art. 12/4 of the Act of 30 April 1999 (Flemish Region) and the risk activity of art. 79/3, 1° of the 2018 decree.",
+        "blind": true
+      },
+      "notes": "Commencement chain verified (26 Apr 2024 art. 2, 20 Dec 2024 art. 1, Justel note on 27 June 2025, 24 Oct 2025 art. 6); news item correctly kept as enforcement policy, not law."
+    },
+    {
+      "propositionId": "lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468",
+      "inputSha256": "77613f3be1e365584f269766512bd275e4fc96583316fab43d3e7c63c2fbceb8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1fd2f9dda44f223e287c4cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e275a8584fc15f557e39f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599c6db4cbefc28d16480e9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee2c052d595af96a99dce4a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Arts. 12/5 and 12/6 of the Act (Flemish Region) not assessed"],
+      "attestation": {
+        "propositionSha256": "77613f3be1e365584f269766512bd275e4fc96583316fab43d3e7c63c2fbceb8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer in the Flemish Region that employs a foreign national without the right to stay commits this offence; it also triggers chain liability of its principal.",
+        "blind": true
+      },
+      "notes": "Art. 12/1_VLAAMS_GEWEST, art. 14 and art. 16 verified; Criminal Code art. 77, art. 78 § 1, 7° and second paragraph, § 6 and art. 38 (1 Sep 2026) verified: level 2, fines x8 (EUR 4,800 to 48,000), surcharges for earlier facts. Interaction of 100x cap and x8 correctly left unknown."
+    },
+    {
+      "propositionId": "lk-2542192b-616d-48ce-aa0a-c893107bb971",
+      "inputSha256": "a3d23425ad8ff2651be5e32f2565c1f7b4607b8d42ad2e7e0f882acabd9bc04f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "The LR5 note attributes 'principal added, private natural-person principals excluded' to the decree of 19 June 2026 in one parenthesis; per the Justel notes those changes came from the decree of 27 June 2025 (note 4) and the 2026 decree only added 'or activities' and the power to add conditions (note 5). The timing entry states it correctly. The superseded 'Update 8 December 2026' line on a reopened conflict also remains next to its correction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e20", "e21"],
+          "proposedCorrection": "Reword the parenthesis to split the 2025 and 2026 changes and drop or mark as superseded the reopened-conflict line."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ac207e467a7acdb71edbf66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0724e43c5aaba6361f3440eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eb505c2dfddf3b2df0ab9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8095ef04504b79054e1ff000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4850a00d0dfa9caa77eaaab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-386eb0535ffd1a70e846ea91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa1d542ac38580a180ce8b8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c607e6fe65e626959511db39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4c27cd412b82bfefc07df0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79f0f7668a59f1d4c16af349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3650ac01364fd62518bbbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4772b98c8efc917e6930d370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd93c4d1190dfdc98c4752b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Flemish decree of 27 June 2025 (not archived; known only from Justel)"],
+      "attestation": {
+        "propositionSha256": "a3d23425ad8ff2651be5e32f2565c1f7b4607b8d42ad2e7e0f882acabd9bc04f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies acting as principal, contractor or subcontractor on Flemish-Region worksites fall within art. 12/4 of the Act of 30 April 1999 (Flemish Region) and the risk activity of art. 79/3, 1° of the 2018 decree.",
+        "blind": true
+      },
+      "notes": "Art. 6 of the decree of 27 Oct 2023 verified in full (paragraphs 2-4 replaced, sixth to tenth added, §§ 2 and 3 predicate offences and proof); art. 15 deferred commencement and the 2024 commencement chain verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.2,
+      "detail": "run once by the orchestrator at 963384f322ef052c0b8872c9173ffa41a8906323 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 963384f322ef052c0b8872c9173ffa41a8906323 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

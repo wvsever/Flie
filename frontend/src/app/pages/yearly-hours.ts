@@ -21,6 +21,7 @@ import {
   type WeekTotals,
   type YearlyCount,
 } from '../shared/working-time';
+import { pc124FitOn, type Pc124Fit, type WorkerCategories } from '../shared/joint-committee';
 
 /** Weekly reads in flight at once, so a year of weeks does not flood the server. */
 const PARALLEL_READS = 4;
@@ -63,11 +64,19 @@ const PARALLEL_READS = 4;
         @if (summaryFromEight(); as summary) {
           <p class="notice">{{ i18n.t('yearly.summaryFromEight', summary) }}</p>
         }
+        @if (leftOut() > 0) {
+          <p class="small muted" data-testid="pc124-left-out">
+            {{ i18n.t('yearly.leftOut', { n: leftOut() }) }}
+          </p>
+        }
         <ul class="rows">
           @for (count of counts; track count.workerId) {
             <li class="row" [attr.data-worker]="count.workerId">
               <div class="row-main">
                 <span class="row-title">{{ count.workerName }}</span>
+                @if (fit(count.workerId) === 'if') {
+                  <span class="row-meta" data-testid="pc124-if">{{ i18n.t('pc124.ifUnder') }}</span>
+                }
                 <span class="row-meta">{{
                   i18n.t('yearly.saturday', { hours: hours(count.saturdayMs) })
                 }}</span>
@@ -136,7 +145,26 @@ export class YearlyHoursPage implements OnInit {
   /** This year and the year before. */
   protected readonly years = [Number(this.today.slice(0, 4)), Number(this.today.slice(0, 4)) - 1];
   protected readonly year = signal(this.years[0] ?? 0);
-  protected readonly counts = signal<YearlyCount[] | null>(null);
+  /** Every worker's counts; `counts` leaves out those the PC 124 notes do not fit (BC29). */
+  private readonly allCounts = signal<YearlyCount[] | null>(null);
+  /** Manual or not per engagement and the company's committee (ADR 0050 amendment). */
+  private readonly categories = signal<WorkerCategories | null>(null);
+  /** The day the fit is read on: the year's last day, or today for this year. */
+  private readonly fitDay = computed(() => {
+    const last = `${String(this.year())}-12-31`;
+    return last < this.today ? last : this.today;
+  });
+  protected fit(workerId: string): Pc124Fit {
+    return pc124FitOn(this.categories(), workerId, this.fitDay());
+  }
+  protected readonly counts = computed(() => {
+    const counts = this.allCounts();
+    return counts === null ? null : counts.filter((count) => this.fit(count.workerId) !== 'no');
+  });
+  /** Workers recorded as other staff, or under another committee: their counts are left out. */
+  protected readonly leftOut = computed(
+    () => (this.allCounts() ?? []).filter((count) => this.fit(count.workerId) === 'no').length,
+  );
   protected readonly error = signal<string | null>(null);
   protected readonly saturdayLimit = SATURDAY_YEAR_MS;
   protected readonly extraLimit = EXTRA_YEAR_MS;
@@ -169,6 +197,14 @@ export class YearlyHoursPage implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    // Manual or not and the company's committee (BC29); without them every row keeps "if this
+    // worker is under PC 124". Read once, beside the weeks.
+    void this.api
+      .get<WorkerCategories>('/worker-categories')
+      .then((categories) => {
+        this.categories.set(categories);
+      })
+      .catch(() => undefined);
   }
 
   protected choose(value: string): void {
@@ -191,7 +227,7 @@ export class YearlyHoursPage implements OnInit {
   private async load(): Promise<void> {
     const load = ++this.loads;
     const year = this.year();
-    this.counts.set(null);
+    this.allCounts.set(null);
     this.error.set(null);
     const mondays = this.mondays(year);
     const weeks: WeekTotals[] = [];
@@ -222,7 +258,7 @@ export class YearlyHoursPage implements OnInit {
       ]);
       if (load !== this.loads) return;
       weeks.sort((a, b) => a.monday.localeCompare(b.monday));
-      this.counts.set(yearlyCounts({ year, weeks, arrangements }));
+      this.allCounts.set(yearlyCounts({ year, weeks, arrangements }));
     } catch (error: unknown) {
       if (load !== this.loads) return;
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));

@@ -1,0 +1,705 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cf36c54ce8cce5b40a783b42",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7-eu1151-20261217"
+  },
+  "baseCommit": "41d6192caf668b87d2aef58d8a2210aed1e79879",
+  "startedAt": "2026-12-17T20:13:23Z",
+  "completedAt": "2026-12-17T20:13:58Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+    }
+  ],
+  "assigned": [
+    "lk-0a91a450-b6e8-47d1-92d3-5112195c3a08",
+    "lk-6a1eae84-117c-4aeb-a773-3d507bf50001",
+    "lk-6a1eae84-117c-4aeb-a773-3d507bf50002",
+    "lk-6a1eae84-117c-4aeb-a773-3d507bf50003",
+    "lk-6a1eae84-117c-4aeb-a773-3d507bf50004",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000b",
+    "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad0001",
+    "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad0002",
+    "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad0003",
+    "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad0004",
+    "lk-8e5c4d2a-b671-4af0-9c12-134aa490e107",
+    "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba02"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0a91a450-b6e8-47d1-92d3-5112195c3a08",
+      "inputSha256": "5c33c8cf553595ace7e344a03a25486a947620c53837863e6d776f3fc503a8b3",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA point 3.1 and Appendix 12; Annex II point 5.10.1; Implementing Regulation 2020/683 certificate point 48.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA point 3.1 and Appendix 12; Annex II point 5.10.1; Implementing Regulation 2020/683 certificate point 48.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Point 3.1 restricts the optional declarations to NOx, PN or both, and requires their inclusion in the RDE certificate and each vehicle certificate of conformity. Annex II point 5.10.1 governs the use of lower declared values in ISC. The definition does not itself impose a new fleet obligation.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b65c88b5df0cda91f6e03bf9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-5f0c71ff457eb4d2346831d9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-2cc73947faef92d9f29eb6a6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA point 3.1 and Appendix 12; Annex II point 5.10.1; Implementing Regulation 2020/683 certificate point 48.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 2.1.2 defines declared maximum RDE values as optional lower values. Point 3.1 restricts the optional declarations to NOx, PN or both, and requires their inclusion in the RDE certificate and each vehicle certificate of conformity. Annex II point 5.10.1 governs the use of lower declared values in ISC. The definition does not itself impose a new fleet obligation."
+    },
+    {
+      "propositionId": "lk-6a1eae84-117c-4aeb-a773-3d507bf50001",
+      "inputSha256": "2bb481e8a248f2cddf523913f79e61a5142229616e8ef6400fff3694af61fcb5",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA points 3.3.1-3.4; Regulation 2026/1791 Annex II amendment and operative dates. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA points 3.3.1-3.4; Regulation 2026/1791 Annex II amendment and operative dates. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The ordinary family must meet administrative and technical criteria in point 3.3.1 and validation in point 3.4. Point 3.3.1.4 allows a single emission type or single WLTP interpolation family without ordinary point 3.4 validation. Regulation 2026/1791 amended the wording of point 3.3; its application dates need separate binding.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f970190d49df625b4eed39b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-bfb7bd7b9db390fcfc587000",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-59ac53fac59dc328dc806d49",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA points 3.3.1-3.4; Regulation 2026/1791 Annex II amendment and operative dates. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 3.3 expressly permits grouping emission types rather than testing every emission type separately. The ordinary family must meet administrative and technical criteria in point 3.3.1 and validation in point 3.4. Point 3.3.1.4 allows a single emission type or single WLTP interpolation family without ordinary point 3.4 validation. Regulation 2026/1791 amended the wording of point 3.3; its application dates need separate binding."
+    },
+    {
+      "propositionId": "lk-6a1eae84-117c-4aeb-a773-3d507bf50002",
+      "inputSha256": "b0a423ac79f381488a580bf67d6cc50ac13e1361312e0ec19b40eac7a6e427e6",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA points 3.3.1.3-3.3.1.4 and 3.4; applicable approval family records. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA points 3.3.1.3-3.3.1.4 and 3.4; applicable approval family records. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Additional testing is contingent on whether expansion still satisfies the validation criteria. The alternative family under point 3.3.1.4 must be assessed separately; no blanket obligation to repeat every earlier test follows.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59ac53fac59dc328dc806d49",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-5d3f93e55ca218ebc993f6c3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-b703a4b47eb1701577798303",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA points 3.3.1.3-3.3.1.4 and 3.4; applicable approval family records. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 3.3.1.3 supports expansion and revalidation under points 3.3 and 3.4. Additional testing is contingent on whether expansion still satisfies the validation criteria. The alternative family under point 3.3.1.4 must be assessed separately; no blanket obligation to repeat every earlier test follows."
+    },
+    {
+      "propositionId": "lk-6a1eae84-117c-4aeb-a773-3d507bf50003",
+      "inputSha256": "90fc71f1c37e4164066b2375a103678868471205ab9e65ab99ce9ef98c90a097",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA points 3.3.1.4 and 3.4.1.1-3.4.1.3. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA points 3.3.1.4 and 3.4.1.1-3.4.1.3. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action combines two actor-specific duties. Point 3.4.1.3 permits an alternative operator with authority consent and technical service oversight under mandatory test and 50 percent conditions. Point 3.3.1.4 provides a separate single-family alternative.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or actors are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5d3f93e55ca218ebc993f6c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-b703a4b47eb1701577798303",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-a44bd7bddf9c83d7b440f6ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA points 3.3.1.4 and 3.4.1.1-3.4.1.3. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 3.4.1.1 assigns representative-vehicle provision to the manufacturer and testing to the technical service. The action combines two actor-specific duties. Point 3.4.1.3 permits an alternative operator with authority consent and technical service oversight under mandatory test and 50 percent conditions. Point 3.3.1.4 provides a separate single-family alternative."
+    },
+    {
+      "propositionId": "lk-6a1eae84-117c-4aeb-a773-3d507bf50004",
+      "inputSha256": "a2e9ff2715653e2d0734a6155e57c7787622d5a73458c2867e102dd9fce93751",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA points 3.4.1.2-3.4.1.4 and 3.4.3. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA points 3.4.1.2-3.4.1.4 and 3.4.3. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record omits the approved alternative operator route in point 3.4.1.3, the specific selection criteria and possible reuse under point 3.4.1.4. Selection, testing and documentation are distinct requirements.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or actors are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5d3f93e55ca218ebc993f6c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-b703a4b47eb1701577798303",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-a44bd7bddf9c83d7b440f6ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA points 3.4.1.2-3.4.1.4 and 3.4.3. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 3.4.1.2 assigns additional vehicle selection to the approval authority and testing to the technical service, with selection criteria recorded. The record omits the approved alternative operator route in point 3.4.1.3, the specific selection criteria and possible reuse under point 3.4.1.4. Selection, testing and documentation are distinct requirements."
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000b",
+      "inputSha256": "a81166f8e01b0b29234734b5be2422e8ec7967dd44a0e8fae50cb094e1327fc9",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA points 7.7.2.1-7.7.2.3, Annex II Appendix 5 table 1 and 2020/683 Annex VIII. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA points 7.7.2.1-7.7.2.3, Annex II Appendix 5 table 1 and 2020/683 Annex VIII. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The public data specified in point 7.7.2.2.1 include wildcard searches, PEMS family identification and declared maximum values. The technical report is governed by separate request and fee conditions under point 7.7.2.3. Website publication and authority notification are separate manufacturer duties.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or actors are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-087b5777ebbd67a9ef9eb17a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-adf506ba81d24b0a035b9945",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-297dc6cb4c43de65e2e27423",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA points 7.7.2.1-7.7.2.3, Annex II Appendix 5 table 1 and 2020/683 Annex VIII. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 7.7.2.2 supports free publicly accessible information without login and notification of the website address. The public data specified in point 7.7.2.2.1 include wildcard searches, PEMS family identification and declared maximum values. The technical report is governed by separate request and fee conditions under point 7.7.2.3. Website publication and authority notification are separate manufacturer duties."
+    },
+    {
+      "propositionId": "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad0001",
+      "inputSha256": "31b88de2c3af6b3eb8f08829753d714a5b7a572546fa2b4a6ad3d43b0ec1a26d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA points 3.3.1.4, 3.4.1.2, 3.4.2 and 3.4.3. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA points 3.3.1.4, 3.4.1.2, 3.4.2 and 3.4.3. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The selection rule applies during ordinary validation, not the alternative family under point 3.3.1.4. A single chosen vehicle can represent several characteristics. The duty should be linked to the authority selection and manufacturer validation responsibilities.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b703a4b47eb1701577798303",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-a44bd7bddf9c83d7b440f6ad",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-ba7e0e48265d3d28b05a742d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA points 3.3.1.4, 3.4.1.2, 3.4.2 and 3.4.3. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 3.4.3.4 requires at least one test vehicle for each represented driven-axle configuration. The selection rule applies during ordinary validation, not the alternative family under point 3.3.1.4. A single chosen vehicle can represent several characteristics. The duty should be linked to the authority selection and manufacturer validation responsibilities."
+    },
+    {
+      "propositionId": "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad0002",
+      "inputSha256": "ba8657d5771c4211820c6373d72fba6256a0ad20b68b348dcbffea2fc2e37212",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA points 2.6.2, 3.3.1.4 and 3.4.3.6-3.4.3.7, including table footnotes. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA points 2.6.2, 3.3.1.4 and 3.4.3.6-3.4.3.7, including table footnotes. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The table note at point 3.4.3.7 allows the authority to decide between hot and cold starts where the family contains only one emission type; the alternative under point 3.3.1.4 also permits either. The unqualified action omits these exceptions. Point 2.6.2 defines hot start by coolant temperature above 70 C, with approved oil-temperature substitution.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b703a4b47eb1701577798303",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-a44bd7bddf9c83d7b440f6ad",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-ba7e0e48265d3d28b05a742d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA points 2.6.2, 3.3.1.4 and 3.4.3.6-3.4.3.7, including table footnotes. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 3.4.3.6 generally requires at least one hot-start test per PEMS family. The table note at point 3.4.3.7 allows the authority to decide between hot and cold starts where the family contains only one emission type; the alternative under point 3.3.1.4 also permits either. The unqualified action omits these exceptions. Point 2.6.2 defines hot start by coolant temperature above 70 C, with approved oil-temperature substitution."
+    },
+    {
+      "propositionId": "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad0003",
+      "inputSha256": "2fb15956cced3a7366073746e699a618e3e8fb2d3b41a69e18e802c5a0ee0068",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA points 3.3.1.2-3.3.1.4 and 3.5.1-3.5.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA points 3.3.1.2-3.3.1.4 and 3.5.1-3.5.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The criteria include powertrain, fuels, combustion, engine configuration, displacement tolerances and emission-control design. Point 3.5.2 separately specifies the unique family identifier; the alternative family route needs separate applicability analysis.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a44bd7bddf9c83d7b440f6ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-ba7e0e48265d3d28b05a742d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-08a12801b0401fb0fc0d79a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA points 3.3.1.2-3.3.1.4 and 3.5.1-3.5.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 3.5.1 requires the manufacturer to submit a complete family description including the technical criteria of point 3.3.1.2. The criteria include powertrain, fuels, combustion, engine configuration, displacement tolerances and emission-control design. Point 3.5.2 separately specifies the unique family identifier; the alternative family route needs separate applicability analysis."
+    },
+    {
+      "propositionId": "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad0004",
+      "inputSha256": "b6d2a7a79e73a445985d91c309f55d70ae73eef3d79e45e8ac028ad63cc6958e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA points 3.5.2-3.5.4 and applicable certificate-of-conformity forms. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA points 3.5.2-3.5.4 and applicable certificate-of-conformity forms. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The inventory is keyed by emission type approval, not VIN-level fleet ownership. The source references the specific certificate sections 0.10 and 0.2. Point 3.5.4 sets a separate inventory for tested types and selection criteria. Maintaining the inventory and supplying combinations are independently testable.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or actors are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a44bd7bddf9c83d7b440f6ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-ba7e0e48265d3d28b05a742d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-08a12801b0401fb0fc0d79a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA points 3.5.2-3.5.4 and applicable certificate-of-conformity forms. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 3.5.3 supports maintenance of an inventory by the manufacturer and authority and provision of all corresponding approval/type/variant/version combinations. The inventory is keyed by emission type approval, not VIN-level fleet ownership. The source references the specific certificate sections 0.10 and 0.2. Point 3.5.4 sets a separate inventory for tested types and selection criteria. Maintaining the inventory and supplying combinations are independently testable."
+    },
+    {
+      "propositionId": "lk-8e5c4d2a-b671-4af0-9c12-134aa490e107",
+      "inputSha256": "da4f9dd292c6a2f542cbf6db0978f38d9cfcc0e8ffd9237de07699594627148a",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Article 2(32)-(32quater), Article 3(11), Annex IIIA point 3.3.1.4; parent Regulation 715/2007. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Article 2(32)-(32quater), Article 3(11), Annex IIIA point 3.3.1.4; parent Regulation 715/2007. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action refers to scope exceptions without stating the very-small-manufacturer exemption. Annex IIIA point 3.3.1.4 also establishes an alternative family that need not undergo ordinary point 3.4 validation. Distinguish very small vehicle manufacturers from small contractors.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c00f0f8b5b1752291a78121a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-bdf17718585285035a3e3f53",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-e1e9dcb427c56e27e5053c97",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Article 2(32)-(32quater), Article 3(11), Annex IIIA point 3.3.1.4; parent Regulation 715/2007. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Article 3(11) conditions type approval on validated PEMS family membership and excludes approvals granted to very small manufacturers from Annex IIIA. The action refers to scope exceptions without stating the very-small-manufacturer exemption. Annex IIIA point 3.3.1.4 also establishes an alternative family that need not undergo ordinary point 3.4 validation. Distinguish very small vehicle manufacturers from small contractors."
+    },
+    {
+      "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba02",
+      "inputSha256": "76ab2a8ecb4c7dd2dba26f405e7fe554b171ea87e220e0f9fbfd847f2bcfba1e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Regulation 715/2007 Annex I table 2, Annex IIIA points 3.1 and 7, Appendices 7, 11 and 12; applicable Euro 7 transition. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Regulation 715/2007 Annex I table 2, Annex IIIA points 3.1 and 7, Appendices 7, 11 and 12; applicable Euro 7 transition. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record combines a substantive emissions limit and certificate duty. Limits apply to the urban cycle and complete trip, and optional declared lower NOx/PN limits affect ISC and surveillance. Validity, final calculation method and approval scope are necessary; no automatic owner-level emissions duty follows.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or actors are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-277c3a2a972ad1e8480da581",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-9f970190d49df625b4eed39b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-bfb7bd7b9db390fcfc587000",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Regulation 715/2007 Annex I table 2, Annex IIIA points 3.1 and 7, Appendices 7, 11 and 12; applicable Euro 7 transition. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 3.1 supports the Euro 6 limits in valid RDE tests and the manufacturer's compliance certificate. The record combines a substantive emissions limit and certificate duty. Limits apply to the urban cycle and complete trip, and optional declared lower NOx/PN limits affect ISC and surveillance. Validity, final calculation method and approval scope are necessary; no automatic owner-level emissions duty follows."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 41d6192caf668b87d2aef58d8a2210aed1e79879",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 41d6192caf668b87d2aef58d8a2210aed1e79879",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.6
+    }
+  ],
+  "notes": "Independent LR7 classification of PEMS family requirements, including alternative validation and manufacturer exemptions. No remediation or retrieval promotion."
+}

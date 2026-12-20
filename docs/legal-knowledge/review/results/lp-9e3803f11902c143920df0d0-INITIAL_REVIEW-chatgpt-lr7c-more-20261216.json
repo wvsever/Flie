@@ -1,0 +1,679 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9e3803f11902c143920df0d0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-more-20261216"
+  },
+  "baseCommit": "bc9ae3a881eb8531fa4f82c1549f57612bca6d51",
+  "startedAt": "2026-12-16T06:17:44Z",
+  "completedAt": "2026-12-16T06:19:00Z",
+  "assigned": [
+    "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+    "lk-808a60a3-1118-45db-b903-5757fb793623",
+    "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+    "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+    "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+    "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+    "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+    "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce",
+    "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+    "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+      "inputSha256": "f5d91e9ecfb8f9530d58100f73ad59ef9937666b32f25f887222a716c4bb9828",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Consolidated-law and inserting-act records describe the same RSZ controller-side rule. The latter preserves express commencement evidence; consider canonical merge while retaining both provenance chains.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 204 gives a latest commencement date, not the actual date. Earlier commencement or a later amendment must be verified before classifying current force.",
+          "resolution": "OPEN",
+          "missingSource": "Act 15 May 2024 chapter 12 commencement decree/amendment."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Data categories and retention limit are different aspects; canonicalisation should preserve both without generating duplicate duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Actual commencement decree or postponing amendment for chapter 12 of Act 15 May 2024; web search yielded no official confirmation, not evidence of absence.",
+        "Complete operational and data-protection scope and later amendment chain."
+      ],
+      "dependencyDigests": {
+        "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394"
+      },
+      "notes": "Non-blind targeted reassessment of the exact claimed digest. Previous material findings and original rejection are preserved; no prior finding is claimed resolved, no source blocker cleared, and no active retrieval or current-validity promotion asserted. Compared both archived formulations and Article 204. Textual overlap established; current force remains unknown and the controller is RSZ, not Flie."
+    },
+    {
+      "propositionId": "lk-808a60a3-1118-45db-b903-5757fb793623",
+      "inputSha256": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The report cannot establish binding current withholding law; social and fiscal regimes have separate statutory predicates.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Abandonment of chain liability describes the 2007 scheme only. Prior review identified later stepped social and fiscal chain liability; do not make an unrestricted current claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "missingSource": "Article 30bis §3/2 and Recovery Code Article 54 §8 with full amendment chain."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Withholding, social joint liability and fiscal joint liability are distinct consequences with different predicates and caps.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical operative CIR92 Articles 402-403, Recovery Code Articles 53-55, complete social/fiscal scope and later amendments.",
+        "Exact present chain-liability and withholding context; previously identified successor statutes require fresh direct archive verification."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind targeted reassessment of the exact claimed digest. Previous material findings and original rejection are preserved; no prior finding is claimed resolved, no source blocker cleared, and no active retrieval or current-validity promotion asserted. The cited report supports its historical description, but not a current universal exemption from chain liability or one combined liability rule."
+    },
+    {
+      "propositionId": "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+      "inputSha256": "03a4c5a976f4e5e25c8705cef0506b45ae854061ca2ac9f568bdac875f11a7da",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The 2007 Article 1 was repealed in 2012; 2013 security-sector wording is a distinct insertion, not evidence the original definition remained operative until 2013.",
+          "resolution": "OPEN",
+          "missingSource": "RD 3 August 2012 NUMAC 2012003237 and 2013 amendment."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The original cross-reference is visible, but legal activity boundaries cannot be established without the contemporaneous VAT decree and statutory definitions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf73224791fa23401e836c4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "RD 3 August 2012 NUMAC 2012003237, official public repeal previously verified but exact archive binding absent.",
+        "Contemporaneous Article 20 §2 VAT decree and full statutory scope; later distinct security-sector insertion."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind targeted reassessment of the exact claimed digest. Previous material findings and original rejection are preserved; no prior finding is claimed resolved, no source blocker cleared, and no active retrieval or current-validity promotion asserted. Original cross-reference is textually supported; version identity and legal scope require historical instruments, so retain restriction."
+    },
+    {
+      "propositionId": "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+      "inputSha256": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 5 enumerates differentiated applicant classes and inadmissibility; the broad summary omits the effect and several documentary predicates.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Database availability is insufficient: the enterprise counter must confirm existing data. The separate substitute-document route must be read in Article 5 §2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Applicant-specific documentary duties, database exception, missing-piece requests and substitute evidence must be separately scoped.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Original contractor-registration Article 5 was repealed; historical context only.",
+          "resolution": "OPEN",
+          "missingSource": "RD 3 August 2012 NUMAC 2012003237."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af73a8d18ab29068a106cf27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c13974912b7010baa8df60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dbd796f4e58768db2d5db8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b04df1aafecf56af98f92134",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eac12a61656e65e57edb4c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic RD 3 August 2012 NUMAC 2012003237, current archive binding not established.",
+        "Historical Article 2 applicant eligibility, all documentary requirements and precise §2 equivalent/solemn declaration scope."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind targeted reassessment of the exact claimed digest. Previous material findings and original rejection are preserved; no prior finding is claimed resolved, no source blocker cleared, and no active retrieval or current-validity promotion asserted. The archived whole article establishes category-specific duties, non-receivability and counter confirmation; full historic context is incomplete."
+    },
+    {
+      "propositionId": "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+      "inputSha256": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The report's 'complete application' wording is not the binding starting point of Article 12, which uses submission via the platform; Article 33 provides receipt-based transition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Radiation is not pursued if actual regularisation occurs within the period, not merely when the period expires.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Planned 1 January 2009 platform readiness is not proof of actual activation; Articles 32-33 use the activation quarter.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The old registration procedure was repealed; no live workflow can be derived.",
+          "resolution": "OPEN",
+          "missingSource": "RD 3 August 2012 NUMAC 2012003237."
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Registration decision, extension, radiation, hearing and publication/platform transition need separately scoped claims.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e43ff4a625d220bc8c8acab7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49959e7566ca8f49d9bbd226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85bfd24048374c8d682b2f56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2012 repealing instrument NUMAC 2012003237, public text previously verified but archive binding absent.",
+        "Actual central platform activation record; complete operative radiation procedure, hearing and historical versions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind targeted reassessment of the exact claimed digest. Previous material findings and original rejection are preserved; no prior finding is claimed resolved, no source blocker cleared, and no active retrieval or current-validity promotion asserted. Actual regularisation predicate and distinct decision clocks are visible in archived texts; exact commencement and repeal bindings remain incomplete."
+    },
+    {
+      "propositionId": "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+      "inputSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article 32 requires direct filing by contractors; Article 33 sets commission's decision clock. Separate actors and effects.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Transition expires at end of actual activation quarter. A calendar date cannot be inferred without activation evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Transitional articles cannot sustain a current registration workflow once underlying Articles 3 and 12 are repealed.",
+          "resolution": "OPEN",
+          "missingSource": "RD 3 August 2012 NUMAC 2012003237."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Actual central platform activation and applicable historical Article 3 prerequisites.",
+        "Authentic RD 3 August 2012 NUMAC 2012003237; archive binding of underlying registration repeal not established."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind targeted reassessment of the exact claimed digest. Previous material findings and original rejection are preserved; no prior finding is claimed resolved, no source blocker cleared, and no active retrieval or current-validity promotion asserted. Archived transition provisions explicitly tie filing and receipt-based clock to the activation quarter, not an assumed date."
+    },
+    {
+      "propositionId": "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+      "inputSha256": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 33 changes the initial clock to receipt during the direct-filing transition; it must not be lost in a platform-filing-only rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Decision deadline/extension and failure to comply with Article 10 §2 requests as a rejection ground are distinct legal effects.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Original Article 12 was repealed from September 2012; cannot supply a current deadline.",
+          "resolution": "OPEN",
+          "missingSource": "RD 3 August 2012 NUMAC 2012003237."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Actual central platform activation date and applicable historical Articles 2 and 10 §2.",
+        "Authentic RD 3 August 2012 NUMAC 2012003237; exact archive binding not established."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind targeted reassessment of the exact claimed digest. Previous material findings and original rejection are preserved; no prior finding is claimed resolved, no source blocker cleared, and no active retrieval or current-validity promotion asserted. Archived text establishes the reasoned registered-letter extension and separate refusal ground, but transition and historic eligibility remain incomplete."
+    },
+    {
+      "propositionId": "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce",
+      "inputSha256": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Report to the King explains rather than enacts the debtor tests; the binding provisions must control.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The report uses 'from EUR 70'; operative historical Article 26 §2 uses a maximum of EUR 70, so equality cannot be treated as debt exceeding that test.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The PC124 advance criterion is a derogation from the preceding debt ceiling, not an unconditional cumulative criterion. The archived explanatory wording expressly says so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Separate general RSZ debt test, construction-specific advances and fund debt criterion; preserve their conjunction and derogation logic.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e8"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The older operative Article 26 was repealed in 2019; no current validity may be inferred from the 2007 report.",
+          "resolution": "OPEN",
+          "missingSource": "Authentic 2018 Act NUMAC 2018206244 and complete successor chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2018 Act NUMAC 2018206244, articles 47-48: official public text previously read, current archive binding not found in registry.",
+        "Historical Article 34bis and complete Article 30bis debtor-test scope, fiscal and social amendment chains."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind targeted reassessment of the exact claimed digest. Previous material findings and original rejection are preserved; no prior finding is claimed resolved, no source blocker cleared, and no active retrieval or current-validity promotion asserted. Archived report supports general criteria but expressly states a derogation; the EUR 70 boundary needs the operative article. Prior official-source check confirms distinction, not a current validity attestation."
+    },
+    {
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "inputSha256": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "Article 204 provides the latest possible commencement as enacted, not the actual effective date as of review. Earlier or amended date remains unresolved.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "missingSource": "Chapter 12 commencement decree or subsequent amendment."
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The consolidated §7/1 record lk-5ecbc2c1-e122-4669-ac15-610ec208a24b materially overlaps. Preserve both provenance chains; this richer record is a proposed canonical candidate, not an accomplished merge.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Processing data categories and retaining them under the three alternative endpoints need distinct logical treatment without duplicating the statute.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Actual commencement decree or postponing amendment for chapter 12; official search did not establish commencement.",
+        "Full current data processing and operational scope; corpus-wide canonicalisation."
+      ],
+      "dependencyDigests": {
+        "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b": "f5d91e9ecfb8f9530d58100f73ad59ef9937666b32f25f887222a716c4bb9828"
+      },
+      "notes": "Non-blind targeted reassessment of the exact claimed digest. Previous material findings and original rejection are preserved; no prior finding is claimed resolved, no source blocker cleared, and no active retrieval or current-validity promotion asserted. Inserting Act and consolidation agree on text; the commencement provision alone does not establish current legal force. RSZ, not Flie, is the controller."
+    },
+    {
+      "propositionId": "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb",
+      "inputSha256": "bd73be210bcb0330c4714c56263673308c32e4da45528d3dd47f4ebcc012151e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The report's general EUR 25,000 invoice threshold conflicts with operative Article 31: the exemption required no subcontractor and a total excluding VAT strictly below EUR 25,000.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "A contractor using a subcontractor was outside that exemption even below the amount; the private-principal exception must not remove contractor obligations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The source is explanatory; operative Articles 30-31 and 38-39 must define the obligation and historical applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The 2014 amendment replaced the EUR 25,000 figure with distinct exemptions by subcontractor count; historical threshold must not be used now.",
+          "resolution": "OPEN",
+          "missingSource": "RD 21 December 2013 NUMAC 2013207188; current amendment chain."
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Main contractor declaration and subcontractor notice are distinct actors and consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-599b4848b7d9479eb122ba17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Contemporaneous Article 30bis §7 and full transition and exceptions.",
+        "2013 RD NUMAC 2013207188, official public text previously read; exact acquisition and current-law successor chain not established."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind targeted reassessment of the exact claimed digest. Previous material findings and original rejection are preserved; no prior finding is claimed resolved, no source blocker cleared, and no active retrieval or current-validity promotion asserted. The original archived Article 31 text directly disproves the unrestricted threshold; the report also identifies separate subcontractor notification."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9bf7a4ff68c7bae3ea82310d7dc4d9e53277f90b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9bf7a4ff68c7bae3ea82310d7dc4d9e53277f90b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.8
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    }
+  ],
+  "notes": "Targeted non-blind review: prior conclusions and PR #496 source checkpoint were read. Bundle checks are copied unchanged from the verified earlier execution; the current package and claim bind identical member digests. Source registry consulted at package base. No PASS or attestation, no claim of temporal coverage, no source acquisition, no proposition changes. Earlier findings remain immutable and unresolved unless independently remediated."
+}

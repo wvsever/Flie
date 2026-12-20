@@ -9,4 +9,10 @@ export const PLAN_ROUTES: Routes = [
     path: 'catch-up-rest',
     loadComponent: () => import('./catch-up-rest').then((m) => m.CatchUpRestPage),
   },
+  // Notice days, limits and the monthly message for economic unemployment in PC 124 (BC42 Part A,
+  // ADR 0064): worked out in the browser, nothing stored.
+  {
+    path: 'economic-unemployment',
+    loadComponent: () => import('./economic-unemployment').then((m) => m.EconomicUnemploymentPage),
+  },
 ];

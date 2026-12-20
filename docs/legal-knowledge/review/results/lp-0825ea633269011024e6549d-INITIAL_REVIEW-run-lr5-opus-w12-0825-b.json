@@ -1,0 +1,575 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0825ea633269011024e6549d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-0825-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "74f2c97199df39a378eddf0b3d4971076a8b95ce",
+  "startedAt": "2026-12-16T07:03:36Z",
+  "completedAt": "2026-12-16T07:04:40Z",
+  "assigned": [
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000f",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0010",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0016",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a72000c",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a72000d",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a72000e",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a72000f",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a720010"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000f",
+      "inputSha256": "2901eb32c5d9d1541d330f244c1323fc17ff16fa89416900e7cae0721e18cf14",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 chapter 3 (parkings, inserted by the royal decree of 20 May 2022, in force 1 July 2022) applies under its point 3.2 only to the parkings of point 5.2.4 of annexes 2/1, 3/1 and 4/1, whose content is archived only as an image and is unknown; under art. 1 the annexes apply only to new buildings and to the extension part of existing buildings, and which annex version applies depends on the date of the building permit application under transitional rules of the 2022 amending decree, which is not archived. The record states the duty for parking floors without any of these scope limits; the generic limitation 'confirm applicable annex' does not bound it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition that the rule applies only to parkings within annex 7 point 3.2 (parkings of point 5.2.4 of annexes 2/1, 3/1, 4/1, content unknown because archived as image), to new buildings or extension parts (art. 1), and that the applicable annex version depends on the permit application date under unarchived transitional rules (state as unknown).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The point 3.3.1 limit is stated in text: total area 250 m2, raised to 625 m2 for parkings without car lift where no point is more than 45 m from the fire-brigade entrance. The exception names the threshold only by reference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "State the 250 m2 / 625 m2 limits and the 625 m2 conditions, citing the 3.3.1 text.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'Parking floors' is an object, not a duty bearer; the text is impersonal (the floors are equipped).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the actor as the designer/builder of a parking within scope, or state that the text names no duty bearer.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5058ee12799d18401111187b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d971c4afcfeeff80f5b67e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 20 May 2022 amending the royal decree of 7 July 1994 (transitional and application-date rules for the 2022 annex changes; not archived)",
+        "Royal decree of 7 December 2016 amending the royal decree of 7 July 1994 (transitional rules for the 2017 annex changes; not archived)",
+        "Annexes 1, 2/1, 3/1 and 4/1 of the royal decree of 7 July 1994 (archived only as images; content unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "2901eb32c5d9d1541d330f244c1323fc17ff16fa89416900e7cae0721e18cf14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-safety design and execution rules for new buildings bind the builders and installers of a Belgian construction company when the building falls within the annex scope.",
+        "blind": true
+      },
+      "notes": "Wording and both exceptions of annex 7 point 3.3.2 match the consolidated text; scope of chapter 3 (point 3.2, art. 1, version by permit date) is missing."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0010",
+      "inputSha256": "2303a39c4ce8ecd5fed819a5bea8b118e4b727f919c83cfeb80da6c3e094708f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Annex 7 point 3.3.4.2 grants derogations from NBN EN 12845 and NFPA 13 (risk class OH1, or LH with at least 4 mm/min, water supply for 30 minutes) for 'Sprinkler' subcompartments of at most 1250 m2 that are above ground or at most 7 m deep, in parkings of at most 10 000 m2. The record says the chosen standard must be applied in full with no exception, which is wrong for those cases.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the point 3.3.4.2 derogations as an exception (or a linked EXCEPTION_TO record) with its cumulative conditions; also mention the 3.3.4.1.1 power-source derogation is against annex point 6.5.3, not the standard.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 chapter 3 (parkings, inserted by the royal decree of 20 May 2022, in force 1 July 2022) applies under its point 3.2 only to the parkings of point 5.2.4 of annexes 2/1, 3/1 and 4/1, whose content is archived only as an image and is unknown; under art. 1 the annexes apply only to new buildings and to the extension part of existing buildings, and which annex version applies depends on the date of the building permit application under transitional rules of the 2022 amending decree, which is not archived. The record states the duty for parking floors without any of these scope limits; the generic limitation 'confirm applicable annex' does not bound it. The rule also applies only to parking floors equipped with a sprinkler installation (point 3.3.4).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition that the rule applies only to parkings within annex 7 point 3.2 (parkings of point 5.2.4 of annexes 2/1, 3/1, 4/1, content unknown because archived as image), to new buildings or extension parts (art. 1), and that the applicable annex version depends on the permit application date under unarchived transitional rules (state as unknown). Add the trigger: parking floors equipped with a sprinkler installation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89445d89c39bc4ad17761097",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8d893a58b89e6a4f1454dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f82148e90e52876bb7df46f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 20 May 2022 amending the royal decree of 7 July 1994 (transitional and application-date rules for the 2022 annex changes; not archived)",
+        "Royal decree of 7 December 2016 amending the royal decree of 7 July 1994 (transitional rules for the 2017 annex changes; not archived)",
+        "Annexes 1, 2/1, 3/1 and 4/1 of the royal decree of 7 July 1994 (archived only as images; content unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "2303a39c4ce8ecd5fed819a5bea8b118e4b727f919c83cfeb80da6c3e094708f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-safety design and execution rules for new buildings bind the builders and installers of a Belgian construction company when the building falls within the annex scope.",
+        "blind": true
+      },
+      "notes": "Quote matches annex 7 point 3.3.4.1; type-2 derogations and chapter scope missing."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015",
+      "inputSha256": "e43153c70c34211ccbf0abea9e0e7830a0a62f6b4df1cfdce0428ad8be563e11",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 applies only to the buildings in its point 1.2.1 (new industrial buildings and extensions that become industrial buildings, plus certain non-industrial rooms under cumulative conditions, for which the building application is filed from 15 August 2009) and excludes those in point 1.2.2 (e.g. single-storey industrial buildings of at most 100 m2, installations outside buildings); art. 1 excludes existing buildings and limits extensions to the extended part. Points 1.2 to 8.3 were replaced by the royal decree of 7 December 2016 (in force 1 April 2017), whose transitional rules are not archived, so the version applying to a given permit date is unknown. The record states the duty for any 'industrial building' without this scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add conditions: building within annex 6 point 1.2.1 (application for construction filed from 15 August 2009; new industrial building or extension that becomes one) and not excluded by point 1.2.2; new buildings or extension part only (art. 1); state that the version applicable to applications between 15 August 2009 and 1 April 2017 is unknown because the 2016 amending decree's transitional rules are not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Point 8.1.1 second paragraph fixes the number and location of the staging positions in agreement with the competent fire service, with reachability rules for buildings with ground area of at least 2 500 m2 and 5 000 m2 (amended 1 July 2022).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note in a limitation or linked record that number and location are set in agreement with the fire service under the 8.1.1 criteria.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 7 December 2016 amending the royal decree of 7 July 1994 (transitional rules for the 2017 annex changes; not archived)",
+        "Annexes 1, 2/1, 3/1 and 4/1 of the royal decree of 7 July 1994 (archived only as images; content unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "e43153c70c34211ccbf0abea9e0e7830a0a62f6b4df1cfdce0428ad8be563e11",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Industrial buildings built by Belgian construction companies fall under annex 6 when within points 1.2.1-1.2.2.",
+        "blind": true
+      },
+      "notes": "Annex 6 point 8.1.1 first sentence matches; annex 6 scope missing."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0016",
+      "inputSha256": "d2945e487b34bd20e752e954d68afbb7231f251e0813b0f3c012f631f3ad7f36",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 applies only to the buildings in its point 1.2.1 (new industrial buildings and extensions that become industrial buildings, plus certain non-industrial rooms under cumulative conditions, for which the building application is filed from 15 August 2009) and excludes those in point 1.2.2 (e.g. single-storey industrial buildings of at most 100 m2, installations outside buildings); art. 1 excludes existing buildings and limits extensions to the extended part. Points 1.2 to 8.3 were replaced by the royal decree of 7 December 2016 (in force 1 April 2017), whose transitional rules are not archived, so the version applying to a given permit date is unknown. The record states the duty for any 'industrial building' without this scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: building within annex 6 point 1.2.1 (application for construction filed from 15 August 2009; new industrial building or extension that becomes one) and not excluded by point 1.2.2; new buildings or extension part only (art. 1); state that the version applicable to applications between 15 August 2009 and 1 April 2017 is unknown because the 2016 amending decree's transitional rules are not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 7 December 2016 amending the royal decree of 7 July 1994 (transitional rules for the 2017 annex changes; not archived)",
+        "Annexes 1, 2/1, 3/1 and 4/1 of the royal decree of 7 July 1994 (archived only as images; content unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "d2945e487b34bd20e752e954d68afbb7231f251e0813b0f3c012f631f3ad7f36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Industrial buildings built by Belgian construction companies fall under annex 6 when within points 1.2.1-1.2.2.",
+        "blind": true
+      },
+      "notes": "Annex 6 point 7.4 second paragraph matches; annex 6 scope missing."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017",
+      "inputSha256": "7d59e0126d715da90bb97d6c89e51bd0495883356486758ad9e4eb4af593e840",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 applies only to the buildings in its point 1.2.1 (new industrial buildings and extensions that become industrial buildings, plus certain non-industrial rooms under cumulative conditions, for which the building application is filed from 15 August 2009) and excludes those in point 1.2.2 (e.g. single-storey industrial buildings of at most 100 m2, installations outside buildings); art. 1 excludes existing buildings and limits extensions to the extended part. Points 1.2 to 8.3 were replaced by the royal decree of 7 December 2016 (in force 1 April 2017), whose transitional rules are not archived, so the version applying to a given permit date is unknown. The record states the duty for any 'industrial building' without this scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: building within annex 6 point 1.2.1 (application for construction filed from 15 August 2009; new industrial building or extension that becomes one) and not excluded by point 1.2.2; new buildings or extension part only (art. 1); state that the version applicable to applications between 15 August 2009 and 1 April 2017 is unknown because the 2016 amending decree's transitional rules are not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 7 December 2016 amending the royal decree of 7 July 1994 (transitional rules for the 2017 annex changes; not archived)",
+        "Annexes 1, 2/1, 3/1 and 4/1 of the royal decree of 7 July 1994 (archived only as images; content unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "7d59e0126d715da90bb97d6c89e51bd0495883356486758ad9e4eb4af593e840",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Industrial buildings built by Belgian construction companies fall under annex 6 when within points 1.2.1-1.2.2.",
+        "blind": true
+      },
+      "notes": "Annex 6 point 7.3 matches; annex 6 scope missing."
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a72000c",
+      "inputSha256": "69f2e7591aa2ffde48ff2f1fe4c600ce4a8f23d996e1bd6179b82bbc1ccb1df9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62aa2936153cb8356f7e31fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f49a186cba281fb4ab744057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bcdfe4335daa3fa621ccd6e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1, 2/1, 3/1 and 4/1 of the royal decree of 7 July 1994 (archived only as images; content unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "69f2e7591aa2ffde48ff2f1fe4c600ce4a8f23d996e1bd6179b82bbc1ccb1df9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Expired transitional rule with a retention clause relevant to works on buildings holding legacy products.",
+        "blind": true
+      },
+      "notes": "Art. 6/2 read in force (2012 insertion, 2016 date clarification); no later amendment; claim limited to historical retention."
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a72000d",
+      "inputSha256": "c680c180c458df98ad695d710a4d776bb67969c4ce4fb54628e8dad5e602221e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3bcdfe4335daa3fa621ccd6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62aa2936153cb8356f7e31fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac02bf3036952215529bdeb0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1, 2/1, 3/1 and 4/1 of the royal decree of 7 July 1994 (archived only as images; content unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "c680c180c458df98ad695d710a4d776bb67969c4ce4fb54628e8dad5e602221e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Expired transitional rule with a retention clause relevant to roof works on buildings with legacy roof finishes.",
+        "blind": true
+      },
+      "notes": "Art. 6/3 matches the consolidated text; no later amendment."
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a72000e",
+      "inputSha256": "c4a6d1ec88d0e39c52fd16e5e8678a492096220d9130a9c51700891e975036a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex 5/1 point 1 limits the annex to buildings of annexes 2/1, 3/1 and 4/1; rooms with increased fire risk use Table I, and point 5 exempts up to 10 % of each visible surface.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention annex 5/1 point 1 scope, the Table I rooms and the point 5 small-surface allowance in a limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50a340a5aef43ad3a94c07a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3998bfda8b1fc6a75578d037",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 20 May 2022 amending the royal decree of 7 July 1994 (transitional and application-date rules for the 2022 annex changes; not archived)",
+        "Annexes 1, 2/1, 3/1 and 4/1 of the royal decree of 7 July 1994 (archived only as images; content unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "c4a6d1ec88d0e39c52fd16e5e8678a492096220d9130a9c51700891e975036a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Lining products chosen by finishing contractors must meet the Table II classes for buildings within annex 5/1.",
+        "blind": true
+      },
+      "notes": "Reference record; pointer to Table II is accurate."
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a72000f",
+      "inputSha256": "9196ba07539d9c44ce6bced3012e2be807cb518ef999ed285eea9513355ba00d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The values belong to annex 5/1 point 6.1.2.2.2, type solution 2 for a facade without a continuous air cavity of a medium-high building. Type solutions are optional means ('maken het mogelijk om aan deze vereiste te voldoen') that allow essential facade components of class E; other routes exist (Table V classes, other type solutions, the large-scale test of point 6.2 which disapplies 6.1). The record states 'Use stone wool strips ...' as a threshold duty and does not name the point, the building category or the facade type; points 6.1.2.1 and 6.1.3 set different strip characteristics (no 30 cm overhang).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Reframe as the minimum characteristics of a stone wool strip used as fire barrier in type solution 2 (point 6.1.2.2.2, medium-high buildings, facade without continuous air cavity) where essential components of class E are relied on; state that the type solution is optional and that point 6.2 offers an alternative.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86271f54fa3c25359dce8730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b7525834def6a781f70a824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 20 May 2022 amending the royal decree of 7 July 1994 (transitional and application-date rules for the 2022 annex changes; not archived)",
+        "Annexes 1, 2/1, 3/1 and 4/1 of the royal decree of 7 July 1994 (archived only as images; content unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "9196ba07539d9c44ce6bced3012e2be807cb518ef999ed285eea9513355ba00d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Facade contractors applying the type solution in medium-high buildings within annex 5/1 must use the stated strip characteristics.",
+        "blind": true
+      },
+      "notes": "Values match the text; framing as duty without its type-solution scope is the defect."
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a720010",
+      "inputSha256": "7024470aaaf2ca0ae41182b9e0836b93939bf2114224897a4c0eea237c08de9a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "A scope record for annex 6 must include the exclusions of point 1.2.2 (single-storey industrial buildings of at most 100 m2; industrial installations and activities not in buildings; non-industrial parts above 100 m2 per compartment except point 1.2.1(3) rooms; rooms of point 0.2.1(3) of annexes 2 to 4/1) and art. 1 (existing buildings excluded; extensions only for the extended part). Without them the record overstates scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add the 1.2.2 exclusions as exceptions and the art. 1 limits as conditions; cite p-fcc659e703cd72986f0939b7 and art. 1.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Point 1.2 was replaced by the royal decree of 7 December 2016 (in force 1 April 2017; the 'totale' wording amended in 2022); its transitional rules are not archived, so the scope text applicable to applications filed between 15 August 2009 and 1 April 2017 is unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that earlier versions of point 1.2 may apply to earlier applications and are not archived.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 7 December 2016 amending the royal decree of 7 July 1994 (transitional rules for the 2017 annex changes; not archived)",
+        "Annexes 1, 2/1, 3/1 and 4/1 of the royal decree of 7 July 1994 (archived only as images; content unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "7024470aaaf2ca0ae41182b9e0836b93939bf2114224897a4c0eea237c08de9a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines whether annex 6 applies to industrial buildings a Belgian construction company designs or builds.",
+        "blind": true
+      },
+      "notes": "Inclusion text and date match; exclusions missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

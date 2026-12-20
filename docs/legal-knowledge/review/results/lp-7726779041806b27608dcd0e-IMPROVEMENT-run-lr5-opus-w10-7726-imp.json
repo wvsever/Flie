@@ -1,0 +1,563 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7726779041806b27608dcd0e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-7726-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ae74eaf348e2f29f3ffa4682175cd15d2265f640",
+  "startedAt": "2026-12-16T03:16:46Z",
+  "completedAt": "2026-12-16T03:26:11Z",
+  "assigned": [
+    "lk-0b30386d-b797-4cc3-8e74-a25d1d89b371",
+    "lk-119db3de-69cc-4a9b-b31d-d1634e4a77ab",
+    "lk-3cdebe15-ee10-495a-9a62-18f18cd34e55",
+    "lk-65bdd30f-c9a8-4c07-acb9-ec74aada35e4"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned records or successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w10/stage-imp/run-lr5-opus-w10-7726-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "items": [
+    {
+      "propositionId": "lk-0b30386d-b797-4cc3-8e74-a25d1d89b371",
+      "inputSha256": "c9cfabf239783a5a604d9456b81f1f5eb4b8f7ce5d96448b3297fbb464991314",
+      "outputSha256": "4fe4013ae795336b8d6e4a38190dbcbf3349087f18448abff2b714f8891b4ba8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines three independently amendable rules of art. 44: (1) § 1 first paragraph, who signs (persons authorised to bind the tenderer, each participant of a grouping); (2) § 1 second and third paragraphs, joint and several liability of grouping participants with the architect exception; (3) § 2, a mandatary names its principals and attaches proof of authority. They have different actors, triggers and consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Split into: signature by authorised persons (incl. each grouping participant); joint and several liability of grouping participants with the architect exception (the 'does apply between architects' point labelled as the Report's explanation); mandate proof under § 2 with its exceptions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 44 § 1 first paragraph (who signs), § 1 second and third paragraphs (joint and several liability, architect exception) and § 2 (mandatary) are separate rules. Split into lk-2da367f0-4209-49c0-9a4f-238434007620, lk-80b2e4ea-6135-40b0-b164-7d2789df0f87 and lk-9b3ab7e5-f84a-45db-bbc4-5bd031a6e0bc; the 'grouping of architects' point is labelled as the Report's explanation (p-ad56b8956771b88bc9589b23) in lk-80b2e4ea-6135-40b0-b164-7d2789df0f87.",
+          "resolutionEvidence": ["p-f83a5ffc4f008b41a1c90a60", "p-ad56b8956771b88bc9589b23"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The mandate-proof claim omits art. 44 § 2 last paragraph: a submission report signed electronically on behalf of a legal person with a certificate in that legal person's name, acting only in its own name and for its own account, needs no additional mandate; it also omits the deposited mandate for later contracts (§ 2 third paragraph) and the reference to the Official Gazette annex instead of attaching the deed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "In the mandate record, add the § 2 exception for a certificate in the legal person's name and the options of referring to the Gazette annex or a deposited mandate.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 44 § 2: the deposited power of attorney (valid only for that authority's contracts, referred to in each tender) and the no-additional-mandate rule for a legal-person certificate are exceptions in lk-9b3ab7e5-f84a-45db-bbc4-5bd031a6e0bc. The Gazette-annex reference is stated as the text puts it ('in voorkomend geval verwijst hij'), with a note that the article does not say in terms that it replaces attaching the deed, so no new reading is introduced.",
+          "resolutionEvidence": ["p-f83a5ffc4f008b41a1c90a60"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] Art. 42 § 3: in the negotiated procedure without prior publication the contracting authority decides whether a signature is required; art. 43 § 3 excludes electronic auctions. Not reflected.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention arts. 42 § 3 and 43 § 3 in the signature record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 42 § 3 (in the negotiated procedure without prior publication the authority specifies whether a signature is required) and art. 43 § 3 (art. 43 not applicable to electronic auctions); both are exceptions in lk-2da367f0-4209-49c0-9a4f-238434007620, and art. 42 § 3 also in lk-9b3ab7e5-f84a-45db-bbc4-5bd031a6e0bc.",
+          "resolutionEvidence": ["p-a45b6c5197432dda2f1bfa26", "p-7e1eff995420e17f4edc2de4"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins two independently amendable rules with different triggers: art. 44 § 1 (signature by each grouping participant and joint and several liability, with the architect exception) and art. 44 § 2 (a signing mandatary names its principals and attaches proof of authority). The § 2 rule is in the title but not in the action, conditions or exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Keep this record for art. 44 § 1 (signature by each participant, joint and several liability, architect exception); create a successor record for art. 44 § 2 with its own exceptions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed, with § 1 further divided into the signature rule (lk-2da367f0-4209-49c0-9a4f-238434007620) and joint and several liability (lk-80b2e4ea-6135-40b0-b164-7d2789df0f87) because reviewer a showed they have different consequences; art. 44 § 2 is lk-9b3ab7e5-f84a-45db-bbc4-5bd031a6e0bc.",
+          "resolutionEvidence": ["p-f83a5ffc4f008b41a1c90a60"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The title states without qualification that a mandatary must attach proof of its authority, but art. 44 § 2 (consolidated text) also lets the mandatary refer to the Official Gazette annex publishing the deed, lets a principal deposit a standing mandate with the contracting authority for later contracts (referred to in each tender), and says that a submission report signed with a certificate in the name of a legal person that commits only in its own name needs no additional mandate. These exceptions change the claim and are missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "In the art. 44 § 2 successor, add the Gazette-reference option, the deposited mandate and the no-additional-mandate rule for a legal-person certificate; remove the mandate clause from this record's title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved in lk-9b3ab7e5-f84a-45db-bbc4-5bd031a6e0bc: deposited power of attorney and legal-person certificate rule as exceptions; the Gazette reference as a condition worded as in the text. The original's title keeps its history; the successors carry the current rule.",
+          "resolutionEvidence": ["p-f83a5ffc4f008b41a1c90a60"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 4 § 3 of the consolidated decree ('alleen de artikelen 6, 7 en 124') and art. 92 of the Act (estimated value below EUR 30,000); each successor (lk-2da367f0-4209-49c0-9a4f-238434007620, lk-80b2e4ea-6135-40b0-b164-7d2789df0f87, lk-9b3ab7e5-f84a-45db-bbc4-5bd031a6e0bc) now has the low-value exclusion as an exception and a scope limitation naming art. 4 §§ 1-4.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f83a5ffc4f008b41a1c90a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad56b8956771b88bc9589b23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a45b6c5197432dda2f1bfa26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e1eff995420e17f4edc2de4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c8d46c306845ce52ce9bbdf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 17 June 2016, art. 164 § 1 (information to be kept) and arts. 42 and 43 cross-referenced by the decree: not read",
+        "Act of 20 February 1939 on the architect's title and profession: archived but not read (only the Report's reference to it)",
+        "Royal decree of 15 April 2018 amending the decree (art. 29 last paragraph): not archived; its transitional rules unknown",
+        "Dutch text of annex 11 (bank declaration model): not in the archived consolidation"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-2da367f0-4209-49c0-9a4f-238434007620, lk-80b2e4ea-6135-40b0-b164-7d2789df0f87, lk-9b3ab7e5-f84a-45db-bbc4-5bd031a6e0bc; lifecycle SPLIT, original text kept with a dated limitation; formal review set to null.",
+      "successorIds": [
+        "lk-2da367f0-4209-49c0-9a4f-238434007620",
+        "lk-80b2e4ea-6135-40b0-b164-7d2789df0f87",
+        "lk-9b3ab7e5-f84a-45db-bbc4-5bd031a6e0bc"
+      ]
+    },
+    {
+      "propositionId": "lk-119db3de-69cc-4a9b-b31d-d1634e4a77ab",
+      "inputSha256": "9ed506e76d06408a724114257e97a70f464d48b374f350ceebae4513b07a0bdf",
+      "outputSha256": "b8bef300aa5b546bc2daba19c22305c7aab7544a07468a9329cd54297ac85d63",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 67 §§ 2-5 contains independently amendable rules with different consequences: § 2 condition for using the assets/liabilities ratio; § 3 cap of the minimum annual turnover at twice the estimated value with the justified-exception and reasons duty; § 4 appropriate level of professional-risk insurance and mandatory annex 11 model for a bank declaration; § 5 per-lot application. The record is kind 'threshold' but bundles all of them, and the turnover cap is also claimed by lk-65bdd30f.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into (a) turnover cap (§ 3 second paragraph with § 5 lots and the art. 93 exception), (b) assets/liabilities ratio only with stated transparent, objective, non-discriminatory methods (§ 2), (c) bank declaration on the annex 11 model and insurance level (§ 4). Coordinate with lk-65bdd30f so the turnover cap is claimed once.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified art. 67 §§ 2-5 in the consolidated text: split into lk-32a62d3e-813a-4a86-b0ed-78239200cf75 (turnover cap of § 3 with the framework-agreement and dynamic-purchasing bases and § 5 lots), lk-e119f21d-dbe5-43ed-b887-67f5478ca4e3 (§ 2 ratio), lk-80dcf7fd-ca07-43ff-bebf-de2257cececa (§ 4 first paragraph insurance level) and lk-e75dc471-f4ea-4914-8bb8-41adb237c9a5 (§ 4 second paragraph annex 11 model). The turnover cap is held once in lk-32a62d3e-813a-4a86-b0ed-78239200cf75, which carries SPLIT_FROM edges to both this record and lk-65bdd30f; art. 93, second paragraph, is an exception in each.",
+          "resolutionEvidence": ["p-92d13c4c80ce6eb8e79bd5c4", "p-65ebdaf484d626a18e1ae296"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Art. 4 § 3 of the decree (consolidated text) states that only arts. 6, 7 and 124 apply to low-value contracts under art. 92 of the Act; the limitations only say value 'decides' or that applicability was not verified.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the art. 4 § 3 exclusion of low-value contracts in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 4 § 3 of the consolidated decree ('alleen de artikelen 6, 7 en 124') and art. 92 of the Act (estimated value below EUR 30,000); each successor (lk-32a62d3e-813a-4a86-b0ed-78239200cf75, lk-e119f21d-dbe5-43ed-b887-67f5478ca4e3, lk-80dcf7fd-ca07-43ff-bebf-de2257cececa, lk-e75dc471-f4ea-4914-8bb8-41adb237c9a5) now has the low-value exclusion as an exception and a scope limitation naming art. 4 §§ 1-4.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 67 §§ 2-5 contains several independently amendable rules with different actors and triggers: the assets/liabilities ratio condition (§ 2), the minimum turnover cap of twice the estimated value with its reasoned exception (§ 3, a limit on the contracting authority), the insurance level (§ 4, first paragraph), the mandatory annex 11 bank-declaration model (§ 4, second paragraph) and the per-lot rule (§ 5). The record, kind 'threshold', frames all of them as one operator action, so the binding cap on the authority is buried in an operator 'provides' action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5", "e6", "e7", "e9", "e10"],
+          "proposedCorrection": "Split into at least: (a) turnover cap (authority, at most twice the estimated value unless duly reasoned, reasons in the documents or art. 164 records, groups of lots); (b) annex 11 model for a bank declaration; (c) assets/liabilities ratio only with transparent methods stated in the documents. Keep art. 93 second paragraph as exception on each. The turnover cap overlaps lk-65bdd30f-c9a8-4c07-acb9-ec74aada35e4 and should live in one record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a/f1: the cap on the contracting authority is now the action of its own threshold record lk-32a62d3e-813a-4a86-b0ed-78239200cf75, with the reasons duty, art. 164 § 1 records and groups of lots; annex 11 model and ratio rule are separate; art. 93 second paragraph kept on each.",
+          "resolutionEvidence": ["p-92d13c4c80ce6eb8e79bd5c4", "p-65ebdaf484d626a18e1ae296"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Art. 67 § 1 last paragraph (operator unable for valid reasons to produce the references may use other documents the authority considers suitable) qualifies the operator action and is only in the limitations; art. 70 recognition (contractors' accreditation may replace financial-capacity evidence in the open and simplified procedures) is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Move the art. 67 § 1 alternative-proof rule into exceptions and add a limitation pointing to art. 70 (lk-0faa9958).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 67 § 1 last paragraph: the alternative-proof rule is an exception in lk-e119f21d-dbe5-43ed-b887-67f5478ca4e3, lk-80dcf7fd-ca07-43ff-bebf-de2257cececa and lk-e75dc471-f4ea-4914-8bb8-41adb237c9a5; art. 70 § 1 (selection limited to recognition in the open and simplified negotiated procedures) is named in a limitation pointing to lk-0faa9958.",
+          "resolutionEvidence": ["p-92d13c4c80ce6eb8e79bd5c4", "p-32a6f7741d143511f5869b2f"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 4 § 3 of the consolidated decree ('alleen de artikelen 6, 7 en 124') and art. 92 of the Act (estimated value below EUR 30,000); each successor (lk-32a62d3e-813a-4a86-b0ed-78239200cf75, lk-e119f21d-dbe5-43ed-b887-67f5478ca4e3, lk-80dcf7fd-ca07-43ff-bebf-de2257cececa, lk-e75dc471-f4ea-4914-8bb8-41adb237c9a5) now has the low-value exclusion as an exception and a scope limitation naming art. 4 §§ 1-4.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-92d13c4c80ce6eb8e79bd5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ebdaf484d626a18e1ae296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32a6f7741d143511f5869b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-872c958399bb790fcaebeb3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9710c9c21115f3ae82c3aec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 17 June 2016, art. 164 § 1 (information to be kept) and arts. 42 and 43 cross-referenced by the decree: not read",
+        "Act of 20 February 1939 on the architect's title and profession: archived but not read (only the Report's reference to it)",
+        "Royal decree of 15 April 2018 amending the decree (art. 29 last paragraph): not archived; its transitional rules unknown",
+        "Dutch text of annex 11 (bank declaration model): not in the archived consolidation"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-32a62d3e-813a-4a86-b0ed-78239200cf75, lk-e119f21d-dbe5-43ed-b887-67f5478ca4e3, lk-80dcf7fd-ca07-43ff-bebf-de2257cececa, lk-e75dc471-f4ea-4914-8bb8-41adb237c9a5; lifecycle SPLIT, original text kept with a dated limitation; formal review set to null.",
+      "successorIds": [
+        "lk-32a62d3e-813a-4a86-b0ed-78239200cf75",
+        "lk-e119f21d-dbe5-43ed-b887-67f5478ca4e3",
+        "lk-80dcf7fd-ca07-43ff-bebf-de2257cececa",
+        "lk-e75dc471-f4ea-4914-8bb8-41adb237c9a5"
+      ]
+    },
+    {
+      "propositionId": "lk-3cdebe15-ee10-495a-9a62-18f18cd34e55",
+      "inputSha256": "ec967d1e8274b1a36fb35282e6214ed9b5f8e48cada99c5b5ebf45b568a36bdd",
+      "outputSha256": "7c1ca8094c50ec3785aa04a6fdd8df83a3c3c3ef020974bf144af23f2044c742",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Three independently amendable rules with different actors: art. 25 (tenderer expresses prices in euro and writes the total in words, unit prices where required); art. 29 first paragraph (unless documents provide otherwise, prices include all levies on the contract except VAT); art. 29 last paragraph (contracting authority evaluates tender amounts VAT included where VAT is a cost to it, inserted 28 April 2018).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Split into a price-format record (art. 25), a tax-inclusion record (art. 29 first and second paragraphs) and a VAT-inclusive evaluation record for the contracting authority (art. 29 last paragraph, in force 28 April 2018).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified arts. 25 and 29 and the Justel marker (KB 2018-04-15/01, art. 31, in force 28 April 2018) on the last paragraph of art. 29. Split into lk-c3bcdf68-198b-465b-a399-0f93ca31518b (art. 25), lk-efe7c6af-9cf1-459f-b84a-9e5a4cc2a820 (art. 29 first paragraph) and lk-024b6333-cf77-4f85-96ac-0b493d41357b (art. 29 last paragraph, actor the contracting authority, entry into force 28 April 2018). Art. 29 second paragraph (VAT as separate item or rate) is read and named as not claimed; it is stated in lk-c23b6f79.",
+          "resolutionEvidence": ["p-edc54d6c95eca764be853387", "p-558f45c8982da0e896bf2c75"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] That the levies are those in force at tender submission is the Report to the King's explanation (e3, e4), not wording of art. 29; it is stated as a timing rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Label the timing point as the Report's explanation.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "In lk-efe7c6af-9cf1-459f-b84a-9e5a4cc2a820 the 'levies in force at submission' point is a timing claim expressly labelled as the Report to the King's explanation (p-aab40c59fc346eef1cdde755), not operative wording.",
+          "resolutionEvidence": ["p-aab40c59fc346eef1cdde755"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins three independently amendable rules from two articles with different actors: art. 25 (tenderer: prices in euro, total in words), art. 29 first paragraph (taxes other than VAT included in prices unless the documents provide otherwise) and art. 29 last paragraph (contracting authority evaluates tenders VAT included where VAT is a cost to it). The last paragraph was itself separately replaced by the royal decree of 15 April 2018, which shows independent amendability.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) art. 25 price format, (b) art. 29 first paragraph tax inclusion, (c) art. 29 last paragraph VAT-inclusive evaluation in force since 28 April 2018 (authority actor).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a/f1; the 2018 replacement is the entry-into-force value of lk-024b6333-cf77-4f85-96ac-0b493d41357b, and the unarchived 2018 decree's transitional rules are stated as unknown.",
+          "resolutionEvidence": ["p-edc54d6c95eca764be853387", "p-558f45c8982da0e896bf2c75"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] 'Taxes in force when the tender is submitted, not later ones' is evidenced only by the Report to the King (explanatory, non-binding) but is stated as a timing rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Label it as the Report's explanation of art. 29 first paragraph, not operative wording.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as a/f2: labelled as the Report's explanation in lk-efe7c6af-9cf1-459f-b84a-9e5a4cc2a820.",
+          "resolutionEvidence": ["p-aab40c59fc346eef1cdde755"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 4 § 3 of the consolidated decree ('alleen de artikelen 6, 7 en 124') and art. 92 of the Act (estimated value below EUR 30,000); each successor (lk-c3bcdf68-198b-465b-a399-0f93ca31518b, lk-efe7c6af-9cf1-459f-b84a-9e5a4cc2a820, lk-024b6333-cf77-4f85-96ac-0b493d41357b) now has the low-value exclusion as an exception and a scope limitation naming art. 4 §§ 1-4.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-edc54d6c95eca764be853387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4845a401e43923c38f2d6a6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-558f45c8982da0e896bf2c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aab40c59fc346eef1cdde755",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 17 June 2016, art. 164 § 1 (information to be kept) and arts. 42 and 43 cross-referenced by the decree: not read",
+        "Act of 20 February 1939 on the architect's title and profession: archived but not read (only the Report's reference to it)",
+        "Royal decree of 15 April 2018 amending the decree (art. 29 last paragraph): not archived; its transitional rules unknown",
+        "Dutch text of annex 11 (bank declaration model): not in the archived consolidation"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-c3bcdf68-198b-465b-a399-0f93ca31518b, lk-efe7c6af-9cf1-459f-b84a-9e5a4cc2a820, lk-024b6333-cf77-4f85-96ac-0b493d41357b; lifecycle SPLIT, original text kept with a dated limitation; formal review set to null.",
+      "successorIds": [
+        "lk-c3bcdf68-198b-465b-a399-0f93ca31518b",
+        "lk-efe7c6af-9cf1-459f-b84a-9e5a4cc2a820",
+        "lk-024b6333-cf77-4f85-96ac-0b493d41357b"
+      ]
+    },
+    {
+      "propositionId": "lk-65bdd30f-c9a8-4c07-acb9-ec74aada35e4",
+      "inputSha256": "1c4aab729a56904e4923c8750244d0aac8f94f7ab3f4b0bd48551b457baae58d",
+      "outputSha256": "1826bb2a4642a1b4d294284476722b75ecdb13b6d3ebc9936e844f3b7ff6205b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Two independent rules: (1) a bank declaration may not be the only economic criterion; (2) the minimum annual turnover cap of twice the estimated value with its justified exception. The second duplicates the art. 67 § 3 claim of lk-119db3de-69cc-4a9b-b31d-d1634e4a77ab.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e6"],
+          "proposedCorrection": "Keep only the bank-declaration rule here and rely on (or merge into) the turnover-cap record split from lk-119db3de.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: the bank-declaration point is lk-877eefb6-9bc1-4632-be70-07e0d3d89283; the turnover cap is held once in lk-32a62d3e-813a-4a86-b0ed-78239200cf75, shared with lk-119db3de (two SPLIT_FROM edges), so it is no longer claimed twice.",
+          "resolutionEvidence": ["p-92d13c4c80ce6eb8e79bd5c4"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The record says the bank-declaration point is only 'the Report's reading of art. 66' and that operative art. 67 § 4 only requires the annex 11 model. The Report's 'art. 66, second and third paragraphs' are the draft numbering of the decree's art. 65, second and third paragraphs (final art. 66 is about professional registers): each economic/financial criterion must be linked to an appropriate level, and a criterion that cannot be must be paired with a second criterion of the same nature that can. That binding text is not cited, and 'used with great caution' is Report advice stated in the title.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite art. 65, second and third paragraphs of the consolidated decree as the binding basis, correct the article number in the limitations, and label 'great caution' and the SME remarks as the Report's explanation.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: art. 65, second and third paragraphs (each criterion linked to an appropriate level; a criterion that does not lend itself to one paired with a second of the same nature that does) is the binding basis; the Report on art. 65 gives the bank declaration as its example and the Report on art. 67 cites draft 'artikel 66, derde lid'. lk-877eefb6-9bc1-4632-be70-07e0d3d89283 cites art. 65 as binding, labels 'greatest caution' and the SME remarks as the Report's explanation, and the original carries a dated correction of its art. 66 reference.",
+          "resolutionEvidence": [
+            "p-f0c15bc1e16f582291251d72",
+            "p-b200f83299dd88ae6d49d114",
+            "p-9afd47259458f0f20255507e",
+            "p-9ee1e7ac225c7e777663464c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The headline claim that a bank statement may not be the only economic criterion rests only on the Report to the King, and the record's limitation attributes it to 'the Report's reading of art. 66'. The Report uses draft numbering: the binding rule is art. 65, third paragraph, of the decree (a criterion that does not lend itself to a level must be paired with a second criterion of the same nature that does); art. 66 of the decree concerns professional registers. The title also states Report advice ('used with great caution', requirements 'linked and proportionate') as rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite art. 65, second and third paragraphs (passage p-f0c15bc1e16f582291251d72) as binding evidence; state the rule as: a bank declaration, which cannot be tied to an appropriate level, may be used only together with a second economic or financial criterion that can; move 'great caution' and proportionality to limitations as Report commentary; fix the art. 66 reference.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as a/f2: lk-877eefb6-9bc1-4632-be70-07e0d3d89283 states the rule on art. 65, second and third paragraphs, with the Report's bank-declaration application and advice labelled as explanation.",
+          "resolutionEvidence": [
+            "p-f0c15bc1e16f582291251d72",
+            "p-b200f83299dd88ae6d49d114",
+            "p-9afd47259458f0f20255507e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The record joins the bank-statement rule with the turnover cap of art. 67 § 3, which is also claimed by lk-119db3de-69cc-4a9b-b31d-d1634e4a77ab; two independent rules in one record, and a duplicate claim across records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e6", "e7"],
+          "proposedCorrection": "Limit this record to the bank-declaration rule; keep the turnover cap in a single record (the split successor of lk-119db3de) and link it.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: the turnover cap lives in the single record lk-32a62d3e-813a-4a86-b0ed-78239200cf75.",
+          "resolutionEvidence": ["p-92d13c4c80ce6eb8e79bd5c4"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 4 § 3 of the consolidated decree ('alleen de artikelen 6, 7 en 124') and art. 92 of the Act (estimated value below EUR 30,000); each successor (lk-877eefb6-9bc1-4632-be70-07e0d3d89283, lk-32a62d3e-813a-4a86-b0ed-78239200cf75) now has the low-value exclusion as an exception and a scope limitation naming art. 4 §§ 1-4.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0c15bc1e16f582291251d72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b200f83299dd88ae6d49d114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9afd47259458f0f20255507e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ee1e7ac225c7e777663464c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92d13c4c80ce6eb8e79bd5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ebdaf484d626a18e1ae296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 17 June 2016, art. 164 § 1 (information to be kept) and arts. 42 and 43 cross-referenced by the decree: not read",
+        "Act of 20 February 1939 on the architect's title and profession: archived but not read (only the Report's reference to it)",
+        "Royal decree of 15 April 2018 amending the decree (art. 29 last paragraph): not archived; its transitional rules unknown",
+        "Dutch text of annex 11 (bank declaration model): not in the archived consolidation"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-877eefb6-9bc1-4632-be70-07e0d3d89283, lk-32a62d3e-813a-4a86-b0ed-78239200cf75; lifecycle SPLIT, original text kept with a dated limitation; formal review set to null.",
+      "successorIds": [
+        "lk-877eefb6-9bc1-4632-be70-07e0d3d89283",
+        "lk-32a62d3e-813a-4a86-b0ed-78239200cf75"
+      ]
+    }
+  ]
+}

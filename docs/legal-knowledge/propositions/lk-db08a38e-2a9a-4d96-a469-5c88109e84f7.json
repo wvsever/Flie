@@ -15,24 +15,90 @@
       "versionStart": "2025-11-21",
       "versionEnd": "",
       "quote": "Voor het bepalen van de hoogte van deze retroactieve investeringspremie wordt het nominaal elektrisch vermogen (kWe) gebruikt dat op 28 februari 2021 op het EAN-nummer is aangesloten. Het nominaal elektrisch vermogen wordt beperkt tot 10 kWe. Dit vermogen wordt aangetoond op basis van een installatiefactuur of een AREI-keuringsattest."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-48a0cbc707dd890a35e0b56d",
+      "versionId": "1533957",
+      "versionStart": "2025-11-21",
+      "versionEnd": "",
+      "quote": "Indien dit vermogen niet aangetoond kan worden, wordt het vermogen genomen dat door de elektriciteitsdistributienetbeheerder gebruikt wordt voor de aanrekening van het prosumententarief, en dit beperkt tot 10 kilowatt."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-8a30aa717b161f6966e4b6dd",
+      "versionId": "1533957",
+      "versionStart": "2025-11-21",
+      "versionEnd": "",
+      "quote": "Het Vlaamse Gewest verleent een retroactieve investeringspremie aan de eigenaars van decentrale productie-installaties met een nominaal vermogen van maximaal 10 kVA die in dienst zijn genomen in de periode van 1 januari 2006 tot en met 31 december 2020, en die gebruik maken van een andere technologie dan fotovoltaīsche zonne-energie."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-2d62659d7b6b9d810d1366ab",
+      "versionId": "1533957",
+      "versionStart": "2025-11-21",
+      "versionEnd": "",
+      "quote": "De aanvrager komt in aanmerking voor de retroactieve investeringspremie, als hij zich, op straffe van onontvankelijkheid van de aanvraag, uiterlijk zes maanden na de plaatsing van de digitale meter en niet later dan 31 december 2025 aanmeldt via een webapplicatie"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-2d62659d7b6b9d810d1366ab",
+      "versionId": "1533957",
+      "versionStart": "2025-11-21",
+      "versionEnd": "",
+      "quote": "2° de aanvraag wordt uiterlijk 31 december 2025 ingediend door de aanvrager via de webapplicatie, vermeld in het eerste lid."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-2d62659d7b6b9d810d1366ab",
+      "versionId": "1533957",
+      "versionStart": "2025-11-21",
+      "versionEnd": "",
+      "quote": "op straffe van onontvankelijkheid, een aanvraag worden ingediend binnen zes maanden vanaf de dag van de inwerkingtreding van dit artikel."
     }
   ],
   "actor": {
-    "text": "Retroactive investment premium calculation under article 7.16.2",
-    "evidenceIds": ["e1"]
+    "text": "Calculation of the retroactive investment premium of art. 7.16.2 for owners of decentralised non-photovoltaic production installations of at most 10 kVA commissioned from 1 January 2006 to 31 December 2020",
+    "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Use nominal electrical capacity connected to the EAN on 28 February 2021, capped at 10 kWe; prove it with installation invoice or AREI certificate, subject to the fallback",
+    "text": "Use the nominal electrical capacity (kWe) connected to the EAN number on 28 February 2021, capped at 10 kWe, proven by an installation invoice or an AREI inspection certificate.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [],
-  "timing": [],
+  "conditions": [
+    {
+      "text": "Scope (art. 7.16.2, § 1): the premium is granted to owners of decentralised production installations of at most 10 kVA, commissioned from 1 January 2006 to 31 December 2020, that use a technology other than photovoltaic solar energy.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "If the capacity cannot be proven that way, the capacity the electricity distribution network operator uses for charging the prosumer tariff is taken, capped at 10 kilowatt (art. 7.16.2, § 4, last sentence).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Closed scheme: the main application route required registration, on pain of inadmissibility, within six months after the digital meter was placed and no later than 31 December 2025; the sanitation route required the application by 31 December 2025; the § 3, second-paragraph route ran six months from the article's entry into force. No application route in the archived text is open on 17 December 2026.",
+      "evidenceIds": ["e4", "e5", "e6"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Archived article 7.16.2., publisher version 1533957, recorded start 2025-11-21T00:00:00, recorded end unknown; these are source metadata, not verified legal applicability.",
     "Only the narrow cited claim is proposed; check surrounding conditions, exceptions, subsequent law and current applicability independently. No executable rule or entitlement.",
-    "Historical premium calculation; no current grant opportunity inferred."
+    "Historical premium calculation; no current grant opportunity inferred.",
+    "LR5 improvement 2026-12-17: stated the prosumer-tariff fallback (§ 4, last sentence) as an exception, the scope of § 1 and the closing dates of the application routes of § 3. The § 3, second-paragraph period runs from 'the entry into force of this article'; the archive does not settle which date that is, but even counted from the start of the current version (21 November 2025) it ended on 21 May 2026. Art. 12.3.24 (a late-registration route for installations with a reverse-running brake) ran six months from its own entry into force and is a separate rule. Repayment duties (§ 7, including recovery where no digital meter was certified by 31 March 2026) are separate rules. Art. 7.16.2 (version 1533957 from 21 November 2025) has no future version and is not amended by the Government decree of 29 May 2026. Annex IV/3 (amounts) was not read. The photovoltaic premium of art. 7.16.1 is a separate rule."
   ],
   "review": null
 }

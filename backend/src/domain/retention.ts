@@ -215,10 +215,26 @@ export const AUDIT_RECORD_TYPES = [
   // Working-time arrangements (BC22, ADR 0044): their events go once the arrangement is removed
   // and the audit period has passed.
   'working-time-arrangement',
+  // The work rules' hours (BC41, ADR 0063): their events go once the value is removed and the
+  // audit period has passed.
+  'work-rules-hours',
   // A vehicle's papers (BC45, ADR 0049): their events go once the paper itself is deleted.
   'vehicle-paper',
   // Lending notes (BC26, ADR 0047 amendment): their events go once the note is deleted.
   'lending-note',
+  // A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0065): their
+  // events go once the record, which goes with its engagement, is deleted.
+  'welcome-record',
+  'workstation-sheet',
+  // Quotations (B1, ADR 0067): never deleted in the first slice, so their events stay; once a
+  // later slice deletes them, the events go with them after the audit period.
+  'quotation-tax-code',
+  'quotation',
+  'quotation-revision',
+  // Invoices (B3, ADR 0068): an issued invoice is never deleted by Flie, so its events stay; a
+  // discarded draft's and a removed line's events go after the audit period.
+  'invoice',
+  'invoice-line',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9bffe2c4d6dca21dfca01e27",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-78fc-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3bb2f28f6b13ad94812a5f868605f91edc20f4e8",
+  "startedAt": "2026-12-16T07:36:37Z",
+  "completedAt": "2026-12-16T07:39:08Z",
+  "assigned": ["lk-36428353-3c0d-4ff2-bf67-f3ee0bdf5174"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w12/stage-fix/run-lr5-opus-w12-78fc-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 12
+  },
+  "items": [
+    {
+      "propositionId": "lk-36428353-3c0d-4ff2-bf67-f3ee0bdf5174",
+      "inputSha256": "05307e9b4f74c7207f193310a35a72cba87c90828726afc136747efabebdf37e",
+      "outputSha256": "4b3f903274a7bf0452598c057f6ada7b60a6503b94260fc4d6006024a5f33812",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 2 of the royal decree of 16 December 1981 (passage p-5e7e9c625e2bc683e8b5e800, replaced by the same royal decree of 3 May 1999 from 1 October 1999) covers the same situation (worker fit on arrival who cannot continue the work because of bad weather) and lets the employer, by derogation from art. 27 of the Employment Contracts Act, pay the normal wage for the unworked hours only by half where the Fonds voor Bestaanszekerheid van de Werklieden uit het Bouwbedrijf pays the complement. The record leaves exceptions empty and its actor names the employer as the party owing the full day wage, so a reader would compute the employer's payment wrongly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e12"],
+          "proposedCorrection": "Add an exception citing art. 2 (p-5e7e9c625e2bc683e8b5e800): for the hours not worked the employer may pay half the normal wage if the Fund pays the complement; reword the actor so that the employer owes the wage subject to that derogation; add a relationship to lk-c22ab872-6239-4cd7-83e4-885f6a4e9a1d (half-payment record).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived royal decree of 16 December 1981: art. 2 (replaced by the royal decree of 3 May 1999, in force 1 October 1999) lets the employer pay the normal wage for the unworked hours by half where the Fund for Security of Existence pays the complement. Added as an exception (permission, not duty; how arts. 1bis and 2 combine and the Fund's conditions stay unknown), actor and title reworded so the employer owes the wage subject to art. 2. The half-payment record lk-c22ab872 is referenced in the text; no typed edge added from this record (an EXCEPTION_TO edge belongs on that unassigned record).",
+          "resolutionEvidence": ["e17", "e18", "p-5e7e9c625e2bc683e8b5e800"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Art. 3 of the same decree gives the employer or its delegate the decision whether the bad weather suspends the work (and the resumption, availability and alternative tasks), and art. 4 releases the employer where the worker does not follow those instructions (stated for art. 2). These bear on when the bad weather 'prevents continuing the work'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Mention in a condition or limitation that the employer or its delegate decides on the suspension (art. 3; see lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd and lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 3 (employer or delegate decides on suspension, resumption and availability for reasonable tasks) added as a condition; art. 4 (release from the art. 2 payment where the worker ignores instructions) added as an exception.",
+          "resolutionEvidence": [
+            "e19",
+            "e20",
+            "e21",
+            "p-90bc8687ca550c35b7a6d66a",
+            "p-f20c12e46c9d7c8f42ffd19e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The record states the art. 1bis entitlement with the employer as the party owing the wage and an empty exceptions list, but arts. 2 to 4 of the same royal decree of 16 December 1981 (archived, passages p-5e7e9c625e2bc683e8b5e800, p-90bc8687ca550c35b7a6d66a, p-f20c12e46c9d7c8f42ffd19e) directly qualify it: art. 2 (as replaced from 1 October 1999) lets the employer, by derogation from art. 27 of the Employment Contracts Act, pay only half the normal wage for the hours not worked where the Fund for Security of Existence of construction workers pays the complement; art. 3 gives the employer or its delegate the decision whether bad weather suspends the work (and the power to keep the worker available for other reasonable tasks in shelter or with protective clothing); art. 4 releases the employer from the art. 2 payment where the worker does not follow its instructions on stopping, resuming, staying available or the art. 3 tasks. Without them the record overstates the employer's payment duty and omits the conditions under which payment is lost.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add arts. 2-4 of the royal decree of 16 December 1981 as exceptions/conditions with quotes: employer may pay half of the normal wage for the hours not worked if the Fund pays the complement; the employer or its delegate decides whether bad weather suspends work and may require the worker to remain available for reasonable tasks; the employer is released from the art. 2 payment if the worker does not follow the instructions listed in art. 4. Keep the Fund's own conditions as unknown unless the Fund's rules are archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified arts. 2-4 in the archived decree. Art. 2 half payment where the Fund pays the complement and art. 4 release from the art. 2 payment (stopping, resuming, remaining available, art. 3 tasks) added as exceptions; art. 3 employer/delegate discretion and availability for reasonable tasks in shelter or with protective clothing added as a condition. The Fund's own rules are not archived and stay unknown.",
+          "resolutionEvidence": [
+            "e17",
+            "e19",
+            "e20",
+            "e21",
+            "p-5e7e9c625e2bc683e8b5e800",
+            "p-90bc8687ca550c35b7a6d66a",
+            "p-f20c12e46c9d7c8f42ffd19e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c628d2f28c09adff6fb20e59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef5d5705207b3c51cbb08ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4af0e179f7cfc5ed5c35569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c5be75bc9e4e7e002a5a28d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Rules of the Fund for Security of Existence of construction workers on the bad-weather complement",
+        "Amendments to the royal decree of 16 December 1981 after 23 June 1999"
+      ],
+      "notes": "LR5 final-review fix 2026-12-16: arts. 2-4 of the royal decree of 16 December 1981 added (half payment with Fund complement, employer decision on suspension, release on ignored instructions); actor and title reworded; review reset."
+    }
+  ]
+}

@@ -1,0 +1,539 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5bea9bb90e59583d51875c84",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w12p129-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5329d379e7247fb7439a774606a6305881d5741a",
+  "startedAt": "2026-12-15T21:39:35Z",
+  "completedAt": "2026-12-15T21:41:38Z",
+  "assigned": [
+    "lk-78f74d7f-d632-41a6-85af-c15f413ff009",
+    "lk-8260b0de-b775-43c4-bb62-bb3c10b0fddf",
+    "lk-836508c8-f8e8-42be-8e75-9408f4a64cda",
+    "lk-872f3f50-a38c-4d1e-b1c4-07e7112315c8",
+    "lk-8f77ec1d-2ab6-4df8-ae40-3845aa2baa86",
+    "lk-91b76a25-a7b3-4df1-a714-c5fc54c989d0",
+    "lk-933e74e0-8b43-485b-a879-9b69ce4d5f39",
+    "lk-971c4df6-bfdf-4c59-9668-278ecccdac19",
+    "lk-9e78337b-42f6-4c9e-bc35-3fa64392cd8b",
+    "lk-9f7af976-41e0-4eb4-ab1f-06b866938182"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-78f74d7f-d632-41a6-85af-c15f413ff009",
+      "inputSha256": "311768045ae53cadd29466f3f76e95548b86c76ded788ac759853b65f07499d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9431969197b7494dcf29eb47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63ef3bb4b25786522038ba19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2ffa2118c7b2dfe71e0d9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "311768045ae53cadd29466f3f76e95548b86c76ded788ac759853b65f07499d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code Book I title 2 applies to every employer within the Welfare Act scope, including construction employers whose workers may leave a site in serious and immediate danger.",
+        "blind": true
+      },
+      "notes": "Art. I.2-26 read whole with I.2-25 and I.2-27; no scope, exception or amendment changes the claims; passive debtor correctly flagged."
+    },
+    {
+      "propositionId": "lk-8260b0de-b775-43c4-bb62-bb3c10b0fddf",
+      "inputSha256": "fc96b2f4d31d6312bbc9f0120bf2e882875131887e264cc71b2d9ea70985d428",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record leaves open whether specific-knowledge training is needed where the employer's activities create no risk beyond the basic knowledge. Code art. I.5-3, § 1, 4° (same title) answers it: the employer determines the specific risks for which first-aiders must acquire either the basic knowledge and skills (art. I.5-8, second paragraph) or those supplemented with the specific knowledge and skills (art. I.5-8, third paragraph). Without that link a reader may think a specific course is always required.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e15"],
+          "proposedCorrection": "Replace the 'left open' sentence with a reference to art. I.5-3, § 1, 4° (passage p-5c60cee35a1f30e03402d540): the employer decides, after advice of the Committee, whether its first-aiders need basic knowledge only or basic plus specific knowledge; state that how the presumption of art. I.5-9 reads where only basic knowledge is required is not stated in the text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26cbdf92570b3570bc6b7533",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73b1ec21f7e7314ecf4c0d33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddb6969417bd8f0cd764342b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d08e8df0dfcf4cfbef7f4e59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-953841121bb82aa2e2c87252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42c53349af4fdadf6603c768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fc080a4b663b863891f67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8267cd55137f163ccf934a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd3b3b9a75aadc251af83966",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ce1a139c427878468ccaa36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df56bb43394b3598c3ac2b2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fc96b2f4d31d6312bbc9f0120bf2e882875131887e264cc71b2d9ea70985d428",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code Book I title 5 first-aid rules apply to every employer, including construction companies designating first-aiders.",
+        "blind": true
+      },
+      "notes": "Arts. I.5-1, I.5-8 to I.5-13 verified; quantities and derogations match. Art. I.5-3 § 1, 4° resolves the open specific-knowledge question."
+    },
+    {
+      "propositionId": "lk-836508c8-f8e8-42be-8e75-9408f4a64cda",
+      "inputSha256": "dc5a8742b65128723aba8c7ca07dbf54ddd663459c7d3606c656c13b08070726",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5489b82b46e1c1f2f1b16c14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59171ac552a6ae8a1925a868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4095f4f9745bb80b9ff78af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b60f8dd16f17b835f1dc5aed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffb802bf85cd77072b2a5626",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e08f68b67891d524f4948c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 17 December 2025 amending the Code on reintegration (KB 2025-12-17/05), transitional provisions"
+      ],
+      "attestation": {
+        "propositionSha256": "dc5a8742b65128723aba8c7ca07dbf54ddd663459c7d3606c656c13b08070726",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code Book I title 4 chapter VI reintegration rules apply to every employer, including construction employers with incapacitated workers.",
+        "blind": true
+      },
+      "notes": "Art. I.4-73 §§ 1 and 1/1 and I.4-72 third paragraph verified; amending royal decree of 17 December 2025 not archived, limitation stated."
+    },
+    {
+      "propositionId": "lk-872f3f50-a38c-4d1e-b1c4-07e7112315c8",
+      "inputSha256": "27dd6367f97e226bb6063a5ab5c3008cc095b7b667b665cd2b604c8fb281620d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-baca40cafc8fd46cd00d1c54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3373b0c25772573d32fb690",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f23eb317ab6e507670a3812",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff5861b406fdf77e4959d701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a97cb8c4a9b7c252f002552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3067a632b80098a1ba8021d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d7c8bc2703d7cb0b12bcc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef86947d74fde23782eb21a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9ed949bab88deffd214006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a1b3ab0f14bc80c377c9fcc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d": "15fc35d7c9357be0ced3e87e6976403826e7dc6c7105adb4c79a4fb7a4f49629"
+      },
+      "unreadSources": [
+        "Generally binding National Labour Council collective agreement on breastfeeding breaks"
+      ],
+      "attestation": {
+        "propositionSha256": "27dd6367f97e226bb6063a5ab5c3008cc095b7b667b665cd2b604c8fb281620d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only for its own buildings and grounds (offices, depots), not on temporary or mobile construction sites, as the record states.",
+        "blind": true
+      },
+      "notes": "Arts. III.1-1, III.1-39, III.1-46, III.1-62 verified; construction-site exclusion and dwelling/shared-building alternatives correctly stated."
+    },
+    {
+      "propositionId": "lk-8f77ec1d-2ab6-4df8-ae40-3845aa2baa86",
+      "inputSha256": "f4f18007e081d2733e021d3531b0c2cb70da6f0db6a2d8d73103d3f01ca1ca05",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-59171ac552a6ae8a1925a868",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4095f4f9745bb80b9ff78af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60f8dd16f17b835f1dc5aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5489b82b46e1c1f2f1b16c14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f4f18007e081d2733e021d3531b0c2cb70da6f0db6a2d8d73103d3f01ca1ca05",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Reintegration procedure of Code art. I.4-73 applies to every employer, including construction employers.",
+        "blind": true
+      },
+      "notes": "Art. I.4-73 §§ 2, 4, 5 verified: decisions A/B/C, 49 calendar days, 3 months after C, 3 invitations 14 days apart."
+    },
+    {
+      "propositionId": "lk-91b76a25-a7b3-4df1-a714-c5fc54c989d0",
+      "inputSha256": "04e09ddcf7b566603603869504bea965e09af626de969ca26e8ef91dfe546df1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the consultation of the Committee or union delegation unconditionally, while art. I.3-18, § 2 applies it only in undertakings where such a body exists (the action states this correctly). Arts. I.3-20 (employer carries out the adviser's interim protective proposals as soon as possible, made before the three-month term ends) and I.3-21 (consequence of no decision within the term: the adviser handles the request individually with the requester's written agreement) refer to art. I.3-19 and are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e7"],
+          "proposedCorrection": "In the title write 'consults the Committee or union delegation where one exists'; add a limitation pointing to arts. I.3-20 (p-67161068c8cbe7479fdfc216) and I.3-21 (p-a0fa893b803a4dd5d065b0c1) as related duties and consequences, or link records for them.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b12075effa657f2c5dd53207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ece96dffae6f05f9b430b78f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b57b3a900cd2c2a0c40b96af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6bd9534bb1a7399d8c0c5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d88de9cb7024fc39b5582b97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e7d44936de778a00d4429ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a33e5c879520f16e42840ea6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67161068c8cbe7479fdfc216",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "04e09ddcf7b566603603869504bea965e09af626de969ca26e8ef91dfe546df1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Psychosocial request procedure of Code Book I title 3 applies to every employer, including construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. I.3-13, I.3-16 to I.3-19 verified; deadline and extension correct. Minor: title condition and arts. I.3-20/I.3-21."
+    },
+    {
+      "propositionId": "lk-933e74e0-8b43-485b-a879-9b69ce4d5f39",
+      "inputSha256": "75eb4852692c3a71f3d6a62db609884ee28b63a37a00e28ed0df06b2c19a49d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ae1e8c3ca12d197ca7c4ad45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47f36fc23b1835e765ca1d44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-444a980b5e9180fe44cd4c72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60054fd6a397ab82fee7ba0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "75eb4852692c3a71f3d6a62db609884ee28b63a37a00e28ed0df06b2c19a49d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title V.4 covers diving and compressed-air caisson work, the latter defined as a temporary or mobile construction site; relevant to construction companies doing such work.",
+        "blind": true
+      },
+      "notes": "Arts. V.4-18, V.4-19 verified with title V.4 scope (V.4-1, V.4-2); exclusions do not reach the 1,200 hPa thresholds."
+    },
+    {
+      "propositionId": "lk-971c4df6-bfdf-4c59-9668-278ecccdac19",
+      "inputSha256": "2fcc8af685be3c0bcca52fe138d0352b38d28be251eff9480e59b5f356ebea11",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-89a6f2e29451c2c11b6f3da7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e08f68b67891d524f4948c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5489b82b46e1c1f2f1b16c14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 17 December 2025 amending the Code on reintegration (KB 2025-12-17/05), transitional provisions"
+      ],
+      "attestation": {
+        "propositionSha256": "2fcc8af685be3c0bcca52fe138d0352b38d28be251eff9480e59b5f356ebea11",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code art. I.4-71/4 applies to every employer from 1 January 2026, including construction employers.",
+        "blind": true
+      },
+      "notes": "Art. I.4-71/4 §§ 1, 3, 7 verified, in force 1 January 2026."
+    },
+    {
+      "propositionId": "lk-9e78337b-42f6-4c9e-bc35-3fa64392cd8b",
+      "inputSha256": "af085faa0bae9a90de503c2ca7af8550f4b37994bd7bdabda64f923653ac9234",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "af085faa0bae9a90de503c2ca7af8550f4b37994bd7bdabda64f923653ac9234",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code Book IV title 3 applies to employers using mobile work equipment, common on construction sites.",
+        "blind": true
+      },
+      "notes": "Art. IV.3-7, 3° verified; title IV.3 has no scope exclusion affecting it."
+    },
+    {
+      "propositionId": "lk-9f7af976-41e0-4eb4-ab1f-06b866938182",
+      "inputSha256": "a69e56bbd19292b78d77690a369c715358b894d0578ed32c20886a138d6bc45f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fcee25a180b50f854934d73e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bc3fcecfdb1cde27a2d1379",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69e9b2cb1999c7f1260ef6d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46ea56786f99c24dd80e85a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0a575e8a5f6c20f5c27d089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fe3f8b7fa0f00e323e1c996",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e233187030934595647d77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aebf9c2a9e70f7d959465fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8998b17a9ba5eba30a82f93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ccb5f905bf4e4148011a54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a69e56bbd19292b78d77690a369c715358b894d0578ed32c20886a138d6bc45f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII vaccination formalities apply to construction employers whose workers are subject to compulsory vaccination or tuberculin tests.",
+        "blind": true
+      },
+      "notes": "Arts. VII.1-57 (replaced by RD 12 May 2024 art. 121, in force 20 June 2024) and VII.1-58 verified against both sources."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 8.3,
+      "detail": "run once by the orchestrator at 5329d379e7247fb7439a774606a6305881d5741a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.4,
+      "detail": "run once by the orchestrator at 5329d379e7247fb7439a774606a6305881d5741a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

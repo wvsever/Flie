@@ -1,0 +1,881 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-519af05475dbc9339e974389",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-g2-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d0ebc64415ee917913bf5cafa38dfb2a0a76d987",
+  "startedAt": "2026-12-16T18:27:57Z",
+  "completedAt": "2026-12-16T18:32:11Z",
+  "assigned": [
+    "lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7",
+    "lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78",
+    "lk-c127ceea-166a-42a6-9518-e5dc3d65e106",
+    "lk-d0d3230a-93fc-4d61-af26-68042c0197e9",
+    "lk-d51349c2-0acb-4fcc-ab76-850a2ff2b215",
+    "lk-e00f8af6-e41e-43e1-9533-45225bc65b26",
+    "lk-ed9def83-1338-43e6-b900-539fe0271a47",
+    "lk-ef94152b-f3af-4198-bba0-ca99287bef19",
+    "lk-f62dcc4d-c964-417d-a245-760779bbb859",
+    "lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7",
+      "inputSha256": "94837e2dc5e6f8cd3936f3f22eab2a6993f2656399bc5771ef93f84697a7de14",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "True duplicate: the ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000150 states the same VLAREBO Annex I row (rubric 4.4., same description, category A; Annex I rubric item and full-annex versions read identically) with no SUPERSEDED/merge edge between the two records. Two active records for one annex row double-count the rule and can drift apart.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7 (the Annex I family record with the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); carry over any evidence of lk-7016b71a-2f4a-42a2-af92-000000000150 that this record lacks (e.g. a VLAREBO art. 64 transfer-exemption quotation, version 1520649) and mark lk-7016b71a-2f4a-42a2-af92-000000000150 SUPERSEDED by lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7 with the back edge, per the merge procedure.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Timing gives only the Annex I legend (every twenty years). The operative schedule for category A is VLAREBO art. 62 (version 1553778 in force from 6 December 2026, after art. 22 of the Flemish Government decree of 16 October 2026, published 26 November 2026, which changed only the VLAREM reference; the twenty-year period is unchanged), as already stated on the twin record lk-ed9def83.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "When merging, add art. 62 (version 1553778) as the operative first-time and twenty-yearly schedule, as on lk-ed9def83.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bebc3d888a9c61ad817d7a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf622d7d058916cb5ee273a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "15c3de28e0bffd5d7b439cbb59092ec4687362d9b06a4ccb221bc3d93a2c3c83"
+      },
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (applied to Annex I rows by footnotes (1) and (4); not archived, rubric-level remarks and exceptions unknown, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "94837e2dc5e6f8cd3936f3f22eab2a6993f2656399bc5771ef93f84697a7de14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish historical risk-installation classification under VLAREBO art. 21 and Annex I; relevant to a Belgian construction company only indirectly, when it transfers, acquires or operates on land where such an installation operated before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Row content verified correct against Annex I versions 1356683 and the per-rubric item; blocked only as a duplicate of ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000150."
+    },
+    {
+      "propositionId": "lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78",
+      "inputSha256": "ec6305c63222559eac143339d34a5814d801bc68078d6f4b15cf65f4acb0d117",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "True duplicate: the ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000138 states the same VLAREBO Annex I row (rubric 43.3., same description, category A; Annex I rubric item and full-annex versions read identically) with no SUPERSEDED/merge edge between the two records. Two active records for one annex row double-count the rule and can drift apart.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78 (the Annex I family record with the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); carry over any evidence of lk-7016b71a-2f4a-42a2-af92-000000000138 that this record lacks (e.g. a VLAREBO art. 64 transfer-exemption quotation, version 1520649) and mark lk-7016b71a-2f4a-42a2-af92-000000000138 SUPERSEDED by lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78 with the back edge, per the merge procedure.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Timing gives only the Annex I legend (every twenty years). The operative schedule for category A is VLAREBO art. 62 (version 1553778 in force from 6 December 2026, after art. 22 of the Flemish Government decree of 16 October 2026, published 26 November 2026, which changed only the VLAREM reference; the twenty-year period is unchanged), as already stated on the twin record lk-ed9def83.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "When merging, add art. 62 (version 1553778) as the operative first-time and twenty-yearly schedule, as on lk-ed9def83.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19ec668b8dd7e3f32ed9153f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f621760f385383ec722e5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930b5bb9a65680fa9807228a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "15c3de28e0bffd5d7b439cbb59092ec4687362d9b06a4ccb221bc3d93a2c3c83"
+      },
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (applied to Annex I rows by footnotes (1) and (4); not archived, rubric-level remarks and exceptions unknown, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "ec6305c63222559eac143339d34a5814d801bc68078d6f4b15cf65f4acb0d117",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish historical risk-installation classification under VLAREBO art. 21 and Annex I; relevant to a Belgian construction company only indirectly, when it transfers, acquires or operates on land where such an installation operated before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Row content verified correct against Annex I versions 1356683 and the per-rubric item; blocked only as a duplicate of ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000138."
+    },
+    {
+      "propositionId": "lk-c127ceea-166a-42a6-9518-e5dc3d65e106",
+      "inputSha256": "ae4f7c70db5a969e0761d3ce1f3726630b47edb814848f2af8f6cddcd7786640",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The row sits under the Annex I headings '2. Afvalstoffen: inrichtingen voor de verwerking van afvalstoffen overeenkomstig het decreet van 2 juli 1981 ...' and '2.4. Afvalbeheer in het kader van industriële emissies'; the record quotes only the sub-rubric. The thresholds in the sub-rubric already carry the industrial-emissions scope, so this is not a material gap, but the parent heading should be named for table context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name the parent headings of rubric 2 and 2.4 (Annex I version 1356683 / rubric 2 item 1540429) in the actor or a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65bea184d5d14c0141525a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (applied to Annex I rows by footnotes (1) and (4); not archived, rubric-level remarks and exceptions unknown, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "ae4f7c70db5a969e0761d3ce1f3726630b47edb814848f2af8f6cddcd7786640",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish historical risk-installation classification under VLAREBO art. 21 and Annex I; relevant to a Belgian construction company only indirectly, when it transfers, acquires or operates on land where such an installation operated before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Row, description and category verified in VLAREBO Annex I version 1356683 (from 1 April 2019) and in the per-rubric Codex item; art. 21 version 1494946 (open-ended, no future version); arts. 61/62 checked including art. 62 version 1553778 from 6 December 2026 (decree of 16 October 2026 amends art. 62, not art. 21 or Annex I). No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-d0d3230a-93fc-4d61-af26-68042c0197e9",
+      "inputSha256": "399b8435fc900b34614537a06f2edc32d4606315c94c39db88d83ab397ef256d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (applied to Annex I rows by footnotes (1) and (4); not archived, rubric-level remarks and exceptions unknown, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "399b8435fc900b34614537a06f2edc32d4606315c94c39db88d83ab397ef256d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish historical risk-installation classification under VLAREBO art. 21 and Annex I; relevant to a Belgian construction company only indirectly, when it transfers, acquires or operates on land where such an installation operated before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Row, description and category verified in VLAREBO Annex I version 1356683 (from 1 April 2019) and in the per-rubric Codex item; art. 21 version 1494946 (open-ended, no future version); arts. 61/62 checked including art. 62 version 1553778 from 6 December 2026 (decree of 16 October 2026 amends art. 62, not art. 21 or Annex I). No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-d51349c2-0acb-4fcc-ab76-850a2ff2b215",
+      "inputSha256": "4d97641598a20a18d0a0819520138a6f2939d5e7c9761c3cd5a217d358bf9f98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (applied to Annex I rows by footnotes (1) and (4); not archived, rubric-level remarks and exceptions unknown, as the record states)",
+        "Flemish decree of 8 May 2009 on the deep subsurface, art. 2, 2° (definition referred to in rubric 1.5; not archived, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "4d97641598a20a18d0a0819520138a6f2939d5e7c9761c3cd5a217d358bf9f98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish historical risk-installation classification under VLAREBO art. 21 and Annex I; relevant to a Belgian construction company only indirectly, when it transfers, acquires or operates on land where such an installation operated before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Row, description and category verified in VLAREBO Annex I version 1356683 (from 1 April 2019) and in the per-rubric Codex item; art. 21 version 1494946 (open-ended, no future version); arts. 61/62 checked including art. 62 version 1553778 from 6 December 2026 (decree of 16 October 2026 amends art. 62, not art. 21 or Annex I). No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-e00f8af6-e41e-43e1-9533-45225bc65b26",
+      "inputSha256": "8374d374540b0545d75dd96fb5ab6f176caffb3f687f86ed3bd9c8ef6766167d",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "True duplicate: the ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000108 states the same VLAREBO Annex I row (rubric 2.4.4., same description, category B; Annex I rubric item and full-annex versions read identically) with no SUPERSEDED/merge edge between the two records. Two active records for one annex row double-count the rule and can drift apart.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-e00f8af6-e41e-43e1-9533-45225bc65b26 (the Annex I family record with the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); carry over any evidence of lk-7016b71a-2f4a-42a2-af92-000000000108 that this record lacks (e.g. a VLAREBO art. 64 transfer-exemption quotation, version 1520649) and mark lk-7016b71a-2f4a-42a2-af92-000000000108 SUPERSEDED by lk-e00f8af6-e41e-43e1-9533-45225bc65b26 with the back edge, per the merge procedure.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The row sits under the Annex I headings '2. Afvalstoffen: inrichtingen voor de verwerking van afvalstoffen overeenkomstig het decreet van 2 juli 1981 ...' and '2.4. Afvalbeheer in het kader van industriële emissies'; the record quotes only the sub-rubric. The thresholds in the sub-rubric already carry the industrial-emissions scope, so this is not a material gap, but the parent heading should be named for table context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name the parent headings of rubric 2 and 2.4 (Annex I version 1356683 / rubric 2 item 1540429) in the actor or a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65bea184d5d14c0141525a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (applied to Annex I rows by footnotes (1) and (4); not archived, rubric-level remarks and exceptions unknown, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "8374d374540b0545d75dd96fb5ab6f176caffb3f687f86ed3bd9c8ef6766167d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish historical risk-installation classification under VLAREBO art. 21 and Annex I; relevant to a Belgian construction company only indirectly, when it transfers, acquires or operates on land where such an installation operated before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Row content verified correct against Annex I versions 1356683 and the per-rubric item; blocked only as a duplicate of ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000108."
+    },
+    {
+      "propositionId": "lk-ed9def83-1338-43e6-b900-539fe0271a47",
+      "inputSha256": "cada5ba1597d0c0cc674bb1a61512283e675875b80a0795de369f128184a21e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e114546b40af6dafc01fc0d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb9f624e3c974ca2b55b4a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19ec668b8dd7e3f32ed9153f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (applied to Annex I rows by footnotes (1) and (4); not archived, rubric-level remarks and exceptions unknown, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "cada5ba1597d0c0cc674bb1a61512283e675875b80a0795de369f128184a21e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish historical risk-installation classification under VLAREBO art. 21 and Annex I; relevant to a Belgian construction company only indirectly, when it transfers, acquires or operates on land where such an installation operated before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Row, description and category verified in VLAREBO Annex I version 1356683 (from 1 April 2019) and in the per-rubric Codex item; art. 21 version 1494946 (open-ended, no future version); arts. 61/62 checked including art. 62 version 1553778 from 6 December 2026 (decree of 16 October 2026 amends art. 62, not art. 21 or Annex I). No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-ef94152b-f3af-4198-bba0-ca99287bef19",
+      "inputSha256": "c57b44f28d95276fcac0b80548530836a0ac7d0dc3a50ca84200d84621135506",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-57d6aa2d8ec269ac464ec189",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c26cbbf4b8071721c8ef43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (applied to Annex I rows by footnotes (1) and (4); not archived, rubric-level remarks and exceptions unknown, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "c57b44f28d95276fcac0b80548530836a0ac7d0dc3a50ca84200d84621135506",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish historical risk-installation classification under VLAREBO art. 21 and Annex I; relevant to a Belgian construction company only indirectly, when it transfers, acquires or operates on land where such an installation operated before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Row, description and category verified in VLAREBO Annex I version 1356683 (from 1 April 2019) and in the per-rubric Codex item; art. 21 version 1494946 (open-ended, no future version); arts. 61/62 checked including art. 62 version 1553778 from 6 December 2026 (decree of 16 October 2026 amends art. 62, not art. 21 or Annex I). No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-f62dcc4d-c964-417d-a245-760779bbb859",
+      "inputSha256": "75b04bbe323393237a6c3aa360ddd8c81e75bc5617bb2361cd53ff60d579b0af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (applied to Annex I rows by footnotes (1) and (4); not archived, rubric-level remarks and exceptions unknown, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "75b04bbe323393237a6c3aa360ddd8c81e75bc5617bb2361cd53ff60d579b0af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish historical risk-installation classification under VLAREBO art. 21 and Annex I; relevant to a Belgian construction company only indirectly, when it transfers, acquires or operates on land where such an installation operated before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Row, description and category verified in VLAREBO Annex I version 1356683 (from 1 April 2019) and in the per-rubric Codex item; art. 21 version 1494946 (open-ended, no future version); arts. 61/62 checked including art. 62 version 1553778 from 6 December 2026 (decree of 16 October 2026 amends art. 62, not art. 21 or Annex I). No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb",
+      "inputSha256": "04f6f1b065d4207c3677afbbeb513debaecaafea3147aeae862914cdfbb76b3e",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "True duplicate: the ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000109 states the same VLAREBO Annex I row (rubric 2.4.5., same description, category B; Annex I rubric item and full-annex versions read identically) with no SUPERSEDED/merge edge between the two records. Two active records for one annex row double-count the rule and can drift apart.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb (the Annex I family record with the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); carry over any evidence of lk-7016b71a-2f4a-42a2-af92-000000000109 that this record lacks (e.g. a VLAREBO art. 64 transfer-exemption quotation, version 1520649) and mark lk-7016b71a-2f4a-42a2-af92-000000000109 SUPERSEDED by lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb with the back edge, per the merge procedure.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The row sits under the Annex I headings '2. Afvalstoffen: inrichtingen voor de verwerking van afvalstoffen overeenkomstig het decreet van 2 juli 1981 ...' and '2.4. Afvalbeheer in het kader van industriële emissies'; the record quotes only the sub-rubric. The thresholds in the sub-rubric already carry the industrial-emissions scope, so this is not a material gap, but the parent heading should be named for table context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name the parent headings of rubric 2 and 2.4 (Annex I version 1356683 / rubric 2 item 1540429) in the actor or a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65bea184d5d14c0141525a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (applied to Annex I rows by footnotes (1) and (4); not archived, rubric-level remarks and exceptions unknown, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "04f6f1b065d4207c3677afbbeb513debaecaafea3147aeae862914cdfbb76b3e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish historical risk-installation classification under VLAREBO art. 21 and Annex I; relevant to a Belgian construction company only indirectly, when it transfers, acquires or operates on land where such an installation operated before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Row content verified correct against Annex I versions 1356683 and the per-rubric item; blocked only as a duplicate of ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000109."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.9,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.2,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 46
+  }
+}

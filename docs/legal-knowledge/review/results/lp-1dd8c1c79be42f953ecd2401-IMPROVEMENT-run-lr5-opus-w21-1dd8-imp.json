@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1dd8c1c79be42f953ecd2401",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-1dd8-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bfb140eb7164f3cb60fbaa36ce368e35e6d7d4aa",
+  "startedAt": "2026-12-16T20:51:51Z",
+  "completedAt": "2026-12-16T20:57:51Z",
+  "assigned": [
+    "lk-9a681e76-15af-468c-adfd-c95a13b17563",
+    "lk-9fea7664-bb8f-4c6d-b47c-6c1d9e2381d6"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error or warning for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w21/stage-imp/run-lr5-opus-w21-1dd8-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  },
+  "items": [
+    {
+      "propositionId": "lk-9a681e76-15af-468c-adfd-c95a13b17563",
+      "inputSha256": "96ad40f8276b6bc64e1d1f1bc205e74a312692dbf23207602825e34edf94995b",
+      "outputSha256": "08d18fa2b908b63eecfb4e87c0c2c41ded26e39ae5186a936fac65c956d939ca",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins the applicant's duty to file an execution declaration and its art. 49 deadlines with a separate rule for another actor: the road manager's discretionary power to impose special execution conditions limited to road usability (art. 48 § 1). It also lists as a 'condition' the art. 52 rule that a worksite exempt from special conditions needs no intervention of the road manager and must be completed on the day it starts; that is an independent obligation, not a condition of the declaration duty, so the Boolean structure misleads.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Keep this record for arts. 47 and 49 (applicant files the declaration with each competent road manager; content; three deadlines). Move art. 48 § 1 (road manager may impose special execution conditions, only on road usability) and art. 52 (simplified procedure: no manager intervention, worksite finished the same day it starts) into separate records linked by DEPENDS_ON, and keep art. 48 § 2 only as context for the 'starting day' deadline.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 47-52 (p-9cfa586425a28e3be644e667, p-e5c928854f6467cff483cde3, p-af4f3c2973f443fad94c2528, p-62803eb56b32de6f839c90c6): art. 48 § 1 is a power of the road manager and art. 52 a separate duty of the declarant. Split into lk-ca781ef3 (arts. 47 and 49, with art. 11 § 2 scope, decree art. 23 content and art. 49 entry into force), lk-ddd137ce (art. 48 with the decree art. 24 exemption and the art. 50 § 1 seven-day term) and lk-ff6b0fe2 (art. 52, with art. 53 scope as context). Original kept as history with lifecycle SPLIT and review null.",
+          "resolutionEvidence": [
+            "p-9cfa586425a28e3be644e667",
+            "p-af4f3c2973f443fad94c2528",
+            "p-e5c928854f6467cff483cde3",
+            "p-62803eb56b32de6f839c90c6",
+            "p-403b7522f838e92730c09802"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The Government used art. 48 § 2: art. 24 of the implementing decree of 4 April 2019 exempts from special execution conditions worksites wholly outside carriageway and cycle path, max 50 m² work zone, completed within 24 hours, repaved within five working days (max three declarations per applicant, place and quarter), and the art. 10 § 2 one-off interventions. The record does not say which worksites fall under the 'starting day' deadline.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation citing decree art. 24 as the exemption that triggers art. 49, 2°.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Decree art. 24 (p-b774b981fd1356c7cd9919fe) verified and quoted in lk-ca781ef3 (art. 49, 2° deadline), lk-ddd137ce and lk-ff6b0fe2, with DEPENDS_ON links to the existing art. 24 record lk-7b86797a.",
+          "resolutionEvidence": ["p-b774b981fd1356c7cd9919fe"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record joins the applicant's declaration duty and filing deadlines (arts. 47 and 49) with two independently amendable rules of different actor or consequence: the road manager's power to impose special execution conditions limited to road usability (art. 48 § 1, actor road manager; stated as a 'condition' and in the title) and the art. 52 rule that a declared worksite exempt from special conditions must be completed on the day it starts (a separate substantive obligation hidden in the conditions list). No other proposition records art. 48 or art. 52.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Keep this record for arts. 47 and 49 (declaration to every competent road manager, minimum content, three filing deadlines; the art. 48 § 2 exemption only as the criterion for the 'day of start' deadline). Create a successor for art. 48 § 1 (road manager may impose special execution conditions, exclusively on road usability; Government exemption under § 2 and decree art. 24) and a successor for art. 52 (no manager intervention; declarant completes the worksite on the same day it starts). Link them with relationships and remove art. 48 § 1 from the title.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: art. 48 § 1 and art. 52 moved to successors lk-ddd137ce and lk-ff6b0fe2; art. 48 § 2 / decree art. 24 kept in lk-ca781ef3 only as the criterion for the starting-day deadline. No other active record states art. 48 or art. 52 (searched by passage ID).",
+          "resolutionEvidence": [
+            "p-e5c928854f6467cff483cde3",
+            "p-62803eb56b32de6f839c90c6",
+            "p-b774b981fd1356c7cd9919fe"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cfa586425a28e3be644e667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5c928854f6467cff483cde3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af4f3c2973f443fad94c2528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403b7522f838e92730c09802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2ea597fe431a8a735bf41af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a607ef15341492e5f56abca9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f63ca7606c62303063df7d6e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments of the ordinance of 3 May 2018 or the decree of 4 April 2019 after the archived Justel copies (none recorded there)"
+      ],
+      "notes": "Arts. 11, 47-53 of the ordinance and arts. 23, 24 and 49 of the decree re-read in the archive. No GPT-6.2 result mentions this record. Successors: lk-ca781ef3, lk-ddd137ce, lk-ff6b0fe2. Unassigned records lk-7b86797a, lk-cf434c02 and lk-feb5532c mention lk-9a681e76 in limitation text only (no relationship).",
+      "successorIds": [
+        "lk-ca781ef3-b1a4-4c4e-b716-33dfdb0b8300",
+        "lk-ddd137ce-f389-458b-ab45-b6dae11e9bfa",
+        "lk-ff6b0fe2-5536-42bb-829e-e66b9778228b"
+      ]
+    },
+    {
+      "propositionId": "lk-9fea7664-bb8f-4c6d-b47c-6c1d9e2381d6",
+      "inputSha256": "99dd4dfab7fada1c330bab70666cd7b640ceba1b38c5bcaa45385c124fc4a189",
+      "outputSha256": "94ca9d88361265d09afc758387721eed24fe5a393b0ca185c97c29a55ecae837",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines independently amendable rules with different actors and consequences: repeat-offence doubling/tripling and caps (art. 81 § 7, offender), indexation of the amounts (art. 81 § 8 and decree art. 44, Government formula) and joint and several liability of all applicants on one site for paying the fines (art. 81 § 9, every verzoeker including persons who did not commit the infringement). Joint liability is a distinct consequence for a distinct actor and matters on its own to a contractor who is co-applicant.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e6", "e7"],
+          "proposedCorrection": "Split: (a) art. 81 § 7 repeat offences and the 100,000/150,000 euro caps; (b) art. 81 § 9 joint liability of all applicants on the same worksite for the fines; keep the indexation (§ 8, decree art. 44) as a limitation or separate financial record. Also move indexation out of 'exceptions': it is not an exception to the repeat-offence rule.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 81 §§ 7-9 (p-a1eff7e515c121605ce7e85b) and decree art. 44 (p-5a2a07d7d8478d7442d84e68). Split into lk-e94d35d1 (§ 7 repeat offences and caps, § 6 base cap as context), lk-96e78d38 (§ 9 joint liability, art. 2, 6° definition) and lk-bda88f6e (§ 8 and decree art. 44 indexation, as its own rule rather than an exception). Original kept as history with lifecycle SPLIT and review null.",
+          "resolutionEvidence": [
+            "p-a1eff7e515c121605ce7e85b",
+            "p-5a2a07d7d8478d7442d84e68",
+            "p-3aca0917a507635db2869203"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. 81 § 9 (all persons with applicant status on the same worksite answer jointly and severally for payment of the fines) is a distinct rule with a different actor (co-applicants who need not be the offender, e.g. the client and the executing contractor) and a different consequence (joint liability for payment) from the repeat-offence doubling/tripling and caps of § 7. It is independently amendable and no other proposition records it; combining them makes the actor field mix offenders and non-offending co-applicants.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Keep this record for § 7 (doubling for a second identical infringement within one year after a final administrative conviction; tripling for further infringements within one year after the conviction for the second; cumulation caps 100,000 and 150,000 euro), with the § 8 / decree art. 44 indexation as a quantity note. Create a successor record for § 9: every person having the status of applicant (verzoeker, art. 2, 6°) on the same worksite is jointly liable for payment of art. 81 fines; note art. 55 (joint liability for the Book III obligations) as context. Remove § 9 from this title and actor.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: § 9 moved to lk-96e78d38 with the art. 2, 6° applicant definition and art. 55 (Book III joint liability) as read context; reviewer b's suggestion to keep indexation as a note in the § 7 record was not followed because § 8 covers every art. 81 amount, so reviewer a's separate record was chosen.",
+          "resolutionEvidence": [
+            "p-a1eff7e515c121605ce7e85b",
+            "p-1526e6e76a12658c3029cfe5",
+            "p-7d57f40981639244c92413bb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a2a07d7d8478d7442d84e68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d3175ceddcc2a727518b63",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consumer price index figures (not archived)",
+        "Amendments of the ordinance of 3 May 2018 after the archived Justel copy (none recorded there)"
+      ],
+      "notes": "No GPT-6.2 result mentions this record. Successors: lk-e94d35d1, lk-96e78d38, lk-bda88f6e. Administrative fines follow the ordinance; Criminal Code art. 78 not applied. No unassigned record has a relationship to lk-9fea7664.",
+      "successorIds": [
+        "lk-e94d35d1-4855-4613-814b-cecb678e494b",
+        "lk-96e78d38-489d-490d-8199-b74867bd441a",
+        "lk-bda88f6e-c65f-4d2e-a5aa-3cf8a4d7828e"
+      ]
+    }
+  ]
+}

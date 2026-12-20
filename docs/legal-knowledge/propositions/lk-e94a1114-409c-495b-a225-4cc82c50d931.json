@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e94a1114-409c-495b-a225-4cc82c50d931",
   "kind": "obligation",
   "title": "Acceptance principle, guarantee-period damage reports and the contractor's liability until final acceptance in public works (royal decree of 14 January 2013, arts. 64, 65 § 2 and 84): performance is accepted only after satisfactory controls, inspections and prescribed tests, with provisional acceptance after completion and final acceptance at the end of the guarantee period marking full completion of the contract, without prejudice to Civil Code arts. 1792 and 2270; the contractor is liable for all works by it or its subcontractors until final acceptance of the whole and must carry out the works and repairs needed to keep the work in good condition during the guarantee period, but after provisional acceptance is not liable for damage that is not its fault; from provisional acceptance it is liable for the stability of the work and proper execution under Civil Code arts. 1792 and 2270; the contractor is liable for damage or breakdown during the guarantee period only if a dated and signed report by the managing official is drawn up before the guarantee period ends and notified within thirty days",
@@ -146,7 +146,8 @@
     "The Civil Code articles 1792 and 2270 referred to are old Civil Code provisions on ten-year liability; the regulatory register notes their repeal and replacement from 1 September 2027 by the Law of 22 July 2026. How the references read after that date was not verified.",
     "Quotes cut at damaged characters ('v' for vóór, 'be' for beëindiging). Art. 65 is in the common part and also governs supplies and services; its §§ 3-5 (replacement of defective products, extended guarantee period) concern supplies and were not stated as claims.",
     "For Flie: An accepted work order in Flie is an internal sign-off, not a statutory provisional or final acceptance; Flie must not label it as such. Weather days recorded in Flie are internal records.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16: split into atomic successors lk-9de2157a-52df-444b-a77d-a51e7a482bf3, lk-4fd76523-b770-4697-a6b7-6d60737d6918, lk-c2c33183-2a12-491e-8159-27e42899f26f, lk-ae5d6ae9-43b0-4b4f-a21e-00f7bdd2a69a, lk-5fc145fc-68ec-4a5f-b3f9-d481af35f95f (art. 64 acceptance principle; art. 65 § 2 damage report; art. 84 § 1 liability until final acceptance; art. 84 § 1 upkeep during the guarantee period; art. 84 § 2 ten-year liability). The successors also record that the Act of 22 July 2026 repeals old Civil Code arts. 1792 and 2270 from 1 September 2027. This record is kept for history; use the successors."
   ],
   "secondOpinions": [
     {
@@ -156,14 +157,16 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "b427b80d0a400df01cf3abaf8727a8a6ce6475ef4aa3d0427bb2cc3ace64a100",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 64, 65 and 84 of the royal decree of 14 January 2013 were read in full and every claim has a quote that says it; the coming repeal of Civil Code arts. 1792 and 2270 is named in a limitation. It applies to a company running Flie when it performs a public contract within the decree's scope."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining arts. 64, 65 § 2 and 84 of the royal decree of 14 January 2013; two blind Opus initial reviews (run-lr5-opus-w7-a55c-a and -b, 16 December 2026) found provisions with different scopes, actors and triggers. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-9de2157a-52df-444b-a77d-a51e7a482bf3",
+      "lk-4fd76523-b770-4697-a6b7-6d60737d6918",
+      "lk-c2c33183-2a12-491e-8159-27e42899f26f",
+      "lk-ae5d6ae9-43b0-4b4f-a21e-00f7bdd2a69a",
+      "lk-5fc145fc-68ec-4a5f-b3f9-d481af35f95f"
+    ]
   }
 }

@@ -1,0 +1,564 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-69667dde4af361e4767cb279",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-6966-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "406361ec2ca900b30289fa3c43c186668127a4a4",
+  "startedAt": "2026-12-15T21:08:01Z",
+  "completedAt": "2026-12-15T21:10:54Z",
+  "assigned": [
+    "lk-656adefd-04f1-472c-b156-3cbf7e990400",
+    "lk-b3abddd1-7d2e-4d94-9039-8a706817e531",
+    "lk-c19b80a5-e68e-4cbc-a7e7-029b1a4847e8",
+    "lk-c6e74e41-1743-4e19-9fd1-32a3abd85059",
+    "lk-c77298f4-be82-4a63-9147-f31f6d38ea97",
+    "lk-cb91a56d-c94c-49b7-8435-434980794716",
+    "lk-cfa06dcd-d3c4-47b3-90fb-3cb8a4a81243",
+    "lk-d09670cf-dc36-4de0-9c05-17c6b4cdfef8",
+    "lk-d44e6428-d6b7-4fca-acab-6d77cfe46e03",
+    "lk-df3eb193-1062-4d05-a58a-60b12efc2ff6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-656adefd-04f1-472c-b156-3cbf7e990400",
+      "inputSha256": "1e6e4cfb9fd47bfc2fad35ceef22baf33592a6f8bb7abc8a06eeb6ec1e250512",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5284658070b2ae87342e7430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1745532dc5726ec5f5d50ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4775b7e2266822a4df13efab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8500c178114b0084da7cbfeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01938f4f90145db42b517a21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de5b3799e99f5d5c9c4eef2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24144c6660cac53ccd44004e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56a6aec1b245f343a7d01c6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e6e4cfb9fd47bfc2fad35ceef22baf33592a6f8bb7abc8a06eeb6ec1e250512",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal phytolicence rules bind any construction worker who professionally applies plant protection products (e.g. weed control on sites or grounds).",
+        "blind": true
+      },
+      "notes": "Arts. 34 §§ 1, 4, 5, 37, 38 and 50 verified verbatim; training counts map correctly to NP, P1, P2s, P2, P3; historical art. 50 derogation correctly bounded. Art. 39 refusal/withdrawal not needed for this deadline."
+    },
+    {
+      "propositionId": "lk-b3abddd1-7d2e-4d94-9039-8a706817e531",
+      "inputSha256": "6958f410f8c295c5ae633226b4243ec3098471f43b85ee646705318643af3170",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The transitional chapter 9 (arts. 49 to 56) is not mentioned: during 1 Sept 2013 to 31 Aug 2015 holders of earlier 'erkend verkoper/gebruiker' recognitions, diplomas or experience were deemed to meet art. 34 § 3 (arts. 51 to 56). Art. 56 § 3 further states that an application for an 'Assistent professioneel gebruik' licence is made by the art. 21 § 1 holder of a P2 or P3 licence (the supervisor); it sits in the transitional chapter but its own wording carries no 'gedurende de overgangsperiode' limit, so whether it still governs who files a P1 application is uncertain and bears on the actor claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e16"],
+          "proposedCorrection": "Add a limitation: historical transitional deemed-compliance routes (arts. 49, 51 to 56) and art. 56 § 3 (P1 application made by the supervising P2/P3 holder; whether it still applies after the transitional period is unknown).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ea5fbe14f95ed6f482ec263",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34a0f060d14d5696b9b7cb32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b29656c30d8fcd8d5f76907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8500c178114b0084da7cbfeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01938f4f90145db42b517a21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5284658070b2ae87342e7430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1745532dc5726ec5f5d50ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4775b7e2266822a4df13efab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6958f410f8c295c5ae633226b4243ec3098471f43b85ee646705318643af3170",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal phytolicence eligibility applies to construction workers who need a licence to use professional plant protection products.",
+        "blind": true
+      },
+      "notes": "Arts. 31, 32, 34 §§ 1-3, 36 verified; ages, six-year rule and training counts correct. Grant, application and art. 36 limit are one procedure, acceptable atomicity."
+    },
+    {
+      "propositionId": "lk-c19b80a5-e68e-4cbc-a7e7-029b1a4847e8",
+      "inputSha256": "9d039018d48ab7dd032a36c3273f7f3139155e095abaa1fcbeded89e2d9a51b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-939c7717cd1fed9448c3b63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cd44caf423fc9b4fbfdab3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d65c939148b93528db4d4065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf148bb367c8797c8e17a3fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d039018d48ab7dd032a36c3273f7f3139155e095abaa1fcbeded89e2d9a51b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company buying professional plant protection products depends on this sales restriction and collection arrangement; the binding duty is on the distributor.",
+        "blind": true
+      },
+      "notes": "Arts. 14 and 15 verified; art. 14 § 2 derogation and the § 1-only scope of collection correctly stated; arts. 16 and 17 linked in limitations. Art. 14 § 2 is a derogation stored as a condition; acceptable."
+    },
+    {
+      "propositionId": "lk-c6e74e41-1743-4e19-9fd1-32a3abd85059",
+      "inputSha256": "3c0a8ab4a98c44fdc327021d35ed372b40ea9eea8d51bc25840d2b02bda0a65b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7839be2d915e765750a33507",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-890d35b80b54dc9ef9153325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1513416ac67fd75a552969d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bd3df50ccad9047ff71c14e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3c0a8ab4a98c44fdc327021d35ed372b40ea9eea8d51bc25840d2b02bda0a65b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor working in a client's establishment (not a temporary or mobile site) is the counterparty who signs the host's prior-permission document.",
+        "blind": true
+      },
+      "notes": "Art. III.3-28 verified; scope via III.3-1 -> III.1-1 (excludes temporary or mobile construction sites) checked in the archived text and correctly stated in limitations. III.3-29 (own employees) is a different actor."
+    },
+    {
+      "propositionId": "lk-c77298f4-be82-4a63-9147-f31f6d38ea97",
+      "inputSha256": "d68df09948fabd07f9c6519ab61e511e5f61e7cd7292bfb97c045a8adc1fafe0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Two independently amendable duties with different triggers are joined: the per-worker workbook (art. V.4-9 1°, content and per-activity entries in arts. V.4-10 and V.4-11, kept by the employer and signed) and the per-activity register (art. V.4-9 2°, V.4-12). The workbook duty is stated only as 'give a workbook', omitting that the employer keeps it and records date, place, maximum pressure, decompression time and responsible person after each activity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) the workbook duty (V.4-9 1°, V.4-10, V.4-11) and (b) the register duty (V.4-9 2°, V.4-12), each with its own evidence.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Provisions of the same title that change the register are missed. Art. V.4-29 derogates from V.4-12 second paragraph 5° for compressed-air caisson work (a temporary or mobile construction site by definition, V.4-2 4°) and adds names of caisson workers, chief and site managers, locking-in/out data, duration, per-worker maximum pressure and times, oxygen use, recompression chamber use, tables, explosives and open-fire justifications; V.4-30 adds recompression details; V.4-23 adds diving profile, pressure, decompression and equipment for diving; V.4-28 puts the work plan in the register; V.4-31 makes the register part of the coordination journal where one is required. The title scope V.4-1 (only diving or caisson work at >= 100 hPa above atmospheric; excludes diving without breathing apparatus and pressure-resistant suits) is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e14"],
+          "proposedCorrection": "In the register record, add the V.4-1 scope and exclusions, the V.4-23, V.4-28, V.4-29 (derogation from V.4-12 5°), V.4-30 additions and V.4-31 integration into the coordination journal, with quotes from the archived Codex.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2a189bc584f7b6db5c418ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cf3e8d3f23b079e4a115592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da575c12e154f95951c360c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fe8494df9139715bff1abd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825e69065c58db1905037a48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7b2129d40fa3a9779779aa5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d68df09948fabd07f9c6519ab61e511e5f61e7cd7292bfb97c045a8adc1fafe0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Compressed-air caisson work is construction-site work under V.4-2 4°, so the register rules apply to construction companies doing such work.",
+        "blind": true
+      },
+      "notes": "Register items 1-10, rescue variant and 20-year retention verified; problem is bundling and missed caisson/diving derogations and additions in the same title."
+    },
+    {
+      "propositionId": "lk-cb91a56d-c94c-49b7-8435-434980794716",
+      "inputSha256": "6ae6bdbfd50eb2dfa28be1206f822345c5dc49495275d0676f070ddc6b3fbd1d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Joins two independently amendable duties with different actors: the restriction on who may carry out asbestos demolition/removal (art. VI.3-50, recognition under title 4, amended 22 Dec 2025) and the employer's work-plan duty (art. VI.3-51, amended 9 March 2023). The actor 'companies carrying out demolition' does not match VI.3-51, which binds 'de werkgever'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split into (a) VI.3-50 recognition/listing restriction with the simple-operations derogation and the VI.4-20 second-paragraph conditions (notification to HUA, own company only, no work for third parties) and (b) the VI.3-51 work-plan duty of the employer.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The work plan must also contain the items of art. VI.3-43 second paragraph b) to f) (nature, sequence and duration; site plan with collective measures; methods; PPE; equipment for protection and decontamination), and art. VI.3-64 adds the annex VI.3-4 1.A to 1.D measures for the sealed zone; VI.3-10 requires the plan to be adapted when uninventoried asbestos is found. Not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "In the work-plan record, list the VI.3-43 b)-f) contents by reference and note VI.3-64 and VI.3-10.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19e1f3f34c95ff810de28a55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f8037e5e50330c83281713",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-411569aeacdc4f6bc15666f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86184b8f8d5e1edc8249485",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac97b1ac5ba49c1cc99468f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6ae6bdbfd50eb2dfa28be1206f822345c5dc49495275d0676f070ddc6b3fbd1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Asbestos demolition and removal is core construction work in Belgium.",
+        "blind": true
+      },
+      "notes": "Quotes verified; VI.3-50 second paragraph in force 22-12-2025. Substance correct, but compound record and incomplete plan content."
+    },
+    {
+      "propositionId": "lk-cfa06dcd-d3c4-47b3-90fb-3cb8a4a81243",
+      "inputSha256": "84bd2a6c2396be376001f64e08c2f63a3fcbf4d0c6e2495954a4830e13e92605",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Five separate articles (IV.4-10 storage of accessories, IV.4-11 overlapping machines, IV.4-12 mobile equipment stability, IV.4-13 signaller, IV.4-14 manual slinging), each with its own trigger and independently amendable, are bundled in one record; the signaller duty appears only as a condition, not as an action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into one record per article (or at least storage; collision measures for overlapping machines; anti-tipping for mobile equipment; signaller appointment; manual slinging), and consider IV.4-15 (planning, supervision and a coordination procedure for tandem lifts) as a linked record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-623d0f17a6e1b823f9d7a048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b69fc134c4838ca38c295ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57e16c0d26bb090dc4cc95a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea3fe353e19c345b8661ada2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c77b62aeb59b31d8537e6e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71078968a03208b400eb6967",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cbe8128e39abd875aa01cbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "84bd2a6c2396be376001f64e08c2f63a3fcbf4d0c6e2495954a4830e13e92605",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Cranes and mobile lifting equipment are used on construction sites; Book IV title 4 applies to the employer using them.",
+        "blind": true
+      },
+      "notes": "All quotes verified against IV.4-10 to IV.4-14; content accurate, only the bundling is the problem. IV.4-15 neighbouring duty not covered."
+    },
+    {
+      "propositionId": "lk-d09670cf-dc36-4de0-9c05-17c6b4cdfef8",
+      "inputSha256": "fb1a3e1713e2d00f7436bacd9a905c8f14875934d2b7d31da97425e70ea45bda",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dae3faa5b2269d600f22b666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7d607fa09253d11b44919b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c6fadc9af6c79f37d90ab70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fb1a3e1713e2d00f7436bacd9a905c8f14875934d2b7d31da97425e70ea45bda",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Outdoor workplaces include construction sites, so heating devices from 1 November to 31 March apply to construction employers.",
+        "blind": true
+      },
+      "notes": "Art. V.1-6 verified; 5 °C threshold, period and representatives' agreement option correct. The third paragraph is a permission rather than a condition; acceptable."
+    },
+    {
+      "propositionId": "lk-d44e6428-d6b7-4fca-acab-6d77cfe46e03",
+      "inputSha256": "6d6f7831ef9f1b1caccaabfe9718468306af3565ad70373325c3ae79c8175369",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The fallback keeper (prevention adviser heading the internal service where the psychosocial adviser is external and no confidential person is designated) and the content of the statements (description and dates of violence, harassment or unwanted sexual behaviour) in /action are stated without a supporting quote.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add quotes from art. I.3-3 § 1 fourth and fifth paragraphs for the fallback keeper and the statement content.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bf65eea81f95391c935dd98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c119bf2613f85f5adfefef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816e19a7d111cd8fe662f3ea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6d6f7831ef9f1b1caccaabfe9718468306af3565ad70373325c3ae79c8175369",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers meet clients and third parties on sites, so the employer's psychosocial risk analysis must consider the third-party register.",
+        "blind": true
+      },
+      "notes": "Art. I.3-3 § 1 verified; access list, anonymity, inspector access and five-year retention correct."
+    },
+    {
+      "propositionId": "lk-df3eb193-1062-4d05-a58a-60b12efc2ff6",
+      "inputSha256": "a0d079642701e2167944dd019e3f7d3960e8944ccb2504ccb6aff8714c171a71",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-112e958d123bfbf6fdbf20b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dac543f03a668e62a3d844b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ff4f1b7f73bf156b0f06d4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 13 March 2011 on compulsory inspection of sprayers (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a0d079642701e2167944dd019e3f7d3960e8944ccb2504ccb6aff8714c171a71",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company whose workers apply professional plant protection products with equipment is a professional user under art. 2 7°.",
+        "blind": true
+      },
+      "notes": "Art. 25 verified; no interval set; the separate compulsory sprayer inspection decree is correctly flagged as unread."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.6,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

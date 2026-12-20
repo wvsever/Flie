@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-57a8959c-795d-4cd0-9ded-0610bd1502e7",
+  "kind": "financial",
+  "title": "Brussels gas technical regulation as amended by Brugel decision 414 (applicable from 1 January 2027), art. 3.55: in the non-standard connection procedure, the technical solutions and settings may be adapted for reasons of network safety, reliability and efficiency at the distribution system operator's reasoned request; the operator bears the cost unless the adaptation results from a modification of the user's installations or from a regulatory modification (the article does not say who then pays)",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-6acbe183a7517c0dae80a5be",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 2. Que les modifications du règlement technique entrent en vigueur au 1er janvier 2027."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-5f6acb1fa66b5888678e961e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 3.55. Les solutions techniques et les paramètres de réglage peuvent être adaptés, pour des\nraisons liées à la sécurité, à la fiabilité et à l'efficacité du réseau, sur demande motivée du gestionnaire\ndu réseau de distribution."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-5f6acb1fa66b5888678e961e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le coût de ces adaptations est à la charge du gestionnaire du réseau de distribution, sauf si elles\nrésultent d'une modification des installations de l'utilisateur du réseau ou d’une modification\nréglementaire."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-a41d93f6d195cd27a55d2147",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 3.1. Le présent Titre fixe les droits et obligations du gestionnaire du réseau de distribution\net les droits et obligations des utilisateurs du réseau en ce qui concerne le raccordement au réseau de\ndistribution. À ce titre, le présent Titre s’applique :\n1° aux installations de raccordement ;"
+    }
+  ],
+  "actor": {
+    "text": "Distribution system operator requesting the adaptation; network user whose installations are concerned.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "action": {
+    "text": "The operator bears the cost of adapting technical solutions and settings it requests, unless the adaptation results from a modification of the user's installations or from a regulatory modification.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The adaptation is made for reasons of safety, reliability and efficiency of the network, at the operator's reasoned request.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Title III (connection code) fixes the rights and obligations of the operator and users for connection and applies to connection installations and users' installations (art. 3.1).",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Adaptations resulting from a modification of the user's installations or from a regulatory modification are not borne by the operator; the article does not name who pays them.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Applies from 1 January 2027 (decision 414 art. 2).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Brugel decision 414 of 20 October 2026 (source registry status FUTURE_EFFECTIVE), approving Sibelga's amended and renumbered gas distribution technical regulation, annexed in full; its art. 2 puts the amendments into force on 1 January 2027. Its Gazette publication is not archived. Decision art. 1 names the electricity regulation by a slip; its title, legal basis (art. 9 of the gas ordinance) and annex concern gas. Authority INSTRUCTION: a regulation approved by the regulator Brugel; the gas ordinance was not read.",
+    "Art. 3.55 sits in sub-section 2.3.3 (detailed study and connection project) of section 2.3 (non-standard connection request) of the amended regulation. Until 31 December 2026 the rule is art. 103 of the 2018 regulation without the regulatory-change exception (record lk-12653fc1-e66c-44b0-b567-26d9ca67626d); this record is not current law before 1 January 2027. What counts as a 'modification réglementaire' is not defined in the text read.",
+    "LR5 improvement 2026-12-16: created as the 2027 version of the adaptation-cost rule from Brugel decision 414 (reviewer finding on lk-83b5399c-a135-4483-85f4-197c1c16da62: art. 3.55 adds a regulatory-change exception).",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "legalValidity": {
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e1"],
+      "note": "Decision 414 art. 2."
+    },
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e1"],
+      "note": "Decision 414 art. 2."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived decision; later amendments not checked."
+    },
+    "publication": {
+      "status": "UNKNOWN",
+      "note": "Gazette publication of decision 414 not archived."
+    },
+    "verifiedOn": "2026-12-16"
+  },
+  "review": null
+}

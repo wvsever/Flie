@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8653bd880ca116a79cc3203c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-8653-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cdaf6891690dbf770c0ec8f67f8b2e3d97243a24",
+  "startedAt": "2026-12-16T15:30:29Z",
+  "completedAt": "2026-12-16T15:36:16Z",
+  "assigned": ["lk-68560b7a-ee04-474c-8c26-c877d10d2a05"],
+  "items": [
+    {
+      "propositionId": "lk-68560b7a-ee04-474c-8c26-c877d10d2a05",
+      "inputSha256": "9a093c006b67943326bcfa5b83301a18ba37b5d71a6a6a979a737985d1ec0da2",
+      "outputSha256": "1a940b9b74f52fda0aa0eaa42ad71070b664eb13251f18f3ac6d691a04d0a642",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The deadline only applies under the prerequisites of art. 31 §1, 1°: risk land on which, according to the land information register, no exploratory soil investigation has yet been carried out, with one or more risk installations marked 'O' in VLAREBO Annex 1 that are (still) operated and whose operation started before 29 October 1995. Conditions are empty and the action only refers to 'category identified in paragraph 1(1)', so the record cannot be applied without the unquoted §1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Quote art. 31 §1, 1° as evidence and add conditions: (1) no exploratory soil investigation recorded in the land information register; (2) one or more VLAREBO Annex 1 'O' risk installations currently operated on the land; (3) operation started before 29 October 1995 (all cumulative).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the three cumulative art. 31, § 1, 1° prerequisites as conditions (no exploratory investigation in the land information register; VLAREBO Annex 1 'O' risk installation currently operated; operation started before 29 October 1995), quoting § 1 from Codex version 1329949.",
+          "resolutionEvidence": ["e3", "e4", "p-5ec9643f4e6c5838931d3e99"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Art. 31 §1, last paragraph, makes the soil remediation expert who led the investigation submit the report to OVAM; the operator bears initiative and cost. The action implies the operator submits.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the operator has the investigation carried out at its initiative and cost and that the soil remediation expert submits the report to OVAM before 31 January 2027.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Actor and action now state that the operator has the investigation carried out at its initiative and cost and that the soil remediation expert who led it submits the report to OVAM.",
+          "resolutionEvidence": ["e3", "e5", "p-5ec9643f4e6c5838931d3e99"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] A future version of art. 31 (id 1429116, start 3000-01-01, date to be set by the Flemish Government) is archived; §2, 1° is unchanged but the commencement is unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that a future art. 31 version with unknown commencement is archived and keeps the same deadline.",
+          "resolutionNote": "Limitation added: future art. 31 version 1429116 (start 3000-01-01 placeholder, date to be set by the Flemish Government) is archived, commencement unknown, not in force; it keeps § 1, 1° and § 2, 1° unchanged and only drops the § 3 appeal sentence (verified by text comparison).",
+          "resolutionEvidence": ["e1", "e2", "p-ebd4450c8c76bf131a38bf47"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The conditions array is empty although §1 1° sets cumulative prerequisites: risk land with no exploratory investigation recorded in the land information register, one or more Annex 1 VLAREBO installations with letter O, currently operated, operation started before 29 October 1995. They are only implied by reference to 'paragraph 1(1)'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the §1 1° prerequisites as conditions, citing passage p-5ec9643f4e6c5838931d3e99.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f1: prerequisites added as conditions citing p-5ec9643f4e6c5838931d3e99.",
+          "resolutionEvidence": ["e3", "e4", "p-5ec9643f4e6c5838931d3e99"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Under art. 31 §1 last paragraph the soil remediation expert who led the investigation submits the report to OVAM; the operator bears initiative and cost. The action attributes submission to the operator.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the operator must have the investigation carried out (at own initiative and cost) and that the supervising soil remediation expert files the report with OVAM before 31 January 2027.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same as Opus a f2: operator bears initiative and cost; the soil remediation expert files the report.",
+          "resolutionEvidence": ["e3", "e5", "p-5ec9643f4e6c5838931d3e99"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Reviewers disagreed only on severity of the missing § 1, 1° conditions (a MAJOR, b MINOR); resolved either way because the action referred to an unquoted paragraph. Verified in the archived Soil Decree (Codex version 1329949, current; future version 1429116 with unknown commencement compared line by line). The § 3 owner exemption, § 4 transfer and art. 102/156 do not apply to the operator under § 1, 1°; no other active record states art. 31 § 1, 1° or § 2, 1°. No GPT-6.2 result mentions this ID. No relationships added; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8202 propositions; no warning for the assigned record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w17/stage-imp/run-lr5-opus-w17-8653-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

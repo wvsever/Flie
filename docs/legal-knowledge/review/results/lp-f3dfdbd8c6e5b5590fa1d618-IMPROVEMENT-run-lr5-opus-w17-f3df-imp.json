@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f3dfdbd8c6e5b5590fa1d618",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-f3df-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cdaf6891690dbf770c0ec8f67f8b2e3d97243a24",
+  "startedAt": "2026-12-16T15:30:32Z",
+  "completedAt": "2026-12-16T15:37:10Z",
+  "assigned": [
+    "lk-41a60194-8155-41d2-a18a-cf3f41714895",
+    "lk-45f21869-f95a-4b33-a615-bb9c5b8ea372"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-41a60194-8155-41d2-a18a-cf3f41714895",
+      "inputSha256": "57f5f60b9507fab6e28e5d281756b7d9a5b982d5891c1845a1c75aef13e39f4b",
+      "outputSha256": "cd9f5bc6c31b3b0395ab17d4cf9d45b207292171975e0fd93ddf73c3382fc24b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w17-f3df-a] The exceptions array omits the Art. 21 second-paragraph exclusions (notably temporary and mobile installations), and the conditions omit Annex I footnotes (1)/(4) and the post-31 May 2015 column-8 route; the limitation relies on an OVAM historical list (guidance).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13", "e14"],
+          "proposedCorrection": "Add the Art. 21 exclusions and Annex I footnotes (1) and (4) as evidence-backed conditions/exceptions, as in the 1.3 and 15.2 records; keep the OVAM point as an unverified limitation labelled guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added Art. 21 (version 1494946) second-paragraph exclusions and Annex I footnotes (1) and (4) (version 1540429) with the column-8 route, identical to sibling records 1.3 and 15.2; OVAM list relabelled as unverified guidance."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w17-f3df-b] The exceptions array is empty and omits the binding Art. 21, second paragraph exclusions (closed before 11 February 1946, temporary installations under DABM 5.1.1, 11°, mobile installations under 5.1.1, 10°, functional paving with distinguishable waste, installations within remediation works covered by a conformity certificate). Rubric 1.2 is the rubric most likely met at a construction site.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add evidence from p-b564b7b32e629bfb1133cd69 (art. 21, first paragraph 1° and second paragraph 1°-5°) and from p-4b62adab5e717eb82d53e244 (Annex I notes (1) and (4)). Add the art. 21 exclusions as exceptions, with the condition that operations begun after 31 May 2015 fall under DABM classification column 8.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO Art. 21 version 1494946 (from 12 February 2024, no end): 'De volgende inrichtingen worden ... niet beschouwd als risico-inrichtingen : 1° ... 5° ...'. Added e8-e14 (Art. 21) and e6-e7 (Annex I footnotes (1) and (4)) as condition and exception, plus e15 quoting DABM art. 5.1.1, 11° (version from 3 November 2026): temporary installations designated by the Flemish Government, for at most one year when linked to a construction site. Which installations are designated was not checked and is stated as unknown.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69",
+            "p-4b62adab5e717eb82d53e244",
+            "p-a3b8677900575155d26288ba"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus run-lr5-opus-w17-f3df-b] The limitation rests the construction-site temporary-storage exclusion on an OVAM historical classification list and a research-results note (guidance/derived material); the 31 May 2015 VLAREM I rubric text is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Lead with the binding art. 21 exclusion of temporary installations and footnote (4). Label the rubric-specific construction-site exclusion as unverified until the historical VLAREM I list is archived, and drop the research-results path reference.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The binding Art. 21 exclusion now leads in exceptions; the limitation labels the OVAM list as guidance, states the 31 May 2015 VLAREM I rubric text as unknown (not archived) and no longer cites the research-results file."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical VLAREM I Annex 1 classification list as in force on 31 May 2015 (incorporated by VLAREBO Annex I footnote (4)); not archived",
+        "Flemish Government designation of temporary installations under DABM art. 5.1.1, 11°; not checked"
+      ],
+      "notes": "Reviewers agreed on the defect (a: MINOR, b: MAJOR); fixed as in sibling records 1.3 (lk-4b27059c) and 15.2 (lk-3ddbbc43). Category A for rubric 1.2 unchanged. No split.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-45f21869-f95a-4b33-a615-bb9c5b8ea372",
+      "inputSha256": "a8f21aa2942fc7b51cd794c00fa06bafc1520ed50c67f50fe82f8b060157a28d",
+      "outputSha256": "e9eff0fd1c6a530fde17498d710c9826daf81e286148b515e30971395054c924",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-f3df-a] Art. 91 VLAREBO (version 1520652) is archived in full, but the record stops at 6 a) 4); it omits 6 b)-i) and 7 (written agreement under Art. 56 Bodemdecreet) in passage p-398fe70d0ab612ccdf17f22b. The limitation that the full requirements remain to be checked is wrong.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e15"],
+          "proposedCorrection": "Cite p-398fe70d0ab612ccdf17f22b and add items 6 b)-i) and 7 to the action (or split the minimum-content list into coherent records), and remove the stale limitation.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified in Codex version 1520652 (from 23 January 2025, no end, no later version archived): items 6° b) to i) and 7° are in p-398fe70d0ab612ccdf17f22b. Added them as e21-e29 and to the action; removed the stale limitation. Kept as one record (one minimum-content rule of one article) rather than splitting. Added the Soil Decree art. 56 scope (e31), the Art. 92 incompleteness consequence (e30), the Soil Decree art. 57 version from 6 December 2026 (e32) and the unknown status of the DABM art. 4.3.2, § 2bis cross-reference.",
+          "resolutionEvidence": [
+            "p-398fe70d0ab612ccdf17f22b",
+            "p-a9824cc2f66aeabcc6d595d4",
+            "p-15d43f4eb81bffbf8a015780",
+            "p-c13248e9a4fbf00dc1a55fb1",
+            "p-5ff338290e4604382c720c37"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-f3df-b] The record cites art. 91 only up to 6° a) 4); 6° b)-i) and 7° (neighbouring passage p-398fe70d0ab612ccdf17f22b) are omitted while the limitation defers this archived text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite the complete art. 91, including p-398fe70d0ab612ccdf17f22b. List all items 1°-7° in the action, or split the record by item group, and remove the 'remain to be checked' limitation.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Same defect as f1; all items 1° to 7° are now in the action with evidence e1-e29, and the stale limitation is removed.",
+          "resolutionEvidence": ["p-398fe70d0ab612ccdf17f22b", "p-a9824cc2f66aeabcc6d595d4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9824cc2f66aeabcc6d595d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-398fe70d0ab612ccdf17f22b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15d43f4eb81bffbf8a015780",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c13248e9a4fbf00dc1a55fb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff338290e4604382c720c37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3673a9f4a2dee94254f91249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1020058fec719b1482f4084f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ca687835df7a3441098758f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Soil Decree art. 47bis (applied to limited projects by art. 57 from 6 December 2026); not checked",
+        "Flemish Government MER implementing decree of 24 October 2025; not checked for which activities need a project-m.e.r. screening note"
+      ],
+      "notes": "Both reviewers found the same MAJOR defect; fixed by completing the action from the archived article. DABM art. 4.3.2 version in force from 20 August 2026 has no § 2bis; the project-m.e.r. text with § 2bis carries placeholder start 3000-01-01, so the item 4° trigger is stated as unknown. No split.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w17/stage-imp/run-lr5-opus-w17-f3df-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

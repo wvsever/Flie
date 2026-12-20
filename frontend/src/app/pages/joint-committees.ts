@@ -192,20 +192,29 @@ export class JointCommittees implements OnInit {
   protected readonly committee = signal('');
   protected readonly startsOn = signal('');
 
-  /** Each staff group's value today, with a note when manual workers are not under 124. */
+  /**
+   * Each staff group's value today, with a note when manual workers are not under 124, and for
+   * other staff with none stated, the committee a construction company's white-collar staff
+   * usually fall under (200).
+   */
   protected readonly today = computed(() => {
     const date = localToday(this.company.timeZone());
     return GROUPS.map((group) => {
       const value = inForce(this.values(), group, date);
       const name = this.groupLabel(group);
+      const usually = group === 'other' ? this.i18n.t('committees.otherUsually') : null;
       if (value === null)
-        return { group, text: this.i18n.t('committees.todayNone', { group: name }), note: null };
+        return {
+          group,
+          text: this.i18n.t('committees.todayNone', { group: name }),
+          note: usually,
+        };
       const from = this.i18n.formatLocalDate(value.startsOn);
       if (value.committee === null)
         return {
           group,
           text: this.i18n.t('committees.todayCleared', { group: name, from }),
-          note: null,
+          note: usually,
         };
       return {
         group,

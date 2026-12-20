@@ -348,6 +348,70 @@
         "transitional": {
           "$ref": "#/$defs/claims"
         },
+        "intervals": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "until",
+              "legalForce",
+              "application",
+              "boundaryKind",
+              "evidenceIds"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "until": {
+                "type": ["string", "null"],
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "legalForce": {
+                "enum": [
+                  "IN_FORCE",
+                  "FUTURE",
+                  "REPEALED",
+                  "EXPIRED",
+                  "ANNULLED",
+                  "SUSPENDED",
+                  "UNKNOWN"
+                ]
+              },
+              "application": {
+                "enum": ["APPLICABLE", "NOT_APPLICABLE", "UNKNOWN"]
+              },
+              "boundaryKind": {
+                "enum": [
+                  "PUBLICATION",
+                  "COMMENCEMENT",
+                  "APPLICATION",
+                  "PARTIAL_COMMENCEMENT",
+                  "AMENDMENT",
+                  "REPEAL",
+                  "EXPIRATION",
+                  "TRANSITION_START",
+                  "TRANSITION_END",
+                  "SUSPENSION",
+                  "RESUMPTION",
+                  "CONDITIONAL_COMMENCEMENT",
+                  "HISTORICAL_VERSION"
+                ]
+              },
+              "evidenceIds": {
+                "$ref": "#/$defs/evidenceIds"
+              },
+              "condition": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
         "verifiedOn": {
           "type": "string",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"

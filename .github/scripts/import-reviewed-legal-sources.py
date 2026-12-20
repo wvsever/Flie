@@ -1,14 +1,19 @@
 """Import only reviewed artifact bytes, never execute downloaded content."""
+import argparse
+import datetime as dt
 import hashlib
+import importlib.util
+import tempfile
+import urllib.parse
 import html
 import json
 import pathlib
 import re
 import sys
 from html.parser import HTMLParser
+from reviewed_legal_registry import render_registry_entry
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-MANIFEST = ROOT / "docs/legal-acquisition-reviewed-2026-12-07.json"
 
 
 class MainText(HTMLParser):
@@ -68,16 +73,89 @@ class MainText(HTMLParser):
         return "\n".join(line for line in lines if line) + "\n"
 
 
-def ts_string(value):
-    return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
+REVIEW_CHECKS = {"identity", "version", "language", "completeness", "provenance",
+                 "copyright", "privacy", "archiveSafety"}
+AUTHORITIES = {"LEGISLATION", "CAO", "TECHNICAL_SPEC", "INSTRUCTION", "FORM",
+               "SECONDARY", "CASE_LAW", "PARLIAMENTARY"}
+STATUSES = {"VERIFIED", "SECONDARY_SOURCE"}
+MAX_BYTES = 16 * 1024 * 1024
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def safe_text(value):
+    return isinstance(value, str) and bool(value.strip()) and not re.search(r"[\x00-\x1f\x7f\u2028\u2029|]", value)
+
+
+def safe_url(value):
+    if not safe_text(value) or re.search(r"[\s<>()\\]", value):
+        return False
+    url = urllib.parse.urlsplit(value)
+    return (url.scheme == "https" and bool(url.hostname) and not url.username
+            and not url.password and url.port in (None, 443)
+            and "/mopdf/" not in url.path.lower())
+
+
+def validate_review(manifest, source, record, run_id):
+    require(manifest.get("schemaVersion") == "1.0.0", "unsupported reviewed import schema")
+    require(str(manifest.get("runId")) == run_id and re.fullmatch(r"[0-9]+", run_id),
+            "review manifest does not bind supplied acquisition run")
+    require(manifest.get("artifactName") == "legal-source-candidates",
+            "unexpected candidate artifact")
+    require(source.get("authority") == record.get("authority") and source["authority"] in AUTHORITIES,
+            "review authority differs from acquisition")
+    require(source.get("status") in STATUSES, "unsupported archive status; legal force is separate")
+    require(safe_text(source.get("title")) and safe_url(source.get("url")), "unsafe title or URL")
+    require(source["url"] == record.get("url"), "review URL differs from acquisition")
+    require(safe_text(source.get("version")) and safe_text(source.get("language")), "review version and language required")
+    require(source.get("language") != "UNKNOWN" and source.get("version") != "UNKNOWN", "unresolved language or version")
+    review = source.get("review")
+    require(isinstance(review, dict) and safe_text(review.get("reviewer"))
+            and safe_text(review.get("notes")) and review.get("decision") == "APPROVE_ARCHIVE",
+            "explicit source review required")
+    require(review.get("reviewedSha256") == source.get("rawSha256"), "review digest mismatch")
+    checks = review.get("checks", {})
+    require(set(checks) == REVIEW_CHECKS and all(v == "PASS" for v in checks.values()),
+            "incomplete source review")
+    require(source.get("legalForce") == "UNVERIFIED", "import must not establish legal force")
+
+
+def preflight_privacy(id_, ext, data, digest):
+    """Reuse the archive's extraction and privacy checker; fail closed on gaps."""
+    spec = importlib.util.spec_from_file_location("legal_personal_data", ROOT / "scripts/legal-personal-data.py")
+    privacy = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(privacy)
+    with tempfile.TemporaryDirectory() as temp:
+        root = pathlib.Path(temp)
+        archive = root / "legal-sources"
+        archive.mkdir()
+        name = id_ + "." + ext
+        (archive / name).write_bytes(data)
+        blocks, _, status = privacy.index.load_source(root, {"id": id_, "file": name, "sha256": digest})
+        require(status == "EXTRACTED" and bool(blocks), "candidate extraction incomplete; manual review required")
+        require(not privacy.flagged(*privacy.findings("\n".join(b.text for b in blocks))),
+                "privacy screening failed; do not archive")
 
 
 def main():
-    folder = pathlib.Path(sys.argv[1])
-    manifest = json.loads(MANIFEST.read_text())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=pathlib.Path)
+    parser.add_argument("--manifest", type=pathlib.Path, required=True)
+    parser.add_argument("--run-id", required=True)
+    parser.add_argument("--apply", action="store_true", help="write reviewed archive changes; otherwise preflight only")
+    args = parser.parse_args()
+    folder = args.folder
+    manifest = json.loads(args.manifest.read_text())
+    dt.date.fromisoformat(manifest["retrievedOn"])
     report = json.loads((folder / "acquisition-report.json").read_text())
+    require(report.get("status") == "UNREVIEWED_CANDIDATES_ONLY", "unexpected acquisition report status")
     records = {row["id"]: row for row in report["results"]}
+    require(len(records) == len(report["results"]), "duplicate acquisition record")
     approved = manifest["sources"]
+    require(isinstance(approved, list) and 1 <= len(approved) <= 20, "reviewed batch must contain 1..20 sources")
     registry = ROOT / "scripts/legal-sources.ts"
     docs = ROOT / "docs/legal-sources.md"
     registry_text = registry.read_text()
@@ -94,18 +172,29 @@ def main():
         if "id: '" + id_ + "'" in registry_text or list((ROOT / "legal-sources").glob(id_ + ".*")):
             raise ValueError("source already present: " + id_)
         record = records[id_]
-        if record["outcome"] != "DOWNLOADED_UNREVIEWED" or record["file"] != id_ + ".html":
+        validate_review(manifest, source, record, args.run_id)
+        if record["outcome"] != "DOWNLOADED_UNREVIEWED" or record["file"] not in {id_ + ".html", id_ + ".pdf"}:
             raise ValueError("unexpected acquisition record: " + id_)
-        raw = (folder / record["file"]).read_bytes()
+        candidate = folder / record["file"]
+        require(candidate.is_file() and not candidate.is_symlink() and 0 < candidate.stat().st_size <= MAX_BYTES,
+                "missing or invalid candidate file")
+        raw = candidate.read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
         if (digest != source["rawSha256"] or digest != record["sha256"]
-                or len(raw) != source["rawBytes"]):
+                or len(raw) != source["rawBytes"] or len(raw) != record.get("bytes")):
             raise ValueError("reviewed hash or length differs: " + id_)
         ext = source["format"]
         if ext == "html":
+            require(candidate.suffix == ".html" and re.search(rb"</html\s*>\s*$", raw, re.I), "invalid HTML candidate")
             data = raw
-            how = "fetch"
+            how = "browser"
+        elif ext == "pdf":
+            require(candidate.suffix == ".pdf" and raw.startswith(b"%PDF-") and raw.rstrip().endswith(b"%%EOF"), "invalid PDF candidate")
+            require(source.get("scope") == "INDIVIDUAL_DOCUMENT", "PDF must be a reviewed individual document; use ADR 0055 for Gazette excerpts")
+            data = raw
+            how = "browser"
         elif ext == "txt":
+            require(candidate.suffix == ".html", "text extraction requires HTML candidate")
             parser = MainText()
             parser.feed(raw.decode("utf-8", errors="strict"))
             text = parser.text()
@@ -118,34 +207,24 @@ def main():
         else:
             raise ValueError("unexpected archive format")
         sha = hashlib.sha256(data).hexdigest()
+        preflight_privacy(id_, ext, data, sha)
         path = ROOT / "legal-sources" / (id_ + "." + ext)
         copies.append((path, data))
-        lines = ["  {", "    id: " + ts_string(id_) + ",",
-                 "    title: " + ts_string(source["title"]) + ",",
-                 "    url: " + ts_string(source["url"]) + ",",
-                 "    how: " + ts_string(how) + ",",
-                 "    authority: " + ts_string(source["authority"]) + ",",
-                 "    status: " + ts_string(source["status"]) + ","]
-        if ext == "html":
-            lines.append("    ext: 'html',")
-        lines.extend(["    sha256: '" + sha + "',", "  },"])
-        entries.append("\n".join(lines))
+        entries.append(render_registry_entry(source, sha))
         rows.append(f"| `{id_}` | [{source['title']}]({source['url']}) | {how} | "
                     f"{source['authority']} | {source['status']} | {len(data)} | `{sha}` |")
         print(id_, len(data), sha)
     marker = '  // Sources without a copy:'
     if registry_text.count(marker) != 1:
         raise ValueError("registry insertion point changed")
-    section = ("\n## Reviewed acquisition batch of 7 December 2026\n\n"
-               "See [review decisions](legal-acquisition-review-2026-12-07.md) and "
-               "[raw acquisition hashes](legal-acquisition-reviewed-2026-12-07.json). "
-               "The following copies were acquired from official publishers on 7 December 2026. "
-               "HTML copies retain the acquired bytes; text-only guidance retains main-content text "
-               "without website scripts, graphics or linked files. Its hash is of the saved text, "
-               "not the original HTML. These sources have been identified and screened, not fully "
-               "interpreted into legal rules.\n\n"
+    section = (f"\n## Reviewed acquisition batch {manifest['retrievedOn']} (run {args.run_id})\n\n"
+               f"Original acquisition: [Actions run {args.run_id}](https://github.com/wvsever/Flie/actions/runs/{args.run_id}). "
+               "Source archive review only; legal force remains independently unverified.\n\n"
                "| File id | Source | How | Authority | Status | Bytes | SHA-256 |\n"
                "|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
+    if not args.apply:
+        print("Preflight passed for", len(copies), "reviewed candidates; no archive writes")
+        return
     for path, data in copies:
         path.write_bytes(data)
     registry.write_text(registry_text.replace(marker, "\n".join(entries) + "\n" + marker))

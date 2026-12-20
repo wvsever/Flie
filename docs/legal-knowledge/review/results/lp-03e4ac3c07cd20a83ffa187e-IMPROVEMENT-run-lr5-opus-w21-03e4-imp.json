@@ -1,0 +1,481 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-03e4ac3c07cd20a83ffa187e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-03e4-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bfb140eb7164f3cb60fbaa36ce368e35e6d7d4aa",
+  "startedAt": "2026-12-16T21:38:10Z",
+  "completedAt": "2026-12-16T21:47:11Z",
+  "assigned": [
+    "lk-00ffdbce-0c60-4c7d-9d96-baedf8418f8e",
+    "lk-0e1c6e85-7e54-4f77-90bc-cb398cece94f",
+    "lk-2517d7ce-33da-46a8-bd10-1651d0206841",
+    "lk-cb2e1073-29db-4f17-a645-f226e914ad10"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00ffdbce-0c60-4c7d-9d96-baedf8418f8e",
+      "inputSha256": "d7fff5dc922a83fb06c153803f6d0663d3e44c958f4657c85e99c098ff857f55",
+      "outputSha256": "b7f17769ba33e50e291cc97cb251916800cd2df0c1bbd4efb6a268a1dba5f21b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] Art. 53 of the ordinance excludes Book III from worksites exempt from both the execution permit and special execution conditions 'unless stated otherwise', and art. 54 places Book III duties on the leading applicant in a coordinated worksite; the record does not state either. Art. 64 § 1 says 'op alle werven', which may be such a statement, but this should be said rather than left silent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation citing arts. 53 and 54 (Book III scope and leading applicant) and noting that 'op alle werven' in art. 64 § 1 arguably extends § 1 to exempt worksites; the point is unresolved.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors (lk-4417537f-e4be-4711-af21-026b962bd593, lk-217578b3-e045-48bf-97e7-d291f2fd60dd) state the art. 53 scope and the art. 54 lead-applicant rule with art. 55 joint liability, and note that the coordination title is deferred by decree art. 49, § 1, 1°. In lk-4417537f-e4be-4711-af21-026b962bd593 the reach of 'op alle werven' over art. 53 is stated as unresolved, as proposed.",
+          "resolutionEvidence": [
+            "p-94b97f2d540930087f62017f",
+            "p-f2a90b4dc1681f077459cdb6",
+            "p-7d57f40981639244c92413bb",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record combines two independently triggered duties of the applicant: the permanent § 1 duty to organise works to limit their duration using the widest authorised hours (with a Government exemption power and justification on request), and the § 3 duty, triggered only when the mayor grants an exception to the § 2 hours, to state site-related reasons and post the mayor's decision on site from the first day. They have different triggers and consequences and are separately amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) art. 64 § 1: organise works to limit duration using the widest authorised hours, justify on request, Government may exempt minor/irrelevant sites; (b) art. 64 § 3: when the mayor grants an exception to the § 2 working hours, the applicant states the site-related reasons and posts the decision visibly and legibly on site at the latest on the first day of the permission and throughout it.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed: lk-4417537f-e4be-4711-af21-026b962bd593 holds art. 64, § 1 (duration duty, justification on request, Government exemption power; none found in the archived decree); lk-217578b3-e045-48bf-97e7-d291f2fd60dd holds art. 64, § 3 (mayor's exception, reasons, posting from the first day and throughout). Review -a's PASS is overruled because the two paragraphs have different triggers (§ 3 applies only when a mayor's exception is sought) and are separately amendable. Original marked SPLIT, review set to null.",
+          "resolutionEvidence": ["p-07b5cb1361b4a5b469b7ede9"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] The condition states that work outside the Government's working hours needs a mayor's exception. The archived implementing decree of 4 April 2019, art. 39 § 3, separately allows a site to run 24 hours a day in urgency or where the execution permit expressly allows it after finding no noise/vibration nuisance, and art. 39 §§ 1, 2 and 4 make the hours subject to limitations or wider hours in the permit or special conditions. Art. 64 § 3 makes the mayor's exception one possible route, not a necessary condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Reword: 'The mayor may allow work outside the hours set under § 2; the decree of 4 April 2019, art. 39 §§ 3-4, also allows 24-hour work in urgency or where the execution permit expressly allows it, and the permit or special conditions may restrict the hours.' Cite decree art. 39 (brussels-road-works-implementing-decree-2019-04-04).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in decree art. 39: §§ 1-2 are 'sous réserve des limitations' of the permit or particular conditions, § 3 allows 24-hour work in urgency or by express permission in the permit, § 4 allows wider hours for noisy works if the permit expressly allows. lk-217578b3-e045-48bf-97e7-d291f2fd60dd now states that only the mayor's-exception route triggers the § 3 duty and lists the decree routes; lk-4417537f-e4be-4711-af21-026b962bd593 ties the authorised hours to art. 39 and its permit limitations.",
+          "resolutionEvidence": ["p-657425483305795fa8dcb986", "p-07b5cb1361b4a5b469b7ede9"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f3] Art. 53 makes Book III inapplicable, unless stated otherwise, to worksites exempt from both the execution permit and special conditions; art. 54 puts applicant duties on coordinated sites on the lead applicant. Whether 'op alle werven' in art. 64 § 1 is a contrary statement is unsettled; the record should mention art. 53.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation citing arts. 53-54 of the ordinance.",
+          "resolutionNote": "Same as review -a f1: arts. 53-55 added to both successors.",
+          "resolutionEvidence": [
+            "p-94b97f2d540930087f62017f",
+            "p-f2a90b4dc1681f077459cdb6",
+            "p-7d57f40981639244c92413bb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the ordinance of 3 May 2018 (only the Dutch Justel text is archived)"
+      ],
+      "notes": "Art. 64 re-read with arts. 53-55 and 81 and decree arts. 39 and 49; split into the § 1 and § 3 duties; original kept as history with lifecycle SPLIT and review set to null.",
+      "successorIds": [
+        "lk-4417537f-e4be-4711-af21-026b962bd593",
+        "lk-217578b3-e045-48bf-97e7-d291f2fd60dd"
+      ]
+    },
+    {
+      "propositionId": "lk-0e1c6e85-7e54-4f77-90bc-cb398cece94f",
+      "inputSha256": "a7d01be4fad2dcd99aa94e0560c5eabab25e4e62ad641d54d6ba9bc3b620674d",
+      "outputSha256": "742d9d2f9abee050974be44c67910f7d4ec86f1448a98dd2b9056d49087d29c8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 49, § 1, 4° of the archived decree of 4 April 2019 leaves the entry into force of ordinance art. 62 to a later date (and § 2, 2°, c) does the same for decree art. 33), and the Justel note under ordinance art. 95 repeats this; the Justel list of implementing decrees of both texts shows no later commencement decree. The title, actor and action nevertheless state a current duty ('must carry'), with only a 'possibly not in force' limitation, so a not-in-force rule is presented as a current obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the title and timing that art. 62 has not entered into force according to the archived texts (entry into force to be fixed by the Government; no commencement decree found in the Justel implementing-decree lists), keep the QR-code detail of decree art. 33 as equally not in force, and keep the record as a future/unknown-currency research record rather than a current obligation.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: decree art. 49, § 1, 4° defers art. 62 and § 2, 2°, c) defers decree art. 33; ordinance art. 95 leaves commencement to the Government and the Justel note repeats the deferral; the archived Justel implementing-decree lists (ordinance: eleven decrees, latest published 1 July 2025; decree: three 2020 special-powers decrees) show no commencement decree. Title, action and timing now state that art. 62 and decree art. 33 are not in force in the archived texts and that the record must not be used as a current obligation.",
+          "resolutionEvidence": [
+            "p-3545b53a685f09a3a77e9b16",
+            "p-9fa5b573c948299ee2a1d3ec",
+            "p-4e72f7354ff8b3edf0f098b9",
+            "p-48a8634d1a6752187a0a1c4d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. 62 is passive; the actor 'whoever places fencing' is an inference. Under arts. 54-55 Book III duties fall on the applicant (leading applicant if coordinated) with joint liability; decree art. 33 refers to the owner.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the applicant (art. 2, 6°; arts. 54-55) as responsible, with the equipment owner as the identified person, and mark the inference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor now marked as not named and inferred: the applicant under Book III with art. 55 joint liability (art. 54 lead applicant only once coordination is in force); the device identifies the owner or responsible person, and decree art. 33 refers to the owner.",
+          "resolutionEvidence": [
+            "p-4e72f7354ff8b3edf0f098b9",
+            "p-f2a90b4dc1681f077459cdb6",
+            "p-7d57f40981639244c92413bb",
+            "p-48a8634d1a6752187a0a1c4d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 95 leaves entry into force to the Government; the decree of 4 April 2019, art. 49 § 1, 4°, excepts art. 62 from the 1 October 2019 commencement 'à une date à déterminer ultérieurement', and art. 49 § 2, 2°, c) does the same for the QR-code rule of decree art. 33. The Justel note under art. 95 still lists art. 62 as deferred and the archived Justel list of the ordinance's eleven implementing decrees (to 2025) and of the decree's three implementing decrees contains no commencement decree. The title and action nonetheless state an unqualified current duty ('must carry'); the limitation only says 'possibly not in force'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle as 'art. 62 (not yet in force: commencement left to a Government decree, decree of 4 April 2019 art. 49 § 1, 4°; no commencement decree found in the archived Justel lists)'; move the duty to a future/unknown-effective framing and keep it out of current-obligation retrieval until a commencement decree is archived.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same as review -a f1: retitled as not in force with the decree art. 49, § 1, 4° deferral and the absence of a commencement decree in the archived Justel lists.",
+          "resolutionEvidence": ["p-3545b53a685f09a3a77e9b16", "p-9fa5b573c948299ee2a1d3ec"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Art. 62 names no addressee; the actor is an inference. Note art. 53 (Book III not applicable to sites exempt from both permit and special conditions).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mark the actor as inferred and cite art. 53.",
+          "resolutionNote": "Actor marked as inferred; art. 53 scope added as a condition.",
+          "resolutionEvidence": ["p-4e72f7354ff8b3edf0f098b9", "p-94b97f2d540930087f62017f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e72f7354ff8b3edf0f098b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fa5b573c948299ee2a1d3ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a8634d1a6752187a0a1c4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the ordinance of 3 May 2018 (only the Dutch Justel text is archived)",
+        "Any Brussels Government decree fixing the entry into force of ordinance art. 62 or decree art. 33 adopted after the archived Justel lists (none archived)"
+      ],
+      "notes": "Kept as one record (CORRECT): legal force now stated as not in force in the archived texts; actor inferred; art. 53 scope added; the stale 'not verified' entry-into-force limitation replaced."
+    },
+    {
+      "propositionId": "lk-2517d7ce-33da-46a8-bd10-1651d0206841",
+      "inputSha256": "2b3369b198e0959defe48176fe08360200710e9c9a909814aa9be1a610cc9b1f",
+      "outputSha256": "0a4279bcba72c454b1f6433d38cd623a7b2f25ea3447b92390417dee234d9fb3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines four independently amendable rules from four articles with different actors and triggers: the manager's acknowledgement deadline (art. 31, restarting on completion), the Commission referral scope and its advice deadline with deemed-favourable advice (arts. 32-35, actor the Commission), the manager's decision deadline (art. 36 § 1) and the consequences of silence (art. 36 § 2: refusal, or favourable advice counts as decision).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into: (1) art. 31 acknowledgement within thirty working days and restart on completion; (2) arts. 32-35 Commission referral scope, proposal within twenty working days and advice within thirty working days, deemed favourable if late; (3) art. 36 § 1 decision deadlines; (4) art. 36 § 2 silence = refusal, except favourable Commission advice in time counts as the decision. Link them with DEPENDS_ON edges and retain this record with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed into lk-582adf48-2868-4479-8889-d0ddd9e9845c (art. 31), lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f (arts. 32-35), lk-3952a88c-5694-4e8d-ad71-0283ff75b183 (art. 36, § 1) and lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93 (art. 36, § 2), linked by DEPENDS_ON edges. Review -b judged the compound acceptable as one timeline; the archived text shows different actors (road manager, Commission, applicant) and a separate consequence (tacit refusal and its exception), so the split is kept. Original marked SPLIT, review set to null.",
+          "resolutionEvidence": [
+            "p-9b1aa4fab69be9604e47aadd",
+            "p-2897ee24f58827f6787dc8d7",
+            "p-8fd5a53dde6b0c7988329b3a",
+            "p-ca90905b49478bc865cbf3dd",
+            "p-cb399f8e40104e8f40a3f27e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f2] Art. 36 § 1, 1° runs the thirty-working-day decision period from the acknowledgement 'or the end of the period of art. 31 § 1'; the timing text only mentions the acknowledgement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the alternative start point (end of the art. 31 § 1 period where no acknowledgement is sent).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "lk-3952a88c-5694-4e8d-ad71-0283ff75b183 states both start points of the thirty-working-day period (acknowledgement or end of the art. 31, § 1 period).",
+          "resolutionEvidence": ["p-cb399f8e40104e8f40a3f27e"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The Government's exemptions from Commission advice and the list of municipal roads are archived in the decree of 4 April 2019, arts. 20-21; cite them instead of only 'unless the Government exempts it'. Note also that a deemed-favourable advice under art. 35 § 2 is not an advice 'given in time' for art. 36 § 2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6", "e8"],
+          "proposedCorrection": "Cite decree arts. 20-21 and add the deemed-advice clarification.",
+          "resolutionNote": "lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f cites decree art. 20 (exemption from Commission advice, lk-d5e7414b) and art. 21 (municipal road list in annex 2, annex not checked road by road). lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93 records that the text requires an advice 'given' within the period and that whether a deemed favourable advice (art. 35, § 2) counts is not stated, the wording suggesting it does not; left open rather than concluded.",
+          "resolutionEvidence": [
+            "p-1f93f5f984e8e53e403abd40",
+            "p-e7f773d022229985e093024b",
+            "p-ca90905b49478bc865cbf3dd",
+            "p-cb399f8e40104e8f40a3f27e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b1aa4fab69be9604e47aadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fd5a53dde6b0c7988329b3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f93f5f984e8e53e403abd40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f773d022229985e093024b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0670e5e52ce32196fa09e19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a64afa9c239fc1b844294f6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the ordinance of 3 May 2018 (only the Dutch Justel text is archived)",
+        "Brussels special-powers decrees 2020/034 and 2020/048 on an exceptional execution-permit regime (not archived)",
+        "Annex 2 to the decree of 4 April 2019 (list of municipal roads; only gazette and OCR copies, not checked road by road)"
+      ],
+      "notes": "Arts. 30-36, 11, 93 and decree arts. 20, 21 and 49 re-read; split into four successors; original kept as history with lifecycle SPLIT and review set to null.",
+      "successorIds": [
+        "lk-582adf48-2868-4479-8889-d0ddd9e9845c",
+        "lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f",
+        "lk-3952a88c-5694-4e8d-ad71-0283ff75b183",
+        "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93"
+      ]
+    },
+    {
+      "propositionId": "lk-cb2e1073-29db-4f17-a645-f226e914ad10",
+      "inputSha256": "37db6fe1ec75472b553fa161f7a486f3b9df0d1959fc04d769e792bcc0aaa5aa",
+      "outputSha256": "0fe36e925f094adf9baf2711e1bdd170da512b2711b7114e0e19e694f8f83129",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles the general low-risk-only rule (art. 2, users, in force 1 August 2025), its three derogations (art. 3), the public-space condition (art. 4), and the reporting condition of art. 5, which has a different actor (owner and/or manager of the area ensuring the user reports), a different trigger (exceptional use under ordinance art. 9) and a different entry into force (27 July 2024, not deferred by art. 8).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e6", "e8", "e10"],
+          "proposedCorrection": "Split into: (1) arts. 2 and 8: only low-risk products, other products only under ordinance art. 9 §§ 1 and 4, from 1 August 2025 (production surfaces from the 73rd month); (2) art. 3: derogations (organic products for producers, basic substances, ministerial emergency exemptions); (3) art. 4: art. 10 conditions for non-low-risk use in publicly accessible spaces; (4) art. 5: owner/manager ensures the user e-mails Leefmilieu Brussel at least 2 working days before an exceptional use, in force 27 July 2024. Retain this record with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-dd42f0e2-9cb3-4a54-b8a2-8d07f64cf59d holds art. 2 with the art. 3 exceptions as its exceptions and the art. 8 dates (review -b's grouping; a separate art. 3 record would only restate exceptions to the same rule); lk-d40e2153-569b-4cf6-a904-4353a7bbb9d7 holds art. 4 (DEPENDS_ON lk-dd42f0e2-9cb3-4a54-b8a2-8d07f64cf59d and on the art. 10 record lk-1613e42d). Art. 5 (owner/manager makes sure the user reports at least 2 working days ahead, in force 27 July 2024) is already stated by the active record lk-4d4a3ce7-a6df-4837-8799-10fb30a52b11 and is not duplicated. Original marked SPLIT, review set to null.",
+          "resolutionEvidence": [
+            "p-a5c55e3ec9739a6bf12c034b",
+            "p-9f0486a9efbb3b6f222c0044",
+            "p-54c6428dcc29edf62d96a294",
+            "p-f8472ad5ad8e3b9464339b53",
+            "p-180df51dda5bcc5f252becfe",
+            "p-628544ef645a1ebcce64f842"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins (a) the art. 2 low-risk-only prohibition with its art. 3 exceptions and art. 8 commencement (user; from 1 August 2025, production surfaces from August 2030), (b) the art. 4 rule that non-low-risk use in publicly accessible spaces follows art. 10 of the ordinance, and (c) the art. 5 duty of the owner and/or manager of the area to make sure the user e-mails Leefmilieu Brussel at least 2 working days before a derogated use (in force 27 July 2024). These have different actors, triggers and commencement dates and are separately amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e8", "e10"],
+          "proposedCorrection": "Split into three records: art. 2 with art. 3 exceptions and art. 8 dates; art. 4 public-space conditions; art. 5 owner/manager notification duty with its own (27 July 2024) effective date.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed for arts. 2-3-8 (lk-dd42f0e2-9cb3-4a54-b8a2-8d07f64cf59d) and art. 4 (lk-d40e2153-569b-4cf6-a904-4353a7bbb9d7); the art. 5 duty with its own 27 July 2024 date is carried by the existing active record lk-4d4a3ce7-a6df-4837-8799-10fb30a52b11 rather than a new duplicate.",
+          "resolutionEvidence": [
+            "p-a5c55e3ec9739a6bf12c034b",
+            "p-54c6428dcc29edf62d96a294",
+            "p-f8472ad5ad8e3b9464339b53",
+            "p-a92553b65c94b748fa7e75e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b9b9a2d18feb320c241ce6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5c55e3ec9739a6bf12c034b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f0486a9efbb3b6f222c0044",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54c6428dcc29edf62d96a294",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-180df51dda5bcc5f252becfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628544ef645a1ebcce64f842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a92553b65c94b748fa7e75e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8472ad5ad8e3b9464339b53",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels decree of 16 July 2015 on storage and handling (amended by arts. 6-7; not archived)",
+        "Regulation (EC) No 1107/2009 arts. 23 and 47 lists and Implementing Regulation (EU) 2021/1165 annex I"
+      ],
+      "notes": "All nine articles of the decree re-read; split into the art. 2 rule (with art. 3 exceptions) and the art. 4 rule; art. 5 left to the existing record lk-4d4a3ce7; original kept as history.",
+      "successorIds": [
+        "lk-dd42f0e2-9cb3-4a54-b8a2-8d07f64cf59d",
+        "lk-d40e2153-569b-4cf6-a904-4353a7bbb9d7"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error or warning for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors; warning DEPENDENCY_ON_INACTIVE: unassigned lk-1613e42d DEPENDS_ON split original lk-cb2e1073 (successor for art. 4 is lk-d40e2153)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w21/stage-imp/run-lr5-opus-w21-03e4-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

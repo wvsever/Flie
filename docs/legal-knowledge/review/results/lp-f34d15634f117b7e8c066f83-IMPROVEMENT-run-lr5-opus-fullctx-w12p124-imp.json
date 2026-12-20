@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f34d15634f117b7e8c066f83",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w12p124-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c2345a30455c1a03a68e82f174362917abd4e3c6",
+  "startedAt": "2026-12-15T21:46:44Z",
+  "completedAt": "2026-12-15T21:49:28Z",
+  "assigned": ["lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3"],
+  "items": [
+    {
+      "propositionId": "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+      "inputSha256": "c95976b999517019d432bf7836b8685a00d6f0fec70a752abc9e000eb1d2dfb3",
+      "outputSha256": "b78c75e1a3e8fb09674ad0d68214e2511474b8ee3ccd86fad5cf10a14f2f8a1c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-fullctx-w12p124-a] The record states without qualification that the chapter (opposition procedure, 10-day/5-day periods, bar on withholding after opposition) does not apply when the wage assignment is made in an authentic deed. Code of Economic Law art. VII.147/2, para. 1 (inserted by the Act of 22 April 2016, in force 1 December 2016) subjects any assignment of the amounts of Judicial Code arts. 1409, 1409bis and 1410, para. 1, made in a credit agreement governed by Book VII, to arts. 27 to 35 'met uitzondering van artikel 34' of the Wage Protection Act. For mortgage credit the authentic-deed exception therefore does not apply. Art. VII.89 (consumer credit) refers to arts. 27 to 35 without excluding art. 34.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add to the exception that it does not apply to an assignment made within a mortgage credit agreement governed by Book VII (art. VII.147/2, para. 1: arts. 27 to 35 except art. 34); cite VII.147/2 and note VII.89 for consumer credit; mention Civil Code art. 5.183 as related.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archive: art. VII.147/2, para. 1 (p-fcc6e0a24c80aca99337e212) subjects assignments in a credit agreement governed by Book VII to arts. 27 to 35 except art. 34; it sits in Book VII, Title 4, Chapter 2, which art. VII.2 (p-d05ad117aced2a9a4cbf50f9) limits to mortgage credit; art. VII.89, para. 1 (p-70470f4fbc7fa899e3ac5861, consumer credit) does not exclude art. 34. Added a second exception with new evidence e12 to e14 and a dated limitation naming lk-e28fad42 and Civil Code art. 5.183 (p-5d96c4b317ced013d2f01e8e) as related. The reviewer's statement that mortgage credit is normally notarial was not adopted as it is not in the cited text.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "p-fcc6e0a24c80aca99337e212",
+            "p-d05ad117aced2a9a4cbf50f9",
+            "p-70470f4fbc7fa899e3ac5861"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83f398a454ce6fc766591b23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6599dbc135a0302c7ae14e29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4067b01e59c94cc7e9b746",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-888f8acfb006f03cc2aff938",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-703d214a04f4b17b473f04c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc6e0a24c80aca99337e212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d05ad117aced2a9a4cbf50f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70470f4fbc7fa899e3ac5861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d96c4b317ced013d2f01e8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: added exception for mortgage-credit assignments (CEL art. VII.147/2: arts. 27-35 apply except art. 34) with evidence e12-e14; consumer-credit contrast (art. VII.89); dated limitation. Reviewer b: PASS, no findings.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

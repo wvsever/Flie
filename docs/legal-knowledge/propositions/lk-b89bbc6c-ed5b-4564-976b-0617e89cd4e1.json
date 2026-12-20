@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b89bbc6c-ed5b-4564-976b-0617e89cd4e1",
   "kind": "obligation",
-  "title": "A controller or processor must designate a data protection officer when it is a public body, when its core activities require regular and systematic monitoring of data subjects on a large scale, or when its core activities are large-scale processing of special-category or criminal data; the DPO is chosen for expertise, may be staff or a contractor, and the contact details must be published and communicated to the authority (GDPR art. 37, recital 97)",
+  "title": "A controller or processor must designate a data protection officer when it is a public body (except courts acting in their judicial capacity), when its core activities require regular and systematic monitoring of data subjects on a large scale, or when its core activities are large-scale processing of special-category or criminal data, and where Union or member-state law requires it (in Belgium, among others, a private body processing personal data for or received from a federal authority where the processing may entail a high risk); the DPO is chosen for expertise, may be staff or a contractor, and the contact details must be published and communicated to the authority (GDPR art. 37, recital 97; Belgian Act of 30 July 2018 art. 21)",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"],
   "evidence": [
@@ -115,6 +115,76 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Zij is van toepassing met ingang van 25 mei 2018."
+    },
+    {
+      "id": "e12",
+      "sourceId": "privacy-act-2018",
+      "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+      "passageId": "p-21662ea6d8834a734c70acf2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In uitvoering van artikel 37.4 van de Verordening wijst een priv"
+    },
+    {
+      "id": "e13",
+      "sourceId": "privacy-act-2018",
+      "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+      "passageId": "p-21662ea6d8834a734c70acf2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "orgaan dat persoonsgegevens verwerkt voor rekening van een federale overheid, of waaraan een federale overheid persoonsgegevens doorgeeft, een functionaris voor gegevensbescherming aan indien de verwerking van deze gegevens een hoog risico kan inhouden zoals bedoeld in artikel 35 van de Verordening."
+    },
+    {
+      "id": "e14",
+      "sourceId": "privacy-act-2018",
+      "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+      "passageId": "p-b5d98621ecd749c2b646b1b0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van deze wet wordt verstaan onder \"overheid\" :"
+    },
+    {
+      "id": "e15",
+      "sourceId": "privacy-act-2018",
+      "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+      "passageId": "p-b3881941a63e92065c607bb6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze wet treedt in werking de dag waarop ze in het Belgisch Staatsblad wordt bekendgemaakt."
+    },
+    {
+      "id": "e16",
+      "sourceId": "privacy-act-2018",
+      "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+      "passageId": "p-21289a5bc73c89b6f3c174b0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Publicatie: 5 september 2018"
+    },
+    {
+      "id": "e17",
+      "sourceId": "national-register-act-1983",
+      "sourceSha256": "876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa",
+      "passageId": "p-fd629cbe6957777c57645f97",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de instelling neemt de nodige maatregelen om de bescherming van de gegevens te garanderen en een functionaris voor gegevensbescherming aanwijzen, in de zin van de artikelen 32 en 37 van Verordening 2016/679"
+    },
+    {
+      "id": "e18",
+      "sourceId": "gdpr-2016-679",
+      "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+      "passageId": "p-82530e8d6c8fcb5907aadfbc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "behalve in het geval van gerechten bij de uitoefening van hun rechterlijke taken"
     }
   ],
   "actor": {
@@ -122,8 +192,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Designates a data protection officer where processing is carried out by a public authority or body, where its core activities consist of processing requiring regular and systematic monitoring of data subjects on a large scale, or where its core activities consist of large-scale processing of special-category or criminal-conviction data; publishes the DPO's contact details and communicates them to the supervisory authority.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e8"]
+    "text": "Designates a data protection officer where processing is carried out by a public authority or body, except courts acting in their judicial capacity, where its core activities consist of processing requiring regular and systematic monitoring of data subjects on a large scale, or where its core activities consist of large-scale processing of special-category or criminal-conviction data; publishes the DPO's contact details and communicates them to the supervisory authority.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e18", "e8"]
   },
   "conditions": [
     {
@@ -137,22 +207,31 @@
   ],
   "exceptions": [
     {
-      "text": "In other cases designation is voluntary unless EU or member-state law requires it.",
+      "text": "In other cases designation is voluntary unless EU or member-state law requires it (art. 37(4)).",
       "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Belgian law, implementing art. 37(4): a private body that processes personal data on behalf of a federal public authority, or to which a federal public authority transfers personal data, must designate a DPO where the processing of those data may entail a high risk within art. 35 GDPR (Act of 30 July 2018, art. 21). 'Overheid' is defined in art. 5 of that Act; 'federal' is not separately defined in the passages read.",
+      "evidenceIds": ["e5", "e12", "e13", "e14"]
+    },
+    {
+      "text": "Belgian law also requires an institution that receives change notifications from the National Register with the data subject's consent to designate a DPO within arts. 32 and 37 GDPR (National Register Act art. 5ter, § 2, 5°).",
+      "evidenceIds": ["e17"]
     }
   ],
   "timing": [
     {
-      "text": "The regulation applies from 25 May 2018.",
-      "evidenceIds": ["e11"]
+      "text": "The regulation applies from 25 May 2018; the Belgian Act of 30 July 2018 entered into force on the day of its publication in the Belgian Official Gazette, 5 September 2018 (art. 281; art. 21 is not among the deferred provisions). No transitional rule for art. 21 was found in the passages read.",
+      "evidenceIds": ["e11", "e15", "e16"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Research packages rq-09e73926aa09ac91a5950dc3ead80889 (art. 37) and rq-65dd6c57e7b73ce36ef9f93f004246c1 (recital 97).",
     "Source: Regulation (EU) 2016/679 (gdpr-2016-679), Dutch text as published in OJ L 119 of 4 May 2016, applicable from 25 May 2018. The passages have no version ID and the registry records no effective dates; corrigenda and any later amendment were not checked. Recitals are cited as interpretive aids only; they are not binding.",
-    "The Belgian law of 30 July 2018 on the protection of natural persons with regard to the processing of personal data (archived as privacy-act-2018) and any Belgian employment-specific rules, such as collective agreements on camera surveillance or monitoring, were not read for this proposition.",
-    "For a construction company, payroll and time recording are ancillary to its core activity of building, so a DPO is usually not required under art. 37(1); this reading follows recital 97 but was not confirmed for any company, and Belgian law may add cases.",
+    "Belgian Act of 30 July 2018 (privacy-act-2018, archived Justel consolidated text, text updated to 2 April 2026): arts. 5, 21 and 281 and the header were read. Art. 21 sits in Title 1, Chapter IV, Section 2 ('Publieke sector'), whose art. 19 states that the section applies to the police services considered as an authority; how art. 19 bears on the private bodies named in art. 21 was not analysed. Whether a given transfer comes from a 'federal' authority, and whether a processing 'may entail a high risk' under art. 35 GDPR, are questions of application not answered here. Other Belgian laws that may require a DPO, and employment-specific rules such as collective agreements on camera surveillance or monitoring, were not researched beyond National Register Act art. 5ter.",
+    "For a construction company, payroll and time recording are ancillary to its core activity of building, so a DPO is usually not required under art. 37(1); this reading follows recital 97 but was not confirmed for any company. Belgian law adds cases: a DPO is mandatory where the company processes personal data on behalf of a federal authority, or receives personal data from one, and that processing may entail a high risk (Act of 30 July 2018, art. 21), and where it uses the consent-based National Register change notifications of art. 5ter.",
+    "LR5 improvement 2026-12-16: two blind Opus initial reviews (run-lr5-opus-w8-dc41-a and -b, package lp-dc417d32e8ba20dda8fbe83b) found that the record left the archived Belgian art. 21 case under art. 37(4) unread and its Flie limitation unqualified. Art. 21 of the Act of 30 July 2018 (with art. 5 and the entry-into-force article 281) and the DPO requirement of National Register Act art. 5ter, § 2, 5° are now exceptions with quotations; the court exclusion of art. 37(1)(a) is added; the Flie limitation is qualified. The separate art. 37(7) publication duty stays in this record (minor finding left open). The review record no longer binds the new digest and is cleared.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -163,14 +242,5 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "b6639cdd174c697048dfd915bf28870f782a192a6bddebac4c2417fcaaf44f34",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 37(1)-(7) and recital 97 read in the saved Dutch text of Regulation (EU) 2016/679; the three cases, the qualities of the officer and the publication duty match. It applies to a company checking whether it must appoint a data protection officer."
-  }
+  "review": null
 }

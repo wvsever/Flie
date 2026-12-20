@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-85ded55eb23a38c07824448e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-rt-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6af04eb77070a64b7632af46ab10c9f4c49a2ebe",
+  "startedAt": "2026-12-16T08:40:04Z",
+  "completedAt": "2026-12-16T08:43:21Z",
+  "assigned": [
+    "lk-3fe6fa9d-41d1-4871-98b5-92dc52d14673",
+    "lk-5c2b1ed6-60bf-43b7-a91a-41ccab31e3b9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3fe6fa9d-41d1-4871-98b5-92dc52d14673",
+      "inputSha256": "e4b3d55be07d757a7948b545cbb3b979f2106f6c9dce7a8655852c9ea4f0763f",
+      "outputSha256": "16405789949697cc537fa877c9ffd331144c8bbff2f3be3a9e0a185e5e9347b6",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/1",
+          "explanation": "[orchestrator] The DEPENDS_ON relationship targets lk-1d8c296b-7d98-4806-acca-83585eed0e1b, which wave 13 split into lk-2ad3be53-a61f-4bc4-802d-704827eb38d3 (art. VI.1-37 with the VI.1-14 exception) and lk-f44d1176-7571-473c-a022-b1c1f1200c72 (art. VI.1-42).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Retarget the DEPENDS_ON relationship from the split lk-1d8c296b-7d98-4806-acca-83585eed0e1b to the successor that states the rule relied on.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Retargeted DEPENDS_ON to lk-2ad3be53 only: the annex VI.1-2 lead limit value applies through art. VI.1-37, third paragraph (surveillance mandatory where the annex sets a binding biological limit value). The record does not state the art. VI.1-42 rule, which the limitation names as not modelled here; the limitation's pointers now name lk-2ad3be53 and lk-f44d1176. Claims unchanged.",
+          "resolutionEvidence": ["e12", "p-d10af1365064075f10b739fa"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aad7eb694cd48c5cfc8c5ce4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10af1365064075f10b739fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e79a34b46b31611ab3c568ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "DEPENDS_ON retargeted from split lk-1d8c296b to successor lk-2ad3be53 (art. VI.1-37); limitation pointers updated."
+    },
+    {
+      "propositionId": "lk-5c2b1ed6-60bf-43b7-a91a-41ccab31e3b9",
+      "inputSha256": "5b63ac5d5b7cccadddddb4bb028b22dc39e9943fdff87e3fb0b565c2a32b4f4c",
+      "outputSha256": "c1558e26ccdb49b9a6e4473840289239052e6be4afe0ed8aae90cf1d593c1c0c",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/1",
+          "explanation": "[orchestrator] The DEPENDS_ON relationship targets lk-1d8c296b-7d98-4806-acca-83585eed0e1b, which wave 13 split into lk-2ad3be53-a61f-4bc4-802d-704827eb38d3 (art. VI.1-37 with the VI.1-14 exception) and lk-f44d1176-7571-473c-a022-b1c1f1200c72 (art. VI.1-42).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Retarget the DEPENDS_ON relationship from the split lk-1d8c296b-7d98-4806-acca-83585eed0e1b to the successor that states the rule relied on.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Retargeted DEPENDS_ON to lk-2ad3be53 only: the record relies on art. VI.1-37, third and fourth paragraphs (mandatory surveillance under the annex procedures; workers informed before the task), which that successor states; nothing in the record depends on art. VI.1-42. The limitation pointer now names lk-2ad3be53. Claims unchanged.",
+          "resolutionEvidence": ["e7", "p-d10af1365064075f10b739fa"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aad7eb694cd48c5cfc8c5ce4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10af1365064075f10b739fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "DEPENDS_ON retargeted from split lk-1d8c296b to successor lk-2ad3be53 (art. VI.1-37); limitation pointer updated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8076 propositions; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors, 20 warnings, 0 cycles; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w13/stage-imp/run-lr5-opus-w13-rt-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}

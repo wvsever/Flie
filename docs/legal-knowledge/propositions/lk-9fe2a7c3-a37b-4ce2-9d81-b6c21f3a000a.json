@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a",
   "kind": "definition",
   "title": "F-gas mixture GWP calculation",
@@ -25,40 +25,134 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Alleen emissieve componenten die in grote lijnen dezelfde functie vervullen, zijn relevant voor de berekening van het GWP."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-e518f234a01eae22fa00e0f9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Σ (stof X % × GWP) + (stof Y % × GWP) + … (stof N % × GWP), waarbij % de gewichtsbijdrage is met een tolerantie in gewicht van +/- 1 %."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-e518f234a01eae22fa00e0f9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het GWP van de volgende niet-gefluoreerde stoffen wordt gebruikt om het GWP van mengsels te berekenen. Voor andere stoffen die niet in deze bijlage zijn opgenomen, is de standaardwaarde 0 van toepassing."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-e518f234a01eae22fa00e0f9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bijvoorbeeld: toepassing van de formule op een gasmengsel bestaande uit 60 % dimethylether, 10 % HKF-152a en 30 % isobutaan:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-e518f234a01eae22fa00e0f9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Σ (60 % × 1) + (10 % × 124) + (30 % × 0)"
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-e518f234a01eae22fa00e0f9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Totaal GWP = 13,0"
+    },
+    {
+      "id": "e8",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-746bc4119f4312cbc71dfbb0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "als opgenomen in de bijlagen I, II, III en VI of, voor mengsels, berekend overeenkomstig bijlage VI;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-e618dbead0a7d42b62a6950f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening treedt in werking op de twintigste dag na die van de bekendmaking ervan in het Publicatieblad van de Europese Unie"
     }
   ],
   "actor": {
-    "text": "Person calculating refrigerant mixture GWP",
+    "text": "Anyone determining the GWP of a mixture for the purposes of Regulation (EU) 2024/573 (method of Annex VI), such as a person calculating a refrigerant mixture's GWP",
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Calculate GWP as mass-fraction-weighted sum of component GWPs including non-fluorinated substances unless otherwise indicated; only emissive components that fulfil broadly the same function are relevant to the calculation.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Calculate the GWP of a mixture as a weighted average: the sum, over its substances, of each substance's weight contribution (mass fraction, with a weight tolerance of +/- 1 %) multiplied by its GWP, including substances that are not fluorinated greenhouse gases, unless otherwise indicated. Only emissive components that fulfil broadly the same function are relevant to the calculation.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Component GWP values: Article 3(1) takes the GWP of a substance as listed in Annexes I, II, III and VI, and that of a mixture as calculated under Annex VI. The non-fluorinated substances listed in the Annex VI table take the GWP given there; for other substances not included in Annex VI the default value 0 applies. The default sentence stands in the Annex VI paragraph on non-fluorinated substances; it is not read as replacing the GWP that Annexes I to III give a listed fluorinated greenhouse gas.",
+      "evidenceIds": ["e4", "e8"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
-  "quantities": [],
+  "timing": [
+    {
+      "text": "Regulation (EU) 2024/573 enters into force on the twentieth day after its publication in the Official Journal (Article 38); Article 38 sets no separate application date for Annex VI. Calculations for facts governed by the repealed Regulation (EU) No 517/2014 are not covered by this record (that regulation's text is not archived here and stays unknown).",
+      "evidenceIds": ["e9"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Weight tolerance of +/- 1 % on each substance's weight contribution.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Default GWP 0 for other substances not included in Annex VI.",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Annex VI worked example: 60 % dimethyl ether, 10 % HFC-152a and 30 % isobutane give (60 % x 1) + (10 % x 124) + (30 % x 0) = total GWP 13.0.",
+      "evidenceIds": ["e5", "e6", "e7"]
+    }
+  ],
   "limitations": [
-    "Verify Annex IV category, Article 11 scope and exceptions, Article 13(19) commissioning restrictions separately, and subsequent amendments.",
+    "LR5 improvement 2026-12-16: added the Annex VI +/- 1 % weight tolerance, the default value 0 for substances not included in Annex VI, the Annex VI worked example and the Article 3(1) source of component GWP values (findings of the GPT-6.2 near-ready and p1-005 readiness reviews and of both wave-16 reviews); replaced a limitation copied from equipment-restriction records (Annex IV category, Article 11, Article 13(19)), which does not concern this calculation.",
+    "LR5 improvement 2026-12-16 (final-review fix): merged the full duplicate lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013 into this record (MERGED_FROM); carried over its Article 38 entry-into-force timing, its note that facts under repealed Regulation (EU) No 517/2014 are not covered and its broader actor wording; replaced the stale 'possible duplicate' note.",
+    "The passage index labels this Annex VI passage \"Art. 20\"; that label is a mechanical artefact. Source: archived Dutch consolidated text of Regulation (EU) 2024/573 of 20 February 2024; later amendments are not archived and stay unknown. This record states only the mixture method of Annex VI; the GWP values of fluorinated greenhouse gases themselves come from Annexes I to III.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "01bf117e380cf2a6f5bd7083de097bc6462b9d7c00a54952b12b284c264daecf",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex VI of Regulation 2024/573 read; the calculation is quoted correctly and, after adding that only emissive components with broadly the same function count, it states how an installer computes the GWP of a refrigerant mixture."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Opus",
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "MERGED_FROM",
+      "target": "lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e9"],
+      "note": "The merged record stated the same Annex VI mixture-GWP rule (weighted mass fractions including non-fluorinated substances, +/- 1 % weight tolerance, Annex VI table for listed non-fluorinated substances, default 0 for other substances, only emissive components with broadly the same function). It added only the Article 38 entry into force and the note that facts under repealed Regulation (EU) No 517/2014 are not covered, both carried over here."
     }
   ]
 }

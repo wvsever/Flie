@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e0350a167f77dd187c0afabb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w10p102-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ed14d9ef19cbfdb3c889327ac28ee228ec2e09e1",
+  "startedAt": "2026-12-15T21:18:05Z",
+  "completedAt": "2026-12-15T21:21:01Z",
+  "assigned": ["lk-64b2c2dc-bb57-4f69-9772-cae8ca950e07"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 8.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "0 errors, 13 warnings, 0 cycles"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-64b2c2dc-bb57-4f69-9772-cae8ca950e07",
+      "inputSha256": "d9f47478eb3440343231d0d8f3ccfd2f3b06940be958e8c3ee034d75d19c5e15",
+      "outputSha256": "a8a503144631bd5e136de2171c6eaf079ebc81379ba4d7117130468a9e717b79",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "(reviewer run-lr5-opus-fullctx-w10p102-a f1) Art. 59 imposes full repayment without the mandatory art. 22bis conditions (written individual clause, open-ended contract, pay threshold, 80/50/20 % degressive cap); law ranks above a generally binding CAO, so whether art. 59 is effective in full, limited or void is unresolved, and art. 60 is not an exception.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e4", "e8", "e12", "e13", "e14", "e15", "e16", "e17", "e18", "e19"],
+          "proposedCorrection": "Remove the art. 60 entry from exceptions, add a limitation on the possible conflict with art. 22bis, record it in the open-question register with both readings, and show the art. 59 rule only as a possible claim.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived texts: art. 22bis §§ 1, 2, 4, 5 of the Employment Contracts Act (training clause: individual written clause on pain of nullity, open-ended contract only, deemed non-existent in § 4 cases, repayment capped at 80/50/20 % and 30 % of annual pay), art. 6 of that Act (contrary clauses void insofar as they increase the worker's obligations) and art. 51 of the Act of 5 December 1968 (mandatory statute above generally binding CAOs). Art. 59 requires repayment of the whole cost without those conditions. Whether art. 59 is a training clause within art. 22bis is not settled by the archived texts, so the reviewer's conflict is real but its outcome is unknown. Bounded: replaced the art. 60 'exception' with an exception entry stating the unresolved possible limit (art. 60 kept as context there), qualified the action and title as a possible claim to check with an advisor (no computed amount or deduction), and added a dated limitation stating both readings and that the conflict is not yet recorded in the open-question register (outside this improver's edit scope).",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "p-038e741e60ed092ad4665868",
+            "p-a31121073cf382246b87969b",
+            "p-46aa00c0ca055ed8df1ce0d9",
+            "p-920f95048c6992602c4a3b16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "(reviewer run-lr5-opus-fullctx-w10p102-a f2) The binding royal decree of 12 August 2024 is archived, so generally binding status can be verified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite the archived royal decree of 12 August 2024 and state that the agreement, including art. 59, was declared generally binding.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: the royal decree of 12 August 2024 (Gazette 27 August 2024) art. 1 declares the CAO of 26 June 2023 generally binding and its annex reproduces art. 59 unchanged. Limitation rewritten and evidence e10-e11 added.",
+          "resolutionEvidence": ["e10", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "(reviewer run-lr5-opus-fullctx-w10p102-b f1) The limitation says the binding royal decree of 12 August 2024 is not archived; it is archived and its art. 1 declares the whole CAO generally binding.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the CAO was declared generally binding by royal decree of 12 August 2024 (art. 1), and that art. 59 is in the annexed text.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: the royal decree of 12 August 2024 (Gazette 27 August 2024) art. 1 declares the CAO of 26 June 2023 generally binding and its annex reproduces art. 59 unchanged. Limitation rewritten and evidence e10-e11 added.",
+          "resolutionEvidence": ["e10", "e11"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "(reviewer run-lr5-opus-fullctx-w10p102-b f2) The relation between art. 59 and the mandatory conditions of art. 22bis (and art. 51 of the Act of 5 December 1968) is not flagged; art. 22bis is described only as a different mechanism.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add a limitation that the relation with art. 22bis §§ 2 and 4 was not analysed and enforceability is unknown, so Flie only flags a possible repayment.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Bounded together with finding a-f1: the exceptions now state that the relation between art. 59 and the mandatory conditions of art. 22bis (§§ 2, 4, 5) is unknown, and the action limits Flie to flagging a possible repayment for the company to check with its advisor.",
+          "resolutionEvidence": ["e12", "e13", "e14", "e15", "e16"]
+        }
+      ],
+      "unreadSources": [
+        "Case law and doctrine on the relation between sectoral repayment clauses and art. 22bis of the Employment Contracts Act (not archived)"
+      ],
+      "notes": "Action and title qualified: art. 59 repayment enforceability against mandatory art. 22bis unknown; generally binding status verified from the archived royal decree of 12 August 2024; review set to null (digest changed). Open-question register entry for the possible conflict still to be recorded.",
+      "passages": [
+        {
+          "passageId": "p-4896ce0289f032161d25194e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce8d444012dc6704ab7a7acd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f69a1b81527a627d3ce11ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2b02aba753f12e84d37f0ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-038e741e60ed092ad4665868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a31121073cf382246b87969b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46aa00c0ca055ed8df1ce0d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-920f95048c6992602c4a3b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

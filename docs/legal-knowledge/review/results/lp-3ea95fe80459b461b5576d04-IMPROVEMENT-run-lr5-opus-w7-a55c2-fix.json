@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3ea95fe80459b461b5576d04",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-a55c2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "14b2f93968a09298080bd20b5db833edf8bccd20",
+  "startedAt": "2026-12-16T00:45:59Z",
+  "completedAt": "2026-12-16T00:49:47Z",
+  "assigned": ["lk-ae5d6ae9-43b0-4b4f-a21e-00f7bdd2a69a"],
+  "items": [
+    {
+      "propositionId": "lk-ae5d6ae9-43b0-4b4f-a21e-00f7bdd2a69a",
+      "inputSha256": "7d070b528159c825bc9a58bf0e847336decfb309476eb223555e79716f6a84f8",
+      "outputSha256": "12b81e11cb7acede5132d35692cfbc212ad8315b69612118bf487bb2b7ce80e5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w7-a55c2-fin-a f1] The art. 9 § 4 derogation condition is stated without its third paragraph: for contracts covering both the financing, design and execution of works, the first and second paragraphs (duly justified necessity; express justification or deemed unwritten) do not apply and derogation is allowed subject only to the listing at the start of the specifications.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the art. 9 § 4 condition or limitation: not applicable to design-build-finance contracts (art. 9 § 4, third paragraph), where only the listing of derogations is required.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added to the derogation condition art. 9 § 4 third paragraph (financing-design-execution contracts: first and second paragraphs do not apply) and the fourth-paragraph listing requirement, quoted as e12 and e13.",
+          "resolutionEvidence": ["e12", "e13"],
+          "evidenceIds": ["e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-a55c2-fin-a f2] The LR5 improvement note says the 1 September 2027 Civil Code repeal is recorded, but art. 84 § 1 second sentence does not refer to the Civil Code and this record does not record the repeal.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Drop the Civil Code repeal from this record's LR5 improvement note (or record it only where the rule refers to the Civil Code).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Removed the 1 September 2027 Civil Code repeal from the split note; art. 84 § 1 second sentence does not refer to the Civil Code.",
+          "resolutionEvidence": ["e1"],
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w7-a55c2-fin-a f3] Related limits on the upkeep duty are not cross-referenced: art. 84 § 1 third sentence (after provisional acceptance no liability for damage not the contractor's fault, stated in lk-c2c33183) and art. 91 last sentence (once the authority has taken possession, the contractor no longer has to repair damage due to use).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation pointing to art. 84 § 1 third sentence (lk-c2c33183-2a12-491e-8159-27e42899f26f) and art. 91 last sentence on damage due to use.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an exception citing art. 91 first and last paragraphs (e9, e10) and art. 84 § 1 third sentence (e8), cross-referencing lk-c2c33183-2a12-491e-8159-27e42899f26f.",
+          "resolutionEvidence": ["e8", "e9", "e10"],
+          "evidenceIds": ["e8", "e9", "e10"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w7-a55c2-fin-b f1] The upkeep and repair duty during the guarantee period is materially limited by art. 91 of the same decree: by provisional acceptance the contracting authority disposes of the whole work (first paragraph), and once it has taken possession of the work in whole or in part the contractor is no longer obliged to repair damage due to use (fourth paragraph). Because the guarantee period always follows provisional acceptance, the duty stated ('all works and repairs needed to keep it in good condition') never extends to use-related damage; the record states it without this exception (and without the art. 84 § 1 third-sentence limit, which is only in lk-c2c33183), overstating the contractor's duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Add an exception citing art. 91, first and fourth paragraphs (passage of art. 91 in procurement-execution-rules-2013): after possession by the authority, in any case from provisional acceptance, the contractor need not repair damage due to use; and cross-reference art. 84 § 1 third sentence (no liability for damage not its fault after provisional acceptance, lk-c2c33183).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived art. 91: 'Door de voorlopige oplevering beschikt de aanbesteder over heel het ... bouwwerk' and 'Zodra de aanbesteder het bouwwerk geheel of gedeeltelijk in bezit heeft genomen, is de aannemer evenwel niet meer verplicht de aan het gebruik te wijten beschadigingen te herstellen.' Added as an exception with evidence e9 and e10, plus the art. 84 § 1 third-sentence limit (e8) with a cross-reference to lk-c2c33183-2a12-491e-8159-27e42899f26f.",
+          "resolutionEvidence": ["e8", "e9", "e10", "p-66e17f31946a1222499864b0"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w7-a55c2-fin-b f2] The limitation says the guarantee period length is set elsewhere and not stated, but art. 92 § 2, last paragraph, sets it: it starts on the date of provisional acceptance and is one year when the contract documents set none; final acceptance follows under art. 92 § 3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "State in timing: guarantee period starts at provisional acceptance; one year unless the contract documents set another period (art. 92 § 2).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing now states from art. 92 § 2 last paragraph that the guarantee period starts on the date of provisional acceptance and is one year when the contract documents set none (e11), ending with final acceptance under art. 92 § 3; the limitation that the length is not stated was replaced.",
+          "resolutionEvidence": ["e11"]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-a55c2-fin-b f3] The LR5 improvement note says the 1 September 2027 Civil Code repeal is recorded, but this record (correctly) has no Civil Code reference and records no such repeal; the template sentence is stale for this successor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop 'and the 1 September 2027 Civil Code repeal' from this record's LR5 improvement note.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Dropped the Civil Code repeal mention from the split note.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Improver finding: the limitation placed the express-justification rule and the signed-contract exemption in art. 9 § 4 'third and fourth paragraphs'; the paragraph breaks of the archived HTML put them in the second paragraph (the third is the financing-design-execution rule and the fourth the listing requirement).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e12", "e13"],
+          "proposedCorrection": "Cite the second paragraph for the express justification and the signed-contract exemption.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Corrected in the derogation condition; the old limitation sentence was removed.",
+          "resolutionEvidence": ["e7", "p-35bfbb6cc2a21ad20599fa07"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e6464ec498059f16dc1e739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53eb6b234052217936e49e2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34e0145a00c17725cb55a2f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff7b03ef762392d0bfadf8bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf355b96ce2626d94c21c835",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d82c9f6a3a69ce72bbd158e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66e17f31946a1222499864b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cdc9dec807032cd80a633e6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after 16 September 2024 (Belgian Official Gazette)"
+      ],
+      "notes": "Added art. 91 use-damage exception and art. 84 § 1 third-sentence limit, art. 92 § 2 guarantee period start and one-year default, art. 9 § 4 third and fourth paragraphs; corrected art. 9 § 4 paragraph numbers; dropped the stale Civil Code note. Not split; no typed relationships added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w7/stage-fix/run-lr5-opus-w7-a55c2-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ]
+}

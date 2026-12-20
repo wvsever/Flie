@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-be47b4a6-056a-4047-b7de-85332da2b5f4",
   "kind": "financial",
   "title": "DABM arts. 15.4.1, 15.4.2, 15.8.12-15.8.14 and 15.8.16 (environmental damage costs): the operator bears the costs of the preventive and remedial measures taken under title XV; parties who cause the same damage or threat are jointly and severally liable; the competent authority recovers its own costs from the operator, by enforceable writ if needed, backed by a general privilege and a legal mortgage, and must start recovery within five years after the measures are completed or the liable operator is identified",
@@ -126,6 +126,7 @@
   "limitations": [
     "Source: decree of 5 April 1995 containing general provisions on environmental policy (DABM, Numac 1995035716, Belgian Official Gazette 3 June 1995), Codex Vlaanderen consolidated text as archived on 9 December 2026 (SHA-256 a2208b62…0428eb), plain text without version IDs; the article headings carry Codex validity dates ('vanaf …'), and later versions are listed under 'TOEKOMSTIGE ARTIKELVERSIES'. The authentic Gazette texts of the amending decrees were not checked.",
     "The Government may waive recovery when its cost exceeds the amount or the operator cannot be identified (art. 15.8.15, not restated). Recovered sums go to the Minafonds (art. 15.8.12, second paragraph).",
+    "LR5 improvement 2026-12-16: split into lk-654558d4-edb0-4cee-9d54-bb744c272519 (arts. 15.4.1-15.4.2, operator's cost duty and joint liability, with the defences of arts. 15.5.3-15.5.6, the 90-day claim term of art. 15.5.1, the soil-damage exclusion of art. 15.5.2 and the art. 15.1.6 exclusions) and lk-0a232fe4-28ff-4dce-aa12-a914f6ffed8c (arts. 15.8.12-15.8.14 and 15.8.16, the authority's recovery with writ, opposition, privilege, mortgage and five-year term, and the art. 15.8.15 waiver). This record is kept unchanged as history.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [
@@ -136,14 +137,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "b0835caa511cc3f28fb212e6f8cb3fe4bc5f3225b9cf405f8199542d20e703cd",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: DABM arts. 15.4.1, 15.4.2, 15.8.12 to 15.8.14 and 15.8.16 and the cost definition of art. 15.1.1, 30° were read, each in the only version saved; cost liability, joint liability, the writ, privilege and mortgage, thirty days to oppose and the five-year recovery period are as quoted. Whether a contractor is an operator under Title XV is not established."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: blind Opus initial reviews (run-lr5-opus-w22-044c-a and -b, 16 December 2026) found it joins the operator's cost duty and joint liability (arts. 15.4.1-15.4.2) with the competent authority's recovery procedure (arts. 15.8.12-15.8.14 and 15.8.16), and omits that the cost defences do not apply to soil damage (art. 15.5.2) and must be claimed within ninety days (art. 15.5.1). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-654558d4-edb0-4cee-9d54-bb744c272519",
+      "lk-0a232fe4-28ff-4dce-aa12-a914f6ffed8c"
+    ]
   }
 }

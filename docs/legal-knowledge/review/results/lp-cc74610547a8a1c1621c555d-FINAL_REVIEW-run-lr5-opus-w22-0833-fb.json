@@ -1,0 +1,572 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cc74610547a8a1c1621c555d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-0833-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4d795388e20117b06ffa16db3c106aaeda53d12",
+  "startedAt": "2026-12-16T23:54:27Z",
+  "completedAt": "2026-12-16T23:56:57Z",
+  "assigned": [
+    "lk-23aa11d8-f0f1-40d3-9f1a-917d27fbe5be",
+    "lk-25e7344b-1f73-48fa-a24c-fd4d617273ec",
+    "lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1",
+    "lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6",
+    "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+    "lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6",
+    "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+    "lk-3342228a-84ff-4cff-afd8-5784d4e5f6a7",
+    "lk-33906a1a-0bb3-4e59-944f-fdba85b7f304",
+    "lk-33d7b91e-ab30-4c67-bd9a-86fe102c457b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-23aa11d8-f0f1-40d3-9f1a-917d27fbe5be",
+      "inputSha256": "eecd2179d1d1b3903a504388bb2dc0a6747a3a6a9ff550c7b46fc43d0b837492",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-55e530968d449954cfb67994",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cd02c0b41add9a15bfb83fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6093259f681a8528336ec55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b3b07ee10fd47e0df4cb899",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c62e28dd6bb17c1b256a90fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b1fc6fddc2aa0530e597afb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ef28a7bf54b006eec38006f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7896c212c9d2a41d7f633c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eecd2179d1d1b3903a504388bb2dc0a6747a3a6a9ff550c7b46fc43d0b837492",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns and rents out residential buildings or units in Flanders is bound by the rental EPC duty.",
+        "blind": true
+      },
+      "notes": "Rental EPC duty of art. 9.2.4 first paragraph (version 1483056, only archived version), timing of the second paragraph, art. 9.2.5 alternatives (version 1536412) and the verhuur definition (art. 1.1.1, § 2, 103°, a), version 1545945 in force now, unchanged in 1552302 from 2027) all match the archived text. No other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-25e7344b-1f73-48fa-a24c-fd4d617273ec",
+      "inputSha256": "ab79d2d3279b7446acb12b11d9bac30a31a696f8583200aa7439c528dc8b2969",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "Art. 9.2.10 (version 1483087) lets an EPC at construction covering the whole building or unit be used to meet the art. 9.2.6/3 duties without an E-level condition, while art. 9.2.6/3, sixth paragraph (later version 1508362) exempts only if the EPC at construction shows the E-level requirement is met. The record says the two are read together so that the sixth paragraph sets the E-level condition; the text does not say how they relate, so that reconciliation is an interpretation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10", "e11", "e12"],
+          "proposedCorrection": "State that the relation between art. 9.2.10 and art. 9.2.6/3, sixth paragraph, is not settled by the text (possible reading: the later, specific sixth paragraph sets the conditions), rather than presenting the combined reading as given.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab79d2d3279b7446acb12b11d9bac30a31a696f8583200aa7439c528dc8b2969",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company owning (or holding erfpacht or opstal on) a large non-residential unit such as offices or workshops in Flanders is bound by the label E duty.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.6/3 version 1508362 (only archived version) checked in full: 2030 and 2028 dates, education carve-out, actor (third paragraph), demolition exemption and EPC-at-construction exemption are correct; arts. 9.2.7/0 and 9.2.10 checked. Overlap with lk-c8fc7cc6 on the demolition exemption is disclosed and not a duplicate of the main duty."
+    },
+    {
+      "propositionId": "lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1",
+      "inputSha256": "9d1c15d35e074a70f8cb61b8b2f1ac685a3ab602628c7ea73e1fde80b55bd688",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b96a4e8fc53106f21a3956f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628195a9b5698b859f4e8212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d1c15d35e074a70f8cb61b8b2f1ac685a3ab602628c7ea73e1fde80b55bd688",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company investing in Flemish buildings can apply for these premiums, so the invoice non-reuse rule can bind it.",
+        "blind": true
+      },
+      "notes": "Art. 6.4.1/6, § 7 version 1527401 (1 July 2025 to 31 December 2026, in force at review date) matches; successor version 1545978 from 1 January 2027 keeps § 7 wording; art. 66 of the government decree of 29 May 2026 checked in the archived text."
+    },
+    {
+      "propositionId": "lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6",
+      "inputSha256": "161218982f65c936e01c45bac88853535a2a7159733a6bf4102edc9f46bbb608",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62ba0e626f5e7bac1944ca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2daf60f06ffb32349bdc767a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f07b3d61f555710b881307f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bda6599e6e61399f0d633584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d9ac72832cd046ddda1e06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee5bfec3390607e8faf7d0ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51af284a3de5a6ca7aa8a53c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e13f58bbfab40f0e409d16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c76c767d4ec196f4e06f9fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b06479a78530ab75f4ca2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5c0d8e29-ba62-4d01-a8e3-7d5b9e2f30c4": "16bbda999464298657acd7251160fc724967aeb812e177e68ada13180a87ef67"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "161218982f65c936e01c45bac88853535a2a7159733a6bf4102edc9f46bbb608",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company holding green certificates for a small renewable installation on its own premises can be affected by a VEKA no-measurement decision.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.9 version 1414441 (only archived version) read in full; § 3 derogation, the 10,000 kWh boundary (§§ 1 and 2 leave exactly 10,000 kWh uncovered) and the art. 6.1.8 and 6.2/3.11 context are correctly stated. EXCEPTION_TO target digest bound."
+    },
+    {
+      "propositionId": "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+      "inputSha256": "417b51fed1baf301a37c93912440f90e00452163e0ad8148f66e6351bbbcf763",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2df7698c0dd533daccfc6c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94a8f039c69a392a7051b3ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa106950edd35e135b228501",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-dedd4148-b177-461e-9a75-4565f64faa8e": "7c351dacf0f23506b11465de155a69a29425dbb29a2e74a44b74498cbf80b38a"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "417b51fed1baf301a37c93912440f90e00452163e0ad8148f66e6351bbbcf763",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The transitional window ended on 1 January 2025 and concerned users of public buildings, so it gives no current rule for a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 12.3.23 version 1431035 and art. 9.2.10/2 version 1483140 checked; the record correctly presents the rule as expired and historical. EXCEPTION_TO target digest bound."
+    },
+    {
+      "propositionId": "lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6",
+      "inputSha256": "4e63bfe89e338c46a0394df3def639c3db043ec08fe200accdc4280f5abd68f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-170fe3156cddfcfb9cc5177b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e6d23f4e92e95f6eab8467f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb76970b21dc5f7671a448be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80ccc87e7e40d5bfe47131c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-999927bcc6a1f7ec77eedff8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3305feeb50e6518f6056a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2f1aff97edf899da074a0bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038f2d555721668d4f415991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d05b9d7a99bdce567b4a4f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4e63bfe89e338c46a0394df3def639c3db043ec08fe200accdc4280f5abd68f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a renewable-energy installation (for example rooftop PV) in Flanders may be a reporting operator, subject to the ministerial technical characteristics.",
+        "blind": true
+      },
+      "notes": "Art. 10.1.4 version 1414536 and arts. 10.1.7, 10.1.8 and 10.1.9 checked; the dependence on unarchived ministerial rules is stated as unknown."
+    },
+    {
+      "propositionId": "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+      "inputSha256": "955734cc9e483c479d24e30355dd2c8fc8afb69ff9aee751628c8cc4783fe24d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b6510ac1d79bfd4a053b6b23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-306f98a9b89c289a9f38de43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d8f2b778771b519108a6e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "955734cc9e483c479d24e30355dd2c8fc8afb69ff9aee751628c8cc4783fe24d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may act as or employ an EPB reporter whose quality requirements the minister may set.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.32/2 version 1407461 checked; correctly framed as an enabling power with no implementing rule inferred."
+    },
+    {
+      "propositionId": "lk-3342228a-84ff-4cff-afd8-5784d4e5f6a7",
+      "inputSha256": "e5c89c8946513865f7080829e0f014204e06f38b4861f985b01143cf00440f3e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-518de460682002824554ad79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3342228a84fffcffffd85784",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a917db3e2b4207e53e6fafd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e4b11f079c961864f058007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4ce7163bef03e76fe7f2ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4262eecbafdc42486b36f221",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e5c89c8946513865f7080829e0f014204e06f38b4861f985b01143cf00440f3e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The zero-emission vehicle premium is closed (registration ended 1 March 2021, at most 1 June 2021) and companies other than taxi-licence holders and car-sharing providers were not eligible.",
+        "blind": true
+      },
+      "notes": "Art. 7.8.1 version 1414502 read in full; § 4 deadline, ministerial extension power, § 1 eligible persons and § 2 cohort rule correctly stated as historical."
+    },
+    {
+      "propositionId": "lk-33906a1a-0bb3-4e59-944f-fdba85b7f304",
+      "inputSha256": "c5ba8547fdd2383bf07b486617ae530409e5461e8dd994f04a11c8803c98bc88",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7baaf2b6af4214a392e95e10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-861e5094a466b0dcb66f7439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c960768fc6ef558498d9b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c337a17ec2744acc2a870ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c0a48dea3c8b4e60ca5f684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-590cd4b6ab19db68d5fd00f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-158fb67c86e039bc42fb7c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f515228711689769dde7cf2a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c5ba8547fdd2383bf07b486617ae530409e5461e8dd994f04a11c8803c98bc88",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies building or renovating agricultural buildings in Flanders need to know whether EPB requirements are exempted for them.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.22/1 version 1483052, art. 9.1.30, § 4 version 1546001 and Energy Decree art. 11.1.4, 8° version 1445195 checked; the implementing ministerial exemption is held separately and is not a duplicate."
+    },
+    {
+      "propositionId": "lk-33d7b91e-ab30-4c67-bd9a-86fe102c457b",
+      "inputSha256": "fdfdb556fee16ada52c1cd2ac85d5d5e1886634fd8e314030d536bee3cf26034",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-08869216514b6c99a32c8ff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54e87fd1211c56b3e417f63d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66f868e1908a9c0c3965d05c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b24b70f7226aef219e3418f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-632a6211d8bd1f3e00a9dd76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b41a2fe0285c0a7eb6926e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fdfdb556fee16ada52c1cd2ac85d5d5e1886634fd8e314030d536bee3cf26034",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may be a recognised legal-person EPB reporter or employ one, so the annual training condition can affect its recognition.",
+        "blind": true
+      },
+      "notes": "Art. 8.6.3 version 1414522 and art. 8.6.2 version 1239615 checked; conditions, ministerial test option and illness or maternity derogation power correctly stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

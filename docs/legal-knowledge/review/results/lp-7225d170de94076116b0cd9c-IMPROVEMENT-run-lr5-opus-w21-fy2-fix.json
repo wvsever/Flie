@@ -1,0 +1,565 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7225d170de94076116b0cd9c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-fy2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5289f701abdda21267fb611f577c892efb380ed2",
+  "startedAt": "2026-12-16T22:18:14Z",
+  "completedAt": "2026-12-16T22:24:40Z",
+  "assigned": [
+    "lk-582adf48-2868-4479-8889-d0ddd9e9845c",
+    "lk-5c098515-cc74-4052-b4ae-24fd434074f8",
+    "lk-7aa7d70c-a050-48ae-9bf9-773b039c9872",
+    "lk-80d6c81f-d584-438c-a4cd-d261a8c26cbb",
+    "lk-859c8e04-daa9-4066-840d-4581c9e2c211",
+    "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+    "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+    "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93",
+    "lk-ec2d91ea-9d62-49fb-9a85-f10e8be8f944",
+    "lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error or warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors, 0 dependency cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w21/stage-fix/run-lr5-opus-w21-fy2-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "items": [
+    {
+      "propositionId": "lk-582adf48-2868-4479-8889-d0ddd9e9845c",
+      "inputSha256": "b199f0543aa89f98915868bb345ed3b46aac11359af18321e3ff3e65ab40027a",
+      "outputSha256": "7b8f60d65d2abd4fc570f3d3f34bc2b5d3150796ca5b36a384e2f6d30868b3bd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-9b1aa4fab69be9604e47aadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e68649fe44972cc03ca6e6e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of the MAJOR ACTOR finding of blind final review run-lr5-opus-w21-r1-fa on lk-4417537f and lk-217578b3] Art. 2, 6° of the ordinance of 3 May 2018 (passage p-1526e6e76a12658c3029cfe5) defines the verzoeker (French impétrant) as 'elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. Translating verzoeker/impétrant as 'applicant' hides that the duty also binds the person who carries out the worksite (e.g. the contractor) and the person for whose account it is carried out; where a rule by nature binds only the person filing a permit application or declaration, that must be said precisely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "State the actor according to art. 2, 6° with that quote as evidence (noting art. 54 lead verzoeker and art. 2, 7° where relevant), or, where the rule binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in the archived text: the rule addresses 'de aanvrager', the person who filed the execution permit application, not every verzoeker of art. 2, 6°, so it is not broadened; the actor now says so precisely. 'applicant' hid who is bound, the actor now states precisely that art. 31 addresses 'de aanvrager', the person who filed the application (not every verzoeker of art. 2, 6°), and notes the art. 29 lead verzoeker who files for a coordinated worksite, with the deferral of Book II, title 4 (decree art. 49, § 1, 1°).",
+          "resolutionEvidence": ["p-9e68649fe44972cc03ca6e6e", "p-3545b53a685f09a3a77e9b16"]
+        }
+      ],
+      "notes": "Actor (and where needed title, action, conditions, exceptions) restated for verzoeker/aanvrager; no other change."
+    },
+    {
+      "propositionId": "lk-5c098515-cc74-4052-b4ae-24fd434074f8",
+      "inputSha256": "d25184fd72ad3cc597bfe1186a5efff5338d6271554d7547531b909a41eec4b6",
+      "outputSha256": "fa8c0d23da59e9972b90e2be93e23e8c025d77f2e74df254275a0c3978bba74e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-f143aab933fc0c9944e5eb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e68649fe44972cc03ca6e6e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of the MAJOR ACTOR finding of blind final review run-lr5-opus-w21-r1-fa on lk-4417537f and lk-217578b3] Art. 2, 6° of the ordinance of 3 May 2018 (passage p-1526e6e76a12658c3029cfe5) defines the verzoeker (French impétrant) as 'elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. Translating verzoeker/impétrant as 'applicant' hides that the duty also binds the person who carries out the worksite (e.g. the contractor) and the person for whose account it is carried out; where a rule by nature binds only the person filing a permit application or declaration, that must be said precisely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e11"],
+          "proposedCorrection": "State the actor according to art. 2, 6° with that quote as evidence (noting art. 54 lead verzoeker and art. 2, 7° where relevant), or, where the rule binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5). translating verzoeker as 'applicant' hides that the duty also binds the person carrying out the worksite (e.g. the contractor) and the person for whose account it is carried out, the title and actor now state the art. 2, 6° definition, quoted (e9). The lead verzoeker of art. 54 is designated under art. 29 (e11), in Book II, title 4, whose entry into force decree art. 49, § 1, 1° deferred (e10); whether a lead verzoeker can yet be designated is not settled in the archive.",
+          "resolutionEvidence": [
+            "p-1526e6e76a12658c3029cfe5",
+            "p-3545b53a685f09a3a77e9b16",
+            "p-9e68649fe44972cc03ca6e6e"
+          ]
+        }
+      ],
+      "notes": "Actor (and where needed title, action, conditions, exceptions) restated for verzoeker/aanvrager; no other change."
+    },
+    {
+      "propositionId": "lk-7aa7d70c-a050-48ae-9bf9-773b039c9872",
+      "inputSha256": "7dd045d9ce5c2151bb0b8ed3634e45a6ec7a27f2e75b775069c0fa2e1e8d9efe",
+      "outputSha256": "64260ac2d16f19c82814ff457f7c99d1f22df13b34f028813c86f452a11f174a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-37448996c33a756b842bd569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of the MAJOR ACTOR finding of blind final review run-lr5-opus-w21-r1-fa on lk-4417537f and lk-217578b3] Art. 2, 6° of the ordinance of 3 May 2018 (passage p-1526e6e76a12658c3029cfe5) defines the verzoeker (French impétrant) as 'elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. Translating verzoeker/impétrant as 'applicant' hides that the duty also binds the person who carries out the worksite (e.g. the contractor) and the person for whose account it is carried out; where a rule by nature binds only the person filing a permit application or declaration, that must be said precisely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "State the actor according to art. 2, 6° with that quote as evidence (noting art. 54 lead verzoeker and art. 2, 7° where relevant), or, where the rule binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5). translating verzoeker as 'applicant' hides that a verzoeker under art. 2, 6° includes the person carrying out the worksite and the person for whose account it is carried out, the actor quotes art. 2, 6° and 7° (e9, e10) and the earlier flat statement that the ban does not address contractors is replaced by the narrower statement that art. 67 addresses institutional verzoekers and the text does not settle whether an executing contractor is one. The formal review no longer binds the new digest and is cleared.",
+          "resolutionEvidence": ["p-1526e6e76a12658c3029cfe5"]
+        }
+      ],
+      "notes": "Actor (and where needed title, action, conditions, exceptions) restated for verzoeker/aanvrager; no other change. Formal review cleared."
+    },
+    {
+      "propositionId": "lk-80d6c81f-d584-438c-a4cd-d261a8c26cbb",
+      "inputSha256": "117884b3166e419fc8593da3f8898229a895211527f90c7412cd40107e522eaf",
+      "outputSha256": "75479e69059f6755a88ba5a14db360c37983325ffc327d67541f9a21dcbd6292",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-2a1cc26bd938ac274ea7d785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of the MAJOR ACTOR finding of blind final review run-lr5-opus-w21-r1-fa on lk-4417537f and lk-217578b3] Art. 2, 6° of the ordinance of 3 May 2018 (passage p-1526e6e76a12658c3029cfe5) defines the verzoeker (French impétrant) as 'elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. Translating verzoeker/impétrant as 'applicant' hides that the duty also binds the person who carries out the worksite (e.g. the contractor) and the person for whose account it is carried out; where a rule by nature binds only the person filing a permit application or declaration, that must be said precisely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State the actor according to art. 2, 6° with that quote as evidence (noting art. 54 lead verzoeker and art. 2, 7° where relevant), or, where the rule binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5). translating verzoeker/impétrant as 'applicant' hides that the duty also binds the person carrying out the worksite and the person for whose account it is carried out, the actor no longer reads 'applicants' but states the art. 2, 6° definition (e2) and the impétrant of decree art. 40 (e3); the French text of the ordinance is not archived, so the impétrant/verzoeker equivalence rests on the decree's use of the term for the ordinance's actor. Art. 54 (lead verzoeker) applies only to Book III duties and is not applied here. The formal review no longer binds the new digest and is cleared.",
+          "resolutionEvidence": ["p-1526e6e76a12658c3029cfe5", "p-cdc55ee8012da0243efcc159"]
+        }
+      ],
+      "notes": "Actor (and where needed title, action, conditions, exceptions) restated for verzoeker/aanvrager; no other change. Formal review cleared."
+    },
+    {
+      "propositionId": "lk-859c8e04-daa9-4066-840d-4581c9e2c211",
+      "inputSha256": "0b7dc332c97b98b5dc574ef97aca1f4c7fb5d258d6151d63dc2d442730a12d81",
+      "outputSha256": "e9e894507891201f55b64c49668bfce6d9d8b13d1ee7549eb2eb91c83aa59c22",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c403d9b0444f4922ee3f232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c79dbb1d0ed4d455bfba8596",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of the MAJOR ACTOR finding of blind final review run-lr5-opus-w21-r1-fa on lk-4417537f and lk-217578b3] Art. 2, 6° of the ordinance of 3 May 2018 (passage p-1526e6e76a12658c3029cfe5) defines the verzoeker (French impétrant) as 'elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. Translating verzoeker/impétrant as 'applicant' hides that the duty also binds the person who carries out the worksite (e.g. the contractor) and the person for whose account it is carried out; where a rule by nature binds only the person filing a permit application or declaration, that must be said precisely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State the actor according to art. 2, 6° with that quote as evidence (noting art. 54 lead verzoeker and art. 2, 7° where relevant), or, where the rule binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5). translating verzoeker as 'applicant' hides that the verzoeker includes the person carrying out the worksite and the person for whose account it is carried out, the actor states the art. 2, 6° definition (e6), so the art. 81 § 9 joint liability for the fine is shown to reach the executing contractor; the art. 58 duty itself stays with the institutional verzoekers of art. 2, 8°, d) and j).",
+          "resolutionEvidence": ["p-1526e6e76a12658c3029cfe5"]
+        }
+      ],
+      "notes": "Actor (and where needed title, action, conditions, exceptions) restated for verzoeker/aanvrager; no other change."
+    },
+    {
+      "propositionId": "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+      "inputSha256": "d0f23ab7d6b7e405b7b8b4e6bdbef082ceb4e54db819bb5558d0f56ee8a70b22",
+      "outputSha256": "7308271a990412bc746731e0204287c2f672d5b1efd786ae7ac518e6f922033b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af4f3c2973f443fad94c2528",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of the MAJOR ACTOR finding of blind final review run-lr5-opus-w21-r1-fa on lk-4417537f and lk-217578b3] Art. 2, 6° of the ordinance of 3 May 2018 (passage p-1526e6e76a12658c3029cfe5) defines the verzoeker (French impétrant) as 'elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. Translating verzoeker/impétrant as 'applicant' hides that the duty also binds the person who carries out the worksite (e.g. the contractor) and the person for whose account it is carried out; where a rule by nature binds only the person filing a permit application or declaration, that must be said precisely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "State the actor according to art. 2, 6° with that quote as evidence (noting art. 54 lead verzoeker and art. 2, 7° where relevant), or, where the rule binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5). translating verzoeker as 'applicant' hides that the verzoeker includes the person carrying out the worksite and the person for whose account it is carried out, the actor states the art. 2, 6° definition (e6) and quotes art. 49, 1° (e7) for the declarant. The formal review no longer binds the new digest and is cleared.",
+          "resolutionEvidence": ["p-1526e6e76a12658c3029cfe5", "p-af4f3c2973f443fad94c2528"]
+        }
+      ],
+      "notes": "Actor (and where needed title, action, conditions, exceptions) restated for verzoeker/aanvrager; no other change. Formal review cleared."
+    },
+    {
+      "propositionId": "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+      "inputSha256": "b37d7a95d0ca39c1fc61edf17783612ecc23e3996727a83d6e74906eee15896f",
+      "outputSha256": "cc4828453f7e1f81b450395343636ae40a0ebb7ae288e8a9492fbfe3be1f102a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-462c06bc4713b48df00691f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89a4bc14346b7003d5f60f1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of the MAJOR ACTOR finding of blind final review run-lr5-opus-w21-r1-fa on lk-4417537f and lk-217578b3] Art. 2, 6° of the ordinance of 3 May 2018 (passage p-1526e6e76a12658c3029cfe5) defines the verzoeker (French impétrant) as 'elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. Translating verzoeker/impétrant as 'applicant' hides that the duty also binds the person who carries out the worksite (e.g. the contractor) and the person for whose account it is carried out; where a rule by nature binds only the person filing a permit application or declaration, that must be said precisely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "State the actor according to art. 2, 6° with that quote as evidence (noting art. 54 lead verzoeker and art. 2, 7° where relevant), or, where the rule binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5). translating verzoeker as 'applicant' hides that the duty also binds the person carrying out the worksite (e.g. the contractor) and the person for whose account it is carried out, the title, actor, action, condition and exception now use verzoeker with the art. 2, 6° definition quoted (e5), and art. 54 (lead verzoeker, e6) and art. 55 (joint liability, e7) are quoted. The lead verzoeker is designated under art. 29, in the deferred Book II, title 4. The formal review no longer binds the new digest and is cleared.",
+          "resolutionEvidence": [
+            "p-1526e6e76a12658c3029cfe5",
+            "p-f2a90b4dc1681f077459cdb6",
+            "p-7d57f40981639244c92413bb"
+          ]
+        }
+      ],
+      "notes": "Actor (and where needed title, action, conditions, exceptions) restated for verzoeker/aanvrager; no other change. Formal review cleared."
+    },
+    {
+      "propositionId": "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93",
+      "inputSha256": "fa87754e844d91bb5bb38ef6c8bbd15d7f17e6c58abf84e08edb7ff6785310e5",
+      "outputSha256": "d112bd6e4db28fe34c276172aa10bd11fcf96c9b2d2f65e28af35120df78b703",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e68649fe44972cc03ca6e6e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of the MAJOR ACTOR finding of blind final review run-lr5-opus-w21-r1-fa on lk-4417537f and lk-217578b3] Art. 2, 6° of the ordinance of 3 May 2018 (passage p-1526e6e76a12658c3029cfe5) defines the verzoeker (French impétrant) as 'elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. Translating verzoeker/impétrant as 'applicant' hides that the duty also binds the person who carries out the worksite (e.g. the contractor) and the person for whose account it is carried out; where a rule by nature binds only the person filing a permit application or declaration, that must be said precisely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "State the actor according to art. 2, 6° with that quote as evidence (noting art. 54 lead verzoeker and art. 2, 7° where relevant), or, where the rule binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in the archived text: the rule addresses 'de aanvrager', the person who filed the execution permit application, not every verzoeker of art. 2, 6°, so it is not broadened; the actor now says so precisely. 'applicant' hid who is bound, the actor now states precisely that art. 36, § 2 concerns 'de aanvrager', the person who filed the application (not every verzoeker of art. 2, 6°), and notes the art. 29 lead verzoeker who files for a coordinated worksite, with the deferral of Book II, title 4 (decree art. 49, § 1, 1°).",
+          "resolutionEvidence": ["p-9e68649fe44972cc03ca6e6e", "p-3545b53a685f09a3a77e9b16"]
+        }
+      ],
+      "notes": "Actor (and where needed title, action, conditions, exceptions) restated for verzoeker/aanvrager; no other change."
+    },
+    {
+      "propositionId": "lk-ec2d91ea-9d62-49fb-9a85-f10e8be8f944",
+      "inputSha256": "45d7c849b12151cb17e70ce5b585068becdbbc0ef5b3b28534f25ec460983579",
+      "outputSha256": "ed3aafd8f449c318367b9189bb25a42761bf3b284989df5880c27eb4b44dc381",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of the MAJOR ACTOR finding of blind final review run-lr5-opus-w21-r1-fa on lk-4417537f and lk-217578b3] Art. 2, 6° of the ordinance of 3 May 2018 (passage p-1526e6e76a12658c3029cfe5) defines the verzoeker (French impétrant) as 'elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. Translating verzoeker/impétrant as 'applicant' hides that the duty also binds the person who carries out the worksite (e.g. the contractor) and the person for whose account it is carried out; where a rule by nature binds only the person filing a permit application or declaration, that must be said precisely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "State the actor according to art. 2, 6° with that quote as evidence (noting art. 54 lead verzoeker and art. 2, 7° where relevant), or, where the rule binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5). translating verzoeker as 'applicant' hides that the duty also binds the person carrying out the worksite (e.g. the contractor) and the person for whose account it is carried out, the title, actor and action now use verzoeker with the art. 2, 6° definition quoted (e6) and art. 55 joint liability quoted (e7); art. 54 (lead verzoeker) was already cited. The lead verzoeker is designated under art. 29, in the deferred Book II, title 4.",
+          "resolutionEvidence": ["p-1526e6e76a12658c3029cfe5", "p-7d57f40981639244c92413bb"]
+        }
+      ],
+      "notes": "Actor (and where needed title, action, conditions, exceptions) restated for verzoeker/aanvrager; no other change."
+    },
+    {
+      "propositionId": "lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f",
+      "inputSha256": "ca46c01edffb730edff9236981d5bde5b0d5f944a2cf3d4d78674657f61ebba4",
+      "outputSha256": "1159a91ef5b1e01b88085f52b47c7db03090476a9a0803d866b5b25cda825554",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fd5a53dde6b0c7988329b3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0670e5e52ce32196fa09e19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f93f5f984e8e53e403abd40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f773d022229985e093024b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of the MAJOR ACTOR finding of blind final review run-lr5-opus-w21-r1-fa on lk-4417537f and lk-217578b3] Art. 2, 6° of the ordinance of 3 May 2018 (passage p-1526e6e76a12658c3029cfe5) defines the verzoeker (French impétrant) as 'elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. Translating verzoeker/impétrant as 'applicant' hides that the duty also binds the person who carries out the worksite (e.g. the contractor) and the person for whose account it is carried out; where a rule by nature binds only the person filing a permit application or declaration, that must be said precisely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "State the actor according to art. 2, 6° with that quote as evidence (noting art. 54 lead verzoeker and art. 2, 7° where relevant), or, where the rule binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in the archived text: the rule addresses 'de aanvrager', the person who filed the execution permit application, not every verzoeker of art. 2, 6°, so it is not broadened; the actor now says so precisely. 'applicant' hid who is bound, the actor now states precisely that the hearing right of art. 34, 2° belongs to 'de aanvrager', the person who filed the application, and quotes art. 34, 4° (e13) and art. 2, 7° (e14) for the separate position of coordinated verzoekers.",
+          "resolutionEvidence": ["p-f0670e5e52ce32196fa09e19", "p-1526e6e76a12658c3029cfe5"]
+        }
+      ],
+      "notes": "Actor (and where needed title, action, conditions, exceptions) restated for verzoeker/aanvrager; no other change."
+    }
+  ]
+}

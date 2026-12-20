@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-120df18c-37da-4568-8a69-ca33f7962ca9",
   "kind": "obligation",
   "title": "VLAREM II art. 5.2.1.8 §§ 1-3 (version from 23 February 2017), waste-processing installations (rubric 2): the operator notifies the supervising authority by registered letter at least ten days before the planned start of operation; new installations may not be used before the authority has inspected them and is satisfied the conditions are met; the operator takes out sufficient civil-liability insurance; unless the permit says otherwise, copies of all permits and the approved work plan are kept at the installation for the inspector, and the register and permit-required measurement results are kept for the inspector and OVAM for the whole operating period and handed to OVAM when operation ends",
@@ -155,7 +155,8 @@
     "Context: § 2 (insurance, p-ac30620cb234643a5700ce14) and art. 5.2.1.1 §§ 1 and 3 (scope; version from 4 October 2014, open-ended in the archived table of contents) are outside the batch. Art. 5.2.1.1 § 3 exempts storage of a company's own waste pending regular removal, at the place where it is produced, from the acceptance, work-plan and infrastructure conditions only; whether the operating conditions of art. 5.2.1.8 apply to such storage, and whether it is classified under rubric 2 at all, was not verified.",
     "'Sufficient' insurance is not quantified. Phase 2 (9 December 2026): rubric 2 of the classification list was read in the separately archived Codex version (flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03). A contractor's yard that only stores and sorts its own construction waste, or waste from its own operating sites, for organised regular removal falls under the title exceptions and is then not a rubric 2 installation (proposed in lk-d6c12e1c-9674-46c8-829e-599379e9cec3); storing and sorting other waste falls under rubric 2.2.1 (for example 2.2.1 c, mixed non-hazardous streams including construction and demolition waste: up to 100 tonnes class 2, more than 100 tonnes class 1), and crushing or screening inert waste under rubric 2.2.2 a (up to 1,000 m3 class 2, more than 1,000 m3 class 1). Whether a mobile crusher used on a construction site is classified there was not established.",
     "For Flie: if a company runs a classified waste installation (for example a crusher at its yard), the permit, work plan, insurance certificate and start notification date could be kept as office documents; Flie must not file the notification.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-15: split into lk-6dacfecb-7b9b-45d6-9995-9f88e62f2967, lk-1092ff93-de3f-4628-9dae-57cba45d6352, lk-061d26a7-f566-4256-8da1-4f08c1e81c6a, lk-a1c6e7c6-7ac2-4f76-92a3-3de4b7af1b8a, lk-6920ef08-db52-4e52-8b30-ff63560f004e (start notification; no use before inspection; insurance; permits and work plan; register and hand-over to OVAM). Correction carried into the successors, not into this text: art. 5.2.1.1 § 6 disapplies section 5.2.1, and so this article, to rubric 2.2.2 h) installations (class 3 treatment of waste from one specific construction or road works site, reused at least 50% on site, operating at most one year, on or next to the site), so the 'not established' statement above about site crushers is superseded by the successors."
   ],
   "secondOpinions": [
     {
@@ -165,14 +166,16 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-p1-076-080-round-3.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "76387a6e0ec1d042d15034f6b9c735a10340fe844126652e253576fa57a572d7",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 5.2.1.8 §§ 1 to 3, art. 5.2.1.1 §§ 1 and 3 and the rubric 2 title with rubrics 2.2.1 and 2.2.2 a) were read; the ten-day notice, the inspection before use, the insurance, the documents kept and the hand-over to OVAM match, and the open scope question for own-waste storage is disclosed. Round 3 limitations checked against the saved decrees: the lists of amending articles of the industrial emissions decree of 1 October 2026 (arts. 2 to 45), the air-quality decree of 1 October 2026 (arts. 1 to 38) and the chemical waste-gas decree of 12 September 2025 (arts. 2 to 28), and arts. 2 to 4 of the saved decree of 16 October 2026, were read in full; none amends art. 5.2.1.1 or art. 5.2.1.8; arts. 40 and 41 of the industrial emissions decree change the annex 1 columns and add M2 as described (art. 41, 8°, 9° and 11°) and leave the rubric 2 title exceptions untouched; the decree of 11 September 2026 is not in the archive, as stated. Corrected: the decree of 27 November 2015 behind the version of art. 5.2.1.8 from 23 February 2017 is archived (art. 251), contrary to what the limitation said. It applies only to a rubric 2 waste installation."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four independent rules of art. 5.2.1.8 §§ 1 to 3 (start notification, no use before inspection, liability insurance, document and register keeping) and missing the art. 5.2.1.1 § 6 exclusion of rubric 2.2.2 h) site installations; two blind Opus initial reviews (run-lr5-opus-w6-cab8-a and -b, 15 December 2026) asked for a split. Original meaning is kept unchanged.",
+    "successorIds": [
+      "lk-6dacfecb-7b9b-45d6-9995-9f88e62f2967",
+      "lk-1092ff93-de3f-4628-9dae-57cba45d6352",
+      "lk-061d26a7-f566-4256-8da1-4f08c1e81c6a",
+      "lk-a1c6e7c6-7ac2-4f76-92a3-3de4b7af1b8a",
+      "lk-6920ef08-db52-4e52-8b30-ff63560f004e"
+    ]
   }
 }

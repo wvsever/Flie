@@ -1,0 +1,415 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a62ae38f310620a025641c5c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-g7-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e",
+  "startedAt": "2026-12-16T19:54:54Z",
+  "completedAt": "2026-12-16T19:56:08Z",
+  "assigned": [
+    "lk-19a211c0-07b7-41f8-8364-9f1c29a6fb9a",
+    "lk-57e7a309-2e42-4a49-a5c7-c999839c8d09",
+    "lk-647c24e7-b2bd-44ff-b77d-dc8fc1883d63",
+    "lk-904aa3bb-23d3-442e-96ee-9a3fe4066016",
+    "lk-9790a6e6-f4e2-4daf-b692-2eee7d3a0e8f",
+    "lk-aef1fabd-f284-4735-81d5-68bd971e105f",
+    "lk-cb0f26ff-6003-4a00-86f5-c20ac322e362",
+    "lk-e99da31f-e1ae-4043-886c-f0a4aed1c71b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-19a211c0-07b7-41f8-8364-9f1c29a6fb9a",
+      "inputSha256": "d4ae1434e6b9a08297d06b93fd5f6ef00701e77ffde3979b6b6dc642f94ec172",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "VLAREMA art. 5.3.3.5 sits in afdeling 5.3 'Bepalingen over het beheer van specifieke materialen die geen afvalstof zijn', onderafdeling 5.3.3 'Voorwaarden voor het gebruik van grondstoffen als bouwstoffen'; art. 5.3.1.1 (p-7f66c9b54f33c8add2a385aa, version 1191447) says 'Deze afdeling bevat de voorwaarden die moeten zijn vervuld bij het gebruik van grondstoffen', and 'grondstoffen' are by-products or end-of-waste materials (art. 1.2.1 § 2, 35°, p-aa31101884c11e8409b33408). The record states the rule for 'building materials' in general and names as actor whoever uses building materials, without this scope limit, so it would wrongly reach primary (virgin) building materials that VLAREMA section 5.3 does not govern. Same issue in the title and action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bound title, actor and action to raw materials (grondstoffen: by-products or end-of-waste materials, including certified recycled aggregates) used as building materials under VLAREMA subsection 5.3.3, e.g. 'Raw materials used as building materials are not eligible for raising ground or backfilling excavations, unless the raw material declaration provides otherwise'; add evidence for art. 5.3.1.1 (p-7f66c9b54f33c8add2a385aa) and state that primary building materials and soil materials are outside this rule.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Unlike § 2, which also accepts the delivery note (afleveringsbon) for recycled aggregates under the unit regulation, § 3 first paragraph names only the raw material declaration as the document that can provide otherwise. The record does not note this difference, which matters for recycled aggregates delivered with a delivery note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: the exception refers only to the raw material declaration; whether a delivery note under the unit regulation can derogate is not stated in § 3 and is not concluded here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d22b7550958b4c596182f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ea884d78be7df3cd13ba0d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette publications of the VLAREMA amending decrees (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "d4ae1434e6b9a08297d06b93fd5f6ef00701e77ffde3979b6b6dc642f94ec172",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors raising ground or backfilling excavations in Flanders with secondary raw materials used as building materials are covered, once bounded to grondstoffen.",
+        "blind": true
+      },
+      "notes": "Quote, version 1499395 (from 2024-04-08, no end date) and atomicity verified in the archived Codex JSON; amending decree of 5 June 2026 does not touch art. 5.3.3.5. Blocking: scope of section 5.3 (grondstoffen) missing. No active duplicate (original lk-736012fd is SPLIT)."
+    },
+    {
+      "propositionId": "lk-e99da31f-e1ae-4043-886c-f0a4aed1c71b",
+      "inputSha256": "631cae3156f853daab43ebb10ba349670fc4edb9a5a46e8349254d7f1a364892",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "VLAREMA art. 5.3.3.5 sits in afdeling 5.3 'Bepalingen over het beheer van specifieke materialen die geen afvalstof zijn', onderafdeling 5.3.3 'Voorwaarden voor het gebruik van grondstoffen als bouwstoffen'; art. 5.3.1.1 (p-7f66c9b54f33c8add2a385aa, version 1191447) says 'Deze afdeling bevat de voorwaarden die moeten zijn vervuld bij het gebruik van grondstoffen', and 'grondstoffen' are by-products or end-of-waste materials (art. 1.2.1 § 2, 35°, p-aa31101884c11e8409b33408). The record states the rule for 'building materials' in general and names as actor whoever uses building materials, without this scope limit, so it would wrongly reach primary (virgin) building materials that VLAREMA section 5.3 does not govern. The Flie limitation mentions 'recycled material' only as an example; the title, actor and action remain unbounded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bound title, actor and action to raw materials (grondstoffen, including certified recycled aggregates) used as building materials in temporary site constructions under VLAREMA subsection 5.3.3; add evidence for art. 5.3.1.1 (p-7f66c9b54f33c8add2a385aa) and state that primary building materials are outside this duty.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d22b7550958b4c596182f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ea884d78be7df3cd13ba0d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette publications of the VLAREMA amending decrees (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "631cae3156f853daab43ebb10ba349670fc4edb9a5a46e8349254d7f1a364892",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors setting up temporary site roads or platforms with secondary raw materials in Flanders are directly covered, once bounded to grondstoffen.",
+        "blind": true
+      },
+      "notes": "Quote, condition, exception and timing (before handover, once the function is fulfilled) verified against version 1499395 (from 2024-04-08, no end date). Blocking: scope of section 5.3 (grondstoffen) missing. No active duplicate."
+    },
+    {
+      "propositionId": "lk-57e7a309-2e42-4a49-a5c7-c999839c8d09",
+      "inputSha256": "66f3fc973dd12555884364a50268a723eb061da68872c1f3fbd4a76d0cbf09e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ef908ddeedf1dfae5ab60ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38bab989024fd1bf158785ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2c604880d50caedc44bab7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette publications of the VLAREMA amending decrees (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "66f3fc973dd12555884364a50268a723eb061da68872c1f3fbd4a76d0cbf09e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and carriers holding declared secondary raw materials during transport or storage in Flanders are directly covered.",
+        "blind": true
+      },
+      "notes": "Art. 2.4.2.6 al. 1-2 verified in Codex version 1499141 (from 2025-03-29, no end date); one duty with its in-declaration derogation; actor (houder van de grondstoffen), condition and timing correct; not amended by the decree of 5 June 2026. Sibling lk-052e3860 holds al. 3; original lk-59ea2b7f is SPLIT; no active duplicate."
+    },
+    {
+      "propositionId": "lk-647c24e7-b2bd-44ff-b77d-dc8fc1883d63",
+      "inputSha256": "0c35294a427f272c452ff82023b3b3225c4a71f86595f828edc9fe8df3478fd9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the start date of art. 5.60.1 is unknown because Codex shows '(vanaf )'; the archived text itself carries the insertion marker '(ing. B.V.R. 31 mei 2002, art. 4, I: 29 juni 2002)', so the scope wording applies from 29 June 2002 (chapter heading replaced by BVR 16 May 2014 from 4 October 2014).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace 'from when the scope wording applies is unknown' with 'the scope article carries the marker ing. B.V.R. 31 May 2002, art. 4, in force 29 June 2002 (Codex shows no structured start date)'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5025b86828b8bc26ada89cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2632466ea169a8367c4455bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c69e1ba40654eceb8de26d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette publications of the VLAREMA amending decrees (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "0c35294a427f272c452ff82023b3b3225c4a71f86595f828edc9fe8df3478fd9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified rubric 60 pit filling is covered; ordinary above-ground raising and cellar backfilling with soil are excluded by the rubric.",
+        "blind": true
+      },
+      "notes": "Art. 5.60.8 first paragraph verified in both VLAREM II Codex copies (from 2014-10-04, unchanged in the 13 December 2026 copy); chapter scope (art. 5.60.1, rubric 60) and rubric 60 classes and exclusions verified in the 3 November 2026 annex source. No transitional rule found for chapter 5.60 (the nearby 'vergund voor 1 januari 2012' sentence belongs to art. 5.2.2.12.1). Original lk-1847805e is SPLIT; no active duplicate."
+    },
+    {
+      "propositionId": "lk-aef1fabd-f284-4735-81d5-68bd971e105f",
+      "inputSha256": "94951b20b6b149b18a91117d5309364b3905df36abf1b94bd4fe4abe51a25aab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "As for the sibling record: art. 5.60.1 carries the marker '(ing. B.V.R. 31 mei 2002, art. 4, I: 29 juni 2002)', so its start date is not unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that the scope article was inserted by BVR 31 May 2002, art. 4, in force 29 June 2002.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5025b86828b8bc26ada89cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2632466ea169a8367c4455bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c69e1ba40654eceb8de26d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette publications of the VLAREMA amending decrees (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "94951b20b6b149b18a91117d5309364b3905df36abf1b94bd4fe4abe51a25aab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified rubric 60 pit filling is covered; ordinary above-ground raising and cellar backfilling with soil are excluded by the rubric.",
+        "blind": true
+      },
+      "notes": "Art. 5.60.8 second paragraph verified: repair of an actual instability above 250 m3 affecting a final slope or plot boundary, notice within 24 hours by fax, e-mail or letter to the enforcement and natural-resources divisions; distinct from the immediate notice under art. 5.60.6 (lk-3b414e0a). Version from 2014-10-04 unchanged in the 13 December 2026 Codex copy. No active duplicate."
+    },
+    {
+      "propositionId": "lk-904aa3bb-23d3-442e-96ee-9a3fe4066016",
+      "inputSha256": "216b38248a4efa9c1d650b2b1ac183ed8cf14bf7efa8611030c60414e73b58f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "'Packaging from site deliveries is therefore other business waste' goes beyond the cited text: the definition only excludes the packaging from construction and demolition waste; how that packaging is otherwise classified is not stated in the passages cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Say 'packaging of the building materials used is therefore not construction and demolition waste within this definition' and drop the positive classification as other business waste.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faf06847c0103cc268b69249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-486e795730aa885584962b75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette publications of the VLAREMA amending decrees (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "216b38248a4efa9c1d650b2b1ac183ed8cf14bf7efa8611030c60414e73b58f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction and demolition waste produced on Flemish building sites is the core waste stream of a construction company.",
+        "blind": true
+      },
+      "notes": "Definition 11°/1 verified verbatim in art. 1.2.1 version 1546414 (from 2026-07-23, no end date); art. 5.2.16.3 § 3 version 1499372 (from 2024-07-01) verified. The 5 June 2026 decree only inserted 83°/0/1 and 83°/0/2 in art. 1.2.1 § 2. Original lk-b1a0a7ee is SPLIT; no active duplicate."
+    },
+    {
+      "propositionId": "lk-9790a6e6-f4e2-4daf-b692-2eee7d3a0e8f",
+      "inputSha256": "59a37df9dc9cfe8dd9a7dcdaaf17065f23bb60fb3cf2c0489e3677fe6c4739ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77b86ac4a5256143eb42db1e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9610a7fe-9db3-4e59-a214-d887233eb990": "a516e5addcea4176749725b471e71b7b3183cef5d19b658ec0cb281c9efc4c83"
+      },
+      "unreadSources": [
+        "Official Gazette publications of the VLAREMA amending decrees (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "59a37df9dc9cfe8dd9a7dcdaaf17065f23bb60fb3cf2c0489e3677fe6c4739ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The distinction between shaped and non-shaped building materials governs how contractors may use secondary building materials in Flanders.",
+        "blind": true
+      },
+      "notes": "Definition 88° verified verbatim (version 1546414, from 2026-07-23); thresholds 40 mm and 9.0 N/mm2 correct; DEPENDS_ON lk-9610a7fe (12° bouwstof) bound at its current digest. No active duplicate."
+    },
+    {
+      "propositionId": "lk-cb0f26ff-6003-4a00-86f5-c20ac322e362",
+      "inputSha256": "47aa107db8f3509eb68aa5a7748638ed5452a3b9ec8eb01f89f142bbcb2b8b48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36a3d93033e508f43fe5eac7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette publications of the VLAREMA amending decrees (only the Codex Vlaanderen consolidation was read)",
+        "recycled-granulates-unit-regulation-2018-gazette (unit regulation for recycled aggregates; not needed for the definition itself)"
+      ],
+      "attestation": {
+        "propositionSha256": "47aa107db8f3509eb68aa5a7748638ed5452a3b9ec8eb01f89f142bbcb2b8b48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors buying or producing recycled aggregates in Flanders rely on this definition.",
+        "blind": true
+      },
+      "notes": "Definition 29° verified verbatim (version 1546414, from 2026-07-23); translation of the listed granulates correct; unit regulation correctly left unread. No active duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

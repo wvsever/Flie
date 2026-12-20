@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-cf09c940-e091-4b9f-bf0c-d37ba8efe217",
   "kind": "obligation",
-  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 106-108 (high-voltage connection project): the connection project contains at least the agreed technical solutions and settings, a description of the preliminary works needed before the DSO can build the connection, the arrangements and periods for the connection including assumptions such as the time to obtain permits, the invitation to pay the price under the tariffs and the duration of the capacity reservation; it lapses if the applicant does not agree in writing within 30 days of dispatch; the DSO may later ask for adapted solutions for network safety, reliability or efficiency at its own cost unless they result from changes to the user's installations",
+  "title": "HISTORICAL (repealed from 1 April 2024 by Brugel decision 259): Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 106-108 (high-voltage connection project): the connection project contains at least the agreed technical solutions and settings, a description of the preliminary works needed before the DSO can build the connection, the arrangements and periods for the connection including assumptions such as the time to obtain permits, the invitation to pay the price under the tariffs and the duration of the capacity reservation; it lapses if the applicant does not agree in writing within 30 days of dispatch; the DSO may later ask for adapted solutions for network safety, reliability or efficiency at its own cost unless they result from changes to the user's installations",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -35,6 +35,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 108. Les solutions techniques et les paramètres de réglage peuvent être adaptés, pour des\nraisons liées à la sécurité, à la fiabilité et à l'efficacité du réseau, sur demande motivée du gestionnaire\ndu réseau de distribution.\nLe coût de ces adaptations est à la charge du gestionnaire du réseau de distribution, sauf si elles\nrésultent d'une modification des installations de l'utilisateur du réseau de distribution."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-7a95581f99253ed223ead086",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La présente décision entre en vigueur le 1er janvier 2019"
+    },
+    {
+      "id": "e5",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a",
+      "passageId": "p-17d2836c3b9426565496717f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 2 : D’abroger toutes les précédentes versions des règlements techniques et de les\nremplacer par celui-ci dès son entrée en vigueur ;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a",
+      "passageId": "p-1b89c597002ad74e646eaa96",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 3 : Que le règlement technique entre en vigueur le 1er avril 2024 ;"
     }
   ],
   "actor": {
@@ -59,16 +89,36 @@
   ],
   "timing": [
     {
+      "text": "Historical: applied from 1 January 2019 (entry into force of Brugel decision 80) until 31 March 2024; Brugel decision 259 repeals all previous versions of the electricity technical regulation and replaces them with the new regulation from 1 April 2024 (decision 259 arts. 2-3).",
+      "evidenceIds": ["e4", "e5", "e6"]
+    },
+    {
       "text": "Project lapses without written agreement within 30 days (working days under art. 3) of dispatch.",
       "evidenceIds": ["e2"]
     }
   ],
   "quantities": [],
+  "legalValidity": {
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2019-01-01",
+      "evidenceIds": ["e4"],
+      "note": "Brugel decision 80: the decision enters into force on 1 January 2019 (except electricity art. 267ter)."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2024-04-01",
+      "evidenceIds": ["e5", "e6"],
+      "note": "Exclusive. Brugel decision 259 art. 2 repeals all previous versions of the electricity technical regulation and replaces them from the new regulation's entry into force; art. 3 sets that entry into force on 1 April 2024."
+    },
+    "verifiedOn": "2026-12-16"
+  },
   "limitations": [
-    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Historical: Brugel decision 259 of 21 February 2024 (Belgian Official Gazette 18 March 2024) repeals all previous versions of the electricity technical regulation and replaces them with the new regulation from its entry into force on 1 April 2024 (decision 259 arts. 2-3). This wording therefore applied from 1 January 2019 until 31 March 2024 (applicationUntil 2024-04-01, exclusive); amendments within that period (Brugel decision 136 of 17 June 2020) were not compared article by article. The 2024 regulation (as amended by Brugel decisions 305/2024 and 380/2026) is archived only as a Gazette PDF without a usable text layer (brussels-electricity-technical-regulation-2024-gazette), so its binding wording is UNKNOWN here and no successor record states it. In the source brussels-electricity-technical-regulation-coordinated-2026-04-01 (Sibelga's unofficial coordination at 1 April 2026, registered as a secondary source; not law) the high-voltage connection project appears as arts. 3.43-3.45; there art. 3.44 § 1 lets the project lapse if the applicant has not agreed in writing within four months of dispatch, instead of 30 days. That numbering and wording are unofficial and must be confirmed against an authoritative text before any use.",
     "Art. 107 §§ 2-3 (maintenance of the request on motivated request for at most 30 days; reservation lapses if the connection is not built in the art. 106, 5° period) are context not quoted.",
     "For a construction planner the 'preliminary works' in the project are the civil works (trenches, ducts, cabin room) the client or its contractor must finish before the DSO can connect.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-16 (run-lr5-opus-w20-acac-imp): two blind Opus reviews (run-lr5-opus-w20-acac-a and -b, CURRENCY, MAJOR) found that the 2018 electricity regulation was repealed from 1 April 2024. Verified in decision 259 arts. 2-3 (p-17d2836c3b9426565496717f, p-1b89c597002ad74e646eaa96): the record is now historical (title prefix, timing, legalValidity 2019-01-01 to 2024-04-01 exclusive, lifecycle). The 30-day lapse is the 2018 rule only; the four-month period seen by review B is named as unofficial and not stated as law, because the binding 2024 text is not readable in the archive."
   ],
   "secondOpinions": [
     {
@@ -78,5 +128,9 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
+  "lifecycle": {
+    "state": "HISTORICAL",
+    "reason": "Repealed from 1 April 2024 by Brugel decision 259 arts. 2-3 (all previous versions of the electricity technical regulation replaced by the new regulation). Unofficial successor numbering (Sibelga coordination at 1 April 2026, secondary): arts. 3.43-3.45, where the lapse period reads four months instead of 30 days. The 2024 binding wording stays UNKNOWN until an authoritative text version is archived; no successor record states it."
+  },
   "review": null
 }

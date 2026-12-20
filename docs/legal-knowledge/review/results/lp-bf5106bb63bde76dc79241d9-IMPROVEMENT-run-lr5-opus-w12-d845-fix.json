@@ -1,0 +1,463 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bf5106bb63bde76dc79241d9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-d845-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3bb2f28f6b13ad94812a5f868605f91edc20f4e8",
+  "startedAt": "2026-12-16T07:36:37Z",
+  "completedAt": "2026-12-16T07:39:41Z",
+  "assigned": [
+    "lk-2d87b730-d26c-4be5-90e3-dd942da75b56",
+    "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+    "lk-6bccbf7d-2890-4358-8016-26daeeaeece4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2d87b730-d26c-4be5-90e3-dd942da75b56",
+      "inputSha256": "10547e9c14794e64ac241fe40a051ad4e0a3734d82fb46ab6291929ee7dd5b2c",
+      "outputSha256": "f226046d52e48cff18f0eea048eb6f82d4255f3939abf797bdb5d197062e6bda",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] Book I of the Criminal Code (Act of 29 February 2024, in force 1 September 2026, art. 38) is archived and art. 78, § 1 reads a special-law penalty with a three-year maximum as a level-2 penalty with the minimum and maximum fine multiplied by 8 for facts from 1 September 2026 (surcharges for earlier facts), and Flemish art. 16 of the Act makes Book 1 of the Criminal Code applicable to these offences. The record states the nominal EUR 600 to 6,000 as the penalty and declares the art. 78 effect 'not established and unknown', although the archived text settles it, as the sibling record lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468 does for the same penalty scale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the penalty as: nominal special-law penalty six months to three years and/or EUR 600 to 6,000 (multiplied per foreign national, capped at 100x the maximum); for facts from 1 September 2026 read under Criminal Code art. 78, § 1, 7° and second paragraph as a level-2 penalty with fines of EUR 4,800 to 48,000 per foreign national and no heavier penalty than the special law (art. 78, § 6); for earlier facts the fine is increased by the surcharges in force at the time. Keep only the interaction of the 100x cap with the x8 multiplication and any administrative-fine alternative as unknown, and cite criminal-code-book-1-introduction-act-2024-02-29 (art. 78, art. 38) and foreign-workers-act-1999 art. 16_VLAAMS_GEWEST.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against Flemish art. 16 of the Act of 30 April 1999 and Criminal Code arts. 77, 78 (§ 1, 7°, second paragraph; § 6) and art. 38 of the Act of 29 February 2024: amounts now labelled nominal; quantities add the level-2 reading with fines x8 (EUR 4,800 to 48,000 per foreign national, no heavier penalty than the special law) for facts from 1 September 2026 and the surcharges for earlier facts; timing adds the 1 September 2026 commencement; the statement that the Book I effect is unknown is removed. Only the 100x-cap interaction and the administrative-fine alternative stay unknown. Same reading as lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-5f6cd773b23bae6b9ca9835e",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] For facts from 1 September 2026 the stated fine of EUR 600 to 6,000 is not the fine that is read: Flemish art. 16 of the Act of 30 April 1999 makes all of Book 1 of the Criminal Code applicable to the Act's offences, Criminal Code art. 77 applies Book I to offences in special laws and regulations, and art. 78, § 1, 7° and second paragraph (Book I in force 1 September 2026 under art. 38 of the Act of 29 February 2024) read a maximum of three years' imprisonment as a level-2 penalty with the minimum and maximum fine multiplied by 8 (EUR 4,800 to 48,000, per foreign national); earlier facts take the surcharges (opdeciemen). The record states the nominal amounts as the penalty and says the effect of Book I is unknown, although the archived texts settle it (as sibling record lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468 states for art. 12/1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Keep the statutory amounts but label them nominal, and add the reading under Criminal Code art. 78 for facts from 1 September 2026 (level 2; fine EUR 4,800 to 48,000 per foreign national, the judge not exceeding the special law's penalty, art. 78, § 6) and the surcharges for earlier facts, with evidence from foreign-workers-act-1999 p-5f6cd773b23bae6b9ca9835e and criminal-code-book-1-introduction-act-2024-02-29 p-9a6e1377e8647755f16c613a, p-2c025f9cf55afa75c207eb8e, p-f0803676ea34e8a468ce19c1; remove the statement that the Book I effect is unknown (the administrative-fine alternative may stay unknown).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against Flemish art. 16 of the Act of 30 April 1999 and Criminal Code arts. 77, 78 (§ 1, 7°, second paragraph; § 6) and art. 38 of the Act of 29 February 2024: amounts now labelled nominal; quantities add the level-2 reading with fines x8 (EUR 4,800 to 48,000 per foreign national, no heavier penalty than the special law) for facts from 1 September 2026 and the surcharges for earlier facts; timing adds the 1 September 2026 commencement; the statement that the Book I effect is unknown is removed. Only the 100x-cap interaction and the administrative-fine alternative stay unknown. Same reading as lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-5f6cd773b23bae6b9ca9835e",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-343c942157cccce7dcb8b0ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37f8b49758cc49080abc85b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e": "5e34d3395946a9b4a89c21e72b1e1931feb92b718f3ae7076a48b22621e670dc"
+      },
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (not archived; known only from Justel)",
+        "Flemish decree of 30 April 2004 on social-law supervision (administrative fines)",
+        "Flemish decree of 27 June 2025 (known only from the Justel consolidation of art. 12/4)",
+        "Flemish decree of 30 April 2004 on social-law supervision (administrative-fine alternative)"
+      ],
+      "notes": "Penalty reading under Criminal Code Book I added from archived texts; review set to null."
+    },
+    {
+      "propositionId": "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+      "inputSha256": "7cd688d57d4d49403d202a71dd1b24436ecd0b8034dd6533d47dbfedaae6777b",
+      "outputSha256": "5e34d3395946a9b4a89c21e72b1e1931feb92b718f3ae7076a48b22621e670dc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] Book I of the Criminal Code (Act of 29 February 2024, in force 1 September 2026, art. 38) is archived and art. 78, § 1 reads a special-law penalty with a three-year maximum as a level-2 penalty with the minimum and maximum fine multiplied by 8 for facts from 1 September 2026 (surcharges for earlier facts), and Flemish art. 16 of the Act makes Book 1 of the Criminal Code applicable to these offences. The record states the nominal EUR 600 to 6,000 as the penalty and declares the art. 78 effect 'not established and unknown', although the archived text settles it, as the sibling record lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468 does for the same penalty scale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e23"],
+          "proposedCorrection": "State the penalty as: nominal special-law penalty six months to three years and/or EUR 600 to 6,000 (multiplied per foreign national, capped at 100x the maximum); for facts from 1 September 2026 read under Criminal Code art. 78, § 1, 7° and second paragraph as a level-2 penalty with fines of EUR 4,800 to 48,000 per foreign national and no heavier penalty than the special law (art. 78, § 6); for earlier facts the fine is increased by the surcharges in force at the time. Keep only the interaction of the 100x cap with the x8 multiplication and any administrative-fine alternative as unknown, and cite criminal-code-book-1-introduction-act-2024-02-29 (art. 78, art. 38) and foreign-workers-act-1999 art. 16_VLAAMS_GEWEST.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against Flemish art. 16 of the Act of 30 April 1999 and Criminal Code arts. 77, 78 (§ 1, 7°, second paragraph; § 6) and art. 38 of the Act of 29 February 2024: amounts now labelled nominal; quantities add the level-2 reading with fines x8 (EUR 4,800 to 48,000 per foreign national, no heavier penalty than the special law) for facts from 1 September 2026 and the surcharges for earlier facts; timing adds the 1 September 2026 commencement; the statement that the Book I effect is unknown is removed. Only the 100x-cap interaction and the administrative-fine alternative stay unknown. Same reading as lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468.",
+          "resolutionEvidence": [
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "p-5f6cd773b23bae6b9ca9835e",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] For facts from 1 September 2026 the stated fine of EUR 600 to 6,000 is not the fine that is read: Flemish art. 16 of the Act of 30 April 1999 makes all of Book 1 of the Criminal Code applicable to the Act's offences, Criminal Code art. 77 applies Book I to offences in special laws and regulations, and art. 78, § 1, 7° and second paragraph (Book I in force 1 September 2026 under art. 38 of the Act of 29 February 2024) read a maximum of three years' imprisonment as a level-2 penalty with the minimum and maximum fine multiplied by 8 (EUR 4,800 to 48,000, per foreign national); earlier facts take the surcharges (opdeciemen). The record states the nominal amounts as the penalty and says the effect of Book I is unknown, although the archived texts settle it (as sibling record lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468 states for art. 12/1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Keep the statutory amounts but label them nominal, and add the reading under Criminal Code art. 78 for facts from 1 September 2026 (level 2; fine EUR 4,800 to 48,000 per foreign national, the judge not exceeding the special law's penalty, art. 78, § 6) and the surcharges for earlier facts, with evidence from foreign-workers-act-1999 p-5f6cd773b23bae6b9ca9835e and criminal-code-book-1-introduction-act-2024-02-29 p-9a6e1377e8647755f16c613a, p-2c025f9cf55afa75c207eb8e, p-f0803676ea34e8a468ce19c1; remove the statement that the Book I effect is unknown (the administrative-fine alternative may stay unknown).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against Flemish art. 16 of the Act of 30 April 1999 and Criminal Code arts. 77, 78 (§ 1, 7°, second paragraph; § 6) and art. 38 of the Act of 29 February 2024: amounts now labelled nominal; quantities add the level-2 reading with fines x8 (EUR 4,800 to 48,000 per foreign national, no heavier penalty than the special law) for facts from 1 September 2026 and the surcharges for earlier facts; timing adds the 1 September 2026 commencement; the statement that the Book I effect is unknown is removed. Only the 100x-cap interaction and the administrative-fine alternative stay unknown. Same reading as lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468.",
+          "resolutionEvidence": [
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "p-5f6cd773b23bae6b9ca9835e",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a238f423b0536478a5aa5230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-433c767615bfc25c251aabfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8048b88b1fe9b1be568ec636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5daacee392cb0136b01ba6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-417a0569b52892b1dab493fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1348218fa7fa61b9042e0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99a7a43b7f2312bb13699388",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d585e418e35e2c84c2c4023e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef676b2ea64de4f81607ef58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d5f3c68138073aadf9aa48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f544342d50d21fece20ff34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09067feb4c0bcbacd3f64e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc7e09db768841fb7e6fe44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ff8ba31df6de1d43363d572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df35b6ce57769d8b2c0785d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e2c76e5a7c6a910761d0bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (not archived; known only from Justel)",
+        "Flemish decree of 30 April 2004 on social-law supervision (administrative fines)",
+        "Flemish decree of 27 June 2025 (known only from the Justel consolidation of art. 12/4)",
+        "Flemish decree of 30 April 2004 on social-law supervision (administrative-fine alternative)"
+      ],
+      "notes": "Penalty reading under Criminal Code Book I added from archived texts; review set to null."
+    },
+    {
+      "propositionId": "lk-6bccbf7d-2890-4358-8016-26daeeaeece4",
+      "inputSha256": "b62d10deaa3b668fd0bbb940fb5ab35e5f33d6082cee27114299b4c47e9921bf",
+      "outputSha256": "2a93ba15e62c9ee8b1983dd674c0e965944444b827906cd13fb5147a395eb800",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] Book I of the Criminal Code (Act of 29 February 2024, in force 1 September 2026, art. 38) is archived and art. 78, § 1 reads a special-law penalty with a three-year maximum as a level-2 penalty with the minimum and maximum fine multiplied by 8 for facts from 1 September 2026 (surcharges for earlier facts), and Flemish art. 16 of the Act makes Book 1 of the Criminal Code applicable to these offences. The record states the nominal EUR 600 to 6,000 as the penalty and declares the art. 78 effect 'not established and unknown', although the archived text settles it, as the sibling record lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468 does for the same penalty scale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "State the penalty as: nominal special-law penalty six months to three years and/or EUR 600 to 6,000 (multiplied per foreign national, capped at 100x the maximum); for facts from 1 September 2026 read under Criminal Code art. 78, § 1, 7° and second paragraph as a level-2 penalty with fines of EUR 4,800 to 48,000 per foreign national and no heavier penalty than the special law (art. 78, § 6); for earlier facts the fine is increased by the surcharges in force at the time. Keep only the interaction of the 100x cap with the x8 multiplication and any administrative-fine alternative as unknown, and cite criminal-code-book-1-introduction-act-2024-02-29 (art. 78, art. 38) and foreign-workers-act-1999 art. 16_VLAAMS_GEWEST.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against Flemish art. 16 of the Act of 30 April 1999 and Criminal Code arts. 77, 78 (§ 1, 7°, second paragraph; § 6) and art. 38 of the Act of 29 February 2024: amounts now labelled nominal; quantities add the level-2 reading with fines x8 (EUR 4,800 to 48,000 per foreign national, no heavier penalty than the special law) for facts from 1 September 2026 and the surcharges for earlier facts; timing adds the 1 September 2026 commencement; the statement that the Book I effect is unknown is removed. Only the 100x-cap interaction and the administrative-fine alternative stay unknown. Same reading as lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-5f6cd773b23bae6b9ca9835e",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] For facts from 1 September 2026 the stated fine of EUR 600 to 6,000 is not the fine that is read: Flemish art. 16 of the Act of 30 April 1999 makes all of Book 1 of the Criminal Code applicable to the Act's offences, Criminal Code art. 77 applies Book I to offences in special laws and regulations, and art. 78, § 1, 7° and second paragraph (Book I in force 1 September 2026 under art. 38 of the Act of 29 February 2024) read a maximum of three years' imprisonment as a level-2 penalty with the minimum and maximum fine multiplied by 8 (EUR 4,800 to 48,000, per foreign national); earlier facts take the surcharges (opdeciemen). The record states the nominal amounts as the penalty and says the effect of Book I is unknown, although the archived texts settle it (as sibling record lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468 states for art. 12/1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the statutory amounts but label them nominal, and add the reading under Criminal Code art. 78 for facts from 1 September 2026 (level 2; fine EUR 4,800 to 48,000 per foreign national, the judge not exceeding the special law's penalty, art. 78, § 6) and the surcharges for earlier facts, with evidence from foreign-workers-act-1999 p-5f6cd773b23bae6b9ca9835e and criminal-code-book-1-introduction-act-2024-02-29 p-9a6e1377e8647755f16c613a, p-2c025f9cf55afa75c207eb8e, p-f0803676ea34e8a468ce19c1; remove the statement that the Book I effect is unknown (the administrative-fine alternative may stay unknown).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against Flemish art. 16 of the Act of 30 April 1999 and Criminal Code arts. 77, 78 (§ 1, 7°, second paragraph; § 6) and art. 38 of the Act of 29 February 2024: amounts now labelled nominal; quantities add the level-2 reading with fines x8 (EUR 4,800 to 48,000 per foreign national, no heavier penalty than the special law) for facts from 1 September 2026 and the surcharges for earlier facts; timing adds the 1 September 2026 commencement; the statement that the Book I effect is unknown is removed. Only the 100x-cap interaction and the administrative-fine alternative stay unknown. Same reading as lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-5f6cd773b23bae6b9ca9835e",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37f8b49758cc49080abc85b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (not archived; known only from Justel)",
+        "Flemish decree of 30 April 2004 on social-law supervision (administrative fines)",
+        "Flemish decree of 27 June 2025 (known only from the Justel consolidation of art. 12/4)",
+        "Flemish decree of 30 April 2004 on social-law supervision (administrative-fine alternative)"
+      ],
+      "notes": "Penalty reading under Criminal Code Book I added from archived texts; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unassigned records"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

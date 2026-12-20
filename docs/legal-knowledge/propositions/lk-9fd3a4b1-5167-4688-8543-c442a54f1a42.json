@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9fd3a4b1-5167-4688-8543-c442a54f1a42",
   "kind": "deadline",
   "title": "Materials Decree art. 33/9 § 1 (version from 20 July 2024) with art. 3 § 2, 2°: the owner of an accessible construction with a risk building year (built in 2000 or earlier, public underground transit and distribution infrastructure excluded) must have an asbestos inventory certificate (and, where applicable, one for commonly used parts) by 31 December 2031; an association of co-owners must have a separate certificate for the common parts by 31 December 2026; art. 33/13 excludes public technical accessible constructions",
@@ -122,6 +122,7 @@
   "limitations": [
     "Archived Codex Vlaanderen open-data consolidation of the Materials Decree of 23 December 2011 (SHA-256 5775fd24…); art. 33/9 § 1 is shown in its version from 20 July 2024, art. 3 § 2 in its version from 20 August 2026 and art. 33/13 in its version from 17 August 2021. Each quoted article appears in one version with no end date in the archive; whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "Whether the government used its power to postpone either date, was not verified; the government may also exclude categories or parts of constructions on building-technical grounds (art. 33/9 § 1, third paragraph, not quoted). The definition of \"toegankelijke constructie\" (art. 3 § 2, 9°) was added on second reading (10 December 2026). The duty rests on owners and co-owners, not on contractors; Flie could only record a client's certificate reference per site.",
+    "LR5 improvement 2026-12-15: split into lk-3f212252-e6f8-4cba-94e4-1db50e842dd8 (owner, 31 December 2031, with the VLAREMA art. 5.4.2 under-20 m² exemption) and lk-59c3d389-1941-4047-8668-b984eca4a7f1 (association of co-owners, common parts, 31 December 2026) after two blind Opus initial reviews (run-lr5-opus-w5-9ce7-a and -b, package lp-9ce79074794b7f90bf5e5716) found two duties with different actors, dates and postponement powers bundled, and the VLAREMA art. 5.4.2 exemption missing. This record is kept unchanged for history; use the successors.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -138,14 +139,13 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740",
-    "propositionSha256": "2eb2fde6a3f885b664221957d07dfbaa9526866a12ccf9f8adc08c0540b20373",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 33/9 and 33/13 were read in full with art. 3 § 2; the 31 December 2031 and 31 December 2026 dates, the postponement powers and the exclusion match, and the definition of an accessible construction was added. It applies to a company as owner of its own buildings from 2000 or earlier, and as a contractor asking a client for the certificate."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the owner's 2031 certificate duty and the association of co-owners' separate 2026 duty; two blind Opus initial reviews (run-lr5-opus-w5-9ce7-a and -b, package lp-9ce79074794b7f90bf5e5716) found different actors, objects, dates and postponement powers, and a missing VLAREMA art. 5.4.2 exemption. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-3f212252-e6f8-4cba-94e4-1db50e842dd8",
+      "lk-59c3d389-1941-4047-8668-b984eca4a7f1"
+    ]
   }
 }

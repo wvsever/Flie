@@ -44,3 +44,75 @@ export function constructionScope(
   if (value === null || value.committee === null) return 'unknown';
   return value.committee === CONSTRUCTION_COMMITTEE ? 'yes' : 'no';
 }
+
+/** Manual or not, per engagement (BC29, ADR 0050 amendment accepted on 16 December 2026). */
+export type WorkerCategory = 'manual' | 'other' | 'unknown';
+
+/** One engagement's category with its dates, as `GET /worker-categories` returns it. */
+export interface EngagementCategory {
+  readonly workerId: string;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+  readonly workerCategory: WorkerCategory;
+}
+
+/** What `GET /worker-categories` returns: per engagement, and the company's manual committee. */
+export interface WorkerCategories {
+  readonly engagements: readonly EngagementCategory[];
+  readonly manualCommittee: readonly {
+    readonly committee: string | null;
+    readonly startsOn: string;
+  }[];
+}
+
+/**
+ * The worker's category on a day: that of the engagement covering it, or 'unknown' without one.
+ * Where engagements overlap, a recorded answer wins over unknown, and 'other' over 'manual' only
+ * when no engagement says manual, so a note is never hidden by an unanswered engagement.
+ */
+export function categoryOn(
+  engagements: readonly EngagementCategory[],
+  workerId: string,
+  date: string,
+): WorkerCategory {
+  let found: WorkerCategory = 'unknown';
+  for (const engagement of engagements) {
+    if (engagement.workerId !== workerId || engagement.startsOn > date) continue;
+    if (engagement.endsOn !== null && engagement.endsOn < date) continue;
+    if (engagement.workerCategory === 'manual') return 'manual';
+    if (engagement.workerCategory === 'other') found = 'other';
+  }
+  return found;
+}
+
+/**
+ * Whether a PC 124 note fits one worker on a day (ADR 0050 amendment): 'yes' for a manual worker
+ * when the company records 124 for its manual workers; 'if' (worded "if this worker is under
+ * PC 124") when the worker's category or the company's value is unknown; 'no' for other staff or
+ * when the company records another committee for its manual workers. Advice only.
+ */
+export type Pc124Fit = 'yes' | 'if' | 'no';
+
+export function pc124Fit(category: WorkerCategory, scope: 'yes' | 'no' | 'unknown'): Pc124Fit {
+  if (category === 'other' || scope === 'no') return 'no';
+  return category === 'manual' && scope === 'yes' ? 'yes' : 'if';
+}
+
+/** The fit for a worker on a day, from what `GET /worker-categories` returned. */
+export function pc124FitOn(
+  categories: WorkerCategories | null,
+  workerId: string,
+  date: string,
+): Pc124Fit {
+  if (categories === null) return 'if';
+  const values: JointCommittee[] = categories.manualCommittee.map((value, index) => ({
+    id: String(index),
+    staffGroup: 'manual',
+    committee: value.committee,
+    startsOn: value.startsOn,
+  }));
+  return pc124Fit(
+    categoryOn(categories.engagements, workerId, date),
+    constructionScope(values, date),
+  );
+}

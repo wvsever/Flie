@@ -1,0 +1,1098 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f865967f4651dfbbe0842294",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-f865-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86da769f73af76a42867233a7350944efa4dce1d",
+  "startedAt": "2026-12-16T11:09:15Z",
+  "completedAt": "2026-12-16T11:27:57Z",
+  "assigned": [
+    "lk-4735cff0-8fdc-408a-97fe-774d73e09ae8",
+    "lk-4d57f015-b827-4c2c-b7fa-37762747843c",
+    "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+    "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+    "lk-90154822-981e-45d2-9d0f-77e692284e3f",
+    "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+    "lk-ac81ed72-edfd-432d-9177-a8d669016410",
+    "lk-b17259fe-1183-4441-9840-0b82273009de",
+    "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+    "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4735cff0-8fdc-408a-97fe-774d73e09ae8",
+      "inputSha256": "21665f85e6bea10568b4aaa2ba3477f2e68a4fb2b1bab4ba7edb2f346a1021cb",
+      "outputSha256": "26bdf0d42ce7df5b621deced5354a0003ceb675fcaabeb043bcc9bdb636a1e74",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 48 § 1, 2° extends the three-month period also by periods of work prevention through force majeure; the action mentions only temporary-unemployment periods. The exemptions from condition 2° (earlier benefit application, prior self-employment) and the fully unemployed Saturday/Sunday rule are only listed as not analysed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add 'and by periods of work prevention through force majeure' to the action; optionally record the exemptions from condition 2°.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified art. 48, § 1, first paragraph, 2°: the period is also extended by work prevention through force majeure. The successor lk-161fca46-4a7c-40bb-9d86-c2f1d026f753 states it and the two exemptions from condition 2° (§ 1, second paragraph).",
+          "resolutionEvidence": ["p-1503d0c06c0022702c8ec161"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] Art. 3 of the 1960 Act also excludes, among others, works by a registered self-employed contractor working alone or with family helpers (3, 5°) and art. 5 keeps working-time derogations; for an unemployed construction worker with a self-employed side activity 3, 5° is the most relevant exclusion. Covered by 'among other cases' and the limitations, so not material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Name art. 3, 5° (registered self-employed contractor) next to 1° and 2°, and mention art. 5 derogations as not analysed.",
+          "resolutionNote": "The successor lk-161fca46-4a7c-40bb-9d86-c2f1d026f753 no longer restates the Act of 6 April 1960; it refers to it through art. 48, § 1, 4°, c) and DEPENDS_ON edges to lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73 (scope, including the exclusion of registered self-employed contractors) and lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd (prohibited days and art. 5 derogations).",
+          "resolutionEvidence": [
+            "p-1503d0c06c0022702c8ec161",
+            "p-0c102377645fc933f9e8f671",
+            "p-986609faabbe7913c762783c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus a f3] The rule is an entitlement on conditions (may keep benefits), not an obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Use kind 'permission' or 'condition' if the schema allows.",
+          "resolutionNote": "No permission kind exists in the schema. lk-161fca46-4a7c-40bb-9d86-c2f1d026f753 uses kind exception: art. 48, § 1 allows benefits although art. 44 requires the unemployed person to be without work and wage (art. 44 quoted). lk-20b09f2a-34b8-42b4-8639-e3b23f530ce4 is a prohibition (refusal of benefits).",
+          "resolutionEvidence": ["p-1503d0c06c0022702c8ec161", "p-84f2f66f75d40a683bcd6e10"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The record restates the scope (art. 1), exclusions (art. 3) and prohibited days (art. 4) of the Act of 6 April 1960 inside an art. 48 unemployment-benefit record. That Act is independently amendable (art. 4, 1° and art. 4bis were repealed by the Act of 18 May 2026 from 1 June 2026, which already forced an edit here) and has its own records (lk-640a0db1 definition, lk-1e0a77f8 prohibition per the context bundle); the restatement is also incomplete (art. 3, 3°-5°, e.g. registered self-employed contractors, and art. 5 derogations omitted).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e8", "e9", "e10", "e12", "e13", "e14"],
+          "proposedCorrection": "Keep in this record only the art. 48 § 1, 4°, c) exclusion (activities that may not be carried out under the Act of 6 April 1960) and add a DEPENDS_ON edge to the 1960 Act prohibition and scope records with bound digests instead of restating them; move the combined construction-worker reading to limitations or the dependent records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Agreed after reading art. 48 and the 1960 Act records: split. lk-161fca46-4a7c-40bb-9d86-c2f1d026f753 keeps only the art. 48, § 1, 4°, c) exclusion and DEPENDS_ON lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd and lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73 instead of restating arts. 1, 3 and 4 of the Act; the combined construction-worker reading is a labelled limitation.",
+          "resolutionEvidence": [
+            "p-1503d0c06c0022702c8ec161",
+            "p-986609faabbe7913c762783c",
+            "p-429078831b051d27fa3e9ae8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f2] Art. 48 § 3 (refusal of benefits, even for inactive days, when the activity by hours or income is no longer secondary) is a separate rule with its own trigger, its own start-date rule (§ 3, second paragraph) and it applies 'zelfs indien de activiteit wordt uitgeoefend buiten de voorwaarden van de §§ 1 en 1bis'; it is not an exception to the § 1 permission.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Split § 3 into its own record (trigger: activity no longer secondary by hours or income; consequence: refusal of benefits including inactive days; start dates per § 3, second paragraph; applies also outside §§ 1 and 1bis).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified art. 48, § 3: own trigger (not or no longer secondary by hours or income), refusal even for inactive days, start dates in the second paragraph, and application outside §§ 1 and 1bis (inserted by the royal decree of 11 September 2016, in force 1 October 2016). Stated in its own successor lk-20b09f2a-34b8-42b4-8639-e3b23f530ce4.",
+          "resolutionEvidence": ["p-d43c7e791ffe730992f67682"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f3] Actor covers all unemployed, but only the temporarily unemployed Sunday/inactive-day deduction is stated; for the fully unemployed no benefit is paid for each Saturday worked and one is deducted for each Sunday (art. 48 § 1, fourth paragraph). The exemptions from the three-month condition (§ 1, second paragraph) and the guardianship exemption are also omitted; limitations disclose this only in general terms.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Either restrict the actor to the temporarily unemployed or add the fully-unemployed Saturday/Sunday rule and the three-month exemptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-161fca46-4a7c-40bb-9d86-c2f1d026f753 now states the fully unemployed Saturday/Sunday rule (§ 1, third paragraph), the temporarily unemployed deduction (fourth paragraph), the exemptions from condition 2° and the guardianship exemption from condition 3° (fifth paragraph).",
+          "resolutionEvidence": ["p-1503d0c06c0022702c8ec161"]
+        },
+        {
+          "id": "f7",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus b f4] Kind 'obligation' for what is a conditional entitlement (benefits may be kept if conditions are met).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Use an entitlement/permission kind or state the condition structure explicitly.",
+          "resolutionNote": "lk-161fca46-4a7c-40bb-9d86-c2f1d026f753 uses kind exception (benefits despite art. 44) and states the conditions 1° to 4° as the condition structure; lk-20b09f2a-34b8-42b4-8639-e3b23f530ce4 is a prohibition.",
+          "resolutionEvidence": ["p-1503d0c06c0022702c8ec161", "p-84f2f66f75d40a683bcd6e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1503d0c06c0022702c8ec161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d43c7e791ffe730992f67682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429078831b051d27fa3e9ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-161fca46-4a7c-40bb-9d86-c2f1d026f753 (art. 48, § 1) and lk-20b09f2a-34b8-42b4-8639-e3b23f530ce4 (art. 48, § 3).",
+      "successorIds": [
+        "lk-161fca46-4a7c-40bb-9d86-c2f1d026f753",
+        "lk-20b09f2a-34b8-42b4-8639-e3b23f530ce4"
+      ]
+    },
+    {
+      "propositionId": "lk-4d57f015-b827-4c2c-b7fa-37762747843c",
+      "inputSha256": "f348ea7c6d881e7698812f9eae510538b0a50c23a5b9224a2bb900a43f702a72",
+      "outputSha256": "7f8780e06edff69df8902cfcc7462df9137aed89fbd28b6e70feca3ecb5e6836",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f1] Art. 51ter supports the delegation but e1 quotes only the form/content fragment, not the storage/transmission and training-type clauses or precise references.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the remaining clauses and identify art. 49 §2, art. 50 fourth paragraph and art. 51 §3quater precisely.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added quotes for the storage or transmission clause and the second paragraph (types of training) and the exact cross-references: art. 49, § 2, second paragraph; art. 50, fourth paragraph; art. 51, § 3quater, second paragraph.",
+          "resolutionEvidence": ["p-9de24ea6979143c8b227761a"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f2] The record correctly restricts itself to an uncommenced archived provision. The consolidation annotation is not itself the binding commencement mechanism.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Bind the 2012 programme-law commencement clause and record actual commencement as unverified until the implementing decree is located; preserve non-operative status.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The timing now says the 'onbepaald' annotation is Justel's navigation note, not the commencement clause. The Act of 27 December 2012 is not archived, so its commencement provision and any royal decree bringing art. 51ter into force stay unknown; the not-in-force status is kept and no duty is modelled.",
+          "resolutionEvidence": ["p-9de24ea6979143c8b227761a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 27 December 2012 (programme law), art. 48 and its commencement clause: not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-16: findings verified against the archived text and resolved."
+    },
+    {
+      "propositionId": "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+      "inputSha256": "5b160dbdc3161d4b43c361f44d967dd0f7103ba83c1f3f7bb2cfb02edb166700",
+      "outputSha256": "dd5c241843ab55670f747fd6f10a46ae152be3ae07ce40207a05571b082e1db8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus a f1] The doubling rule of art. 77/4 § 7, last paragraph, is a separate rule whose entry into force is undetermined; it sits in quantities beside the in-force EUR 5 minimum. It is flagged, so not material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Move the doubling rule to a separate record or to limitations as not in force.",
+          "resolutionNote": "The doubling rule (§ 7, sixth paragraph, Act of 27 December 2012, entry into force undetermined) left the quantities and is stated in timing as not in force and not part of the operative rule.",
+          "resolutionEvidence": ["p-1ea0384af18cd8360f326108", "p-2844a3f9a986b4692d4b41ee"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] The condition says the amount is set by the collective agreement or company plan (§ 7, third paragraph) and names the fallbacks (reference agreement, art. 51 minimum), but only the equivalence sentence is quoted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add quotes for § 7, third and fourth paragraphs (fallbacks).",
+          "resolutionNote": "Conditions now quote § 7, third paragraph (amount set by the collective agreement or company plan) and fourth paragraph (comparator and fallbacks).",
+          "resolutionEvidence": ["p-1ea0384af18cd8360f326108"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f3] The EUR 5 minimum applies 'bij ontstentenis van een collectieve arbeidsovereenkomst zoals bedoeld in het derde lid', so it also applies where only a company plan exists; the Commission derogation (art. 77/1 § 6, floor EUR 2) could be linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that the EUR 5 floor applies where no collective agreement fixes the amount, including under a company plan, unless the Commission granted a derogation (min. EUR 2).",
+          "resolutionNote": "The EUR 5 quantity now says it applies wherever no collective agreement as referred to in the third paragraph fixes the amount, so also under a company plan, unless the Commission granted an art. 77/1, § 6 derogation; the exception links the derogation record lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef (EUR 2 floor).",
+          "resolutionEvidence": ["p-1ea0384af18cd8360f326108", "p-f63bd577f538984da202973d"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The comparator is the supplement of the same employer's manual workers receiving benefits under art. 51 (economic unemployment), not any temporary unemployment; the record says 'on temporary unemployment'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say 'manual workers of the same employer on economic unemployment under art. 51'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The comparator now reads 'manual workers of the same employer who receive unemployment benefits for suspension under art. 51', quoted.",
+          "resolutionEvidence": ["p-1ea0384af18cd8360f326108"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus b f2] The doubling rule (§ 7, sixth paragraph) was inserted separately by the Act of 27 Dec 2012 with undetermined entry into force; it is flagged, but a not-in-force rule inside an in-force quantity list is easy to misread.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Move the doubling rule to limitations or a separate not-in-force record.",
+          "resolutionNote": "Same as the first Opus finding: the doubling rule moved to timing as not in force.",
+          "resolutionEvidence": ["p-1ea0384af18cd8360f326108"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f1] The €5 fallback is triggered in the absence of a collective agreement, not simply absence of an agreement or plan. The §7 comparator hierarchy and §77/1 §6 derogation conditions must remain distinct.",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Specify CBA absence, same employer manual-worker comparison, hypothetical competent joint committee CBA, art. 51 fallback, and narrowly applicable approved company-plan derogation (minimum €2); bind each clause.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified § 7, third to fifth paragraphs: the EUR 5 minimum is triggered by the absence of a collective agreement; the comparator hierarchy (same employer's art. 51 manual workers, hypothetical joint-body agreement, art. 51 minimum) and the art. 77/1, § 6 derogation are stated separately, the derogation conditions and EUR 2 floor in lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef.",
+          "resolutionEvidence": [
+            "p-1ea0384af18cd8360f326108",
+            "p-d2283e975524e2307e200a4a",
+            "p-f63bd577f538984da202973d"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f2] The doubling provision for training plans has undetermined commencement and is included alongside operative amounts.",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Separate the non-operative future doubling provision from the operative supplement; verify the commencement clause before any activation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The doubling provision is separated from the operative supplement: it is in timing as not in force (entry into force 'onbepaald'); the commencement instrument (Act of 27 December 2012) is not archived and stays unknown.",
+          "resolutionEvidence": ["p-1ea0384af18cd8360f326108", "p-2844a3f9a986b4692d4b41ee"]
+        },
+        {
+          "id": "f8",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f3] Art. 29 provides a separate additional supplement without prejudice to the art. 77/4 §7 supplement.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cross-reference the distinct art. 29 obligation without conflating the two; verify applicable CBA supplements.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 29: its supplement is due 'onverminderd' the art. 77/4, § 7 supplement. A limitation now cross-references the separate art. 29 record lk-ac81ed72-edfd-432d-9177-a8d669016410 without conflating the two.",
+          "resolutionEvidence": ["p-1ea0384af18cd8360f326108", "p-eca1716041c4fb19970a9bd4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2844a3f9a986b4692d4b41ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 27 December 2012 (programme law), commencement of arts. 49-50: not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-16: findings verified against the archived text and resolved."
+    },
+    {
+      "propositionId": "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+      "inputSha256": "b6490469353368a71176a04ebe142b4e58ad64298dbc059faf2a750df2f00713",
+      "outputSha256": "75670ce9a52f23b3d8800cd9e01038c7583d437af124eae7b497222f9848d1c6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] The limitation says a positive catch-up-rest or overtime balance blocks the scheme; the text requires that all full days of catch-up rest have been granted and postponement only while hours exceed the average weekly working time under art. 20bis Labour Act. A partial-day balance or other overtime does not block it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Reword: 'owed full days of catch-up rest, or hours above the average weekly working time under art. 20bis, postpone this scheme'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified § 1 (all full days of catch-up rest owed under the listed provisions) and § 2 (postponement while work exceeds the average weekly working time under art. 20bis). The limitation no longer says any positive balance blocks the scheme; it names only full catch-up days and, where art. 20bis applies, hours above the average.",
+          "resolutionEvidence": ["p-686e0d4654cc8d01c4c7e3dc"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus b f1] Kind 'exception' for what is a prerequisite/postponement condition of the art. 77/4 suspension.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Use a condition or prohibition kind.",
+          "resolutionNote": "Kind changed from exception to prohibition: art. 77/5 forbids suspension under art. 77/4 before the conditions are met.",
+          "resolutionEvidence": ["p-686e0d4654cc8d01c4c7e3dc"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f1] Art. 77/5 §1 also refers to the public-sector working-time Act of 14 December 2000, arts. 7 §3 and 8 §3, omitted from the source enumeration. The art. 20bis average is tested over the period preceding suspension, only where that regime applies.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Restore the complete statutory cross-references, identify applicability under the CBA Act, and preserve the precise pre-suspension average test.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action now quotes the full § 1 enumeration including arts. 7, § 3, and 8, § 3, of the Act of 14 December 2000 (public sector); § 2 is a condition limited to working time under art. 20bis with the pre-suspension average. Whether the public-sector Act can apply to a private construction employer is stated as not examined.",
+          "resolutionEvidence": ["p-686e0d4654cc8d01c4c7e3dc"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f2] The limitation implies that any positive catch-up-rest or overtime balance blocks suspension. The statute requires full days of catch-up rest and the specific art. 20bis average test; not every positive balance is necessarily equivalent.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Do not generalise to every positive balance; distinguish full-day entitlement, half-day rights and the conditional flexible-hours regime. Full rest days to attain the average are a mechanism, not a waiver.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation was narrowed: only full catch-up rest days and, under art. 20bis, hours above the average postpone the scheme; partial-day balances or other overtime are not named by art. 77/5. The exception says full rest days are a way to reach the average, not a waiver.",
+          "resolutionEvidence": ["p-686e0d4654cc8d01c4c7e3dc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Labour Act of 16 March 1971 arts. 16, 20bis, 26bis, Act of 14 December 2000 arts. 7-8 and Public Holidays Act of 4 January 1974 arts. 11-12: cross-referenced provisions not re-read"
+      ],
+      "notes": "LR5 improvement 2026-12-16: findings verified against the archived text and resolved."
+    },
+    {
+      "propositionId": "lk-90154822-981e-45d2-9d0f-77e692284e3f",
+      "inputSha256": "02585d36844d32e7183200a9f48fbd05df046c69cce53b460b7e5c40729cc345",
+      "outputSha256": "91d57697d99e424223bdb95c8d9df62a74a2357a26eee2f963fb93bf8247c2be",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 77/1 § 2 sets an order: sector agreement; failing that, with a union delegation a company agreement, or an approved plan only if negotiations started by formal invitation give no result within two weeks; without a union delegation an approved company plan or a collective agreement (4°). The action merges these alternatives.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Spell out the fallback order and the two-week negotiation condition, quoting § 2, 2° to 4°.",
+          "resolutionNote": "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe states the cascade of § 2, 1° to 4° with the two-week negotiation condition of 2°, each quoted.",
+          "resolutionEvidence": ["p-54af684b8b726a4b28a82c59"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The supplement derogation by the Commission (§ 6) concerns the supplement amount, a separate rule; § 6 also distinguishes a mandatory derogation (plans under 3° with agreement of all employees) from a discretionary unanimous one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move § 6 to the supplement record or a separate record.",
+          "resolutionNote": "§ 6 moved to its own successor lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef, with the mandatory first-paragraph derogation and the discretionary unanimous second-paragraph derogation distinguished.",
+          "resolutionEvidence": ["p-d2283e975524e2307e200a4a", "p-f63bd577f538984da202973d"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f3] The actor (employers within the scope of the 1968 Act) cites e1, which is § 2; § 1 is not quoted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a quote from § 1.",
+          "resolutionNote": "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe quotes § 1 for the actor.",
+          "resolutionEvidence": ["p-54af684b8b726a4b28a82c59"]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The § 6 supplement derogation is stated only as 'the Commission may allow a lower supplement'. § 6, first paragraph, says the Commission 'staat ... een afwijking toe' (must grant) for company plans of § 2, 3° (undertakings without union delegation) where the undertaking concluded an agreement with all white-collar employees and shows effective consultation with all; only the second paragraph is discretionary (plans under 2° and 3°, unanimous decision). For small construction companies without a union delegation the mandatory case is the relevant one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move § 6 to its own record (actor: Commission 'Ondernemingsplannen') stating the mandatory derogation with its two conditions, the discretionary unanimous derogation, and the EUR 2 floor; cite the § 6 passages.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified § 6: the Commission 'staat ... een afwijking toe' (must grant) for plans under § 2, 3° when the undertaking concluded an agreement with all white-collar employees and shows effective consultation with all; the second paragraph is discretionary and unanimous for plans under 2° and 3°; floor EUR 2. Stated in lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef (actor: the Commission), with an EXCEPTION_TO edge to the supplement record lk-5d00c73c-8c45-4903-be37-16048a905d2f.",
+          "resolutionEvidence": ["p-d2283e975524e2307e200a4a", "p-f63bd577f538984da202973d"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The record combines the scope restriction (§ 2, employer), the company-plan approval procedure (§ 3, Commission/Director-General) and the supplement derogation (§ 6, Commission): distinct actors and independently amendable consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into: (a) § 2 scope restriction with its cascade and content requirements; (b) § 3 plan submission and two-week decision; (c) § 6 supplement derogation. Link (a) to the 'undertaking in difficulty' definition (lk-b17259fe) with DEPENDS_ON.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe (§§ 1-2 and art. 77/2, employer eligibility and cascade, DEPENDS_ON lk-b17259fe-1183-4441-9840-0b82273009de), lk-e8c907e8-8307-4523-9b11-335a2990ac17 (§§ 3 and 5, company-plan procedure and proof) and lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef (§ 6 derogation).",
+          "resolutionEvidence": [
+            "p-54af684b8b726a4b28a82c59",
+            "p-d2283e975524e2307e200a4a",
+            "p-f63bd577f538984da202973d",
+            "p-b626b711710a1c2f2d0d2670"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f3] The cascade is simplified: in undertakings with a union delegation the fallback is a company-level agreement and, if no result within two weeks after formal invitation, an approved company plan (§ 2, 2°); undertakings without delegation may use an approved plan (3°) or a company-level agreement (4°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the cascade per § 2, 1°-4°.",
+          "resolutionNote": "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe states the cascade per § 2, 1° to 4°.",
+          "resolutionEvidence": ["p-54af684b8b726a4b28a82c59"]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f1] Art. 77/1 §2 distinguishes enterprises with and without a trade-union delegation. In the first category, a company plan is conditional on failed negotiations two weeks after the formal invitation.",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Represent all four statutory alternatives and the formal negotiation gate. Confirm applicable intersectoral or sector CBA before asserting eligibility.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe represents all four alternatives of § 2 and the formal negotiation gate of 2°; a limitation says the applicable joint committee and any sector or intersectoral agreement were not checked, so eligibility is not asserted.",
+          "resolutionEvidence": ["p-54af684b8b726a4b28a82c59"]
+        },
+        {
+          "id": "f8",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f2] Company-plan approval is not unconditional: the Commission checks statutory criteria, plan compliance and evidence that the arrangement avoids dismissals. The independent art. 77/3 proof filing at least 14 days in advance is a different clock.",
+          "evidenceIds": ["e5", "e6", "e8"],
+          "proposedCorrection": "Bind the approval criteria, filing channel and distinct clocks; cross-reference the advance filing record; preserve the employer/Commission distinction.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-e8c907e8-8307-4523-9b11-335a2990ac17 states the approval criteria (undertaking in difficulty, plan meets § 2, avoidance of dismissals), the registered-letter channel to the Director-General, the two-week decision, the transmission to the undertaking and the RVA, and the § 5 proof; a limitation distinguishes the separate art. 77/3 fourteen-day notice (lk-e0ee7ef8-7827-41a5-baa3-666cf6022180).",
+          "resolutionEvidence": ["p-54af684b8b726a4b28a82c59", "p-d2283e975524e2307e200a4a"]
+        },
+        {
+          "id": "f9",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f3] Eligibility, Commission procedure and amount derogation are distinct decisions.",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "Separate or explicitly cross-reference the approval procedure and conditional derogation (including §6 €2 floor).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Eligibility (lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe), Commission procedure (lk-e8c907e8-8307-4523-9b11-335a2990ac17) and the amount derogation with its EUR 2 floor (lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef) are now separate records.",
+          "resolutionEvidence": [
+            "p-54af684b8b726a4b28a82c59",
+            "p-d2283e975524e2307e200a4a",
+            "p-f63bd577f538984da202973d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 1 February 2011, title 1, chapter 3 ('Company plans' Commission): not read"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe (§§ 1-2, art. 77/2), lk-e8c907e8-8307-4523-9b11-335a2990ac17 (§§ 3 and 5) and lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef (§ 6).",
+      "successorIds": [
+        "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe",
+        "lk-e8c907e8-8307-4523-9b11-335a2990ac17",
+        "lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef"
+      ]
+    },
+    {
+      "propositionId": "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+      "inputSha256": "de8017d498843781965ef1182c507be28b2a00a28c8d14d64da5b9027e2eea28",
+      "outputSha256": "009ea5dc1278050a7c327c92bb5668360c75cca734798fb806b4d9372a53fdc1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The binding texts are archived and read (art. 51, § 3quater and § 7 ECA; art. 1 of the royal decree of 3 May 1999), yet the action, the 7-day/capped split and the euro cap are carried by the RVA E21 leaflet, and the binding rule sits in a condition. The Act sets the wage duty for a late communication only for the period before the communication; the leaflet's acceptance 'from the working day before the sending' differs (open question row 37) and must not lead. The royal decree of 3 May 1999 (seven days normal wage, then normal wage capped at the unemployment wage ceiling) is cited only in limitations, not as evidence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e8"],
+          "proposedCorrection": "Make art. 51 § 3quater and § 7 the action (employer who communicates late pays normal wage for days actually suspended before the communication); add art. 1 of the royal decree of 3 May 1999 as evidence for the 7-day/capped definition; keep the E21 start date and the EUR amounts as guidance in a condition or limitation with the open-question link, defaulting to the Act's reading.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Rebuilt on the binding texts: actor and action from art. 51, § 3quater and § 7, third paragraph (normal wage for the days actually suspended, only for the period before a late communication); the seven-day/capped definition from art. 1 of the royal decree of 3 May 1999, now cited as evidence; the E21 start date and all euro figures are kept only as labelled guidance with the open-question link (row 37), defaulting to the Act's wording.",
+          "resolutionEvidence": [
+            "p-d3080e58279770367262458f",
+            "p-1b253d1764db47c90e70bbce",
+            "p-72bb3360559ae8b088937b7e",
+            "p-6f52595bd97801c2af40b214"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus a f2] The EUR 3,500.99 amount has no known source and differs from both T66 figures; it is labelled, but a quantity should not carry an unsupported figure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e10", "e12"],
+          "proposedCorrection": "Move the EUR 3,500.99 figure to limitations as an unexplained leaflet figure.",
+          "resolutionNote": "The EUR 3,500.99 figure is no longer an operative quantity: it stands in a single quantity labelled 'guidance figures only, not law and not for calculation', stating that it matches neither T66 version and its source is unknown; the binding cap is the wage ceiling without a euro amount.",
+          "resolutionEvidence": ["p-6f52595bd97801c2af40b214", "p-72bb3360559ae8b088937b7e"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The normative content is led by RVA leaflet E21 (actor, action and quantities from guidance) although the binding texts are archived and read: art. 51, § 3quater and § 7, third paragraph, of the Act of 3 July 1978 (late communication: normal wage only for the period before the communication) and art. 1 of the royal decree of 3 May 1999 (normal-wage-economic-unemployment-royal-decree-1999-05-03: normal wage for seven days from the first day of actual suspension, then normal wage capped at the unemployment-benefit wage ceiling). The RD is only mentioned in limitations, not cited as evidence. Guidance may not lead a normative record where binding text exists.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e8"],
+          "proposedCorrection": "Rewrite actor/action from the Act and the RD of 3 May 1999 (cite its art. 1 as evidence): employer (manual workers, art. 51 economic suspension) that communicates the first effective day late pays the normal wage for the actually suspended days before the communication; first 7 days full normal wage, then capped at the benefit wage ceiling. Keep the E21 practice ('accepted from the working day before the sending') only as labelled RVA guidance pointing to open-question row 37.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same rebuild: actor and action from the Act, the decree's art. 1 as evidence for the seven-day/capped split; the E21 practice 'accepted from the working day before the sending' is labelled RVA guidance pointing to row 37 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d.",
+          "resolutionEvidence": [
+            "p-d3080e58279770367262458f",
+            "p-1b253d1764db47c90e70bbce",
+            "p-72bb3360559ae8b088937b7e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus b f2] EUR 3,500.99 is a stale guidance figure with unknown source; the RD sets no euro amount. Presenting it as a quantity invites use in calculations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e10"],
+          "proposedCorrection": "Drop the euro figure from quantities or mark it as a historical guidance value; state that the cap is the unemployment-benefit wage ceiling (indexed, guidance value EUR 3,571.18 from 1 Sept 2026 per T66).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The quantity now states the binding cap as the wage ceiling for unemployment benefits (no euro amount in the decree); T66 (EUR 3,571.18 from 1 September 2026, EUR 3,432.38 before) and E21 (EUR 3,500.99) are listed as dated guidance, not for calculation.",
+          "resolutionEvidence": [
+            "p-72bb3360559ae8b088937b7e",
+            "p-96f2fd1f660ca49c6a139648",
+            "p-f43e47e11619447b8acc12d6"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f3] Art. 51, § 3quater, third paragraph: the employer is exempted from the monthly communication if a communication was already made that month for the worker under art. 49, § 2 or art. 50, third paragraph; not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the exemption.",
+          "resolutionNote": "Verified § 3quater, third paragraph; the exemption (communication already made that month under art. 49, § 2, first paragraph, or art. 50, third paragraph) is now an exception.",
+          "resolutionEvidence": ["p-d3080e58279770367262458f"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f1] The record's limitation identifies the binding RD of 3 May 1999 but its evidence array does not cite it. Art. 1 specifically establishes the first seven days at normal wage and subsequent capped normal wage; art. 2 has a distinct cumulative-breach regime.",
+          "evidenceIds": ["e3", "e4", "e5", "e7", "e8"],
+          "proposedCorrection": "Add art. 1 p-72bb3360559ae8b088937b7e as direct evidence and separate the distinct art. 2 scenario. Quote complete statutory clauses instead of e7's fragment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 1 of the royal decree of 3 May 1999 (p-72bb3360559ae8b088937b7e) is now direct evidence for the quantity; the art. 2 cumulative-breach scale is described in a limitation as a separate case; the complete late-communication sentence of § 7, third paragraph is now quoted (e21) beside the earlier fragments.",
+          "resolutionEvidence": [
+            "p-72bb3360559ae8b088937b7e",
+            "p-1987e33ea5989f40f4481755",
+            "p-1b253d1764db47c90e70bbce"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f2] RVA's prior-working-day acceptance and the Act's period before communication are not interchangeable. The record already flags register Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d row 37 as unresolved.",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "proposedCorrection": "Keep guidance and legal duty distinct, retain the unresolved register reference, and prevent an executable wage-start calculation until reconciled. Check the monthly-notification exemption and permitted alternative channels.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Guidance and legal duty are kept apart: the RVA start date is a timing item labelled guidance with the unresolved register row 37 and the statement that no executable wage-start calculation follows; the monthly-communication exemption and the registered-letter or fax alternative set by the King are now stated.",
+          "resolutionEvidence": [
+            "p-d3080e58279770367262458f",
+            "p-1b253d1764db47c90e70bbce",
+            "p-6f52595bd97801c2af40b214"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f3] The historical €3,500.99 is not established by the decree; later T66 amounts are distinct dated guidance. The binding rule is the unemployment-benefit wage ceiling.",
+          "evidenceIds": ["e3", "e4", "e9", "e10", "e11", "e12"],
+          "proposedCorrection": "Represent the dynamic legal ceiling, attach dated historical figures as non-operative context and verify the authoritative indexed amount before current use.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The quantity states the dynamic legal ceiling from the decree; the dated T66 and E21 figures are non-operative guidance context, and the authoritative indexed amount is stated as not verified.",
+          "resolutionEvidence": [
+            "p-72bb3360559ae8b088937b7e",
+            "p-96f2fd1f660ca49c6a139648",
+            "p-f43e47e11619447b8acc12d6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efe0fea9da9f85170e17e22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f52595bd97801c2af40b214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f43e47e11619447b8acc12d6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Rebuilt on art. 51 of the Act and the royal decree of 3 May 1999; leaflet E21 and T66 kept only as labelled guidance."
+    },
+    {
+      "propositionId": "lk-ac81ed72-edfd-432d-9177-a8d669016410",
+      "inputSha256": "0e769fabb37f283bbbe41f4e871317c9594c959481ae9d20caf744129fb4ca97",
+      "outputSha256": "12fe8c8ccdc3a5e9b3e59f93de9a37ada6211cdec1b862faffa862b5b3e575c9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 29 grants the EUR 5 supplement 'onverminderd' the statutory or agreed supplements of art. 51 § 8 and 77/4 § 7, so it is cumulative with them; the record does not say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that the supplement is due in addition to the art. 51 § 8 or art. 77/4 § 7 supplements.",
+          "resolutionNote": "The action now quotes the 'onverminderd' clause: the supplement is due in addition to the art. 51, § 8 and art. 77/4, § 7 supplements.",
+          "resolutionEvidence": ["p-eca1716041c4fb19970a9bd4"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f1] The PC 124 agreement made generally binding by RD of 22 Oct 2026 (pc124-supplementary-unemployment-cao-binding-2026-10-22, in force 1 Oct 2025 to 30 Sept 2027) is archived: its chapters VII-VIII charge only the art. 51, § 8 'wettelijke vergoeding' to Constructiv and pay fixed EUR amounts, not a wage percentage; it does not mention the art. 29 supplement. The limitation still says this is not verified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the limitation: the archived PC 124 agreement does not charge the art. 29 supplement to Constructiv; whether another binding agreement does remains unknown.",
+          "resolutionNote": "Read the archived PC 124 agreement of 5 February 2026 and its royal decree of 22 October 2026: it charges Constructiv only with the art. 51, § 8 statutory allowance, pays fixed daily allowances and does not mention the art. 29 supplement. The limitation now says so, with the agreement's term and the art. 32 limit on retroactive binding effect; whether another agreement charges art. 29 to Constructiv stays unknown.",
+          "resolutionEvidence": [
+            "p-1d8b15ef759f7e833d1b5eec",
+            "p-ab474cfd3cc8fbfc187a0722",
+            "p-7010972f5b46df4b9a8c27c3",
+            "p-e63ae39aa7295325930e6aa1",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f2] Art. 29 applies 'onverminderd' the art. 51, § 8 and art. 77/4, § 7 supplements (cumulative); not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that the supplement is due in addition to the art. 51 § 8 / 77/4 § 7 supplements.",
+          "resolutionNote": "Same as the first Opus finding: cumulation stated in the action.",
+          "resolutionEvidence": ["p-eca1716041c4fb19970a9bd4"]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f1] The statutory €4,000 figure is presented as an operative threshold without the dated adjustment basis. Current FPS guidance gives an adjusted threshold; the daily €5 base is explicitly indexed in art. 29.",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Separate nominal statutory bases from effective dated thresholds; locate the applicable adjustment instrument and verify the current amount rather than copying a web figure.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 131, second and third paragraphs: the wage amounts of art. 29 (inserted there from 1 January 2024) are adjusted yearly to the index of agreed white-collar wages, published in the Belgian Official Gazette and applied from 1 January of the following year. The threshold quantity now says EUR 4,000 is the base amount subject to this adjustment and that the current amount is not archived as a legal text; the FPS figure of EUR 4,284 is in a limitation as guidance, not to be applied as law. The indexed daily amount likewise stays unknown.",
+          "resolutionEvidence": [
+            "p-eca1716041c4fb19970a9bd4",
+            "p-64839e5c2bc0c718cd0ff6dd",
+            "p-bd059509e72943d64bc8bb43"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f2] The art. 29 supplement is additional to the art. 51 §8 and art. 77/4 §7 supplements. Conditions must preserve covered benefit days, same-employer/calendar-year count and the precise CBA wage-percentage equivalent exception, not any agreement.",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Bind the without-prejudice clause and exact equivalent-payment condition; preserve force-majeure exclusion and 26/27-day boundary. Verify the sector fund's legal responsibility.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action binds the 'onverminderd' clause; conditions keep the covered-day, same-employer, same-year and 26/27-day rules with force-majeure days left out; the wage-percentage exception now states its 'at least equivalent' condition; the PC 124 fund position is reported from the archived agreement.",
+          "resolutionEvidence": ["p-eca1716041c4fb19970a9bd4", "p-ab474cfd3cc8fbfc187a0722"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab474cfd3cc8fbfc187a0722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e63ae39aa7295325930e6aa1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette notice of 13 November 2025 on the 2026 adjustment of the Act of 3 July 1978 wage amounts: not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-16: findings verified against the archived text and resolved."
+    },
+    {
+      "propositionId": "lk-b17259fe-1183-4441-9840-0b82273009de",
+      "inputSha256": "cf1d2c45b1e6b586904a434f090387837dd1774829e65f4b57c3640be19fdf94",
+      "outputSha256": "95ae6ef7f2c46de9797ca9624a65b338dac9ad2e3a22093412c004747f864a3a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The confirmation of the downward trend is required only when the fall is not in the last quarter before the request; the production and order criteria also require a weighted fall over all production or orders with a supporting dossier; criteria apply to different entity levels (legal entity, technical unit).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "State that trend confirmation applies only if the fall is not in the last quarter, and add the dossier and weighting requirements for production and orders.",
+          "resolutionNote": "Conditions now state that trend confirmation is required only when the fall is not in the last quarter before the request, the whole-production and all-orders weighting with a related fall in productive hours and the dossier requirements, and the entity levels of criterion 2°.",
+          "resolutionEvidence": ["p-d2283e975524e2307e200a4a"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The production-fall route also needs a dossier with documents proving the weighted production fall and the method (beyond VAT returns), and the confirming-trend requirement only applies when the fall is not in the last quarter; the record simplifies both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add the production dossier requirement and state the trend condition precisely.",
+          "resolutionNote": "Same: production dossier and the precise trend condition are stated from § 4.",
+          "resolutionEvidence": ["p-d2283e975524e2307e200a4a"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f1] The downward trend must be confirmed only if the reduction is not in the last quarter. Production decline needs a weighted calculation across all products and a corresponding reduction in productive work hours, plus supporting records. VAT returns alone do not prove production decline.",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Restore criterion-specific proof and comparison rules, including the conditional confirmation and non-VAT exception.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Criterion 1° and the production route now state the conditional trend confirmation, weighting across all products, the related fall in productive hours and the dossier with documents beyond VAT returns ('VAT returns alone do not prove a fall in production'); the non-VAT exception is kept.",
+          "resolutionEvidence": ["p-d2283e975524e2307e200a4a"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f2] The 10% manual-worker economic unemployment calculation uses the quarter preceding the quarter of art. 77/3 notification and may refer to a technical business unit, legal entity or establishment unit.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Capture precise quarter boundary, entity alternatives and denominator; distinguish §5 declaration on honour.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Criterion 2° now states the quarter preceding the quarter in which the art. 77/3 form is served, the alternative entity levels (technical business unit, legal entity, establishment unit) and the denominator (all days declared to the RSZ), and the § 5 declaration on honour.",
+          "resolutionEvidence": ["p-d2283e975524e2307e200a4a"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f3] Orders criterion omits all-orders weighting, corresponding productive-hours decline, required dossier and conditional confirmation in subsequent quarters.",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "proposedCorrection": "Bind the full criterion and its proof, and retain separate ministerial-recognition route.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Criterion 3° now states the all-orders weighting, the related fall in productive hours, the dossier (VAT returns as an indication plus documents and calculation method) and the same trend-confirmation rule; the ministerial-recognition route 4° is kept separate.",
+          "resolutionEvidence": ["p-d2283e975524e2307e200a4a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: findings verified against the archived text and resolved."
+    },
+    {
+      "propositionId": "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+      "inputSha256": "dee75e46ec24e94cf3dcd11ebb7ace3bccfcfcb7dc75ae3c254b5d2f15d1f6ee",
+      "outputSha256": "816ed985cf18fb0260b9d7b3889de3276c59b8b22953f3045c87d9871dc24623",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 gpt62-pr328-review-20261215 f1] Art. 77/7 maxima and conversion are supported, but art. 77/4 §5 determines which notified calendar weeks count and when later weeks can be excluded after a valid early resumption and advance RVA communication.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add direct evidence for §5, distinguish notified periods from actual unemployed days, and keep calendar-week and combination constraints. Do not infer a free 32-week partial-work allowance from the conversion factor.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added art. 77/4, § 5 as direct evidence: the duration counted is the one stated in the notice, and calendar weeks after an early return to full-time work are left out only if the ending was communicated to the RVA beforehand. The notice condition now covers partial work with at least two days a week, and the quantity says the 2:1 equivalence does not allow more than 26 weeks of partial work.",
+          "resolutionEvidence": ["p-1821d77703706ca86a182768", "p-ec8dff3b18adb7a8e4c803ab"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec8dff3b18adb7a8e4c803ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: findings verified against the archived text and resolved."
+    },
+    {
+      "propositionId": "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd",
+      "inputSha256": "99462a000de2750e99f75b8dfec2531a03e8dbd3ded4c29fbabc3a1f4f2ca020",
+      "outputSha256": "9cd0bd089977a7d67830181a5d8bad0d69f9e2e4e24da8de2570e608fb023816",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 3 of the royal decree of 16 December 1981 gives the employer or delegate the decision whether bad weather suspends work 'welke aldus tot de in artikel 1 bedoelde betaling aanleiding geeft', i.e. within the intra-day bad-weather wage regime (art. 1bis full day's wage, art. 2 half wage with the Constructiv complement for a worker who presented fit and cannot continue). The title and action read as a general power to suspend work for weather, detached from that payment effect, and omit the second paragraph (full discretion over resumption and the worker's duty to stay available for other reasonable tasks in shelter or with protective clothing) and art. 4 (no payment if the worker ignores the instructions). Kind 'definition' is wrong.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Retitle: 'Bad-weather wage in construction: the employer or delegate decides whether bad weather suspends the work for the art. 1bis/2 payment, with full discretion over resumption and availability for other tasks'; quote art. 3, second paragraph; link arts. 1bis, 2 and 4; set kind to a rule/permission type; state that it does not itself govern temporary unemployment under art. 50 ECA.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Retitled and rebuilt from arts. 1, 1bis, 2, 3 and 4: the decision gives rise to the bad-weather payment, the second paragraph (discretion over resumption and the availability duty for reasonable tasks under shelter or with protective clothing) is quoted, arts. 1bis and 2 are a condition and art. 4 an exception, kind changed from definition, and a limitation says art. 3 does not govern temporary unemployment under art. 50 of the Act of 3 July 1978.",
+          "resolutionEvidence": [
+            "p-90bc8687ca550c35b7a6d66a",
+            "p-1c438d3f4110a625f0872ad3",
+            "p-5e7e9c625e2bc683e8b5e800",
+            "p-f20c12e46c9d7c8f42ffd19e",
+            "p-5753c1e1abfaa2c7cc0efbff"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record states only that the employer or delegate decides, but omits the legal consequence and the rest of art. 3: the decision is what gives rise to the bad-weather wage payment (art. 1bis full day wage / art. 2 half wage with the Fund paying the complement, cross-referenced as 'artikel 1'), and the second paragraph grants full discretion over when work resumes and over requiring the worker to remain available for reasonable tasks under shelter or with protective clothing; art. 4 releases the employer from payment if the worker disobeys those instructions. Without the consequence the record has no operative effect (no trigger-consequence pair).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State: within the decree's scope (art. 1 activities, PC 124), the employer or delegate decides with full discretion whether bad weather requires suspension of work, when work resumes and whether the worker must stay available for reasonable sheltered or protected tasks; that decision triggers the bad-weather wage under arts. 1bis/2; cite art. 3, second paragraph and link art. 4 (release from payment).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The action now states the consequence (the decision gives rise to the bad-weather wage of arts. 1bis and 2) and the full discretion of the second paragraph; art. 4 (release from the art. 2 payment) is an exception; the scope of art. 1 is the actor condition.",
+          "resolutionEvidence": ["p-90bc8687ca550c35b7a6d66a", "p-f20c12e46c9d7c8f42ffd19e"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] 'Bad weather affects work' is vaguer than the text: the worker must have been fit for work when presenting at work and be unable to continue the work in progress because of bad weather (arts. 1bis, 2).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Use the statutory conditions.",
+          "resolutionNote": "The vague condition was replaced by the statutory conditions of arts. 1bis and 2 (fit for work when presenting, unable to continue the work in progress because of bad weather, not in case of strike for art. 1bis).",
+          "resolutionEvidence": ["p-1c438d3f4110a625f0872ad3", "p-5e7e9c625e2bc683e8b5e800"]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus b f3] Kind 'definition' for a power/decision rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Use a permission or obligation kind.",
+          "resolutionNote": "Kind changed from definition to obligation (the indicative 'beslist' assigns the decision to the employer or its delegate; the schema has no permission kind).",
+          "resolutionEvidence": ["p-90bc8687ca550c35b7a6d66a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Rebuilt on arts. 1, 1bis, 2, 3 and 4 of the royal decree of 16 December 1981."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8091 propositions valid; warnings only, none for the assigned or successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8091 records, 1783 edges, 0 errors, 0 cycles; 18 warnings unrelated to the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-imp/run-lr5-opus-w14-f865-imp",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "1 valid result file(s), 0 invalid"
+    }
+  ],
+  "effort": {
+    "toolCalls": 97
+  }
+}

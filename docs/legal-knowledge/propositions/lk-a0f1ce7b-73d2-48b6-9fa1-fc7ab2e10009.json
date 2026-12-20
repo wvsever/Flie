@@ -15,6 +15,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De exploitant bewaart gedurende ten minste vijf jaar de in lid 19 bedoelde documentatie ter staving en stelt die op verzoek ter beschikking van de bevoegde autoriteit van de betrokken lidstaat of van de Commissie."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-84e47be6a96f0374bd860480",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het is verboden in punt 2, b), punt 4, punt 5, c), punt 7, b), c) en d), punt 8, b) tot en met e), punt 9, b) tot en met f), punt 11, c), punt 17, c), en punt 19, b), van bijlage IV vermelde apparatuur in bedrijf te stellen, of de daarin vermelde producten te gebruiken, na de respectieve verbodsdatum die in die punten is vermeld, tenzij de exploitant kan aantonen dat:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-84e47be6a96f0374bd860480",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het volgens de relevante veiligheidseisen op de specifieke locatie niet is toegestaan apparatuur te installeren of producten te gebruiken die gefluoreerde broeikasgassen gebruiken met een lager aardopwarmingsvermogen dan overeenkomstig de respectieve bepalingen verboden is, of"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-84e47be6a96f0374bd860480",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de apparatuur of het product in de handel is gebracht vóór de relevante verbodsdatum als vermeld in bijlage IV."
     }
   ],
   "actor": {
@@ -22,10 +52,15 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Retain supporting documentation for the Article 13(19) exception and provide it on request to competent authority or Commission.",
+    "text": "Keep the documentation supporting the Article 13(19) ground relied on for at least five years and make it available on request to the competent authority of the Member State concerned or to the Commission.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Applies where the operator puts into operation equipment, or uses products, listed in Annex IV points 2(b), 4, 5(c), 7(b) to (d), 8(b) to (e), 9(b) to (f), 11(c), 17(c) or 19(b) after the respective prohibition date, relying on Article 13(19) by demonstrating either (a) that the relevant safety requirements at the specific location do not permit equipment or products using F-gases with a lower GWP than the respective provision prohibits, or (b) that the equipment or product was placed on the market before the relevant Annex IV prohibition date. The two grounds are alternatives.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -35,17 +70,10 @@
   ],
   "quantities": [],
   "limitations": [
+    "LR5 improvement 2026-12-16: bound the retention duty to the two alternative Article 13(19) grounds and the Annex IV points listed there (MAJOR finding of the GPT-6.2 near-ready review, MINOR of the p1-005 readiness review); Article 13(19) is read as corrected by corrigendum C2 in the archived consolidation.",
+    "Article 13(20) does not state when the five-year period starts; it stays unknown. The switchgear derogations of Article 13(10) to (15) have their own retention rule in Article 13(16) and are not covered here. No record yet states the Article 13(19) commissioning prohibition itself.",
     "Check equipment classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "cccbab27e8e93de7954b0ff421f25247542378271f69ce4ff3d01e8bbf0a6be4",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 13(19) and (20) of Regulation 2024/573 read; para. 20 is quoted correctly and binds the operator who relies on the commissioning exception for equipment an installer puts into operation."
-  }
+  "review": null
 }

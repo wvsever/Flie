@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-d68541fe-80fb-4f67-b7e8-208569b741d5",
+  "kind": "definition",
+  "title": "RVA guidance (E29), not law: a bad-weather communication sent more than one working day before the first effective unemployment day is treated as no communication and gives no right to benefits for that month",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-e076038a353ee8d1ba96128b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een mededeling wordt als te vroeg beschouwd als ze meer dan 1 werkdag voor de eerste effectieve werkloosheidsdag is gebeurd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-e076038a353ee8d1ba96128b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een vervroegde mededeling wordt gelijkgesteld met geen mededeling en heeft tot gevolg dat er geen recht is op uitkeringen voor de maand in kwestie."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-e076038a353ee8d1ba96128b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dat is een voortijdige mededeling waarmee geen rekening wordt gehouden. Er zullen dus geen uitkeringen worden betaald."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-communications-royal-decree-2011",
+      "sourceSha256": "3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61",
+      "passageId": "p-4dca780e033145e94c78620e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "indien de werkgever met zekerheid weet dat de uitvoering van de arbeidsovereenkomst werkelijk geschorst zal worden, op de werkdag die voorafgaat aan de voormelde eerste dag."
+    }
+  ],
+  "actor": {
+    "text": "The RVA, in its practice as described in leaflet E29 (guidance), assessing an employer's monthly communication of the first effective day of bad-weather unemployment.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Treats a communication made more than one working day before the first effective unemployment day as premature, and a premature communication as no communication, with the result that there is no right to benefits for the month concerned (E29's example: a communication sent on Monday naming Wednesday as the first effective day is not taken into account and no benefits are paid).",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Binding boundary: the royal decree of 14 November 2011, art. 1bis, allows the communication at the earliest on the working day before the first day of actual suspension, and then only if the employer knows with certainty that the contract will actually be suspended. E29's threshold matches that boundary (reading).",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Split in LR5 from lk-0412bd98-513a-485d-9df8-28d51d93fe78; passages: p-e076038a353ee8d1ba96128b (leaflet E29, guidance), p-4dca780e033145e94c78620e (royal decree of 14 November 2011, art. 1bis).",
+    "Guidance only: RVA information sheet E29 (rva-infoblad-e29-construction-bad-weather, archive title: update of 16 June 2026) is administrative guidance (INSTRUCTION), not law. No archived binding text read for this record states that a premature communication counts as none or removes the right to benefits for the whole month: the Act of 3 July 1978, art. 50, and the royal decree of 14 November 2011, art. 1bis, fix when the communication is made but not this consequence, and a provision of the unemployment royal decree of 25 November 1991 to that effect was not located. The legal basis of this consequence is unknown.",
+    "E29 also says that 'the law' provides wage sanctions for a premature communication; the binding wage rule (Act art. 50, last paragraph, and royal decree of 3 May 1999, art. 1) is recorded in lk-b00f1931-0547-4f75-9e3d-87eb37df6710. E29's instruction to cancel a premature communication sent by mistake is recorded, as RVA practice, in lk-20aa9b7a-ac34-4470-838c-8d9d1ab4e433; the royal decree of 14 November 2011 provides a cancellation regime only for economic-unemployment communications (art. 1ter, third paragraph, and art. 3bis).",
+    "The decree does not define 'werkdag'; E29's working-day definition and tolerances are RVA practice (lk-2a1daf11-6b87-4c55-a3da-f96ab6639c9e).",
+    "For Flie: a reminder not to send the communication too early can only be advisory; Flie must not block a worker or state that benefits are lost.",
+    "LR5 improvement 2026-12-16: split from lk-0412bd98-513a-485d-9df8-28d51d93fe78 after two blind Opus initial reviews (run-lr5-opus-w14-db35-a and -b, package lp-db35dd2f880d411c849b77b4); this record keeps only the RVA's treatment of a premature communication, labelled as guidance, with the binding earliest moment of art. 1bis as its boundary.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of further conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "MIXED",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-0412bd98-513a-485d-9df8-28d51d93fe78",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the RVA's treatment of a premature bad-weather communication (guidance E29)."
+    }
+  ],
+  "review": null
+}

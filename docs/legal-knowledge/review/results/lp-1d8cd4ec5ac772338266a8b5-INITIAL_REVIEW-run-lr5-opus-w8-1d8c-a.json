@@ -1,0 +1,602 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1d8cd4ec5ac772338266a8b5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-1d8c-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86905295058f173b5e03006be6e2356b38405997",
+  "startedAt": "2026-12-16T01:09:07Z",
+  "completedAt": "2026-12-16T01:11:55Z",
+  "assigned": [
+    "lk-01441f08-510f-43dd-b52c-67980a9027a2",
+    "lk-024a2515-e0e7-4a41-9f64-a4b7bad78aef",
+    "lk-0c3efb1e-5dfb-4ded-a6df-d9e78987e9c9",
+    "lk-1590aa2c-e766-4598-9c57-77c7824d1bd4",
+    "lk-1629af6b-4e51-4a54-92de-beff1820d0aa",
+    "lk-38d3ed9c-04d3-4f8d-89c8-54badfa78c06",
+    "lk-4cd487d3-0983-4dd9-97e8-487b74031e9d",
+    "lk-5f3b6ba2-2372-4310-9154-24081fcd08af",
+    "lk-b2ed16c4-e95e-45cf-b412-2b5b167e6055",
+    "lk-b2febcb4-a032-45aa-ba3f-f40f8833e73d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01441f08-510f-43dd-b52c-67980a9027a2",
+      "inputSha256": "7669e414e81147983d58f1a72afb86f01a0f8a8010463ea008814e7b93c3224a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The court's power to adapt or end the contract after failed renegotiation (art. 5.74, fourth paragraph) is a consequence with its own actor (the court, at either party's request), not an exception to the duty to perform; modelling it as an exception in a record of kind 'exception' is awkward, although the whole of art. 5.74 is one hardship mechanism and need not be split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Move the court remedy to timing or a consequence statement (or the action), and keep the title's structure: principle, renegotiation request with five cumulative requirements, performance continues, court remedy."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the archived consolidation predates the Act of 22 July 2026; the archived Book 5 page's change list already names that Act for art. 5.74, though the article text is not yet worked in. Art. 6 of that Act and its entry into force (art. 50, second paragraph: tenth day after publication on 23 September 2026, i.e. 3 October 2026) were verified in civil-code-book-7-act-2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e12"],
+          "proposedCorrection": "State that the archived change list names the 2026 Act while the text shown predates it, and give 3 October 2026 as the computed entry into force without attributing the count to a session."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bccd2fee97f000bf05ac91b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-053c2d5997cd6ed8be36b88f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae55e817f5d4c23bdffa92e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f27e940685b403569b150e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebfe24441a9f734d245d20f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9018335caad3884ba01affb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01593d547a6ddaa2caf5a56e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816dfffbce92f163f1326254",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7669e414e81147983d58f1a72afb86f01a0f8a8010463ea008814e7b93c3224a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.74 is general contract law that applies to a Belgian construction company's works, supply and subcontract contracts concluded from 1 January 2023, subject to art. 64 of the Book 5 Act.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.74 against the archived Book 5 text, art. 6 and art. 50 of the 2026 Act, and art. 7.4.8 of Book 7 (service contracts, 'onverminderd de toepassing van artikel 5.74', from 1 September 2027). Five requirements correctly cumulative ('en')."
+    },
+    {
+      "propositionId": "lk-024a2515-e0e7-4a41-9f64-a4b7bad78aef",
+      "inputSha256": "13516352645365a62fe7f736e3a21a93933f3f9d880cc7aece050fbf8d6e34d8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines independently amendable rules from four articles: the menu of remedies and their non-cumulation (art. 5.224, first and second paragraphs), the notice-of-default requirement with its definition, the possible period and the exceptions where notice is useless (arts. 5.224 third paragraph, 5.231, 5.233, which per art. 5.231 second paragraph also govern dissolution under art. 5.83), and the separate right to claim performance in kind in court unless impossible or abusive (art. 5.234). The notice rules have their own trigger and exceptions and serve more than these remedies; the action field mixes a choice of remedies with a procedural prerequisite.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e7", "e9", "e13"],
+          "proposedCorrection": "Split into (a) remedies available to the creditor for attributable non-performance and the ban on cumulating incompatible remedies (art. 5.224 first two paragraphs, with art. 5.234 first paragraph as the limit on performance in kind, or as its own record) and (b) the notice-of-default requirement for performance in kind and damages: definition (5.231 first paragraph), period required by law, contract or good faith (5.231 third paragraph) and the cases where notice is useless (5.233, all six points or explicitly bounded). Link successors to this record."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 5.233 lists six cases; points 1 (breach of an obligation not to do, relevant for example to non-compete or non-solicitation clauses with subcontractors) and 6 (extracontractual liability) are omitted, and art. 5.234 second paragraph (no enforcement by coercion of the person) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "List all six cases of art. 5.233 in the notice-of-default successor."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-356db569d390f66ddf77b491",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bb41cecc58406c53f501640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca68629469110d8b7ac66a5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9358eb2ed9fafe4a2f45a3a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-402b986f8f146875e5221b3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42311350b51cfa532c8aa924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d0c6e33f5ef86d2fde1602a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2b48fde1659ebd30c5479dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62d8be5430205c37570fd38a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "13516352645365a62fe7f736e3a21a93933f3f9d880cc7aece050fbf8d6e34d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 5.224 and 5.231-5.234 govern remedies for non-performance of the contracts a Belgian construction company concludes with clients, suppliers and subcontractors from 1 January 2023.",
+        "blind": true
+      },
+      "notes": "Evidence quotes match the archived text; content is correct but compound. Arts. 5.224-5.234 are not in the 2026 Act's list of amended Book 5 articles (5.11, 5.74, 5.80, 5.89, 5.160)."
+    },
+    {
+      "propositionId": "lk-0c3efb1e-5dfb-4ded-a6df-d9e78987e9c9",
+      "inputSha256": "a0d565a7d42162cee99fe8d4f2d38de4199bf2675124ec2b730bd19faaf157bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-46c066c0b56fe867ca8125bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978ab306d6e3c0624f027098",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-736776ce28b8546817a5263b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a0d565a7d42162cee99fe8d4f2d38de4199bf2675124ec2b730bd19faaf157bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1.7 is the default rule for computing contractual and private-law time limits used by a Belgian construction company, subject to special laws and contrary agreement.",
+        "blind": true
+      },
+      "notes": "Verified art. 1.7 paragraphs 1-7 against the archived Book 1 text; the 2026 Act amends only art. 1.8 and inserts art. 1.13 in Book 1, so art. 1.7 is current. One article on computation of periods; kept as one default rule set."
+    },
+    {
+      "propositionId": "lk-1590aa2c-e766-4598-9c57-77c7824d1bd4",
+      "inputSha256": "1ad119ee9640ac47edc7c2d78a550462676f8803dd62e657e3329e85a7a3ec9c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two articles with different main actors and consequences are combined: art. 5.237 (the debtor owes full repair, in kind or money, with Book 6 applying by analogy) and art. 5.238 (the creditor must take reasonable measures to prevent and limit harm, may recover their reasonable costs and bears the damage from failing to do so). The actor field names both parties and the action joins two obligations of different persons.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) the debtor's duty of full repair under art. 5.237 with Book 6 applying by analogy unless incompatible (Act of 7 February 2024, from 1 January 2025) and (b) the creditor's duty to mitigate under art. 5.238 with cost recovery and the consequence of failure. Link successors."
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Quote e2 stops before 'tenzij zijn aard en strekking hiermee onverenigbaar is', which the condition states; the words are in the cited passage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend e2 to include the incompatibility proviso."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b50195357177fbe0143de91a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e1d116b7b0962fd599867c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aceaf750f8e1b9fa23bd2f08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e855560933a90dee4018f909",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1ad119ee9640ac47edc7c2d78a550462676f8803dd62e657e3329e85a7a3ec9c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 5.237-5.238 govern damages and mitigation between a Belgian construction company and its contract partners for contracts from 1 January 2023.",
+        "blind": true
+      },
+      "notes": "Text verified; not amended by the 2026 Act. Mitigation cost recovery is a creditor entitlement, not a condition of the debtor's duty."
+    },
+    {
+      "propositionId": "lk-1629af6b-4e51-4a54-92de-beff1820d0aa",
+      "inputSha256": "24ece2cee7181ce4bf1e75914af21228833d6febcb1bd3ec0c24b48166a6812e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-848bc02fe70598eff68a1282",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0650f0e96c46a6e958b5db9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e552f3863132de7072dc6aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "24ece2cee7181ce4bf1e75914af21228833d6febcb1bd3ec0c24b48166a6812e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.142 can affect subcontracts and other contracts of a Belgian construction company concluded from 1 January 2023 whose fate depends on a person or a main contract.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.142 with arts. 5.141 and 5.143; 'met name' correctly rendered as non-exhaustive and the certainty requirement is preserved. Not amended by the 2026 Act."
+    },
+    {
+      "propositionId": "lk-38d3ed9c-04d3-4f8d-89c8-54badfa78c06",
+      "inputSha256": "f3b6c90e863abb57b4da50b837d5669fb0d23ecef44e7d233a8f4195a35cd99d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the Act of 22 July 2026 was not read; it is archived (civil-code-book-7-act-2026). Its arts. 3 and 4 amend art. 1.8 and insert art. 1.13 (definitions of consumer and undertaking) only, confirming arts. 1.4 and 1.5 are unchanged.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'the 2026 Act itself was not read' with the verified fact that arts. 3-4 of that Act touch only arts. 1.8 and 1.13."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The withdrawal of a declaration of will that must be communicated (art. 1.4) is a separate rule from when a notification reaches its addressee (art. 1.5); they are closely linked and the combination is tolerable, but the record of kind 'definition' could state the withdrawal rule separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Optionally state the withdrawal rule in its own record or make the title lead with art. 1.5."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-826d609eb57cb4aebcbe37b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b72a649f04f01e08571075e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95538a84b57f1b0ae80e99ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c066c0b56fe867ca8125bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f3b6c90e863abb57b4da50b837d5669fb0d23ecef44e7d233a8f4195a35cd99d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 1.4-1.5 govern when notices a Belgian construction company sends or receives (offers, notices of default, terminations) take effect, absent special law or prior regime.",
+        "blind": true
+      },
+      "notes": "Text verified, including the prior-acceptance condition for electronic notification."
+    },
+    {
+      "propositionId": "lk-4cd487d3-0983-4dd9-97e8-487b74031e9d",
+      "inputSha256": "d9bb89e690086834adf75887eb9a2397584722b65dd23f963e5380870dfd6b37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5281ec0e4cc25416f6df096e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f565fbe28efd07f4905bf1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ec8e32864fbed4f5c06b29b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d00fe298bf5851552b42f3bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-943f1cbd170bc5f127d13acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c23e949837426c05164ea2cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdc4270a1d140555a55e824a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5698873d9f50bebd4485a653",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d9bb89e690086834adf75887eb9a2397584722b65dd23f963e5380870dfd6b37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 3 of the Book 1 Act decides whether Book 1 or the previous rules govern notices and time limits on a construction company's contracts depending on their date.",
+        "blind": true
+      },
+      "notes": "Verified arts. 3 and 5 and the Justel header: publication 1 July 2022, entry into force on the first day of the sixth month after, 1 January 2023. Art. 1.13 inserted by the 2026 Act (from 1 September 2027) is outside this record and correctly not claimed."
+    },
+    {
+      "propositionId": "lk-5f3b6ba2-2372-4310-9154-24081fcd08af",
+      "inputSha256": "85db67280e215486f6263157253159721f0cf4dd591c937bd3173c70dbb452ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Book 7's transitional rule is described 'according to docs/legal-sources.md, not re-read here', but art. 49 of the Act of 22 July 2026 is archived (p-9b050d20d4c883a5b70e6267) and reads the same way as art. 64 of the Book 5 Act; art. 45, 48-50 repeals old arts. 1787-1799, in force 1 September 2027 under art. 50.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. 49 (p-9b050d20d4c883a5b70e6267) and art. 45, 48-50 of civil-code-book-7-act-2026 directly instead of the documentation page."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10047ea8ce295fffb0bb78e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faea8e1a01a2dd976c9de575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-826d609eb57cb4aebcbe37b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "85db67280e215486f6263157253159721f0cf4dd591c937bd3173c70dbb452ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1.2 decides which version of a private-law statute governs a construction company's running contracts when a new statute has no transitional rule.",
+        "blind": true
+      },
+      "notes": "Text of art. 1.2 verified; four sentences kept as one rule on temporal application, which is acceptable."
+    },
+    {
+      "propositionId": "lk-b2ed16c4-e95e-45cf-b412-2b5b167e6055",
+      "inputSha256": "1ce6213691973e62dfa1afc35ae15dc478bde7e2a9262180b9548c1e5011ac77",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The archived Breyne Act (breyne-act-1971, art. 5 second paragraph, p-4fb711a528114bb9444149a7) derogates from these articles for contracts within its scope (construction or sale of houses and apartments to be built, art. 1, with art. 3 making the Civil Code apply subject to its derogations): the risk under arts. 1788 and 1789 cannot pass before provisional acceptance of the works, or for an apartment before provisional acceptance of the private parts. This is a construction-specific, mandatory derogation that changes when the risk passes and is not mentioned; the limitations only say contract terms, insurance and case law were not researched.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add an exception or limitation citing Breyne Act art. 5, second paragraph (p-4fb711a528114bb9444149a7): for contracts within the Breyne Act's scope, risk under arts. 1788-1789 does not pass before provisional acceptance; note that art. 41 of the Act of 22 July 2026 replaces the reference with arts. 7.4.24-7.4.25 from 1 September 2027. Do not decide Breyne scope for a given contract."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The repeal and transition are described from the source registry as 'not verified', but the 2026 Act is archived: art. 45, points 48-50 repeal old arts. 1787 to 1799; art. 50 first paragraph puts them in force on 1 September 2027 (not among the early articles 6, 8, 11, 14, 15); art. 49 keeps the previous rules for future effects of earlier acts and later acts on earlier obligations unless the parties agreed otherwise.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite arts. 45 (48-50), 49 and 50 of civil-code-book-7-act-2026 as verified and phrase the transition in the words of art. 49."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91c534f81de38ea1aa72b518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d872f15e2b2628863313ef09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e21e2127e22ed8341fd425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f208910214cc3ef32e286658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9530761b156a2f24d8f3c50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1e9271c25e573f8b45a5246",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1ce6213691973e62dfa1afc35ae15dc478bde7e2a9262180b9548c1e5011ac77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Old Civil Code arts. 1787-1790 govern risk of loss in works contracts of a Belgian construction company concluded before 1 September 2027.",
+        "blind": true
+      },
+      "notes": "Arts. 1787-1790 quotes match the archive and the material/labour-only distinction is correct; incomplete only for the Breyne derogation."
+    },
+    {
+      "propositionId": "lk-b2febcb4-a032-45aa-ba3f-f40f8833e73d",
+      "inputSha256": "80da8ca51f8b63e7521f1555f5dcc303d7339a51dd89b0cd38bbd974bdfba53e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29fe2eee1fb6f43e4ffc9925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da17d9d1102014260475c450",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc8f03bc4d8ba54df75d2dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ca75b688e654e333399f120",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "80da8ca51f8b63e7521f1555f5dcc303d7339a51dd89b0cd38bbd974bdfba53e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 64 of the Book 5 Act decides whether Book 5 or the old Civil Code governs a construction company's contracts and notices depending on when the underlying act or fact took place.",
+        "blind": true
+      },
+      "notes": "Verified arts. 64 and 65 and the header; art. 29 concerns art. 4.126 (central inheritance register), as stated. Dates computed correctly."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 28
+  }
+}

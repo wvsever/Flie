@@ -1,0 +1,979 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-32755d34291c3b48ff293e15",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-3275-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c6044fd28b0e668e020e26e9e3969b6067f3ee46",
+  "startedAt": "2026-12-15T22:44:19Z",
+  "completedAt": "2026-12-15T22:48:45Z",
+  "assigned": [
+    "lk-4cd47314-13d8-4643-877e-f1afcc2f9432",
+    "lk-7e78c83e-7bb7-4020-8d3a-16d53ab93002",
+    "lk-b6173ff4-186b-4592-96d9-35ee09030624",
+    "lk-e0c1cb6c-38c6-49f7-a7e4-17c634d7bfe9",
+    "lk-e18bbe8f-3139-486c-87ef-d8a9a42c1ff2",
+    "lk-e23a6171-b337-4873-a967-581abc9516aa",
+    "lk-e523e72d-89b1-4f26-9948-6dcd71ac8975",
+    "lk-ee62cb3a-f326-47d0-8b3c-314e4649cc38",
+    "lk-f3ff72f5-2668-4048-a284-052abd5399b3",
+    "lk-f7addf79-5743-4b09-b250-dbf2cb71dd60"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4cd47314-13d8-4643-877e-f1afcc2f9432",
+      "inputSha256": "1ed9b8b606c6275deeeb4b4b8aebaec0d3b85a897acc23ae6431b2036306e1fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.6.1.3.17 § 2 (p-e1961126c2102ffaadb4764c) states that the distance and ban rules of this section (5.6.1) do not apply to existing tanks (permitted on 1 January 1993 and similar). For tanks in the store this is a further carve-out of the annex 5.6.1 distances; the record cites only the art. 3.1.1 § 5 CLP exemption.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e28"],
+          "proposedCorrection": "Add an exception or limitation: under art. 5.6.1.3.17 § 2 the distance rules of section 5.6.1 do not apply to existing tanks as defined in § 1; whether this covers packaged stock is not settled.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The definition of 'brandbare vloeistoffen' (annex definitions, 1°) also covers liquid fuels not labelled with GHS02 with a flash point above 60 °C up to 250 °C, even if they carry another pictogram (e.g. GHS07/GHS08 diesel). The note says only 'not labelled with a hazard pictogram'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e20"],
+          "proposedCorrection": "Restate the definition with both limbs: liquids without any hazard pictogram, or liquid fuels without GHS02, each with a flash point above 60 °C up to 250 °C.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57b2da3e437b926776f51365",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffabfb94dc3c853aa7b52606",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de7c8eefa9398b2695673cf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39b7291fbc8868f889b8e172",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fed11238640e1d08f6acfd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17d982d9f9ffcef5b6650671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1328fb63b2f550b740cbe3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-510ca9060287ff28d3f6c841",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eb43c8135d96dc4eb594228",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette text of the decree behind annex 5.6.1 (precedence pictogram of point c), not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1ed9b8b606c6275deeeb4b4b8aebaec0d3b85a897acc23ae6431b2036306e1fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's depot store of fuel or other flammable liquids is within scope when classified under rubric 6.4; the table rows, art. 5.6.1.1.4 and the rubric were checked against the archive.",
+        "blind": true
+      },
+      "notes": "All distances, the GHS01 rule, the screen, permit deviation and § 6 exemptions match the archived annex and article; current in the Codex copies of 10 and 13 December 2026. Kept as one threshold table (justified non-split)."
+    },
+    {
+      "propositionId": "lk-7e78c83e-7bb7-4020-8d3a-16d53ab93002",
+      "inputSha256": "e1dbcfeb6e025f68c66f9326e7bb32332487b3dcfecbdf53eb5a06329dbad21c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 3.1.1 § 5, third paragraph (p-78a75d56aafbb7ca60a2131d) exempts existing storage (art. 3.2.3.1) from siting rules that became applicable or stricter only through the CLP adaptation, also on permit renewal. Sibling records on annex 5.6.1 and 5.17.1 tables mention it; this one does not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the art. 3.1.1 § 5 exemption for existing storage as a limitation or exception, stating that it applies only to rules made applicable or stricter by the CLP adaptation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40254d6378318b79cb429433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ec796e74e46ce39361fe3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59aa0bc3814fc6be0d9a62a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8650d85109c6ddb841583765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1c7d90d00c103fc8f7291b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10fad79515353d4647bd3442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed5043d2ae17b4de0d109a53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d69ebd45935f092cf6ad895",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89118c2d3f09955af212ff02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9117f6a10a717232d14646b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7bb7622496979dfc4c63119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-691f6a9b1154ac250f77b9fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e1dbcfeb6e025f68c66f9326e7bb32332487b3dcfecbdf53eb5a06329dbad21c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it operates a classified fixed gas tank (rubric 17.1.2.2, e.g. oxygen, nitrogen, argon or CO2) at a depot; table C and art. 5.17.3.3.3 were checked.",
+        "blind": true
+      },
+      "notes": "Table C values (all rows, capacity bands, largest-distance rule), screen and vacuum-insulated permit rule match. Art. 5.17.3.3.1 § 2 excludes stores existing on 1 May 1999, but art. 5.17.3.3.17 still applies art. 5.17.3.3.3 to them, so no carve-out is missing. Current in Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-b6173ff4-186b-4592-96d9-35ee09030624",
+      "inputSha256": "5f9f949409ed716d090c2f504c26134ed33074c4414c019e3cd0978f1ba6573c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.17.4.1.6 § 4 (p-648af40d7f95eb3afd58f2c3, in the bundle as context): unless the permit says otherwise, the separation distances do not apply to (1°) liquids and solids in laboratories, (2°) liquids and solids whose total capacity per store is below the class 3 lower limit of the matching rubric for the determining pictogram, and (3°) stores of rubric 17.4 (packaging of at most 30 l or 30 kg, 50 to 5,000 kg or l; class 3). The limitations cite §§ 1-3 only. Without § 4 the record applies the distances to exactly the small packaged depot stores typical of a construction company, which the article exempts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e21", "e22"],
+          "proposedCorrection": "Add art. 5.17.4.1.6 § 4 as an exception with its three cases and its 'unless the permit says otherwise' condition, cite p-648af40d7f95eb3afd58f2c3, and reflect it in the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9117f6a10a717232d14646b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7bb7622496979dfc4c63119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-691f6a9b1154ac250f77b9fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed5043d2ae17b4de0d109a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d69ebd45935f092cf6ad895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89118c2d3f09955af212ff02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f72d359089d3cf56e9ec0cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014c2f795b109e0e7507ffa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-197aefc9cb343bca65084472",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12f9ee81d16646acd937415a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648af40d7f95eb3afd58f2c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette text of the decree behind annex 5.17.1 (scheme of mutual distances, not reproduced in Codex)"
+      ],
+      "attestation": {
+        "propositionSha256": "5f9f949409ed716d090c2f504c26134ed33074c4414c019e3cd0978f1ba6573c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's depot store of paints, solvents or other labelled products is within section 5.17.4 when classified under rubric 17; art. 5.17.4.1.6 and table D were checked.",
+        "blind": true
+      },
+      "notes": "Table D values (property boundary, inert-gas and oxygen tanks, hydrogen batteries, GHS03/GHS02 5/10/15/20 m) match the archive. The record omits art. 5.17.4.1.6 § 4, which removes the distances for most small depot stores."
+    },
+    {
+      "propositionId": "lk-e0c1cb6c-38c6-49f7-a7e4-17c634d7bfe9",
+      "inputSha256": "db1366fb6f56a85909e889bab2a23ef4b7e08d679a557b2cbd35c2670b7610de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Four independently amendable rules (5 m storage ban, sewer ban with air-trap exception, 40 °C storage ban, signage duty) selected from § 3 and § 4; §§ 3, 1°-4° are left out. Same actor and chapter, so not blocking, but the selection is arbitrary.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Either split per rule or explain the non-split and state that § 3, 1°-4° (fire, smoking, chimneys, vehicles) are covered elsewhere or not proposed.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived Codex copies of 10 and 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10/-13) list art. 5.16.1.2 (01/10/2019 - ...) as current; the note that force was not verified can be updated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the Codex consolidation of 13 December 2026 shows the 1 October 2019 version as current.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-655f9e4187b12cf00e90ed9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb327aec715441cf601a052",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5a5b5dbfdcc3a8ba1672779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ef096daac5f15fe046efd78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree of 17 June 1997 on safety signs"],
+      "attestation": {
+        "propositionSha256": "db1366fb6f56a85909e889bab2a23ef4b7e08d679a557b2cbd35c2670b7610de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to rubric 16 gas installations; the record correctly notes that a contractor's cylinder depot is rubric 17.1.2.1 and that temporary site air compressors are not classified under 16.3 (verified in the archived classification list).",
+        "blind": true
+      },
+      "notes": "Text of art. 5.16.1.2 § 3, 5°-6°, last paragraph and § 4 matches; the 5 m and sewer rules are correctly tied to the places of § 1."
+    },
+    {
+      "propositionId": "lk-e18bbe8f-3139-486c-87ef-d8a9a42c1ff2",
+      "inputSha256": "b823529f7cc06464795971ad11a939ad5341b653583e96a45b75672575821962",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.6.1.2.11 § 2 (p-27cbe38b26c94a6b48b436d4) and art. 5.17.4.2.11 § 3 (p-477abe92d5c5e8c01d510586), in the same subsections, state that the distance and ban rules and the rules on how tanks, pipes and filling point are built and installed do not apply to existing tanks (permitted on 1 January 1993, in use on 1 September 1991 without classification, or notified before 1 July 1993). The pit construction and placement rules of this record are such installation rules. The exceptions array is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add the existing-tank exception of arts. 5.6.1.2.11 §§ 1-2 and 5.17.4.2.11 § 3 (with the definitions of existing tank) and limit the title to new tanks.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Combines two articles of two regimes (rubric 6.4 flammable liquids and rubric 17 dangerous liquids) and several independent requirements (pit build, use, 50 cm space, group 1 filling, prefab restriction). The parallel wording keeps it readable, but the two regimes are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Consider splitting per article, or explain the non-split and keep the regime-specific differences (filling only under 5.17; prefab for group 2) explicit.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Annex 5.17.6 is archived in the same source (BIJLAGE 5.17.6) and allows the pit to be built either per the annex or per another equivalent code of good practice accepted by an environmental expert or competent expert. The record says the annex was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Read annex 5.17.6 and add that an equivalent code of good practice accepted by an expert is allowed.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db3c3675f6f960b55a3167a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11da2751c659d1575dd4e89d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8687630e38d85738c443e568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4875976d2ba53a0357235c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8841802ee237c48a06bbc856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b02e6b8ff43423a5e982793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4574510b363dd9071d29964f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04422146e65b6097f298c58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dcc8da2eb557b61ef05032b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4111dd0b48a358102b8586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a636efc2cbda2bce2197cbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce30c8210fef96fa74e0b67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f8fa1db5cb2a9814d9ebf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd7dc2ffd53049c7630b34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ed75e5ee943caa77491675e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b68ed1ec3ef91166413cf7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1b1b35c1aab2303c9696856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3784556879cdd56a2093b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c832ac7891231cca154d487",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89317f59c41315858f20f74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-714f2221e0e89fdcf5244271",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b823529f7cc06464795971ad11a939ad5341b653583e96a45b75672575821962",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may operate an underground fuel tank in a pit at its depot; arts. 5.6.1.2.5 and 5.17.4.2.5 (versions from 1 January 2025) were checked with the section's existing-tank articles.",
+        "blind": true
+      },
+      "notes": "Quotes and quantities match both articles; the group 1 filling duty is correctly limited to art. 5.17.4.2.5. Missing the existing-tank carve-out and compound across two regimes."
+    },
+    {
+      "propositionId": "lk-e23a6171-b337-4873-a967-581abc9516aa",
+      "inputSha256": "24ccf3a132f60df8502eb5e65589a444d69b23d4c39dca2d43b1dc6c2dd34e00",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14c9c3d4410aef86bcd512f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b77a9fdd0140c86e0356bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f52da6041e706d53e26c3325",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98f4cfe41fe103718b5d4037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e34df77c3fc8ae915b09fe24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a4f36a89da3dc27650bd2b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-385c504f999146238ee2d67e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7adc1665736900ca4fccb48a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccb0f66b92576cd18996488d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-331b2274535fbb4520fc2a3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42346bc451cc6d84066dafe1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "24ccf3a132f60df8502eb5e65589a444d69b23d4c39dca2d43b1dc6c2dd34e00",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company operating a fixed gas tank or rubric 16 gas installation at its depot; both near-identical articles were checked.",
+        "blind": true
+      },
+      "notes": "Arts. 5.17.3.1.4 and 5.16.1.4 §§ 1-3 are quoted accurately; the 3 m/1 m rule is correctly conditional on an opening within 5 m; expert alternative correctly stated. Two parallel articles with the same wording: justified non-split."
+    },
+    {
+      "propositionId": "lk-e523e72d-89b1-4f26-9948-6dcd71ac8975",
+      "inputSha256": "1c12204c3a549d6b871a6d2eec0eb3866518e28391b675845695676fd04105c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions array is empty although art. 5.17.3.2.4 § 2 (p-85fb285e0fb4d786b5312277, safety screen) and art. 3.1.1 § 5 (p-78a75d56aafbb7ca60a2131d, CLP siting exemption for existing storage) qualify the distances; the screen is only mentioned in limitations. The rubric note also excludes containers connected to fixed appliances when below 300 l, which is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e17"],
+          "proposedCorrection": "Add the safety-screen reduction and the art. 3.1.1 § 5 exemption to exceptions, and complete the rubric counting note.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-691f6a9b1154ac250f77b9fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3e01938b5fe3a1c359a0a06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10fad79515353d4647bd3442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed5043d2ae17b4de0d109a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9c10cae8657cc8bda992cb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2631623fb3c5a7b09c7133a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85fb285e0fb4d786b5312277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c12204c3a549d6b871a6d2eec0eb3866518e28391b675845695676fd04105c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's cylinder depot of 300 l water capacity or more falls under rubric 17.1.2.1 and subsection 5.17.3.2; table B, the group definitions and the rubric were checked.",
+        "blind": true
+      },
+      "notes": "Table B values, footnotes * and ** and capacity classes are read correctly; group 2 to group 1 uses 5/0 as stated. Current in Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-ee62cb3a-f326-47d0-8b3c-314e4649cc38",
+      "inputSha256": "9f087d36d82bc1ab5eb4601b37aa9480b0a87c6e823bd057ff5bbef4a12a18c5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.17.4.3.19 § 3 (p-7e83b987aeafc0ebd7c0dbaf, version from 6 December 2026, same subsection) states that the distance and ban rules and the construction and installation rules of the section do not apply to existing tanks as defined in §§ 1-2 (group 1 and 2: permitted on 1 January 1993, in use on 1 September 1991 or notified before 1 July 1993; group 3: permitted when VLAREM II entered into force). The 0.5 m and half-height distances are such distance rules. The record does not mention this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add the existing-tank exception of art. 5.17.4.3.19 §§ 1-3 and limit the title to tanks that are not existing tanks.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The text is impersonal and VLAREM II conditions bind the operator; nothing supports making 'the installer who places the tanks' an addressee.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Name only the operator; mention the installer only as a practical note.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The Codex copies of 10 and 13 December 2026 show art. 5.17.4.3.8 (23/02/2017 - ...) as current; the note that force was not verified is outdated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Update the force note.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e858d5b219a3617c4b51628",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee8dada5cebd4daac655f77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149f67a94539ff1cf9090106",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9f087d36d82bc1ab5eb4601b37aa9480b0a87c6e823bd057ff5bbef4a12a18c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's depot with above-ground tanks of dangerous liquids (e.g. GHS02-labelled fuel) in a bund falls under subsection 5.17.4.3; the article and the subsection's existing-tank article were checked.",
+        "blind": true
+      },
+      "notes": "Wording of art. 5.17.4.3.8 and its two exceptions is correct; the existing-tank carve-out in the same subsection is missing and the actor is widened."
+    },
+    {
+      "propositionId": "lk-f3ff72f5-2668-4048-a284-052abd5399b3",
+      "inputSha256": "471114d0c1d35364e007e9aa8d41b639737cb90ffaaef88f59eeba32de958618",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Rubric 16.9 c) is archived (flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03): 'niet voor publiek toegankelijke aardgasaflevereenheden (homecompressors)' with a total capacity up to 20 Nm3/h suction flow, class 3. The note says it was not checked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the scope of rubric 16.9 c) from the archived classification list; installations under 16.9 d) and e) are outside this section.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "For filling in an enclosed space, art. 5.16.7.5 § 3 additionally requires adequate ventilation and suitable gas detection that cuts power, stops filling and sets off an alarm. The title reads as if the 60 m3 and blow-off conditions were the whole indoor regime.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Mention that § 3 adds ventilation and gas detection for enclosed spaces, or say the indoor conditions listed are not exhaustive.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The bans are impersonal operating conditions of a classified installation that bind the operator; 'users filling a vehicle' are not addressed by the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Name the operator as the addressee; mention users only as the people whose conduct the operator must control.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec718c9d382f09908aa7bc09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04e964ed44b76d1633b1ccc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929c3aa338d66ace8bd0ab40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b52c1d0eb755e94ca0fe4eaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09b7e88886e8d64f940ab4ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a3662d9f978c762686ce1a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccdfc538ffe9b817b48a7360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77eefe77696e3415a391746d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-289fc3f6525ee0effccade64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5871cf41dfad3b6c1bf5680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-205a410c77135ea5d386b92a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cc4bdfb46b7c2354d38a9d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "471114d0c1d35364e007e9aa8d41b639737cb90ffaaef88f59eeba32de958618",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to a not publicly accessible natural-gas home compressor of rubric 16.9 c) (up to 20 Nm3/h, class 3), which a company could run at a depot for CNG vans; the rubric was checked in the archived classification list.",
+        "blind": true
+      },
+      "notes": "Wording of arts. 5.16.7.5 § 2 and 5.16.7.6 §§ 1-4 is correct; all three articles are current in the Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-f7addf79-5743-4b09-b250-dbf2cb71dd60",
+      "inputSha256": "b0d1a24b654986df8599e89381f49dd9fc7adb11acad97c589db8bc44de0f6c4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "For underground tanks the existing-tank carve-out is art. 5.17.4.2.11 § 3 (p-477abe92d5c5e8c01d510586, version from 1 January 2025, same subsection 5.17.4.2): distance and ban rules and construction and installation rules do not apply to existing tanks as defined in § 1. The record cites art. 5.17.4.3.19 § 3 (subsection for above-ground tanks) only in its limitations and leaves the exceptions and title unconditional, so the 3 m/2 m/0.75 m/0.5 m distances and the group 1 ban under buildings read as applying to every tank.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e5"],
+          "proposedCorrection": "Add the exception of art. 5.17.4.2.11 §§ 1 and 3 (definition of existing tanks and non-application of distance, ban and installation rules) to exceptions and the title, and correct the citation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'In practice the contractor that places such a tank' is not an addressee of the text; the conditions bind the operator.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the operator as actor and move the contractor remark to limitations.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fee2f6996f72f27854259829",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16ca438af7bda20adcfe51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-188b0e9bbc75f28e172a96a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-081121418aa46f00af66e30a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0676973571faf7f030b0db12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f1d3b51e3592d302c7c675f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4acc2d03097c79794222a8fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f4f13bac2b517e2a2012906",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092cbc74343af72c257c494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57bd58de6c89a0dc0bd54b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cbae62d7d4799dc5c4d23f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2feab78aec65e01d76dafc70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b0d1a24b654986df8599e89381f49dd9fc7adb11acad97c589db8bc44de0f6c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may operate or install underground fuel tanks; arts. 5.17.4.2.1 and 5.17.4.2.3 and the subsection's existing-tank article were checked.",
+        "blind": true
+      },
+      "notes": "Quotes, distances, group 1/2 distinctions and vent exception are correct. The existing-tank carve-out is cited from the wrong subsection and kept out of the exceptions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.8,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 46
+  }
+}

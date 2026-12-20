@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-9b1b1971-4719-4f67-be53-4a6bc81729b9",
+  "kind": "deadline",
+  "title": "Energiebesluit art. 3.1.53, first paragraph, first sentence: past rollout milestone - the distribution network operator had to install at least 80% of the total number of digital meters to be installed by 31 December 2024",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-465c017f19807e1d792be997",
+      "versionId": "1403952",
+      "versionStart": "2020-08-29",
+      "versionEnd": "",
+      "quote": "De distributienetbeheerder plaatst minstens 80% van het totale aantal te plaatsen digitale meters tegen 31 december 2024."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-96ce467628c187ad2341cc3e",
+      "versionId": "1545948",
+      "versionStart": "2026-07-20",
+      "versionEnd": "",
+      "quote": "§ 1. De distributienetbeheerder plaatst vanaf 1 juli 2019 een digitale meter in geval van een actieve kleinverbruiksmeting voor elektriciteit, zodat uiterlijk op 1 juli 2029 alle actieve kleinverbruiksmeetinrichtingen over een digitale meter beschikken."
+    }
+  ],
+  "actor": {
+    "text": "The distribution network operator (distributienetbeheerder). Network users, building owners and contractors are not addressed by this sentence.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Install at least 80% of the total number of digital meters to be installed.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Milestone date 31 December 2024; this date has passed, so the sentence states a past milestone, not a current or future deadline.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Context, not part of this milestone: under art. 3.1.52, § 1 the rollout of digital meters for active small-consumption electricity metering continues, so that all of them have a digital meter by 1 July 2029 at the latest.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "At least 80% of the total number of digital meters to be installed.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Energiebesluit (Flemish government decree of 19 November 2010) art. 3.1.53, archived Codex version 1403952 (from 29 August 2020, no end or future version in the archive); the digital-meter rollout itself is governed by art. 3.1.52 (archived version 1545948, from 20 July 2026).",
+    "The article states no consequence or sanction for missing the milestone; whether it was met is not established by the archived texts.",
+    "LR5 improvement 2026-12-16: split from lk-465c017f-1980-4e1d-a92b-e997d4e5f6a7 after two blind reviews (package lp-9de90fb9f22b37816cf4abcd) found that the original joined this past milestone with the continuing duty to publish rollout plans (now lk-b2150ef6-095a-490c-b026-99323e94eda0) and labelled both historical. The 'historical milestone' label applies to this record only.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-465c017f-1980-4e1d-a92b-e997d4e5f6a7",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the 80% installation milestone of 31 December 2024 (art. 3.1.53, first paragraph, first sentence)."
+    }
+  ],
+  "lifecycle": {
+    "state": "ACTIVE",
+    "reason": "Atomic successor created in LR5 improvement 2026-12-16"
+  }
+}

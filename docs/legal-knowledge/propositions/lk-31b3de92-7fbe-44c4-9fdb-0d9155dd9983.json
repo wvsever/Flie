@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983",
+  "kind": "obligation",
+  "title": "Periodic health assessments and complementary medical acts follow the frequency of annex I.4-5, set by the nature, degree and duration of exposure; a worker exposed to several risks with different frequencies follows the highest frequency (Code art. I.4-32, § 1)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0cdaf297960b780ba2c8398b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De frequentie van de periodieke gezondheidsbeoordeling en van de aanvullende medische handelingen is vastgelegd in bijlage I.4-5 in functie van de aard, de mate en de duur van de blootstelling aan het risico."
+    },
+    {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0cdaf297960b780ba2c8398b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een werknemer is blootgesteld aan meerdere risico's waarvoor een verschillende frequentie van periodieke gezondheidsbeoordeling geldt, wordt de hoogste frequentie gevolgd."
+    },
+    {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-1c91bbd6631bd448a4cfb83a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onverminderd de specifieke of aanvullende verplichtingen die in andere bepalingen van deze codex worden opgelegd, is deze titel van algemene toepassing."
+    },
+    {
+      "id": "e4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0cdaf297960b780ba2c8398b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<KB 2019-05-14/07, art. 9, 008; Inwerkingtreding : 21-06-2019>"
+    }
+  ],
+  "actor": {
+    "text": "The employer whose workers are under periodic health surveillance (inference: § 1 states the frequency rule without naming an actor; the assessments are carried out by the occupational physician).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Have periodic health assessments and complementary medical acts carried out at the frequency of annex I.4-5 according to the nature, degree and duration of exposure; where a worker is exposed to several risks with different frequencies, follow the highest frequency (shortest interval).",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Scope: book I, title 4 (health surveillance) applies generally, without prejudice to specific or additional obligations in other provisions of the Code (art. I.4-1, § 1).",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Article replaced by the royal decree of 14 May 2019, in force 21 June 2019.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 16 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters.",
+    "Annex I.4-5 (the frequency table) is archived and stated in lk-c5c9cb77-6b37-473d-b6a5-efad3d3aefb1; Flie must not guess frequencies. A configurable per-worker due date set by the company from the physician's schedule is the safe design.",
+    "The occupational physician (§§ 2 and 3) and the medical social inspector (§ 4) may set a higher frequency; that derogation is a separate successor record. Specific titles of the Code may set their own rules (art. I.4-1, § 1), for example art. X.6-6 for domestic staff, 'without prejudice to art. I.4-32, § 1'.",
+    "LR5 improvement 2026-12-16: split from lk-000ce0a7-da59-44f1-bef6-44afa214abb7, which two blind Opus reviews (run-lr5-opus-w13-874f-a and -b, 16 December 2026) found joined four rules of arts. I.4-32 and I.4-33 with different actors and triggers; this record states art. I.4-32, § 1 only from the archived text.",
+    "Research proposition only, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-000ce0a7-da59-44f1-bef6-44afa214abb7",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Atomic successor: art. I.4-32, § 1 (annex I.4-5 frequency, highest frequency for several risks)."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-c5c9cb77-6b37-473d-b6a5-efad3d3aefb1",
+      "evidenceIds": ["e1"],
+      "note": "The frequencies themselves are set in annex I.4-5, which the target states."
+    }
+  ],
+  "review": null
+}

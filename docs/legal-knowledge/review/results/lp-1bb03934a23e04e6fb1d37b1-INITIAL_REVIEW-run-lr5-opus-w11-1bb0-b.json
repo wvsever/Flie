@@ -1,0 +1,516 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1bb03934a23e04e6fb1d37b1",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-1bb0-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f538009c4e301947002cd5370e73286a9f33bfd7",
+  "startedAt": "2026-12-16T06:02:32Z",
+  "completedAt": "2026-12-16T06:06:20Z",
+  "assigned": [
+    "lk-107e8672-5649-445c-bbf9-30a9d115cf9a",
+    "lk-2c3c9576-cd77-4bcc-bc6e-9760bba2aa29",
+    "lk-35ab5f0f-d627-4ead-814e-44243d328da2",
+    "lk-389c1a2a-f445-48ea-a916-1dbb5573abab",
+    "lk-3bb1916e-f6cb-46c7-9ea9-18ad0374bda3",
+    "lk-70808b07-b008-41cc-92df-8de9303dfe02",
+    "lk-7e119de4-6724-4461-b5b0-c13e317367c0",
+    "lk-b2d63abd-529a-45d6-b7fe-6457fe605ca7",
+    "lk-dd3dc444-744b-493e-bb82-4221acdd1193",
+    "lk-e1d28ea6-6901-4394-be84-b8454e5e3e75"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-107e8672-5649-445c-bbf9-30a9d115cf9a",
+      "inputSha256": "73dd711f087fd0657dea6e1e2e7f0d0951b72d9f47f19ddaf661fcda5b9966e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5be9be1bc982d0615d1d9626",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46474f927ee10df92f9b9ae7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d87a78c3d14a5479465333df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the Act of 31 May 2017 (only Justel consolidation archived)",
+        "implementing royal decrees of the Act of 31 May 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "73dd711f087fd0657dea6e1e2e7f0d0951b72d9f47f19ddaf661fcda5b9966e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 31 May 2017 applies to contractors doing immovable work on dwellings in Belgium for which an architect is compulsory (art. 2, 5, 21), which covers Belgian construction companies building or renovating such dwellings; scope per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Art. 8 read in full; annual/project policy, global site insurance, policyholder always insured unless agreed otherwise and exemption from individual insurance all entailed. Art. 9 (public officials) and art. 13 (surety) are separate derogations from art. 5, not from art. 8. Scope limitation present."
+    },
+    {
+      "propositionId": "lk-2c3c9576-cd77-4bcc-bc6e-9760bba2aa29",
+      "inputSha256": "1329f343f1a59a1e12e34254e5abbb9ba48ac60aa2e33f6316ab3d0d0ad5d141",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c3a5d10aed5edf6ffc7b318a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f01ab8d53b836685936fa7c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the Act of 31 May 2017 (only Justel consolidation archived)",
+        "implementing royal decrees of the Act of 31 May 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "1329f343f1a59a1e12e34254e5abbb9ba48ac60aa2e33f6316ab3d0d0ad5d141",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 31 May 2017 applies to contractors doing immovable work on dwellings in Belgium for which an architect is compulsory (art. 2, 5, 21), which covers Belgian construction companies building or renovating such dwellings; scope per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Art. 12 § 1/1 inserted by W 2019-05-09/16 art. 26 with effect 1 July 2018; actor, content and scope limitation correct. Undefined \"contractual documents\" correctly left open."
+    },
+    {
+      "propositionId": "lk-35ab5f0f-d627-4ead-814e-44243d328da2",
+      "inputSha256": "0eb98aa5c44cabb4105eb1383e9b420aa8bf3ce970c62173a75189a4607ee3fa",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "From 1 September 2026 Book I of the Criminal Code (Act of 29 February 2024, archived, in force 1 September 2026) art. 78 § 1, first paragraph, 9°, reads a special-law main penalty whose maximum is a fine of more than EUR 25 as a level-1 penalty, and its second paragraph sets the minimum and maximum fine at the amount in the special law multiplied by 8, the 1952 surcharges (opdeciemen) applying only to facts before the Code entered into force. The record states art. 14 § 5 (EUR 26 to 10,000) only \"before surcharges\" and the settlement cap \"plus surcharges\", without this reading, so the fine range and the settlement cap are stated under a superseded framework for current facts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add the Criminal Code Book I art. 78 reading (level 1; EUR 26 x 8 to EUR 10,000 x 8 for facts from 1 September 2026; surcharges for earlier facts), cite the archived criminal-code-book-1-introduction-act-2024-02-29 passage, and state that how art. 14 § 4 (cap \"verhoogd met de opdeciemen\") is read after 1 September 2026 is not established unless a source is found.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles distinct actors and independently amendable rules: the officials' supervisory power (§ 1), the content of a warning (§ 2), the evidential value of the official report and its 15-day dispatch (§ 3), the settlement procedure (§ 4, actor: officials) and the criminal fine for contractor breaches (§ 5, actor: contractor).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7"],
+          "proposedCorrection": "Split into (a) the criminal fine for breaches by contractors and other construction service providers (art. 14 § 5 read with Criminal Code art. 78) and (b) the officials' warning, official report and settlement procedure (art. 14 §§ 1-4), with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 14 § 4 last paragraph: payment does not end the prosecution if a complaint was already filed with the public prosecutor, an investigating judge was seized or the matter was brought before a court; the amounts are then refunded. Not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add this exception to the settlement claim (in the procedure record after the split)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d8af8f09169ad230105d279",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8ac7bb0d4007ea55ffbb9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec12457c0b437825b9de36fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the Act of 31 May 2017 (only Justel consolidation archived)",
+        "implementing royal decrees of the Act of 31 May 2017",
+        "royal decree on settlement tariffs (2024) for the Act of 31 May 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "0eb98aa5c44cabb4105eb1383e9b420aa8bf3ce970c62173a75189a4607ee3fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 31 May 2017 applies to contractors doing immovable work on dwellings in Belgium for which an architect is compulsory (art. 2, 5, 21), which covers Belgian construction companies building or renovating such dwellings; scope per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 14. Blocking: Criminal Code Book I art. 78 conversion from 1 September 2026 missing; compound record."
+    },
+    {
+      "propositionId": "lk-389c1a2a-f445-48ea-a916-1dbb5573abab",
+      "inputSha256": "552757034412e8843cf23146b10810428b17da72e740fefb2a2d770859a78965",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9f8ac7bb0d4007ea55ffbb9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-593009bab0c1c43226dce234",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the Act of 31 May 2017 (only Justel consolidation archived)",
+        "implementing royal decrees of the Act of 31 May 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "552757034412e8843cf23146b10810428b17da72e740fefb2a2d770859a78965",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 31 May 2017 applies to contractors doing immovable work on dwellings in Belgium for which an architect is compulsory (art. 2, 5, 21), which covers Belgian construction companies building or renovating such dwellings; scope per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Art. 13 correctly stated; the missing implementing decree is kept explicit as unknown, so usability of the surety route is not asserted."
+    },
+    {
+      "propositionId": "lk-3bb1916e-f6cb-46c7-9ea9-18ad0374bda3",
+      "inputSha256": "55796ac3223f81c0f5919e0ef78fbe6766fc82dc3c1c80cb2ed6413e6812156e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "An amendment record (Book 7 Act arts. 38-39, entry into force 1 September 2027 per art. 50 and the archived header) also carries the unamended cover scope and exclusion list of art. 3 (aesthetic damage, known or visible damage at provisional acceptance, damage below EUR 2,500 ABEX-indexed). The exclusions and the EUR 2,500 threshold are independently amendable and not touched by the amendment, so the record combines the cover-definition rule with the change of its liability basis and period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Keep this record as the amendment of arts. 3 and 7 (old and new wording, 1 September 2027, art. 49 applicability unknown) and move the cover limits and exclusions, including the EUR 2,500 ABEX threshold, into a separate cover-scope record (or link an existing one) with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed06e887faccc786deb35a7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46474f927ee10df92f9b9ae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a312a9d3346a8a92a60875d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca60cab7189bb50d0496d2fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dacbaa59b1ff199b163302fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the Act of 31 May 2017 (only Justel consolidation archived)",
+        "implementing royal decrees of the Act of 31 May 2017",
+        "insurance Act of 4 April 2014 exclusions"
+      ],
+      "attestation": {
+        "propositionSha256": "55796ac3223f81c0f5919e0ef78fbe6766fc82dc3c1c80cb2ed6413e6812156e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 31 May 2017 applies to contractors doing immovable work on dwellings in Belgium for which an architect is compulsory (art. 2, 5, 21), which covers Belgian construction companies building or renovating such dwellings; scope per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Wording of arts. 38, 39 and 50 and of arts. 3 and 7 verified; archived Book 7 Act header confirms publication 23 September 2026 and entry into force 1 September 2027. Art. 49 transition correctly left unresolved. Blocking only on atomicity."
+    },
+    {
+      "propositionId": "lk-70808b07-b008-41cc-92df-8de9303dfe02",
+      "inputSha256": "a016d96cfe4d7967d882fa7ce95db49b7bc6c3566f05e8ea21cc33c29fb8ff56",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 21, fourth paragraph (W 2019-05-09/16 art. 30, effective 1 July 2018), derogates from the third paragraph for contracts under art. 1 of the Breyne Act of 9 July 1971: during one year from entry into force the Act applies only to works whose planning permission application was made after entry into force. A Breyne project whose permit was applied for before 1 July 2018 and issued between 1 July 2018 and 30 June 2019 is therefore outside the Act, contrary to the general application rule the record states. The exceptions array is empty and the limitation only names the rule without its effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the art. 21, fourth paragraph, derogation as an exception quoting its text (Breyne contracts, one year from 1 July 2018, permit application after entry into force) and a negative scenario.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Entry into force (art. 22) and the application rule for contracts and works (art. 21) are separate rules; acceptable as one commencement record but could be split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Optionally split art. 22 entry into force from art. 21 application scope."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cfb8434f6b28a7693cba052f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1483bd9845a33ecda1a8f72f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f11a10424ff3fdb970c429d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the Act of 31 May 2017 (only Justel consolidation archived)",
+        "implementing royal decrees of the Act of 31 May 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "a016d96cfe4d7967d882fa7ce95db49b7bc6c3566f05e8ea21cc33c29fb8ff56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 31 May 2017 applies to contractors doing immovable work on dwellings in Belgium for which an architect is compulsory (art. 2, 5, 21), which covers Belgian construction companies building or renovating such dwellings; scope per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Dates correct; Breyne one-year derogation in art. 21 must be encoded as an exception."
+    },
+    {
+      "propositionId": "lk-7e119de4-6724-4461-b5b0-c13e317367c0",
+      "inputSha256": "31d6130b46d983c175cfd65896a1173a482699b3186b5539658078636e6da4bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The insurer's certification (§ 4) has a different actor; acceptable as a description of the document but could be moved to limitations or a separate insurer record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Optionally state the insurer clause as context rather than a condition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3a5d10aed5edf6ffc7b318a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ae061e0838f27ad45322ee4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39c70c9b6991eb3d2e283cd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the Act of 31 May 2017 (only Justel consolidation archived)",
+        "implementing royal decrees of the Act of 31 May 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "31d6130b46d983c175cfd65896a1173a482699b3186b5539658078636e6da4bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 31 May 2017 applies to contractors doing immovable work on dwellings in Belgium for which an architect is compulsory (art. 2, 5, 21), which covers Belgian construction companies building or renovating such dwellings; scope per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Art. 12 §§ 1-4 correctly stated for contractors and other providers (architects fall under art. 11); notary and court-sale clauses correctly excluded."
+    },
+    {
+      "propositionId": "lk-b2d63abd-529a-45d6-b7fe-6457fe605ca7",
+      "inputSha256": "c862a47bf5862770d3604c96526f2b4bbf0f909a0d963045ef6d527da497105e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 10 entered into force on 1 December 2017, but the sentences on risk-reducing conditions and reasoned refusal were inserted by W 2018-07-30/47 art. 97 with effect from 15 September 2018, and the Bureau exists only once set up by the King (art. 10 § 1: \"kan de Koning ... oprichten\").",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Note the 15 September 2018 insertion and that the Bureau depends on its royal decree."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59a3a09c342fa6efc29dc8be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfb8434f6b28a7693cba052f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d87a78c3d14a5479465333df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the Act of 31 May 2017 (only Justel consolidation archived)",
+        "implementing royal decrees of the Act of 31 May 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "c862a47bf5862770d3604c96526f2b4bbf0f909a0d963045ef6d527da497105e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 31 May 2017 applies to contractors doing immovable work on dwellings in Belgium for which an architect is compulsory (art. 2, 5, 21), which covers Belgian construction companies building or renovating such dwellings; scope per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Three-refusal condition and Bureau powers correctly stated."
+    },
+    {
+      "propositionId": "lk-dd3dc444-744b-493e-bb82-4221acdd1193",
+      "inputSha256": "3993f067ff3b29f6845676a639ba0d78b59e1ce8c151e65308181eda1c9b2f3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Not stated: in the open procedure the average may be based on the provisionally selected tenderers (art. 75), the authority may disregard manifestly irregular tenders in the calculation, and a quarter not divisible is rounded up.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add these calculation details from art. 36 § 4 second to fourth paragraphs."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-192d808ca745b0c4706b5b08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-552e2b0f3068709d0ce9e77e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-195f67827401392c3462faf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5df7cfde36ec3a8cf85bbea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcf5b45a82d29e2e529e5cdc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3993f067ff3b29f6845676a639ba0d78b59e1ce8c151e65308181eda1c9b2f3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The classic-sector award rules bind contracting authorities and shape the tenders Belgian construction companies submit for public works contracts.",
+        "blind": true
+      },
+      "notes": "Operative art. 36 § 4 in the consolidated archive has no amendment markers; the 30 % point is clearly attributed to the Report to the King, not stated as law. § 6 exclusions concern negotiated procedures only."
+    },
+    {
+      "propositionId": "lk-e1d28ea6-6901-4394-be84-b8454e5e3e75",
+      "inputSha256": "7a27bed923ebef9627c438523646228c76393c17f151668fb234fcf5d3130bf6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b568078a589d4cbd37dfe5b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-120d471b3cebf79da3a0886b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b158e8fb7463e41042c84300",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e581edf3f8876e7779c81d5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["ministerial decree of 5 January 2026 (only the consolidated marker read)"],
+      "attestation": {
+        "propositionSha256": "7a27bed923ebef9627c438523646228c76393c17f151668fb234fcf5d3130bf6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The classic-sector award rules bind contracting authorities and shape the tenders Belgian construction companies submit for public works contracts.",
+        "blind": true
+      },
+      "notes": "Art. 90 unamended in the consolidated archive and matches the 2017 Gazette NL/FR text (lot rule: contract below the art. 11 thresholds); EUR 140,000/216,000 from 1 January 2026 match art. 11."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.0,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

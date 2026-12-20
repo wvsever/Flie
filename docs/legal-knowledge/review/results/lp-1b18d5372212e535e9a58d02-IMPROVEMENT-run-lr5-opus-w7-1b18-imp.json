@@ -1,0 +1,648 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1b18d5372212e535e9a58d02",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-1b18-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "151239dbde0407530c2dabef522cfae1e62b193b",
+  "startedAt": "2026-12-16T00:22:30Z",
+  "completedAt": "2026-12-16T00:34:01Z",
+  "assigned": [
+    "lk-3fa1fffa-bbc8-4f23-bdfd-3fe24d568ee9",
+    "lk-58f9df75-0b93-4df5-be4c-ea6862e62aa2",
+    "lk-8ea71f17-660b-49a7-a2eb-613aed6a00b9",
+    "lk-a28c7b32-8402-48b8-84e7-77998113d30d",
+    "lk-a7b88b57-87c7-49d5-b499-29df14425f3e",
+    "lk-d6208447-05da-497f-95d0-631e827147ba"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3fa1fffa-bbc8-4f23-bdfd-3fe24d568ee9",
+      "inputSha256": "09732dfd5d14dabb18d7b31e5a6a26cf9fa854458ade843acf699ee53d9a1e1d",
+      "outputSha256": "b3899c64aa752cc9698cc11a8707dee569613852d8f5bcb4ab32cf0e5fea43b0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-a f1] The record joins three independently amendable rules of art. XII.25: § 7 (qualified electronic registered delivery deemed to satisfy a registered-mail requirement), § 8 (qualified electronic timestamp deemed to satisfy a dating requirement) and § 10 (a prohibition addressed to timestamp service providers, sanctioned separately under art. XV.123). § 10 is not an exception to §§ 7-8: it has a different actor (the timestamp provider, not the undertaking subject to the requirement) and a different consequence, so presenting it as an exception misstates the actor and the Boolean structure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Split into (a) § 7 registered-mail equivalence, (b) § 8 dating equivalence, each with the 'subject to special statutory or regulatory requirements' reservation and its own undetermined-commencement second sentence, and (c) a separate prohibition record for § 10 addressed to providers of qualified or non-qualified timestamp services, subject to Civil Code art. 8.22. Keep successor edges from this composite.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed in art. XII.25 §§ 7, 8 and 10 (p-b49010060ccb2e281a2222a5): § 10 is a separate prohibition with another actor and a sanction in art. XV.123, not an exception. Split into lk-915b9a29-fc5d-496f-be8b-41e91ecd64cb (§ 7), lk-1e44cc45-ae81-443a-a63f-a6736219e0ed (§ 8) and lk-021ef13b-97e9-41c3-a37f-50087e3afef3 (§ 10, kind prohibition, with the Civil Code art. 8.22 reservation quoted from archived Book 8 and the level 5 sanction). Each successor states its reservation, the undetermined commencement of the added second paragraph (§§ 7 and 8) or the 2019 substitution of the Civil Code reference (§ 10), the art. XII.24 § 2 scope and the § 3 exclusion.",
+          "resolutionEvidence": [
+            "p-b49010060ccb2e281a2222a5",
+            "p-7b215c1df0cb87ab329aef2c",
+            "p-0561c3960c00b906561fe6a3",
+            "p-a6bb4307c7c4ecf0a7782f2d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-a f2] eIDAS arts. 41(2) and 43(2) (archived consolidation) give qualified timestamps and qualified registered delivery their own EU presumptions; linking them would show how the Belgian deeming rules sit next to the directly applicable Regulation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation or graph link to eIDAS arts. 41 and 43 in the successor records.",
+          "resolutionNote": "eIDAS arts. 41(2) and 43(2) read in the archived 2024 consolidation; the § 8 and § 7 successors now name them and the existing records lk-6b8103fc and lk-a2753752 in a limitation, and quote the art. XII.24 § 3 carve-back that keeps arts. 41(1) and 43(1) applicable to excluded public components. No typed edge was added because art. XII.25 does not cite those articles.",
+          "resolutionEvidence": [
+            "p-5065069b89c2f1874ee58e26",
+            "p-2513523c2099dd890e788723",
+            "p-a6bb4307c7c4ecf0a7782f2d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-b f1] The record combines three independently amendable rules with two different actors: § 7 (a qualified electronic registered delivery service is deemed to meet a statutory registered-mail requirement), § 8 (a qualified electronic timestamp service is deemed to meet a statutory dating requirement) and § 10 (a prohibition on any timestamp provider suggesting its service gives a certain date). § 10 is presented under exceptions, but it is not an exception to §§ 7-8: it is a separate prohibition addressed to timestamp service providers, reserved only by Civil Code art. 8.22.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Split into three records: § 7 registered-mail deeming (actor: person subject to a registered-mail requirement), § 8 dating deeming (actor: person subject to a dating requirement), and § 10 prohibition (actor: provider of a qualified or non-qualified electronic timestamp service, without prejudice to Civil Code art. 8.22). Give each its own timing (28 September 2016; the second paragraphs of §§ 7 and 8 have an undetermined commencement date).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same defect as Opus a f1; resolved by the same three-way split with one actor, timing and reservation per successor.",
+          "resolutionEvidence": [
+            "p-b49010060ccb2e281a2222a5",
+            "p-7b215c1df0cb87ab329aef2c",
+            "p-0561c3960c00b906561fe6a3"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-b f2] Art. XII.24 § 2 (scope chapter of title 2) frames the title around services of a trust service provider established in Belgium or an archiving service operated for its own account by a person established in Belgium, and § 3 excludes components supplied by an administrative authority in performing its statutory tasks; eIDAS art. 24 bis (2024/1183) recognises qualified services from other Member States. The record does not mention this scope article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation citing art. XII.24 §§ 2-3 (scope of title 2) and noting that the effect of the Belgian scope wording for qualified services of providers established in other Member States was not analysed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. XII.24 §§ 2-3 quoted in each successor (applicability and exceptions); the effect for qualified services of providers established in other Member States is stated as not analysed.",
+          "resolutionEvidence": ["p-a6bb4307c7c4ecf0a7782f2d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b215c1df0cb87ab329aef2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0561c3960c00b906561fe6a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5065069b89c2f1874ee58e26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2513523c2099dd890e788723",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Code of Economic Law art. XV.70 (level 5 sanction amounts)"],
+      "successorIds": [
+        "lk-915b9a29-fc5d-496f-be8b-41e91ecd64cb",
+        "lk-1e44cc45-ae81-443a-a63f-a6736219e0ed",
+        "lk-021ef13b-97e9-41c3-a37f-50087e3afef3"
+      ]
+    },
+    {
+      "propositionId": "lk-58f9df75-0b93-4df5-be4c-ea6862e62aa2",
+      "inputSha256": "a00d124631b6544443cc9cbc556603bb0547370afb039d126b7a166b4c40cf83",
+      "outputSha256": "afbe93848737ecd2863bddb8b93a17f6b3c17fb414e53f8fb7b0506981c0a317",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-a f1] The record combines § 5 (a retention duty is deemed met by using a qualified electronic archiving service, plus the integrity presumption) with § 6 (a digital copy of a paper document made and kept by such a service is deemed faithful and durable and the paper original may be destroyed, subject to public-archive rules). § 6 has a distinct trigger (digitising paper originals) and a distinct consequence (permission to destroy the original) with its own reservation, so it is an independently amendable rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into a § 5 record (retention deemed met; integrity presumption; undetermined-commencement third sentence) and a § 6 record (faithful-copy presumption and permission to destroy the paper original, subject to special requirements and the public-sector archive rules, Archives Act art. 5).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed in art. XII.25 §§ 5-6: § 6 has its own trigger, consequence and public-archives reservation. Split into lk-62935395-7d0c-45b9-a182-06bb864fc3a4 (§ 5 retention deeming and integrity presumption, with the undetermined third sentence) and lk-85b227d0-7de4-4067-b3bd-26b4d97aeadf (§ 6 faithful copy and destruction permission, with the Archives Act art. 5 reservation; that Act is not archived and stays unknown). Both quote the art. I.18, 18° definition and art. XII.24 §§ 2-3.",
+          "resolutionEvidence": [
+            "p-b49010060ccb2e281a2222a5",
+            "p-a6bb4307c7c4ecf0a7782f2d",
+            "p-05679021c8c8cf0f052094e5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-a f2] Art. I.18, 18° of the Code still defines a qualified electronic archiving service to include a self-operated service, while eIDAS art. 3(49) and art. 45 undecies(1)(a) as amended by Regulation (EU) 2024/1183 require provision by a qualified trust service provider. Which services can still benefit from the §§ 5-6 presumptions is therefore uncertain and should be noted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation naming the tension between art. I.18, 18° and eIDAS arts. 3(49) and 45 undecies, and record it as documentation in the open-question register if it is not already there.",
+          "resolutionNote": "Verified: art. I.18, 18° still includes a self-operated service, eIDAS art. 3(49) and art. 45 undecies(1)(a) (2024 consolidation) require a qualified trust service provider. Both successors state the possible conflict with both readings as documentation; it changes no Flie behaviour. The open-question register was not edited by this session (outside its claim); reported to the orchestrator.",
+          "resolutionEvidence": [
+            "p-05679021c8c8cf0f052094e5",
+            "p-bdf6fbf114d9c4903923cb55",
+            "p-8b537aa1944dc6bd1a3b1ba9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-b f1] The record joins § 5 (retention duty deemed met by a qualified electronic archiving service, plus a presumption that data so kept are protected against change) with § 6 (a digital copy of a paper document made and kept by such a service is deemed faithful and durable, and the paper original may then be destroyed, subject to public-sector archive rules). § 6 has a distinct trigger (scanning paper originals), a distinct consequence (permission to destroy originals) and an additional reservation (Archives Act art. 5), and is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. XII.25 § 5: retention deeming and integrity presumption, with the undetermined-date third paragraph in timing; and (b) art. XII.25 § 6: faithful-copy presumption and permission to destroy the paper original, subject to special requirements and to the rules on public-sector archives (art. 5 Archives Act 24 June 1955, not archived).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same defect as Opus a f1; resolved by the same split.",
+          "resolutionEvidence": ["p-b49010060ccb2e281a2222a5"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-b f2] Art. XII.24 § 2 (scope chapter of title 2) frames the title around services of a trust service provider established in Belgium or an archiving service operated for its own account by a person established in Belgium, and § 3 excludes components supplied by an administrative authority in performing its statutory tasks; eIDAS art. 24 bis (2024/1183) recognises qualified services from other Member States. The record does not mention this scope article. Art. XII.24 § 2 also states that title 2 applies without prejudice to the Archives Act of 24 June 1955.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation citing art. XII.24 §§ 2-3. Optionally link eIDAS art. 45 decies (2), which now gives an EU-level presumption of integrity and origin for data kept by a qualified electronic archiving service.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. XII.24 §§ 2-3 quoted in both successors, including 'without prejudice to the Archives Act of 24 June 1955'; eIDAS art. 45 decies(2) named with lk-97e0f95e in a limitation.",
+          "resolutionEvidence": ["p-a6bb4307c7c4ecf0a7782f2d", "p-bfcbf714b305cd30f6ed95c0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05679021c8c8cf0f052094e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdf6fbf114d9c4903923cb55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b537aa1944dc6bd1a3b1ba9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfcbf714b305cd30f6ed95c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Archives Act of 24 June 1955 (archiefwet), art. 5 (not archived)"],
+      "successorIds": [
+        "lk-62935395-7d0c-45b9-a182-06bb864fc3a4",
+        "lk-85b227d0-7de4-4067-b3bd-26b4d97aeadf"
+      ]
+    },
+    {
+      "propositionId": "lk-8ea71f17-660b-49a7-a2eb-613aed6a00b9",
+      "inputSha256": "3fc9da3b7a1759bbd8752f1bb81f8650c3bbe91cb57bcbe4a441985fa22add89",
+      "outputSha256": "c677dd03a6741a305327279ca38d74de938f8ba9d2d9519092bb3fd4ed6c900b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-a f1] The record combines the annex I operating requirements with (a) the distinct scanning duties of point h), which have their own trigger (digitising paper originals), and (b) the conformity presumption of the royal decree of 29 March 2019, a separate instrument with its own consequence (presumed compliance for services meeting listed standards). The presumption is not a condition of the annex I obligation; presenting it in conditions misstates the logic, and each part is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7", "e13", "e14", "e15"],
+          "proposedCorrection": "Split into: (1) annex I core requirements for the qualified provider and the self-operator (with the e), i), j), k) exemption); (2) the point h) scanning requirements; (3) a separate record for the RD 29 March 2019 art. 1 presumption of conformity (made under art. XII.28 § 3), noting from its preamble that the standards are not compulsory.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: point h) has its own trigger and the royal decree presumption is a separate rule of another instrument, not a condition. Split into lk-6f828473-b855-459e-934d-0da84b03b8eb (annex I points a) to g) and i) to k) with the self-operator exemption and art. XII.28 § 1), lk-fbac7753-6292-4d50-9d43-d2570d878e98 (point h) 1° to 5° in full) and lk-ec314bec-c404-4ca2-a521-8c0776b3607a (royal decree of 29 March 2019 art. 1 presumption under art. XII.28 § 3; the recital that the standards are not compulsory is a limitation, not law).",
+          "resolutionEvidence": [
+            "p-cd63fd415bee3db57bd56079",
+            "p-6a6a89d4ad927c73525cd897",
+            "p-ad9b191262b57aa1d0fecc9a",
+            "p-9e32052aad257e1c941c1a8e",
+            "p-b7a7958fc08f0c498c260f97"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-a f2] The action omits annex I points a) (arts. 34 and 40 eIDAS where applicable), b) (restriction on use of entrusted data) and h) 1° and 3° (faithful, durable and complete reproduction; systematic registration and classification); the title's 'including' is acceptable but the successor records should list them or state they are omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List or explicitly exclude points a), b), h) 1° and 3° in the successor records.",
+          "resolutionNote": "Points a), b), e), i), j), k) now listed in lk-6f828473 and h) 1° and 3° in lk-fbac7753.",
+          "resolutionEvidence": [
+            "p-cd63fd415bee3db57bd56079",
+            "p-6a6a89d4ad927c73525cd897",
+            "p-ad9b191262b57aa1d0fecc9a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-a f3] Since Regulation (EU) 2024/1183, eIDAS art. 45 undecies sets EU requirements for qualified electronic archiving services provided by qualified trust service providers; the Belgian annex I and the self-operated variant of art. I.18, 18° have not been adapted in the archived Code (text updated to 4 August 2026). The limitation flags this but not as a possible conflict.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "State the possible conflict between annex I/art. I.18, 18° and eIDAS arts. 3(49) and 45 undecies and record it as documentation in the open-question register.",
+          "resolutionNote": "Possible conflict between annex I/art. I.18, 18° and eIDAS arts. 3(49) and 45 undecies stated with both readings in the annex successors; register not edited (outside the claim).",
+          "resolutionEvidence": ["p-8b537aa1944dc6bd1a3b1ba9", "p-bdf6fbf114d9c4903923cb55"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-b f1] The presumption of conformity for services meeting the standards of the royal decree of 29 March 2019 rests on art. XII.28 § 3 and the decree; it is not a condition of the annex I obligations but a separate rule. The selected annex points are a coherent list for one actor, so grouping them is justified, but the action does not say that points a), b), h) 1° and 3°, e), i), j) and k) are omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e15"],
+          "proposedCorrection": "Move the royal-decree presumption to a limitation or a linked record (art. XII.28 § 3), and state in the action that it lists only points c), d), f), g) and h) of annex I.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Presumption moved to its own successor lk-ec314bec; the annex successors list every point they cover.",
+          "resolutionEvidence": ["p-b7a7958fc08f0c498c260f97", "p-9e32052aad257e1c941c1a8e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-056ba9c16d13df368665ca9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd63fd415bee3db57bd56079",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a6a89d4ad927c73525cd897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad9b191262b57aa1d0fecc9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7fd5df0b9cd636eb89d76d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a155ffa94f06ef83fcf310d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7a7958fc08f0c498c260f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-050108b87dc5c4a5958ced2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f576ac116955090ec979639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b710e853118bfeae4326e109",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90c8f1e15a0bbc8fc736d209",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-197691760ddefececf83ac2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3e8abdfab9097882cc87d96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e32052aad257e1c941c1a8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b537aa1944dc6bd1a3b1ba9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdf6fbf114d9c4903923cb55",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Commission implementing acts under eIDAS art. 45 undecies(2) (not archived)"
+      ],
+      "successorIds": [
+        "lk-6f828473-b855-459e-934d-0da84b03b8eb",
+        "lk-fbac7753-6292-4d50-9d43-d2570d878e98",
+        "lk-ec314bec-c404-4ca2-a521-8c0776b3607a"
+      ]
+    },
+    {
+      "propositionId": "lk-a28c7b32-8402-48b8-84e7-77998113d30d",
+      "inputSha256": "c76ab63863b306723d82d6474b9855e5eaa44bb8a72aa1a573a8ec40e6aad74b",
+      "outputSha256": "7776f7d9551efa924dd667b00e56f2531fc3f2bf278da284440deae32c70f4b9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-a f1] The second condition states the legal effect rule of eIDAS art. 25 (a different instrument and an independently amendable consequence). It is not a condition of the Book 8 definitions and the limitation of a sibling record says art. 25 is treated as a separate proposition. In addition, the action defines four terms (writing, signature, electronic signature, private deed) while the title names only two.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e8", "e9"],
+          "proposedCorrection": "Remove the eIDAS art. 25 condition and link the separate art. 25 record instead; align the title with the definitions kept (or split the private-deed definition), keeping art. 8.1, 1° and 2° as the core and 3° and 4° either named in the title or split.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: the eIDAS art. 25 rule is not a condition of the art. 8.1 definitions. Removed the condition; the same quotations now support a DEPENDS_ON edge to lk-06fbea06-e6de-4830-a49d-6fa645542488 (eIDAS arts. 3, 25, 26), since art. 8.1, 3° refers to art. 3(10)-(12). Title now names the four definitions kept (1° to 4°); they stay together because 3° and 4° build on 1° and 2°.",
+          "resolutionEvidence": ["p-43dd546d1aa7c650edafa7c6", "p-3318ae33ffca77bf31a5a82c"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-a f2] The archived Book 8 consolidation is updated only to 29 March 2024; force on the review date is not verified beyond that, which the limitation states. No defect, but the record should keep this as unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "resolutionNote": "Kept as unknown: the existing limitation states the consolidation date of 29 March 2024 and the LR5 line repeats that later force stays unknown.",
+          "resolutionEvidence": ["p-cba0ef3347d569e175c31ff0"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-b f1] The eIDAS art. 25 legal-effect rule is a separate rule of another instrument, not a condition of the Book 8 definitions; and the private-deed definition omits its last element ('en dat geen authentieke akte is'). Grouping the art. 8.1 definitions is acceptable because they are interdependent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e8", "e9"],
+          "proposedCorrection": "Move the eIDAS art. 25 statement to a limitation or a dependency on the eIDAS art. 25 proposition, and complete the private-deed definition with 'and that is not an authentic deed'.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "eIDAS art. 25 moved to the DEPENDS_ON edge; private-deed definition completed with 'en dat geen authentieke akte is' (e10).",
+          "resolutionEvidence": ["p-43dd546d1aa7c650edafa7c6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32913bb9dd897ef5dec3d905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43dd546d1aa7c650edafa7c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12617943993343293eab3349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03bb769e7e8e017a42b50c74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cba0ef3347d569e175c31ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03cf6d4da045900a87c2d27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73bc961f64324137555f06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3318ae33ffca77bf31a5a82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31287c6048bc3d563ae7b3bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-a7b88b57-87c7-49d5-b499-29df14425f3e",
+      "inputSha256": "34436dbca5c7c2c7778e775d6bc322cafc5e7317395690565e2cf1b2c3f6f9e6",
+      "outputSha256": "f63c8ccc1c629ca173ba0a1b8014f9e14b6a2a6ab0b3c63e4934621e9ad5a3a7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-a f1] Art. XII.1 § 2 excludes certain matters and services from title 1 of Book XII (taxation, data protection, cartel law, notaries' public tasks, court representation, gambling); the record does not cite the scope article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation citing art. XII.1 § 2.",
+          "resolutionNote": "Art. XII.1 § 2 exclusions quoted and stated as exceptions in both successors.",
+          "resolutionEvidence": ["p-43d183af5b03b7124d602785"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-b f1] Art. XII.7 § 1 (pre-order information) and § 2 (terms made available so they can be stored and reproduced) carry different exceptions: under art. XII.10 only § 1 may be derogated from between non-consumers and only § 1 does not apply to contracts concluded exclusively by e-mail; § 2 applies in both cases. The title ('B2B parties may contract out and e-mail-only contracts are excluded') reads as covering both duties and so overstates the exceptions for § 2. The exceptions field itself is correct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Split into art. XII.7 § 1 (with the XII.10 derogation and e-mail exclusion) and art. XII.7 § 2 (no listed derogation or e-mail exclusion), or at least reword the title so the exceptions are limited to § 1. Add the art. XII.1 § 2 exclusions and the XII.3 country-of-origin rule as scope limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed in art. XII.10: only § 1 of art. XII.7 is derogable between non-consumers and excluded for e-mail-only contracts. Split into lk-89492044-cf59-4950-ad4c-6e02e4cc9337 (§ 1 with both exceptions) and lk-493af0bd-9bb4-47e0-b785-3f515c68fcdd (§ 2, no listed derogation or e-mail exclusion); both state art. XII.11, the art. XII.1 § 2 exclusions and the art. XII.3 country-of-origin rule with its exclusions.",
+          "resolutionEvidence": [
+            "p-13b574d039c612fb065158b5",
+            "p-1440707e4810ba6952d54a3a",
+            "p-3e8bd2af7a4476542a7e9c99",
+            "p-43d183af5b03b7124d602785",
+            "p-71961c3fd561e5e2a55f1a68",
+            "p-f07e36a688759bc5362bcd32"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be812b72efb768f28ca6592f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13b574d039c612fb065158b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36679ab9f80306b404152745",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b0526b08e0ccc73c433c1e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1440707e4810ba6952d54a3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e8bd2af7a4476542a7e9c99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de8b9c97e706f460659482d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d183af5b03b7124d602785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71961c3fd561e5e2a55f1a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f07e36a688759bc5362bcd32",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Code of Economic Law Book VI distance and off-premises contract rules"],
+      "successorIds": [
+        "lk-89492044-cf59-4950-ad4c-6e02e4cc9337",
+        "lk-493af0bd-9bb4-47e0-b785-3f515c68fcdd"
+      ]
+    },
+    {
+      "propositionId": "lk-d6208447-05da-497f-95d0-631e827147ba",
+      "inputSha256": "65b65641cc9bbd7d287c26201876ac1667bb34cee8ce266d47389940810a41d0",
+      "outputSha256": "84953d7501eb71411a131c4398c39576ba70c46e31c06dc8564c02dc18d804e4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-a f1] Art. XII.26, second paragraph, is an independent duty on a Belgian-established holder of a qualified seal certificate to be able to show the representing natural person's identity and powers. Art. XII.25 § 3 does not make the equivalence with a handwritten signature depend on that duty. Listing it as a condition of the equivalence adds a prerequisite the text does not contain and merges a second actor and obligation into the record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Remove the art. XII.26 condition (move it to a limitation or a separate obligation record for the certificate holder); keep as conditions only: juridical acts solely by or between persons domiciled or established in Belgium, without prejudice to Civil Code arts. 8.19 ff. and the rules on representation of legal persons.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: art. XII.25 § 3 does not make the equivalence depend on the art. XII.26, second-paragraph duty. Removed that condition and its quotation; the duty (and its art. XV.123 sanction) is described in a limitation. Added the art. XII.24 scope and the Civil Code art. 8.19 reservation read in archived Book 8.",
+          "resolutionEvidence": [
+            "p-b49010060ccb2e281a2222a5",
+            "p-de7349e7f22560d539a160b3",
+            "p-a6bb4307c7c4ecf0a7782f2d",
+            "p-dc9f4e31f30b4eb1fe67ace0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w7-1b18-b f1] The art. XII.26 second-paragraph duty of a Belgian-established holder of a qualified seal certificate is a separate obligation, not a prerequisite of the § 3 equivalence; listing it as a condition suggests the equivalence depends on it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the XII.26 duty to a limitation or a linked record and keep the conditions to the § 3 wording (acts solely between persons domiciled or established in Belgium; without prejudice to Civil Code arts. 8.19 ff. and representation rules).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as Opus a f1; condition removed and moved to a limitation.",
+          "resolutionEvidence": ["p-b49010060ccb2e281a2222a5", "p-de7349e7f22560d539a160b3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d30daf3e73697471a327459f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc9f4e31f30b4eb1fe67ace0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Rules on representation of legal persons (Code of Companies and Associations)"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7520 propositions; no warnings for the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7520 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w7/stage-imp/run-lr5-opus-w7-1b18-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9bba26cc2122465841cd18bc",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-rt1-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "69728a8a34c71a69fe39c830f41813adb5e52811",
+  "startedAt": "2026-12-16T03:47:33Z",
+  "completedAt": "2026-12-16T03:49:26Z",
+  "assigned": [
+    "lk-28388bba-2953-4dc7-b656-8c16251850da",
+    "lk-306e94a6-e482-4039-a632-31be86721819",
+    "lk-65cd6283-555b-46cd-b677-de17c898981d",
+    "lk-c73de28f-5aea-4784-8fdc-2c1bdffb42a8",
+    "lk-d114a96f-20b4-49d0-b8d4-fc1fe5e59ebe",
+    "lk-eea43022-0549-48d6-aec3-b0556794821f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-28388bba-2953-4dc7-b656-8c16251850da",
+      "inputSha256": "7ee6b94f5603ebf0e49586827bc18bbded28b1c7fe6c858a979c942e4ad7d58f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c42aceffc9c7a63c965f8722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac228f5e0746d564f9bc57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74f4dacf3cbe99cea51b5afe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11": "abad765a2d5c34877ee67585c62de4a85b711d13513931710a2ed93572c4e828"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7ee6b94f5603ebf0e49586827bc18bbded28b1c7fe6c858a979c942e4ad7d58f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works and service contracts with Belgian contracting authorities are a normal line of business for Belgian construction companies, and the decree governs their execution within its art. 5-6 scope.",
+        "blind": true
+      },
+      "notes": "Art. 154 rate (0.1%/day, cap 7.5%, up to 10% where the period is an award criterion), base, EUR 75 de minimis, parts/phases and binding partial periods match the archived text; art. 46/1 VAT exclusion and art. 50 refund correctly attributed and flagged as read from common provisions. Art. 9 § 4 requires express motivation of derogations from art. 154; covered by the general derogation limitation. Dependency digest verified with the review module."
+    },
+    {
+      "propositionId": "lk-306e94a6-e482-4039-a632-31be86721819",
+      "inputSha256": "5a672cfb972d9cbbabf155c4ffaa8522015a270d309b7717043e29272faed4b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 73 of the decree (read in the archived consolidated text) adds, on pain of forfeiture, that any legal claim of the contractor based on the facts or circumstances of arts. 38/9, 38/11 and 38/12 must first be notified in writing and requested in writing within the periods of arts. 50, 38/15 or 38/16 (§ 1), and that a summons must be served at the latest thirty months after notification of the provisional acceptance report, or thirty months after the guarantee period for facts arising in it (§ 2). The record does not mention this linked forfeiture rule even as a limitation; not blocking because art. 73 is a separate rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 73 §§ 1 and 2 (prior written notice and request, and the thirty-month period for a summons) as a linked rule not stated here, or link a record that states it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-988de3ae73e031f8a8ea7182",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039": "bccea6c07c3f0c5c03ebe234d066aaddcf59842573a2c446a41ad4854d0c82cc",
+        "lk-1b6db02f-9612-44a8-9326-09c784efcb1c": "bcc947537970b1ea48260a2284d6dd628d0a2aa091a2247a0d520241f53c2cd8",
+        "lk-40f1d941-d3ee-43cd-8b9f-bb0f3898c4b1": "1ca131bff73696f63e2b8ab481a952710c867c627ee775a96a3e6f68b751e8de"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5a672cfb972d9cbbabf155c4ffaa8522015a270d309b7717043e29272faed4b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works and service contracts with Belgian contracting authorities are a normal line of business for Belgian construction companies, and the decree governs their execution within its art. 5-6 scope.",
+        "blind": true
+      },
+      "notes": "Art. 38/9 §§ 1-4, thresholds (2.5%/15%, fixed amounts only for price- or cost-weighted contracts above EUR 7.5 million) and the arts. 38/14-38/16 conditions match the text; art. 9 §§ 1 and 4 derogation rules correctly stated. Dependency digests verified."
+    },
+    {
+      "propositionId": "lk-65cd6283-555b-46cd-b677-de17c898981d",
+      "inputSha256": "b8e0dbd6385bf4cc4db049ac78019efb8bcefe4b94b64a6be14dbf6051e5a493",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-71a4e78024c2ddb7e704d21d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7728f4caaf9233b74c91698",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc37f398313443a9e9d179f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-12c96671-48db-48f3-9dea-2a9b8a22c657": "5d0b1e48a3b6aed53a982925e61db733ec739d89cc31452e7c2a7415044dda06",
+        "lk-daf62e77-e8ca-40f6-b2dc-aba694ace59f": "86ec13d283947999bba14658b6bed3c161ce3600f9bc2c3a4ebba22f62789a0c"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b8e0dbd6385bf4cc4db049ac78019efb8bcefe4b94b64a6be14dbf6051e5a493",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works and service contracts with Belgian contracting authorities are a normal line of business for Belgian construction companies, and the decree governs their execution within its art. 5-6 scope.",
+        "blind": true
+      },
+      "notes": "Arts. 153 and 155 §§ 1 and 3 with the arts. 44 § 2 and 47 §§ 1 and 3 procedure match the text (extra-cost base, VAT, delay fines running to actual performance or end of ex officio period, 1% placing cost capped at EUR 15,000). Art. 153 and 155 form one linked rule; the procedural conditions are also held in the bound dependency records. Dependency digests verified."
+    },
+    {
+      "propositionId": "lk-c73de28f-5aea-4784-8fdc-2c1bdffb42a8",
+      "inputSha256": "d2206afa0cbb44a395115a9d75862783ed701b28e1c67ac6edf682b29aa5fa62",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 73 of the decree (read in the archived consolidated text) adds, on pain of forfeiture, that any legal claim of the contractor based on the facts or circumstances of arts. 38/9, 38/11 and 38/12 must first be notified in writing and requested in writing within the periods of arts. 50, 38/15 or 38/16 (§ 1), and that a summons must be served at the latest thirty months after notification of the provisional acceptance report, or thirty months after the guarantee period for facts arising in it (§ 2). The record does not mention this linked forfeiture rule even as a limitation; not blocking because art. 73 is a separate rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 73 §§ 1 and 2 (prior written notice and request, and the thirty-month period for a summons) as a linked rule not stated here, or link a record that states it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd729339620ee02ea1b4d0d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039": "bccea6c07c3f0c5c03ebe234d066aaddcf59842573a2c446a41ad4854d0c82cc",
+        "lk-1b6db02f-9612-44a8-9326-09c784efcb1c": "bcc947537970b1ea48260a2284d6dd628d0a2aa091a2247a0d520241f53c2cd8"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d2206afa0cbb44a395115a9d75862783ed701b28e1c67ac6edf682b29aa5fa62",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works and service contracts with Belgian contracting authorities are a normal line of business for Belgian construction companies, and the decree governs their execution within its art. 5-6 scope.",
+        "blind": true
+      },
+      "notes": "Art. 38/12 § 1 cumulative conditions (including the 2018 extension of the weather exclusion) and § 2 reserved suspension right, extension and protection duty match the text; 38/14 and 38/16 correctly applied, and 38/15 correctly noted as not naming 38/12. Dependency digests verified."
+    },
+    {
+      "propositionId": "lk-d114a96f-20b4-49d0-b8d4-fc1fe5e59ebe",
+      "inputSha256": "0d0b607645be1fec314757f7b795be84197c4b16bb27371d36224896ce632f1a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1cf5bb3033dc5223879e01fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1b6db02f-9612-44a8-9326-09c784efcb1c": "bcc947537970b1ea48260a2284d6dd628d0a2aa091a2247a0d520241f53c2cd8"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0d0b607645be1fec314757f7b795be84197c4b16bb27371d36224896ce632f1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works and service contracts with Belgian contracting authorities are a normal line of business for Belgian construction companies, and the decree governs their execution within its art. 5-6 scope.",
+        "blind": true
+      },
+      "notes": "Art. 38/8 double condition, increase proof, decrease exception, by-law rule and art. 38/16 forfeiture (which names 38/8 to 38/9) match the text; art. 9 § 1, 3° bars derogation. Dependency digest verified."
+    },
+    {
+      "propositionId": "lk-eea43022-0549-48d6-aec3-b0556794821f",
+      "inputSha256": "5cec7868d5a1a20f79804849247ad78153482322ad81900b4044fabefec3f802",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-156b2966da2e51bb6d46f096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039": "bccea6c07c3f0c5c03ebe234d066aaddcf59842573a2c446a41ad4854d0c82cc",
+        "lk-40f1d941-d3ee-43cd-8b9f-bb0f3898c4b1": "1ca131bff73696f63e2b8ab481a952710c867c627ee775a96a3e6f68b751e8de",
+        "lk-b20835b3-32db-4ab0-9ba4-56b564967baf": "e223cbb74220de6f0ab71a25b7e9c8e9aaa786695416312397fa9456bf63a2ce"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5cec7868d5a1a20f79804849247ad78153482322ad81900b4044fabefec3f802",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works and service contracts with Belgian contracting authorities are a normal line of business for Belgian construction companies, and the decree governs their execution within its art. 5-6 scope.",
+        "blind": true
+      },
+      "notes": "Art. 38/10 clause, thresholds and by-law rule, 38/14 notice, 38/15 scope (38/9 to 38/11, uncertainty for an authority-invoked clause kept explicit) and 38/17 ninety-day period match the text; 38/16 correctly excluded. Dependency digests verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.6,
+      "detail": "run once by the orchestrator at 69728a8a34c71a69fe39c830f41813adb5e52811 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 69728a8a34c71a69fe39c830f41813adb5e52811 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

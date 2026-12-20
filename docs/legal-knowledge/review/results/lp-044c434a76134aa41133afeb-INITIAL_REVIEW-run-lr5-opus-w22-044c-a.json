@@ -1,0 +1,857 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-044c434a76134aa41133afeb",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-044c-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d84d38d441471dbc064fabdbb5ee28de4b513ef",
+  "startedAt": "2026-12-16T23:11:54Z",
+  "completedAt": "2026-12-16T23:14:33Z",
+  "assigned": [
+    "lk-8efb29d3-b4d3-47b7-be05-0a364ab0b16e",
+    "lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb",
+    "lk-99dd326e-58d2-4e40-9049-1ca2ed24b95f",
+    "lk-be47b4a6-056a-4047-b7de-85332da2b5f4",
+    "lk-c2dd01e9-f70e-4095-b4f9-a28888a6bacb",
+    "lk-c6648bfa-8077-44e0-833f-b87b69c905e5",
+    "lk-c9f8fc3f-342b-4b7f-99c6-74b98aafd4ec",
+    "lk-d9bbe379-c7dc-4687-abed-c9e396110e54",
+    "lk-f41505b0-5674-4956-babe-02597df3733a",
+    "lk-fb431b63-eeb6-4ad3-b8bc-92d4223a3434"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8efb29d3-b4d3-47b7-be05-0a364ab0b16e",
+      "inputSha256": "b767c003a691f53c028591e2e18245c47d782486cdf4c71f898be5f3b8dd2611",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty, but art. 15.1.6 (version from 30 April 2007, same title, read in the archived text) excludes the whole title, and so these preventive and remedial duties, for damage or threats caused by war, riot or an exceptional, inevitable and irresistible natural phenomenon (§ 1), activities mainly serving national defence (§ 2) or exclusively protection against natural disasters (§ 3), damage from an emission, event or incident before 30 April 2007 or from a specific activity ended before that date, damage where more than thirty years have passed (§ 4), nuclear and oil-convention incidents (§§ 5-6), and diffuse pollution unless a causal link to individual operators can be established (§ 7). The timing claim 'in force from 30 April 2007' without the § 4 temporal exclusion lets a user apply the duties to historical contamination.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add exceptions citing art. 15.1.6 §§ 1-7 (at minimum §§ 1, 4 and 7, quoted from the archived text) and, if useful, the 15.1.5 limitation; keep the definition-based conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record joins two triggers (imminent threat: arts. 15.2.1-15.2.2; damage occurred: art. 15.3.1 with 15.3.3) and five duties. Same actor and authority, so not blocking, but the threat and damage duties are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e6"],
+          "proposedCorrection": "Consider splitting into a threat record (arts. 15.2.1-15.2.2) and a damage record (arts. 15.3.1 and 15.3.3), or explain the non-split in limitations.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea9511064bca33ee90bae166",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b81c2a4010576ad01c9ee1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20cc7c1f69aa6668b1f5a6ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4cd3768ad0727ae8fb00c64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee6fce51584da1f98b53ecf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39b6617e7acff04c999b57e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d199f264b09979554c1f9141",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b8dc7671ee449e365286bd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a92a117c4350f46b13fabe75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9e197bc64bd17b0fb5635b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b92c6d0a0a391cd1fa09e75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f0b68fce14e9d94add07b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ded415877b7255fbe9e1c9e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe036e9f98b719c89ee54579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32602ec73e18d0a88a2847b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60c072f2d1c399733f7ec6f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b767c003a691f53c028591e2e18245c47d782486cdf4c71f898be5f3b8dd2611",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating in Flanders can be an operator, initiator or offender under these DABM provisions when it carries out the activity itself; coverage depends on facts the record leaves open.",
+        "blind": true
+      },
+      "notes": "Text and quotes match arts. 15.1.2, 15.2.1, 15.2.2, 15.3.1, 15.3.3 and 15.8.1 in the archived consolidated DABM; no future version of these articles is listed. Blocking gap: title XV exclusions of art. 15.1.6 are missing."
+    },
+    {
+      "propositionId": "lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb",
+      "inputSha256": "bd90b3ee3a26861ef98c48629276e9d20727f846723fafffdc1ebac56a328efa",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title and action say that 'any' intentional or negligent breach of the rules enforced by title XVI is punishable by one month to two years and EUR 100 to 250,000. Section I of chapter VI, in force in the archived text, sets higher special ranges for the offences most relevant to construction: art. 16.6.2 (emissions into water, soil or air: intentional one month to five years and EUR 100 to 500,000; negligent one month to three years and EUR 100 to 350,000, with municipal sanctions for minor nuisance), art. 16.6.3 (abandoning, managing or shipping waste: same ranges), and arts. 16.6.3ter to 16.6.3quinquies (protected species, habitats in special protection zones, forest clearance). Art. 16.6.1 § 1 is the residual range; presenting it as the range for every breach understates the penalty for waste and emission offences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that art. 16.6.1 § 1 is the residual offence range and that arts. 16.6.2, 16.6.3 and 16.6.3ter-16.6.3quinquies set higher ranges for emission, waste, species, habitat and forest offences (cite them), or narrow the title explicitly to breaches not covered by those articles.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "One record combines three independently amendable sanction rules with different consequences and deciding bodies: the criminal offence range (art. 16.6.1 § 1 with its exclusions), the alternative administrative fine for offences prosecuted administratively (art. 16.6.5, EUR 50 to 2,000,000) and the separate infringement regime with its eligibility conditions and fine (art. 16.6.6 §§ 1-2, EUR 50 to 400,000). The kind 'prohibition' also does not fit a sanction record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into (a) criminal offence range of art. 16.6.1 § 1 with its exclusions, (b) alternative administrative fine of art. 16.6.5, and (c) the infringement list conditions and fine of art. 16.6.6; link them with DEPENDS_ON edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 16.1.3 § 4 (version from 1 April 2026) treats non-compliance with the rules of art. 16.1.1 § 1, 5°/2 (gas distribution installations act 1970) and 20° (Energy Decree art. 4.1.11/8) as an infringement, notwithstanding art. 16.6.6 § 1; not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a short exception or limitation citing art. 16.1.3 § 4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1c660e22ce3d3c3527227e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9072a336390926a0049ebc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-902f0ae6dbff0e427b1b9c47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a4d481b0eb47d8cf9f8d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd1e0305ef2e03414f702e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023 (not archived in this package)",
+        "Flemish Government list of infringements under DABM art. 16.6.6 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "bd90b3ee3a26861ef98c48629276e9d20727f846723fafffdc1ebac56a328efa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating in Flanders can be an operator, initiator or offender under these DABM provisions when it carries out the activity itself; coverage depends on facts the record leaves open.",
+        "blind": true
+      },
+      "notes": "Quotes and amounts match arts. 16.6.1, 16.6.5 and 16.6.6 (versions from 1 April 2026). The record understates the special penalty ranges of arts. 16.6.2-16.6.3quinquies and combines three sanction regimes. Sanctions read under the DABM itself, as instructed; no Criminal Code art. 78 conversion is applied."
+    },
+    {
+      "propositionId": "lk-99dd326e-58d2-4e40-9049-1ca2ed24b95f",
+      "inputSha256": "59523b7d50c07164ed6922fdc0ba74b3e529799c929bf82a2bcfffe13f3bdcb3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-191749582aab87721db68ca5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bd85f6c8caf809d081da03a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-687b279f392f14bec0b72753",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Government implementing decrees (VLAREM II designations, list of infringements, project categories decree of 24 October 2025) where not in this package"
+      ],
+      "attestation": {
+        "propositionSha256": "59523b7d50c07164ed6922fdc0ba74b3e529799c929bf82a2bcfffe13f3bdcb3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating in Flanders can be an operator, initiator or offender under these DABM provisions when it carries out the activity itself; coverage depends on facts the record leaves open.",
+        "blind": true
+      },
+      "notes": "Arts. 3.5.1-3.5.3 (versions from 3 November 2026) read in the archived text; actor, annual frequency and Government-set deadline stated correctly; the dependence on Government designation is explicit. No future version listed."
+    },
+    {
+      "propositionId": "lk-be47b4a6-056a-4047-b7de-85332da2b5f4",
+      "inputSha256": "b0835caa511cc3f28fb212e6f8cb3fe4bc5f3225b9cf405f8199542d20e703cd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "The record joins an operator cost duty (art. 15.4.1), joint and several liability of several causers (art. 15.4.2), the authority's recovery power (art. 15.8.12), enforcement by writ and the 30-day opposition (art. 15.8.13), a general privilege and legal mortgage (art. 15.8.14) and a five-year time bar on the authority (art. 15.8.16). These have different actors (operator, several causers, competent authority, Flemish Region), triggers and consequences and are independently amendable (art. 15.8.14 already has a 2024 version, the others date from 2007).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into: operator cost duty with joint and several liability (arts. 15.4.1-15.4.2); authority cost recovery with writ, opposition, privilege and mortgage (arts. 15.8.12-15.8.14); recovery time bar (art. 15.8.16). Link them to each other and to the title XV scope record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception points to the defences of arts. 15.5.1-15.5.6 without noting that art. 15.5.2 makes that chapter inapplicable to soil damage, nor the title-wide exclusions of art. 15.1.6 (pre-30 April 2007 events, thirty-year limit, force majeure, diffuse pollution).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add that the cost defences do not apply to soil damage (art. 15.5.2) and refer to the title XV scope exclusions of art. 15.1.6.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84b500804b759f9b1d6946dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c84a2676f0a9e39de9162b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-848391baee0d4e4cfa2c5c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b7c11d959b1d6f6c939938a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8043a0713a358615e88360d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef0a2fc8be6070b3ea5f655",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e46b762ef853fcedab33aa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94c2ba74a141ed98720bb292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f402bc1b7dd061ccf85644",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de2e9b25d86af416c5f19ab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f72917296bd1e1975eae4132",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9e197bc64bd17b0fb5635b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b92c6d0a0a391cd1fa09e75",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b0835caa511cc3f28fb212e6f8cb3fe4bc5f3225b9cf405f8199542d20e703cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating in Flanders can be an operator, initiator or offender under these DABM provisions when it carries out the activity itself; coverage depends on facts the record leaves open.",
+        "blind": true
+      },
+      "notes": "All quotes match the archived text and versions (art. 15.8.14 from 20 July 2024, others from 30 April 2007). Blocking issue is atomicity only."
+    },
+    {
+      "propositionId": "lk-c2dd01e9-f70e-4095-b4f9-a28888a6bacb",
+      "inputSha256": "522a570b3bf1d78af4b084bd61db7a9b4ae232f0e308a557ac6de005f1f74dcf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ac1c4be683419d13aa4ff695",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bcc8945a52fc01ff17ea50f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef56c3b06d698aa8684ac13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7a688e45532a245bf9aa349",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6a4cb61fabbc7cfc17a5cb9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Government implementing decrees (VLAREM II designations, list of infringements, project categories decree of 24 October 2025) where not in this package"
+      ],
+      "attestation": {
+        "propositionSha256": "522a570b3bf1d78af4b084bd61db7a9b4ae232f0e308a557ac6de005f1f74dcf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating in Flanders can be an operator, initiator or offender under these DABM provisions when it carries out the activity itself; coverage depends on facts the record leaves open.",
+        "blind": true
+      },
+      "notes": "Arts. 3.3.1 and 3.3.3 (versions from 3 November 2026) read with 3.3.2 and 3.3.4; the duty exists only for installations the Government designates, which the record states; cost rule and subsidy power correctly bounded."
+    },
+    {
+      "propositionId": "lk-c6648bfa-8077-44e0-833f-b87b69c905e5",
+      "inputSha256": "3c70f79061ed837282dd700c2b06114c78b9b4b41be8dcaa059b4538d3e36212",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.4.8 (version from 23 February 2017, cited as context) lets the Government provide for derogations from general or sectoral environmental conditions; the duty to comply with those conditions applies as derogated. The exceptions array is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that the compliance duty of § 1 applies subject to derogations granted under art. 5.4.8.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62837c22c9cc82ac07357a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dada0a386559fcae90e9263",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-561bbe05ab4994499b2fab79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8da3e2f7553e1a49fcf6aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23bbd6892a8f0d857988c38c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8c41546b3861a0f5a39de2a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3c70f79061ed837282dd700c2b06114c78b9b4b41be8dcaa059b4538d3e36212",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating in Flanders can be an operator, initiator or offender under these DABM provisions when it carries out the activity itself; coverage depends on facts the record leaves open.",
+        "blind": true
+      },
+      "notes": "Art. 5.4.9 §§ 1-2 (version from 23 February 2017, no later version listed) quoted accurately; the operator definition of art. 5.1.1 (version from 3 November 2026) is consistent. Compliance with conditions and the general duty of care share actor and article, so the non-split is acceptable."
+    },
+    {
+      "propositionId": "lk-c9f8fc3f-342b-4b7f-99c6-74b98aafd4ec",
+      "inputSha256": "448a68d24d85043c780fa267282db39ca09d5d4d15aa3e7d1d7e9ae38a4e8703",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ba3b6825485b1e69c097671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd9895ec43c0ff1a8919df6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18f7012c02dd98eb36529b3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3376743d25e79b5f130537",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f57555692c3b45047a697455",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66d240159c3658c56dc6f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97417583151a27219344547c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-102d255d77c45089769cc6e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1753516f9f93882a6a5cd4fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023 (not archived in this package)"
+      ],
+      "attestation": {
+        "propositionSha256": "448a68d24d85043c780fa267282db39ca09d5d4d15aa3e7d1d7e9ae38a4e8703",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating in Flanders can be an operator, initiator or offender under these DABM provisions when it carries out the activity itself; coverage depends on facts the record leaves open.",
+        "blind": true
+      },
+      "notes": "Art. 16.1.1 (version from 3 December 2026) and the definition of milieuvoorschrift in art. 16.1.2 match the archived text; the list is correctly flagged as abridged and the remaining content of title XVI after 1 April 2026 is accurately described."
+    },
+    {
+      "propositionId": "lk-d9bbe379-c7dc-4687-abed-c9e396110e54",
+      "inputSha256": "08a5d28d2ef7912edb3004ba4ec6eebb8738eeb30dc327d2613d7f6a3e1de198",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty, but art. 4.3.3 (version from 6 April 2026 to 31 December 2099), the article the record cites, excludes from the title the mere renewal of a permit (art. 70 of the environmental permit decree), conversion under art. 390 of that decree and certain projects under EU-specific rules in chapter 10/1, section 2 of that decree (with counter-exceptions) in § 2, and lets the Government exempt a specific project in exceptional cases in § 5. These are exclusions from the very assessment and screening duty stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add exceptions quoting art. 4.3.3 § 2 (1° to 3° with counter-exceptions a) to c)) and § 5; optionally note § 3 (voluntary assessment).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Combines the permit-stage assessment requirement (art. 4.3.3 § 1), the initiator's screening duty (art. 4.3.6 § 1) and the authority's 90-day decision (art. 4.3.6 § 2), which have different actors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Consider moving the authority's decision period into its own record or explain the non-split.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68782345536359bb2f246f29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5725a1881333b08c14e3583f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-467f1ded04ae9e7f17312c8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ae73666066995d1fc672ade",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d24fcfaa16c1da41bc0ba84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75f08e83912105689ac9646d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5175327560d713f95d8266a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de2e9b25d86af416c5f19ab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-575ea860e4cdf895a5a35dbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c50f021eedd780678b0a01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b246da19dfac07a10bb1ebc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59f859b0298aff4880deedf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f963058112957857a9a389b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of the Flemish Government of 24 October 2025 designating project categories (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "08a5d28d2ef7912edb3004ba4ec6eebb8738eeb30dc327d2613d7f6a3e1de198",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating in Flanders can be an operator, initiator or offender under these DABM provisions when it carries out the activity itself; coverage depends on facts the record leaves open.",
+        "blind": true
+      },
+      "notes": "Quotes and version dates match the archived text (4.1.1 from 1 December 2025 to 31 May 2029; 4.3.3 from 6 April 2026; 4.3.6 from 20 August 2026). Blocking gap: art. 4.3.3 § 2 exclusions and § 5 exemption missing."
+    },
+    {
+      "propositionId": "lk-f41505b0-5674-4956-babe-02597df3733a",
+      "inputSha256": "e8ccf483debae45da33f4abb751aecc6b3f8aad172032f5410fd7ac0e7d9e2d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title reads annex IV item 7 as covering 'use and storage of dangerous substances on the company's premises', and the condition places 'on the company's premises' after the whole list. The archived item reads 'De fabricage, het gebruik, de opslag, de verwerking, de storting, de emissie in het milieu en het vervoer op het terrein van de onderneming van'; 'op het terrein van de onderneming' attaches at least as naturally to 'het vervoer' only (on-site transport), which matches the structure of item 8 for off-site transport. The narrower reading would wrongly suggest that a contractor's use or storage of dangerous substances (fuel, chemicals) on a client's site or in public works is outside annex IV, which is exactly the construction case.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e13"],
+          "proposedCorrection": "Rephrase item 7 as 'the manufacture, use, storage, processing, filling, release into the environment and on-site transport of dangerous substances, dangerous preparations, plant protection products and biocides', without limiting use and storage to the company's own premises; if the reading is kept open, state the ambiguity rather than the narrow reading.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 15.1.6 § 4, 2° (damage after 30 April 2007 from a specific activity that ended before that date) and § 7 (diffuse pollution only with a causal link to individual operators) are relevant to construction sites and could be named explicitly rather than covered by 'further exclusions not restated'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add art. 15.1.6 § 4, 2° and § 7 to the exception text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c4998e5b5c22a435f19a509",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a92a117c4350f46b13fabe75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e197bc64bd17b0fb5635b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b92c6d0a0a391cd1fa09e75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32602ec73e18d0a88a2847b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60c072f2d1c399733f7ec6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14435c3b484039bb418fd86c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eeba5e6163e10c7008a7ec7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cce28d2594bfaf377be635f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f871129e792b5d551aa9890",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c5b43377ccbfbb8879a13bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66141f022ed68bda21fc7402",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67d38bbbe2cfe71506e24860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ddfc217f20cc93e0caa41b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3103376ea0b3108c501eeabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd7de6f0eb686c0394a477d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Directive 2004/35/EC (Environmental Liability Directive), not archived; used only to cross-check the reading of DABM annex IV item 7"
+      ],
+      "attestation": {
+        "propositionSha256": "e8ccf483debae45da33f4abb751aecc6b3f8aad172032f5410fd7ac0e7d9e2d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating in Flanders can be an operator, initiator or offender under these DABM provisions when it carries out the activity itself; coverage depends on facts the record leaves open.",
+        "blind": true
+      },
+      "notes": "Definitions (art. 15.1.1, version from 20 July 2024), scope (15.1.2), 15.1.5, 15.1.6 and annex IV (version from 29 January 2017) checked in the archived text. Blocking issue: the narrowed reading of annex IV item 7."
+    },
+    {
+      "propositionId": "lk-fb431b63-eeb6-4ad3-b8bc-92d4223a3434",
+      "inputSha256": "40f6162304d8ad564cb2943d7283105317b6b6ff0ceeaf4ae1d60614f8437c26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6cd6077a3b18ec690936cea9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211cddb8cd5ef1ed047f1382",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23290f330f0a1c7f2fb80c8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fc6c3f0c8b235cd438caf27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47b20a3431e857419076f0d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f5ec01e3d09dce138fe200b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53abec53a0853cba617dad87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06534eba703904ea885d1540",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11c986927184833bc9125705",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3a5a3cf6945145f58990874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bef67f765328ea72deb69094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75bea68e0a08b728192adfdf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Government implementing decrees (VLAREM II designations, list of infringements, project categories decree of 24 October 2025) where not in this package"
+      ],
+      "attestation": {
+        "propositionSha256": "40f6162304d8ad564cb2943d7283105317b6b6ff0ceeaf4ae1d60614f8437c26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating in Flanders can be an operator, initiator or offender under these DABM provisions when it carries out the activity itself; coverage depends on facts the record leaves open.",
+        "blind": true
+      },
+      "notes": "Arts. 3.4.1-3.4.3 (versions from 23 February 2017, no later version listed) checked; each retention sentence matches its article; conditional nature of the underlying duties is stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.1,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

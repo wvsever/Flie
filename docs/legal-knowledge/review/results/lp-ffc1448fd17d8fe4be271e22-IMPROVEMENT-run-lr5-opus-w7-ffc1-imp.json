@@ -1,0 +1,711 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ffc1448fd17d8fe4be271e22",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-ffc1-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "151239dbde0407530c2dabef522cfae1e62b193b",
+  "startedAt": "2026-12-16T00:22:31Z",
+  "completedAt": "2026-12-16T00:29:06Z",
+  "assigned": [
+    "lk-0ad454e1-c9fc-4ed1-85db-21bbc30f5b48",
+    "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12",
+    "lk-16dc3810-a96d-4289-b17c-1d82ea145608",
+    "lk-4dc44abd-3c08-42b0-8132-5d2065b715b3",
+    "lk-53074c95-58c2-4970-970c-8e5bb341ef64",
+    "lk-73a58596-6c29-4f6e-86e2-2560537d7ab7",
+    "lk-79a455e3-dc0d-4c75-9c13-96a653825e52",
+    "lk-8306a325-c983-4b9a-99d7-83de15fec9d4",
+    "lk-8358b731-31ee-4504-bbce-3f9c6daf4210",
+    "lk-953caae6-39e6-4933-a536-a3f703db20ad"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0ad454e1-c9fc-4ed1-85db-21bbc30f5b48",
+      "inputSha256": "a7d6cfbabf08b472a6bb273d2e7c0ac19cf972af65264eabc87e7f15107eb7eb",
+      "outputSha256": "68bc01e0aa4a58c6e55e5a5657ff54606061f52aa665a3b0a99f089e787c207c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action states only that exclusions are limited to those legally permitted; it does not name the closed list in art. 5, first paragraph, 1 to 11, so the record alone cannot tell which exclusions are allowed. The list is in the cited passage.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the action or a limitation that art. 5, first paragraph, lists eleven permitted exclusions (1 to 11) and that only these, plus exclusions set by royal decree and those of the Law of 4 April 2014, may be applied.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Action now names the closed list of art. 5, first paragraph, 1 to 11, with the royal-decree and 2014 Insurance Act exclusions as exceptions.",
+          "resolutionEvidence": ["e1", "p-b0700d21ca9adac7f4d0f627"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 5 first paragraph is a closed list ('Mogen enkel uitgesloten worden') of eleven permitted exclusions; the action refers to 'legally permitted exclusions' without naming the list, so the record is not self-contained. Only item 3 is captured elsewhere in this package.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that only the exclusions listed in art. 5, first paragraph, 1° to 11°, plus those added by royal decree and those of the Insurance Act of 4 April 2014 may be excluded from the art. 3 cover; link per-item records where they exist.",
+          "resolutionNote": "Same as a/f1: closed list named; per-item record lk-8306a325 linked in a limitation.",
+          "resolutionEvidence": ["e1", "p-b0700d21ca9adac7f4d0f627"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1002-20261214 f1] Article 5 sets an exhaustive statutory list subject to other legally authorised exclusions. The abstract rule is correct as written but not an exhaustive coverage inventory; it must not be used to decide an individual exclusion without reading the full list and relevant implementing law.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Specify that this is a meta-rule rather than a full exclusion list; identify the list and related nonperformance proposition. Verify the 2014 Insurance Act and implementing exclusions before treating coverage as complete.",
+          "resolutionNote": "Limitation states the record is a rule on permitted exclusions, not an inventory of a policy; royal-decree and 2014 Act exclusions stay unknown (not archived).",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0700d21ca9adac7f4d0f627",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (incl. RD 4 February 2020 and RD 12 February 2021)",
+        "Insurance Act of 4 April 2014"
+      ],
+      "notes": "Findings verified against the archived texts and resolved."
+    },
+    {
+      "propositionId": "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12",
+      "inputSha256": "a02b307e13d037ec64f9ffa744a026c6c8cd0042e8a9657eef38254455c87a0d",
+      "outputSha256": "69ca81b8e1bcbe91601999003c05cac4cd263e8225a6d741fabc7fab25b85c50",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The archived 2019 Act copy is updated only to 21-03-2024 and lists the Law of 22 July 2026 as amending art. 3. Art. 40 of that law (archived as civil-code-book-7-act-2026) replaces \"de artikelen 1792 en 2270\" by \"artikel 7.4.57\" from 1 September 2027 (art. 50), with art. 49 keeping the old rules for earlier acts and facts. The quoted exception is correct today but its cross-reference changes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation: from 1 September 2027 the excluded ten-year liability is that of Civil Code art. 7.4.57 (Law of 22 July 2026, art. 40, art. 49 transitional rule, art. 50); record versionEnd 2027-08-31 for the current wording.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Added timing with Act of 22 July 2026 art. 40 (replacement by art. 7.4.57), art. 49 (transitional) and art. 50 (commencement), with the Justel publication date 23-09-2026; current wording kept.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e11", "p-ae98c82f9a537068d0a700de"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Art. 9 (public officials whose liability is covered by the government) derogates from art. 3 and is a separate record; the exceptions list does not link it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Link the art. 9 exception record (lk-953caae6-39e6-4933-a536-a3f703db20ad) as a related exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 9 derogation added as an exception (e7) with its record ID; lk-953caae6 now carries EXCEPTION_TO to this record.",
+          "resolutionEvidence": ["e7", "p-a04e18598b0c42384496a347"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/1",
+          "explanation": "[Opus b f1] Art. 40 of the Act of 22 July 2026 inserting Book 7 in the Civil Code (published 23 September 2026, in force 1 September 2027 under its art. 50) replaces 'de artikelen 1792 en 2270' in art. 3 by 'artikel 7.4.57'; Justel lists this amendment but the archived consolidation is only updated to 21-03-2024. The quoted cross-reference is current today but has a known end date; art. 49 of the 2026 Act keeps the old rules for earlier juridical acts and facts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add versionEnd 2027-08-31 to the evidence for the 1792/2270 wording, or a limitation noting that from 1 September 2027 the excluded ten-year liability is that of Civil Code art. 7.4.57 (transitional art. 49 of the Act of 22 July 2026).",
+          "resolutionNote": "As a/f1.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e11"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Art. 9 expressly derogates from art. 3 for professionals acting as public officials whose liability is covered by the authority, and art. 2, 1° to 4° confine the duty to intellectual or mainly immaterial services for immovable works in Belgium and exclude in-house services of an executing contractor, its group or temporary association members. The exceptions list names only the ten-year liability carve-out; the limitation flags art. 2 only generically.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 9 public-official derogation as a linked exception and add a condition that the services relate to immovable works executed in Belgium, noting the art. 2, 4° in-house exclusion as a negative scenario.",
+          "resolutionNote": "Art. 9 exception added; art. 2 Belgian immovable-works condition and the art. 2, 4 in-house exclusion added as condition and exception.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[GPT-6.2 chatgpt-p1002-20261214 f1] Article 2 limits the four regulated professions to specified intellectual services for immovable works in Belgium. Other providers have cumulative independence, remuneration, third-party and non-representation criteria, developer and qualifying own/group/temporary-association exclusions. The actor cites Article 3 alone; generic verification limitations cannot resolve the materially different scope for ordinary execution contractors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Bind exact Article 2 definitions and exclusions, with conditional applicability; distinguish named professions from other providers.",
+          "resolutionNote": "Actor and conditions now bind the art. 2, 1 to 4 definitions (authorised professions with intellectual services on immovable works in Belgium; other providers: not developers, for a third party, remunerated, independent, without representation, mainly immaterial services) and the in-house exclusion.",
+          "resolutionEvidence": ["e4", "e5", "e6", "p-70697d083d4a9c116082506a"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 chatgpt-p1002-20261214 f2] Article 9 is an explicit derogation from Article 3 for officials whose liability is covered by the authority. The listed exception addresses only decennial liability. The employer rule in Article 3 paragraph 3 is distinct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Link or cite Article 9 and distinguish the employer subscription rule without imposing a second policy on employees.",
+          "resolutionNote": "Art. 9 derogation added as exception; employer rule of art. 3, third paragraph, named in a limitation as a separate rule.",
+          "resolutionEvidence": ["e7", "p-a04e18598b0c42384496a347", "p-c893744171e5782bdb819d14"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1002-20261214 f3] The archived exclusion cites old Civil Code Articles 1792 and 2270. The later Act of 22 July 2026 Article 40 replaces this reference on commencement; the existing wording remains appropriate before commencement, not an immediate error.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the future transition as a bounded limitation; verify Articles 49–50 and successor treatment without prematurely changing current statutory reference.",
+          "resolutionNote": "As a/f1; the current reference is kept and the future change bounded with its transitional rule.",
+          "resolutionEvidence": ["e8", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c893744171e5782bdb819d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04e18598b0c42384496a347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae98c82f9a537068d0a700de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54add0896745b3da1b0c415a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (incl. RD 4 February 2020 and RD 12 February 2021)",
+        "Insurance Act of 4 April 2014"
+      ],
+      "notes": "Findings verified against the archived texts and resolved."
+    },
+    {
+      "propositionId": "lk-16dc3810-a96d-4289-b17c-1d82ea145608",
+      "inputSha256": "859010403325a65d4e85385f1c60b2ab33f783edbd3b72e7ef54c3833ccf390d",
+      "outputSha256": "61ad67b62af32e74bf893fed24c796e27a67dbacd46056b6f1c373ccd69474fe",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus a f1] Art. 8, second paragraph, is a permission (the insurances may form part of a global site policy), not an exception to a rule; kind \"exception\" is imprecise. Art. 3, third paragraph, also refers to this global policy for employers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Change kind to a permission/option type if available, or state in a limitation that it is an allowed form of cover, and link art. 3, third paragraph.",
+          "rootCause": "OTHER",
+          "resolutionNote": "No permission kind exists in the schema (kinds: obligation, prohibition, exception, ...); kind kept, but the limitation states it is a permitted form of cover, and art. 3, third paragraph, is quoted (e2).",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] 'In dit geval is de verzekeringnemer, behoudens andersluidend beding, steeds verzekerd' is a default consequence of choosing a global policy (the policyholder is insured unless otherwise agreed), not an exception to the permission. Art. 3, third paragraph, also lets the employer use the art. 8 global policy for itself or its employee.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the sentence to a consequence or condition ('the policyholder is always insured unless the policy provides otherwise') and add a link to art. 3, third paragraph.",
+          "resolutionNote": "Policyholder sentence moved from exceptions to conditions as a default consequence ('unless the policy provides otherwise'); art. 3, third paragraph, added.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[GPT-6.2 chatgpt-p1002-20261214-ten f1] Article 8 paragraph 2 permits a global policy covering all persons subject to insurance on the specified worksite, not every worker or visitor. Paragraph 1 and Articles 2–3 identify this as professional liability coverage. The policyholder default inclusion is accurately stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Make the statutory insurance-obligated role and Article 2–3 scope explicit; distinguish the separate annual/project option and decennial regime.",
+          "resolutionNote": "Actor limited to persons subject to the Act's insurance duty (art. 8, first paragraph, e3) and the policyholder; art. 8 first-paragraph annual/project option and ten-year regime named as separate.",
+          "resolutionEvidence": ["e1", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcd339282cd53a018258d208",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c893744171e5782bdb819d14",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (incl. RD 4 February 2020 and RD 12 February 2021)",
+        "Insurance Act of 4 April 2014"
+      ],
+      "notes": "Findings verified against the archived texts and resolved."
+    },
+    {
+      "propositionId": "lk-4dc44abd-3c08-42b0-8132-5d2065b715b3",
+      "inputSha256": "5d83dcb5ec0c152116fff9fda511b43bd1e067de060b207747bcd7c317949b07",
+      "outputSha256": "e8b280183c2e10f008ac3f53fa610d33f672d70b96fdfd74d6f5de7de2cc7d60",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] Since 1 September 2026 Book I of the Criminal Code (Act of 29 February 2024, archived as criminal-code-book-1-introduction-act-2024-02-29) is in force. Its art. 78, section 1, first paragraph, 9, reads a special-law penalty whose maximum is a fine of more than 25 euro as a level 1 penalty, and its second paragraph sets the minimum and maximum fine at the special-law amount multiplied by 8, except for facts before the Code's entry into force, where the opdeciemen of the Act of 5 March 1952 apply. The record presents EUR 26 to 10,000 as the punishment with only a vague \"verify surcharges\" and calls it simply a criminal fine; for current facts it is a level 1 penalty with fine amounts of EUR 208 to 80,000, which the record would misstate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the art. 15, section 5, base amounts as quoted, and add (with evidence from criminal-code-book-1-introduction-act-2024-02-29, art. 78) that from 1 September 2026 the offence is read as a level 1 penalty with the fine amounts multiplied by 8, while for earlier facts the opdeciemen in force at the time of the facts apply. Do not compute an amount without that evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 78 § 1, first paragraph, 9, second paragraph and § 6 of the Criminal Code (Act of 29 February 2024; in force 1 September 2026 per art. 38). Added level-1 reading, multiplication by 8 (EUR 208 to 80,000) for facts from 1 September 2026, the opdeciemen rule for earlier facts and the no-heavier-penalty rule; the 1952 Act as amended (from 1 September 2026) referring to art. 78 is cited, and whether surcharges also apply on top is left unknown; no payable amount computed.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6", "e7", "p-2c025f9cf55afa75c207eb8e"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The fine is limited to surveyors, safety and health coordinators and other construction service providers (chapter 6); architects fall under art. 16 (criminal or, since 31-03-2024, administrative fine). The title says this, but no link to art. 16 is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation pointing to art. 16 for architects.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation points to art. 16 for architects (criminal or, since 31 March 2024, administrative fine).",
+          "resolutionEvidence": ["e1", "p-1bfecd6ae9e1585825b27295"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] Since 1 September 2026 Book I of the new Criminal Code (Act of 29 February 2024, art. 78 §1, 9° and second paragraph) reads a special-law fine with a maximum above EUR 25 as a level-1 penalty, with the special-law minimum and maximum multiplied by 8 for facts after its entry into force (opdeciemen for earlier facts), and §6 forbids a heavier penalty than the special law provides. The quantity correctly gives the special-law range and asks to verify surcharges, but does not name this conversion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: for facts from 1 September 2026 the penalty is read as level 1 with the EUR 26-10,000 range multiplied by 8 (Criminal Code Book I art. 78); for earlier facts the opdeciemen at the time of the facts apply. Keep architects (art. 16, criminal or administrative fine) out of scope.",
+          "resolutionNote": "As a/f1.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[GPT-6.2 chatgpt-p1002-20261214-ten f1] Article 15 §5 confirms the quoted base criminal fine for the named non-architect roles. Section 4 separately regulates settlement and its cap including surcharges; architects have a separate Chapter 7 regime including the 2024 amendment. The existing base amount is not a computed payable sum.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retain base amount and distinguish sanction regimes; verify the current general criminal-law and surcharge rules before computing an amount.",
+          "resolutionNote": "Base amount kept as a separate quantity; art. 15 § 4 settlement cap and architects' art. 16 regime named in a limitation; no computed payable amount.",
+          "resolutionEvidence": ["e1", "p-893d9d1ad9451b3191a4c9f1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-893d9d1ad9451b3191a4c9f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (incl. RD 4 February 2020 and RD 12 February 2021)",
+        "Insurance Act of 4 April 2014"
+      ],
+      "notes": "Findings verified against the archived texts and resolved."
+    },
+    {
+      "propositionId": "lk-53074c95-58c2-4970-970c-8e5bb341ef64",
+      "inputSha256": "ff420df4e68b41e8f2f385439af52520f20756be219da8fb224d57184d30db73",
+      "outputSha256": "a4964e980120eff7e2c162baea59b1945eb1b90c3c053bbd12b0345d27e4eb0f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "[Opus a f1] The definition is cited from the amending 2019 Act (art. 23); the binding text in force is art. 2, 8, of the consolidated Act of 31 May 2017 (archived as ten-year-liability-insurance-act-2017), inserted by W 2019-05-09/16 art. 23 with entry into force 1 July 2018 (art. 33). The wording is identical and still current.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from ten-year-liability-insurance-act-2017 art. 2, 8, and record that it applies \"voor de toepassing van deze wet\" (the 2017 Act, works on dwellings needing an architect) from 1 July 2018.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Added evidence from the consolidated Act of 31 May 2017, art. 2, 8 (e2, e4) and the Justel note giving entry into force 01-07-2018 (e3); amending art. 23 kept as origin.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-dacbaa59b1ff199b163302fa"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f1] Art. 33 brings chapter 11 (art. 23) into force retroactively on 1 July 2018; the archived consolidated Act of 31 May 2017 shows art. 2, 8° with that date and no later change (the Book 7 Act of 22 July 2026 amends arts 3 and 7, not art. 2). The record cites only the amending provision and gives no timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing 'in force from 1 July 2018 (art. 33)' and cite the consolidated art. 2, 8° of the Act of 31 May 2017 (ten-year-liability-insurance-act-2017) as primary evidence, noting its use in art. 3 of that Act.",
+          "resolutionNote": "Timing added: in force 1 July 2018 (2019 Act art. 33, chapter 11; Justel note).",
+          "resolutionEvidence": ["e3", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[GPT-6.2 chatgpt-p1002-20261214-ten f1] Article 23 inserted the closed structural shell definition into Article 2 point 8 of the 2017 Act. The definition is correct but does not itself establish liability, mandatory insurance or covered damage. Article 3 is a distinct coverage provision.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind the operative 2017 consolidated definition and link the separate scope/coverage record; preserve the distinction between stability or strength elements and wind/water tightness.",
+          "resolutionNote": "Limitation states the definition applies only for the 2017 Act and creates no liability or insurance duty by itself; consolidated text bound.",
+          "resolutionEvidence": ["e2", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ab08ef04c7d6548a44cd2fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dacbaa59b1ff199b163302fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0009584c04967a8b5aef8a0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (incl. RD 4 February 2020 and RD 12 February 2021)",
+        "Insurance Act of 4 April 2014"
+      ],
+      "notes": "Findings verified against the archived texts and resolved."
+    },
+    {
+      "propositionId": "lk-73a58596-6c29-4f6e-86e2-2560537d7ab7",
+      "inputSha256": "662eeb31ecf92c919c2fc85ae4a6c10e9602c605652805fe157617e2a279756a",
+      "outputSha256": "58c37e39fc60820b939d6971a30ac0a2384feca15bdbb1ef03f6ab5975c78c18",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1002-20261214-ten f1] Article 10 §2 supports at least three refusals, not automatic acceptance. A further implementing provision has now been identified: Article 15 of the Royal Decree of 4 February 2020, replaced by Article 1 of the Royal Decree of 12 February 2021, restricts admissible professional-liability applications to individual annual policies, versus individual project policies for decennial insurance. The record's generic reservation is insufficient for a complete application rule.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Archive and verify current Article 15 and the complete implementing conditions. Retain the three-refusal threshold, distinguish statutory eligibility from admissibility, and restrict any operational application advice to the applicable insurance format.",
+          "resolutionNote": "Royal Decrees of 4 February 2020 and 12 February 2021 are not archived; the reported restriction is neither confirmed nor stated. The action now says the record is a statutory eligibility to apply, not admissibility or acceptance, and the condition says the royal-decree acceptance conditions are unknown.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b8a1f94c3eaeebbcd536811",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (incl. RD 4 February 2020 and RD 12 February 2021)",
+        "Insurance Act of 4 April 2014"
+      ],
+      "notes": "No finding from the Opus reviews; GPT-6.2 MAJOR bounded (implementing royal decrees not archived)."
+    },
+    {
+      "propositionId": "lk-79a455e3-dc0d-4c75-9c13-96a653825e52",
+      "inputSha256": "0a6a968ba64d006dc7a3b4488d8d594d363a3a65b721b5bda9d194fcddf28f63",
+      "outputSha256": "a63ed012585b0fa16ab5d82e8a9581c354256673e8615f64eb46e808fd13f3e0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The 15-day period of art. 15, section 3, applies to reports on infringements by surveyors, coordinators and other service providers (chapter 6). For architects, art. 17, section 2, sets thirty days and allows registered mail with acknowledgement, handing over, fax or e-mail. The general title could suggest it applies to all professionals.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Narrow the title and actor to chapter 6 infringements (non-architect professionals) and add a limitation pointing to art. 17, section 2, for architects.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title narrowed to chapter 6 non-architect professionals; limitation points to art. 17 § 2 (thirty days, other delivery modes) for architects.",
+          "resolutionEvidence": ["e2", "e3", "p-e2a338eb09845dd73bd07f80"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. 15 sits in chapter 6 and concerns officials appointed by the King for infringements by surveyors, safety and health coordinators and other service providers; for architects art. 17 §2 sets thirty days with other delivery modes. The actor does not say this, so the title could be read as covering all professionals.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the actor as officials appointed by the King under art. 15 §1 and add that it concerns infringements by surveyors, safety and health coordinators and other service providers, not architects (art. 17 §2: thirty days).",
+          "resolutionNote": "Actor now the officials appointed by the King under art. 15 § 1, for infringements by chapter 6 professionals.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[GPT-6.2 chatgpt-p1002-20261214-ten f1] Article 15 §§1,3 concerns reports drawn up by officials appointed by the King, without prejudice to police powers, within the non-architect enforcement chapter. The fifteen-day trigger and registered delivery are correct. It is not a contractor filing deadline or a warning response period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Specify the report-drafting officials and chapter scope, retaining the statutory trigger and delivery method without assuming business days.",
+          "resolutionNote": "Actor specified; limitation states it is the officials' duty, not a filing or response deadline, and that the text does not say working days.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-893d9d1ad9451b3191a4c9f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5546674b7bfa8a1a76c7b8d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (incl. RD 4 February 2020 and RD 12 February 2021)",
+        "Insurance Act of 4 April 2014"
+      ],
+      "notes": "Findings verified against the archived texts and resolved."
+    },
+    {
+      "propositionId": "lk-8306a325-c983-4b9a-99d7-83de15fec9d4",
+      "inputSha256": "a7f19deb07afe26f130d77edbd01c7fd2943820c2c865b9e47af844646d8abf3",
+      "outputSha256": "0b757e6be43fbfa22ac8da4b1693dc9dfee2e80a9cb302820ad4fbed2f24cec7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. 5, 3, lists three included items a) to c); the record omits a) (consequences of failing to conclude or maintain any insurance contract or to lodge a guarantee) and puts b) and c) under \"conditions\", although they are inclusions, not prerequisites.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Move the a) to c) items to the action or a limitation as examples included in the exclusion, and add item a) with its quote.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Item a) added with quote (e4); items a to c moved from conditions to the action as included items.",
+          "resolutionEvidence": ["e4", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. 5, 3° lists three included cases with 'daaronder begrepen'; the record omits a) (consequences of failing to conclude or maintain an insurance contract or to lodge a surety) and files the inclusions b) and c) as conditions, although they are non-exhaustive examples, not prerequisites.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add 3° a) and state the three items as included examples of the permitted exclusion, not as conditions.",
+          "resolutionNote": "As a/f1.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1002-20261214 f1] Article 5 point 3 permits exclusion of total/partial nonperformance, including failure to take or maintain insurance or provide security as well as delay and rework. The two examples in the current record are not presented as exhaustive; no contradictory claim identified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Include or explicitly bound the omitted example (a), retain the permissive modality, and distinguish permitted exclusion from actual policy terms.",
+          "resolutionNote": "As a/f1; permissive modality kept; limitation distinguishes permitted exclusion from actual policy terms.",
+          "resolutionEvidence": ["e1", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0700d21ca9adac7f4d0f627",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (incl. RD 4 February 2020 and RD 12 February 2021)",
+        "Insurance Act of 4 April 2014"
+      ],
+      "notes": "Findings verified against the archived texts and resolved."
+    },
+    {
+      "propositionId": "lk-8358b731-31ee-4504-bbce-3f9c6daf4210",
+      "inputSha256": "84304c43817131b000910c8b2e9d48b6c27cfb51cfa1be7d8bd89db788912d36",
+      "outputSha256": "e5d026a270d57a52b1eed3ff4ed8bb8f194f5a9904c253a1d3f53b52e7880914",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] Chapter 11 (amendments to the 2017 Act) takes effect retroactively on 1 July 2018; the record correctly states it. The record could note that later amendments have their own dates (Law of 9 February 2024: 31 March 2024; Law of 22 July 2026 art. 40: 1 September 2027) and that art. 32 governs which contracts the Act applies to.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that the dates concern the original act only and name art. 32 as the application rule for contracts.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Art. 32 added as a condition with quotes (e2, e3); limitation lists later amendment dates (2024 Act, 31 March 2024; 2026 Act, art. 3 with art. 49 transition).",
+          "resolutionEvidence": ["e2", "e3", "p-24d3860568eda151a45c8b84"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] Later amendments have their own dates (Act of 9 February 2024: arts 16, 19, 19/1-19/5 from 31 March 2024; Act of 22 July 2026: art. 3 from 1 September 2027) and art. 32 ties application to contracts concluded from the respective entry-into-force dates. The record correctly states art. 33 but could mislead if used as the commencement of the current text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation listing the later amendment dates and summarising art. 32 (applies to contracts concluded from entry into force and to existing contracts covering service contracts concluded after it; insurers adapt at modification or renewal).",
+          "resolutionNote": "As a/f1; art. 32 summarised (new contracts, existing contracts covering later service contracts, adaptation at modification or renewal).",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[GPT-6.2 chatgpt-p1002-20261214-ten f1] Article 33 correctly states general commencement on 1 July 2019 and Chapter 11 on 1 July 2018. Article 32 also governs existing policies covering intellectual-services contracts concluded after commencement, with adaptation at specified changes or renewals. Commencement alone does not determine every policy's applicability.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Preserve dates and link Article 32's contract/application and policy-adaptation rules separately.",
+          "resolutionNote": "As a/f1.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0009584c04967a8b5aef8a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d3860568eda151a45c8b84",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (incl. RD 4 February 2020 and RD 12 February 2021)",
+        "Insurance Act of 4 April 2014"
+      ],
+      "notes": "Findings verified against the archived texts and resolved."
+    },
+    {
+      "propositionId": "lk-953caae6-39e6-4933-a536-a3f703db20ad",
+      "inputSha256": "bd329b0df79e8e418161380f02d1a93a200b8caa01e2bb966f0da745986ccac5",
+      "outputSha256": "4316ff3743447a9a482465ccd692beab1787a0645ed751d2bbc1a84040d07002",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1002-20261214 f1] Article 9 paragraph 1 is correctly expressed. The actor refers to a construction professional without explicit Article 2 role boundaries, and a public contract alone is not public-official status. Paragraph 2 concerns authority liability, not a second condition of paragraph 1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind the Article 2 definitions and restrict this exception to actual official status and authority cover; keep the paragraph 2 authority liability and separate decennial exception distinct.",
+          "resolutionNote": "Actor bound to art. 2 roles; limitation states cumulative official status and authority cover (public contract alone is not official status) and that paragraph 2 is a separate rule; EXCEPTION_TO lk-0e7bd236 added.",
+          "resolutionEvidence": ["e1", "p-a04e18598b0c42384496a347"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a04e18598b0c42384496a347",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (incl. RD 4 February 2020 and RD 12 February 2021)",
+        "Insurance Act of 4 April 2014"
+      ],
+      "notes": "No finding from the Opus reviews; GPT-6.2 minor resolved and EXCEPTION_TO link added (schema 1.2.0)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7510 propositions; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w7/stage-imp/run-lr5-opus-w7-ffc1-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

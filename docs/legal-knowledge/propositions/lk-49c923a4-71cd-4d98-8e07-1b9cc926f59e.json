@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-49c923a4-71cd-4d98-8e07-1b9cc926f59e",
   "kind": "obligation",
   "title": "Directive (EU) 2024/2853, who is liable (arts. 4(18), 8, 11(1)(g), 12(1) and 15): the manufacturer of a defective product or component; for a manufacturer established outside the EU also the importer, the authorised representative and, where there is neither, the fulfilment service provider; anyone who substantially modifies a product outside the manufacturer's control and then places it on the market or puts it into service is treated as manufacturer; a distributor is liable when no EU-established operator can be identified and it does not, within one month of the injured person's request, identify such an operator or its own supplier; several liable operators are jointly and severally liable and liability cannot be limited by contract; the directive binds the member states and no Belgian transposing act was found on 9 December 2026",
@@ -172,6 +172,7 @@
     "Art. 11(1) lists further defences (for example not having placed the product on the market, compliance with legal requirements, the state of scientific and technical knowledge); art. 18 lets member states keep or introduce exceptions to the last one. They are not detailed here. Art. 8(4) (online platforms treated as distributors under conditions) and art. 8(5) (national compensation schemes) are not stated in the claims either.",
     "For a construction or field-service company: whether fitting, adapting or overhauling an installation is a substantial modification depends on the product-safety rules for that product and on the facts; this proposition does not decide it.",
     "For Flie: if Flie records materials installed per work order, keeping the supplier and producer of each item would let the office answer an identification request within one month, which matters only where the company is itself a distributor or other economic operator under the directive as transposed (art. 4(14)): a person in the supply chain, other than the manufacturer or importer, who makes a product available on the market; whether an installing contractor is one is not decided here. Flie must not judge whether a modification is substantial or a product defective.",
+    "LR5 improvement 2026-12-16: split into lk-c2d64571-1ad5-4d17-86cd-70b126b27f55 (liable operators, art. 8(1)), lk-6f8828e1-3caa-4024-a841-97f00b57cc8c (substantial modifier, arts. 8(2), 4(18), 11(1)(g)), lk-f1822d35-b05e-45f6-ad14-187e7f63c174 (distributor, art. 8(3)-(4)), lk-a502a5c6-5d1e-4e9c-8a9b-a6d798ddd436 (joint and several liability, art. 12) and lk-4239a546-9ebc-45c5-94dc-1be9a4628873 (no limitation, art. 15) after two blind Opus initial reviews (run-lr5-opus-w10-017c-a and -b, package lp-017ce9faa8b3b0a3979222b6) found the record compound; recital 39 is now interpretive context. The original text is kept for history and must not be used.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -182,14 +183,16 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "178eeadcaaec453c89cf89a3c22a3612b7b7c5e4e52bacc8e4945d884f6844de",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 4(14), 4(18), 8, 11, 12, 15 and 18 and recital 39 of Directive (EU) 2024/2853 and Civil Code art. 6.44 were read; the condition for component manufacturers (art. 8(1)(b)) was added with its quote and the Flie note was limited to companies that are distributors. It is the text Belgium must transpose, not Belgian law in force: the proposition says so, and a construction company meets it as installer, modifier or distributor of products once Belgian law follows."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the liable operators (art. 8(1)), the substantial-modifier rule (arts. 8(2), 4(18), 11(1)(g)), distributor liability (art. 8(3)), joint and several liability (art. 12(1)) and the ban on limitation (art. 15), whose action covered only the distributor rule; two blind Opus initial reviews (run-lr5-opus-w10-017c-a and -b, package lp-017ce9faa8b3b0a3979222b6), 16 December 2026. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-c2d64571-1ad5-4d17-86cd-70b126b27f55",
+      "lk-6f8828e1-3caa-4024-a841-97f00b57cc8c",
+      "lk-f1822d35-b05e-45f6-ad14-187e7f63c174",
+      "lk-a502a5c6-5d1e-4e9c-8a9b-a6d798ddd436",
+      "lk-4239a546-9ebc-45c5-94dc-1be9a4628873"
+    ]
   }
 }

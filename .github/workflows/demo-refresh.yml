@@ -54,14 +54,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           AUTODEPLOY: ${{ vars.DEMO_AUTODEPLOY }}
           EVENT: ${{ github.event_name }}
+          TRIGGER_SUITE: ${{ github.event.workflow_run.check_suite_id }}
           PUBLIC_URL: ${{ vars.PUBLIC_URL }}
         run: |
           set -euo pipefail
+          # Reduced legal/tooling CI has a successful aggregate check, but no
+          # application build/smoke verdict. Do not scan main or contact Cloudflare
+          # on those completions. Scheduled/manual recovery still searches main.
+          if [ "$EVENT" = workflow_run ]; then
+            [[ "$TRIGGER_SUITE" =~ ^[0-9]+$ ]]
+            trigger=$(gh api "repos/$GITHUB_REPOSITORY/check-suites/$TRIGGER_SUITE/check-runs?per_page=100" --jq '[.check_runs[] | select(.app.id == 15368 and .conclusion == "success" and (.check_suite.id | type) == "number")] | group_by(.check_suite.id) | if any(.[]; (map(.name) | index("Lint, test, build, smoke and browser tests") != null) and (map(.name) | index("Static and repository checks") != null) and (map(.name) | index("Build, smoke and operational rehearsals") != null)) then "success" else "missing" end')
+            if [ "$trigger" != success ]; then
+              echo "Reduced or unverified CI completion; no demo deployment."
+              printf 'sha=\nupgrade=false\nreload=false\ndeploy=false\n' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
           sha=""
           if [ "$AUTODEPLOY" != off ]; then
             for candidate in $(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&per_page=20" --jq '.[].sha'); do
               conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$candidate/check-runs?per_page=100" \
-                --jq '[.check_runs[] | select(.name == "Lint, test, build, smoke and browser tests" and .conclusion == "success")] as $gates | [.check_runs[] | select(.name == "Static and repository checks" and .conclusion == "success") | .check_suite.id] as $full | if any($gates[]; .check_suite.id as $id | $full | index($id) != null) then "success" else "missing" end')
+                --jq '[.check_runs[] | select(.app.id == 15368 and .conclusion == "success" and (.check_suite.id | type) == "number")] | group_by(.check_suite.id) | if any(.[]; (map(.name) | index("Lint, test, build, smoke and browser tests") != null) and (map(.name) | index("Static and repository checks") != null) and (map(.name) | index("Build, smoke and operational rehearsals") != null)) then "success" else "missing" end')
               echo "CI on ${candidate::12}: $conclusion"
               if [ "$conclusion" = success ]; then sha="$candidate"; break; fi
             done

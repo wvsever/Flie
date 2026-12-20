@@ -4,11 +4,8 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
-  # Wake up when CI finishes so a green head merges without waiting for the schedule. The run
-  # uses main's definition and code; no pull-request code is checked out or executed.
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
+  # CI completion and label events go through merge-queue-wake.yml, which coalesces
+  # redundant pending successors. The cron and explicit dispatch remain recovery paths.
 
 permissions: {}
 
@@ -27,6 +24,7 @@ jobs:
       pull-requests: write
       issues: write
       actions: write
+      checks: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,7 +34,8 @@ jobs:
         run: |
           python3 .github/scripts/test-merge-queue.py
           python3 .github/scripts/test-merge-queue-batch.py
-      - name: Create restricted owner-PR merge token
+          python3 .github/scripts/test-merge-queue-recovery.py
+      - name: Create restricted review-only merge token
         if: vars.FLIE_OWNER_MERGE_APP_CLIENT_ID != ''
         id: owner-token
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
@@ -52,23 +51,34 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OWNER_MERGE_TOKEN: ${{ steps.owner-token.outputs.token }}
           QUEUE_ENABLED: ${{ vars.FLIE_MERGE_QUEUE_ENABLED }}
+          # The already enabled reviewed-import publication policy also authorizes exact verified import admission.
+          REVIEWED_IMPORT_PUBLISH_ENABLED: ${{ vars.FLIE_REVIEWED_IMPORT_PUBLISH_ENABLED }}
+          QUEUE_RELOAD: 'true'
           # Opt in only if measurements show the Factory usually executes after the preceding merge.
           SPECULATIVE_SYNC: ${{ vars.FLIE_MERGE_QUEUE_SPECULATIVE_SYNC }}
           # 1 disables integration batches; 2–8 bounds source PRs per protected merge.
-          BATCH_SIZE: ${{ vars.FLIE_MERGE_QUEUE_BATCH_SIZE || '4' }}
+          BATCH_SIZE: ${{ vars.FLIE_MERGE_QUEUE_BATCH_SIZE || '6' }}
+          # Optional preparation must yield to ordinary merges when its reservation expires.
+          BATCH_PREPARE_RESERVATION_SECONDS: ${{ vars.FLIE_MERGE_QUEUE_BATCH_PREPARE_RESERVATION_SECONDS }}
+          # Local Git resource bounds; the existing soft admission budget is unchanged.
+          QUEUE_GIT_MAX_FILES: ${{ vars.FLIE_MERGE_QUEUE_GIT_MAX_FILES }}
+          QUEUE_GIT_TIMEOUT: ${{ vars.FLIE_MERGE_QUEUE_GIT_TIMEOUT }}
+          QUEUE_GIT_MAX_MIB: ${{ vars.FLIE_MERGE_QUEUE_GIT_MAX_MIB }}
           # Optional bounds (repository variables; defaults in merge-queue.py): re-runs after a verified
           # infrastructure failure (0-5, default 2), minutes before a running CI run or an unanswered Factory
           # publish.sync stops holding the queue (default 120 and 240).
           INFRA_RETRIES: ${{ vars.FLIE_MERGE_QUEUE_INFRA_RETRIES }}
           CI_STUCK_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_CI_STUCK_MINUTES }}
+          # A queued runner is not active validation; release its main reservation sooner.
+          CI_QUEUE_WAIT_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_CI_QUEUE_WAIT_MINUTES }}
           FACTORY_GIVE_UP_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_FACTORY_GIVE_UP_MINUTES }}
         run: python3 .github/scripts/merge-queue.py
       - name: Dispatch a follow-up reconcile when the job budget is exhausted
         # GitHub's schedule can lag by hours and workflow-token CI runs start no workflow_run,
         # so the worker polls in-process and dispatches a successor only when it needs
         # another job. The concurrency group keeps at most one pending run.
-        if: always() && steps.reconcile.outputs.followup == 'true'
+        if: always() && (steps.reconcile.outputs.followup == 'true' || steps.reconcile.outcome == 'failure' || steps.reconcile.outcome == 'cancelled')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/merge-queue.yml/dispatches" -f ref=main
+          python3 .github/scripts/merge-queue.py --successor

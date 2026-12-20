@@ -1,0 +1,959 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5aed5e84c740c0fc6295e401",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-5aed-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c6044fd28b0e668e020e26e9e3969b6067f3ee46",
+  "startedAt": "2026-12-15T22:44:19Z",
+  "completedAt": "2026-12-15T22:47:26Z",
+  "assigned": [
+    "lk-0d248a2a-d1b9-4868-b39b-107d4dcc7081",
+    "lk-0fe14d8b-0acf-4175-b6b9-23524c64c44e",
+    "lk-1761ec88-5fae-4839-a30b-a4c8fb167fec",
+    "lk-88cd17b8-af1b-4376-9920-c7f5c3916a5c",
+    "lk-93286b32-1176-41db-aac3-28ccd3a8aab5",
+    "lk-b3d03b98-3111-4f0a-8224-e8ae9573a91b",
+    "lk-e03f1d26-d2d1-4660-a107-abad6710afed",
+    "lk-e0c3e9b5-0436-4135-9d36-bc5bde1cca36",
+    "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+    "lk-fd49b6e1-0f9a-433a-87cc-2c16d5ff9b76"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0d248a2a-d1b9-4868-b39b-107d4dcc7081",
+      "inputSha256": "41c3c6151c2801beaaeb0d60f38bbc080e8fe5323535100ded3f75b2b0cc5249",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "One record bundles independently amendable rules of the 1968 decree with different triggers and consequences: the separation distances of art. 3 (above-ground and buried tanks, valves and filling openings, screen reduction), the periodic examination by an approved body of art. 14.1, and the fire, smoking and sewer bans in the zone of art. 20.1, plus the force conflict for Flanders. Each of art. 3, 14 and 20 was amended separately (KB 21-08-1970, KB 01-10-1969, KB 13-09-1976, KB 17-06-1997).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (a) art. 3 distances with the screen derogation, (b) art. 14 periodic examination and report keeping, (c) art. 20.1 bans in the zone; keep the force conflict (Q-1b9e957f) as a shared limitation or a separate status record that each successor links to.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e5", "e6", "e8", "e10", "e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The 3 m reduction for a total capacity of at most 3 m3 also applies to valves and filling openings of above-ground tanks (art. 3.2.2, second paragraph) and of buried tanks (art. 3.3.2, second paragraph); the record states it only for the tanks, so the title's flat 5 m for valves, pumps and filling openings overstates the distance for small stores.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that up to 3 m3 total capacity valves and filling openings keep only 3 m from public roads and neighbouring property (art. 3.2.2 and 3.3.2).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 1.2 excludes stores already in operation when the decree came into force (1969), subject to art. 22; the record's scope statement omits this exclusion (it is only mentioned as 'read and not quoted').",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the art. 1.2 exclusion of stores in operation on 27 January 1969 (except art. 22) in the scope or exceptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 14.1 makes five years the outer limit: examinations take place before the term set by the approved body at the previous examination, and also after any major repair or at the request of the supervising official. 'The five-yearly examination is the periodic term' understates this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State 'at least every five years, before the term set by the body at the previous examination, and after major repair or on request of the supervising official'.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e12"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/3",
+          "explanation": "The claim that art. 17 is repealed for pressure equipment 'per the same note' is not supported by a quote; e14 is the note on art. 4 only.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the art. 17 note or drop the reference to art. 17.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3283e36c2102ed634a5c33f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3db9eea53d5bffd15504b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-493e88df46794d7b5e7ce2e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48d3738c2159b6a29665fec5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d14bd99104259c8a2038d821",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1849ab2c305178dff142b314",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66870b159597b3324ef2cdf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68661e46b6395680f64f2357",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58cbce783ed140905f68ff31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eab23280f38867cff9fa8042",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5f37e2d4ed93861ec100a29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0031c2cffdbb47b628b6c4fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3bbda60179131b6bbed9785",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-317fb19b22a40ed929bd5c13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bedb8f9763021a278efba97e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d4c80ca941835bec8463dd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4750c61332373dea5fb199a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93862a223fc1d2c7fb98ea3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-304a561dec5f70b44a79ab95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ec6de2c8f6a306984be00a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd7bdf29d1cde1758af8fe6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee5bea83819e35782dc601c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fb8fc3fac2e6b16d7f650af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a6f07fcfad003b772d4dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-607462343e60e67737f3e081",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9328a5e29bf5cb573afa4327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0185e8c3bfd22745950c9fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ff13ff53beacdd27a830b88",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Publication (if any) of Council of State judgment no. 52.260 in the Belgian Official Gazette",
+        "Flemish Executive decree of 7 January 1992 (VLAREM II 1992), art. 813",
+        "Royal decree of 13 June 1999 on pressure equipment, art. 34"
+      ],
+      "attestation": {
+        "propositionSha256": "41c3c6151c2801beaaeb0d60f38bbc080e8fe5323535100ded3f75b2b0cc5249",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An LPG tank at a contractor's depot or site that is a classified installation is within art. 1.1; force in Flanders stays unsettled as the record states.",
+        "blind": true
+      },
+      "notes": "Quotes, distances, force notes and the Council of State operative part checked against the archived passages; the force conflict is correctly kept unsettled and non-binding. Blocking only on atomicity."
+    },
+    {
+      "propositionId": "lk-0fe14d8b-0acf-4175-b6b9-23524c64c44e",
+      "inputSha256": "b8320bc2c6839128d74d4feff61d6043febe24458a0310bff792a7ec5f2cff65",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Four separate articles (26.4 information duties, 30 working hours and site transport, 34.3 accessibility and nuisance, 41 execution term) each impose their own penalty-clause duty with a different trigger and, in arts. 26.4 and 41, a per-day basis; each is independently amendable and sits with different City sanctions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into one record per article (26.4, 30, 34.3, 41), each with its trigger, its per-day basis where the article says so, and the shared commitment to apply the penalties and prove it on request.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e4", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title cites art. 34.1 while the cited passage and the condition are art. 34.3 ('Overtreden van de afspraken inzake veiligheid en minder hinder').",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 34.1 by 34.3 in the title.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c780b2026f51ef4f22db87f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30c9f7623d98a431c8ad1e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2423092d1cfc36ffc3be8a5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-171393f550d1f238da220974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d969d5facbffdab07e45ea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28cec38bca482112ca74ff2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e1a362b8fecd53ff19d749e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-953dbb5d48b889ab0c5b270a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6de29d516c5dff88767ae988",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-473262deed4be2bba04bb28b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ghent college decision setting the entry into force of chapter III and any later amendment of the NINF regulation"
+      ],
+      "attestation": {
+        "propositionSha256": "b8320bc2c6839128d74d4feff61d6043febe24458a0310bff792a7ec5f2cff65",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contracts between a client of utility or infrastructure works on Ghent public domain and its contractor; a Belgian construction company is the contractor side.",
+        "blind": true
+      },
+      "notes": "Wording of each penalty clause checked; content is correct, the record is compound."
+    },
+    {
+      "propositionId": "lk-1761ec88-5fae-4839-a30b-a4c8fb167fec",
+      "inputSha256": "55e7ac221e654e3b2482d3f307b66ab98bb328835565bfd15ca2d16641ad3865",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "explanation": "The definition of 'gevaarlijke vloeistoffen van groep 2' was not read; it does not change the operative ban. The bundle's context passage '§ 3. De verbodsbepalingen van § 2 gelden niet voor bestaande inrichtingen' belongs to other articles (e.g. 5.11.0.1), not to art. 5.15.0.5, which in the archive has only § 1 (void) and § 2.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ee5a1d9868da5e9a3e5cddf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74830bbf1e3eecfff0ca3afd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77b3aa24dec34e26b88c98ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fa26506596a8e69f35bbed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6be92769453c9643f4fb0e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2ca6aae462061f1a3378721",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e5178b43d95c59ff10c46f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68597ebd5853327cae86f819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a5b60c1ce02d6c60d2255ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274ab3b9bde924a8e76beabd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d19587eef5802e93ec92219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbc2cd715c75827e6747757a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96dc6b82f818c753f9caa6b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6c081d9d5c596f646cb17b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-825647deb7f308a753b0a035",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-013d8cfaf8094f130b682198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ade412b8c1204384053e87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e69f4d66255c71a3b05e1fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ca8b0b82b6a0e62a8c8d0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e13cf0daeea7f09742138475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f7b856825fd57740613fc3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "55e7ac221e654e3b2482d3f307b66ab98bb328835565bfd15ca2d16641ad3865",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's depot where 3 or more non-passenger motor vehicles or trailers are parked, or its vehicle workshop, falls under rubric 15 and chapter 5.15.",
+        "blind": true
+      },
+      "notes": "Art. 5.15.0.5 § 2 verified in the archived VLAREM II text (version from 1 October 2019); scope art. 5.15.0.1 and rubric 15 rows checked; vehicle definitions correctly marked as readings."
+    },
+    {
+      "propositionId": "lk-88cd17b8-af1b-4376-9920-c7f5c3916a5c",
+      "inputSha256": "2dc1060304ca353bc31aadeeb8a9d90e79e0dcc446163c40609896ca8bf19c15",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The record combines an optional state-of-place procedure (form, timing, invitation of the City at least one week ahead, hand-over before the works start, definition of 'contradictory') with a distinct legal consequence: when works start without a contradictory report or dated images accepted by all, the site zone is presumed to have been in good condition (category 3: same condition as the surrounding domain). The presumption has a different trigger and consequence and is the part that binds a contractor in practice.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (a) the optional state-of-place report and its form and timing, and (b) the presumption of good condition when no contradictory report or accepted dated images exist.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e8", "e10", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'obligation' for a provision whose core act is permissive ('kan ... opstellen'); only the form and timing apply if a report is made.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use a permission kind for the report record, and a rule or presumption kind for the presumption record.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c780b2026f51ef4f22db87f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2dc1060304ca353bc31aadeeb8a9d90e79e0dcc446163c40609896ca8bf19c15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to utility and infrastructure works on Ghent public domain; a contractor's photos and minutes are directly concerned.",
+        "blind": true
+      },
+      "notes": "Quotes checked against art. 27; content correct."
+    },
+    {
+      "propositionId": "lk-93286b32-1176-41db-aac3-28ccd3a8aab5",
+      "inputSha256": "8dca197cce85b52493e87163158a3ceb99c349c7cba1a8c1925ce1b5164e576a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Two articles with different triggers are merged: art. 35 (significant changes during execution need the City's agreement, road-safety changes reported directly) and art. 41 (execution term set in the signalling permit, consultation, terms for City-led works, extension decided by the City). The condition 'category 1 and 2 and specific works' belongs to art. 35 only, but the record's structure lets it read as limiting art. 41 too.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into an art. 35 record (limited to category 1, 2 and specific works) and an art. 41 record (no such limitation stated).",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 41 also states that the contractor executes the works as quickly as possible and within the agreed term to limit the execution period and nuisance; this contractor duty, the part most relevant to a construction company, is not captured.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the contractor's duty of art. 41 (second paragraph) in the art. 41 successor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28cec38bca482112ca74ff2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e1a362b8fecd53ff19d749e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548792ca6996d5c6362bd068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-953dbb5d48b889ab0c5b270a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6de29d516c5dff88767ae988",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-473262deed4be2bba04bb28b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8dca197cce85b52493e87163158a3ceb99c349c7cba1a8c1925ce1b5164e576a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to utility and infrastructure works on Ghent public domain where a construction company acts as contractor.",
+        "blind": true
+      },
+      "notes": "Quotes checked against arts. 35 and 41."
+    },
+    {
+      "propositionId": "lk-b3d03b98-3111-4f0a-8224-e8ae9573a91b",
+      "inputSha256": "109ad5888fb64d39843b63c969ebbc4e8d2f2a63c2f25de7ebdeab815cb1dde2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'At most 40 m2 of free space' paraphrases 'de aaneengesloten beschikbare ruimte voor het plaatsen en beladen van de inzamelrecipiënten'; the contiguity and the purpose (placing and loading containers) matter for the threshold.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 'contiguous space available for placing and loading containers of at most 40 m2' in the title.",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff99c095caa90ca6ea0a3c90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f488e816cd02e7ebaea103e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ba4de92bbc8481ebffeec65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b4f7ba364d27fa1d279f986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b60a9bede5f7acf8f8692bee",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending Flemish government decree that adds 30° to 32° to VLAREMA art. 4.3.2 § 1 (Official Gazette text)"
+      ],
+      "attestation": {
+        "propositionSha256": "109ad5888fb64d39843b63c969ebbc4e8d2f2a63c2f25de7ebdeab815cb1dde2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor producing construction and demolition waste on a Flemish site is a waste producer under art. 4.3.2 § 1 and may rely on § 5.",
+        "blind": true
+      },
+      "notes": "§ 1 list, the construction-waste paragraph, its calamity exception and § 5 conditions verified in the saved Codex version from 1 January 2027; §§ 2 to 4 read and not relevant to construction waste."
+    },
+    {
+      "propositionId": "lk-e03f1d26-d2d1-4660-a107-abad6710afed",
+      "inputSha256": "efcf01b6027d66fd35be55203dfe8d9b3118dcf0eeba5aba85a454333f5801d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83aaa1985261278a63b67198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b791ca094fb670aee683c3b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ab5c76403dee2d7aa954f1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d2e4447d994dd2a954964cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bd7d840ea27dc14a45154e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-129d9baf619e077302fb8a5f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Federal law of 20 February 1939 on the protection of the architect's title and profession (art. 4)"
+      ],
+      "attestation": {
+        "propositionSha256": "efcf01b6027d66fd35be55203dfe8d9b3118dcf0eeba5aba85a454333f5801d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out demolition, earthworks or technical works in Wallonia may meet works for which no architect is compulsory; the record states only the exemption list and leaves the assessment to the company.",
+        "blind": true
+      },
+      "notes": "Art. R.IV.1-2 (French-language version) and the replacement of R.IV.1-1 with its entry-into-force article checked; the open 'ou' reading and the stale reference to point B are correctly left unsettled."
+    },
+    {
+      "propositionId": "lk-e0c3e9b5-0436-4135-9d36-bc5bde1cca36",
+      "inputSha256": "6d682866900901258ea34ff09eb3d9c663eab8169da748fbdc7c56c5016092cf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Four articles (42 end of works and final check, 43 provisional acceptance, 44 guarantee period, 45 final acceptance) with different triggers, deadlines and consequences are combined in one deadline record; each deadline (immediately in GIPOD, next working day, 2 weeks tacit agreement, 4 months or 2 years guarantee, 2 months notice, 1 month) is independently amendable.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into one record per article (42, 43, 44, 45); add in the art. 43 record that on refusal or remarks the client informs its contractor through the minutes of the remaining works and planning.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e3", "e8", "e11", "e15"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exclusion of works where the City is (co-)client appears under the heading 'Interpretatieve nota Stad Gent' in art. 44; the record states it as an exception without noting that it is a Ghent interpretative note rather than the reproduced Code text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Note that the exclusion is part of the Ghent interpretative note on art. 44.",
+          "evidenceIds": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6de29d516c5dff88767ae988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-473262deed4be2bba04bb28b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e61319e3e1fd3cf2be8774a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ee5e766185cffe91d25eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e110d704d3e559aaf3d3c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00b27ffc1e65c2bea9e38b6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6d682866900901258ea34ff09eb3d9c663eab8169da748fbdc7c56c5016092cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to utility and infrastructure works on Ghent public domain; the contractor attends the final check and carries out repairs during the guarantee period.",
+        "blind": true
+      },
+      "notes": "Quotes checked against arts. 42 to 45; content correct."
+    },
+    {
+      "propositionId": "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+      "inputSha256": "4b0ddb1c577382e4ae08e9f82aebe0c3e3d599f5ce9c4b4149f655492fc10742",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The same article sets rules that change how the limits are counted and are missing: heavily soiled paper, cardboard and plastics count as non-recyclable and may remain in residual waste sent to incineration (point 1° of the rules valid before and after 1 January 2023); when post-sorting takes place the limits apply to the waste after the last sorting step, or to all waste on the site if that step cannot be shown (3°); from 1 January 2023 the limits apply to all waste in bags; shredding before sorting is restricted (2°). With 'exceptions: []' the record reads as if every piece counts regardless.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the heavily soiled paper and plastics exception, the post-sorting application point and the bag rule; mention the shredding restriction.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The ban on landfilling sorting (screen) residue of business residual waste (4°) is a separate rule with a different consequence (landfill ban under art. 4.5.1) and is not a condition of the 10 m3 composition limits.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the sorting-residue landfill ban to its own record or to limitations.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "This version ends on 31 December 2026; the note that the version from 1 January 2027 (1499469) is 'not in the passage index' is stale: the generated index now lists passages p-b89f15a35ffbb4a6597f2f42, p-3d8456abaa8336fc05973f24 and p-6d333ff0fb01c53658f39aed for it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Update the note and link or create the record for the version from 1 January 2027.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46b672e302a16e7e2c2770cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e9ea97f5d2d17760d511ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924f69bc071cf068795c0e01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0228b9e3e01162c7381e1ca2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4b0ddb1c577382e4ae08e9f82aebe0c3e3d599f5ce9c4b4149f655492fc10742",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The limits bind collectors and processors of business residual waste, and a contractor's residual-waste container is checked against them.",
+        "blind": true
+      },
+      "notes": "All quoted limits verified against art. 5.5.4.4 (version 1 July 2024 to 31 December 2026)."
+    },
+    {
+      "propositionId": "lk-fd49b6e1-0f9a-433a-87cc-2c16d5ff9b76",
+      "inputSha256": "f0ac8d285d11edf8e71fc7b275c44a01f0240685ff146f96fdacf7bb955da37e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The examples in the action text (use of the public road, installing equipment, storing materials, building permit) come from the Report to the King, not the operative art. 74; the title attributes them, the action does not.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mark the examples in the action as taken from the Report to the King.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "evidenceIds": ["e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f65a08f489b19f3849912c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496ab2e056ce6ee00eb8d4e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af86fce8790174f8a89b647a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be2cd1e1bed9a6e00dca43a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11ca35a52895962138c55994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f5172e3ae390226685ef6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f0ac8d285d11edf8e71fc7b275c44a01f0240685ff146f96fdacf7bb955da37e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company executing a Belgian public works contract of at least EUR 30,000 within art. 5 is the contractor addressed by art. 74.",
+        "blind": true
+      },
+      "notes": "Art. 74 and the scope rule of art. 5 (EUR 30,000) verified in the archived Justel text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.8,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

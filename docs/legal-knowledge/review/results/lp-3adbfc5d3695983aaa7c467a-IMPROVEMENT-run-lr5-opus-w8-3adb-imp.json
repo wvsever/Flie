@@ -1,0 +1,479 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3adbfc5d3695983aaa7c467a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-3adb-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0e863dc9c8d5178523f311258f510af4785346ba",
+  "startedAt": "2026-12-16T01:18:43Z",
+  "completedAt": "2026-12-16T01:27:57Z",
+  "assigned": [
+    "lk-45558677-c84c-4ddf-9115-aaef14e587c9",
+    "lk-82df3ad6-dbea-4886-a9a6-5a00ab9a89a6",
+    "lk-f76f70a3-75b1-4f6e-b857-27248f4df733"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-45558677-c84c-4ddf-9115-aaef14e587c9",
+      "inputSha256": "3644a5fe898bdf39b95c3701f211fd141c5c688450562a25d1b0dd2f02211fd2",
+      "outputSha256": "0e2fd813ade12b388a149bef0d4037db0b292fc1202dc7897f4da63740bd9c85",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus a f1] The record combines independently amendable rules from four articles with different triggers and consequences: the cessation action and its subject matter (art. 209), standing and venue (art. 211), international jurisdiction of Belgian courts (art. 212) and a subsequent damages claim (art. 216). The art. 212 jurisdiction rule and the art. 216 damages claim are not conditions of the cessation order, yet they are recorded under /conditions, which misstates the Boolean structure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Keep this record for art. 209 with standing under art. 211 § 3; move venue (art. 211 § 2, including the Brussels fallback when the defendant has no Belgian domicile, seat or establishment), international jurisdiction (art. 212 1° and 2°) and damages (art. 216) to separate records or to limitations, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the archived arts. 209, 211, 212 and 216: four rules with different triggers; arts. 212 and 216 are not conditions of the cessation order. Split into lk-99b692b6 (art. 209 with art. 211, §§ 1 and 3), lk-ba0a34bc (venue, art. 211, § 2, incl. the Brussels rule), lk-e550afa5 (art. 212, 1° and 2°) and lk-56a3a561 (art. 216).",
+          "resolutionEvidence": [
+            "p-1779c44e5c9d337d63b85dd6",
+            "p-119221a0f12afff665899838",
+            "p-efb5e7fc6e2442d4d3738393",
+            "p-810a48d443817788bdf19ef1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Art. 210 (decisions on rectification, erasure, ban on use or restriction of data processed in criminal investigations or proceedings belong exclusively to the public prosecutor or criminal judge) and art. 219 ('onverminderd artikel 210') are not mentioned; the empty exceptions array may be read as none.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 210 as an exception (low construction relevance).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 210 verified; stated as the exception of successor lk-99b692b6, with the art. 219 saving clause ('Onverminderd artikel 210').",
+          "resolutionEvidence": ["p-d2c972e0482301244bdbdc26", "p-1ade23382b809d9b262fbb35"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f3] Art. 220 lets the data subject mandate a qualifying non-profit body to bring judicial remedies on their behalf; the actor statement lists only the data subject and the supervisory authority.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a cross-reference to the art. 220 record (lk-7c3e5aa5-6b47-4b1a-b935-c0213e30a0ad).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 220, § 1 verified; successor lk-99b692b6 names the mandated body in its actor and refers to lk-7c3e5aa5 for the conditions.",
+          "resolutionEvidence": ["p-264ffe75aaa351d621def37b"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 210 (decisions on rectification, erasure or ban of data processed in criminal investigations or proceedings belong exclusively to the public prosecutor or criminal judge) and art. 220 (a mandated non-profit body may bring the claim on the data subject's behalf) qualify who decides and who brings the claim; both omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add art. 210 as an exception and mention art. 220 representation in the actor or limitations.",
+          "resolutionNote": "As for review a f2 and f3: art. 210 is the exception and art. 220 representation is in the actor of lk-99b692b6.",
+          "resolutionEvidence": ["p-d2c972e0482301244bdbdc26", "p-264ffe75aaa351d621def37b"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] The record combines the cease action (art. 209), venue and standing (art. 211), international jurisdiction (art. 212) and damages (art. 216). Acceptable as a procedural reference record, but art. 212 is stated without its saving clause for treaties and EU law ('Behoudens ... andersluidende bepalingen').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add the art. 212 saving clause; consider moving art. 216 damages to context.",
+          "resolutionNote": "Saving clause of art. 212 ('Behoudens ... andersluidende bepalingen in internationale verdragen ... of in het recht van de Europese Unie, en onverminderd ... Wetboek van internationaal privaatrecht') stated as the exception of lk-e550afa5; damages moved to their own record lk-56a3a561.",
+          "resolutionEvidence": ["p-efb5e7fc6e2442d4d3738393", "p-810a48d443817788bdf19ef1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f5495ae667b7cc804271f04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1779c44e5c9d337d63b85dd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2c972e0482301244bdbdc26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-119221a0f12afff665899838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efb5e7fc6e2442d4d3738393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-946d5579f143bca8c09c0b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-597272f5274d4fceb529737b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810a48d443817788bdf19ef1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-809b7e24d1a3a92695dfe2f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code arts. 1034ter to 1034sexies and art. 624 (archived, not analysed)",
+        "GDPR arts. 79 and 82 (archived, not analysed)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-99b692b6-083c-4646-b092-4616c441d3f7 (cessation action, art. 209, art. 211, §§ 1 and 3, art. 210 exception, art. 219), lk-ba0a34bc-97a1-48f7-ad5d-bd4229fdf3dc (venue, art. 211, § 2), lk-e550afa5-7e37-4ec5-af33-cbb38dd7b43a (international jurisdiction, art. 212) and lk-56a3a561-77c3-4583-8142-9fce101c9ece (damages, art. 216); entry into force (art. 281) checked; arts. 282-286 hold no rule for Title 5.",
+      "successorIds": [
+        "lk-99b692b6-083c-4646-b092-4616c441d3f7",
+        "lk-ba0a34bc-97a1-48f7-ad5d-bd4229fdf3dc",
+        "lk-e550afa5-7e37-4ec5-af33-cbb38dd7b43a",
+        "lk-56a3a561-77c3-4583-8142-9fce101c9ece"
+      ]
+    },
+    {
+      "propositionId": "lk-82df3ad6-dbea-4886-a9a6-5a00ab9a89a6",
+      "inputSha256": "8aa3894532a2add4f2fd78448093f4f557e857f5bf5e4881c72a02f9af0ac45e",
+      "outputSha256": "6bf1db504329970edec4803603aa685768bc3d1c4a2cb19ac10c6d0cb931af10",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Conditions 3 to 6 are not conditions of the art. 8 authorisation rule: they set out the art. 13 penalty, the conversion of special-law penalties under art. 78 of the Criminal Code and art. 1 of the Act of 5 March 1952, and two readings drawn from a parliamentary document. This combines independently amendable rules from three instruments with the prohibition and, under /conditions, misstates the Boolean structure (the prohibition does not depend on them). The penalty conversion is a shared rule that also affects lk-8853bc0c and lk-d3e7ffa5.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e18", "e25"],
+          "proposedCorrection": "Keep this record for art. 8 § 1 and § 8 (authorisation requirement and purpose limitation, with the § 1 third paragraph exception and the art. 10 duty). Put the art. 13 penalty in /quantities only, and move the art. 78 conversion and the parliamentary readings (conflict row 49) to a separate penalty-conversion record that this record and lk-8853bc0c / lk-d3e7ffa5 reference as a dependency.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 8, §§ 1 and 8, art. 8, § 7, art. 10, art. 13, art. 1 of the Act of 5 March 1952 and art. 78 of the Criminal Code are separate rules. Split into lk-8630eccf (art. 8, §§ 1 and 8, art. 13 penalty as stated, DEPENDS_ON the art. 10 and conversion records), lk-2fcfc967 (§ 7), lk-5b696421 (art. 10) and lk-c84eba02 (fine conversion; parliamentary readings in limitations as conflict row 49).",
+          "resolutionEvidence": [
+            "p-4ba614e5fb72acf6a03e0022",
+            "p-454c1ec471d505503a300a2e",
+            "p-ed894a002a53462446ca02c9",
+            "p-8200ecbf54e386a0e95771fe",
+            "p-ffcd467d4bd7204ab2e43494",
+            "p-2c025f9cf55afa75c207eb8e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "[Opus a f2] The explanatory memorandum and Council of State advice (SECONDARY) are correctly labelled as not law, but they sit in /conditions next to binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e25", "e29", "e31"],
+          "proposedCorrection": "Move the parliamentary readings to limitations or to the conflict record.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The memorandum and Council of State readings (chamber-doc-56-1373-001, SECONDARY) are no longer claims: lk-c84eba02 records them in its limitations as a parliamentary reading under closed conflict row 49, with the instrument value (x8) in the claim.",
+          "resolutionEvidence": [
+            "p-12fe0c0cad775cd933962218",
+            "p-4a3f44fd6f7f1fbea0451fbd",
+            "p-8b2b9918da3c6d18f783084c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f3] Art. 10 requires more than a DPO: adequate security measures, notification of the DPO's identity to the Minister of the Interior and a permanently updated information-security plan kept available to the Data Protection Authority. Art. 8 § 7, second paragraph (prior approval of changes to network connections) is also omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Complete the art. 10 condition and add the § 7 approval of changes.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified art. 10 (DPO, adequate security measures, notification of the DPO's identity to the Minister, permanently updated information-security plan available to the DPA) and art. 8, § 7, second paragraph (prior approval of changes) with its third paragraph; stated in full in lk-5b696421 and lk-2fcfc967.",
+          "resolutionEvidence": ["p-ed894a002a53462446ca02c9", "p-454c1ec471d505503a300a2e"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record bundles at least four independently amendable rules: the prohibition and authorisation regime (art. 8 §§ 1, 8), the network-connection declaration (§ 7), the DPO requirement (art. 10), and the general criminal-penalty conversion regime (art. 78 Criminal Code, art. 1 of the Act of 5 March 1952) together with a parliamentary reading (explanatory memorandum, Council of State advice). The conversion rules and the memorandum are not conditions of the prohibition; placing them under 'conditions' misstates the Boolean structure and mixes a non-binding parliamentary text into the rule's conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e12", "e15", "e18", "e25"],
+          "proposedCorrection": "Keep this record to art. 8 §§ 1 and 8 (prohibition, authorisation, exemption where a law provides, art. 13 second paragraph penalty); move § 7 and art. 10 to their own records or context; move the art. 78/1952-Act conversion and the memorandum reading to a separate penalty-conversion record (or limitations), linked as a dependency.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "As for review a f1: split into four successors; § 7 and art. 10 have their own records and the conversion rule and memorandum reading are in lk-c84eba02.",
+          "resolutionEvidence": [
+            "p-4ba614e5fb72acf6a03e0022",
+            "p-454c1ec471d505503a300a2e",
+            "p-ed894a002a53462446ca02c9",
+            "p-2c025f9cf55afa75c207eb8e"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f2] Art. 13 last paragraph allows reduction for mitigating circumstances, whereas art. 78 § 5 excludes mitigating circumstances only for levels converted under § 1, 6° to 9°; not mentioned, though relevant to the conversion discussion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e18"],
+          "proposedCorrection": "Mention art. 13 fifth paragraph and art. 78 § 5 in the penalty record.",
+          "resolutionNote": "Verified art. 13, last paragraph and art. 78, § 5 (no mitigating circumstances for § 1, 6° to 9°, unless the special law applies art. 85 of the 1867 Code); lk-c84eba02 states both and that § 5 depends on the open prison-term conversion; lk-8630eccf states art. 13, last paragraph.",
+          "resolutionEvidence": ["p-8200ecbf54e386a0e95771fe", "p-2c025f9cf55afa75c207eb8e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82254d01597b7b72bd945013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ba614e5fb72acf6a03e0022",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-454c1ec471d505503a300a2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7abdda0a01e8590ba4d95d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8203a9d727b8732655c06688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed894a002a53462446ca02c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0ec064ffd6e49b0e91ee70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941ec1f47b1e649351559737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8200ecbf54e386a0e95771fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1ae896c7a5dd45c283148fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9176d21afaf7cba77e6c1a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3b8f4dc2e504570c4506ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-921320cb5ed6a2ab70699e85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc91535363a859ccc5657335",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12fe0c0cad775cd933962218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf1ed301404a73ca32a7f939",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a3f44fd6f7f1fbea0451fbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94c0baade4ecf8c76b989bf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca2e23fca2a9677f5fc705aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b2b9918da3c6d18f783084c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea0d2f18e3456d586e6a3f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 16 March 2026 amending the Act of 5 March 1952 (numac 2026002190, not archived as a separate text)",
+        "Act of 19 December 2025 raising the surcharges (not archived)",
+        "Royal decree under art. 8, § 7 on cases without authorisation (none found)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-8630eccf-8cc4-4a50-ac5b-ee316985fc48 (art. 8, §§ 1 and 8), lk-2fcfc967-51c8-47a8-a3d3-1594abb9c2aa (art. 8, § 7), lk-5b696421-3d43-44f4-8226-cc8827659bf9 (art. 10) and lk-c84eba02-7a88-47ab-9628-d8678885c5e0 (conversion of the art. 13 fine). Text references to the original remain in the limitations of lk-8853bc0c and lk-d3e7ffa5 and in open-question row 49 (not assigned, not edited).",
+      "successorIds": [
+        "lk-8630eccf-8cc4-4a50-ac5b-ee316985fc48",
+        "lk-2fcfc967-51c8-47a8-a3d3-1594abb9c2aa",
+        "lk-5b696421-3d43-44f4-8226-cc8827659bf9",
+        "lk-c84eba02-7a88-47ab-9628-d8678885c5e0"
+      ]
+    },
+    {
+      "propositionId": "lk-f76f70a3-75b1-4f6e-b857-27248f4df733",
+      "inputSha256": "31ebb47e7ed2a3bcbc67f76f3c8448c5c2b18ef1549902a832b8537fa886479e",
+      "outputSha256": "0feb145702430c8fe6918d375360811da2a12245dd0eb850edd6de54a2d31ac8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Case 1° applies only 'voor zover dat noodzakelijk is voor het beheer van hun eigen geschillen' and case 2° only 'in zoverre de verdediging van de belangen van hun cliënten dit vereist'; the action drops the necessity qualifier for 1°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Add 'insofar as necessary' to case 1°.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified 'voor zover dat noodzakelijk is voor het beheer van hun eigen geschillen'; successor lk-4498f97d states the necessity qualifier for case 1°.",
+          "resolutionEvidence": ["p-73580544296c7dd00f07dcc2"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] Art. 10 § 2 (access-category list and confidentiality) is a separate controller obligation, not a condition of the § 1 cases. Accepted as a justified non-split because the title states it, but it should sit in the action rather than in conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e10", "e6"],
+          "proposedCorrection": "Move § 2 to a second action clause or a linked record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Art. 10, § 2 moved to its own obligation record lk-7d1bc145.",
+          "resolutionEvidence": ["p-73580544296c7dd00f07dcc2"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. 10 contains two independently amendable rules with different modality: § 1 is a closed list of cases in which processing is permitted (prohibition/permission), § 2 is a separate obligation on controller and processor (access-category list, availability to the authority, confidentiality). Modelling § 2 as a condition of the § 1 prohibition implies that processing in a listed case becomes lawful only once the list exists, which the text does not say.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e10"],
+          "proposedCorrection": "Split: keep § 1 (permitted cases) here; create a separate obligation record for § 2 (parallel to lk-142fa403 for art. 9), linked to this one.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: § 1 is a closed list of permitted cases and § 2 a separate controller/processor duty; the text does not make lawfulness depend on the list. Split into lk-4498f97d (§ 1) and lk-7d1bc145 (§ 2).",
+          "resolutionEvidence": ["p-73580544296c7dd00f07dcc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-603efce9e299c0f04265285e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73580544296c7dd00f07dcc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af5fcf072f205e6471c4881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-badb9f7c819a6271f9a94245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f2240b8152a5e63d28971b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e74b385b64091551650f5c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-4498f97d-836d-4a61-a001-8927131cf47c (art. 10, § 1) and lk-7d1bc145-bbaf-46e6-b04c-1f9c52ba88ef (art. 10, § 2), each with Title 1 and territorial scope (arts. 4 and 6), entry into force (art. 281) and the transitional art. 282.",
+      "successorIds": [
+        "lk-4498f97d-836d-4a61-a001-8927131cf47c",
+        "lk-7d1bc145-bbaf-46e6-b04c-1f9c52ba88ef"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7582 propositions; no error or warning for the edited or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7582 records, 1155 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w8/stage-imp/run-lr5-opus-w8-3adb-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

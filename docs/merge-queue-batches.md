@@ -6,17 +6,38 @@ The queue may combine up to four existing ready, owner-authored source PRs (conf
 
 ## Admission
 
-- Same repository, non-draft, unblocked, non-priority main PRs with successful CI on each exact head.
+- Same repository, non-draft, unblocked main PRs with successful CI on each exact head.
 - No unresolved conversations or outstanding changes requested. External contributors retain the ordinary review path.
-- Priority PRs stay on the ordinary path. The current in-flight ordering is retained.
-- Only normal added/modified Markdown or authored legal-record files recognized by CI routing, up to 100 total.
-- No overlapping paths, deletions, renames, executable files, symlinks, generated JSON or application/workflow code.
-- A source path must be unchanged in main since its merge base. A Factory publication must already include current
-  main; stale Factory publications continue through the existing fenced publish.sync flow, not a substitute merge.
+- Priority is a selection order, not a global batching veto. Search the first twelve candidates and skip at most
+  three incompatible PRs. Before creating a group, a bot-authored durable comment reserves each skipped PR's
+  next turn; no subsequent batch may overtake it, even after worker restart or source-head change.
+- Normal added/modified Markdown, authored legal records, and narrowly scoped frontend/backend application
+  source files are eligible, up to 100 total. Application changes require full combined CI.
+- Overlapping paths are refused except for deterministic, nonoverlapping UTF-8 line edits to
+  `docs/texts-to-download.md` against the exact current main blob. Competing edits or insertion boundaries
+  are refused. No deletions of files, renames, executable files, symlinks, generated JSON, test source,
+  workflow, dependency or Factory executor code.
+- A source path must be unchanged in main since its merge base. Factory publications must include current main
+  before final admission. The preparation phase below may synchronize several stale Factory publications together.
+
+## Factory batch preparation
+
+If fewer than two compatible green PRs are ready for a combined merge, the queue can prepare two to eight
+compatible source PRs without moving main. For stale Factory publications it files individual durable `publish.sync` requests
+with `expectedHead` and `expectedBase`, and dispatches one serialized sweep for all new requests. The Factory refuses
+a mismatched base or head before running publication checks and verifies both again before pushing. The legacy
+unbound request contract remains unchanged for individual processing. Requests are separately idempotent and fenced
+by the exact head/base; no agent or queue process bypasses publication validation.
+
+The queue starts or approves CI on all prepared current heads, so their runs can overlap. Final admission repeats
+the normal exact-head-green and disjoint-path checks; stale source heads never enter a group. A refusal, timeout
+(10 minutes per pending preparation request), red CI or an exhausted fairness fence returns control to the ordinary queue. This is
+not an atomic multi-branch push: partially prepared source branches remain independently valid and queued.
 
 ## Execution
 
-The queue constructs the exact union tree on the current main tree, with a commit whose ordered parents are main
+The queue constructs the exact union tree on the current main tree (including the independently recomputed
+shared-backlog line merge if applicable), with a commit whose ordered parents are main
 and every exact source head. Its deterministic integration branch and PR body bind the base and source heads.
 The branch is not admitted to the ordinary queue. Fresh required CI runs on the combined tree; the LR7 pipeline
 also passes for relevant legal data. Existing source PR checks are not replaced by a green group check.
@@ -32,3 +53,61 @@ PRs remain in the ordinary queue. The deterministic closed group prevents retryi
 A refused or unavailable group cannot authorize a merge. Existing in-flight groups should be resolved before
 disabling the feature. Start conservatively and measure combined CI, actual source PR closures and throughput
 before broadening the eligibility rules.
+
+The ordinary and integration merge paths verify the actual required check from GitHub Actions (app 15368), not
+only the workflow conclusion. If a synthetic test merge has a check, the parents must match current main and the
+source head and that check must be green; otherwise the head check must be green. The merge API remains the final
+authority. The specific HTTP 405 "Required status check ... is expected" may be retried within five minutes of
+the successful CI run, up to three refusals per exact head/base/run in one worker. Other ruleset failures remain
+blocking. A missing or non-green check never authorizes a merge. Retry counters are per worker, not durable;
+the CI age bound prevents indefinite immediate retries across restarts.
+
+The worker logs batch candidate, selected, deferred and file counts with rejection reasons. After trusted queue
+policy files change on main, a running worker yields at the next safe polling boundary and requests a fresh checkout.
+
+## Bounded speculative merge train
+
+While an active integration PR waits for validation, the worker can prepare **one**
+successor batch on its predicted integration tree. It uses the existing file and
+member limits, requires a compatible ordered prefix, and never records speculative
+fairness deferrals. Factory publications are excluded from speculation because
+their exact-head/base synchronization must run on actual main.
+
+The immutable `merge-queue/speculation/<predecessor-head>` ref pins the predicted
+tree, ordered source heads, predecessor PR/base, and current protection-rule
+fingerprint. A restarted worker recognizes the ref and does not launch more
+speculative checks. At most two missing or held source CI runs are started or
+approved per predecessor; already running or green checks are left alone. No
+speculative PR, force push, CI cancellation, Factory request or protected merge
+is performed. Failed, changed or abandoned predictions have no effect on the
+ordinary queue. A crash before optional source CI starts simply leaves that work
+to the existing preparation path.
+
+When the predecessor merges, the ordinary queue selects the next batch from
+fresh state. It independently reconstructs the exact tree and checks every
+source head, review and CI. A predicted tree is equivalent only if the
+predecessor really merged into the observed main commit, its actual tree and
+ordered source heads match, the reconstructed tree matches, and the protection
+fingerprint is unchanged. Any discrepancy discards the prediction. Speculative
+refs never authorize a merge. The normal integration PR still requires fresh
+combined-head CI and applicable LR7 checks, exact parent/tree verification,
+live required-check verification and the protected merge endpoint.
+
+### Throughput and validation boundary
+
+PR #504's CI run [49720323849](https://github.com/wvsever/Flie/actions/runs/49720323849)
+took 271 seconds (04:41:59–04:46:30 UTC). This is an observed source CI duration,
+not an observed integration-group duration. A deterministic four-batch comparison
+using 271 seconds for each source and combined validation phase gives 2,168
+seconds sequentially and 1,355 seconds with one-batch overlap (37.5% shorter
+makespan; 1.60x throughput), assuming compatible next batches with two source
+heads needing CI, available runners, and no invalidation or other overhead.
+Already-green sources have no CI-wait improvement. Live throughput is not yet
+measured.
+
+Combined-tree CI on a speculative ref was deliberately not enabled: the
+protected GitHub merge creates a new main SHA, and the subsequent integration
+commit must bind that exact actual parent. A check on a predicted head is not
+a check on the new integration SHA; duplicate full CI would consume runners
+without satisfying strict required checks. Independent source validation is
+overlapped instead. Current combined CI/LR7 parallelism is unchanged.

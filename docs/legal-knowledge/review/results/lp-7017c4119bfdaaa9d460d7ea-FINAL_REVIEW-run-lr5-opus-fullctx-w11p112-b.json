@@ -1,0 +1,688 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7017c4119bfdaaa9d460d7ea",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w11p112-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ed14d9ef19cbfdb3c889327ac28ee228ec2e09e1",
+  "startedAt": "2026-12-15T21:25:47Z",
+  "completedAt": "2026-12-15T21:28:49Z",
+  "assigned": [
+    "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+    "lk-47f4364c-db3f-4846-b262-8988321a843c",
+    "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+    "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+    "lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8",
+    "lk-d952d541-6347-4755-81a0-72dac444becd",
+    "lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a",
+    "lk-446a819f-a18d-4bb3-9e3a-96a5c38989ef",
+    "lk-d8754177-9107-4a75-923f-1a5f9580bb7b",
+    "lk-da0cd4b4-f880-4e12-8697-9271ec395743"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+      "inputSha256": "24268d84bb54eef10c4996e9bd3c538ede10a73bd628a2c85adbf952746e576a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The duty of art. 31quater section 2 applies only within section 4 of chapter V of the Welfare Act, whose art. 31bis section 2 limits it to temporary or mobile construction sites where works with a total amount excluding VAT equal to or above EUR 500,000 are carried out (threshold-royal-decree-2016-02-15). The record leaves conditions empty and mentions EUR 500,000 only when summarising RSZ guidance, unlike sibling record lk-8d0d007c, which states it as law. Also not stated: the contractor that must make the art. 30bis declaration is assimilated to the execution directorate (art. 31bis section 1, last paragraph).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing welfare-act-1996 art. 31bis section 2 (passage p-d03fc06e3dd6188a0260f476): the section applies to temporary or mobile construction sites with works of a total amount excluding VAT equal to or above EUR 500,000 (boundary included); add to the actor that the contractor making the art. 30bis declaration is assimilated to the execution directorate.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "24268d84bb54eef10c4996e9bd3c538ede10a73bd628a2c85adbf952746e576a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Welfare Act chapter V, section 4 (arts. 31bis to 31octies) applies to Belgian temporary or mobile construction sites; a Belgian construction company acting as contractor or subcontractor is in scope where the site meets art. 31bis section 2.",
+        "blind": true
+      },
+      "notes": "Art. 125 wording, art. 129 commencement, consolidated art. 31quater and RD 16 September 2026 art. 8 verified. Threshold of art. 31bis section 2 not stated as legal scope (minor)."
+    },
+    {
+      "propositionId": "lk-47f4364c-db3f-4846-b262-8988321a843c",
+      "inputSha256": "5010c95f7dd9c976d3a981cb31f40cc9b40188939c9f981a4cca2f9bf3bae8cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5010c95f7dd9c976d3a981cb31f40cc9b40188939c9f981a4cca2f9bf3bae8cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Welfare Act chapter V, section 4 (arts. 31bis to 31octies) applies to Belgian temporary or mobile construction sites; a Belgian construction company acting as contractor or subcontractor is in scope where the site meets art. 31bis section 2.",
+        "blind": true
+      },
+      "notes": "Art. 127 amendments and own-means derogation verified against Programme Act and consolidated art. 31sexies; threshold and persons covered are bounded in limitations."
+    },
+    {
+      "propositionId": "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+      "inputSha256": "7be5dbd86717ed76c3ede90b3c00bde8f5b1a26b027155f9a2fb19a931c8803f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-25f371e1113041ed758bc460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7be5dbd86717ed76c3ede90b3c00bde8f5b1a26b027155f9a2fb19a931c8803f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Welfare Act chapter V, section 4 (arts. 31bis to 31octies) applies to Belgian temporary or mobile construction sites; a Belgian construction company acting as contractor or subcontractor is in scope where the site meets art. 31bis section 2.",
+        "blind": true
+      },
+      "notes": "Art. 124 replacements of 5 and 6 and new 7 verified; consolidated art. 31ter section 2 matches. Art. 123 commencement in the same passage concerns the preceding chapter and is not relied on."
+    },
+    {
+      "propositionId": "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+      "inputSha256": "1ffed023c1df3b3d96fb071ccd864b3bd20210500bf80c82bae71672a06e775f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08e7192b9c52777d0f568d10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1ffed023c1df3b3d96fb071ccd864b3bd20210500bf80c82bae71672a06e775f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Welfare Act chapter V, section 4 (arts. 31bis to 31octies) applies to Belgian temporary or mobile construction sites; a Belgian construction company acting as contractor or subcontractor is in scope where the site meets art. 31bis section 2.",
+        "blind": true
+      },
+      "notes": "Art. 126 and consolidated art. 31quinquies verified; EUR 500,000 threshold (art. 31bis section 2, RD 15 February 2016) correctly stated with inclusive boundary. Sanction under Social Penal Code art. 132, 10 not in scope of record."
+    },
+    {
+      "propositionId": "lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8",
+      "inputSha256": "bd2747eb3dde31039c7b4c09852a9187e7c535086aa14d09313167f7ec16f7e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06a50aa47a73d628a4081a40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d8091907b19bcb1f392e609",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bd2747eb3dde31039c7b4c09852a9187e7c535086aa14d09313167f7ec16f7e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Welfare Act chapter V, section 4 (arts. 31bis to 31octies) applies to Belgian temporary or mobile construction sites; a Belgian construction company acting as contractor or subcontractor is in scope where the site meets art. 31bis section 2.",
+        "blind": true
+      },
+      "notes": "Art. 130 and 131 verified; Social Penal Code art. 132/1 current and future versions and art. 101 level 1 (EUR 80 to 800, version in force 1 September 2026) checked in the archived PDF."
+    },
+    {
+      "propositionId": "lk-d952d541-6347-4755-81a0-72dac444becd",
+      "inputSha256": "b0d1aea1c98a99d6ccc88e8edaa85d0d6831201f26be66572c4e3ebebb37402b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions 2 to 4 are RSZ guidance, advisory opinions and parliamentary statements that the record itself says do not concern art. 31septies. They are labelled as not law, but placing them in the conditions array lets a consumer read them as prerequisites of the amended access rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e11", "e18"],
+          "proposedCorrection": "Move conditions 2 to 4 (evidence e7 to e14 and e18 to e22) into limitations as context, keeping only the first condition (scope of the first paragraph versus the third paragraph) as a condition.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b23182f24e79625c7b15d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f1c32cefff2cab45e67547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b27154dc40c3df74ea3f01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d037e9c12335499c2a8986ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff8c879ceb6c69353102cf94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e98360e5e84f441bf0d12c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d84646e9001b33a9e79f8fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23fbd5817c4c90410a355e2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bea87936127c0c5b783a42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4204a25ab33f47b40264dd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-487602b358727ca124d4c4dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfa84f645166527572e18812",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61d8dc52a7a42d62326094d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a6651e43bf44eb723ac8a33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a7fc9a1fe8fc55b1ac4e79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b71897324f9dd9321c5f6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c9403ffa849c83ae2ef5e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-152e32985eb49f99968a747e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4bdfe12e05e792dfd89132c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc486dba6e7deb19aa02d81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8022941ba2ffba6aede46692",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7afb3b54ec56f29da1ac85f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce0ffc083ee50d5236494c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47238a5ef17df6a6de24514b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b0d1aea1c98a99d6ccc88e8edaa85d0d6831201f26be66572c4e3ebebb37402b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Welfare Act chapter V, section 4 (arts. 31bis to 31octies) applies to Belgian temporary or mobile construction sites; a Belgian construction company acting as contractor or subcontractor is in scope where the site meets art. 31bis section 2.",
+        "blind": true
+      },
+      "notes": "Art. 128 and consolidated art. 31septies first paragraph verified; scope correctly limited to inspectors and social security institutions. Guidance items sit in conditions (minor)."
+    },
+    {
+      "propositionId": "lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a",
+      "inputSha256": "688a2e9d644ba3ddf5960147f91e44c1d96acf990b4451d3be9ca5c71c9d0b3d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states without limit that an operator may rely on other entities' technical and professional ability. Art. 78, last paragraph, leaves the detailed rules to the King, and the archived royal decree of 18 April 2017 (public-procurement-award-royal-decree-2017-04-18, art. 73 section 1, applying art. 78 of the Act) sets binding conditions: for criteria on educational and professional qualifications (art. 68 section 4, 6) or relevant professional experience, the operator may rely on other entities only if they will perform the works or services for which that capacity is required; the operator must show it will have the necessary resources, notably by producing those entities' commitment; the authority checks that those entities meet the selection criteria and have no exclusion grounds, must require replacement of an entity with a mandatory exclusion ground or that fails a selection criterion, and may require replacement for optional exclusion grounds, and refusal leads to non-selection. Section 2 requires the operator to state for which part it relies and which entities. A tenderer following the record could cite a group company's or subcontractor's references without that entity carrying out the work, or without a written commitment, and be rejected. The limitation that the royal decrees were not read does not make the unconditioned title correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions citing public-procurement-award-royal-decree-2017-04-18 art. 73 sections 1 and 2: (a) for qualification and relevant professional experience criteria, reliance only if the entity will itself perform the works or services concerned; (b) the operator proves it will have the resources, e.g. by the entity's commitment; (c) the authority verifies the entity against selection criteria and exclusion grounds and must or may require its replacement, failing which the operator is not selected; (d) the operator states the part of the contract and the entities in the ESPD and tender. Narrow the title accordingly, note that for limited-value contracts (art. 4 section 3 of the RD) art. 73 does not apply, and replace the limitation saying the implementing royal decrees were not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7d24fd69c20041bfe9d5698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdbf943c15acaf6f12a06d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff9db88ad678df660ad612b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "688a2e9d644ba3ddf5960147f91e44c1d96acf990b4451d3be9ca5c71c9d0b3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company tendering for public works contracts in the classic sectors falls within title 2 of the Public Procurement Act of 17 June 2016 and its award royal decree.",
+        "blind": true
+      },
+      "notes": "Art. 78 quotes verified. Binding conditions in award RD 18 April 2017 art. 73 section 1 (archived) are missing: performance requirement for qualifications and experience, proof of available resources, verification and replacement of relied-on entities."
+    },
+    {
+      "propositionId": "lk-446a819f-a18d-4bb3-9e3a-96a5c38989ef",
+      "inputSha256": "b7d5ae91035d3a97655028d4f72afc0392891cfaed6d6fe50c2241f62329c66b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1d1f6863374733b672906076",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e007068f5693bd9acf58c3ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70892b4281a5390678168990",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3b8c2acc112715b69d320d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd3872d580ca33f148430de1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b7d5ae91035d3a97655028d4f72afc0392891cfaed6d6fe50c2241f62329c66b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company tendering for public works contracts in the classic sectors falls within title 2 of the Public Procurement Act of 17 June 2016 and its award royal decree.",
+        "blind": true
+      },
+      "notes": "Art. 62 RD 18 April 2017 quoted correctly, including EUR 3,000 tolerance, Telemarc check, twenty days, last expired quarter (amended by RD 15 April 2018) and limited-value exclusion under art. 4 section 3."
+    },
+    {
+      "propositionId": "lk-d8754177-9107-4a75-923f-1a5f9580bb7b",
+      "inputSha256": "bd83e7a65f245cb2fe28d46bf9a0fba50eb6c3b6e9087356ce59aa433b5f69b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e007068f5693bd9acf58c3ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70892b4281a5390678168990",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526e5aa7836de52d1d487c02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3b8c2acc112715b69d320d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd3872d580ca33f148430de1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bd83e7a65f245cb2fe28d46bf9a0fba50eb6c3b6e9087356ce59aa433b5f69b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company tendering for public works contracts in the classic sectors falls within title 2 of the Public Procurement Act of 17 June 2016 and its award royal decree.",
+        "blind": true
+      },
+      "notes": "Art. 63 RD 18 April 2017 and art. 92 of the Act (EUR 30,000, Justel to 16 February 2026) verified; conditions and exceptions match the text."
+    },
+    {
+      "propositionId": "lk-da0cd4b4-f880-4e12-8697-9271ec395743",
+      "inputSha256": "b542969ca2a446db91c68e54d5d6b05452da77e85fd8d8ec3221b47a7ad66bfa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-df0003c42b20e391a06576f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258fb3e61696574336d6bee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f893a01906e298c9311c594",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6e0acba46cb3ad2b05c47d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afe61522f3eb5d75bc6b93d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efde5a5d86f4272bc982dfee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e32324d6420a081a27645cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b542969ca2a446db91c68e54d5d6b05452da77e85fd8d8ec3221b47a7ad66bfa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The PC 124 agreement made binding by royal decree of 26 October 2015 covers construction undertakings using construction agencies, and art. 30bis and Recovery Code art. 53 apply to works on immovable property by Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Agreement art. 7 last paragraph, art. 30bis section 1, 4 and Recovery Code art. 53, 4 quotes verified; current status of the agreement and of WIB 92 art. 400 ff. are bounded in limitations."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.3,
+      "detail": "run once by the orchestrator at a6d52c5bf69a8b0c0463882ee6fa5b6af6b98cfc for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.2,
+      "detail": "run once by the orchestrator at a6d52c5bf69a8b0c0463882ee6fa5b6af6b98cfc for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}

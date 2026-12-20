@@ -1,0 +1,764 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e9d22bbacab6ad015033bfa6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-e9d2-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bfb140eb7164f3cb60fbaa36ce368e35e6d7d4aa",
+  "startedAt": "2026-12-16T21:38:13Z",
+  "completedAt": "2026-12-16T21:48:59Z",
+  "assigned": [
+    "lk-797f65bf-0ee7-4105-be1b-d325590496e8",
+    "lk-7d9338ea-4dd7-4d8d-b876-45fa4877e935",
+    "lk-89998fb4-a27a-44c1-bb5c-59c614b95cff",
+    "lk-91dc686e-466d-4842-9c87-c2922329fdaf",
+    "lk-927153b1-e363-4cd7-89b6-787dea1c567a",
+    "lk-a23630da-101f-4daf-8ab2-aa9392d10baf",
+    "lk-a396b3e7-504f-48da-a9b7-1bc57b0c16b8",
+    "lk-a3b942c5-9297-4805-a168-a4f004cdb9f4",
+    "lk-b0124cbe-1a39-4fda-b0ef-06b14d42c9cf"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8369 propositions; no warning for the assigned records or successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 0 dependency cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w21/stage-imp/run-lr5-opus-w21-e9d2-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "items": [
+    {
+      "propositionId": "lk-797f65bf-0ee7-4105-be1b-d325590496e8",
+      "inputSha256": "66da52c2de072a4be519dffe7b08c6c0663649cd58a6c866a4e9f697046e5e75",
+      "outputSha256": "7d7496fdf25d3b04040ba30f24445e4511405d7e07bba5a1ca5eb16c56ffc2fa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-abdc208e-0c80-4400-9e0b-7ba2f8ea79d3",
+        "lk-d1226acd-0dfa-47c6-a05b-4ef74aba5ca0",
+        "lk-a6fd4c37-cd41-4003-b17d-ba7a3bf08360"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 194/2 contains three independently amendable duties with different actors and triggers: the applicant's on-site posting of the permit notice (para. 1, with timing in decree art. 4), keeping the permit and file or a certified copy available on site for the art. 301 officers (para. 2, no actor named), and the permit holder's registered notification of the start and the posting at least eight days before starting (para. 3, contents in decree art. 6). One record mixes them.",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Split into three records: (a) posting duty of the applicant (CoBAT 194/2 para. 1 with decree of 8 September 2011 arts. 2-5); (b) permit and file kept available on site during works (para. 2); (c) registered start notification by the permit holder at least eight days before works (para. 3 with decree art. 6). Keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 194/2: three sentences with different actors (aanvrager posts; passive duty to keep the permit on site; houder notifies by registered letter) and triggers. Split into posting (with decree arts. 2-4), permit on site, and registered start notification (with decree art. 6). Review b's MINOR on the same point is resolved by the same split; reviewers disagreed on severity, and the separate actors and decree articles decide for the split.",
+          "resolutionEvidence": ["p-d336fe2f7faad4a977cfb256", "p-8b5c353ecfd2ed65b4c763b5"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] Decree art. 6 (contents of the start notification: permit references, holder name, start date, posting date, contractor contact) and art. 3 (notice must state contractor contact and site hours) are archived and directly relevant to a contractor checklist but are only summarised.",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Quote decree arts. 3 and 6 in the successor records for posting and notification.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Decree art. 3 (notice contents incl. contractor contact and site hours) is quoted in the posting successor and decree art. 6 (notification contents) in the notification successor.",
+          "resolutionEvidence": ["p-4bcf474ee53daf30302e1a53", "p-8b5c353ecfd2ed65b4c763b5"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 194/2 combines three duties (posting by the applicant, keeping the permit on site, registered start notice by the holder). Not split because they sit in one article, the applicant and holder are normally the same person and the duties form one start-of-works package; decree arts. 4 and 6 refine them separately.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Optionally split the registered start notification (with decree art. 6 contents) from the posting duty at the next edit.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by the same split as review a f1.",
+          "resolutionEvidence": ["p-d336fe2f7faad4a977cfb256"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec2415b4a7d8b6a93bd51b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d336fe2f7faad4a977cfb256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-727d3b9a0ebc49ddabae7849",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bcf474ee53daf30302e1a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a571f7a095f377980efdff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b200dcb18c0eac9bc6e38f6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, review reset to null, schema 1.2.0) with a dated LR5 limitation naming the successors; each successor states one rule with its scope, exceptions and entry into force from the archived Dutch Justel text. Successor digests: lk-abdc208e-0c80-4400-9e0b-7ba2f8ea79d3 f108572a143980272862a33e0f93424ab2ea711bc3aa5202360a1843f7e8d8d0, lk-d1226acd-0dfa-47c6-a05b-4ef74aba5ca0 71bf1cf32ce6d537b433afb3245d3d3b468e1d79da71503b5fad6c9f3050850b, lk-a6fd4c37-cd41-4003-b17d-ba7a3bf08360 57911b7912a97733c604f68ff127a6211c423e2b8874387b2a815eda4a37c210. Unassigned records lk-e9557f6b-5f3e-46cd-a5e8-b2912b81c645, lk-f550e5ce-2796-4d99-9713-ff0d51bb645e and lk-f817d258-3f2e-4c61-96de-3c9f27a84dec mention this original in their limitations (no typed edge); they should point at the successors."
+    },
+    {
+      "propositionId": "lk-7d9338ea-4dd7-4d8d-b876-45fa4877e935",
+      "inputSha256": "9aaac6c1a5245fdf8180ee7d0dc99732a5963fa2e1737b9792b1288f6547207d",
+      "outputSha256": "414f6ec31e30af44833972473b69ae98dc3b59cb9f93dd4fd662dfe3851293ed",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-07b9dd7a-4908-456e-a626-19e753788037",
+        "lk-e0c401ac-6899-438f-8c1f-a7e8315d61ec"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 193 para. 1 (permitting authorities must impose the fire service conditions, with a heritage exception) and para. 2 (fire service control visit after completion and before use, with a Government exemption) have different actors, triggers and consequences and are independently amendable.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) authorities impose DBDMH/SIAMU opinion conditions in the permit unless they harm the heritage interest of protected, listed or pending property; (b) DBDMH control visit after completion of permitted works and before any use, unless exempted by the Government.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 193 first paragraph binds the college, delegated official and Government; the second binds the fire service after completion. Split into two successors.",
+          "resolutionEvidence": ["p-59cd865bcd108f44ec8632ad"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The actor names the permit holder and contractor, but neither paragraph addresses them: para. 1 binds the college, delegated official and Government, para. 2 the fire service. The holder is only indirectly concerned (conditions in the permit; use only after the visit).",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name the authorities (para. 1) and the fire service (para. 2) as actors; describe the holder/contractor only as indirectly affected.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actors corrected in both successors: authorities (first paragraph) and fire service (second); holder and contractor described only as indirectly affected.",
+          "resolutionEvidence": ["p-59cd865bcd108f44ec8632ad"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. 193 contains two independent rules with different actors and triggers: (1) the permitting authorities must impose the fire service (DBDMH/SIAMU) conditions in the permit unless they harm heritage value; (2) after completion and before any use, the fire service carries out a control visit unless the Government exempted the works. The record merges them and lists permitting authorities, fire service, permit holder and contractor as one actor.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) authority duty to impose fire service conditions with the heritage exception (e1) and (b) fire service control visit after completion and before use, with the Government exemption (e2); drop the permit holder/contractor from the actor of (a), which the text does not address.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as review a f1 and f2: split, permit holder and contractor removed from the actor.",
+          "resolutionEvidence": ["p-59cd865bcd108f44ec8632ad"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59cd865bcd108f44ec8632ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30de0b0bf12fef96722a3583",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, review reset to null, schema 1.2.0) with a dated LR5 limitation naming the successors; each successor states one rule with its scope, exceptions and entry into force from the archived Dutch Justel text. Successor digests: lk-07b9dd7a-4908-456e-a626-19e753788037 be474185399056602df13ca374aeb65b6bb6d157ee19f1f045a9b077aa93b392, lk-e0c401ac-6899-438f-8c1f-a7e8315d61ec dba193c731ec72628985e018153d16fd62a32115586aa6a4a2bab023ebc4c7a0."
+    },
+    {
+      "propositionId": "lk-89998fb4-a27a-44c1-bb5c-59c614b95cff",
+      "inputSha256": "6fe4454c55f6ad5c51ae2ebeddc12c1b264a62606a940e63cba8b1df5622f058",
+      "outputSha256": "569ef44f125574cae607a77fa83441435e2d2392279bda405fb150d26ec1b6d1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-75a415ed-3565-4c3f-98b9-d5b948fe8da9",
+        "lk-ff385896-bfb7-4140-8e74-ac8e9560855b",
+        "lk-50472125-f40c-4fac-849b-855fe40a869f",
+        "lk-d6519cd9-5b6b-4cf4-9b1b-0746765a2c6f"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines the nature of the certificate (art. 198), the exemption from special publicity measures (art. 205 para. 1, with the consultation committee reservation), the exemption from impact assessment formalities (art. 205 para. 2, with its own time and conformity conditions and the annex A/B re-trigger) and the two-year lapse (art. 204 para. 1). These are distinct triggers and consequences, independently amendable (para. 2 of art. 205 was inserted by ORD 2017-11-30).",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into: (a) art. 198 certificate does not exempt from the permit; (b) art. 205 para. 1 publicity exemption; (c) art. 205 para. 2 impact-assessment exemption including the annex A/B re-trigger in its second subparagraph; (d) art. 204 lapse and suspension for mixed projects.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in arts. 198, 204 and 205: definition, two exemptions with different triggers (§ 2 inserted by ORD 2017-11-30/19 with the annex A/B counter-exception) and the lapse rule. Split into four successors; the § 2 record DEPENDS_ON the art. 204 record because it refers to the art. 204 period.",
+          "resolutionEvidence": [
+            "p-06397fea360307b5c3bd6279",
+            "p-4ac4efe40d47e88d026e4c19",
+            "p-b431338dee4f067749534853"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus a f2] Kind 'definition' does not fit the operative exemptions and lapse rule in the record; after the split only the art. 198 record is definitional.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set kinds per successor (definition for art. 198, exception for art. 205, obligation/timing for art. 204).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Kinds set per successor: definition (198), exception (205 §§ 1 and 2), deadline (204).",
+          "resolutionEvidence": [
+            "p-06397fea360307b5c3bd6279",
+            "p-4ac4efe40d47e88d026e4c19",
+            "p-b431338dee4f067749534853"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "[Opus b f1] The record, typed 'definition', bundles a definition (art. 198: certificate does not exempt from the permit), two separate exemptions with different triggers (art. 205 § 1 special publicity if no new grounds; art. 205 § 2 impact assessment if filed within the art. 204 period and matching), and the art. 204 § 1 lapse rule. These are independently amendable rules with distinct triggers and consequences; the kind does not fit the exemptions.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into: a definition record for art. 198; an exception record for art. 205 § 1 (special publicity, consultation committee still required where a plan or regulation prescribes it); an exception record for art. 205 § 2 (impact assessment, with the second paragraph on annex A/B changes as a counter-exception); and, if wanted, a record for the art. 204 lapse (two years, final refusal, § 2 suspension for mixed projects).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by the same split as review a f1.",
+          "resolutionEvidence": [
+            "p-06397fea360307b5c3bd6279",
+            "p-4ac4efe40d47e88d026e4c19",
+            "p-b431338dee4f067749534853"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06397fea360307b5c3bd6279",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e03ba67e31b69b41b1189bc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ac4efe40d47e88d026e4c19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b431338dee4f067749534853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b0a1409dc6339dd6fad51e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb946b9f231c98e6a3bf011",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, review reset to null, schema 1.2.0) with a dated LR5 limitation naming the successors; each successor states one rule with its scope, exceptions and entry into force from the archived Dutch Justel text. Successor digests: lk-75a415ed-3565-4c3f-98b9-d5b948fe8da9 8ddc4c0cd2136e242fb714cc40f6b6405a2fda7aa1388cfcea71e62e547f430d, lk-ff385896-bfb7-4140-8e74-ac8e9560855b d6f83ca9d85d16981b662fc6fca7eae4eba0b46e22eed2b764324f08dab6232e, lk-50472125-f40c-4fac-849b-855fe40a869f 157c1ec72e8c71dcd3df2ac381d6f7b3d9a3c3edfeb130a776f445d0c8d34440, lk-d6519cd9-5b6b-4cf4-9b1b-0746765a2c6f 9a7f21d4ea19469aea347d14e6801a0aa7f2519c0f78d6615e9027acdda8a785."
+    },
+    {
+      "propositionId": "lk-91dc686e-466d-4842-9c87-c2922329fdaf",
+      "inputSha256": "1f9c8f2305061d903c170348a1799a014d033b2742234a5a263f5eb36a826983",
+      "outputSha256": "e234e8dd96d7602397f6e6fa841abb91b58b3056343af76543c7c2fccdd19fd3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-67c6cd40-fa67-4f18-96ce-bde1be3473f1",
+        "lk-fe8d191a-c7a9-4b84-8dc0-a61d20e0956e",
+        "lk-795a4740-e72d-4e6d-9140-d53c55624b16"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title says the duty applies where 'the permit's validity has expired'. Art. 305 para. 1 refers to the expiry of the validity period of the permits 'bedoeld in artikel 102', i.e. permits of limited duration for acts and works on the Government's list (art. 102). It does not cover a permit that lapsed for non-use or any expired permit in general; the title overstates the trigger.",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Rephrase the trigger as: on expiry of a permit of limited duration under art. 102, or where acts or works requiring a prior planning permit were carried out without one.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 305 § 1 refers to 'de stedenbouwkundige vergunningen bedoeld in artikel 102', and art. 102 concerns permits of limited validity for acts and works on the Government's list. The restoration successor states this trigger and that it does not cover ordinary lapsed permits, and notes art. 102's own restoration duty.",
+          "resolutionEvidence": ["p-c7dea855dfa7d0dd96464403", "p-c5bb04c112b26d30bf3c83ab"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Art. 305 para. 1 contains two duties with different actors and triggers: restoration to the original state by the responsible person (unpermitted works or expiry of an art. 102 limited-duration permit) and conformity works by the permit holder who built otherwise than permitted. The ex officio execution and cost recovery of para. 2 are a separate consequence for the authority.",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split into (a) restoration duty of the responsible person and (b) conformity duty of the permit holder, each with the prior one-month observation procedure; keep ex officio execution and cost recovery (para. 2, including the art. 313/5 period and the dwangbevel) either in both or as a separate authority-power record.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into the restoration duty of the responsible person, the conformity duty of the permit holder, and a separate record for the authority's ex officio execution and cost recovery (§ 2, with the art. 313/5 period and the dwangbevel), which DEPENDS_ON the two § 1 records. Review b judged the two triggers acceptable together; the different actors and triggers in separate paragraphs decide for the split.",
+          "resolutionEvidence": ["p-c7dea855dfa7d0dd96464403", "p-0f574acc2775ecf08c3faaf9"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 305 § 1 applies 'bij het verstrijken van de geldigheidsduur van de stedenbouwkundige vergunningen bedoeld in artikel 102'. Art. 102 concerns permits of limited validity (geldigheidsduur beperkt for acts and works whose nature requires it, listed by the Government; restoration after expiry). The title ('the permit's validity has expired') and the condition text read this as any expired or lapsed permit, which would wrongly extend the restoration duty to ordinary permits that lapse under art. 101.",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State in title and condition: 'on expiry of a limited-duration planning permit under art. 102 (temporary acts and works listed by the Government)'; add that art. 102 itself already obliges the holder to restore the site after expiry.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved as review a f1: the art. 102 limited-duration trigger is stated in the title and conditions of the restoration successor.",
+          "resolutionEvidence": ["p-c7dea855dfa7d0dd96464403", "p-c5bb04c112b26d30bf3c83ab"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] Art. 305 § 2 also allows ex officio execution when the period set under art. 313/5 § 1, first paragraph, 2° (settlement) is missed; the record mentions only the § 1 period. Recovery is by registered letter and a Government-designated official may issue a writ of execution (dwangbevel).",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Mention the art. 313/5 period and the recovery/dwangbevel route in timing or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The art. 313/5 § 1, first paragraph, 2° period, recovery by registered letter and the dwangbevel are stated in the ex officio successor.",
+          "resolutionEvidence": ["p-c7dea855dfa7d0dd96464403", "p-0f574acc2775ecf08c3faaf9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06b38a4961eb1cb911c05dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7dea855dfa7d0dd96464403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fed7978f31fe427d9f5456b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, review reset to null, schema 1.2.0) with a dated LR5 limitation naming the successors; each successor states one rule with its scope, exceptions and entry into force from the archived Dutch Justel text. Successor digests: lk-67c6cd40-fa67-4f18-96ce-bde1be3473f1 0a9be76515c55148117a4435be0f4f0c3ee379ad2b7b4e1f3902405f16c49dd4, lk-fe8d191a-c7a9-4b84-8dc0-a61d20e0956e 42d7049e976b225f6fb4ac066576e8652929b5f2412c7b01275b9dca8e7779b7, lk-795a4740-e72d-4e6d-9140-d53c55624b16 4c779369fd53e548f437c50a04903480a21817c4dc6d8ca0f31b934c0b81450c."
+    },
+    {
+      "propositionId": "lk-927153b1-e363-4cd7-89b6-787dea1c567a",
+      "inputSha256": "db7e3e40765f78694eeab9ab61d5316c2c3ef078efa3b8d9e5f3fcea382c3ae8",
+      "outputSha256": "5596dbf098ae504f21babfd96df24973c2d4324c15674cabfe60940344a5c6ef",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-35c189c4-bfe3-412e-9067-b9b62c06d464",
+        "lk-bcea4619-97f2-477a-abeb-b0d72613c049"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] Art. 192 para. 4 (inserted by ORD 2014-04-03, in force 1 August 2014) is a distinct rule with its own trigger: a permit issued to end an art. 300 infringement must set the period to start and finish the remedial works. It is mandatory for the authority, whereas the schedule of paras. 1-3 is optional ('kan'). Merging it into the schedule record blurs the modality and trigger.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move para. 4 into a separate record (regularisation permit must fix start and completion periods for the remedial works); keep paras. 1-3 (optional schedule, financial guarantees, forfeiture, revision on reasoned request) together.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 192 fourth paragraph (inserted by ORD 2014-04-03/22) is mandatory ('regelt deze de termijn') with its own trigger, while the schedule is optional ('kan'). Split into the schedule record (paragraphs 1-3) and the regularisation-period record (paragraph 4). Review b passed the record; the different modality decides for the split.",
+          "resolutionEvidence": ["p-371f92e2ff434ace082234ce"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The action says the holder 'must execute' in the scheduled order without stating the condition that the permit actually attaches a schedule, which art. 192 makes optional for the authority.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Begin the action with 'Where the permit attaches a schedule, ...'.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The schedule successor's action now begins 'Where the permit attaches a schedule' and states that the schedule is optional.",
+          "resolutionEvidence": ["p-371f92e2ff434ace082234ce"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. 192 addresses the permit and its holder; the contractor is not named in the text, so '(and the contractor executing it)' is an inference.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say the contractor is concerned only in practice, as executor for the holder.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The contractor is described as concerned only in practice, as the party executing the works for the holder.",
+          "resolutionEvidence": ["p-371f92e2ff434ace082234ce"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59cd865bcd108f44ec8632ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, review reset to null, schema 1.2.0) with a dated LR5 limitation naming the successors; each successor states one rule with its scope, exceptions and entry into force from the archived Dutch Justel text. Successor digests: lk-35c189c4-bfe3-412e-9067-b9b62c06d464 0ede9d14d2494978602bea8cfbb26a1911e97c080cfefb764e8f3a82509cb1c3, lk-bcea4619-97f2-477a-abeb-b0d72613c049 6fb4789c838873b87ec8735ef7370637ef6aab7bd1e2013a88c7d6cbcb1b7002."
+    },
+    {
+      "propositionId": "lk-a23630da-101f-4daf-8ab2-aa9392d10baf",
+      "inputSha256": "471a3d2fbc2ef89b3ea525b9d1396470d0d8c513659fa139bddf8c0d7230c1cc",
+      "outputSha256": "21ed6c9ff17525e3bd66745ecad21f1893eeaf2688711927422986e52046d8c0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-b53fdda2-0899-40ce-85e6-620957e4e2d2",
+        "lk-657e24bb-08fa-49f9-93f4-9cba1a143fa7"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. 188/11 para. 1 and para. 2 are separate exemptions with different triggers and scope: para. 1 (special land-use plan approved after 29 June 2001) exempts only from publicity measures required by the regional land-use plan and yields where the plan expressly imposes them; para. 2 (unexpired subdivision permit issued after that date) exempts from measures required 'by the plans' and has no such reservation. Each has its own road-works carve-out. One record with an OR condition risks applying the para. 1 reservation or the para. 2 wider scope to the wrong instrument.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) special land-use plan exemption (para. 1) and (b) subdivision permit exemption (para. 2), each with the traffic-road carve-out.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: § 1 exempts only from measures required by the regional land-use plan and yields where the special plan expressly imposes them; § 2 exempts from measures required 'by the plans' with no such reservation. Review b kept one record; the different scope and reservation decide for the split into two successors, each with the traffic-road exclusion.",
+          "resolutionEvidence": ["p-e38310a20cdbab045d85b897"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c138eddc46ed2175880c878f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e38310a20cdbab045d85b897",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-391cf8f2881063a500fe91ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, review reset to null, schema 1.2.0) with a dated LR5 limitation naming the successors; each successor states one rule with its scope, exceptions and entry into force from the archived Dutch Justel text. Successor digests: lk-b53fdda2-0899-40ce-85e6-620957e4e2d2 fdc7dd718d02292fad8a3b4a3a1f835fe881e46fbcf8457b6b55139ca716fb8c, lk-657e24bb-08fa-49f9-93f4-9cba1a143fa7 fb62f33fd914dedad495506d93e6f64debad6e361326b2372c98aa9725f1d620."
+    },
+    {
+      "propositionId": "lk-a396b3e7-504f-48da-a9b7-1bc57b0c16b8",
+      "inputSha256": "e0449eda24621a23882566b9c36b089ef40f6c04dd46e1bd3eee548540750143",
+      "outputSha256": "59b4ffef6353408a90dd5d8a89e391f216164b8de0e8ef21685e070f9839413c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-61de9549-5bdc-4fb6-9d71-2c97bbce6143",
+        "lk-d1debbad-1d85-4564-8893-8d95e5736f30"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 218 (with art. 231: Royal Commission advice before permits for listed or protected property, deemed favourable if the Government-organised deadline passes) and art. 237 (Commission and consultation committee advice for acts changing the view in the safeguard zone, with the art. 237 para. 2 exemption list) have different triggers, advisory bodies and exceptions. The exceptions array presents the art. 237 para. 2 exemption list without limiting it to the safeguard zone, so it reads as also exempting the art. 218 advice.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) arts. 218/231 advice for listed and protected property and (b) art. 237 safeguard-zone advice with its exemption list; state that the art. 237 para. 2 list concerns the safeguard-zone advice only.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 218 (with art. 231) and art. 237 have different triggers and bodies; the art. 237 § 2 exemption list concerns only the safeguard-zone advice. Split into two successors; the 218 record says the list does not concern it.",
+          "resolutionEvidence": [
+            "p-adbb267dd7b62d90f8718212",
+            "p-bd3b4ba3401e3bace3a18c4f",
+            "p-8db9b7e39a8df7f54213b013"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] The limitation says the Government's exemption list was not read, but the decree of 13 November 2008 (source brussels-permit-architect-exemption-decree-2008-11-13) is archived and contains sections exempting acts and works from the art. 237 Commission advice and, for protected goods, from the Commission advice. Art. 177 para. 1, 2° also makes the Commission advice on protected parts binding (eensluidend) for the delegated official.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Cite the relevant sections of the archived 2008 decree and art. 177 para. 1, 2° in the successor records, or keep them as explicitly unread.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The archived decree of 13 November 2008 has sections exempting acts and works from the Commission advice prescribed by art. 237; one section heading is quoted in the art. 237 successor and the detailed lists are left to be read per project. Art. 177 § 2, 2° (Commission consulted on protected parts, binding on the delegated official) is quoted in the 218 successor.",
+          "resolutionEvidence": ["p-76af17ec996967a6b2fbbbb7", "p-a51994d0af8062373c35767f"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record merges two rules with different triggers and consequences: art. 218 (with art. 231 for protected goods) requires the Royal Commission's advice before permits for a listed or protected property, with deemed-favourable advice after a deadline; art. 237 requires, in the safeguard zone of art. 228, the advice of both the Royal Commission and the consultation committee for acts and works changing the view, with the Government exemption list of § 2. The exemption list applies only to art. 237, which the combined record obscures.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into an art. 218/231 record (listed and protected property) and an art. 237 record (safeguard zone, with the § 2 exemption also covering special publicity and the consultation committee). State that the authority, not the applicant, requests the advice, and move the deemed-favourable rule (e2) from exceptions to conditions or timing.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split as review a f1; the actor is now the permitting authority, and the deemed-favourable rule moved to timing in the 218 successor.",
+          "resolutionEvidence": ["p-adbb267dd7b62d90f8718212", "p-bd3b4ba3401e3bace3a18c4f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-296deae14235a41a2835173e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adbb267dd7b62d90f8718212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22e2b95e5932f462fb6a4163",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6e5beb24a98195d5620428",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd3b4ba3401e3bace3a18c4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bc1267c2a9fedd604186179",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df10246e83da3055dafc389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db9b7e39a8df7f54213b013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e92b45d5211460577d7ace8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, review reset to null, schema 1.2.0) with a dated LR5 limitation naming the successors; each successor states one rule with its scope, exceptions and entry into force from the archived Dutch Justel text. Successor digests: lk-61de9549-5bdc-4fb6-9d71-2c97bbce6143 45dc05e7263ddde44f7665b526a52460f01600b97dbbc721de30d020be5796d3, lk-d1debbad-1d85-4564-8893-8d95e5736f30 b29be086d8ab40bd1273274591fe3f7e134bade20cd60ee53dbc5e679294341a."
+    },
+    {
+      "propositionId": "lk-a3b942c5-9297-4805-a168-a4f004cdb9f4",
+      "inputSha256": "ad03ca979c606039d94b9e846ccfd01811352a689d328b7564b64b0c63583a6e",
+      "outputSha256": "0ee3031d68b70cffc4ca1215552b4af569da69d4d10b6d95b564e4ac1334758f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-31f2c363-3a82-4074-a903-2f23936ad90d",
+        "lk-1aaddee6-3213-4b3f-9c59-56b2f9da1804"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 190/1 para. 2 (applicant building or substantially renovating a clubbing venue must include measures protecting neighbouring lawful activities within twenty metres, under amplified-sound and neighbourhood-noise standards) and para. 3 (applicant for a housing or hotel project must include measures protecting future occupants from noise of such venues within twenty metres, neighbourhood-noise standards only) have different actors, triggers and standards. The record also applies the 'substantial renovation' definition (located in para. 3) to both without noting that.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) para. 2 venue applicant duty and (b) para. 3 residential/hotel applicant duty, each with the para. 1 definitions and the para. 4 Government power.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: § 2 (venue projects, amplified-sound and neighbourhood-noise standards) and § 3 (residential/hotel projects, neighbourhood-noise standards only) differ in actor, trigger and standards. Split into two successors, each with the § 1 definitions, radius, Government extension and § 4 power; the venue record notes that the 'grondige renovatie' definition sits in § 3.",
+          "resolutionEvidence": ["p-8a756be5d69807e06d93d6ae"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] Art. 190/1 was inserted by ORD 2026-06-18/03 (in force 6 July 2026). The amending ordinance is not archived, so its transitional rules for pending applications are unknown; the limitation says so but unreadSources should carry it.",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Keep the transitional application to applications pending on 6 July 2026 as UNKNOWN and name the unarchived amending ordinance.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both successors state that the amending ordinance ORD 2026-06-18/03 is not archived and its transitional application to pending applications stays unknown.",
+          "resolutionEvidence": ["p-8a756be5d69807e06d93d6ae"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. 190/1 §§ 2 and 3 are two obligations with different triggers and actors: § 2 an applicant building or substantially renovating a clubbing venue must include measures protecting neighbouring lawful activities (amplified-sound and neighbourhood-noise norms); § 3 an applicant for a residential/hotel construction, demolition-reconstruction or substantial renovation within twenty metres of such a venue must include measures protecting future occupants (neighbourhood-noise norms only). The record merges them into one actor and one action.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into a § 2 record (venue projects) and a § 3 record (residential/hotel projects near venues), each carrying the § 1 definitions, the twenty-metre radius and its case-by-case extension, and the § 4 Government power to specify or exclude acts and works.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by the same split as review a f1.",
+          "resolutionEvidence": ["p-8a756be5d69807e06d93d6ae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa9554fb7a276f246eef9127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a756be5d69807e06d93d6ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, review reset to null, schema 1.2.0) with a dated LR5 limitation naming the successors; each successor states one rule with its scope, exceptions and entry into force from the archived Dutch Justel text. Successor digests: lk-31f2c363-3a82-4074-a903-2f23936ad90d 6f4e91c94a9698b5742756ff0e5050fc32455722ed76a02e178ce940a71e8174, lk-1aaddee6-3213-4b3f-9c59-56b2f9da1804 0571883754a3973afa12793fe136607442f52cce82872c29d82ac368133b2c98."
+    },
+    {
+      "propositionId": "lk-b0124cbe-1a39-4fda-b0ef-06b14d42c9cf",
+      "inputSha256": "78e36fc49c87c81741005c71d89b2175756527ad6b2c8a4d06ab8ce3ffaafbe0",
+      "outputSha256": "ccd84209d56220c5c5c117c4976af6740fd73ace2399ea6ac19d7690bcc1e396",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-d10a5c87-8c07-4a60-9b74-d1321434d7e8",
+        "lk-bbfa0f92-4dcf-410b-92bd-001784cbc984",
+        "lk-be573282-3935-44a6-9303-99645a289248"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins three rules with different actors and triggers: the steering committee's fifteen-day decision on scope, alternatives, duration (max. six months save reasoned exceptional circumstances) and consultant (art. 175/5, an authority duty, with the art. 175/6 referral if it fails), the applicant's cost burden and the contract duty to respect those decisions (art. 175/7), and the minimum contents of the impact study (art. 175/8, binding on the study/consultant). The actor field mixes the applicant and the steering committee.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) art. 175/5 steering committee decision and timing; (b) art. 175/7 applicant bears the cost and the consultant contract must respect the decisions; (c) art. 175/8 minimum contents including the construction-site description and mitigation measures.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in arts. 175/5, 175/7 and 175/8. Split into the steering committee decision (with the art. 175/6 referral), the applicant's cost and contract duty (DEPENDS_ON the 175/5 record) and the minimum study contents (all eight items); each states the annex A scope of art. 175/2.",
+          "resolutionEvidence": [
+            "p-bef8368a7cabb5bb4621a3fd",
+            "p-754fb07bdfe30a1d30ba2061",
+            "p-b88fbd0bae7fac86b6d2c4e3",
+            "p-54014ee3b2af5b0ced2fcb19",
+            "p-fd21d0f870a35125a2327abb"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The record combines three articles with different actors and consequences: art. 175/5 (the steering committee must decide within fifteen days on scope, alternatives, duration and consultant; § 2 new proposals; § 3 Government approval of consultants), art. 175/7 (the applicant bears the cost and the contract must respect the committee's decisions) and art. 175/8 (minimum content of the study, including the construction site and execution schedule). The actor mixes applicant and steering committee.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into a steering-committee decision record (art. 175/5, with the art. 175/6 referral to the Government when it fails to decide), an applicant cost record (art. 175/7) and a study-content record (art. 175/8, all eight items).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by the same split as review a f1; actors separated per successor.",
+          "resolutionEvidence": [
+            "p-bef8368a7cabb5bb4621a3fd",
+            "p-754fb07bdfe30a1d30ba2061",
+            "p-b88fbd0bae7fac86b6d2c4e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1914e8039d61aef29d36e152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bef8368a7cabb5bb4621a3fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54014ee3b2af5b0ced2fcb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-754fb07bdfe30a1d30ba2061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b88fbd0bae7fac86b6d2c4e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4fe9cb9b77c8c99ab889a30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, review reset to null, schema 1.2.0) with a dated LR5 limitation naming the successors; each successor states one rule with its scope, exceptions and entry into force from the archived Dutch Justel text. Successor digests: lk-d10a5c87-8c07-4a60-9b74-d1321434d7e8 e17e150032800f730bd02114fc72a822ff7ca54020f83b10ecb6ed0dca6808ee, lk-bbfa0f92-4dcf-410b-92bd-001784cbc984 8ae49b199ededb3c1557ba0919d38cd477b5dd82d14753fcce25dc5382430ab9, lk-be573282-3935-44a6-9303-99645a289248 063389507e8d8f60ddffd030857cd0beaa6d6fdf8517c420a6f348503f1e2326."
+    }
+  ]
+}
