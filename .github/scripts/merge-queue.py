@@ -1824,6 +1824,27 @@ def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocke
     return 1 if failures else 0
 
 
+def lookahead_stale_snapshot(base, item):
+    """Negative-only prefilter for optional CI lookahead.
+
+    The immutable base/head comparison already established during ranking
+    can rule out a stale listed head without refreshing its PR. Never use a
+    cached value to authorize a dispatch, approval or merge. A new head or
+    main misses the old key; malformed/uncertain data takes the live path.
+    """
+    head = (item.get("head") or {}).get("sha")
+    if not all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{40}", value)
+               for value in (base, head)):
+        return False
+    key = ranking_cache_key(base, head)
+    behind = ANCESTRY_CACHE.get(key)
+    if type(behind) is not int or behind <= 0:
+        return False
+    ANCESTRY_CACHE.move_to_end(key)
+    RANKING_CACHE_STATS["ancestryHits"] += 1
+    return True
+
+
 def prewarm_ci(reserved, ordered, attempted):
     """Start independent current-base validation, never merge or update a branch.
 
@@ -1834,12 +1855,23 @@ def prewarm_ci(reserved, ordered, attempted):
         return
     base = main_sha()
     occupied = 0
+    stale_skips = listing_skips = detail_reads = 0
     for item in ordered:
         if occupied >= CI_LOOKAHEAD:
             break
         if item["number"] == reserved:
             continue
         try:
+            # The list may be stale. Use it only to omit optional work, never
+            # to approve/dispatch. The next live listing and main SHA will
+            # reconsider changed candidates. Ordinary admission is unchanged.
+            if not candidates([item]) or not same_repo(item) or "queue:blocked" in labels(item):
+                listing_skips += 1
+                continue
+            if lookahead_stale_snapshot(base, item):
+                stale_skips += 1
+                continue
+            detail_reads += 1
             pr = api("GET", f"/pulls/{item['number']}")
             if (not candidates([pr]) or not same_repo(pr) or "queue:blocked" in labels(pr)
                     or pr["mergeable"] is not True):
@@ -1871,6 +1903,11 @@ def prewarm_ci(reserved, ordered, attempted):
             notice(f"#{pr['number']}: overlapping {state} source CI with reserved #{reserved} on {base[:12]}")
         except Exception as error:  # noqa: BLE001 - optional preparation cannot block reserved work
             notice(f"#{item['number']}: CI lookahead deferred: {type(error).__name__}")
+    notice("Queue lookahead diagnostic v1: " + json.dumps({
+        "base": base, "reserved": reserved, "listed": len(ordered),
+        "staleSnapshotSkips": stale_skips, "listingSkips": listing_skips,
+        "candidateDetailReads": detail_reads, "occupiedSlots": occupied,
+    }, sort_keys=True))
 
 
 def prefile_next(head, ordered, prefiles):
