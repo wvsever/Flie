@@ -512,6 +512,66 @@ def input_digest_diagnostic(result, main_read, digest_fn):
             "changed": sorted(changed), "missing": sorted(missing), "checked": len(seen)}
 
 
+def review_only_inventory(receipt, payloads, result_raw):
+    """Conservative shape check for ordinary review-only recovery triage.
+
+    The normal Factory executor must still validate authoritative staging,
+    independence, fresh evidence, dependencies and the exact publication tree.
+    """
+    result = receipt["result"]
+    corrections = result.get("corrections", [])
+    assessments = result.get("assessments", [])
+    if not isinstance(corrections, list) or not isinstance(assessments, list):
+        return "INVALID_ARTIFACT_INVENTORY"
+    if corrections:
+        return "CORRECTION_BEARING"
+    if (not all(isinstance(a, str) and re.fullmatch(r"qa-[0-9a-f]{64}", a) for a in assessments)
+            or len(assessments) != len(set(assessments))):
+        return "INVALID_ARTIFACT_INVENTORY"
+    prefix = f"submissions/{receipt['requestId']}/"
+    expected = {prefix + "result.json"}
+    expected.update(prefix + f"assessments/{a}.json" for a in assessments)
+    if payloads != expected:
+        return "INVALID_ARTIFACT_INVENTORY"
+    staged = json_object(result_raw)
+    actor = staged.get("actor") if staged else None
+    if (not isinstance(actor, dict) or actor.get("role") != "REVIEWER"
+            or actor.get("sessionId") != receipt.get("sessionId")
+            or staged.get("packageId") != result.get("packageId")
+            or staged.get("phase") not in remote.REVIEW_PHASES
+            or staged.get("phase") != result.get("phase")
+            or not isinstance(staged.get("items"), list) or not staged["items"]):
+        return "REVIEW_BINDING_UNVERIFIED"
+    return "REVIEW_ONLY"
+
+
+def staged_recovery_triage(row):
+    """Prioritize inspection; never authorize a prepare or imply legal validity."""
+    blockers = []
+    if row.get("operation") != "submit.result":
+        blockers.append("SPECIALIZED_SUBMISSION_REQUIRES_PROTOCOL")
+    if row.get("state") != "NO_PREPARE_REQUEST_OBSERVED":
+        blockers.append(row.get("state", "SUBMISSION_STATE_UNKNOWN"))
+    if row.get("preparationInventoryComplete") is not True:
+        blockers.append("PREPARATION_HISTORY_INCOMPLETE")
+    if row.get("stagedBytesVerified") is not True or row.get("originalRequestVerified") is not True:
+        blockers.append("ACCEPTED_SUBMISSION_BINDING_UNVERIFIED")
+    artifact = row.get("reviewOnlyInventory")
+    if artifact != "REVIEW_ONLY":
+        blockers.append(artifact or "REVIEW_ARTIFACT_INVENTORY_UNVERIFIED")
+    if (row.get("claimState") != "QUEUED" or row.get("claimRole") != "REVIEWER"
+            or row.get("claimLiveNow") is not False or row.get("laterClaimFences") != []):
+        blockers.append("CLAIM_RECONCILIATION_REQUIRED")
+    paths = row.get("mainPaths")
+    if not paths or any(v != "ABSENT" for v in paths.values()):
+        blockers.append("MAIN_PATH_RECONCILIATION_REQUIRED")
+    digest = row.get("inputDigestCheck", {}).get("state")
+    if digest != "MATCH":
+        blockers.append("INPUT_DIGEST_CHANGED" if digest == "CHANGED" else "INPUT_DIGEST_UNVERIFIED")
+    return {"state": "REQUIRES_RECONCILIATION" if blockers else "CANDIDATE_FOR_PREPARE_CHECKS",
+            "blockers": sorted(set(blockers))}
+
+
 def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations, history_complete, now):
     """Report observations only; never authorize a new preparation or claim transition."""
     receipt = json_object(store.read(remote.response_path(rid)))
@@ -620,6 +680,7 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
         main_paths[path] = "ABSENT" if current is None else "EXACT_BYTES" if current == staged else "NAME_OCCUPIED"
     row["mainPaths"] = main_paths
     if operation == "submit.result":
+        row["reviewOnlyInventory"] = review_only_inventory(receipt, payloads, bound[prefix + "result.json"])
         row["inputDigestCheck"] = input_digest_diagnostic(
             json_object(bound[prefix + "result.json"]), main_read, remote.queue.review_module().proposition_digest)
     if any(p["status"] == "OK" for p in preparations):
@@ -726,14 +787,25 @@ def staged_report(store, repo, remote_name, main_commit, ids):
     now = datetime.datetime.now(datetime.timezone.utc)
     rows = [staged_diagnostic(store, rid, ledger["claims"], request_read, main_read,
                               sorted(history[rid], key=lambda p: p["requestId"]), complete, now) for rid in ids]
+    for row in rows:
+        row["recoveryTriage"] = staged_recovery_triage(row)
+    candidate_ids = sorted(row["submissionRequestId"] for row in rows
+                           if row["recoveryTriage"]["state"] == "CANDIDATE_FOR_PREPARE_CHECKS")
     return {"mainCommit": main_commit, "claimCommit": claim_commit, "requestTipCount": len(heads),
             "preparationInventoryCompleteForRetainedTips": complete, "classified": len(rows),
             "states": dict(sorted(collections.Counter(row["state"] for row in rows).items())),
             "inputDigestStates": dict(sorted(collections.Counter(
                 row.get("inputDigestCheck", {}).get("state", "NOT_CHECKED") for row in rows).items())),
+            "recoveryTriage": {"candidateSubmissionRequestIds": candidate_ids,
+                               "candidateCount": len(candidate_ids),
+                               "states": dict(sorted(collections.Counter(
+                                   row["recoveryTriage"]["state"] for row in rows).items())),
+                               "blockers": dict(sorted(collections.Counter(
+                                   blocker for row in rows for blocker in row["recoveryTriage"]["blockers"]).items()))},
             "rows": rows, "recovered": 0,
             "limitations": ["Retained request tips only; deleted branches and pruned records are not reconstructed.",
                             "Claim state is current, not a reconstruction of historical lease validity.",
+                            "Candidate IDs are inspection priorities, not authorization or proof of eligibility.",
                             "No semantic freshness, independence or publication eligibility is asserted."]}
 
 

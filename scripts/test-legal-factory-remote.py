@@ -632,6 +632,61 @@ class ReadFailureIsolationTest(Fixture):
 
 
 class PublicationCheckpointTest(unittest.TestCase):
+    def test_staged_recovery_triage_is_conservative_and_never_authorizes_publication(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        row = {"operation": "submit.result", "state": "NO_PREPARE_REQUEST_OBSERVED",
+               "preparationInventoryComplete": True, "stagedBytesVerified": True,
+               "originalRequestVerified": True, "reviewOnlyInventory": "REVIEW_ONLY",
+               "claimState": "QUEUED", "claimRole": "REVIEWER", "claimLiveNow": False,
+               "laterClaimFences": [], "mainPaths": {"path": "ABSENT"},
+               "inputDigestCheck": {"state": "MATCH"}, "publicationEligibility": "NOT_EVALUATED"}
+        self.assertEqual(health.staged_recovery_triage(row),
+                         {"state": "CANDIDATE_FOR_PREPARE_CHECKS", "blockers": []})
+        for changes, blocker in (
+                ({"inputDigestCheck": {"state": "CHANGED"}}, "INPUT_DIGEST_CHANGED"),
+                ({"inputDigestCheck": {}}, "INPUT_DIGEST_UNVERIFIED"),
+                ({"claimLiveNow": True}, "CLAIM_RECONCILIATION_REQUIRED"),
+                ({"laterClaimFences": [4]}, "CLAIM_RECONCILIATION_REQUIRED"),
+                ({"reviewOnlyInventory": "CORRECTION_BEARING"}, "CORRECTION_BEARING"),
+                ({"mainPaths": {"path": "EXACT_BYTES"}}, "MAIN_PATH_RECONCILIATION_REQUIRED"),
+                ({"preparationInventoryComplete": False}, "PREPARATION_HISTORY_INCOMPLETE"),
+                ({"state": "PREPARE_REQUEST_UNANSWERED"}, "PREPARE_REQUEST_UNANSWERED"),
+                ({"state": "PREPARE_NON_OK_RECORDED"}, "PREPARE_NON_OK_RECORDED"),
+                ({"originalRequestVerified": False}, "ACCEPTED_SUBMISSION_BINDING_UNVERIFIED"),
+                ({"operation": "submit.temporal"}, "SPECIALIZED_SUBMISSION_REQUIRES_PROTOCOL")):
+            candidate = dict(row, **changes)
+            observed = health.staged_recovery_triage(candidate)
+            self.assertEqual(observed["state"], "REQUIRES_RECONCILIATION")
+            self.assertIn(blocker, observed["blockers"])
+            self.assertEqual(candidate["publicationEligibility"], "NOT_EVALUATED")
+
+    def test_review_only_inventory_requires_exact_payloads_and_original_actor(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        rid, package = f"fr-{uuid.uuid4()}", "lp-" + "a" * 24
+        prefix = f"submissions/{rid}/"
+        assessment = "qa-" + "b" * 64
+        receipt = {"requestId": rid, "sessionId": SESSION_A,
+                   "result": {"packageId": package, "phase": "INITIAL_REVIEW",
+                              "assessments": [assessment], "corrections": []}}
+        staged = {"packageId": package, "phase": "INITIAL_REVIEW",
+                  "actor": {"role": "REVIEWER", "sessionId": SESSION_A}, "items": [{}]}
+        payloads = {prefix + "result.json", prefix + f"assessments/{assessment}.json"}
+        def check(value=staged, paths=payloads):
+            return health.review_only_inventory(receipt, paths, json.dumps(value).encode())
+        self.assertEqual(check(), "REVIEW_ONLY")
+        self.assertEqual(check(paths={prefix + "result.json"}), "INVALID_ARTIFACT_INVENTORY")
+        self.assertEqual(check(paths=payloads | {prefix + "unexpected.json"}), "INVALID_ARTIFACT_INVENTORY")
+        self.assertEqual(check(dict(staged, actor={"role": "REVIEWER", "sessionId": SESSION_B})),
+                         "REVIEW_BINDING_UNVERIFIED")
+        receipt["result"]["corrections"] = [pid(1)]
+        self.assertEqual(check(), "CORRECTION_BEARING")
+
     def test_merged_tree_reconciliation_distinguishes_exact_paths_divergence_and_unknown(self):
         spec = importlib.util.spec_from_file_location(
             "publication_health", HERE / "legal-factory-publication-health.py")
