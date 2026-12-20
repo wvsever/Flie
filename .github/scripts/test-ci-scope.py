@@ -213,6 +213,10 @@ class ScopeTests(unittest.TestCase):
         scope.ROUTING.clear()
 
     def test_queue_tooling_exact_paths_and_mixed_scope_fail_closed(self):
+        for path in (".github/scripts/merge-queue-reviewed-import.py",
+                     ".github/scripts/test-merge-queue-reviewed-import.py"):
+            self.assertIn(path, scope.QUEUE_TOOLING_EXACT)
+            self.assertFalse(scope.browser_relevant(path))
         for path in scope.QUEUE_TOOLING_EXACT:
             self.assertEqual(scope.classify_ci([path]), "queue-tooling", path)
             self.assertEqual(scope.classify_ci([path, "docs/example.md"]), "queue-tooling", path)
