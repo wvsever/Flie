@@ -325,6 +325,24 @@ class RequestHealthTest(Fixture):
         self.assertNotIn("secret", out.getvalue())
         self.assertNotIn("private", out.getvalue())
 
+    def test_interrupted_timing_identifies_only_allowlisted_operation(self):
+        import contextlib
+        import io
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        ex = mock.Mock()
+        ex.answer.side_effect = claims.PushRejected("private failure")
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), contextlib.redirect_stdout(out):
+            for op in ("quality.report", "private-unknown"):
+                raw = json.dumps({"operation": op, "parameters": {"secret": "private"}}).encode()
+                with self.assertRaises(claims.PushRejected):
+                    cli.profiled_answer(ex, raw, "private.json", "session", None, None, "read-only")
+        rows = [json.loads(line.split(": ", 1)[1]) for line in out.getvalue().splitlines()]
+        self.assertEqual([row["operation"] for row in rows], ["quality.report", "unknown"])
+        self.assertNotIn("private", out.getvalue())
+
     def test_adjacent_windows_and_latency_statistics(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -4015,6 +4033,76 @@ class BatchedPersistenceTest(Fixture):
         self.assertEqual(len(sleeps), 11)
         self.assertLessEqual(sum(sleeps), 24.000001)
         self.assertFalse(self.runner().store.exists("responses/absent.json"))
+
+    def test_persistent_remote_rejection_does_not_consume_cas_budget(self):
+        import contextlib
+        import io
+        store = self.runner().store
+        real_git = store.git
+        for reason, classification in (
+            (b"remote: error: GH001: Large files detected", "PAYLOAD_LIMIT"),
+            (b"remote: error: GH013: Repository rule violations", "REPOSITORY_POLICY"),
+            (b"remote: Permission denied", "ACCESS_DENIED"),
+            (b" ! [remote rejected] HEAD -> responses (unspecified)", "REMOTE_REJECTED"),
+        ):
+            pushes, sleeps = [], []
+            store.sleep = sleeps.append
+
+            def reject(*args, **kwargs):
+                if args[0] == "push":
+                    pushes.append(args)
+                    return subprocess.CompletedProcess(args, 1, b"", reason)
+                return real_git(*args, **kwargs)
+
+            out = io.StringIO()
+            with mock.patch.object(store, "git", side_effect=reject), \
+                    mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), \
+                    contextlib.redirect_stderr(out):
+                with self.assertRaisesRegex(claims.LedgerError, classification):
+                    store.write({"responses/absent.json": b"{}"}, "private payload")
+            self.assertEqual(len(pushes), 1)
+            self.assertEqual(sleeps, [])
+            self.assertIn(classification, out.getvalue())
+            self.assertNotIn(reason.decode(), out.getvalue())
+            self.assertNotIn("private payload", out.getvalue())
+        self.assertFalse(self.runner().store.exists("responses/absent.json"))
+
+    def test_oversized_blob_fails_before_git_mutation(self):
+        from legalfactory import remotestore
+        store = self.runner().store
+        with mock.patch.object(remotestore, "MAX_BLOB_BYTES", 3), \
+                mock.patch.object(store, "git") as calls:
+            with self.assertRaisesRegex(claims.LedgerError, "maximum blob size"):
+                store.write({"responses/large.json": b"1234"}, "oversized")
+            calls.assert_not_called()
+        self.assertEqual(store.last_attempts, 0)
+        self.assertFalse(self.runner().store.exists("responses/large.json"))
+
+    def test_push_classification_preserves_explicit_atomic_races(self):
+        from legalfactory.remotestore import push_failure_kind
+        for stdout, stderr, expected in (
+            (b"!\trefs:refs\t[rejected] (fetch first)", b"", "CAS_REJECTED"),
+            (b"", b"cannot lock ref: is at abc but expected def", "CAS_REJECTED"),
+            (b"! [remote rejected] (atomic push failed)", b"stale info", "CAS_REJECTED"),
+            (b"! [remote rejected] (atomic push failed)", b"pre-receive hook declined", "REPOSITORY_POLICY"),
+            (b"! [remote rejected] (atomic push failed)", b"", "REMOTE_REJECTED"),
+        ):
+            self.assertEqual(push_failure_kind(subprocess.CompletedProcess([], 1, stdout, stderr)), expected)
+
+    def test_full_quality_report_compact_json_preserves_every_field(self):
+        from legalfactory import rejection_inventory
+        ex = self.runner()
+        projection = {"summary": {"propositions": 2}, "invalidAssessments": [],
+                      "baseCommit": ex.head(), "evidenceValidationPerformed": True,
+                      "records": [{"text": "évidence", "rows": [1, 2, {"unknown": None}]}]}
+        with mock.patch.object(quality, "build", return_value=projection), \
+                mock.patch.object(quality, "markdown", return_value="summary"), \
+                mock.patch.object(quality, "history_report_files", return_value={"history.json": b"[]"}):
+            result, files = remote.op_quality_report(ex, {}, {"asOf": "2026-12-19"})
+        self.assertEqual(json.loads(files["quality-projection.json"]), projection)
+        self.assertLess(len(files["quality-projection.json"]), len(rejection_inventory.stable(projection).encode()))
+        self.assertEqual(files["history.json"], b"[]")
+        self.assertEqual(result["summary"], projection["summary"])
 
     def test_invalid_blob_inventory_fails_before_ref_write(self):
         store = self.runner().store
