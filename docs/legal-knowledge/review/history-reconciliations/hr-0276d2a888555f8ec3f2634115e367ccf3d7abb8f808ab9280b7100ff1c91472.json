@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-5365c771c88085c063e43d01daad171572f62f3b352b5b8addad74f2f827c8d8",
+        "assessmentSha256": "5365c771c88085c063e43d01daad171572f62f3b352b5b8addad74f2f827c8d8",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json"
+      },
+      {
+        "assessmentId": "qa-e92228b7e83431cd8bda30660b481c19297aa60dffcdfa8f93423c0147fa9deb",
+        "assessmentSha256": "e92228b7e83431cd8bda30660b481c19297aa60dffcdfa8f93423c0147fa9deb",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-3f58b5288232b5555a2fb1ec-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "1c9ca9f264bb523a795d469525b9435e5754665e706a92f7f07ca62c44c4eee9",
+    "propositionId": "lk-7636de61-099b-4f52-96fb-3b1e24fe21b0",
+    "results": [
+      {
+        "completedAt": "2026-12-19T09:42:32Z",
+        "disposition": "SPLIT",
+        "itemSha256": "42b730cd8b7654fe078aa95be5d6cc2f2d2888f78d67bd43683545912d66ab10",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-3f58b5288232b5555a2fb1ec-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json",
+        "resultSha256": "00c0c6419e033d69d082c107e17b57e574c0c4cc60586ad6ba60fe6c7e4d6f95",
+        "reviewerSession": "chatgpt-lr7c-environment-20261217-2319"
+      },
+      {
+        "completedAt": "2026-12-17T16:28:50Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "08412792029e3ee6020cab832e297d41f6e8d6cfed6adee6e7c407439fe16f06",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json",
+        "resultSha256": "2197c897792375b27013eb33d007d937edab9e3070b1806df42eae7f842fbdd1",
+        "reviewerSession": "chatgpt-20261217-agent14-env"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-vlarema-2012": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    }
+  },
+  "packageId": "lp-64936db12d7ec0fd1ee089fd",
+  "fence": 570,
+  "reviewerSession": "gpt62-environment-reconcile-20261220",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-20",
+  "outcome": "UNRESOLVED",
+  "differenceDimensions": ["SCOPE", "REMEDIATION_STRATEGY", "MATERIALITY", "LEGISLATIVE_VERSION"],
+  "scope": "VLAREMA art.5.2.16.2 §§1–2 version 1512910 from 2024-08-01; direct acceptors of mixed construction/demolition waste.",
+  "conclusion": "Direct collector/dealer/broker/permitted installation must individually and demonstrably inform producer, retain proof at least five years, and avoid misinformation or inducing improper mixing. Article 4.3.2 §5 exception is cumulative; alternatives include contiguous space at most 40 m², total mixed waste strictly below 40 m³ or reasoned safety coordinator declaration, not standalone permission. Preserve exclusions in art.5.2.16.1 and separate prospective fractions. Major scope/atomicity remain.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-3f58b5288232b5555a2fb1ec-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json": "Separate information, evidence retention and prohibition; identifies missing scope and exception dependencies.",
+    "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json": "Agrees obligations and missing exception/definition, not sufficient to resolve compound rule or closure."
+  },
+  "evidence": [
+    {
+      "passageId": "p-129b68193179cc210cde146f",
+      "passageSha256": "bebd29fc05aec1b143ff47ba7f74c412547bf9dadbb6b7afa067829d1687343f",
+      "provision": "VLAREMA art. 5.2.16.2 § 1",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "versionId": "1512910"
+    },
+    {
+      "passageId": "p-68ae0901ea2ed391ada0963e",
+      "passageSha256": "bb4399e87f3d5fdf9c7f21293e28edf5a9409399f735573f636b104dd593c367",
+      "provision": "VLAREMA art. 5.2.16.2 § 2",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "versionId": "1512910"
+    }
+  ],
+  "blockers": [
+    "Verify full applicable art.4.3.2 and 5.2.16.1 version chain and actor exceptions; independently assess split and corrected final digest."
+  ]
+}

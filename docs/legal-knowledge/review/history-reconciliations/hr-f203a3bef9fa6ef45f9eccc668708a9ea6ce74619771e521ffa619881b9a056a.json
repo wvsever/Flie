@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-33098216e0627f2d693b587397125fe6f194cdb3dbfc495f5fe89d475d8a63b7",
+        "assessmentSha256": "33098216e0627f2d693b587397125fe6f194cdb3dbfc495f5fe89d475d8a63b7",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json"
+      },
+      {
+        "assessmentId": "qa-4d3b435cdd21b1fe6f8d8155c9e4b9f5dbed3e675e78b0546296c20b3c26e895",
+        "assessmentSha256": "4d3b435cdd21b1fe6f8d8155c9e4b9f5dbed3e675e78b0546296c20b3c26e895",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-3f58b5288232b5555a2fb1ec-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "dc04ab70b803d7d74d58b36217791b23312d8b8c04ee6b117e8f46cc17b96059",
+    "propositionId": "lk-ca1577ba-0308-4d5c-8674-02d506ae263e",
+    "results": [
+      {
+        "completedAt": "2026-12-19T19:27:53Z",
+        "disposition": "REJECT",
+        "itemSha256": "16550941be8c83ed18b5d61c0e0b09363c8b1a7737d5038f179d430fa564bbde",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-3b099d3bcf206f799f30d62f-INITIAL_REVIEW-chatgpt-evidence-repair-20261219-b.json",
+        "resultSha256": "470dadf5e0e466a67303f6686a03ad31d11b3135716b2968f316e1001b527dd2",
+        "reviewerSession": "chatgpt-evidence-repair-20261219-b"
+      },
+      {
+        "completedAt": "2026-12-19T09:42:32Z",
+        "disposition": "SPLIT",
+        "itemSha256": "c353f1a69addbeede5219c5cdf2c312907ed852d51adfd2ac8f15089429f6026",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-3f58b5288232b5555a2fb1ec-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json",
+        "resultSha256": "00c0c6419e033d69d082c107e17b57e574c0c4cc60586ad6ba60fe6c7e4d6f95",
+        "reviewerSession": "chatgpt-lr7c-environment-20261217-2319"
+      },
+      {
+        "completedAt": "2026-12-17T16:28:50Z",
+        "disposition": "REJECT",
+        "itemSha256": "c0768e322d596a83bef261435c5d2ab183661e022e655c2bd2daf109219e6a50",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json",
+        "resultSha256": "2197c897792375b27013eb33d007d937edab9e3070b1806df42eae7f842fbdd1",
+        "reviewerSession": "chatgpt-20261217-agent14-env"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-vlarema-2012": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    }
+  },
+  "packageId": "lp-64936db12d7ec0fd1ee089fd",
+  "fence": 570,
+  "reviewerSession": "gpt62-environment-reconcile-20261220",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-20",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["ACTOR", "SCOPE", "REMEDIATION_STRATEGY"],
+  "scope": "VLAREMA arts.5.3.8.1 version 1310328 from 2017-02-23 and 5.3.8.2 version 1249635 from 2014-09-22; manager of decommissioned public-domain infrastructure.",
+  "conclusion": "Actor is cable/pipe manager, with classified installation and federal transport exclusions. Ordered reuse cable, reuse material, removal visible in trench, leave safely, then removal; best techniques and hazardous properties, notify public-domain manager; 36 months applies only routes 3 and 5 unless public-domain manager requests extension. Relevance rejection and split recommendation are compatible (different dimensions); preserve MAJOR atomicity and 5.3.8.3 continuing responsibility/inventory context, no finding closure or temporal/retrieval promotion.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-3b099d3bcf206f799f30d62f-INITIAL_REVIEW-chatgpt-evidence-repair-20261219-b.json": "Actor-specific relevance rejection and 36-month exception supported; evidence repair does not close substantive findings.",
+    "docs/legal-knowledge/review/results/lp-3f58b5288232b5555a2fb1ec-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json": "Distinct hierarchy, techniques, notification and deadlines support separable checks; does not contradict actor limit or justify general contractor obligation.",
+    "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json": "Actor-specific relevance rejection and 36-month exception supported; evidence repair does not close substantive findings."
+  },
+  "evidence": [
+    {
+      "passageId": "p-36282197b9cda7561fcdf662",
+      "passageSha256": "aba72feacd71aca649c518a36308e39179e6f6e7db5fb1e65aad792c21d380f1",
+      "provision": "VLAREMA art. 5.3.8.2",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "versionId": "1249635"
+    },
+    {
+      "passageId": "p-a48d98cd438f1abcfb22ec30",
+      "passageSha256": "d5f76a46f77594d986f2d452c169411772681a0fa715a2501ff95e7114614180",
+      "provision": "VLAREMA art. 5.3.8.1",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "versionId": "1310328"
+    }
+  ],
+  "blockers": []
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-91b7a36228b2bdfd0106585ed7fd82f87021e1c4144166afad7bf1c139d7bfca",
+        "assessmentSha256": "91b7a36228b2bdfd0106585ed7fd82f87021e1c4144166afad7bf1c139d7bfca",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json"
+      },
+      {
+        "assessmentId": "qa-e8dddd175255fdf56ba3d7d12cc436bac2759f35861b79433a6e1a2d19eaa880",
+        "assessmentSha256": "e8dddd175255fdf56ba3d7d12cc436bac2759f35861b79433a6e1a2d19eaa880",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "8568a4f27712735b2628711e5859f485921d953a2fb19ab6145ce5e26864ea48",
+    "propositionId": "lk-30ce6cb7-70a0-42d9-9668-a3349544aa41",
+    "results": [
+      {
+        "completedAt": "2026-12-17T15:45:00Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "d896ba1bc17f7b73c6f9805af9034927aae1948f1eef1fc896aae95bee12676f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "3284e84a1fdc7ac4f94805e8392db91fc738d5df1e169f605a2f4d0275f7c342",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9"
+      },
+      {
+        "completedAt": "2026-12-15T09:42:13Z",
+        "disposition": "REJECT",
+        "itemSha256": "16c8684110969261c998f482407e86f0a73718cc13d926f63db427de36d807a5",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+        "resultSha256": "ad3f60ce603d0e0e4176354c0a67a09a1c62ffbceb17f5014ce87236d4a0852b",
+        "reviewerSession": "chatgpt-lr7c04-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  },
+  "packageId": "lp-64936db12d7ec0fd1ee089fd",
+  "fence": 570,
+  "reviewerSession": "gpt62-environment-reconcile-20261220",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-20",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["ACTOR", "SCOPE", "EVIDENCE_AVAILABILITY"],
+  "scope": "VLAREBO art.125/1 version 1335848 starting 2018-04-15; list of eligible activities.",
+  "conclusion": "Textile dry cleaning and specified VOC cleaning installations (excluding manual stain removal in textile/clothing), and vehicle construction/repair/maintenance by garages and related businesses qualify as activities. Vehicle construction is not building construction. This is eligibility to establish an organisation, not recognition or subsidy entitlement. Rejection for direct building-trade relevance and incomplete linked recognition conditions are compatible; preserve restrictions and findings.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json": "Correct activity boundary and missing recognition conditions; no acceptance.",
+    "docs/legal-knowledge/review/results/lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json": "Same activity boundary and contextual relevance; no legal disagreement about listed activities."
+  },
+  "evidence": [
+    {
+      "passageId": "p-61f94e0923bdfb8e9952685b",
+      "passageSha256": "af7744a54ca0f3dab77204767eaa050d9549afd64819d6e79b370eca03eb41b7",
+      "provision": "VLAREBO art. 125/1",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "versionId": "1335848"
+    }
+  ],
+  "blockers": []
+}

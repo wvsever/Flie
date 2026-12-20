@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-901bf1370b07fc1e09904d07600fd0499fd3dcc5f012c49e7666106fb3668e06",
+        "assessmentSha256": "901bf1370b07fc1e09904d07600fd0499fd3dcc5f012c49e7666106fb3668e06",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-f4b0fc13252511b1388e87ca-INITIAL_REVIEW-chatgpt-20261217-energy-lr7c.json"
+      },
+      {
+        "assessmentId": "qa-a18b0a8ae3e52253a92cf797525ce9a89acfc520c9e7606f0d85d6b51dd77ec4",
+        "assessmentSha256": "a18b0a8ae3e52253a92cf797525ce9a89acfc520c9e7606f0d85d6b51dd77ec4",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b6d69e8b3671dab5c8608fbc-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "b24d70e490768f61c6125c3a348ebcfa2b24a42221eb1aa4639f1869bbbd31af",
+    "propositionId": "lk-b93525b3-a0bc-44a7-891a-c26d8455f3c1",
+    "results": [
+      {
+        "completedAt": "2026-12-14T17:52:34.843Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "ee9e65c1fd1ddf989738778bdccfdbf0b462d17aafbb95b6fa585296e2038184",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-1bee34fe762132a47057c9a1-INITIAL_REVIEW-chatgpt-lr7d-ten-20261214.json",
+        "resultSha256": "ae4cf8d246260f3e62bc842736084b30555a89d9fdff0cbc91a67492673ace53",
+        "reviewerSession": "chatgpt-lr7d-ten-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T15:44:52Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "d3c973ea3bc437343dc93ab95a59cd0947a89337399b5c7a9fee35d21713d5b7",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-b6d69e8b3671dab5c8608fbc-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "b9ebfc5e13d3256c1b36109d9449521d7d3d72dc69c42d8e32b6c82bca0b7ca5",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-18T06:38:58Z",
+        "disposition": "CONFLICT",
+        "itemSha256": "ee9583dac90271235d9e88ae2029fed211c79046eaf527ef6f4fe11588c39baf",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-f4b0fc13252511b1388e87ca-INITIAL_REVIEW-chatgpt-20261217-energy-lr7c.json",
+        "resultSha256": "eab4ae7d620ab5a2be8a582f8a9352bc5ca60a128f92b9b3cf5fd9120f63ee1f",
+        "reviewerSession": "chatgpt-20261217-energy-lr7c"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-64936db12d7ec0fd1ee089fd",
+  "fence": 570,
+  "reviewerSession": "gpt62-environment-reconcile-20261220",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-20",
+  "outcome": "UNRESOLVED",
+  "differenceDimensions": ["LEGAL_INTERPRETATION", "SCOPE", "TEMPORAL_APPLICABILITY"],
+  "scope": "Energiedecreet Annex part 2 §2.4.3 version 1490046 starting 2023-12-17; EPB fine calculation for exhaust-flow deviation.",
+  "conclusion": "Archived and current Codex heading, symbols and formula indicate exhaust, but two operative sentences say supply. Do not silently normalize. Exclusion of adjustable transfer openings, door gap pressure alternatives, room and adjacency exceptions materially change calculation. All MAJOR logic, coverage and atomicity findings remain.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-1bee34fe762132a47057c9a1-INITIAL_REVIEW-chatgpt-lr7d-ten-20261214.json": "Identifies drafting discrepancy and missing authoritative interpretation or temporal history; does not establish unambiguous formula.",
+    "docs/legal-knowledge/review/results/lp-b6d69e8b3671dab5c8608fbc-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Identifies drafting discrepancy and missing authoritative interpretation or temporal history; does not establish unambiguous formula.",
+    "docs/legal-knowledge/review/results/lp-f4b0fc13252511b1388e87ca-INITIAL_REVIEW-chatgpt-20261217-energy-lr7c.json": "Identifies same internal contradiction plus missing conditions; no authoritative correction demonstrated."
+  },
+  "evidence": [
+    {
+      "passageId": "p-d084547c0ac56381162fe3ad",
+      "passageSha256": "72e6e6c2ba909b3169dc86d603d40f2a205e674e466ac9b74a7843823eb76cb2",
+      "provision": "Energiedecreet bijlage, deel 2, punt 2.4.3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1490046"
+    },
+    {
+      "passageId": "p-fe6395be419e2e5ca84d71dd",
+      "passageSha256": "b6e9a11c1debfc7590ff3e7692833595a702fcdfc2862889bcd9d94780a88fbf",
+      "provision": "Energiedecreet bijlage, deel 2, punt 2.4.3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1490046"
+    }
+  ],
+  "blockers": [
+    "Obtain authentic annex/corrigendum and authoritative interpretation; verify applicable version and full calculation dependencies."
+  ]
+}
