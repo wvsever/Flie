@@ -191,6 +191,20 @@ def evaluate_mapping(mapping, facts, as_of):
     return result
 
 
+def dependency_in_force(row, as_of):
+    """Positive force assessment cannot override a recorded application boundary."""
+    if retrieval.legal_force(row, as_of)[0] != "IN_FORCE":
+        return False
+    for key in ("entryIntoForce", "applicationFrom", "applicationUntil", "repeal"):
+        value = row["legalValidity"].get(key, {}).get("value")
+        if value is not None:
+            date = day(value)
+            if (date > day(as_of) if key in ("entryIntoForce", "applicationFrom")
+                    else date <= day(as_of)):
+                return False
+    return True
+
+
 def eligible(mapping, row, record, assessment, as_of, policy_version):
     """Require independent, current, fully qualified Factory evidence."""
     if row["digest"] != mapping["propositionDigest"] or row["kind"] != mapping["kind"]:
@@ -274,11 +288,7 @@ def evaluate(root, rule_id, facts, as_of):
                     or dependency["reviewStatus"] != "PASSED" or dependency["conflicts"]
                     or dependency["negativeAssessments"] or dependency["lifecycle"] != "ACTIVE"
                     or dependency["formalStatus"] == "REJECTED"
-                    or retrieval.legal_force(dependency, as_of)[0] != "IN_FORCE"
-                    or any(dependency["legalValidity"].get(key, {}).get("value", "") > as_of
-                           for key in ("entryIntoForce", "applicationFrom"))
-                    or any(dependency["legalValidity"].get(key, {}).get("value", as_of + "z") <= as_of
-                           for key in ("applicationUntil", "repeal"))):
+                    or not dependency_in_force(dependency, as_of)):
                 return dict(result, reason="DEPENDENCY_NOT_VERIFIED")
         entries, errors = rejection_inventory._load_results(root)
         if errors:
