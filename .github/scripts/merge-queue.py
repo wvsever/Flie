@@ -42,9 +42,9 @@ FACTORY_WORKFLOW = "legal-factory-requests.yml"
 # Recovery deduplication is scoped to explicit main dispatches, not agent pushes.
 FACTORY_WAKE_FILTER = "branch=main&event=workflow_dispatch"
 FACTORY_RETRY_MINUTES = 15
-# A priority label advances the effective creation time by two hours. An older
-# ordinary PR eventually outranks newly arriving priority work.
-PRIORITY_ADVANCE = datetime.timedelta(hours=2)
+# A priority label advances effective creation by 24 hours. An older ordinary
+# PR still outranks newly arriving priority work; the lane is not absolute.
+PRIORITY_ADVANCE = datetime.timedelta(hours=24)
 IMMUTABLE_CACHE_MAX_ENTRIES = 128
 IMMUTABLE_CACHE_MAX_BYTES = 16 * 1024 * 1024
 IMMUTABLE_CACHE = OrderedDict()
@@ -150,7 +150,7 @@ INFRA_RETRIES = setting("INFRA_RETRIES", 2, 0, 5)
 # workflow_dispatch runs started for one head before the queue stops dispatching and reports instead.
 MAX_DISPATCHES = 3
 # A run waiting for a runner should not monopolize main. Running CI retains its longer reservation.
-CI_QUEUE_WAIT_MINUTES = setting("CI_QUEUE_WAIT_MINUTES", 10, 1, 120)
+CI_QUEUE_WAIT_MINUTES = setting("CI_QUEUE_WAIT_MINUTES", 2, 1, 120)
 CI_STUCK_MINUTES = setting("CI_STUCK_MINUTES", 120, 30, 1440)
 # An unanswered Factory publish.sync request is given up after this, and no longer holds the queue.
 FACTORY_GIVE_UP_MINUTES = setting("FACTORY_GIVE_UP_MINUTES", 240, 30, 1440)
@@ -173,7 +173,11 @@ FAILED = {"failure", "cancelled", "timed_out", "startup_failure"}
 DECISIONS = []  # (number, state, reason) of this sweep, for the job summary
 sleep = time.sleep
 monotonic = time.monotonic
-POLL_SECONDS = 20
+POLL_SECONDS = 15
+PRIORITY_POLL_SECONDS = 5
+PRIORITY_PREPARE_SECONDS = 60
+# Ordinary reservations re-read the live queue each normal poll (at most
+# 15 seconds of intentional sleep, plus GitHub API and execution latency).
 # Bounded lookahead starts source CI without moving main or updating branches.
 CI_LOOKAHEAD = setting("CI_LOOKAHEAD", 2, 0, 4)
 CI_LOOKAHEAD_SECONDS = 60
@@ -420,6 +424,20 @@ def no_changes_requested(reviews):
 
 def owner_merge_allowed(pr, owner, reviews):
     return owner_authored(pr, owner) and no_changes_requested(reviews)
+
+
+def queue_label_authorized(pr, owner):
+    """The owner delegates approval to durable queue membership for same-repo PRs.
+
+    Reviewed imports retain their separate evidence-binding gate. The review
+    App can bypass only the approval rule, never strict CI or conversation rules.
+    """
+    return (bool(candidates([pr])) and same_repo(pr)
+            and not pr["head"]["ref"].startswith(reviewed_import.PREFIX))
+
+
+def queue_merge_allowed(pr, owner, reviews):
+    return queue_label_authorized(pr, owner) and no_changes_requested(reviews)
 
 
 def reviewed_import_candidate(pr):
@@ -1388,16 +1406,11 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
             mark(pr, "queue:waiting", f"CI run {run['html_url']} has been {run['status']} for "
                  f"{int(age.total_seconds() // 60)} min; no longer holding the queue", enabled)
             return "skip"
-        # A non-owner head cannot merge without independent approval, even
-        # when this CI finishes. Do not reserve main for that missing gate.
-        # CI continues, and a review event wakes the queue to recheck the
-        # exact head. Approved heads retain the normal reservation.
-        if not owner_authored(pr, owner) and not owner_approved(
-                list(pages(f"/pulls/{number}/reviews")), owner, head):
-            reason = ("reviewed import will be verified after green CI" if reviewed_import_candidate(pr)
-                      else "independent owner approval of this exact head required")
+        # Reviewed-import evidence must be verified after green CI. Do not
+        # reserve main for a candidate that still needs this special proof.
+        if not queue_label_authorized(pr, owner):
             mark(pr, "queue:waiting", f"CI {run['status']} ({run['html_url']}); "
-                 f"{reason}; not holding the queue", enabled)
+                 "reviewed-import evidence must be verified; not holding the queue", enabled)
             return "skip"
         mark(pr, "queue:waiting", f"CI {run['status']} ({run['html_url']})", enabled)
         return "busy"
@@ -1435,7 +1448,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
     # one chance to join it. Batch admission rechecks source gates and exact
     # trees; if it declines, ordinary admission continues with fresh checks.
     if (try_batch is not None and enabled and not busy and owner_token
-            and state == "success" and owner_authored(pr, owner)):
+            and state == "success" and queue_label_authorized(pr, owner)):
         if try_batch(number, head, base) != "fallback":
             return "batch"  # outer loop reconciles the active integration, not this PR
     threads = unresolved_threads(number)
@@ -1443,46 +1456,37 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         mark(pr, "queue:blocked", f"{threads} unresolved review conversation(s)", enabled)
         return "skip"
     reviews = list(pages(f"/pulls/{number}/reviews"))
-    own = owner_authored(pr, owner)
-    # This additional review exemption is deliberately excluded from multi-merge
-    # admission. Only a verified complete import delta may use the existing
-    # review-only App, and all exact-head CI and conversation gates still apply.
-    trusted_import = not own and verified_import_merge_allowed(pr, base)
-    use_review_app = own or trusted_import
-    if use_review_app:
-        if not no_changes_requested(reviews):
-            mark(pr, "queue:blocked", "Outstanding changes requested", enabled)
-            return "skip"
-        if not owner_token:
-            mark(pr, "queue:waiting", "Review approval exempt; configure review-only merge App", enabled)
-            return "skip"
-        if pr["mergeable_state"] not in {"clean", "blocked"}:
-            mark(pr, "queue:waiting", f"GitHub merge state {pr['mergeable_state']} not eligible", enabled)
-            return "retry" if pr["mergeable_state"] == "unknown" else "skip"
-    else:
-        if not owner_approved(reviews, owner, head):
-            reason = ("Reviewed import not independently bound to this exact head; fresh preparation required"
-                      if reviewed_import_candidate(pr)
-                      else "Independent owner approval of this exact head required")
-            mark(pr, "queue:waiting", reason, enabled)
-            return "skip"
-        if pr["mergeable_state"] != "clean":
-            mark(pr, "queue:waiting", "GitHub protection or review gate not clean", enabled)
-            return "skip"
+    admitted = queue_label_authorized(pr, owner)
+    trusted_import = not admitted and verified_import_merge_allowed(pr, base)
+    if not (admitted or trusted_import):
+        mark(pr, "queue:waiting", "Reviewed-import evidence not independently bound to this exact head; "
+             "fresh preparation required", enabled)
+        return "skip"
+    if not no_changes_requested(reviews):
+        mark(pr, "queue:blocked", "Outstanding changes requested", enabled)
+        return "skip"
+    if not owner_token:
+        mark(pr, "queue:waiting", "Queue admission authorized; configure review-only merge App", enabled)
+        return "skip"
+    if pr["mergeable_state"] not in {"clean", "blocked", "unstable"}:
+        mark(pr, "queue:waiting", f"GitHub merge state {pr['mergeable_state']} not eligible", enabled)
+        return "retry" if pr["mergeable_state"] == "unknown" else "skip"
     fresh = api("GET", f"/pulls/{number}")
-    if not candidates([fresh]) or fresh["head"]["sha"] != head or main_sha() != base:
+    if (not candidates([fresh]) or not same_repo(fresh) or fresh["head"]["sha"] != head
+            or fresh["head"]["ref"] != branch or main_sha() != base):
         mark(pr, "queue:waiting", "Head, base or queue membership changed; retry next sweep", enabled)
         return "busy"
-    if own and not owner_merge_allowed(fresh, owner, list(pages(f"/pulls/{number}/reviews"))):
+    if (not no_changes_requested(list(pages(f"/pulls/{number}/reviews")))
+            or unresolved_threads(number)):
         mark(fresh, "queue:blocked", "Review changed during reconciliation", enabled)
+        return "skip"
+    if admitted and not queue_label_authorized(fresh, owner):
+        mark(fresh, "queue:blocked", "Queue admission changed during reconciliation", enabled)
         return "skip"
     if trusted_import:
         # The proof binds the exact immutable head/base and original PR body.
-        # A concurrent change of identity, metadata or review invalidates it.
-        if (not reviewed_import_candidate(fresh) or fresh["head"]["ref"] != branch
-                or fresh.get("body") != pr.get("body") or not same_repo(fresh)
-                or not no_changes_requested(list(pages(f"/pulls/{number}/reviews")))
-                or unresolved_threads(number) or main_sha() != base):
+        if (not reviewed_import_candidate(fresh) or fresh.get("body") != pr.get("body")
+                or main_sha() != base):
             mark(fresh, "queue:blocked", "Reviewed-import admission changed during reconciliation", enabled)
             return "skip"
     if busy:
@@ -1505,7 +1509,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         return "merged"
     try:
         result = api("PUT", f"/pulls/{number}/merge", {"sha": head, "merge_method": "merge"},
-                     token=owner_token if use_review_app else None)
+                     token=owner_token)
     except urllib.error.HTTPError as error:
         # GitHub's rules are the final gate (CI, conversations, reviews). A refusal blocks
         # this PR only, never the rest of the queue.
@@ -1523,9 +1527,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         mark(pr, "queue:blocked", "GitHub did not merge", enabled)
         return "skip"
     clear_state(fresh, enabled, QUEUE_LABELS)
-    # Workflow-token merges do not trigger push workflows; App merges do. Reconciled next sweep.
-    if not use_review_app:
-        dispatch_ci("main")
+    # The review-only App merge triggers main push workflows; reconcile next sweep.
     return "merged"
 
 
@@ -1705,12 +1707,68 @@ def pending_sync_inventory(stale, base):
         return None
 
 
+def priority_lanes(pulls):
+    """Separate urgent work from ordinary backlog at an unreserved scheduling boundary.
+
+    Preserve the effective-age fence: ordinary PRs older than the earliest
+    urgent effective creation time retain precedence. Within each lane,
+    current-base work wins. This never interrupts a live reserved head or
+    an admitted integration group.
+    """
+    urgent = [priority_key(pr) for pr in pulls if PRIORITY in labels(pr)]
+    if not urgent:
+        return {pr["number"]: 0 for pr in pulls}
+    first = min(urgent)
+    return {pr["number"]: (1 if PRIORITY in labels(pr)
+                            else 0 if priority_key(pr) < first else 2)
+            for pr in pulls}
+
+
+def priority_arrival_snapshot(listed):
+    """Live-list scheduling hints only, never admission authority."""
+    return {(p["number"], p["head"]["sha"], p["head"]["ref"]): p
+            for p in candidates(listed)
+            if PRIORITY in labels(p) and "queue:blocked" not in labels(p) and same_repo(p)}
+
+
+def priority_arrival(reserved, listed, seen):
+    """Yield only to a newly visible higher-ranked priority head.
+
+    A priority already considered in this sweep cannot repeatedly preempt a
+    reservation. Preserve the effective-age fence for older ordinary work.
+    """
+    if PRIORITY in labels(reserved):
+        return None
+    fresh = priority_arrival_snapshot(listed)
+    contenders = [p for key, p in fresh.items()
+                  if key not in seen and priority_key(p) < priority_key(reserved)]
+    return min(contenders, key=priority_key, default=None)
+
+
+def observe_batch_queue(listed):
+    """Record priority demand from the batch's existing live listing."""
+    global _batch_priority_waiting
+    _batch_priority_waiting = bool(priority_arrival_snapshot(listed))
+
+
+def polling_seconds(priority):
+    return PRIORITY_POLL_SECONDS if priority else POLL_SECONDS
+
+
+def bounded_preparation_deadline(started, deadline, priority):
+    """Shorten the original frozen reservation; never renew it."""
+    return min(deadline, started + PRIORITY_PREPARE_SECONDS) if priority else deadline
+
+
 def in_flight_first(pulls):
-    """Order the queue so that work already invested in the current main goes first: a PR that is up to date with
-    main (synchronized, CI running or done) or a publication whose publish.sync onto this main is pending. Within
-    each group the queue's effective priority/age order holds. Without this, a PR labelled later but older,
-    or a priority PR, would be synchronized and merged past the head and invalidate its CI or Factory sync."""
+    """Rank priority lanes before current-base investment at safe admission boundaries.
+
+    Within a lane, retain the existing synchronization/CI preference and
+    effective age ordering. Known red blocked heads remain last. Already
+    reserved heads and active groups are reconciled separately.
+    """
     base = main_sha()
+    lanes = priority_lanes(pulls)
     ranked, stale = [], []
     for index, pr in enumerate(pulls):
         try:
@@ -1742,7 +1800,17 @@ def in_flight_first(pulls):
         except Exception:  # noqa: BLE001 - consider() reports the error for this PR
             flight = False
         ranked.append((0 if flight else 1, index, pr))
-    return [pr for _, _, pr in sorted(ranked, key=lambda item: item[:2])]
+    ordered = sorted(ranked, key=lambda item: (
+        item[0] == 2, lanes[item[2]["number"]], item[0], item[1]))
+    if any(PRIORITY in labels(pr) for pr in pulls):
+        notice("Queue priority diagnostic v1: " + json.dumps({
+            "base": base,
+            "urgent": sum(PRIORITY in labels(pr) for pr in pulls),
+            "agedOrdinary": sum(lanes[pr["number"]] == 0 for pr in pulls),
+            "order": [pr["number"] for _, _, pr in ordered[:10]],
+            "first": ordered[0][2]["number"] if ordered else None,
+        }, sort_keys=True))
+    return [pr for _, _, pr in ordered]
 
 
 def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocked=None, cleanup_state=None):
@@ -1824,6 +1892,27 @@ def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocke
     return 1 if failures else 0
 
 
+def lookahead_stale_snapshot(base, item):
+    """Negative-only prefilter for optional CI lookahead.
+
+    The immutable base/head comparison already established during ranking
+    can rule out a stale listed head without refreshing its PR. Never use a
+    cached value to authorize a dispatch, approval or merge. A new head or
+    main misses the old key; malformed/uncertain data takes the live path.
+    """
+    head = (item.get("head") or {}).get("sha")
+    if not all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{40}", value)
+               for value in (base, head)):
+        return False
+    key = ranking_cache_key(base, head)
+    behind = ANCESTRY_CACHE.get(key)
+    if type(behind) is not int or behind <= 0:
+        return False
+    ANCESTRY_CACHE.move_to_end(key)
+    RANKING_CACHE_STATS["ancestryHits"] += 1
+    return True
+
+
 def prewarm_ci(reserved, ordered, attempted):
     """Start independent current-base validation, never merge or update a branch.
 
@@ -1834,12 +1923,23 @@ def prewarm_ci(reserved, ordered, attempted):
         return
     base = main_sha()
     occupied = 0
+    stale_skips = listing_skips = detail_reads = 0
     for item in ordered:
         if occupied >= CI_LOOKAHEAD:
             break
         if item["number"] == reserved:
             continue
         try:
+            # The list may be stale. Use it only to omit optional work, never
+            # to approve/dispatch. The next live listing and main SHA will
+            # reconsider changed candidates. Ordinary admission is unchanged.
+            if not candidates([item]) or not same_repo(item) or "queue:blocked" in labels(item):
+                listing_skips += 1
+                continue
+            if lookahead_stale_snapshot(base, item):
+                stale_skips += 1
+                continue
+            detail_reads += 1
             pr = api("GET", f"/pulls/{item['number']}")
             if (not candidates([pr]) or not same_repo(pr) or "queue:blocked" in labels(pr)
                     or pr["mergeable"] is not True):
@@ -1871,6 +1971,11 @@ def prewarm_ci(reserved, ordered, attempted):
             notice(f"#{pr['number']}: overlapping {state} source CI with reserved #{reserved} on {base[:12]}")
         except Exception as error:  # noqa: BLE001 - optional preparation cannot block reserved work
             notice(f"#{item['number']}: CI lookahead deferred: {type(error).__name__}")
+    notice("Queue lookahead diagnostic v1: " + json.dumps({
+        "base": base, "reserved": reserved, "listed": len(ordered),
+        "staleSnapshotSkips": stale_skips, "listingSkips": listing_skips,
+        "candidateDetailReads": detail_reads, "occupiedSlots": occupied,
+    }, sort_keys=True))
 
 
 def prefile_next(head, ordered, prefiles):
@@ -1989,7 +2094,10 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     failures = 0
     verified_policy = {}
     preparation_deadline = None
+    preparation_started = None
     ci_lookahead_attempted = set()
+    global _batch_priority_waiting
+    _batch_priority_waiting = False
     batch = None
     if BATCH_SIZE >= 2 and owner_token:
         spec = importlib.util.spec_from_file_location(
@@ -2007,6 +2115,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         if batch is not None:
             try:
                 attempt_started = monotonic()
+                _batch_priority_waiting = False
                 allow_prepare = (BATCH_PREPARE_RESERVATION_SECONDS > 0 and
                                  (preparation_deadline is None or attempt_started < preparation_deadline))
                 result = phase_call("batch_reconcile", batch.step, sys.modules[__name__], owner, owner_token,
@@ -2017,22 +2126,32 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 return 1
             if result == "merged":
                 cleanup_state.clear()  # integration members may have closed with labels
-                preparation_deadline = None
+                preparation_deadline = preparation_started = None
                 continue
             if result == "preparing":
                 if preparation_deadline is None:
                     allowance = batch.preparation_budget(sys.modules[__name__], BATCH_PREPARE_RESERVATION_SECONDS)
                     # Include preparation API time; repeated polls must not extend
                     # the reservation, even if the cohort or timing sample changes.
-                    preparation_deadline = attempt_started + allowance
+                    preparation_started = attempt_started
+                    preparation_deadline = preparation_started + allowance
                     notice(f"Adaptive batch preparation reservation: {allowance}s (cap {BATCH_PREPARE_RESERVATION_SECONDS}s)")
+                shortened = bounded_preparation_deadline(preparation_started, preparation_deadline,
+                                                         _batch_priority_waiting)
+                if shortened < preparation_deadline:
+                    notice(f"Priority demand shortened optional batch preparation to {PRIORITY_PREPARE_SECONDS}s")
+                    preparation_deadline = shortened
                 remaining = preparation_deadline - monotonic()
                 if remaining > 0:
-                    phase_call("poll_wait", sleep, min(POLL_SECONDS, remaining, max(0, deadline - monotonic())))
+                    phase_call("poll_wait", sleep, min(polling_seconds(_batch_priority_waiting),
+                                                       remaining, max(0, deadline - monotonic())))
                     continue
                 notice("Optional batch preparation reservation expired; ordinary queue may advance")
             if result == "busy":
-                phase_call("poll_wait", sleep, min(POLL_SECONDS, max(0, deadline - monotonic())))
+                # An admitted integration remains exclusive even when urgent
+                # work appears. Only the read-only polling cadence changes.
+                phase_call("poll_wait", sleep, min(polling_seconds(_batch_priority_waiting),
+                                                   max(0, deadline - monotonic())))
                 continue
         progress = {}
         failures |= phase_call("ordinary_sweep", sweep, owner, owner_token, True, progress, prefiles,
@@ -2040,16 +2159,20 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         if progress.get("merged"):
             if batch is not None and result == "fallback" and progress.get("mergedNumber"):
                 notice(f"Batch fallback merged #{progress['mergedNumber']}")
-            preparation_deadline = None
+            preparation_deadline = preparation_started = None
             continue  # main changed: recompute queue order immediately
         number = progress.get("busy")
         if not number and not progress.get("retry"):
             return failures
         if not number:
-            phase_call("poll_wait", sleep, min(POLL_SECONDS, max(0, deadline - monotonic())))
+            urgent = bool(priority_arrival_snapshot(progress.get("ordered", ())))
+            phase_call("poll_wait", sleep, min(polling_seconds(urgent), max(0, deadline - monotonic())))
             continue
-        # Reserve this head until it merges, fails, is withdrawn or stops holding
-        # the queue. Do not let a speculative sync overtake it within this run.
+        # Preserve the reservation unless a newly visible, higher-ranked priority
+        # head warrants a fresh sweep. No existing CI or sync is cancelled.
+        seen_priority = priority_arrival_snapshot(progress["ordered"])
+        reserved_priority = any(p["number"] == number and PRIORITY in labels(p)
+                                for p in progress["ordered"])
         attempted = set()
         next_lookahead = float("-inf")
         while monotonic() < deadline:
@@ -2086,12 +2209,26 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 remaining = deadline - monotonic()
                 if remaining <= 0:
                     break
-                phase_call("poll_wait", sleep, min(POLL_SECONDS, remaining))
+                phase_call("poll_wait", sleep, min(polling_seconds(reserved_priority), remaining))
                 if monotonic() >= deadline:
                     break
                 fresh = api("GET", f"/pulls/{number}")
                 if not candidates([fresh]):
                     break
+                reserved_priority = PRIORITY in labels(fresh)
+                if not reserved_priority:
+                    try:
+                        listed = list(pages("/pulls?state=open&base=main"))
+                        urgent = priority_arrival(fresh, listed, seen_priority)
+                        if urgent is not None:
+                            notice(f"#{number}: yielding reservation to newly visible priority #{urgent['number']}; "
+                                   "existing CI and Factory requests are left intact")
+                            break
+                        # Track changes in visibility without treating them as
+                        # proof of mergeability or advancing main.
+                        seen_priority = priority_arrival_snapshot(listed)
+                    except Exception as error:  # noqa: BLE001 - optional arrival check
+                        notice(f"Priority arrival check deferred: {type(error).__name__}")
                 # Reload after waiting, against the same freshly observed
                 # main used for ancestry. Never reuse a pre-sleep ref snapshot.
                 observed_base = main_sha()
@@ -2103,7 +2240,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 outcome = phase_call("reserved_head_poll", consider, fresh, owner, owner_token, True, None,
                                      prefiles, sync_blocked, try_batch=try_batch, observed_base=observed_base)
                 if outcome == "merged":
-                    preparation_deadline = None
+                    preparation_deadline = preparation_started = None
                 if outcome == "merged" and batch is not None and result == "fallback":
                     notice(f"Batch fallback merged #{number}")
                 if outcome != "busy":
