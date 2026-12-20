@@ -1,0 +1,64 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-20T10:52:08Z",
+  "executorCommit": "0c71c7cb5f0f7ae5bc61b7b5f72f090f9e9c2817",
+  "requestCommit": "115a4ce2856ea26730028556fe274350a700044a",
+  "runAttempt": "1",
+  "runId": "50615611768",
+  "startedAt": "2026-12-20T10:51:53Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 14627,
+   "path": "responses/fr-22d3f056-7819-49b2-8d46-7e2325c26c4d/review-bundle-index.json",
+   "sha256": "fb0d3e6b7d6bb951194af1f7482347eb7983f808d0e1e1a9417888b72fdb19c8"
+  },
+  {
+   "bytes": 141142,
+   "path": "responses/fr-22d3f056-7819-49b2-8d46-7e2325c26c4d/review-bundle.md",
+   "sha256": "5214161c34009e7a7b2d26a8b370dbad8a9cec75f64a5d36568254e0df26cb9c"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-22d3f056-7819-49b2-8d46-7e2325c26c4d",
+ "requestSha256": "2b18a2cdbb0cc0092a1c57b7cca82fd9654b12f877b83051e661d93c71ba745f",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 0c71c7cb5f0f7ae5bc61b7b5f72f090f9e9c2817",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 9.1
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 0c71c7cb5f0f7ae5bc61b7b5f72f090f9e9c2817",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 3.8
+   }
+  ],
+  "members": [
+   {
+    "digest": "3bb9a2ef2cfec65fbfe377428aadd3e946d5b58ad37bcd4fde81e62d9f7fddcd",
+    "id": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003"
+   },
+   {
+    "digest": "76782858eed15df428bcd0c849be567472038815858f5f30e594145ffdafb080",
+    "id": "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a"
+   },
+   {
+    "digest": "402cb84dadce9f002a6a7bd512387547e021f3c8e9bc16a063d5495e65bffcf0",
+    "id": "lk-b449c4a0-a018-4cc3-b7f0-d8dd674f34f1"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-finding-20261219-2042",
+ "status": "OK"
+}
