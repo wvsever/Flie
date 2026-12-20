@@ -55,6 +55,7 @@ jobs:
           # The already enabled reviewed-import publication policy also authorizes exact verified import admission.
           REVIEWED_IMPORT_PUBLISH_ENABLED: ${{ vars.FLIE_REVIEWED_IMPORT_PUBLISH_ENABLED }}
           QUEUE_RELOAD: 'true'
+          QUEUE_TRACE_DIR: merge-queue-trace
           # Opt in only if measurements show the Factory usually executes after the preceding merge.
           SPECULATIVE_SYNC: ${{ vars.FLIE_MERGE_QUEUE_SPECULATIVE_SYNC }}
           # 1 disables integration batches; 2–8 bounds source PRs per protected merge.
@@ -70,7 +71,8 @@ jobs:
           # publish.sync stops holding the queue (default 120 and 240).
           INFRA_RETRIES: ${{ vars.FLIE_MERGE_QUEUE_INFRA_RETRIES }}
           CI_STUCK_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_CI_STUCK_MINUTES }}
-          # A queued runner is not active validation; release its main reservation sooner.
+          # Short runner wait applies to actual idle time, not the total age of a
+          # workflow that has progressed through dependent jobs. The hard CI timeout remains.
           CI_QUEUE_WAIT_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_CI_QUEUE_WAIT_MINUTES }}
           FACTORY_GIVE_UP_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_FACTORY_GIVE_UP_MINUTES }}
         run: python3 .github/scripts/merge-queue.py
@@ -83,3 +85,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 .github/scripts/merge-queue.py --successor
+      - name: Retain structured queue decision evidence
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: merge-queue-trace-${{ github.run_id }}-${{ github.run_attempt }}
+          path: merge-queue-trace/
+          if-no-files-found: warn
+          retention-days: 30
