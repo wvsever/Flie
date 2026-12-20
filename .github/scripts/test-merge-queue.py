@@ -1416,6 +1416,39 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(self.gh.merges(), [])
         self.assertEqual(self.gh.updates(), [])
 
+    def test_priority_lane_precedes_current_ordinary_backlog(self):
+        ordinary = self.gh.add(1)
+        urgent = self.gh.add(2, labels=(q.READY, q.PRIORITY), behind=1)
+        self.gh.add(3)
+        self.gh.main = "m1"
+        self.gh.up_to_date.update({"h1", "h3"})
+        pulls = q.candidates(list(self.gh.pulls.values()))
+        self.assertEqual([p["number"] for p in q.in_flight_first(pulls)], [2, 1, 3])
+        self.assertTrue(any("Queue priority diagnostic v1:" in n for n in self.notices))
+        progress = {}
+        q.sweep(OWNER, "app", True, progress)
+        self.assertEqual(progress["busy"], 2)
+        self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_priority_lane_preserves_aged_ordinary_and_in_lane_investment(self):
+        old = self.gh.add(1, behind=1)
+        first = self.gh.add(2, labels=(q.READY, q.PRIORITY), behind=1)
+        current = self.gh.add(3, labels=(q.READY, q.PRIORITY))
+        self.gh.add(4)
+        old["created_at"] = (q.parse_time(first["created_at"]) - q.PRIORITY_ADVANCE
+                             - datetime.timedelta(seconds=1)).isoformat()
+        self.gh.main = "m1"
+        self.gh.up_to_date.update({"h3", "h4"})
+        pulls = q.candidates(list(self.gh.pulls.values()))
+        self.assertEqual([p["number"] for p in q.in_flight_first(pulls)], [1, 3, 2, 4])
+
+    def test_priority_lane_does_not_promote_known_red_blocker(self):
+        self.gh.add(1, labels=(q.READY, q.PRIORITY, "queue:blocked"), ci="failure")
+        self.gh.add(2)
+        pulls = q.candidates(list(self.gh.pulls.values()))
+        self.assertEqual([p["number"] for p in q.in_flight_first(pulls)], [2, 1])
+
     def test_inventory_ranks_pending_publication_without_individual_reads(self):
         for number in range(1, 5):
             self.publication(number)
