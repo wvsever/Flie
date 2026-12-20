@@ -179,7 +179,7 @@ class Store:
         return b"".join(b"100644 " + h + b"\t" + path.encode() + b"\0"
                         for (path, _), h in zip(rows, hashes))
 
-    def write(self, files, message, attempts=8, *, publication=None, before_push=None,
+    def write(self, files, message, attempts=None, *, publication=None, before_push=None,
               publication_expected_head=""):
         """Add every file in one commit. A publication (branch, commit) is created or advanced
         in the SAME atomic push as the response, or neither ref changes.
@@ -192,6 +192,12 @@ class Store:
                 "merge-base", "--is-ancestor", publication_expected_head, publication[1],
                 check=False).returncode):
             raise LedgerError("publication sync must fast-forward its expected head")
+        # Independent response writers compete on a single ref. Give ordinary
+        # write-once commits more chances with a capped backoff; the maximum
+        # cumulative sleep (24 s) remains below the old eight-attempt budget
+        # (25.4 s). Keep atomic publication's existing retry policy.
+        if attempts is None:
+            attempts = 8 if publication else 12
         files = {safe_path(p): bytes(b) for p, b in files.items()}
         # Blob content never changes on CAS retry. Prepare index entries once.
         index_entries = self.index_entries(files)
@@ -239,5 +245,15 @@ class Store:
                     if actual_head != publication_expected_head:
                         raise LedgerError("publication head changed without matching response; retry original request")
             if attempt == attempts - 1:
+                # A concurrent same-request winner may have committed on the
+                # final rejected push. Reconcile against a fresh immutable
+                # tree before reporting an interruption, never overwrite it.
+                self.refresh()
+                collisions = self.existing_paths(files)
+                if collisions:
+                    raise AlreadyExists(min(collisions))
                 raise PushRejected("the response branch kept changing while this write ran")
-            self.sleep(0.2 * (2 ** attempt) * (0.5 + random.random() / 2))
+            delay = 0.2 * (2 ** attempt)
+            if not publication:
+                delay = min(delay, 3.0)
+            self.sleep(delay * (0.5 + random.random() / 2))
