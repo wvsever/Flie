@@ -275,10 +275,33 @@ class Ledger:
             live = [c for c in data["claims"] if c["state"] in ACTIVE]
             if any(c["packageId"] == package["packageId"] and c["session"] == session for c in live):
                 raise ConflictError(f"{session} already holds a claim on {package['packageId']}")
-            exclusive_recheck = package.get("scope", "").startswith("source-recheck:")
+            scope = package.get("scope", "")
+            exclusive_lr7c = (package.get("exclusiveLR7C") is True or scope == "remote:lr7c-exclusive"
+                              or scope.startswith("remote:lr7c-exclusive."))
+            exclusive_recheck = scope.startswith("source-recheck:")
+            exclusive_reconciliation = scope.startswith("reconciliation:")
             exclusive_temporal = package.get("scope", "").startswith("temporal:")
             adversarial = package.get("scope", "").startswith("adversarial:")
             overlap = lambda c: bool(ids & {m["id"] for m in c["members"]})
+            # Targeted reassessment leases are opt-in. Ordinary independent reviews
+            # may overlap (including the independent second review required by policy).
+            if any(c.get("reconciliationTargetDigests") and overlap(c) for c in live):
+                raise ConflictError("overlapping history reconciliation claim is active")
+            if exclusive_reconciliation:
+                bindings = package.get("reconciliationTargetDigests", {})
+                if (role != "REVIEWER" or not 1 <= len(ids) <= 10 or len(ids) != len(package["members"])
+                        or set(bindings) != ids or not all(isinstance(h, str) and protocol.SHA.fullmatch(h)
+                                                           for h in bindings.values())):
+                    raise ConflictError("reconciliation requires an exact bound REVIEWER package")
+                if any(overlap(c) for c in live):
+                    raise ConflictError("history reconciliation overlaps an active claim")
+            if any(c.get("exclusiveLR7C") and overlap(c) for c in live):
+                raise ConflictError("overlapping exclusive LR7-C reassessment claim is active")
+            if exclusive_lr7c:
+                if role != "REVIEWER" or not 1 <= len(ids) <= 10 or len(ids) != len(package["members"]):
+                    raise ConflictError("exclusive LR7-C requires a REVIEWER package of one to ten distinct propositions")
+                if any(overlap(c) for c in live):
+                    raise ConflictError("exclusive LR7-C reassessment overlaps an active claim")
             if any(c.get("adversarialBinding") and overlap(c) for c in live):
                 raise ConflictError("overlapping adversarial review claim is active")
             if adversarial:
@@ -328,6 +351,10 @@ class Ledger:
                      "baseCommit": base_commit, "history": [], "completion": None, "fence": fence}
             if adversarial:
                 claim["adversarialBinding"] = package["adversarialBinding"]
+            if exclusive_lr7c:
+                claim["exclusiveLR7C"] = True
+            if exclusive_reconciliation:
+                claim["reconciliationTargetDigests"] = package["reconciliationTargetDigests"]
             if exclusive_recheck:
                 claim["exclusiveSourceRecheck"] = True
             if exclusive_temporal:

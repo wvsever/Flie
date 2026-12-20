@@ -213,6 +213,10 @@ class ScopeTests(unittest.TestCase):
         scope.ROUTING.clear()
 
     def test_queue_tooling_exact_paths_and_mixed_scope_fail_closed(self):
+        for path in (".github/scripts/merge-queue-reviewed-import.py",
+                     ".github/scripts/test-merge-queue-reviewed-import.py"):
+            self.assertIn(path, scope.QUEUE_TOOLING_EXACT)
+            self.assertFalse(scope.browser_relevant(path))
         for path in scope.QUEUE_TOOLING_EXACT:
             self.assertEqual(scope.classify_ci([path]), "queue-tooling", path)
             self.assertEqual(scope.classify_ci([path, "docs/example.md"]), "queue-tooling", path)
@@ -319,8 +323,19 @@ class ScopeTests(unittest.TestCase):
                 ("frontend/src/app/app.ts", True),
                 ("package-lock.json", True),
                 (".github/workflows/ci.yml", True),
-                ("scripts/unknown.mjs", True),
-                ("docs/demo-guide.md", True)):
+                ("scripts/unknown.mjs", False),
+                ("docs/demo-guide.md", False),
+                ("backend/src/index.ts", False),
+                (".github/scripts/recover-publication-prs.py", False),
+                (".github/scripts/ci-scope.py", False),
+                ("frontend/src/app/app.html", True),
+                ("frontend/src/app/app.scss", True),
+                ("frontend/angular.json", True),
+                ("frontend/public/icon.svg", True),
+                ("public/index.html", True),
+                ("tests/e2e/overview.spec.ts", True),
+                ("playwright.config.ts", True),
+                ("backend/test/e2e-front/index.ts", True)):
             with self.subTest(path=path):
                 scope.ROUTING.clear()
                 raw = b":100644 100644 abc def M\0" + path.encode() + b"\0"
@@ -329,7 +344,7 @@ class ScopeTests(unittest.TestCase):
                 self.assertEqual(mode, "full")
                 self.assertEqual(scope.browser_required(mode, "pull_request"), expected)
                 self.assertEqual(scope.browser_required(mode, "workflow_dispatch"), expected)
-                self.assertTrue(scope.browser_required(mode, "push"))
+                self.assertEqual(scope.browser_required(mode, "push"), expected)
         scope.ROUTING.clear()
         scope.route_reason("EXPLICIT_FULL", browserRelevant=False)
         self.assertTrue(scope.browser_required("full", "workflow_dispatch"))
@@ -337,22 +352,54 @@ class ScopeTests(unittest.TestCase):
         self.assertTrue(scope.browser_required("full", "pull_request"))
         scope.ROUTING.clear()
 
-    def test_stable_executable_is_browser_independent_but_mode_changes_are_not(self):
+    def test_browser_selection_on_combined_queue_and_main_trees(self):
+        scope.ROUTING.clear()
+        base, head = "a" * 40, "b" * 40
+        raw = (b":100644 100644 abc def M\0scripts/legalfactory/remote.py\0"
+               b":100644 100644 abc def M\0.github/scripts/recover-publication-prs.py\0"
+               b":100644 100644 abc def M\0backend/src/index.ts\0")
+        env = {"GITHUB_REF": "refs/heads/merge-queue/group/test", "GITHUB_SHA": head}
+        for delta, expected in ((raw, False), (raw + b":100644 100644 abc def M\0frontend/src/app/app.html\0", True)):
+            with patch.object(scope, "git", side_effect=[head.encode(), base.encode(), base.encode(), delta]):
+                mode = scope.dispatch_mode(env)
+            self.assertEqual(mode, "full")
+            self.assertEqual(scope.browser_required(mode, "workflow_dispatch"), expected)
+            with patch.object(scope, "git", side_effect=[head.encode(), b"", delta]):
+                mode = scope.push_mode({"before": base, "after": head})
+            self.assertEqual(scope.browser_required(mode, "push"), expected)
+        self.assertFalse(scope.browser_relevant("legal-sources/legislation.html"))
+        scope.ROUTING.clear()
+
+    def test_regular_executable_modes_keep_general_ci_without_unrelated_browser_shards(self):
         path = b".github/scripts/run-parallel.sh\0"
         with patch.object(scope, "git", return_value=b":100755 100755 abc def M\0" + path):
             self.assertEqual(scope.diff_mode("base"), "full")
             self.assertEqual(scope.ROUTING["reason"], "FULL_PATHS")
             self.assertFalse(scope.browser_required("full", "pull_request"))
             self.assertFalse(scope.browser_required("full", "workflow_dispatch"))
-            self.assertTrue(scope.browser_required("full", "push"))
+            self.assertFalse(scope.browser_required("full", "push"))
         for raw in (b":100644 100755 abc def M\0" + path,
                     b":100755 100644 abc def M\0" + path,
                     b":000000 100755 000 def A\0" + path,
                     b":100755 000000 abc 000 D\0" + path,
-                    b":100755 100755 abc def M\0.github/scripts/unknown.sh\0"):
+                    b":100755 100755 abc def M\0.github/scripts/unknown.sh\0",
+                    b":100644 100755 abc def M\0.github/scripts/test-recover-publication-prs.py\0",
+                    b":100755 100644 abc def M\0scripts/legal-factory-remote.py\0"):
             with patch.object(scope, "git", return_value=raw):
                 self.assertEqual(scope.diff_mode("base"), "full")
-                self.assertTrue(scope.browser_required("full", "pull_request"))
+                self.assertEqual(scope.ROUTING["reason"], "REGULAR_FILE_MODE_CHANGE")
+                for event in ("pull_request", "workflow_dispatch", "push"):
+                    self.assertFalse(scope.browser_required("full", event))
+            # The mode fallback must not stop scanning before a later UI path.
+            with patch.object(scope, "git", return_value=raw + b":100644 100644 abc def M\0frontend/src/app/app.html\0"):
+                self.assertEqual(scope.diff_mode("base"), "full")
+                self.assertTrue(scope.browser_required("full", "push"))
+        for raw in (b":000000 120000 000 def A\0.github/scripts/link.py\0",
+                    b":000000 160000 000 def A\0scripts/submodule\0",
+                    b":100644 000000 abc 000 M\0scripts/invalid.py\0"):
+            with patch.object(scope, "git", return_value=raw):
+                self.assertEqual(scope.diff_mode("base"), "full")
+                self.assertTrue(scope.browser_required("full", "push"))
         scope.ROUTING.clear()
 
     def test_raw_diff(self):

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6526906ea7e0700aed4e3280",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7d-p0-20261217-a"
+  },
+  "baseCommit": "9069609c705faf58035d45d029b7eb8615e238c2",
+  "startedAt": "2026-12-17T10:48:00Z",
+  "completedAt": "2026-12-17T14:17:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "social-affairs-various-provisions-act-2018-12-21",
+      "sourceSha256": "07c2fe1a813a2b923068cf9de403fd3b4c7c5b96906fbafcc36c2b57cd016316"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    }
+  ],
+  "assigned": ["lk-b62565af-c28c-4a48-b851-2e046f0a3d83"],
+  "items": [
+    {
+      "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+      "inputSha256": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The original bilingual operative text requires employer transmission of DmfA data to RSZ and validation by RSZ before availability through the Crossroads Bank. The proposition omits validation; outside DmfA the required declarations go directly to PDOK.",
+          "evidenceIds": ["e3", "e4"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Explicitly require RSZ validation in the DmfA route and retain the alternative for non-DmfA employers."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The original art. 26 §2 defines non-debtor status for application of the same statutory provisions as §1, not universal fund clearance. The EUR 70 ceiling is inclusive and concerns loyalty and bad-weather stamp contributions.",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the classification to the statutory context and preserve the specific inclusive ceiling."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The indexed 2018 Act art. 47 repeals art. 26 §2; art. 48 and Gazette publication on 17 January 2019 establish repeal on 1 April 2019. Similar successor criteria are not continued force of the decree.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Bind repeal and historical-only scope to the amending Act; verify successor relationship separately."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1389f33d91131c4ceb912d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5514dc807f32bfd18592e47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19e6e3e29e0d8d0725a9f941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical Article 30bis scope and commencement chain, intervening amendments and fund-specific scope; corpus-wide duplicate comparison."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted non-blind recheck. Original passages, indexed repeal and commencement provisions and archived successor context inspected. Historical version chain and corpus-wide uniqueness are unresolved; no sourceRechecks closure mapping or current actionable promotion is asserted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9069609c705faf58035d45d029b7eb8615e238c2",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9069609c705faf58035d45d029b7eb8615e238c2",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ],
+  "notes": "Independent targeted reassessment, not a complete source recheck. Preserve all prior material findings and restrictions."
+}

@@ -16,6 +16,8 @@ import collections
 import concurrent.futures
 import datetime
 import heapq
+import importlib.util
+import tempfile
 import itertools
 import json
 import os
@@ -28,7 +30,7 @@ import time
 import uuid
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from legalfactory import claims, remote  # noqa: E402
+from legalfactory import claims, remote, scheduling  # noqa: E402
 from legalfactory.remotestore import Store, git_env  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -157,7 +159,9 @@ def request_dependencies(raw):
         p = json.loads(raw).get("parameters", {})
         if not isinstance(p, dict):
             return set()
-        values = [p.get("queueRequestId"), p.get("publicationRequestId")]
+        values = [p.get("queueRequestId"), p.get("publicationRequestId"), p.get("proposalRequestId"),
+                  p.get("verificationSubmissionId"), p.get("verificationRequestId"),
+                  p.get("preparedRequestId"), p.get("submissionRequestId")]
         if isinstance(p.get("submissionRequestIds"), list):
             values.extend(p["submissionRequestIds"])
         return {v for v in values if isinstance(v, str) and remote.REQUEST_ID.fullmatch(v)}
@@ -210,6 +214,14 @@ def profiled_answer(ex, raw, name, session, commit, problem, lane):
         return response
     finally:
         op = response.get("operation") if isinstance(response, dict) else None
+        if outcome == "interrupted" and len(raw) <= remote.MAX_REQUEST_BYTES:
+            # Only the existing operation allowlist may enter diagnostic
+            # output. Never log request parameters, IDs or arbitrary strings.
+            try:
+                request = json.loads(raw)
+                op = request.get("operation") if isinstance(request, dict) else None
+            except (ValueError, TypeError):
+                pass
         status = response.get("status") if isinstance(response, dict) else None
         row = {"operation": op if isinstance(op, str) and op in remote.OPERATIONS else "unknown",
                "lane": lane if lane in remote.LANES else "unknown",
@@ -240,6 +252,8 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                if pending_rows is None else pending_rows)
     pending, cycles = dependency_order(pending)
     cycles |= global_cycles or set()
+    if lane == "read-only" and not cycles:
+        pending = scheduling.prioritize_pinned_reads(pending, request_dependencies)
     rows_by_id = {path.rsplit("/", 1)[1][:-5]: raw for _, path, raw in pending}
     pending_ids = set(rows_by_id) | (known_pending or set())
     # Pull in only explicit local read prerequisites for the claim writer, not unrelated expensive reads.
@@ -253,6 +267,7 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                     frontier.append(dep)
     problem = branch_problem(commit, main_ref) if pending else None
     count = 0
+    isolated_failures = 0
     for _, path, raw in pending:
         name = path.rsplit("/", 1)[1]
         kind = remote.lane_of(raw)
@@ -280,15 +295,51 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                 if waiting_responses is not None:
                     waiting_responses[name[:-5]] = paths - present
                 continue
-        response = profiled_answer(ex, raw, name, session, commit, problem, lane)
+        try:
+            response = profiled_answer(ex, raw, name, session, commit, problem, lane)
+        except (claims.PushRejected, claims.LedgerError, OSError, subprocess.SubprocessError) as error:
+            # Response-store CAS exhaustion escapes Executor.answer directly,
+            # as PushRejected (a ConflictError, not a LedgerError). It is an
+            # interrupted write, not a durable semantic conflict.
+            # Only the dedicated read lane may continue after an uncertain
+            # attempt. Mutations and their local prerequisites retain their
+            # original ordering. Cyclic inventories are not independent.
+            if lane != "read-only" or kind != "read-only" or cycles:
+                raise
+            isolated_failures += 1
+            reason = "response CAS contention" if isinstance(error, claims.PushRejected) else "infrastructure"
+            print(f"{name[:-5]}: interrupted read ({reason}); original ID retained for recovery", file=sys.stderr)
+            # A broad outage must not cause an unbounded series of failed
+            # attempts. Re-establish the durable response view before any
+            # further admission, including checks of explicit dependencies.
+            if isolated_failures >= 3:
+                raise
+            ex.store.refresh()
+            continue
         if response is None:
             continue
         count += 1
         if statuses is not None:
             statuses[response["status"]] += 1
+        # A durable accepted review may wake the existing publication lane.
+        # This is only a wake-up hint; never let output failure alter the response.
+        if (lane == "serialized" and response["operation"] == "submit.result"
+                and response["status"] == "OK"
+                and (response.get("result") or {}).get("publicationMode") == "BULK_CANDIDATE"
+                and os.environ.get("GITHUB_OUTPUT")):
+            try:
+                with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                    out.write("bulk_candidate=1\n")
+            except OSError:
+                print("Bulk wake signal unavailable; scheduled recovery remains", file=sys.stderr)
         print(f"{response['requestId']} {response['operation']} -> {response['status']}"
               + (f" ({response['errors'][0]['code']})" if response["errors"] else ""))
     print(f"{branch}: {count} request(s) answered" + (f" in the {lane} lane" if lane != "all" else ""))
+    if isolated_failures:
+        # Keep the workflow visibly failed and stop warm draining. The
+        # next scheduled sweep observes immutable successful responses and
+        # resumes only the original unanswered IDs.
+        raise claims.LedgerError(f"{isolated_failures} interrupted read request(s); recovery required")
     return count
 
 
@@ -309,15 +360,16 @@ def request_heads(args):
             for sha, ref in (row.split(" ", 1) for row in rows) if ref.startswith(prefix)]
 
 
-def fetch_request_tip(args, branch):
+def fetch_request_tip(args, branch, *, shallow=False):
     """Fetch one exact branch in one remote round trip. A genuinely absent ref
     is empty; transport/permission failures must never masquerade as no work."""
     if not branch.startswith(remote.REQUEST_PREFIX) or not remote.SESSION.fullmatch(branch[len(remote.REQUEST_PREFIX):]):
         raise SystemExit("bad request branch")
     ref = f"refs/heads/{branch}"
     tracking = f"refs/remotes/{args.remote}/{branch}"
+    depth = ["--depth=1"] if shallow else []
     done = subprocess.run(["git", "fetch", "--quiet", "--no-tags", "--no-write-fetch-head",
-                           args.remote, f"+{ref}:{tracking}"], cwd=ROOT, capture_output=True, env=git_env())
+                           *depth, args.remote, f"+{ref}:{tracking}"], cwd=ROOT, capture_output=True, env=git_env())
     if done.returncode:
         err = done.stderr.decode(errors="replace")
         if f"couldn't find remote ref {ref}" in err:
@@ -329,7 +381,7 @@ def fetch_request_tip(args, branch):
 def selected_heads(args):
     if not args.branch:
         return request_heads(args)
-    tip = fetch_request_tip(args, args.branch)
+    tip = fetch_request_tip(args, args.branch, shallow=True) if getattr(args, "shallow_route", False) else fetch_request_tip(args, args.branch)
     return [(tip, args.branch)] if tip else []
 
 
@@ -353,25 +405,47 @@ def cmd_process(args):
     commit = args.commit or tip
     ex = executor(args)
     started = time.monotonic()
-    count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+    waiting = {}
+    count = process_branch(ex, args.branch, commit, main_ref, args.lane, waiting_responses=waiting)
     passes, responses = 1, count
+    readiness_rechecks = readiness_continuations = 0
     for _ in range(1, args.drain_passes):
-        if not count or time.monotonic() - started >= 120:
+        if time.monotonic() - started >= 120:
             break
+        ready = False
+        if not count:
+            # No local progress: only a newly durable dependency can justify
+            # another pass. Never poll an idle branch or retry a refusal.
+            if not waiting:
+                break
+            readiness_rechecks += 1
+            ready = bool(newly_ready_dependencies(ex, waiting))
+            if not ready:
+                break
         # The checked-out corpus stays immutable. Stop before admitting any
         # new request on a superseded main; later workflows recover it.
         if git("rev-parse", "HEAD").strip() != git("rev-parse", fetch_main(args)).strip():
             break
         tip = fetch_request_tip(args, args.branch)
-        if tip is None or tip == commit:
+        if tip is None:
             break
+        if tip == commit:
+            if not ready and waiting:
+                readiness_rechecks += 1
+                ready = bool(newly_ready_dependencies(ex, waiting))
+            if not ready:
+                break
+            readiness_continuations += 1
         commit = tip
         ex.store.refresh()
-        count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+        waiting = {}
+        count = process_branch(ex, args.branch, commit, main_ref, args.lane, waiting_responses=waiting)
         passes += 1
         responses += count
     if args.drain_passes > 1:
         step_summary("Read-only branch drain", {"passes": passes, "responsesWritten": responses,
+                                                "dependencyReadinessRechecks": readiness_rechecks,
+                                                "dependencyReadyContinuations": readiness_continuations,
                                                 "seconds": round(time.monotonic() - started, 2)})
     return 0
 
@@ -641,6 +715,9 @@ def cmd_sweep(args):
     if args.lease_only and args.lane not in ("serialized", "core"):
         raise SystemExit("--lease-only requires the serialized or core lane")
     ex = executor(args)
+    # Only the dedicated recovery sweep may reuse a full quality projection.
+    # Branch-local readers and state-changing workers retain fresh execution.
+    ex.quality_report_reuse_enabled = args.lane == "read-only"
     started = time.monotonic()
     failed = 0
     expired = 0
@@ -676,6 +753,8 @@ def cmd_sweep(args):
     dependency_rechecks = dependency_continuations = 0
     planned_passes, planned_seconds = args.drain_passes, 120
     scheduling_history = []
+    publication_admissions = []
+    publication_history = {}
     peak_workers = 0
     cpus = available_cpus() if adaptive else None
     def worker_count(jobs):
@@ -835,13 +914,27 @@ def cmd_sweep(args):
         if parallel:
             # Each worker has its own response store and pinned publication worktree.
             # Atomic branch+response commits arbitrate overlapping submission sets.
-            with concurrent.futures.ThreadPoolExecutor(max_workers=worker_count(len(parallel))) as pool:
-                def prepare_branch(item):
-                    sha, branch = item
-                    return visit(executor(args), sha, branch)
-                futures = [pool.submit(prepare_branch, item) for item in parallel]
-                for future in futures:
-                    collect(future.result())
+            def prepare_branch(item):
+                sha, branch = item
+                return visit(executor(args), sha, branch)
+            workers = worker_count(len(parallel))
+            if adaptive:
+                workloads = [scheduling.classify(
+                    [row for row in active[branch] if remote.lane_of(row[2]) == "publication"],
+                    request_dependencies) for _, branch in parallel]
+                ids = [path.rsplit("/", 1)[1][:-5] for _, path, _ in global_rows]
+                # Dependency and duplicate-ID ambiguity is an ordering barrier.
+                reorder = len(ids) == len(set(ids)) and not any(
+                    request_dependencies(raw) & known_pending for _, _, raw in global_rows)
+                preferred = next((i for i, (_, branch) in enumerate(parallel) if branch == args.first), None)
+                publication_admissions.append(scheduling.run_publications(
+                    parallel, workloads, workers, prepare_branch, collect, reorder=reorder,
+                    preferred=preferred, history=publication_history))
+            else:
+                with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                    futures = [pool.submit(prepare_branch, item) for item in parallel]
+                    for future in futures:
+                        collect(future.result())
             ex.store.refresh()
         if args.lane == "serialized":
             scheduling_started = time.monotonic()
@@ -879,7 +972,8 @@ def cmd_sweep(args):
     if adaptive:
         diagnostics.update({"adaptiveScheduling": True, "availableCpus": cpus,
                             "peakPublicationWorkers": peak_workers,
-                            "backlogAdmission": scheduling_history})
+                            "backlogAdmission": scheduling_history,
+                            "publicationAdmission": publication_admissions})
     print("Factory sweep diagnostics: " + json.dumps(diagnostics, sort_keys=True))
     if args.lane in ("read-only", "publication"):
         print(f"{len(heads)} request branch(es) swept in the {args.lane} lane")
@@ -899,43 +993,140 @@ def cmd_sweep(args):
     return 1 if failed else 0
 
 
+# Verified pre-#873 definitions used by runs 50498396867, 50514633779,
+# 50515708129 and 50516118036. The empty output of a skipped lease_fast
+# step could suppress full execution despite a positive preflight.
+LEGACY_SETUP_GATE_BLOBS = frozenset({
+    "26be47c5f2a48148e445197ee38f6a0d54cf220c",
+    "667482d8c53e0b047d12a64478598151786eadea",
+})
+
+
+def legacy_setup_gate():
+    """Detect the pushed workflow, not the trusted main checkout.
+
+    A legacy job needs an explicit lease probe result to reach full setup.
+    Reading the pinned workflow is advisory only; no request code is executed
+    and the sparse sweep still refuses every non-lease operation.
+    """
+    if (os.environ.get("GITHUB_EVENT_NAME") != "push"
+            or os.environ.get("GITHUB_WORKFLOW") != "Legal factory requests"):
+        return False
+    sha = os.environ.get("GITHUB_WORKFLOW_SHA") or os.environ.get("GITHUB_SHA", "")
+    if not re.fullmatch(r"[a-f0-9]{40}", sha):
+        return False
+    path = ".github/workflows/legal-factory-requests.yml"
+    obj = f"{sha}:{path}"
+    blob = git("rev-parse", "--verify", obj, check=False).strip()
+    if blob in LEGACY_SETUP_GATE_BLOBS:
+        return True
+    if not re.fullmatch(r"[a-f0-9]{40}", blob):
+        return False
+    # Other historical definitions may differ in unrelated jobs. Do not fetch
+    # their blob when the current trusted definition is identical.
+    if blob == git("rev-parse", "--verify", f"HEAD:{path}", check=False).strip():
+        return False
+    size = git("cat-file", "-s", obj, check=False).strip()
+    if not size.isdigit() or int(size) > 100_000:
+        return False
+    definition = git("show", obj, check=False)
+    return ("        id: lease_fast\n" in definition
+            and "        id: full_setup\n" not in definition
+            and "steps.lease_fast.outputs.full_setup_required != '0'" in definition
+            and "steps.pending.outputs.lease_candidate == '1'" in definition
+            and "--lane serialized sweep --adaptive --lease-only" in definition)
+
+
+LEASE_PREFLIGHT_LOOKAHEAD = 8
+
+
+def lease_preflight_hint(rows, limit=LEASE_PREFLIGHT_LOOKAHEAD):
+    """Bound the extra lookahead when the first pending request is lease-only.
+
+    One known heavy request is sufficient to bypass the redundant sparse
+    sweep. An entirely lease-only prefix is merely a hint: the sparse worker
+    must still independently validate the complete current inventory.
+    """
+    inspected = 0
+    for raw in itertools.islice(rows, limit):
+        inspected += 1
+        if not lease_only_request(raw):
+            return True, False, inspected
+    return bool(inspected), bool(inspected), inspected
+
+
+def source_only_read(raw):
+    """Only handlers whose complete inputs are the source archive and index.
+
+    A restricted setup never authorizes an operation or weakens evidence
+    checks. Mixed, malformed or dependent requests keep full setup.
+    """
+    try:
+        body = json.loads(raw) if len(raw) <= remote.MAX_REQUEST_BYTES else None
+        return (isinstance(body, dict)
+                and body.get("operation") in ("source.passages", "source.search")
+                and isinstance(body.get("parameters"), dict)
+                and not request_dependencies(raw))
+    except (ValueError, TypeError, AttributeError):
+        return False
+
+
 def cmd_pending(args):
     """Print the number of unanswered requests of a lane over every request branch (or one), from tree reads and
     the new requests' blobs only; write pending=<n> and both lane counts to $GITHUB_OUTPUT when it is set.
     A push router can classify its branch in one scan, before either execution lane is queued."""
+    if args.shallow_route and (not args.branch or args.any or args.capabilities or args.lane != "all"):
+        raise SystemExit("--shallow-route requires exact all-lane counts on one branch in an isolated router")
     if args.capabilities and (not args.branch or args.any):
         raise SystemExit("--capabilities requires --branch and exact counts")
     if args.lease_candidate and (not args.any or args.lane != "serialized"):
         raise SystemExit("--lease-candidate requires --any and the serialized lane")
     # Classification uses request and response refs only. The actual executor
     # independently fetches main and checks branch cleanliness before execution.
-    store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
+    store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH, shallow_read_only=args.shallow_route)
     answered = {name[:-5] for name in store.names("responses") if name.endswith(".json")}
     heads = selected_heads(args)
     if args.any:
         # A workflow gate only needs existence, not exact counts. A negative result still
         # requires scanning every head; the writer independently rechecks a fresh snapshot.
         heads.sort(key=lambda row: (row[1] != args.first, row[1]))
-        found = next((raw for sha, _ in heads for _, _, raw in request_rows(sha, answered)
-                      if lane_matches(remote.lane_of(raw), args.lane)), None)
-        pending = int(found is not None)
+        rows = (raw for sha, _ in heads for _, _, raw in request_rows(sha, answered)
+                if lane_matches(remote.lane_of(raw), args.lane))
+        if args.lease_candidate:
+            present, candidate, inspected = lease_preflight_hint(rows)
+            pending = int(present)
+            print("Lease preflight hint: " + json.dumps(
+                {"inspected": inspected, "leaseCandidate": candidate,
+                 "knownFullSetup": present and not candidate}, sort_keys=True), flush=True)
+        else:
+            pending = int(next(rows, None) is not None)
         print(f"Unanswered {args.lane} work present: {bool(pending)}")
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
                 out.write(f"pending={pending}\n")
                 if args.lease_candidate:
-                    out.write(f"lease_candidate={int(found is not None and lease_only_request(found))}\n")
+                    if pending and not candidate and legacy_setup_gate():
+                        # Force the existing exact-inventory sparse probe to
+                        # emit full_setup_required=1 for heavy work. Modern
+                        # workflows keep their normal no-extra-probe path.
+                        print("Legacy workflow setup gate: requesting explicit lease probe", flush=True)
+                        candidate = True
+                    out.write(f"lease_candidate={int(candidate)}\n")
         return 0
     counts = {"read-only": 0, "serialized": 0, "publication": 0}
     read_only_needs_evidence = False
+    read_only_source_only = True
     for sha, _ in heads:
         # Exact routing needs counts, not createdAt order. Batch only size metadata;
         # the existence gate above deliberately retains lazy single-blob reads.
         for _, _, raw in request_rows(sha, answered, batch_sizes=True):
             lane = remote.lane_of(raw)
             counts[lane] += 1
-            if lane == "read-only" and not remote.lightweight_read_only(raw):
-                read_only_needs_evidence = True
+            if lane == "read-only":
+                if not remote.lightweight_read_only(raw):
+                    read_only_needs_evidence = True
+                if not source_only_read(raw):
+                    read_only_source_only = False
     pending = (sum(counts.values()) if args.lane == "all" else
                counts["read-only"] + counts["serialized"] if args.lane == "core" else counts[args.lane])
     print(f"{pending} unanswered {args.lane} request(s) on {len(heads)} branch(es)")
@@ -945,6 +1136,7 @@ def cmd_pending(args):
                       f"publication={counts['publication']}\n")
             if args.capabilities:
                 out.write(f"read_only_needs_evidence={int(read_only_needs_evidence)}\n"
+                          f"read_only_source_only={int(bool(counts['read-only']) and read_only_source_only)}\n"
                           f"request_commit={heads[0][0] if heads else ''}\n")
     return 0
 
@@ -963,12 +1155,13 @@ def timestamp(value):
 def percentiles(values):
     """Nearest-rank quantiles; None rather than a fictitious zero for an empty sample."""
     if not values:
-        return {"samples": 0, "min": None, "mean": None, "p50": None, "p90": None, "p95": None, "max": None}
+        return {"samples": 0, "min": None, "mean": None, "p50": None, "p90": None, "p95": None, "p99": None, "max": None}
     values = sorted(values)
     return {"samples": len(values), "min": round(values[0], 2), "mean": round(sum(values) / len(values), 2),
             "p50": round(values[(len(values) * 50 + 99) // 100 - 1], 2),
             "p90": round(values[(len(values) * 90 + 99) // 100 - 1], 2),
-            "p95": round(values[(len(values) * 95 + 99) // 100 - 1], 2), "max": round(values[-1], 2)}
+            "p95": round(values[(len(values) * 95 + 99) // 100 - 1], 2),
+            "p99": round(values[(len(values) * 99 + 99) // 100 - 1], 2), "max": round(values[-1], 2)}
 
 
 def response_windows(log, answered, now, hours, statuses):
@@ -996,6 +1189,121 @@ def response_windows(log, answered, now, hours, statuses):
     current = {key: value for key, value in observed.items() if value[0] > boundary}
     previous = {key: value for key, value in observed.items() if value[0] <= boundary}
     return current, previous, duplicates
+
+
+def sample_response_window(args, store, responses):
+    """Apply identical bounded sampling to each response publication cohort."""
+    durations, delays, queue_delays = [], [], []
+    timelines = []
+
+    def utc(epoch):
+        return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).isoformat()
+
+    def safe_run_field(value):
+        return str(value) if re.fullmatch(r"[0-9]{1,20}", str(value)) else None
+    by_operation = collections.defaultdict(list)
+    queue_by_operation = collections.defaultdict(list)
+    persistence_by_operation = collections.defaultdict(list)
+    operation_statuses = collections.defaultdict(collections.Counter)
+    verified_outcomes = {}
+    run_intervals = collections.defaultdict(list)
+    unavailable = 0
+    mismatches = 0
+    sample = sorted(responses.items(), key=lambda row: (-row[1][0], row[0]))[:args.sample_limit]
+    for request_id, (published, status) in sample:
+        try:
+            response = json.loads(store.read(remote.response_path(request_id)) or b"null")
+            if response["requestId"] != request_id or response["status"] != status:
+                mismatches += 1
+                continue
+            operation = response.get("operation")
+            operation = operation if isinstance(operation, str) and operation in remote.OPERATIONS else "unknown"
+            operation_statuses[operation][status] += 1
+            execution = response["execution"]
+            started, completed = timestamp(execution["startedAt"]), timestamp(execution["completedAt"])
+            if started is not None and completed is not None and started <= completed:
+                durations.append(completed - started)
+                by_operation[operation].append(completed - started)
+                run_id, attempt = execution.get("runId"), execution.get("runAttempt")
+                if isinstance(run_id, str) and run_id.isdigit() and isinstance(attempt, str) and attempt.isdigit():
+                    run_intervals[(run_id, attempt)].append((started, completed))
+            commit = execution.get("requestCommit")
+            if not isinstance(commit, str) or not re.fullmatch(r"[a-f0-9]{40}", commit):
+                unavailable += 1
+                continue
+            obj = f"{commit}:{remote.REQUEST_DIR}/{request_id}.json"
+            size = git("cat-file", "-s", obj, check=False).strip()
+            if not size.isdigit() or int(size) > remote.MAX_REQUEST_BYTES:
+                unavailable += 1
+                continue
+            done = subprocess.run(["git", "cat-file", "blob", obj], cwd=ROOT, capture_output=True, env=git_env())
+            if done.returncode:
+                unavailable += 1
+                continue
+            if remote.sha256(done.stdout) != response["requestSha256"]:
+                mismatches += 1
+                continue
+            # Only digest-bound successful hosted reports may contribute legal snapshot counts.
+            result = response.get("result")
+            if status == "OK" and isinstance(result, dict) and operation not in verified_outcomes:
+                if operation == "quality.report" and result.get("evidenceValidationPerformed") is True:
+                    fields = ("currentlyUsableTemporalAttestations", "restoredTemporalAssessments",
+                              "verifiedHistoryReconciliations", "justifiedHistoryDifferences")
+                    values = result.get("summary", {})
+                    if isinstance(values, dict):
+                        verified_outcomes[operation] = {"requestId": request_id, "baseCommit": result.get("baseCommit"),
+                            "responsePublishedAtEpoch": published, "counts": {k: values.get(k) for k in fields}}
+                elif operation == "repair.report":
+                    values = result.get("counts", {})
+                    if isinstance(values, dict):
+                        verified_outcomes[operation] = {"requestId": request_id, "baseCommit": result.get("baseCommit"),
+                            "responsePublishedAtEpoch": published, "counts": {k: values.get(k) for k in
+                            ("authenticatedCurrentRepairRecords", "authenticatedNotFreshnessChecked", "affectedCurrentAssessments")}}
+            created = timestamp(json.loads(done.stdout).get("createdAt"))
+            if created is None or started is None or not created <= started <= published:
+                unavailable += 1
+                continue
+            delays.append(published - created)
+            queue_delays.append(started - created)
+            queue_by_operation[operation].append(started - created)
+            complete = completed is not None and started <= completed <= published
+            if complete:
+                persistence_by_operation[operation].append(published - completed)
+            executor_commit = execution.get("executorCommit")
+            timelines.append({
+                "requestId": request_id, "operation": operation, "status": status,
+                "requestCommit": commit,
+                "executorCommit": executor_commit if isinstance(executor_commit, str)
+                and re.fullmatch(r"[a-f0-9]{40}", executor_commit) else None,
+                "runId": safe_run_field(execution.get("runId")),
+                "runAttempt": safe_run_field(execution.get("runAttempt")),
+                "createdAt": utc(created), "startedAt": utc(started),
+                "completedAt": utc(completed) if complete else None,
+                "publishedAt": utc(published),
+                "queueSeconds": round(started - created, 2),
+                "executionSeconds": round(completed - started, 2) if complete else None,
+                "persistenceSeconds": round(published - completed, 2) if complete else None,
+            })
+        except (ValueError, TypeError, KeyError, AttributeError):
+            unavailable += 1
+    timelines.sort(key=lambda row: (-row["queueSeconds"], row["requestId"]))
+    return {"latencySampleLimit": args.sample_limit, "latencySampleSize": len(sample),
+            "latencyUnavailable": unavailable, "sampleBindingMismatches": mismatches,
+            "executionSeconds": percentiles(durations), "responseSeconds": percentiles(delays),
+            "queueDelaySeconds": percentiles(queue_delays),
+            "executionSecondsByOperation": {op: percentiles(times) for op, times in sorted(by_operation.items())},
+            "queueDelaySecondsByOperation": {op: percentiles(times) for op, times in sorted(queue_by_operation.items())},
+            "responsePersistenceDelaySecondsByOperation": {op: percentiles(times) for op, times in sorted(persistence_by_operation.items())},
+            "sampleResponseStatusesByOperation": {op: dict(sorted(counts.items())) for op, counts in sorted(operation_statuses.items())},
+            "claimConflictResponsesInSample": operation_statuses.get("claims.claim", {}).get("CONFLICT", 0),
+            "claimConflictInterpretation": "Semantic claim refusals; not CAS retries or measured contention time.",
+            "workerOccupancyProxy": {"sampledExecutionSeconds": round(sum(sum(b - a for a, b in spans)
+                for spans in run_intervals.values()), 2), "distinctRunAttempts": len(run_intervals),
+                "measurement": "SUM_OF_SAMPLED_HANDLER_WALL_SECONDS_NOT_CPU_OR_RUNNER_UTILIZATION"},
+            "legalOutcomeSnapshots": verified_outcomes,
+            "queueDelayTail": timelines[:20],
+            "claimQueueDelayTail": [row for row in timelines if row["operation"] == "claims.claim"][:20],
+            "queueDelayTailBasis": "digest-bound agent createdAt to executor start; correlate runId and requestCommit with Actions; not isolated runner wait"}
 
 
 def health_report(args, now=None):
@@ -1037,70 +1345,26 @@ def health_report(args, now=None):
     responses, previous, duplicate_observations = response_windows(log, answered, now, args.hours, statuses)
     previous_outcomes = collections.Counter(status for _, status in previous.values())
     outcomes = collections.Counter(status for _, status in responses.values())
-    durations, delays, queue_delays = [], [], []
-    by_operation = collections.defaultdict(list)
-    queue_by_operation = collections.defaultdict(list)
-    persistence_by_operation = collections.defaultdict(list)
-    unavailable = 0
-    mismatches = 0
-    sample = sorted(responses.items(), key=lambda row: (-row[1][0], row[0]))[:args.sample_limit]
-    for request_id, (published, status) in sample:
-        try:
-            response = json.loads(store.read(remote.response_path(request_id)) or b"null")
-            if response["requestId"] != request_id or response["status"] != status:
-                mismatches += 1
-                continue
-            execution = response["execution"]
-            started, completed = timestamp(execution["startedAt"]), timestamp(execution["completedAt"])
-            if started is not None and completed is not None and started <= completed:
-                durations.append(completed - started)
-                by_operation[response.get("operation") or "invalid"].append(completed - started)
-            commit = execution.get("requestCommit")
-            if not isinstance(commit, str) or not re.fullmatch(r"[a-f0-9]{40}", commit):
-                unavailable += 1
-                continue
-            obj = f"{commit}:{remote.REQUEST_DIR}/{request_id}.json"
-            size = git("cat-file", "-s", obj, check=False).strip()
-            if not size.isdigit() or int(size) > remote.MAX_REQUEST_BYTES:
-                unavailable += 1
-                continue
-            done = subprocess.run(["git", "cat-file", "blob", obj], cwd=ROOT, capture_output=True, env=git_env())
-            if done.returncode:
-                unavailable += 1
-                continue
-            if remote.sha256(done.stdout) != response["requestSha256"]:
-                mismatches += 1
-                continue
-            created = timestamp(json.loads(done.stdout).get("createdAt"))
-            if created is None or started is None or not created <= started <= published:
-                unavailable += 1
-                continue
-            delays.append(published - created)
-            queue_delays.append(started - created)
-            operation = response.get("operation")
-            operation = operation if isinstance(operation, str) and operation in remote.OPERATIONS else "unknown"
-            queue_by_operation[operation].append(started - created)
-            if completed is not None and started <= completed <= published:
-                persistence_by_operation[operation].append(published - completed)
-        except (ValueError, TypeError, KeyError, AttributeError):
-            unavailable += 1
+    current_sample = sample_response_window(args, store, responses)
+    previous_sample = sample_response_window(args, store, previous)
     def utc(epoch):
         return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).isoformat()
 
-    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.2.0",
+    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.4.0",
             "window": {"startExclusive": utc(since), "endInclusive": utc(now)},
             "previousWindow": {"startExclusive": utc(previous_start), "endInclusive": utc(since),
                                "recentResponses": len(previous) if store.tip else None,
                                "responsesPerHour": round(len(previous) / args.hours, 2) if store.tip else None,
                                "responseStatuses": {status: previous_outcomes[status] for status in sorted(statuses)}
-                               if store.tip else None},
+                               if store.tip else None,
+                               **previous_sample},
             "responseCountDelta": len(responses) - len(previous) if store.tip else None,
             "duplicateResponseObservationsInWindows": duplicate_observations,
             "provenance": {"responseCommit": store.tip, "requestBranchCount": len(heads),
                            "repositoryCommit": git("rev-parse", "HEAD").strip(),
                            "timestampSource": "response Git committer timestamp", "nonAtomicSnapshot": True,
                            "latencyTimestampSource": "executor timestamps and digest-bound agent createdAt",
-                           "coverage": "retained durable response history; request latency is a bounded current-window sample"},
+                           "coverage": "retained durable response history; request latency uses equally bounded most-recent samples from each publication window"},
             "verifiedMaterialFindingClosure": {"count": None, "perHour": None,
                                                "reason": "NOT_MEASURED_BY_EXECUTOR_REPORT"},
             "windowHours": args.hours, "requestBranches": len(heads), "currentRequestIds": len(occurrences),
@@ -1113,16 +1377,14 @@ def health_report(args, now=None):
             "oldestUnanswered": aged[:20], "recentResponses": len(responses),
             "responsesPerHour": round(len(responses) / args.hours, 2),
             "responsesPerMinute": round(len(responses) / (args.hours * 60), 3),
-            "executionSecondsByOperation": {op: percentiles(times) for op, times in sorted(by_operation.items())},
-            "queueDelaySecondsByOperation": {op: percentiles(times) for op, times in sorted(queue_by_operation.items())},
-            "responsePersistenceDelaySecondsByOperation": {op: percentiles(times) for op, times in sorted(persistence_by_operation.items())},
             "responseStatuses": {status: outcomes[status] for status in sorted(statuses)},
             "executorErrorRate": round(outcomes["ERROR"] / len(responses), 6) if responses else None,
             "nonOkResponseRate": round((len(responses) - outcomes["OK"]) / len(responses), 6) if responses else None,
-            "latencySampleLimit": args.sample_limit, "latencySampleSize": len(sample),
-            "latencyUnavailable": unavailable, "sampleBindingMismatches": mismatches,
-            "executionSeconds": percentiles(durations), "responseSeconds": percentiles(delays),
-            "queueDelaySeconds": percentiles(queue_delays)}
+            "runnerSchedulingDelaySeconds": None,
+            "actualResourceUtilization": None,
+            "recoverySuccess": None,
+            "unavailableMetricReason": "No runner/job resource or recovery-attempt identity in durable response records.",
+            **current_sample}
 
 
 def cmd_report(args):
@@ -1131,6 +1393,93 @@ def cmd_report(args):
     report = health_report(args)
     print(json.dumps(report, indent=2, sort_keys=True))
     step_summary("Factory request health (read-only)", report)
+    return 0
+
+
+def persist_bulk_request(remote_name, branch, parent, request_id, raw):
+    # Private index, no execution of code on the request branch, no force push.
+    with tempfile.TemporaryDirectory() as tmp:
+        env = git_env({"GIT_INDEX_FILE": str(pathlib.Path(tmp) / "index")})
+        def plumbing(*command, data=None):
+            return subprocess.run(["git", *command], cwd=ROOT, input=data, env=env,
+                                  capture_output=True, check=True).stdout.decode().strip()
+        plumbing("read-tree", parent)
+        blob = plumbing("hash-object", "-w", "--stdin", data=raw)
+        path = f"{remote.REQUEST_DIR}/{request_id}.json"
+        plumbing("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
+        tree = plumbing("write-tree")
+        commit = plumbing("commit-tree", tree, "-p", parent, "-m", f"Bulk publication request {request_id}")
+        plumbing("push", remote_name, f"{commit}:refs/heads/{branch}")
+    return commit
+
+
+def cmd_bulk_plan(args):
+    """Persist one ordinary publish.prepare request before the publication sweep.
+
+    The workflow owns the publication concurrency group. The request branch is
+    append-only; pending requests are recovered before further admission.
+    """
+    if args.lane != "publication":
+        raise SystemExit("bulk-plan requires the publication lane")
+    spec = importlib.util.spec_from_file_location(
+        "publication_health", ROOT / "scripts/legal-factory-publication-health.py")
+    health = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(health)
+    branch = remote.REQUEST_PREFIX + health.BULK_SESSION
+    main_ref = fetch_main(args)
+    main = git("rev-parse", main_ref).strip()
+    if main != git("rev-parse", "HEAD").strip():
+        step_summary("Bulk publication admission", {"trigger": "MAIN_ADVANCED"})
+        return 0
+    ex = executor(args)
+    ex.store.refresh()
+    tip = fetch_request_tip(args, branch)
+    if tip:
+        if branch_problem(tip, main_ref):
+            raise claims.LedgerError("bulk request branch is not clean")
+        answered = answered_ids(ex)
+        if any(path.rsplit("/", 1)[1][:-5] not in answered
+               for path, _ in request_entries(tip)):
+            step_summary("Bulk publication admission", {"trigger": "UNANSWERED_BULK_REQUEST"})
+            return 0
+    markerless = sorted(health.valid_ids(ex.store.names("submissions"))
+                        - health.valid_ids(ex.store.names("publications")))
+    if not markerless or len(markerless) > 500:
+        step_summary("Bulk publication admission", {"trigger": "EMPTY" if not markerless else "INVENTORY_LIMIT",
+                                                     "markerlessSubmissions": len(markerless)})
+        return 0
+    receipt_paths = {remote.response_path(rid) for rid in markerless}
+    ids = set(markerless)
+    health.prefetch_blobs(ex.store, (sha for path, sha in ex.store.blobs("responses").items()
+                                     if path in receipt_paths))
+    health.prefetch_blobs(ex.store, (sha for path, sha in ex.store.blobs("submissions").items()
+                                     if path.split("/")[1] in ids))
+    report = health.staged_report(ex.store, ROOT, args.remote, main, markerless)
+    report["sampleComplete"] = report["classified"] == len(markerless)
+    plan = health.review_publication_plan(report, ex.now(), **health.bulk_publication_settings())
+    plan["markerlessSubmissions"] = len(markerless)
+    print("Bulk publication plan: " + json.dumps(plan, sort_keys=True), flush=True)
+    if plan["trigger"] not in {"TARGET_REACHED", "SUBMISSION_LIMIT", "AGE_LIMIT", "SPLIT_RETRY"}:
+        step_summary("Bulk publication admission", plan)
+        return 0
+    if remote.remote_branch_tip(ex, args.main) != main:
+        return 0
+    ex.store.refresh()
+    if any(ex.store.exists(f"publications/{rid}") for rid in plan["submissionRequestIds"]):
+        return 0
+    if fetch_request_tip(args, branch) != tip:
+        return 0
+    request_id = f"fr-{uuid.uuid4()}"
+    request = {"schemaVersion": remote.SCHEMA_VERSION, "requestId": request_id,
+               "sessionId": health.BULK_SESSION, "operation": "publish.prepare",
+               "parameters": {"submissionRequestIds": plan["submissionRequestIds"],
+                              "title": f"Legal factory: bulk review ({plan['propositionCount']} propositions)"},
+               "baseCommit": main, "createdAt": remote.stamp(ex.now())}
+    raw = remote.pretty(request)
+    remote.validate_request(raw, request_id + ".json", health.BULK_SESSION)
+    commit = persist_bulk_request(args.remote, branch, tip or main, request_id, raw)
+    plan.update(requestId=request_id, requestCommit=commit, durableRequest=True)
+    step_summary("Bulk publication admission", plan)
     return 0
 
 
@@ -1195,6 +1544,8 @@ def main(argv=None):
     s.add_argument("--branch", help="one request branch (default: all)")
     s.add_argument("--any", action="store_true", help="existence only: pending=0 or 1, no exact lane counts")
     s.add_argument("--lease-candidate", action="store_true", help="hint whether first serialized work is lease-only")
+    s.add_argument("--shallow-route", action="store_true",
+                   help="isolated read-only router: fetch current request and response trees without history")
     s.add_argument("--capabilities", action="store_true", help="include setup requirements and pinned branch tip")
     s.add_argument("--first", help="prefer this branch for the existence check")
     s.set_defaults(fn=cmd_pending)
@@ -1202,6 +1553,8 @@ def main(argv=None):
     s.add_argument("--hours", type=int, default=6)
     s.add_argument("--sample-limit", type=int, default=100)
     s.set_defaults(fn=cmd_report)
+    s = sub.add_parser("bulk-plan")
+    s.set_defaults(fn=cmd_bulk_plan)
     s = sub.add_parser("new-request")
     s.add_argument("--session", required=True)
     s.add_argument("--operation", required=True, choices=sorted(remote.OPERATIONS))

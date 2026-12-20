@@ -147,7 +147,8 @@ def lean_value(value):
 HEADER = ["# Blind review bundle", "",
           "Other reviewers' conclusions (`review`, `secondOpinions`) are removed. Do not open "
           "`docs/legal-knowledge/review/results/` or `docs/legal-knowledge/research-results/` for these "
-          "IDs before your own assessment is written.", ""]
+          "IDs before your own assessment is written. Digest-bearing claims and limitations remain intact and may "
+          "contain prior reviewer commentary; never attest blindness after seeing such conclusions.", ""]
 
 
 def checks_section(checks):

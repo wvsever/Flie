@@ -19,7 +19,7 @@ import json
 import pathlib
 import subprocess
 
-from . import queue
+from . import history_reconciliation, queue, repair_publication
 
 RESULTS = queue.RESULTS
 TRIALS = "docs/legal-knowledge/review/trials"
@@ -156,6 +156,28 @@ def run(root, base, worktree=False, head="HEAD"):
         temporal = path.startswith("docs/legal-knowledge/review/temporal-attestations/") and path.endswith(".json")
         if temporal and status != "A":
             problems.append(f"(a) temporal attestation file {path} changed; attestations are append-only history")
+        if path.startswith(repair_publication.DIRECTORY + "/"):
+            if status != "A":
+                problems.append(f"(a) repair file {path} changed; repair receipts are append-only")
+            else:
+                try:
+                    record = _json(new.read_many([path])[path])
+                    if path != repair_publication.path_for(record):
+                        raise ValueError("repair filename does not match content digest")
+                except (ValueError, KeyError, TypeError) as error:
+                    problems.append(f"(a) invalid repair receipt {path}: {error}")
+        if path.startswith(history_reconciliation.DIRECTORY + "/"):
+            if status != "A":
+                problems.append(f"(a) reconciliation file {path} changed; reconciliation is append-only")
+            else:
+                try:
+                    record = _json(new.read_many([path])[path])
+                    history_reconciliation.validate_shape(record)
+                    expected = f"{history_reconciliation.DIRECTORY}/{history_reconciliation.record_id(record)}.json"
+                    if path != expected:
+                        raise ValueError("reconciliation filename does not match content digest")
+                except (ValueError, KeyError, TypeError) as error:
+                    problems.append(f"(a) invalid reconciliation {path}: {error}")
         if production or trial:
             if status == "A":
                 if production:

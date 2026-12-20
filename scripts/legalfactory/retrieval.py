@@ -6,11 +6,11 @@ relationships and pointers to the original JSON and evidence. It never copies so
 retrieval mode for the query's domain and as-of date:
 
 - ACTIONABLE: active, factory-ready under the existing gate with evidence validated, in force at the as-of date, no
-  negative or disputed assessment, direct or conditional (or not yet assessed) relevance. Applicability to the
-  user's scenario is never confirmed by retrieval and must still be checked.
+  negative or disputed assessment, direct or conditional assessed relevance and verified scoped applicability.
+  Applicability to the user's scenario is never confirmed by retrieval and must still be checked.
 - CONTEXTUAL: verified content whose relevance to the domain is indirect or contextual, whose relevance to a
-  candidate (not yet committed) domain is not assessed, or that applies only after the as-of date: not a duty of
-  the user.
+  domain is not assessed, whose applicability is not verified for a recorded scenario, or that applies only
+  after the as-of date: not a duty of the user.
 - HISTORICAL: verified content that no longer applies (historical lifecycle, repeal or end date).
 - RESTRICTED: everything else (rejected, unverified, disputed, incorrect, stale, blocked, split or superseded,
   legal force unknown); reviewer-only or diagnostic, never an affirmative answer.
@@ -25,7 +25,7 @@ import re
 
 from . import quality, queue
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 MODES = ("ACTIONABLE", "CONTEXTUAL", "HISTORICAL", "RESTRICTED", "EXCLUDED")
 DEFAULT_MODES = ("ACTIONABLE", "CONTEXTUAL", "HISTORICAL")
 COMMITTED = ("construction",)  # domains quality-domains.json marks CURRENT; others are candidates
@@ -129,6 +129,7 @@ def rows_from(root, report, raw, sources):
             "gateReasons": [_short(x, 120) for x in r["existingGateReasons"][:3]],
             "evidenceValidation": r["evidenceValidation"], "graphValidation": r["graphValidation"],
             "dimensions": r["dimensions"], "productRelevance": r["productRelevance"],
+            "applicabilityScope": r.get("dimensionScopes", {}).get("applicability", {}).get("scenario"),
             "conflicts": sorted({c["dimension"] for c in r["conflicts"]}),
             "negativeAssessments": _negatives(root, r, report["asOf"]),
             "assessments": sorted(a["id"] for a in r["assessments"]),
@@ -171,6 +172,25 @@ def counts_from_fresh_report(root, report):
     return dumps(dict(meta, **counts(rows, meta["asOf"], "construction", tuple(meta["committedDomains"]))))
 
 
+def actionable_scope_gaps(row, domain):
+    """Missing/limited assessed scope is not a legal defect or a scenario match."""
+    gaps = []
+    relevance = row["productRelevance"].get(domain, "UNKNOWN")
+    if relevance not in ("DIRECT", "CONDITIONAL"):
+        gaps.append("DOMAIN_RELEVANCE_" + relevance)
+    applicability = row["dimensions"].get("applicability", "UNKNOWN")
+    if applicability != "VERIFIED":
+        gaps.append("APPLICABILITY_" + applicability)
+    else:
+        scenario = row.get("applicabilityScope") or {}
+        if not (scenario.get("actor", "").strip() and scenario.get("jurisdiction") not in (None, "", "UNKNOWN")
+                and scenario.get("facts") and all(isinstance(f, str) and f.strip() for f in scenario["facts"])):
+            gaps.append("APPLICABILITY_SCOPE_MISSING")
+    if not (row.get("actor") or "").strip():
+        gaps.append("REGULATED_ACTOR_MISSING")
+    return gaps
+
+
 def mode(row, as_of, domain, committed=COMMITTED):
     """(mode, reasons, legal force, force basis) of a row for the domain at the as-of date."""
     force, basis = legal_force(row, as_of)
@@ -182,14 +202,24 @@ def mode(row, as_of, domain, committed=COMMITTED):
         reasons.append("formal status REJECTED (restricted until a versioned policy decision on contextual release)")
     if row["evidenceValidation"] != "PASS":
         reasons.append(f"evidence validation {row['evidenceValidation']}")
-    if row["graphValidation"] == "FAIL":
-        reasons.append("graph validation FAIL")
+    if row["graphValidation"] != "PASS":
+        reasons.append(f"graph validation {row['graphValidation']}")
     if row["reviewStatus"] in ("STALE", "FAILED", "IN_REVIEW"):
         reasons.append(f"review status {row['reviewStatus']}")
     for n in row["negativeAssessments"]:
         reasons.append(f"{n['dimension']} {n['value']} ({n['assessment'][:15]})")
     if row["dimensions"]["correctness"] == "DISPUTED" or row["conflicts"]:
         reasons.append("unresolved assessment conflict: " + ", ".join(row["conflicts"] or ["correctness"]))
+    lv = row["legalValidity"]
+    # Entry into force and application are distinct. A current positive force
+    # assessment cannot make an already ended duty actionable, nor advance its
+    # evidence-backed application date.
+    ended_dates = [lv.get(key, {}).get("value") for key in ("repeal", "applicationUntil")]
+    if force == "IN_FORCE" and any(d and d <= as_of for d in ended_dates):
+        reasons.append("assessment legal force conflicts with recorded end boundary")
+    entry = lv.get("entryIntoForce", {}).get("value")
+    if force == "IN_FORCE" and entry and entry > as_of:
+        reasons.append("assessment legal force conflicts with recorded entry into force")
     historical = life == "HISTORICAL" or force in ENDED
     if not historical and row["factoryReady"] is not True:
         reasons.append("not factory-ready" + (": " + "; ".join(row["gateReasons"][:2]) if row["gateReasons"] else ""))
@@ -200,6 +230,8 @@ def mode(row, as_of, domain, committed=COMMITTED):
     if historical:
         return "HISTORICAL", [f"lifecycle {life}" if life == "HISTORICAL" else f"legal force {force} at {as_of}"
                               ] + ([f"successors {', '.join(row['successorIds'])}"] if row["successorIds"] else []), force, basis
+    if force not in ("IN_FORCE", "FUTURE"):
+        return "RESTRICTED", [f"legal force {force} at {as_of}: actionable research needs verified force"], force, basis
     relevance = row["productRelevance"].get(domain, "UNKNOWN")
     if relevance == "IRRELEVANT":
         return "EXCLUDED", [f"assessed irrelevant to {domain}; legally verified content is kept as context for other domains"], force, basis
@@ -207,13 +239,16 @@ def mode(row, as_of, domain, committed=COMMITTED):
         return "CONTEXTUAL", [f"{domain} relevance {relevance}: context, not a duty of the user"], force, basis
     if force == "FUTURE":
         return "CONTEXTUAL", [f"applies after {as_of}"], force, basis
-    if force != "IN_FORCE":
-        return "RESTRICTED", [f"legal force {force} at {as_of}: actionable research needs verified force"], force, basis
-    if relevance == "UNKNOWN" and domain not in committed:
-        return "CONTEXTUAL", [f"relevance to the candidate domain {domain} not assessed; the corpus was reviewed for "
-                              f"{', '.join(committed)}"], force, basis
-    note = "relevance not yet assessed" if relevance == "UNKNOWN" else f"{domain} relevance {relevance}"
-    return "ACTIONABLE", [f"factory-ready and in force at {as_of}; {note}; confirm applicability to the scenario"], force, basis
+    application = lv.get("applicationFrom", {}).get("value")
+    if application and application > as_of:
+        return "CONTEXTUAL", [f"application begins after {as_of}; legal force is not application"], force, basis
+    gaps = actionable_scope_gaps(row, domain)
+    if gaps:
+        detail = ("; candidate domain " + domain + " not assessed") if relevance == "UNKNOWN" and domain not in committed else ""
+        return "CONTEXTUAL", ["actionable scope withheld: " + ", ".join(gaps) + detail +
+                              "; context only, not a duty of the user"], force, basis
+    return "ACTIONABLE", [f"factory-ready and in force at {as_of}; {domain} relevance {relevance}; "
+                          "verified applicability is limited to the recorded scope; confirm applicability to the scenario"], force, basis
 
 
 def query(rows, as_of, domain="construction", modes=DEFAULT_MODES, text=None, actor=None, authority=None,
@@ -287,6 +322,8 @@ def counts(rows, as_of, domain="construction", committed=COMMITTED):
     conditions_by_priority = {p: {} for p in PRIORITIES}
     gate_ready = {m: 0 for m in MODES}
     actionable_unknown = {"domainRelevance": 0, "applicability": 0}
+    scope_withheld, scope_conditions = [], {}
+    scope_by_priority = dict.fromkeys(PRIORITIES, 0)
     restricted_rejected = 0
     restricted_ready_force_unknown = 0
     for r in rows:
@@ -299,6 +336,12 @@ def counts(rows, as_of, domain="construction", committed=COMMITTED):
         if m == "ACTIONABLE":
             actionable_unknown["domainRelevance"] += r["productRelevance"].get(domain, "UNKNOWN") == "UNKNOWN"
             actionable_unknown["applicability"] += r["dimensions"].get("applicability", "UNKNOWN") == "UNKNOWN"
+        if m == "CONTEXTUAL" and why[0].startswith("actionable scope withheld:"):
+            gaps = actionable_scope_gaps(r, domain)
+            scope_withheld.append({"id": r["id"], "digest": r["digest"], "priority": priority, "conditions": gaps})
+            scope_by_priority[priority] += 1
+            for gap in gaps:
+                scope_conditions[gap] = scope_conditions.get(gap, 0) + 1
         if m == "RESTRICTED":
             key = re.sub(r"\s*[:(].*", "", why[0])
             reasons[key] = reasons.get(key, 0) + 1
@@ -321,6 +364,13 @@ def counts(rows, as_of, domain="construction", committed=COMMITTED):
                 "restrictedFormalRejections": restricted_rejected,
                 "restrictedGateReadyWithUnknownLegalForce": restricted_ready_force_unknown,
                 "actionableUnknownDimensions": actionable_unknown,
+                "contextualActionableScopeWithheld": {
+                    "population": len(scope_withheld),
+                    "conditions": dict(sorted(scope_conditions.items())),
+                    "byPriority": scope_by_priority,
+                    "records": sorted(scope_withheld, key=lambda x: (PRIORITIES.index(x["priority"]), x["id"]))[:250],
+                    "recordsTruncated": len(scope_withheld) > 250,
+                },
                 "notice": ("Observed conditions overlap and may not independently determine the mode. "
                            "Unknown relevance/applicability are not established legal defects. "
                            "Counts do not authorize remediation, confirm scenario applicability or change retrieval gates.")
@@ -349,7 +399,7 @@ def neighbours(rows, pid):
 
 
 COMPACT = ("id", "title", "actor", "priority", "formalStatus", "lifecycle", "mode", "modeReasons", "legalForceAtAsOf",
-           "legalForceBasis", "productRelevance", "reviewStatus", "regulatoryIds", "file")
+           "legalForceBasis", "productRelevance", "applicabilityScope", "reviewStatus", "regulatoryIds", "file")
 
 
 def compact(r):

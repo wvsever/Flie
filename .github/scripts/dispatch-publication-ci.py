@@ -1,4 +1,4 @@
-"""Start CI on legal factory publication branches whose head has no usable CI run.
+"""Start CI on legal factory publication branches whose head has no usable CI run or only recoverable cancellations.
 
 The factory workflow pushes legal-factory/publish/* branches with the workflow token. GitHub holds pull_request runs
 triggered by that token for a maintainer's approval (conclusion action_required), so the check the main ruleset
@@ -9,9 +9,14 @@ approved here.
 
 Standard library only. Reads GITHUB_TOKEN, GITHUB_REPOSITORY and GITHUB_API_URL; --dry-run only prints.
 """
+import base64
+import datetime
+import hashlib
+import re
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -31,9 +36,69 @@ def api(method, path, body=None):
     return json.loads(raw) if raw else None
 
 
-def needs_ci(runs):
-    """True when no CI run on this head is queued, running or finished other than held for approval."""
-    return not any(run.get("conclusion") not in HELD for run in runs)
+MAX_DISPATCH_ATTEMPTS = 3
+CANCELLATION_GRACE_SECONDS = 120
+
+
+def needs_ci(runs, now=None):
+    """Recover only held or cancelled runs, never retry a semantic CI failure.
+
+    The exact-head workflow inventory is the durable retry budget. Count
+    explicit dispatch runs, including cancellations, and wait before
+    retrying a cancellation to allow GitHub's run inventory to settle.
+    """
+    if any(run.get("conclusion") not in HELD | {"cancelled"} for run in runs):
+        return False
+    if sum(run.get("event") == "workflow_dispatch" for run in runs) >= MAX_DISPATCH_ATTEMPTS:
+        return False
+    cancelled = [run for run in runs if run.get("conclusion") == "cancelled"]
+    if not cancelled:
+        return True
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    for run in cancelled:
+        try:
+            updated = datetime.datetime.fromisoformat(run["updated_at"].replace("Z", "+00:00"))
+            if (now - updated).total_seconds() < CANCELLATION_GRACE_SECONDS:
+                return False
+        except (KeyError, ValueError, TypeError, AttributeError):
+            return False
+    return True
+
+
+def global_api_blocker(error):
+    # Permission, authentication and rate-limit errors may affect all
+    # candidates. Do not spend the remaining API budget on them.
+    return isinstance(error, urllib.error.HTTPError) and error.code in (401, 403, 429)
+
+
+def exact_head_runs(repo, sha):
+    result = api("GET", f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs?head_sha={sha}&per_page=100")
+    runs = result["workflow_runs"]
+    # Do not infer absence from an incomplete or mismatched inventory.
+    if (result.get("total_count") != len(runs)
+            or any(run.get("head_sha") != sha for run in runs)):
+        raise ValueError("incomplete or mismatched exact-head CI inventory")
+    return runs
+
+
+def known_legacy_no_dispatch(repo, sha):
+    """Recognize the exact old repository event block, not arbitrary YAML.
+
+    A historical publication head can predate workflow_dispatch. Do not edit
+    that immutable head or declare its CI successful. Unknown workflow syntax
+    still uses normal dispatch/error handling.
+    """
+    row = api("GET", f"/repos/{repo}/contents/.github/workflows/{WORKFLOW}?ref={sha}")
+    if row.get("type") != "file" or row.get("encoding") != "base64":
+        raise ValueError("unverified exact-head CI workflow")
+    raw = base64.b64decode("".join(row["content"].split()), validate=True)
+    blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+    if row.get("size") != len(raw) or row.get("sha") != blob:
+        raise ValueError("incomplete exact-head CI workflow")
+    content = raw.decode("utf-8")
+    return ("workflow_dispatch" not in content
+            and len(re.findall(r"(?m)^on:", content)) == 1
+            and bool(re.search(r"(?m)^on:\n  pull_request:\n  push:\n    branches: \[main\]\n\npermissions:", content)))
 
 
 def candidates(pulls, repository):
@@ -62,17 +127,51 @@ def main(argv):
             break
         page += 1
     enabled = os.environ.get("QUEUE_ENABLED", "").lower() == "true"
-    started = 0
-    for branch, sha in candidates([p for p in pulls if not queue_owns_ci(p, enabled)], repo):
-        runs = api("GET", f"/repos/{repo}/actions/workflows/{WORKFLOW}/runs?head_sha={sha}&per_page=100")
-        if not needs_ci(runs["workflow_runs"]):
+    started = failed = deferred = 0
+    attempted = set()
+    for pull in pulls:
+        if queue_owns_ci(pull, enabled):
             continue
-        print(f"{'would start' if dry else 'starting'} CI on {branch} at {sha[:12]}")
-        if not dry:
-            api("POST", f"/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches", {"ref": branch})
-            started += 1
-    print(f"CI started on {started} publication branch(es)")
-    return 0
+        for branch, sha in candidates([pull], repo):
+            key = (branch, sha)
+            if key in attempted:
+                continue
+            attempted.add(key)
+            try:
+                if not needs_ci(exact_head_runs(repo, sha)):
+                    continue
+                # A PR can become queued, close or move while the inventory
+                # is being read. Recheck ownership and head before dispatch.
+                latest = api("GET", f"/repos/{repo}/pulls/{pull['number']}")
+                if (latest.get("state") != "open" or queue_owns_ci(latest, enabled)
+                        or candidates([latest], repo) != [(branch, sha)]):
+                    continue
+                if not needs_ci(exact_head_runs(repo, sha)):
+                    continue
+                if known_legacy_no_dispatch(repo, sha):
+                    deferred += 1
+                    print(f"{branch}: CI_BLOCKED_LEGACY_WORKFLOW_NO_DISPATCH at {sha}; "
+                          "required CI remains pending; independent review and normal queue synchronization required")
+                    continue
+                print(f"{'would start' if dry else 'starting'} CI on {branch} at {sha[:12]}")
+                if not dry:
+                    # Dispatch is not idempotent and GitHub accepts a branch
+                    # ref, not a head CAS. Never blindly retry an ambiguous POST;
+                    # the next scheduled recovery inspects the actual run inventory.
+                    api("POST", f"/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches", {"ref": branch})
+                    started += 1
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                failed += 1
+                print(f"{branch}: CI dispatch/reconciliation incomplete ({type(error).__name__}); "
+                      "recover on a later sweep", file=sys.stderr)
+                if global_api_blocker(error):
+                    print("Stopping dispatch sweep: repository API access or rate limit", file=sys.stderr)
+                    print(f"CI started on {started} publication branch(es); {failed} failure(s); "
+                      f"{deferred} legacy workflow blocker(s)")
+                    return 1
+    print(f"CI started on {started} publication branch(es); {failed} failure(s); "
+                      f"{deferred} legacy workflow blocker(s)")
+    return int(bool(failed))
 
 
 if __name__ == "__main__":

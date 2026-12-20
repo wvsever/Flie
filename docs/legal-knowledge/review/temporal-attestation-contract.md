@@ -82,3 +82,26 @@ not establish coverage of incoming amendments from other instruments or
 unarchived legislation; the reviewer must investigate these independently.
 No absence of a cue establishes legal continuity. No claims, attestations,
 semantic approvals or validity projection changes are made.
+
+### Compact discovery of historical assessments
+
+For independent temporal restoration, call `quality.report` with
+`{"asOf":"YYYY-MM-DD","temporalCandidatesOnly":true}`. Evidence validation is
+mandatory. This optional mode computes the existing quality projection but
+serializes only `temporal-review-candidates.json`, not the full projection.
+Ordinary quality-report requests are unchanged.
+
+The compact response groups exact historical same-digest assessment IDs by
+proposition, ordered P0, P1, P2, P3, UNKNOWN and then by source IDs.
+Only validated evidence/graph records with coverage or verification unknown
+as their sole stale reasons are included. Other reasons (including actual
+transitions, inconsistent projection data, changed policy or digest) are
+excluded and counted. Multiple historical candidates remain visible; choose
+at most one per proposition and up to ten per `temporal.define` request.
+Source IDs are grouping leads, not proof of shared applicability.
+
+This is diagnostic discovery, not eligibility or a claim. Reconcile open PRs
+and live claims separately, ensure independent reviewer identity, obtain the
+exclusive claim, and independently verify authoritative evidence. No
+projection or legal validity rule, review requirement, approval, finding
+closure, or retrieval mode is changed.

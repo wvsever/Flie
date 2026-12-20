@@ -377,7 +377,15 @@ class RoutingTests(unittest.TestCase):
         self.assertIn("NO_CURRENT_EXPLICIT_ACCEPTANCE_REVIEW", result()["independentAcceptanceBlockers"])
         row["reviewLifecycle"] = {"stages": {"INDEPENDENT_ACCEPTANCE": {
             "currentResultReferences": ["synthetic-final"]}}}
+        self.assertIn("INCOMPLETE_EXPLICIT_ACCEPTANCE_REVIEW_DIMENSIONS", result()["independentAcceptanceBlockers"])
+        coverage = {"synthetic-final": {"qualifiedDimensions": ["correctness"]}}
+        row["reviewLifecycle"]["stages"]["INDEPENDENT_ACCEPTANCE"]["currentResultDimensionCoverage"] = coverage
+        self.assertIn("atomicity", result()["explicitAcceptanceMissingDimensionsByResult"]["synthetic-final"])
+        coverage["synthetic-final"]["qualifiedDimensions"] = [*mod.quality.DIMENSIONS, "productRelevance/construction"]
         self.assertEqual(result()["independentAcceptanceStatus"], "CHECKLIST_VERIFIED")
+        review["item"]["findings"] = [{"severity": "MAJOR", "resolution": "BOUNDED"}]
+        self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
+        review["item"]["findings"] = []
         row["readinessVerifiedByExistingGate"] = False
         self.assertEqual(result()["independentAcceptanceStatus"], "NOT_VERIFIED")
         row["readinessVerifiedByExistingGate"] = True
@@ -750,6 +758,64 @@ class FindingLedgerTests(unittest.TestCase):
         final["actor"]["sessionId"] = "writer"
         self.assertFalse(obs()["closureVerified"])
 
+    def test_projection_rechecks_finding_specific_evidence_and_unambiguous_chain(self):
+        import copy
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        edit = history["lk-test"][1]
+
+        def observation():
+            return mod.finding_ledger.build(p, rows, history)["observations"][0]
+
+        self.assertTrue(observation()["closureVerified"])
+        mutations = [
+            (final["item"], "unreadSources", ["source-a"]),
+            (final["item"], "disposition", "REJECT"),
+            (final["item"]["findings"][0], "resolutionEvidence", ["unread"]),
+            (final["item"]["findings"][0], "resolutionNote", ""),
+            (edit["item"], "changeKind", "EDITORIAL"),
+            (edit["item"]["findings"][0], "id", "different"),
+            (edit["item"]["findings"][0], "resolution", "OPEN"),
+            (edit["item"], "findingMappings", [{"observationId": "other"}]),
+        ]
+        for obj, key, value in mutations:
+            with self.subTest(key=key, value=value):
+                present, original = key in obj, obj.get(key)
+                obj[key] = value
+                try:
+                    obs = observation()
+                    self.assertFalse(obs["closureVerified"])
+                    self.assertFalse(obs["resolutionHistory"][0]["projectedChainBindingVerified"])
+                finally:
+                    if present:
+                        obj[key] = original
+                    else:
+                        del obj[key]
+        self.assertTrue(observation()["closureVerified"])
+        entry, = observation()["resolutionHistory"]
+        self.assertEqual(entry["observationId"], observation()["observationId"])
+        self.assertEqual(entry["improvementFindingSha256"], mod.queue.sha(edit["item"]["findings"][0]))
+        self.assertEqual(entry["finalFindingSha256"], mod.queue.sha(final["item"]["findings"][0]))
+        history["lk-test"].append(copy.deepcopy(final))
+        self.assertFalse(observation()["closureVerified"])
+
+    def test_pinned_material_audit_requires_the_exact_archived_ledger(self):
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        ledger = mod.finding_ledger.build(p, rows, history)
+        compare = mod.finding_ledger.compare_material_baseline
+        pin = mod.finding_ledger.MATERIAL_AUDIT_BASELINE
+        missing = compare(ledger)
+        self.assertEqual(missing["expectedBaselineObservations"], 4633)
+        self.assertEqual(missing["legacyBaselineObservations"], 1389)
+        self.assertEqual(missing["auditBaseline"]["verifiedClosures"], 0)
+        self.assertEqual(missing["auditBaseline"]["correctedUnverifiedObservations"], 49)
+        self.assertIsNone(missing["newlyVerified"])
+        ledger["baseCommit"] = pin["baseCommit"]
+        ledger["asOf"] = pin["asOf"]
+        with self.assertRaisesRegex(ValueError, "ledger digest mismatch"):
+            compare(ledger, ledger, pin["baseCommit"])
+        with self.assertRaisesRegex(ValueError, "pinned material baseline observation count mismatch"):
+            compare(ledger, ledger, pin["baseCommit"], expected_count=1)
+
     def test_material_baseline_comparison_keeps_missing_and_reopened_visible(self):
         import copy
         p, rows, history, a, indexed, final = self.resolution_fixture()
@@ -773,6 +839,61 @@ class FindingLedgerTests(unittest.TestCase):
             compare(current, old, "commit")
         with self.assertRaisesRegex(ValueError, "checkout mismatch"):
             compare(current, old, "wrong", expected_count=1)
+
+    def test_material_baseline_archive_authentication(self):
+        import hashlib
+        import json
+        import tempfile
+        import zipfile
+        from unittest import mock
+        from legalfactory import material_baseline
+
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        original = mod.finding_ledger.build(p, rows, history)
+        with tempfile.TemporaryDirectory() as directory:
+            archive = pathlib.Path(directory) / "artifact.zip"
+            output = pathlib.Path(directory) / "ledger.json"
+            with self.assertRaisesRegex(ValueError, "BASELINE_IDENTITY_UNAVAILABLE"):
+                material_baseline.extract(archive, output)
+            with zipfile.ZipFile(archive, "w") as zipped:
+                zipped.writestr("finding-ledger.json", json.dumps(original))
+            pin = {
+                "artifactSha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+                "ledgerSha256": mod.queue.sha(original),
+                "baseCommit": original["baseCommit"],
+                "asOf": original["asOf"],
+                "materialObservations": len(original["observations"]),
+            }
+            with mock.patch.dict(mod.finding_ledger.MATERIAL_AUDIT_BASELINE, pin):
+                material_baseline.extract(archive, output)
+                self.assertEqual(json.loads(output.read_bytes()), original)
+                output.unlink()
+                with mock.patch.dict(mod.finding_ledger.MATERIAL_AUDIT_BASELINE, {"ledgerSha256": "0" * 64}):
+                    with self.assertRaisesRegex(ValueError, "ledger digest mismatch"):
+                        material_baseline.extract(archive, output)
+                archive.write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "artifact digest mismatch"):
+                    material_baseline.extract(archive, output)
+                self.assertFalse(output.exists())
+
+    def test_baseline_duplicate_and_changed_origin_provenance(self):
+        import copy
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        old = mod.finding_ledger.build(p, rows, history)
+        compare = mod.finding_ledger.compare_material_baseline
+        duplicate = copy.deepcopy(old)
+        duplicate["observations"].append(copy.deepcopy(duplicate["observations"][0]))
+        with self.assertRaisesRegex(ValueError, "duplicate material observation"):
+            compare(duplicate, old, "commit", expected_count=1)
+        altered = copy.deepcopy(old)
+        altered["observations"][0]["completedAt"] = "2026-12-01T00:00:00Z"
+        self.assertEqual(compare(altered, old, "commit", expected_count=1)["identityConflicts"], 1)
+        disputed = copy.deepcopy(old)
+        disputed["observations"][0]["state"] = "DISPUTED"
+        disputed["observations"][0]["closureVerified"] = False
+        result = compare(disputed, old, "commit", expected_count=1)
+        self.assertEqual(result["disputed"], 1)
+        self.assertEqual(result["newlyDisputed"], 1)
 
     def test_projection_excludes_future_observations(self):
         p, rows, history = self.make()
@@ -941,6 +1062,210 @@ class SourceIdentityRecheckTests(unittest.TestCase):
             row["extraction"] = "NO_TEXT"
             (generated / "sources.jsonl").write_text(json.dumps(row)+"\n")
             self.assertEqual(source_recheck.indexed_catalog(root, {"act":{"sha256":"a"*64}}, [saved]), ({}, {}))
+
+
+class EffectiveThroughputTests(unittest.TestCase):
+    def setUp(self):
+        from legalfactory import effective_throughput as et
+        self.et = et
+
+    def fixture(self):
+        snapshot = {"baseCommit": "a" * 40, "asOf": "2026-12-19"}
+        anchor = "2026-12-19T10:00:00+00:00"
+        digest = "d" * 64
+        dims = {"correctness": "CORRECT", "contextCompleteness": "COMPLETE",
+                "evidenceCompleteness": "COMPLETE", "applicability": "VERIFIED",
+                "atomicity": "ATOMIC", "uniqueness": "UNIQUE",
+                "logicalCompleteness": "COMPLETE", "legalForce": "IN_FORCE"}
+        def assessment(i, date, stale=()):
+            return {"id": i, "asOf": date, "staleReasons": list(stale),
+                    "temporalValidity": {"status": "VALID", "evaluatedAsOf": snapshot["asOf"]},
+                    "resultReference": i, "resultSha256": i}
+        def result(i, date, disposition="PASS"):
+            return {"reference": i, "resultSha256": i,
+                    "phase": "INITIAL_REVIEW", "actor": {"role": "REVIEWER"},
+                    "completedAt": date, "item": {"inputSha256": digest, "disposition": disposition}}
+        def projected(pid, assessments, **kw):
+            return {"propositionId": pid, "propositionDigest": digest, "assessments": assessments,
+                    "dimensions": dims.copy(), "conflicts": [], "evidenceValidation": "PASS",
+                    "priority": "P1",
+                    "assessmentReferences": {k: [a["id"] for a in assessments] for k in dims},
+                    "graphValidation": "PASS", "existingFactoryReady": True, **kw}
+        rows = [projected("a", [assessment("a1", "2026-12-18"), assessment("a2", "2026-12-19")]),
+                projected("b", [assessment("b1", "2026-12-18", ["SOURCE_CHANGED"])]),
+                projected("c", [assessment("c1", "2026-12-19")])]
+        rows[2]["dimensions"]["correctness"] = "INCORRECT"
+        projection = {**snapshot, "records": rows, "evidenceValidationPerformed": True,
+                      "invalidAssessments": [], "invalidResults": [], "policyVersion": "p",
+                      "corpusDigest": "c", "sourceRegistryDigest": "s"}
+        reconciliation = {**snapshot, "records": [
+            {"propositionId": r["propositionId"], "propositionDigest": digest,
+             "baselineMember": True, "currentlyRejected": r["propositionId"] != "a",
+             "currentRevisionChangeKinds": ["SUBSTANTIVE"]} for r in rows]}
+        acceptance = {**snapshot, "records": [{"propositionId": "a", "propositionDigest": digest,
+                      "blockers": [], "status": "NO_RECORDED_CHECKLIST_BLOCKERS",
+                      "currentAssessmentLinkedFinalPassResults": ["a2"]}]}
+        resolution = {**snapshot, "anchor": anchor, "scopes": {
+            name: {"currentlyVerifiedOriginObservations": n} for name, n in
+            (("wholeCorpus", 2), ("originalLR7DBaseline", 2), ("currentlyRejected", 0))}}
+        history = {"a": [result("reject", "2026-12-18T00:00:00+00:00", "REJECT"),
+                         result("a1", "2026-12-18T10:00:00+00:00"),
+                         result("a2", "2026-12-19T09:00:00+00:00")],
+                   "c": [result("c1", "2026-12-19T08:00:00+00:00")]}
+        return projection, reconciliation, acceptance, resolution, history, anchor
+
+    def test_unique_outcomes_separate_from_activity_and_acceptance(self):
+        args = self.fixture()
+        report = self.et.build(*args)
+        s = report["scopes"]["wholeCorpus"]
+        self.assertEqual(s["validatedAssessmentFiles"], 4)
+        self.assertEqual(s["currentAssessmentFiles"], 3)
+        self.assertEqual(s["additionalCurrentAssessmentFiles"], 1)
+        self.assertEqual(s["uniqueEvidenceValidatedNonconflictedAssessedPropositions"], 2)
+        self.assertEqual(s["uniqueVerifiedCorrectPropositions"], 1)
+        self.assertEqual(s["uniqueCrossDateValidVerifiedCorrectPropositions"], 1)
+        self.assertEqual(s["independentlyResolvedMaterialObservations"], 2)
+        self.assertEqual(s["currentSubstantiveRemediationWithoutRecordedAcceptanceBlockers"], 1)
+        self.assertIsNone(s["formallyAcceptedLR7DRemediation"])
+        self.assertIsNone(s["distinctLegalDefectsResolved"])
+        self.assertEqual(s["sameDigestRejectionToCurrentAssessmentLatency"],
+                         {"population": 2, "measured": 1, "unknown": 1,
+                          "p50Hours": 10.0, "p95Hours": 10.0, "maxHours": 10.0})
+        self.assertEqual(s["windows"]["24"]["current"]["uniqueCurrentlyAssessedPropositionsByFirstQualifyingCompletion"], 1)
+        self.assertEqual(s["windows"]["24"]["previous"]["uniqueCurrentlyAssessedPropositionsByFirstQualifyingCompletion"], 1)
+
+    def test_stale_conflict_evidence_and_unusable_dates_do_not_inflate_outcomes(self):
+        args = self.fixture()
+        args[0]["records"][0]["conflicts"] = [{"dimension": "correctness"}]
+        args[0]["records"][2]["evidenceValidation"] = "FAIL"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["uniqueEvidenceValidatedNonconflictedAssessedPropositions"], 0)
+        self.assertEqual(s["uniqueCrossDateValidAssessedPropositions"], 0)
+        self.assertIsNone(s["sameDigestRejectionToCurrentAssessmentLatency"]["p95Hours"])
+        args = self.fixture()
+        args[4]["a"][1]["completedAt"] = "2026-12-20T00:00:00+00:00"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["assessedPropositionsWithoutUsableCompletion"], 1)
+        self.assertEqual(s["sameDigestRejectionToCurrentAssessmentLatency"]["measured"], 0)
+
+    def test_fail_closed_on_snapshot_digest_and_duplicate_identity(self):
+        args = self.fixture()
+        args[1]["baseCommit"] = "other"
+        with self.assertRaisesRegex(ValueError, "snapshot mismatch"):
+            self.et.build(*args)
+        args = self.fixture()
+        args[4]["a"][1]["resultSha256"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "binding mismatch"):
+            self.et.build(*args)
+        args = self.fixture()
+        args[0]["records"].append(args[0]["records"][0])
+        with self.assertRaisesRegex(ValueError, "duplicate throughput identity"):
+            self.et.build(*args)
+        args = self.fixture()
+        args[0]["evidenceValidationPerformed"] = False
+        with self.assertRaisesRegex(ValueError, "evidence-validated"):
+            self.et.build(*args)
+
+
+
+    def test_durable_correctness_requires_cross_date_support_for_every_dimension(self):
+        args = self.fixture()
+        args[0]["records"][0]["assessmentReferences"]["legalForce"] = ["a2"]
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["uniqueCrossDateValidAssessedPropositions"], 1)
+        self.assertEqual(s["uniqueCrossDateValidVerifiedCorrectPropositions"], 0)
+        self.assertEqual(s["uniqueVerifiedCorrectPropositions"], 1)
+        self.assertEqual(s["uniqueCompleteCoreAssessedPropositions"], 2)
+
+    def test_latency_uses_first_qualifying_assessment_after_rejection(self):
+        args = self.fixture()
+        args[4]["a"][0]["completedAt"] = "2026-12-18T12:00:00+00:00"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["sameDigestRejectionToCurrentAssessmentLatency"]["p50Hours"], 21)
+
+    def test_comparison_separates_publication_churn_and_revision_change(self):
+        import copy
+        previous = self.et.build(*self.fixture())
+        current = copy.deepcopy(previous)
+        current["anchor"] = "2026-12-20T10:00:00+00:00"
+        current["asOf"] = "2026-12-20"
+        current["baseCommit"] = "b" * 40
+        a, b, c = current["propositionStates"]
+        a["assessmentFiles"] += 1
+        b["assessed"] = True
+        b["assessmentFiles"] += 1
+        b["currentAssessmentFiles"] = b["currentResultBindings"] = 1
+        c["propositionDigest"] = "f" * 64
+        c["verifiedCorrect"] = True
+        comparison = self.et.compare(previous, current)
+        self.assertEqual(comparison["sameDigestOutcomeTransitions"]["assessed"]["gained"], ["b"])
+        self.assertEqual(comparison["sameDigestOutcomeTransitions"]["verifiedCorrect"]["net"], 0)
+        self.assertEqual(comparison["sameDigestAdditionalPublicationWithoutOutcomeChange"], ["a"])
+        self.assertEqual(comparison["revisedPropositions"], ["c"])
+        self.assertEqual(comparison["changedDigestOutcomesAfter"]["verifiedCorrect"], 1)
+        self.assertEqual(comparison["elapsedHours"], 24)
+        with self.assertRaisesRegex(ValueError, "chronological"):
+            self.et.compare(current, previous)
+        current["policyVersion"] = "new"
+        with self.assertRaisesRegex(ValueError, "same review policy"):
+            self.et.compare(previous, current)
+
+    def test_reconciliation_digest_cannot_be_hidden_by_acceptance_row(self):
+        args = self.fixture()
+        args[1]["records"][0]["propositionDigest"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            self.et.build(*args)
+
+
+
+    def test_temporal_evidence_candidates_count_unique_propositions_and_not_files(self):
+        import copy
+        args = self.fixture()
+        row = args[0]["records"][1]
+        a = row["assessments"][0]
+        reasons = ["TEMPORAL_COVERAGE_UNKNOWN", "TEMPORAL_VERIFICATION_UNKNOWN"]
+        a["staleReasons"] = reasons.copy()
+        a["temporalValidity"].update(status="REASSESS", reasons=reasons.copy())
+        b = copy.deepcopy(a)
+        b["id"] = "b2"
+        row["assessments"].append(b)
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]["coverageBlockers"]
+        self.assertEqual(s["temporalEvidenceOnlyCandidatePropositions"], 1)
+        self.assertEqual(s["temporalEvidenceOnlySidecars"], 2)
+        self.assertEqual(s["staleAssessmentFilesByReason"]["TEMPORAL_COVERAGE_UNKNOWN"], 2)
+        self.assertEqual(s["distinctPropositionsWithStaleAssessmentByReason"]["TEMPORAL_COVERAGE_UNKNOWN"], 1)
+        self.assertEqual(s["propositionsByPriorityAndState"]["P1"]["TEMPORAL_EVIDENCE_ONLY_CANDIDATE"], 1)
+        self.assertEqual(sum(s["propositionsByState"].values()), 3)
+        # Digest drift and an unverified temporal projection must not be hidden.
+        a["staleReasons"].append("SOURCE_DIGEST_CHANGED_OR_MISSING")
+        b["temporalValidity"]["evaluatedAsOf"] = "2026-12-18"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]["coverageBlockers"]
+        self.assertEqual(s["temporalEvidenceOnlyCandidatePropositions"], 0)
+        self.assertEqual(s["temporalEvidenceOnlySidecars"], 0)
+        self.assertEqual(s["propositionsByState"]["OTHER_OR_UNKNOWN_INVALIDATION"], 1)
+
+    def test_temporal_candidate_requires_validated_structure_and_no_current_assessment(self):
+        args = self.fixture()
+        row = args[0]["records"][1]
+        a = row["assessments"][0]
+        a["staleReasons"] = ["TEMPORAL_COVERAGE_UNKNOWN"]
+        a["temporalValidity"].update(status="REASSESS", reasons=a["staleReasons"].copy())
+        row["graphValidation"] = "FAIL"
+        report = self.et.build(*args)
+        self.assertEqual(report["propositionStates"][1]["coverageBlockerState"], "STRUCTURAL_OR_CONFLICT_BLOCKED")
+        self.assertEqual(report["scopes"]["wholeCorpus"]["coverageBlockers"]["temporalEvidenceOnlyCandidatePropositions"], 0)
+
+    def test_verified_correct_window_uses_completion_of_all_core_support(self):
+        args = self.fixture()
+        args[0]["records"][0]["assessmentReferences"]["legalForce"] = ["a2"]
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["windows"]["24"]["current"]["currentlyVerifiedCorrectPropositionsByCoreSupportCompletion"], 1)
+        self.assertEqual(s["windows"]["24"]["previous"]["currentlyVerifiedCorrectPropositionsByCoreSupportCompletion"], 0)
+        self.assertEqual(s["verifiedCorrectPropositionsWithoutUsableCoreSupportCompletion"], 0)
+        args[4]["a"][2]["completedAt"] = "2026-12-20T00:00:00+00:00"
+        s = self.et.build(*args)["scopes"]["wholeCorpus"]
+        self.assertEqual(s["verifiedCorrectPropositionsWithoutUsableCoreSupportCompletion"], 1)
+        self.assertEqual(s["windows"]["24"]["current"]["currentlyVerifiedCorrectPropositionsByCoreSupportCompletion"], 0)
 
 
 if __name__ == "__main__":

@@ -124,6 +124,24 @@ class GuardTest(unittest.TestCase):
         self.commit()
         self.assertEqual(self.rules(self.check()), ["a"])
 
+    def test_repair_history_is_append_only_and_invalid_addition_refused(self):
+        from legalfactory import repair_publication
+        folder = pathlib.Path(repair_publication.DIRECTORY)
+        (self.root / folder).mkdir(parents=True)
+        self.write(folder / "er-old.json", {"synthetic": "history"})
+        self.base(record(1))
+        self.write(folder / "er-new.json", {"synthetic": "invalid"})
+        self.commit()
+        self.assertEqual(self.rules(self.check()), ["a"])
+        self.assertIn("invalid repair receipt", self.check()[0])
+        (self.root / folder / "er-new.json").unlink()
+        self.write(folder / "er-old.json", {"synthetic": "rewritten"})
+        self.commit()
+        self.assertEqual(self.rules(self.check()), ["a"])
+        (self.root / folder / "er-old.json").unlink()
+        self.commit()
+        self.assertEqual(self.rules(self.check()), ["a"])
+
     def test_trial_results_are_immutable_but_never_authorize_proposition_changes(self):
         d0 = digest(record(1))
         d1 = digest(record(1, "edited"))

@@ -1,6 +1,9 @@
 /** Cloudflare bindings and variables declared in wrangler.jsonc. Keep this list explicit. */
 export interface Env {
   readonly DB: D1Database;
+  /** Optional, separate operational legal knowledge stores. Both required; off by default. */
+  readonly LEGAL_DB?: D1Database;
+  readonly LEGAL_OBJECTS?: R2Bucket;
   /**
    * Private photo bucket. Only a public demo may leave it out (ADR 0016); without it, photo
    * uploads are refused and nothing is stored.

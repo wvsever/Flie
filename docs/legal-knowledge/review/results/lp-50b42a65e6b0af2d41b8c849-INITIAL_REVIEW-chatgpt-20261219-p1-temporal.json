@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-50b42a65e6b0af2d41b8c849",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261219-p1-temporal"
+  },
+  "baseCommit": "1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+  "startedAt": "2026-12-19T19:14:00Z",
+  "completedAt": "2026-12-19T19:19:00Z",
+  "assigned": [
+    "lk-51fb1c50-2f4e-43bd-a840-994e2016a668",
+    "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+    "lk-348062cd-d180-41f7-9217-5d5bbbb6ff63"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-51fb1c50-2f4e-43bd-a840-994e2016a668",
+      "inputSha256": "2bbefd2c53f4e432d90a927e38ebb9f374faff17b95a77a762f78eb9313c2f4b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived Belgian DPA Decision 01/2019 point 6(3) lists automated health-data collection by an active implantable medical device; point 8 requires assessment before processing, from entry into force. Point 10 expressly says the list evolves. Publication, commencement, subsequent list changes and exact present applicability have not been independently established.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN",
+          "missingSource": "Authentic published Decision 01/2019, current GDPR art. 35(4) list and any replacement decision"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bd2595cbfb4a8d325c24e23",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current DPA list, exact effective date, and GDPR art. 35(1), (3), (4) context; no claim that ordinary Flie health or attendance processing meets this particular trigger."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Earlier assessment preparation exposed review history; no semantic PASS, finding closure or verified temporal continuity claimed. Historical restrictions retained."
+    },
+    {
+      "propositionId": "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+      "inputSha256": "6dbd1f4ac4e7356d2bc78c9304e66ea0ffe41316a5757b94c2abbcf82bd3aa24",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article VII.134 §1 also requires a copy of the offer/agreement for the credit intermediary and an integral repayment plan. For movable-purpose credit subject to withdrawal, additional handwritten/contract-signing statements, date and address apply. These are separate scope-dependent requirements, not a general signature rule.",
+          "evidenceIds": ["e1", "e5", "e7"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The cited text contains amendment markers for the signature paragraph and durable medium. The source copy alone does not establish the exact amendment commencement or later applicability. Check the eIDAS definitions and delegated criteria; do not extend the mortgage-credit rule to construction work orders.",
+          "evidenceIds": ["e2", "e3", "e4", "e6"],
+          "resolution": "OPEN",
+          "missingSource": "Authentic amendments to Code of Economic Law VII.134 §1, eIDAS arts. 3(12), 3(27), and implementing criteria"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4cd6bfec28816eb40214cf42",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic signature and durable-medium amendment chain, exact current sector scope, eIDAS definitions and any criteria decree."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Earlier assessment preparation exposed review history; no semantic PASS, finding closure or verified temporal continuity claimed. Historical restrictions retained."
+    },
+    {
+      "propositionId": "lk-348062cd-d180-41f7-9217-5d5bbbb6ff63",
+      "inputSha256": "30e82a0593283f1a84affdb1d39018bc1f1f5d8c9a6cd9dfcf4a91f6ba3b24bb",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Article 5 includes more than federal, regional and local government: dependent public-law entities, qualifying public-interest legal persons with specified financing/control criteria, and associations of authorities. The market exception in art. 221 §2 expressly concerns a public-law legal person; classification cannot be inferred merely from public or private status.",
+          "evidenceIds": ["e1", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 221 §1 extends corrective powers to specified additional provisions and excludes competent authorities exercising judicial tasks subject to special provisions; §2 is the administrative-fine exemption. GDPR art. 83(7) preserves corrective powers. Keep the two rules distinct.",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived copy is updated to 2 April 2026 and the historical assessment did not bind authoritative amendments through 19 December. Exact actor-specific interval and later changes remain unverified.",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "resolution": "OPEN",
+          "missingSource": "Authentic Privacy Act arts. 5 and 221, subsequent amendments and applicable GDPR arts. 58, 83"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c476ae8a8995b15d860c98e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5d98621ecd749c2b646b1b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d3fa949d040e296a095c05e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Complete current amendment chain for Belgian arts. 5 and 221, scope of art. 26 judicial exception, and case-specific public authority/market classification."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Earlier assessment preparation exposed review history; no semantic PASS, finding closure or verified temporal continuity claimed. Historical restrictions retained."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 1d11f5c103e62e4b9608ff5f84141cfafcd0abf1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.1
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "dpa-dpia-list-2019",
+      "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0"
+    },
+    {
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+      "sourceId": "privacy-act-2018",
+      "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322"
+    },
+    {
+      "sourceId": "gdpr-2016-679",
+      "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f"
+    }
+  ],
+  "notes": "Targeted supporting semantic review for temporal restoration; all unresolved findings and historical retrieval restrictions preserved. Not a current-law attestation."
+}

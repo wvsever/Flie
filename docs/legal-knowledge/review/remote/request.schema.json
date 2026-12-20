@@ -72,7 +72,18 @@
         "validate.schema",
         "source.acquire",
         "source.acquire.status",
-        "source.candidate.read"
+        "source.candidate.read",
+        "repair.prepare",
+        "repair.verify",
+        "reconciliation.define",
+        "reconciliation.evidence",
+        "submit.reconciliation",
+        "submit.repair",
+        "repair.report",
+        "mapping.discover",
+        "mapping.prepare",
+        "mapping.verify",
+        "mapping.evaluate"
       ]
     },
     "parameters": {
@@ -318,6 +329,19 @@
               "includeChecks": {
                 "type": "boolean"
               },
+              "prepared": {
+                "type": "boolean"
+              },
+              "contextBudget": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 400000
+              },
+              "prefetchLimit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              },
               "fence": {
                 "type": "integer",
                 "minimum": 1
@@ -473,6 +497,10 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
+              "preparedRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
               "packageId": {
                 "type": "string",
                 "pattern": "^lp-[a-f0-9]{24}$"
@@ -509,6 +537,10 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
+              "submissionRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
               "packageId": {
                 "type": "string",
                 "pattern": "^lp-[a-f0-9]{24}$"
@@ -907,6 +939,9 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
+              "prepareFirst": {
+                "type": "boolean"
+              },
               "scope": {
                 "type": "string",
                 "maxLength": 2000,
@@ -1575,6 +1610,12 @@
               },
               "validateEvidence": {
                 "type": "boolean"
+              },
+              "temporalCandidatesOnly": {
+                "type": "boolean"
+              },
+              "reconciliationsOnly": {
+                "type": "boolean"
               }
             },
             "required": ["asOf"]
@@ -1824,6 +1865,358 @@
               }
             },
             "required": ["acquisitionRequestId", "sourceId"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "repair.prepare"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "assessmentIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^qa-[a-f0-9]{64}$"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              }
+            },
+            "required": ["assessmentIds"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "repair.verify"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "proposalRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "assessmentId": {
+                "type": "string",
+                "pattern": "^qa-[a-f0-9]{64}$"
+              },
+              "verificationSubmissionId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              }
+            },
+            "required": ["proposalRequestId", "assessmentId", "verificationSubmissionId"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "reconciliation.define"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "targets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "propositionId": {
+                      "type": "string",
+                      "pattern": "^lk-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                    },
+                    "phase": {
+                      "enum": ["INITIAL_REVIEW", "FINAL_REVIEW"]
+                    }
+                  },
+                  "required": ["propositionId", "phase"]
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              }
+            },
+            "required": ["targets"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "reconciliation.evidence"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "passages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "passageId": {
+                      "type": "string",
+                      "pattern": "^p-[a-f0-9]{24}$"
+                    },
+                    "provision": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": ["passageId", "provision"]
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              }
+            },
+            "required": ["passages"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "submit.reconciliation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "packageId": {
+                "type": "string",
+                "pattern": "^lp-[a-f0-9]{24}$"
+              },
+              "fence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "records": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true,
+                "description": "Reviewer-authored records following history-reconciliation-protocol.md; validated by the Factory"
+              }
+            },
+            "required": ["packageId", "fence", "records"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "submit.repair"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "verificationRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              }
+            },
+            "required": ["verificationRequestId"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "repair.report"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "freshnessLimit": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "mapping.discover"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              }
+            },
+            "required": ["asOf"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "mapping.prepare"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "mapping": {
+                "type": "object"
+              }
+            },
+            "required": ["asOf", "mapping"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "mapping.verify"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "proposalRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "verificationSubmissionId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            },
+            "required": ["proposalRequestId", "verificationSubmissionId", "asOf"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "mapping.evaluate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "verificationRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "facts": {
+                "type": "object"
+              }
+            },
+            "required": ["verificationRequestId", "asOf", "facts"]
           }
         }
       }

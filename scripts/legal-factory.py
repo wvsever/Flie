@@ -139,7 +139,18 @@ def cmd_guard(args):
     start = time.monotonic()
     try:
         problems, checked = guard.run(ROOT, args.base, args.worktree)
-    except guard.GuardError as error:
+        if not args.worktree:
+            # Required CI validates the checked-out exact merge tree. Remote
+            # publication worktrees have already run this gate before checks.
+            from legalfactory import quality
+            merge_base = guard._git(ROOT, "merge-base", args.base, "HEAD").decode().strip()
+            added = [path for status, path in guard.changed_files(ROOT, merge_base, False)
+                     if status == "A" and path.endswith(".json")]
+            assessments = [path for path in added if path.startswith(quality.ASSESSMENTS + "/")]
+            results = [path for path in added if path.startswith(queue.RESULTS + "/")]
+            blockers = quality.fresh_publication_blockers(ROOT, assessments, results)
+            problems += ["(f) " + json.dumps(blocker, sort_keys=True) for blocker in blockers]
+    except (guard.GuardError, OSError, ValueError, KeyError) as error:
         print(f"guard: {error}", file=sys.stderr)
         return 1
     for problem in problems:

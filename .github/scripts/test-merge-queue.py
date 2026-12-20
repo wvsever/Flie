@@ -50,6 +50,39 @@ RUN_49164526632 = [
 EXIT_1 = [{"title": "", "message": "Process completed with exit code 1."}]
 
 
+class RetainedQueueTrace(unittest.TestCase):
+    def test_trace_filters_untrusted_fields_and_retains_confirmed_merges(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"QUEUE_TRACE_DIR": directory}):
+            with patch.object(q, "TRACE_COUNT", 0), patch.object(q, "TRACE_DROPPED", 0), \
+                    patch.object(q, "TRACE_FAILED", False), patch.object(q, "TRACE_MERGED", set()), \
+                    patch.object(q, "TRACE_GROUPS", set()), patch.object(q, "TRACE_DEPTH", []):
+                q.trace("queue_snapshot", ready=3)
+                q.notice('Queue batch diagnostic v1: ' + json.dumps(
+                    {"event": "abandon_requested", "group": 8, "reason": "CI_RUNNER_WAIT_EXHAUSTED",
+                     "head": "a" * 40, "unsupportedPaths": ["private/path"], "body": "secret text"}))
+                q.notice('Queue batch diagnostic v1: ' + json.dumps(
+                    {"event": "merged", "group": 9, "members": [1, 2]}))
+                q.trace("source_merged", pr=3, base="b" * 40)
+                q.trace_summary(True)
+                records = [json.loads(line) for line in (pathlib.Path(directory) / "events.jsonl").read_text().splitlines()]
+                self.assertEqual([r["sequence"] for r in records], [1, 2, 3, 4, 5])
+                self.assertNotIn("body", records[1])
+                self.assertNotIn("unsupportedPaths", records[1])
+                self.assertEqual(records[1]["reason"], "CI_RUNNER_WAIT_EXHAUSTED")
+                report = json.loads((pathlib.Path(directory) / "worker.json").read_text())
+                self.assertEqual(report["sourcePrsMergedObserved"], [1, 2, 3])
+                self.assertEqual(report["integrationGroupsMergedObserved"], [9])
+                self.assertEqual(report["firstObservedReadyDepth"], 3)
+
+    def test_trace_cap_reports_dropped_events(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"QUEUE_TRACE_DIR": directory}):
+            with patch.object(q, "TRACE_COUNT", 0), patch.object(q, "TRACE_DROPPED", 0), \
+                    patch.object(q, "TRACE_FAILED", False), patch.object(q, "TRACE_LIMIT", 1):
+                q.trace("worker_start")
+                q.trace("worker_summary")
+                self.assertEqual(q.TRACE_DROPPED, 1)
+
+
 class WakeRouting(unittest.TestCase):
     @unittest.skipUnless(shutil.which("jq") and shutil.which("bash"), "wake workflow tools unavailable")
     def test_exact_head_filter_and_conservative_fallback(self):
@@ -86,9 +119,28 @@ gh() {
         self.assertTrue(dispatched(TEST_MEMBERS="malformed", CI_BRANCH="unrelated"))
         self.assertTrue(dispatched(TEST_FAIL_MEMBERS="true", CI_BRANCH="unrelated"))
         self.assertTrue(dispatched(EVENT="pull_request", CI_BRANCH="unrelated"))
+        self.assertTrue(dispatched(EVENT="pull_request_review", CI_BRANCH="unrelated"))
+        self.assertFalse(dispatched(EVENT="pull_request_review",
+                                    TEST_RUNS='{"workflow_runs":[{"status":"pending"}]}'))
         self.assertFalse(dispatched(TEST_RUNS='{"workflow_runs":[{"status":"queued"}]}'))
         self.assertTrue(dispatched(CI_BRANCH="merge-queue/group/test",
                                    TEST_MEMBERS="merge-queue/group/test\t" + "a" * 40))
+
+        # Successful publication may create a held PR event, so the trusted
+        # completion router must wake even before any source CI can complete.
+        import_event = {"COMPLETED_WORKFLOW": "Reviewed legal source import publication",
+                        "CI_BRANCH": "main", "CI_CONCLUSION": "success"}
+        import_member = "legal/reviewed-import/" + "a" * 40 + "-" + "b" * 24 + "\t" + "c" * 40
+        self.assertTrue(dispatched(**import_event, TEST_MEMBERS=import_member))
+        self.assertFalse(dispatched(**import_event, TEST_MEMBERS=""))
+        self.assertFalse(dispatched(**import_event, TEST_MEMBERS="research/a\t" + "a" * 40))
+        self.assertFalse(dispatched(**import_event, TEST_MEMBERS="legal/reviewed-import/invalid\t" + "a" * 40))
+        self.assertFalse(dispatched(**import_event, TEST_MEMBERS=import_member + "invalid"))
+        self.assertFalse(dispatched(**dict(import_event, CI_CONCLUSION="failure"), TEST_MEMBERS=import_member))
+        self.assertFalse(dispatched(**dict(import_event, CI_BRANCH="feature"), TEST_MEMBERS=import_member))
+        self.assertFalse(dispatched(**import_event, TEST_MEMBERS=import_member,
+                                    TEST_RUNS='{"workflow_runs":[{"status":"queued"}]}'))
+        self.assertTrue(dispatched(**import_event, TEST_FAIL_MEMBERS="true"))
 
 
 class PolicyReload(unittest.TestCase):
@@ -153,6 +205,62 @@ class PolicyReload(unittest.TestCase):
 
 
 class DispatchDeduplication(unittest.TestCase):
+    def test_unlisted_dispatch_receipt_suppresses_duplicate_until_expiry(self):
+        clock = Mock(return_value=100)
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "monotonic", clock), patch.object(q, "sleep"), \
+                patch.object(q, "ci_runs", return_value=[]), patch.object(q, "dispatch_ci") as dispatch:
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            dispatch.assert_called_once_with("branch")
+            clock.return_value += q.CI_DISPATCH_VISIBILITY_SECONDS
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            self.assertEqual(dispatch.call_count, 2)
+
+    def test_visibility_receipt_is_not_green_and_does_not_cover_changed_head(self):
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "monotonic", return_value=100), patch.object(q, "sleep"), \
+                patch.object(q, "ci_runs", return_value=[]) as runs, \
+                patch.object(q, "dispatch_ci") as dispatch:
+            self.assertFalse(q.dispatch_branch_ci("branch", "old"))
+            self.assertFalse(q.dispatch_branch_ci("branch", "new"))
+            self.assertEqual(dispatch.call_count, 2)
+            runs.return_value = [{"id": 7, "head_sha": "old", "head_branch": "branch",
+                                  "event": "workflow_dispatch", "status": "completed",
+                                  "conclusion": "failure", "created_at": "2026-12-14T11:59:00Z"}]
+            self.assertTrue(q.dispatch_branch_ci("branch", "old"))
+            self.assertEqual(q.ci_state(runs.return_value, "old", "branch"), "failed")
+            self.assertEqual(dispatch.call_count, 2)
+
+    def test_ambiguous_dispatch_response_preserves_negative_receipt(self):
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "monotonic", return_value=100), \
+                patch.object(q, "ci_runs", return_value=[]), \
+                patch.object(q, "dispatch_ci", side_effect=TimeoutError) as dispatch:
+            with self.assertRaises(TimeoutError):
+                q.dispatch_branch_ci("branch", "head")
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            dispatch.assert_called_once_with("branch")
+
+    def test_batch_dispatch_receipt_suppresses_ordinary_fallback(self):
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "_batch_source_dispatches",
+                             {("ci.yml", "branch", "head"): NOW}, create=True), \
+                patch.object(q, "now", return_value=NOW), \
+                patch.object(q, "ci_runs", return_value=[]), patch.object(q, "dispatch_ci") as dispatch:
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            dispatch.assert_not_called()
+
+    def test_visibility_capacity_never_evicts_live_receipt(self):
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "CI_DISPATCH_RECEIPT_LIMIT", 1), \
+                patch.object(q, "monotonic", return_value=100), patch.object(q, "sleep"), \
+                patch.object(q, "ci_runs", return_value=[]), patch.object(q, "dispatch_ci") as dispatch:
+            self.assertFalse(q.dispatch_branch_ci("branch", "first"))
+            self.assertFalse(q.dispatch_branch_ci("branch", "second"))
+            self.assertFalse(q.dispatch_branch_ci("branch", "first"))
+            dispatch.assert_called_once_with("branch")
+
     def test_active_exact_head_prevents_dispatch(self):
         for event in ("pull_request", "workflow_dispatch"):
             for status in ("queued", "pending", "requested", "waiting", "in_progress"):
@@ -363,6 +471,11 @@ class QueuePolicy(unittest.TestCase):
         finally:
             q.reset_immutable_cache()
 
+    def test_ranking_reuses_observed_base_without_another_ref_read(self):
+        with patch.object(q, "main_sha") as main, patch.object(q, "priority_lanes", return_value={}):
+            self.assertEqual(q.rank_at_base([], "a" * 40), [])
+            main.assert_not_called()
+
     def test_immutable_cache_has_memory_and_entry_bounds(self):
         q.reset_immutable_cache()
         try:
@@ -471,6 +584,7 @@ class FakeGitHub:
         self.required_checks = {}
         self.check_suites, self.comments, self.suite_runs = {}, {}, {}
         self.other_suite_runs = {}
+        self.repository_suite_runs = {}
         self.up_to_date, self.closed = set(), []
 
     def add(self, number, author=OWNER, branch=None, labels=(q.READY,), ci="success", behind=0,
@@ -514,13 +628,17 @@ class FakeGitHub:
             if self.main == "m0" or head in self.up_to_date:
                 return {"behind_by": 0}
             return {"behind_by": self.behind.get(head, 0) or 1}
-        if path == "/actions/runs":
+        if path == "/actions/runs" and "check_suite_id=" not in path_query:
             return {"workflow_runs": [r for runs in self.runs.values() for r in runs
                                       if r.get("conclusion") == "action_required"]}
         if path.startswith("/actions/runs/") and path.endswith("/approve"):
             if self.refuse_approve:
                 raise q.urllib.error.HTTPError(path, 403, "forbidden", {}, None)
             return None
+        if path.startswith("/actions/runs") and "check_suite_id=" in path_query:
+            suite = int(path_query.split("check_suite_id=")[1].split("&")[0])
+            rows = self.repository_suite_runs.get(suite, [])
+            return {"total_count": len(rows), "workflow_runs": rows}
         if path.startswith("/actions/workflows/legal-quality.yml/runs") and "check_suite_id=" in path_query:
             suite = int(path_query.split("check_suite_id=")[1].split("&")[0])
             return {"workflow_runs": self.other_suite_runs.get(suite, [])}
@@ -711,21 +829,64 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
 
+    def test_verified_reviewed_import_uses_review_only_app_without_owner_review(self):
+        pull = self.gh.add(1, author="github-actions[bot]",
+                           branch="legal/reviewed-import/" + "a" * 40 + "-" + "b" * 24)
+        pull["user"].update(type="Bot", id=41898282)
+        with patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "true"}), \
+                patch.object(q.reviewed_import, "verify", return_value=True) as proof:
+            self.sweep()
+            proof.assert_called_once()
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    def test_reviewed_import_cannot_merge_with_unverified_proof_or_failed_ci_or_review_objection(self):
+        for number, ci, proof_value, objection in (
+                (1, "success", False, False), (2, "failure", True, False), (3, "success", True, True)):
+            pull = self.gh.add(number, author="github-actions[bot]",
+                               branch="legal/reviewed-import/" + "a" * 40 + "-" + str(number) * 24,
+                               ci=ci)
+            pull["user"].update(type="Bot", id=41898282)
+            if objection:
+                self.gh.reviews[number] = [{"user": {"login": OWNER}, "state": "CHANGES_REQUESTED",
+                                            "commit_id": pull["head"]["sha"], "id": number}]
+            with patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "true"}), \
+                    patch.object(q.reviewed_import, "verify", return_value=proof_value):
+                # Isolate each case from the other queued candidates.
+                with contextlib.redirect_stdout(io.StringIO()):
+                    q.consider(pull, OWNER, "app", True, None)
+            self.assertEqual(self.gh.merges(), [])
+        # A bot prefix by itself and a disabled reviewed-import policy grant no exemption.
+        with patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "false"}), \
+                patch.object(q.reviewed_import, "verify", return_value=True) as proof:
+            with contextlib.redirect_stdout(io.StringIO()):
+                q.consider(self.gh.pulls[1], OWNER, "app", True, None)
+            proof.assert_not_called()
+        self.assertEqual(self.gh.merges(), [])
+
     def test_owner_pr_waits_without_app(self):
         os.environ["OWNER_MERGE_TOKEN"] = ""
         self.gh.add(1)
         self.sweep()
         self.assertEqual(self.gh.merges(), [])
 
-    def test_unapproved_contributor_blocked_and_approved_one_merges_with_workflow_token(self):
+    def test_queue_ready_same_repo_contributor_merges_without_manual_review(self):
         self.gh.add(1, author="collaborator", state="clean")
         self.sweep()
-        self.assertEqual(self.gh.merges(), [])
-        self.gh.reviews[1] = [{"user": {"login": OWNER}, "state": "APPROVED", "commit_id": "h1", "id": 1,
-                               "submitted_at": "2026-12-13T11:00:00Z"}]
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    def test_recovered_factory_bot_merges_without_manual_review(self):
+        self.gh.add(1, author="github-actions[bot]",
+                    branch="legal-factory/publish/fr-12345678-1234-4234-8234-123456789abc")
         self.sweep()
-        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", None)])
-        self.assertIn("main", self.gh.dispatches())
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    def test_native_author_still_requires_queue_membership_and_no_review_objection(self):
+        self.gh.add(1, author="collaborator", labels=())
+        self.gh.add(2, author="github-actions[bot]")
+        self.gh.reviews[2] = [{"user": {"login": OWNER}, "state": "CHANGES_REQUESTED",
+                               "commit_id": "h2", "id": 1}]
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
 
     def test_failed_ci_conflict_fork_and_threads_never_merge(self):
         self.gh.add(1, ci="failure")
@@ -823,6 +984,34 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "success")
         self.assertEqual(q.ci_approval_state(pr, "m0", [], "legal-quality.yml")[0], "held")
         self.gh.other_suite_runs[123] = [dict(held, head_sha="different")]
+        self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "hidden")
+        self.assertFalse(any(c[0] == "POST" for c in self.gh.calls))
+
+    def test_repository_suite_lookup_requires_exact_identity_and_workflow(self):
+        pr = self.gh.add(1, ci=None)
+        green = self.gh.add_run("h1", "feature/1", "workflow_dispatch", "completed", "success",
+                                "2026-12-14T11:59:00Z")
+        binding = {"number": 1, "head": {"sha": "h1"}, "base": {"sha": "m0"}}
+        self.gh.check_suites["h1"] = [{"id": 123, "app": {"id": q.CHECK_APP}, "head_sha": "h1",
+                                      "head_branch": "feature/1", "conclusion": "action_required",
+                                      "pull_requests": [binding]}]
+        held = {"id": 456, "check_suite_id": 123, "head_sha": "h1", "head_branch": "feature/1",
+                "event": "pull_request", "status": "completed", "conclusion": "action_required",
+                "created_at": "2026-12-14T11:58:00Z", "pull_requests": [binding],
+                "path": ".github/workflows/ci.yml@refs/heads/main"}
+        for row in (dict(held, head_sha="different"), dict(held, check_suite_id=124),
+                    dict(held, head_branch="different"), dict(held, event="workflow_dispatch"),
+                    dict(held, pull_requests=[]), dict(held, path="CI"), dict(held, id=True)):
+            self.gh.repository_suite_runs[123] = [row]
+            self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "hidden")
+        self.gh.repository_suite_runs[123] = [held, dict(held, id=457)]
+        self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "hidden")
+        self.gh.repository_suite_runs[123] = [dict(held, path=".github/workflows/codeql.yml@main")]
+        self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "success")
+        self.assertEqual(q.ci_approval_state(pr, "m0", [])[0], "missing")
+        self.gh.repository_suite_runs[123] = [held]
+        self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "held")
+        self.gh.suite_runs[123] = [dict(held, head_sha="different")]
         self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "hidden")
         self.assertFalse(any(c[0] == "POST" for c in self.gh.calls))
 
@@ -1052,6 +1241,7 @@ class QueueSimulation(unittest.TestCase):
         self.gh.up_to_date.add("h1")
         run = self.gh.runs["h1"][-1]
         run.update(status="queued", conclusion=None, created_at="2026-12-14T11:55:00Z")
+        self.gh.jobs[run["id"]] = []
         self.sweep()
         self.assertEqual(self.gh.updates(), [])
         run["created_at"] = "2026-12-14T11:49:00Z"
@@ -1163,6 +1353,40 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
 
+    def test_permission_denied_update_does_not_reserve_queue(self):
+        first = self.gh.add(1, behind=1)
+        self.gh.add(2, behind=1)
+        self.gh.main = "m1"
+
+        def api(method, path, body=None, token=None):
+            if method == "PUT" and path == "/pulls/1/update-branch":
+                self.gh.calls.append((method, path, body, token))
+                raise q.urllib.error.HTTPError(
+                    path, 403, "forbidden", {}, io.BytesIO(b'{"message":"Resource not accessible by integration"}'))
+            return self.gh.api(method, path, body, token)
+
+        blocked = set()
+        progress = {}
+        with patch.object(q, "api", side_effect=api):
+            self.assertEqual(q.sweep(OWNER, "app", True, progress=progress, sync_blocked=blocked), 0)
+            self.assertEqual(progress["busy"], 2)
+            self.assertEqual(blocked, {(1, "h1", "m1")})
+            first["labels"].append({"name": "queue:blocked"})
+            self.assertEqual(q.consider(first, OWNER, "app", True, None, sync_blocked=blocked), "skip")
+        self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch", "/pulls/2/update-branch"])
+        self.assertTrue(any(state == "queue:blocked" and "permission denied" in reason
+                            for state, reason in self.decisions(1)))
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_branch_update_rate_limit_is_not_a_permission_blocker(self):
+        pull = self.gh.add(1, behind=1)
+        for status, headers in ((403, {"Retry-After": "60"}), (429, {})):
+            error = q.urllib.error.HTTPError(
+                "/pulls/1/update-branch", status, "rate limited", headers, io.BytesIO(b"rate limit"))
+            self.assertEqual(q.update_refused(pull, error, True), "retry")
+            self.assertEqual(self.decisions(1)[-1][0], "queue:waiting")
+        self.assertEqual(self.gh.merges(), [])
+
     def test_incomplete_factory_manifest_cannot_use_generic_branch_update(self):
         pull, _ = self.publication(1)
         self.gh.main = "m1"
@@ -1192,6 +1416,43 @@ class QueueSimulation(unittest.TestCase):
         pull["labels"].append({"name": "queue:blocked"})
         self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=blocked), "skip")
         self.assertEqual(len(self.gh.updates()), 4)
+
+    def test_sync_permission_refusal_survives_worker_restart(self):
+        pull = self.gh.add(1, behind=1)
+        self.gh.main = "m1"
+        self.gh.refuse_update = (403, b'{"message":"Resource not accessible by integration"}')
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        pull["labels"].append({"name": "queue:blocked"})
+        self.assertTrue(q.durable_sync_refusal_exists(pull, "m1"))
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(len(self.gh.updates()), 1)
+        self.gh.main = "m2"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(len(self.gh.updates()), 2)
+        pull["labels"] = [{"name": q.READY}]
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(len(self.gh.updates()), 3)
+        self.assertEqual(len(self.gh.comments[1]), 2)
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_recover_blocked_candidate_requires_current_green_and_review_gates(self):
+        pull = self.gh.add(1, labels=(q.READY, "queue:blocked"))
+        self.gh.threads[1] = 1
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.gh.threads[1] = 0
+        self.gh.required_checks["h1"] = []
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        del self.gh.required_checks["h1"]
+        self.gh.main = "m1"
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.gh.up_to_date.add("h1")
+        q.record_durable_refusal(pull, self.gh.main, self.gh.runs["h1"][-1])
+        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.assertEqual(self.gh.deleted_labels(), [])
+        self.gh.comments.clear()
+        self.assertTrue(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.assertEqual(len(self.gh.deleted_labels()), 1)
+        self.assertEqual(self.gh.merges(), [])
 
     def test_erroring_pr_does_not_hold_the_queue(self):
         self.gh.add(1)
@@ -1307,6 +1568,39 @@ class QueueSimulation(unittest.TestCase):
         self.assertIsNone(progress["busy"])
         self.assertEqual(self.gh.merges(), [])
         self.assertEqual(self.gh.updates(), [])
+
+    def test_priority_lane_precedes_current_ordinary_backlog(self):
+        ordinary = self.gh.add(1)
+        urgent = self.gh.add(2, labels=(q.READY, q.PRIORITY), behind=1)
+        self.gh.add(3)
+        self.gh.main = "m1"
+        self.gh.up_to_date.update({"h1", "h3"})
+        pulls = q.candidates(list(self.gh.pulls.values()))
+        self.assertEqual([p["number"] for p in q.in_flight_first(pulls)], [2, 1, 3])
+        self.assertTrue(any("Queue priority diagnostic v1:" in n for n in self.notices))
+        progress = {}
+        q.sweep(OWNER, "app", True, progress)
+        self.assertEqual(progress["busy"], 2)
+        self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_priority_lane_preserves_aged_ordinary_and_in_lane_investment(self):
+        old = self.gh.add(1, behind=1)
+        first = self.gh.add(2, labels=(q.READY, q.PRIORITY), behind=1)
+        current = self.gh.add(3, labels=(q.READY, q.PRIORITY))
+        self.gh.add(4)
+        old["created_at"] = (q.parse_time(first["created_at"]) - q.PRIORITY_ADVANCE
+                             - datetime.timedelta(seconds=1)).isoformat()
+        self.gh.main = "m1"
+        self.gh.up_to_date.update({"h3", "h4"})
+        pulls = q.candidates(list(self.gh.pulls.values()))
+        self.assertEqual([p["number"] for p in q.in_flight_first(pulls)], [1, 3, 2, 4])
+
+    def test_priority_lane_does_not_promote_known_red_blocker(self):
+        self.gh.add(1, labels=(q.READY, q.PRIORITY, "queue:blocked"), ci="failure")
+        self.gh.add(2)
+        pulls = q.candidates(list(self.gh.pulls.values()))
+        self.assertEqual([p["number"] for p in q.in_flight_first(pulls)], [2, 1])
 
     def test_inventory_ranks_pending_publication_without_individual_reads(self):
         for number in range(1, 5):
@@ -1444,7 +1738,8 @@ class QueueSimulation(unittest.TestCase):
         saved = q.monotonic, q.sleep, q.now
         def tick(seconds):
             nonlocal elapsed
-            self.assertEqual(seconds, q.POLL_SECONDS)
+            self.assertGreater(seconds, 0)
+            self.assertLessEqual(seconds, max(q.POLL_SECONDS, q.PRIORITY_POLL_SECONDS))
             elapsed += seconds
             on_poll(elapsed)
         q.monotonic = lambda: elapsed
@@ -1476,6 +1771,79 @@ class QueueSimulation(unittest.TestCase):
             return result
         q.api = api
 
+    @patch.object(q, "CI_QUEUE_WAIT_MINUTES", 2)
+    def test_two_minute_runner_reservation_yields_without_cancelling_ci(self):
+        pull = self.gh.add(1, labels=(q.READY, q.PRIORITY))
+        run = self.pending(1, (NOW - datetime.timedelta(seconds=121)).isoformat())
+        run["status"] = "queued"
+        self.gh.jobs[run["id"]] = []
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+        self.assertEqual(run["status"], "queued")
+        self.assertEqual(self.gh.merges(), [])
+        self.assertFalse(any(c[0] == "POST" and c[1].endswith("/cancel") for c in self.gh.calls))
+        run["status"] = "in_progress"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+
+    @patch.object(q, "CI_QUEUE_WAIT_MINUTES", 2)
+    def test_ordinary_queued_aggregate_preserves_completed_job_progress(self):
+        pull = self.gh.add(1, labels=(q.READY, q.PRIORITY))
+        run = self.pending(1, (NOW - datetime.timedelta(seconds=165)).isoformat())
+        run.update(status="queued", run_attempt=2)
+        self.gh.jobs[run["id"]] = [
+            {"status": "completed", "conclusion": "success",
+             "run_id": run["id"], "run_attempt": 2, "head_sha": run["head_sha"],
+             "started_at": (NOW - datetime.timedelta(seconds=70)).isoformat(),
+             "completed_at": (NOW - datetime.timedelta(seconds=1)).isoformat()},
+            {"status": "queued", "created_at": (NOW - datetime.timedelta(seconds=1)).isoformat()}]
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+        self.assertEqual(self.gh.merges(), [])
+        self.assertTrue(any(f"/actions/runs/{run['id']}/attempts/2/jobs" in c[1] for c in self.gh.calls))
+
+    def test_priority_polling_and_frozen_preparation_cap(self):
+        self.assertEqual(q.polling_seconds(False), 15)
+        self.assertEqual(q.polling_seconds(True), 5)
+        self.assertEqual(q.bounded_preparation_deadline(100, 700, False), 700)
+        self.assertEqual(q.bounded_preparation_deadline(100, 700, True), 160)
+        self.assertEqual(q.bounded_preparation_deadline(100, 140, True), 140)
+        self.assertEqual(q.bounded_preparation_deadline(100, 160, False), 160)
+
+    def test_live_priority_head_polls_after_five_seconds(self):
+        self.gh.add(1, labels=(q.READY, q.PRIORITY))
+        run = self.pending(1)
+        polls = []
+        def poll(elapsed):
+            polls.append(elapsed)
+            run.update(status="completed", conclusion="success")
+        self.assertEqual(self.live(poll), 0)
+        self.assertEqual(polls, [5])
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    @patch.object(q, "CI_LOOKAHEAD", 0)
+    def test_live_priority_arrival_yields_ordinary_without_cancelling_ci(self):
+        self.gh.add(1)
+        first = self.pending(1)
+        def poll(elapsed):
+            if elapsed == 15:
+                self.gh.add(2, labels=(q.READY, q.PRIORITY))
+            if elapsed >= 30:
+                # The ordinary branch can be behind after the priority merge.
+                self.gh.pulls[1]["labels"] = []
+        self.assertEqual(self.live(poll, budget=45), 0)
+        self.assertEqual(self.gh.merges(), [("/pulls/2/merge", "app")])
+        self.assertEqual(first["status"], "in_progress")
+        self.assertFalse(any(c[0] == "POST" and c[1].endswith("/cancel") for c in self.gh.calls))
+        self.assertTrue(any("yielding reservation to newly visible priority #2" in n for n in self.notices))
+
+    def test_priority_arrival_preserves_age_fence_and_does_not_repeat_known_priority(self):
+        ordinary = self.gh.add(1)
+        urgent = self.gh.add(2, labels=(q.READY, q.PRIORITY))
+        listed = [ordinary, urgent]
+        self.assertEqual(q.priority_arrival(ordinary, listed, {})["number"], 2)
+        self.assertIsNone(q.priority_arrival(ordinary, listed, q.priority_arrival_snapshot(listed)))
+        ordinary["created_at"] = (q.parse_time(urgent["created_at"]) - q.PRIORITY_ADVANCE
+                                  - datetime.timedelta(seconds=1)).isoformat()
+        self.assertIsNone(q.priority_arrival(ordinary, listed, {}))
+
     def test_live_green_merges_and_updates_next_in_same_run(self):
         self.gh.add(1)
         self.gh.add(2)
@@ -1484,10 +1852,10 @@ class QueueSimulation(unittest.TestCase):
         self.gh.up_to_date.add("h1")
         self.simulate_update()
         def poll(elapsed):
-            if elapsed == 20:
+            if elapsed == 15:
                 self.assertEqual(self.gh.merges(), [])
                 first.update(status="completed", conclusion="success")
-            if elapsed == 40:
+            if elapsed == 30:
                 self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
                 self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
                 self.gh.runs["h2-updated"][-1].update(status="completed", conclusion="success")
@@ -1502,12 +1870,57 @@ class QueueSimulation(unittest.TestCase):
         def poll(elapsed):
             reads = [c for c in self.gh.calls if c[0] == "GET" and c[1] == "/pulls/1"]
             before_poll.append(len(reads))
-            if elapsed == 40:
+            if elapsed == 30:
                 first.update(status="completed", conclusion="success")
         self.assertEqual(self.live(poll), 0)
         self.assertEqual(len(before_poll), 2)
         self.assertEqual(before_poll[1] - before_poll[0], 1)
         self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    @patch.object(q, "CI_LOOKAHEAD", 2)
+    def test_lookahead_large_stale_backlog_uses_no_candidate_detail_reads(self):
+        base = "a" * 40
+        self.gh.main = base
+        self.gh.add(1)
+        pulls = [self.gh.pulls[1]]
+        # Twenty immutable stale pairs already verified by ordinary ranking.
+        # The optional pass must not issue twenty redundant PR detail reads.
+        for number in range(2, 22):
+            pull = self.gh.add(number, behind=1)
+            pull["head"]["sha"] = format(number, "040x")
+            pulls.append(pull)
+        with patch.object(q, "ANCESTRY_CACHE", q.OrderedDict(
+                (q.ranking_cache_key(base, p["head"]["sha"]), 1) for p in pulls[1:])):
+            self.gh.calls.clear()
+            for _ in range(3):
+                q.prewarm_ci(1, pulls, set())
+            self.assertEqual(self.gh.calls, [("GET", "/git/ref/heads/main", None, None)] * 3)
+            self.assertTrue(any('"staleSnapshotSkips": 20' in n for n in self.notices))
+            self.assertEqual(self.gh.merges(), [])
+            self.assertEqual(self.gh.updates(), [])
+
+    @patch.object(q, "CI_LOOKAHEAD", 2)
+    def test_lookahead_stale_hint_is_negative_only_and_invalidated_by_head_or_base(self):
+        base, head, new_head, new_base = (c * 40 for c in "abcd")
+        pull = self.gh.add(2)
+        pull["head"]["sha"] = head
+        with patch.object(q, "ANCESTRY_CACHE", q.OrderedDict({
+                q.ranking_cache_key(base, head): 1,
+                q.ranking_cache_key(base, new_head): 0})):
+            self.assertTrue(q.lookahead_stale_snapshot(base, pull))
+            self.assertFalse(q.lookahead_stale_snapshot(new_base, pull))
+            pull["head"]["sha"] = new_head
+            self.assertFalse(q.lookahead_stale_snapshot(base, pull))
+            # Zero is not authority: still require a live PR and comparison.
+            self.gh.main = base
+            self.gh.up_to_date.add(new_head)
+            self.gh.calls.clear()
+            with patch.object(q, "ci_approval_state", return_value=("missing", [], [])), \
+                    patch.object(q, "dispatch_branch_ci", return_value=True) as dispatch:
+                q.prewarm_ci(1, [pull], set())
+            dispatch.assert_called_once_with(pull["head"]["ref"], new_head)
+            self.assertTrue(any(c[0] == "GET" and c[1] == "/pulls/2" for c in self.gh.calls))
+            self.assertTrue(any(c[0] == "GET" and c[1].startswith("/compare/") for c in self.gh.calls))
 
     @patch.object(q, "CI_LOOKAHEAD", 2)
     def test_lookahead_starts_bounded_current_base_ci_without_merging(self):
@@ -1559,6 +1972,22 @@ class QueueSimulation(unittest.TestCase):
         self.assertFalse(any(c[0] == "GET" and c[1] == "/git/ref/heads/main" for c in self.gh.calls))
         self.assertEqual(self.gh.merges(), [])
 
+    def test_pending_native_contributor_reserves_head_without_manual_review(self):
+        pull = self.gh.add(1, author="collaborator", state="clean")
+        self.pending(1)
+        self.gh.add(2)
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_pending_reviewed_import_yields_until_independent_proof(self):
+        pull = self.gh.add(1, author="github-actions[bot]", state="clean",
+                           branch="legal/reviewed-import/" + "a" * 40 + "-" + "b" * 24)
+        pull["user"].update(type="Bot", id=41898282)
+        self.pending(1)
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+        self.assertTrue(any("not holding the queue" in n for n in self.notices))
+        self.assertEqual(self.gh.merges(), [])
+
     def test_reserved_pending_head_does_not_attempt_batch(self):
         pull = self.gh.add(1)
         self.pending(1)
@@ -1602,10 +2031,10 @@ class QueueSimulation(unittest.TestCase):
         first = self.pending(1)
         self.simulate_update()
         def poll(elapsed):
-            if elapsed == 20:
+            if elapsed == 15:
                 self.gh.main = "m1"
                 first.update(status="completed", conclusion="success")
-            if elapsed == 40:
+            if elapsed == 30:
                 self.assertEqual(self.gh.merges(), [])
                 self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
                 self.gh.runs["h1-updated"][-1].update(status="completed", conclusion="success")
@@ -1619,7 +2048,7 @@ class QueueSimulation(unittest.TestCase):
         self.pending(1, created.isoformat())
         polls = []
         self.assertEqual(self.live(polls.append), 0)
-        self.assertEqual(polls, [20])
+        self.assertEqual(polls, [15])
         self.assertEqual(self.gh.merges(), [])
         self.assertTrue(any("no longer holding the queue" in reason for _, reason in self.decisions(1)))
 
@@ -1636,16 +2065,16 @@ class QueueSimulation(unittest.TestCase):
             self.gh.contents[f"responses/{request}.json"] = q.base64.b64encode(
                 json.dumps({"status": "OK", "result": {"merged": True}}).encode()).decode()
         def poll(elapsed):
-            if elapsed == 20:
+            if elapsed == 15:
                 self.assertIn(f"factory-requests/{old_request}.json", self.gh.contents)
                 self.assertEqual(self.gh.merges(), [])
                 first.update(status="completed", conclusion="success")
-            if elapsed == 40:
+            if elapsed == 30:
                 self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
                 self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
                 publication["head"]["sha"] = "h2-sync"
                 respond(old_request)
-            if elapsed == 60:
+            if elapsed == 45:
                 self.assertIn(f"factory-requests/{new_request}.json", self.gh.contents)
                 self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
                 publication["head"]["sha"] = "h2-current"
@@ -1666,10 +2095,10 @@ class QueueSimulation(unittest.TestCase):
         self.gh.up_to_date.add("h1")
         request = q.sync_request_id(rid, "h2", "m1")
         def poll(elapsed):
-            if elapsed == 20:
+            if elapsed == 15:
                 self.assertIn(f"factory-requests/{request}.json", self.gh.contents)
                 first.update(status="completed", conclusion="success")
-            if elapsed == 40:
+            if elapsed == 30:
                 self.assertEqual(self.gh.main, "merge-1")
                 publication["head"]["sha"] = "h2-current"
                 self.gh.up_to_date.add("h2-current")
@@ -1692,10 +2121,10 @@ class QueueSimulation(unittest.TestCase):
         current = q.sync_request_id(rid, "h2", "merge-1")
         def poll(elapsed):
             self.assertNotIn(f"factory-requests/{stale}.json", self.gh.contents)
-            if elapsed == 20:
+            if elapsed == 15:
                 self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), [])
                 first.update(status="completed", conclusion="success")
-            if elapsed == 40:
+            if elapsed == 30:
                 self.assertEqual(self.gh.main, "merge-1")
                 self.assertIn(f"factory-requests/{current}.json", self.gh.contents)
                 publication["head"]["sha"] = "h2-current"
@@ -1715,11 +2144,11 @@ class QueueSimulation(unittest.TestCase):
         with tempfile.NamedTemporaryFile("r+") as output:
             os.environ["GITHUB_OUTPUT"] = output.name
             try:
-                self.assertEqual(self.live(polls.append, budget=40), 0)
+                self.assertEqual(self.live(polls.append, budget=30), 0)
                 self.assertIn("followup=true", output.read())
             finally:
                 os.environ.pop("GITHUB_OUTPUT")
-        self.assertEqual(polls, [20, 40])
+        self.assertEqual(polls, [15, 30])
         self.assertEqual(self.gh.merges(), [])
 
 
@@ -1801,6 +2230,13 @@ _recovery_test_spec = importlib.util.spec_from_file_location(
 _recovery_tests = importlib.util.module_from_spec(_recovery_test_spec)
 _recovery_test_spec.loader.exec_module(_recovery_tests)
 RecoveryTests = _recovery_tests.RecoveryTests
+
+
+_import_test_spec = importlib.util.spec_from_file_location(
+    "queue_reviewed_import_tests", pathlib.Path(__file__).with_name("test-merge-queue-reviewed-import.py"))
+_import_tests = importlib.util.module_from_spec(_import_test_spec)
+_import_test_spec.loader.exec_module(_import_tests)
+ReviewedImportAdmissionTests = _import_tests.ReviewedImportAdmissionTests
 
 
 if __name__ == "__main__":

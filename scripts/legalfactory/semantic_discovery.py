@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
+from difflib import SequenceMatcher
 import hashlib
 import json
 from pathlib import Path
@@ -16,8 +17,9 @@ import subprocess
 import unicodedata
 
 from . import queue
+from .priority import ORDER, priority_of
 
-VERSION = "1.0.0"
+VERSION = "1.1.1"
 # Integer arithmetic: Jaccard >= 7/20. Retain negation, numbers and units.
 NUM, DEN = 7, 20
 STOP = frozenset("a an the of to in on by for with and or is are be that this "
@@ -25,7 +27,7 @@ STOP = frozenset("a an the of to in on by for with and or is are be that this "
                  "un une et ou dans pour par".split())
 SCOPE_FIELDS = ("actor", "jurisdiction", "conditions", "exceptions", "timing",
                 "quantities", "limitations", "applicability", "legalValidity",
-                "lifecycle", "authorityType")
+                "lifecycle", "authorityType", "semanticClaims", "unresolvedReferences")
 WORD = re.compile(r"[^\W_]+(?:[.,][0-9]+)?", re.UNICODE)
 
 
@@ -119,6 +121,8 @@ def incompatible(a, b):
     x, y = a.get("value"), b.get("value")
     if not isinstance(x, dict) or not isinstance(y, dict):
         return False
+    if x.get("kind") == "DURATION" and (x.get("dayType") == "UNKNOWN" or y.get("dayType") == "UNKNOWN"):
+        return False
     if x == y and {op, other} == {"EQ", "NEQ"}:
         return True
     if x.get("kind") != y.get("kind"):
@@ -183,6 +187,55 @@ def prefix_length(size):
     return size - (NUM * size + DEN - 1) // DEN + 1 if size else 0
 
 
+def length_compatible(a, b):
+    """Necessary condition for a positive Jaccard match; no recall loss."""
+    return min(a, b) > 0 and DEN * min(a, b) >= NUM * max(a, b)
+
+
+NEGATION = frozenset(("not", "never", "no", "niet", "geen", "nooit", "pas", "jamais", "aucun"))
+
+
+def action_signals(left, right, a, b):
+    """Text-only hypotheses, never logical or legal conclusions."""
+    common, union = similarity(a, b)
+    # Exact shared ordered text and near copies get an explicit triage signal.
+    left_text, right_text = normalized(left.get("action")), normalized(right.get("action"))
+    exact = bool(left_text and left_text == right_text)
+    near = bool(common >= 4 and 5 * common >= 4 * union
+                and SequenceMatcher(None, left_text, right_text, autojunk=False).ratio() >= 0.85)
+    left_neg, right_neg = a & NEGATION, b & NEGATION
+    polarity = bool(bool(left_neg) != bool(right_neg) and a - NEGATION == b - NEGATION
+                    and len(a - NEGATION) >= 3)
+    left_numbers = {v for v in a if v[0].isdigit()}
+    right_numbers = {v for v in b if v[0].isdigit()}
+    number_variation = bool(left_numbers and right_numbers and left_numbers != right_numbers
+                            and a - left_numbers == b - right_numbers
+                            and len(a - left_numbers) >= 3)
+    return {
+        "exactActionText": exact,
+        "nearActionText": near,
+        "negationContrast": polarity,
+        "numberTokenContrast": number_variation,
+        "differentNumberTokens": left_numbers != right_numbers,
+        "differentNegationTokens": left_neg != right_neg,
+        "leftOnlyTokens": sorted(a - b),
+        "rightOnlyTokens": sorted(b - a),
+    }
+
+
+def review_priority(a, b):
+    """Use the canonical Factory priority resolver, including register fallback."""
+    return min((priority_of(a)[0], priority_of(b)[0]), key=ORDER.index)
+
+
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def lexical_features(prop):
     # Action and combined title/action are separate channels. No cross-channel
     # comparisons or automatic translations; preserve source-language limits.
@@ -202,10 +255,17 @@ def discover(props, members, emit):
         prefixes[pid] = tuple(
             sorted(ts, key=lambda t: (frequencies[i][t], t))[:prefix_length(len(ts))]
             for i, ts in enumerate(features[pid]))
-    postings = [defaultdict(list), defaultdict(list)]
+    # Partition postings by token-set length. Jaccard cannot reach the
+    # threshold when the shorter set is below the required length ratio.
+    # Shared passage/fact/conflict channels remain independent.
+    postings = [defaultdict(lambda: defaultdict(list)) for _ in range(2)]
+    sizes = [sorted({len(features[pid][i]) for pid in ids}) for i in range(2)]
+    allowed_sizes = [{n: frozenset(m for m in sizes[i] if length_compatible(n, m))
+                      for n in sizes[i]} for i in range(2)]
     fact_index = defaultdict(list)
     passage_index = defaultdict(list)
     all_facts = {pid: facts(props[pid]) for pid in ids}
+    priorities = {pid: priority_of(props[pid])[0] for pid in ids}
     passages = {pid: passage_keys(props[pid]) for pid in ids}
     leaves = {pid: direct_claims(props[pid]) for pid in ids}
     linked = defaultdict(set)
@@ -223,6 +283,10 @@ def discover(props, members, emit):
     compared = 0
     candidate_counts = Counter()
     channel_counts = Counter()
+    signal_counts = Counter()
+    priority_counts = defaultdict(Counter)
+    duplicate_review_count = 0
+    length_filtered_hits = 0
     touched = set()
     screened_records = set()
     by_lifecycle = defaultdict(Counter)
@@ -238,10 +302,18 @@ def discover(props, members, emit):
             by_lifecycle[lifecycle]["passageIndexed"] += 1
         candidates = defaultdict(set)
         for i, prefix in enumerate(prefixes[pid]):
+            size = len(features[pid][i])
+            channel = "lexicalAction" if i == 0 else "lexicalTitleAction"
+            compatible = allowed_sizes[i][size]
             for token in prefix:
-                for previous in postings[i][token]:
-                    candidates[previous].add("lexicalAction" if i == 0 else "lexicalTitleAction")
-                postings[i][token].append(pid)
+                buckets = postings[i][token]
+                for n, previous_ids in buckets.items():
+                    if n not in compatible:
+                        length_filtered_hits += len(previous_ids)
+                    else:
+                        for previous in previous_ids:
+                            candidates[previous].add(channel)
+                buckets[size].append(pid)
         for fact in sorted(all_facts[pid]):
             for previous in fact_index[fact]:
                 candidates[previous].add("structuredFact")
@@ -261,19 +333,25 @@ def discover(props, members, emit):
             other = props[previous]
             action_a, combined_a = features[previous]
             action_b, combined_b = features[pid]
-            lexical = lexical_match(action_a, action_b) or lexical_match(combined_a, combined_b)
-            shared_facts = sorted(all_facts[previous] & all_facts[pid])
-            shared_passages = sorted(passages[previous] & passages[pid])
+            overlap, union = similarity(action_a, action_b)
+            lexical = bool(union and DEN * overlap >= NUM * union) or lexical_match(combined_a, combined_b)
+            shared_facts = sorted(all_facts[previous] & all_facts[pid]) if "structuredFact" in channels else []
+            shared_passages = sorted(passages[previous] & passages[pid]) if "sharedPassage" in channels else []
             # Evidence alone is a navigation signal, not proof of overlap.
             # Same-passage pairs with lower but nonzero textual similarity
             # are retained at 1/5 action Jaccard.
-            overlap, union = similarity(action_a, action_b)
-            passage_match = bool(shared_passages and union and 5 * overlap >= union)
+            containment = bool(shared_passages and overlap >= 4
+                               and 5 * overlap >= 4 * min(len(action_a), len(action_b)))
+            passage_match = bool(shared_passages and union and (5 * overlap >= union or containment))
             declared = "declaredConflict" in channels
             if not (lexical or shared_facts or passage_match or declared):
                 continue
             scope = scope_comparison(other, prop)
             differences = [k for k, v in scope.items() if v == "DIFFERENT_RECORDED_VALUE"]
+            signals = action_signals(other, prop, action_a, action_b)
+            duplicate_review = (signals["exactActionText"] or signals["nearActionText"]) and not (
+                signals["differentNegationTokens"] or signals["differentNumberTokens"])
+            priority = min((priorities[previous], priorities[pid]), key=ORDER.index)
             conflicts = []
             for fact in sorted(leaves[previous].keys() & leaves[pid].keys()):
                 for i, a, va in leaves[previous][fact]:
@@ -285,11 +363,10 @@ def discover(props, members, emit):
                                               "leftValidation": va, "rightValidation": vb})
             kinds = {prop.get("kind"), other.get("kind")}
             opposite_kind = kinds == {"obligation", "prohibition"} and lexical
-            if declared or conflicts or opposite_kind:
+            if declared or conflicts or opposite_kind or signals["negationContrast"]:
                 category = "POTENTIAL_CONTRADICTION"
             elif (lexical and prop.get("kind") == other.get("kind")
-                  and normalized(prop.get("action")) == normalized(other.get("action"))
-                  and normalized(prop.get("action")) and not differences
+                  and duplicate_review and not differences
                   and scope["actor"] == scope["jurisdiction"] == "SAME_RECORDED_VALUE"):
                 category = "POTENTIAL_DUPLICATE"
             else:
@@ -309,6 +386,10 @@ def discover(props, members, emit):
                 "sharedPassages": shared_passages,
                 "sharedRoleFacts": shared_facts,
                 "scopeComparison": scope,
+                "textSignals": signals,
+                "sharedPassageContainment": containment,
+                "duplicateReviewCandidate": duplicate_review and category != "POTENTIAL_CONTRADICTION",
+                "reviewPriority": priority,
                 "recordedRelationshipEdges": sorted(relations[pair]) if pair in relations else [],
                 "oppositeObligationProhibition": opposite_kind,
                 "incompatibleDirectConsequences": conflicts,
@@ -316,6 +397,11 @@ def discover(props, members, emit):
             }
             emit(group)
             candidate_counts[category] += 1
+            priority_counts[priority][category] += 1
+            signal_counts.update(k for k, v in signals.items() if isinstance(v, bool) and v)
+            if containment:
+                signal_counts["sharedPassageContainment"] += 1
+            duplicate_review_count += int(group["duplicateReviewCandidate"])
             touched.update(pair)
     n = len(ids)
     possible = n * (n - 1) // 2
@@ -342,6 +428,10 @@ def discover(props, members, emit):
             "records", "lexicalIndexed", "structuredIndexed", "passageIndexed", "withCandidate")}
                         for k, counts in sorted(by_lifecycle.items())},
         "skippedBuckets": 0,
+        "lengthFilteredPostingHits": length_filtered_hits,
+        "textSignalCounts": dict(sorted(signal_counts.items())),
+        "duplicateReviewCandidates": duplicate_review_count,
+        "groupsByPriority": {k: dict(sorted(v.items())) for k, v in sorted(priority_counts.items())},
         "semanticRecall": "NOT_MEASURED",
         "legalVerification": "NOT_PERFORMED",
     }
@@ -376,10 +466,12 @@ def load(root):
         if file.is_symlink() or file.name != pid + ".json" or pid in props:
             raise ValueError(f"invalid or duplicate proposition path: {path}")
         props[pid] = prop
+        priority, rationale, derived = priority_of(prop)
         members[pid] = {"id": pid, "digest": review.proposition_digest(prop),
                         "fileSha256": hashlib.sha256(raw).hexdigest(),
                         "path": path, "title": prop.get("title"),
-                        "kind": prop.get("kind"), "priority": prop.get("priority", "UNKNOWN"),
+                        "kind": prop.get("kind"), "priority": priority,
+                        "priorityBinding": {"level": priority, "rationale": rationale, "derived": derived},
                         "evidence": evidence(prop)}
     require_clean(root, commit)
     return commit, props, members
@@ -404,10 +496,11 @@ def main():
         for member in manifest:
             file.write(canonical(member) + "\n")
     report = {"algorithmVersion": VERSION, "baseCommit": commit,
-              "manifestSha256": hashlib.sha256((output / "corpus-manifest.jsonl").read_bytes()).hexdigest(),
-              "groupsSha256": hashlib.sha256((output / "candidate-groups.jsonl").read_bytes()).hexdigest(),
+              "manifestSha256": file_sha256(output / "corpus-manifest.jsonl"),
+              "groupsSha256": file_sha256(output / "candidate-groups.jsonl"),
               "lexicalThreshold": {"numerator": NUM, "denominator": DEN},
               "sharedPassageActionThreshold": {"numerator": 1, "denominator": 5},
+              "sharedPassageContainmentThreshold": {"numerator": 4, "denominator": 5, "minSharedTokens": 4},
               "summary": summary}
     (output / "coverage.json").write_text(canonical(report) + "\n", encoding="utf-8")
     print(canonical(report))

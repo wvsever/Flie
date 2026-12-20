@@ -35,6 +35,68 @@ Error: Installation process exited with code: 100
 """
 
 
+class OwnerFactoryDispatch(unittest.TestCase):
+    def event(self, body="/factory recovery"):
+        return {
+            "action": "created",
+            "repository": {"full_name": "wvsever/Flie", "default_branch": "main", "owner": {"id": 123}},
+            "issue": {"number": 904, "state": "open"},
+            "comment": {"body": body, "author_association": "OWNER", "user": {"id": 123, "type": "User"}},
+            "sender": {"id": 123, "type": "User"},
+        }
+
+    def test_factory_manual_recovery_jobs_require_literal_main_ref(self):
+        workflow = (HERE.parent / "workflows" / "legal-factory-requests.yml").read_text()
+        # Check the job-level predicate rather than comments or later step guards.
+        jobs = dict(re.findall(r"(?ms)^  ([a-z-]+):\n(.*?)(?=^  [a-z-]+:\n|\Z)", workflow))
+        for name in ("execute", "recover-read-only", "report", "publish",
+                     "recover-publication-prs", "start-publication-ci"):
+            with self.subTest(job=name):
+                predicate = re.search(r"(?m)^    if: (.*(?:\n      [^\n]*)*)", jobs[name])
+                self.assertIsNotNone(predicate)
+                self.assertIn("github.ref == 'refs/heads/main'", predicate.group(1))
+        for name in ("route", "read-only"):
+            with self.subTest(job=name):
+                predicate = re.search(r"(?m)^    if: (.*(?:\n      [^\n]*)*)", jobs[name])
+                self.assertIsNotNone(predicate)
+                self.assertIn("github.event_name == 'push'", predicate.group(1))
+
+    def test_only_fixed_modes_and_endpoint(self):
+        dispatch = load("owner_dispatch", "factory-owner-dispatch.py")
+        for mode in ("recovery", "serialized", "publication"):
+            calls = []
+            dispatch.dispatch(self.event("/factory " + mode), "wvsever/Flie", "1",
+                              run=lambda args, **kwargs: calls.append((args, kwargs)))
+            self.assertEqual(len(calls), 1)
+            args, kwargs = calls[0]
+            self.assertEqual(args, ["gh", "api", "--method", "POST",
+                                    "repos/wvsever/Flie/actions/workflows/legal-factory-requests.yml/dispatches",
+                                    "--input", "-"])
+            self.assertEqual(json.loads(kwargs["input"]), {"ref": "main", "inputs": {"mode": mode}})
+            self.assertTrue(kwargs["check"])
+
+    def test_rejects_nonowner_wrong_issue_edited_comment_and_injection(self):
+        dispatch = load("owner_dispatch", "factory-owner-dispatch.py")
+        for body in ("/factory recovery; echo injected", "/factory recovery\\n", "/factory other", "/Factory recovery"):
+            self.assertIsNone(dispatch.dispatch_mode(self.event(body), "wvsever/Flie", "1"))
+        for section, key, value in (
+            ("sender", "id", 321), ("comment", "user", {"id": 321, "type": "User"}),
+            ("comment", "author_association", "COLLABORATOR"),
+            ("comment", "user", {"id": 123, "type": "Bot"}),
+            ("issue", "number", 905), ("issue", "state", "closed"), ("issue", "pull_request", {}),
+            ("repository", "default_branch", "other"),
+        ):
+            event = self.event()
+            event[section][key] = value
+            self.assertIsNone(dispatch.dispatch_mode(event, "wvsever/Flie", "1"))
+        event = self.event()
+        event["action"] = "edited"
+        self.assertIsNone(dispatch.dispatch_mode(event, "wvsever/Flie", "1"))
+        self.assertIsNone(dispatch.dispatch_mode(self.event(), "other/Flie", "1"))
+        self.assertIsNone(dispatch.dispatch_mode(self.event(), "wvsever/Flie", "2"))
+        self.assertIsNone(dispatch.dispatch_mode({}, "wvsever/Flie", "1"))
+
+
 class Transient(unittest.TestCase):
     def test_infrastructure_failures(self):
         for output in (RUN_49164526632,

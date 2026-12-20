@@ -1,0 +1,49 @@
+name: Legal intelligence acceptance
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/legal-intelligence-acceptance.py'
+      - 'scripts/test-legal-retrieval.py'
+      - 'scripts/legalfactory/**'
+      - 'scripts/test-legal-acceptance-diagnostics.py'
+      - 'docs/legal-knowledge/production-acceptance.md'
+      - '.github/workflows/legal-intelligence-acceptance.yml'
+  workflow_dispatch:
+    inputs:
+      require_production_ready:
+        description: Fail unless independent legal production acceptance is established
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Ensure PDF text extractor is available
+        run: bash .github/scripts/apt-install.sh pdftotext poppler-utils
+      - name: Evaluate acceptance and live corpus admission
+        env:
+          REQUIRE_PRODUCTION_READY: ${{ inputs.require_production_ready }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$REQUIRE_PRODUCTION_READY" == true ]]; then
+            args+=(--require-production-ready)
+          fi
+          python3 scripts/legal-intelligence-acceptance.py --live-corpus --output "$RUNNER_TEMP/legal-intelligence-acceptance.json" "${args[@]}"
+      - name: Publish machine-readable verdict
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: legal-intelligence-acceptance
+          path: ${{ runner.temp }}/legal-intelligence-acceptance.json
+          if-no-files-found: error
+          retention-days: 7

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Flie independent temporal attestation 1.0.0",
-  "description": "Diagnostic append-only sidecar. No assessment reuse until fenced temporal publication is implemented.",
+  "description": "Append-only temporal review sidecar. New fenced submissions require exact source and policy content bindings; legacy records remain diagnostic.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -241,6 +241,17 @@
       },
       "minItems": 0,
       "uniqueItems": true
+    },
+    "sourceDigests": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "policySha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
     }
   }
 }

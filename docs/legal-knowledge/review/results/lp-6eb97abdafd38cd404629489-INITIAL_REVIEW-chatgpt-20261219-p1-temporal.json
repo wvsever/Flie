@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6eb97abdafd38cd404629489",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261219-p1-temporal"
+  },
+  "baseCommit": "f889d276da52d4805c5c80cb0f18ccfe965c4cf9",
+  "startedAt": "2026-12-19T17:00:00Z",
+  "completedAt": "2026-12-19T17:57:33Z",
+  "assigned": [
+    "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+    "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+    "lk-830a6449-8678-4c52-84fc-25b64953de63"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+      "inputSha256": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "MD article 67 explicitly uses Q and S; the proposition does not establish their controlling definitions or their precise applicability. Article 29 of the Labour Act identifies overtime for the wage exclusion but does not define Q/S.",
+          "evidenceIds": ["e2", "e4"],
+          "resolution": "OPEN",
+          "missingSource": "RD 25 November 1991, applicable definition and cross-reference for Q/S"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The full archived article includes both the overtime-hour exclusion and multiplication by Q/6 after the quoted e3 fragment; the cited evidence does not fully bind the formula.",
+          "evidenceIds": ["e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-873a4c4b5be6bfdd6850d57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1137812c133c4985a47ec933",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic publication and amendment chain through 2026-12-19 for article 67, Q/S and article 29; exact applicability and post-archive changes not established."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind independent review of archived cited text. Original assessment conclusions were visible before review. No semantic PASS, closure or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+      "inputSha256": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 70 paragraph 2 point 7 counts compensated frost days specifically for RD article 114 paragraph 2 second subparagraph. Paragraph 1 uses a different set and paragraph 3 distinguishes division by 104 from division by 312; no general benefit duration or employer-side eligibility rule follows.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The archive marks the article 70 replacement effective 1 March 2026. A complete actor-specific applicability interval requires checking the RD article 114 conditions and the transition regime, including the limited annulment of article 212 paragraph 1 second subparagraph points 4 to 6 by judgment 96/2026. The judgment does not itself annul article 70.",
+          "evidenceIds": ["e5"],
+          "resolution": "OPEN",
+          "missingSource": "Programme Act 18 July 2025, arts 169, 203, 207 and 212; Constitutional Court judgment 96/2026; exact current RD 114 and qualifying compensation instrument"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dae12658753ef3822b16ec9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dab4a68efc9e4d5fc654a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79fbb6cae8f41be62f15a669",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Exact current RD 114 and fund compensation legal instrument; authenticated amendment and transitional chain and court judgment passage-level binding remain unverified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind independent review of archived cited text. Original assessment conclusions were visible before review. No semantic PASS, closure or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-830a6449-8678-4c52-84fc-25b64953de63",
+      "inputSha256": "ebe9fe4b1837cd546c2b69ad46b03a7432cbda70d7146834bde3576f858ae472",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The otherwise clause overstates the rule. Article 95 contains distinct application-date, complete-dossier-date and late incomplete-dossier-date branches. The numbered conditions have no explicit connective; the precise legal interpretation is not established by this text alone.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 92 paragraph 4 recognizes permanent impossibility and treats the dossier as complete for article 95; paragraph 5 allows a one-month extension. Article 93 paragraph 2 imposes a minimum end date and paragraph 3 allows an additional two months and conditional late refiling. These are payment institution/director processes, not employer deadlines.",
+          "evidenceIds": ["e2", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ac04d47e12198612b14d4dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ef66dabc9e8818e18945b72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authenticated current article 92 paragraph 2, article 95 amendment history, binding interpretation of numbered cases and transitional applicability."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind independent review of archived cited text. Original assessment conclusions were visible before review. No semantic PASS, closure or verified temporal continuity claimed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at f889d276da52d4805c5c80cb0f18ccfe965c4cf9",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at f889d276da52d4805c5c80cb0f18ccfe965c4cf9",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.7
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    }
+  ],
+  "notes": "Targeted supporting semantic review for temporal restoration. No prior findings are superseded. No claim is made that the archived extract establishes continuity to the requested date. Independent but non-blind."
+}

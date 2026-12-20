@@ -127,5 +127,119 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(scan()[1]["possiblePairs"], 0)
 
 
+    def test_near_duplicate_with_same_scope(self):
+        a = prop("a", "Register employee attendance before starting construction work daily")
+        b = prop("b", "Register employee attendance before starting construction work")
+        groups, summary = scan(a, b)
+        self.assertEqual(groups[0]["classification"], "POTENTIAL_DUPLICATE")
+        self.assertTrue(groups[0]["textSignals"]["nearActionText"])
+        self.assertEqual(summary["duplicateReviewCandidates"], 1)
+
+    def test_scope_difference_retains_duplicate_review_signal(self):
+        a = prop("a", "Register employee attendance before starting construction work daily")
+        b = prop("b", "Register employee attendance before starting construction work", actor="Contractor")
+        groups, _ = scan(a, b)
+        self.assertEqual(groups[0]["classification"], "POTENTIAL_OVERLAP")
+        self.assertTrue(groups[0]["duplicateReviewCandidate"])
+
+    def test_same_kind_negation_contrast(self):
+        a = prop("a", "Register employee attendance before work")
+        b = prop("b", "Do not register employee attendance before work")
+        # Use the same non-negation tokens to isolate the conservative signal.
+        b["action"]["text"] = "Not register employee attendance before work"
+        groups, _ = scan(a, b)
+        self.assertEqual(groups[0]["classification"], "POTENTIAL_CONTRADICTION")
+        self.assertTrue(groups[0]["textSignals"]["negationContrast"])
+        self.assertFalse(groups[0]["duplicateReviewCandidate"])
+
+    def test_numeric_variation_not_automatic_contradiction_or_duplicate(self):
+        a = prop("a", "Retain employee attendance records for 10 years")
+        b = prop("b", "Retain employee attendance records for 20 years")
+        groups, _ = scan(a, b)
+        self.assertEqual(groups[0]["classification"], "POTENTIAL_OVERLAP")
+        self.assertTrue(groups[0]["textSignals"]["numberTokenContrast"])
+        self.assertFalse(groups[0]["duplicateReviewCandidate"])
+
+    def test_containment_same_passage_can_recover_low_jaccard_pair(self):
+        a = prop("a", "Register employee attendance records", source="s")
+        b = prop("b", "Register employee attendance records alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau", source="s")
+        groups, _ = scan(a, b)
+        self.assertEqual(len(groups), 1)
+        self.assertTrue(groups[0]["sharedPassageContainment"])
+        self.assertFalse(sd.lexical_match(sd.lexical_features(a)[0], sd.lexical_features(b)[0]))
+
+    def test_length_filter_does_not_remove_declared_conflict(self):
+        a = prop("a", "Pay", relationships=[{"type": "CONFLICTS_WITH", "target": "b"}])
+        b = prop("b", "Pay alpha beta gamma delta epsilon zeta eta theta iota kappa")
+        groups, _ = scan(a, b)
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(groups[0]["classification"], "POTENTIAL_CONTRADICTION")
+
+    def test_length_compatibility_oracle(self):
+        for a in range(25):
+            for b in range(25):
+                left = set(range(a))
+                right = set(range(b))
+                self.assertEqual(sd.length_compatible(a, b), sd.lexical_match(left, right))
+
+    def test_unknown_duration_eq_neq_is_not_incompatible(self):
+        a, b = claim("EQ", 3)["expression"], claim("NEQ", 3)["expression"]
+        for e in (a, b):
+            e["value"].update(kind="DURATION", unit="DAY", dayType="UNKNOWN")
+        self.assertFalse(sd.incompatible(a, b))
+
+    def test_priority_and_signal_metrics(self):
+        a = prop("a", "Register employee attendance", priority={"level": "P1", "rationale": "explicit review ordering"})
+        b = prop("b", "Register employee attendance", priority={"level": "P3", "rationale": "explicit review ordering"})
+        groups, summary = scan(a, b)
+        self.assertEqual(groups[0]["reviewPriority"], "P1")
+        self.assertEqual(summary["groupsByPriority"]["P1"]["POTENTIAL_DUPLICATE"], 1)
+        self.assertEqual(summary["textSignalCounts"]["exactActionText"], 1)
+
+    def test_distinct_structured_claims_not_duplicate(self):
+        a = prop("a", "Register employee attendance", semanticClaims=[claim("GTE", 10, "TRIGGER")])
+        b = prop("b", "Register employee attendance", semanticClaims=[claim("GTE", 20, "TRIGGER")])
+        groups, _ = scan(a, b)
+        self.assertEqual(groups[0]["classification"], "POTENTIAL_OVERLAP")
+        self.assertEqual(groups[0]["scopeComparison"]["semanticClaims"], "DIFFERENT_RECORDED_VALUE")
+
+
+    def test_priority_uses_actual_schema_and_register_fallback(self):
+        a = prop("a", "Register employee attendance",
+                 regulatoryIds=["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"])
+        b = prop("b", "Register employee attendance",
+                 priority={"level": "P2", "rationale": "explicit"})
+        groups, summary = scan(a, b)
+        self.assertEqual(groups[0]["reviewPriority"], "P0")
+        self.assertEqual(summary["groupsByPriority"]["P0"]["POTENTIAL_DUPLICATE"], 1)
+        self.assertEqual(sd.review_priority(b, prop("c", "Unrelated")), "P2")
+        self.assertEqual(sd.review_priority(prop("d", "Unknown"), prop("e", "Unknown")), "UNKNOWN")
+
+    def test_near_copy_with_added_number_is_not_duplicate(self):
+        a = prop("a", "Register employee attendance before starting construction work daily")
+        b = prop("b", "Register employee attendance before starting construction work daily 10")
+        groups, _ = scan(a, b)
+        self.assertTrue(groups[0]["textSignals"]["nearActionText"])
+        self.assertTrue(groups[0]["textSignals"]["differentNumberTokens"])
+        self.assertEqual(groups[0]["classification"], "POTENTIAL_OVERLAP")
+        self.assertFalse(groups[0]["duplicateReviewCandidate"])
+
+    def test_near_copy_with_changed_negation_is_not_duplicate(self):
+        a = prop("a", "Register employee attendance before starting construction work daily")
+        b = prop("b", "Never register employee attendance before starting construction work")
+        groups, _ = scan(a, b)
+        self.assertTrue(groups[0]["textSignals"]["differentNegationTokens"])
+        self.assertFalse(groups[0]["duplicateReviewCandidate"])
+        self.assertNotEqual(groups[0]["classification"], "POTENTIAL_DUPLICATE")
+
+    def test_lexical_screen_retains_cross_channel_evidence(self):
+        a = prop("a", "Register employee attendance before work", source="s")
+        b = prop("b", "Register employee attendance before work", source="s",
+                 semanticClaims=[claim("GTE", 10)])
+        groups, _ = scan(a, b)
+        self.assertEqual(groups[0]["sharedPassages"], [("s", "p1")])
+        self.assertEqual(groups[0]["sharedRoleFacts"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
