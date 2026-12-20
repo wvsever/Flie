@@ -9,7 +9,10 @@ approved here.
 
 Standard library only. Reads GITHUB_TOKEN, GITHUB_REPOSITORY and GITHUB_API_URL; --dry-run only prints.
 """
+import base64
 import datetime
+import hashlib
+import re
 import json
 import os
 import sys
@@ -78,6 +81,26 @@ def exact_head_runs(repo, sha):
     return runs
 
 
+def known_legacy_no_dispatch(repo, sha):
+    """Recognize the exact old repository event block, not arbitrary YAML.
+
+    A historical publication head can predate workflow_dispatch. Do not edit
+    that immutable head or declare its CI successful. Unknown workflow syntax
+    still uses normal dispatch/error handling.
+    """
+    row = api("GET", f"/repos/{repo}/contents/.github/workflows/{WORKFLOW}?ref={sha}")
+    if row.get("type") != "file" or row.get("encoding") != "base64":
+        raise ValueError("unverified exact-head CI workflow")
+    raw = base64.b64decode("".join(row["content"].split()), validate=True)
+    blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+    if row.get("size") != len(raw) or row.get("sha") != blob:
+        raise ValueError("incomplete exact-head CI workflow")
+    content = raw.decode("utf-8")
+    return ("workflow_dispatch" not in content
+            and len(re.findall(r"(?m)^on:", content)) == 1
+            and bool(re.search(r"(?m)^on:\n  pull_request:\n  push:\n    branches: \[main\]\n\npermissions:", content)))
+
+
 def candidates(pulls, repository):
     """(branch, head sha) of open publication pull requests from this repository."""
     return [(p["head"]["ref"], p["head"]["sha"]) for p in pulls
@@ -104,7 +127,7 @@ def main(argv):
             break
         page += 1
     enabled = os.environ.get("QUEUE_ENABLED", "").lower() == "true"
-    started = failed = 0
+    started = failed = deferred = 0
     attempted = set()
     for pull in pulls:
         if queue_owns_ci(pull, enabled):
@@ -125,6 +148,11 @@ def main(argv):
                     continue
                 if not needs_ci(exact_head_runs(repo, sha)):
                     continue
+                if known_legacy_no_dispatch(repo, sha):
+                    deferred += 1
+                    print(f"{branch}: CI_BLOCKED_LEGACY_WORKFLOW_NO_DISPATCH at {sha}; "
+                          "required CI remains pending; independent review and normal queue synchronization required")
+                    continue
                 print(f"{'would start' if dry else 'starting'} CI on {branch} at {sha[:12]}")
                 if not dry:
                     # Dispatch is not idempotent and GitHub accepts a branch
@@ -138,9 +166,11 @@ def main(argv):
                       "recover on a later sweep", file=sys.stderr)
                 if global_api_blocker(error):
                     print("Stopping dispatch sweep: repository API access or rate limit", file=sys.stderr)
-                    print(f"CI started on {started} publication branch(es); {failed} failure(s)")
+                    print(f"CI started on {started} publication branch(es); {failed} failure(s); "
+                      f"{deferred} legacy workflow blocker(s)")
                     return 1
-    print(f"CI started on {started} publication branch(es); {failed} failure(s)")
+    print(f"CI started on {started} publication branch(es); {failed} failure(s); "
+                      f"{deferred} legacy workflow blocker(s)")
     return int(bool(failed))
 
 
