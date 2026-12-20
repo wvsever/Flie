@@ -544,6 +544,70 @@ class ReadFailureIsolationTest(Fixture):
 
 
 class PublicationCheckpointTest(unittest.TestCase):
+    def test_merged_tree_reconciliation_distinguishes_exact_paths_divergence_and_unknown(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        store = mock.Mock()
+        main, merge, other = "a" * 40, "b" * 40, "c" * 40
+        path = "docs/legal-knowledge/review/results/example.json"
+        ids = [f"fr-{uuid.uuid4()}" for _ in range(5)]
+        publications = [{"publicationRequestId": rid, "state": "MERGED_PR_RECORDED",
+                         "mergedPullRequests": [i]} for i, rid in enumerate(ids)]
+        pulls = [{"number": i, "merge_commit_sha": commit}
+                 for i, commit in enumerate([merge, merge, merge, other, None])]
+        old, new = "100644 blob " + "d" * 40, "100644 blob " + "e" * 40
+        with mock.patch.object(health, "exact_git_read", return_value=f"{main}\n{merge}\n".encode()), \
+                mock.patch.object(health, "prepared_path_inventory",
+                                  side_effect=[(({path}, {path: old}), None),
+                                               (({path}, {path: new}), None),
+                                               (None, "PREPARED_OBJECT_UNAVAILABLE")]), \
+                mock.patch.object(health, "exact_tree_entries",
+                                  side_effect=[{path: old}, {path: old}, {path: old}]):
+            result = health.merged_tree_reconciliation(store, publications, pulls, main)
+        self.assertEqual([row["state"] for row in result["rows"]],
+                         ["PREPARED_PATHS_PRESENT_AT_MERGE_AND_MAIN",
+                          "PREPARED_PATHS_DIFFER_AT_MERGE", "PREPARED_OBJECT_UNAVAILABLE",
+                          "MERGE_NOT_IN_PINNED_MAIN", "MERGE_PROVENANCE_UNKNOWN"])
+        self.assertEqual(result["rows"][1]["mergeDifferencePaths"], [path])
+        with mock.patch.object(health, "exact_git_read", return_value=f"{main}\n{merge}\n".encode()), \
+                mock.patch.object(health, "prepared_path_inventory", return_value=(({path}, {path: old}), None)), \
+                mock.patch.object(health, "exact_tree_entries", side_effect=[{path: new}, {path: old}]):
+            result = health.merged_tree_reconciliation(store, publications[:1], pulls, main)
+        self.assertEqual(result["rows"][0]["state"], "PREPARED_PATHS_PRESENT_AT_MERGE_MAIN_DIVERGED")
+        self.assertEqual(result["rows"][0]["mainDifferencePaths"], [path])
+        with mock.patch.object(health, "exact_git_read", return_value=None):
+            result = health.merged_tree_reconciliation(store, publications[:1], pulls, main)
+        self.assertEqual(result["rows"][0]["state"], "MERGE_PROVENANCE_UNKNOWN")
+
+    def test_prepared_path_inventory_rejects_receipt_path_omission(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        rid, sid = f"fr-{uuid.uuid4()}", f"fr-{uuid.uuid4()}"
+        commit, base = "a" * 40, "b" * 40
+        path = "docs/legal-knowledge/review/results/example.json"
+        store = mock.Mock()
+        store.read.return_value = json.dumps({
+            "requestId": rid, "operation": "publish.prepare", "status": "OK",
+            "result": {"branch": remote.PUBLISH_PREFIX + rid, "commit": commit,
+                       "baseCommit": base, "changedFiles": [path]}}).encode()
+        row = {"publicationRequestId": rid, "preparedCommit": commit, "submissionRequestIds": [sid]}
+        metadata = (f"{commit}\n{base}\nPublished by the remote factory executor for request {rid}.\n"
+                    f"Submissions: {sid}\n").encode()
+        with mock.patch.object(health, "exact_git_read",
+                               side_effect=[metadata, (path + "\0unexpected.json\0").encode()]):
+            self.assertEqual(health.prepared_path_inventory(store, row),
+                             (None, "PREPARED_PATH_INVENTORY_MISMATCH"))
+        with mock.patch.object(health, "exact_git_read",
+                               side_effect=[metadata, (path + "\0").encode()]), \
+                mock.patch.object(health, "exact_tree_entries", return_value={path: "100644 blob " + "d" * 40}):
+            inventory, issue = health.prepared_path_inventory(store, row)
+        self.assertIsNone(issue)
+        self.assertEqual(inventory[0], {path})
+
     def test_reconciles_checkpoints_without_mutating_the_store(self):
         spec = importlib.util.spec_from_file_location(
             "publication_health", HERE / "legal-factory-publication-health.py")
