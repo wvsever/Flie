@@ -1,0 +1,571 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-36e31f3add2bbc11bce362ce",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-20261220-1725-7e4c"
+  },
+  "baseCommit": "d73553c3ba5363303ed2734d15ce4fdbb106b7ab",
+  "startedAt": "2026-12-20T19:00:01Z",
+  "completedAt": "2026-12-20T19:20:41Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "temporary-work-act-1987",
+      "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "child-labour-royal-decree-1993-03-11",
+      "sourceSha256": "d871906d2a1ba310b6e4d5435ec215d09ec871615a75ddeb1e4473a3f0ea9677"
+    },
+    {
+      "sourceId": "work-transparency-directive-transposition-act-2022-10-07",
+      "sourceSha256": "70eeb4d322b9251f22b4cfbfc5ee4664edd33475ab1392cd57ad1418ada4c588"
+    }
+  ],
+  "assigned": [
+    "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b",
+    "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18",
+    "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+    "lk-5eb18683-842c-4bc0-a9fe-06a311b0a502",
+    "lk-7f42eb38-afa4-4582-9a31-1f08e5d7b8e8",
+    "lk-883752e0-a43d-432d-a5b7-f221dab1f76e",
+    "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+    "lk-b740989b-154d-4f4b-aef6-7ffb31326279",
+    "lk-ecb35ede-df15-407e-b77d-40b916fa75a4"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at d73553c3ba5363303ed2734d15ce4fdbb106b7ab",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at d73553c3ba5363303ed2734d15ce4fdbb106b7ab",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.5
+    }
+  ],
+  "notes": "Independent LR7-C semantic reassessment, not blind independent acceptance. Prior exposure for three members. Prepared evidence used; supplementary archived passages and original implementing decree examined. Current amendment chains, unresolved material context and corpus-wide uniqueness remain explicitly unverified; no clean PASS or restored legal validity claimed.",
+  "items": [
+    {
+      "propositionId": "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b",
+      "inputSha256": "544fa5eca3cd3d07784bec5b08ebfad3bc7631c9def708c5cd9762fd05f7c980",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived prohibition is supported, but its controlling age threshold is unverified.",
+          "proposedCorrection": "Bind article 6 and the applicable implementing age provision before operational use.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Act of 24 February 1978 article 6 and implementing age rules; full later amendment/commencement chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-436105e921b38c5a30d79880",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 10bis expressly prohibits employment under a paid-sportsperson contract for persons below the age prescribed in or under article 6 of the Act of 24 February 1978. The conditional proposition accurately reproduces the archived cross-reference; the actual minimum age and implementing instrument are not established. The archive is not a verified December 2026 consolidation.",
+      "unreadSources": [
+        "Act of 24 February 1978 article 6 and implementing age rules; full later amendment/commencement chain."
+      ]
+    },
+    {
+      "propositionId": "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18",
+      "inputSha256": "ca1ec4bfc358d0fb938268cb315a47668e0d499c1bb618a425b28d92443165d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 8 §2 explicitly includes qualified electronic seals; the proposition omits this valid means of signing.",
+          "proposedCorrection": "Include qualified electronic seals and distinguish the alternative signature route.",
+          "evidenceIds": [
+            "e2",
+            "e11"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The five-year retention statement does not capture worker access and subsequent handling/production duties in §4; free storage is specifically free to the worker.",
+          "proposedCorrection": "Separate the distinct archive duties and bind their actor, conditions and deadlines to §4.",
+          "evidenceIds": [
+            "e8"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Writing, electronic equivalence, fallback employment consequences and archive duties are distinct legal norms.",
+          "proposedCorrection": "Split into linked atomic propositions, preserving the cumulative exception and exact version.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4",
+            "e8"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e04a92885deedab6ceea2b3f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-004a668fe9eaa50f9aba4cb3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Art. 8 §§1–4 supports the written-contract deadline, irrebuttable employment presumption, fallback rules and five-year retention. Article 26 of the 18 May 2026 Act removes the first paragraph of §2 and item 1° of §3; Justel notes 11 June 2026. Three conditions remain cumulative. Qualified electronic seals are expressly permissible as well as qualified signatures. Distinguish storage free to the worker, access at all times, registered inquiry three months before expiry, optional SIGeDIS transfer, immediate production to officials and qualified archiving. Prior-review references are embedded; no blindness asserted.",
+      "unreadSources": [
+        "Current amendment/commencement chain after archived consolidation; eIDAS definitions, Belgian qualified archiving rules and exact implementing provisions not fully read; pre-11 June 2026 version not verified."
+      ]
+    },
+    {
+      "propositionId": "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+      "inputSha256": "207a783dd8a3e4c9f85f4d90de1ec5570aaf0dea3fabc929c3c65934c0d13b6f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Direct text and amendment support the list, but current temporal and trial-period context remains unverified.",
+          "proposedCorrection": "Verify current text and bind the trial-period context without inventing an entitlement.",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Current consolidated amendment history after 1 June 2026; trial-period applicability under article 5 and relevant sector agreements."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-136acb4e7fc0f1e45e27952e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-bf6c430627d3fa7a070ac6dc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 9 supports all listed particulars, including the conditional duration and replacement reason and the trial period's duration and rules. The 2022 amending Act article 12 confirms the additional sentence; the consolidated note gives 10 November 2022. The proposition is bounded to contract contents, not a standalone entitlement to impose a trial period. The current temporal chain and related trial rules are not verified; prior review exposure is disclosed.",
+      "unreadSources": [
+        "Current consolidated amendment history after 1 June 2026; trial-period applicability under article 5 and relevant sector agreements."
+      ]
+    },
+    {
+      "propositionId": "lk-5eb18683-842c-4bc0-a9fe-06a311b0a502",
+      "inputSha256": "1d06fc01a67b88b4da224075ad0a0cee8a3f43444781dc20907334565c5deddf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The formulation 'child or a parent receives' omits guardians and amounts the child is entitled to receive; article 7.12 distinguishes categories.",
+          "proposedCorrection": "Retain the complete statutory recipient and entitlement alternatives and article 7.13.1 context.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 7.13 §3 expressly preserves the 30 April 1958 Act on minor savings transactions, not just royal withdrawal rules.",
+          "proposedCorrection": "Bind the saved statutory provision and the parent/guardian withdrawal conditions.",
+          "evidenceIds": [
+            "e6"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b7b4e6eb61a3da721b2ce49",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-3263da25f47b8d74d8508dc5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-9f7469cc6cb38d950e3de93f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The fourth working day deadline, individual savings account at a financial institution, capitalized interest and nullity are supported. Article 7.12 includes money or money-valued benefits payable to the child, and specified receipt by father, mother or guardian including prohibited work. Article 7.13 §3 preserves the Act of 30 April 1958 and permits royal rules for withdrawals by parents or guardian only in the child's interest. Do not equate prohibited work with a derogation or assume a valid applicant exists for it.",
+      "unreadSources": [
+        "Act of 30 April 1958, wage-protection Act, article 7.14 and implementing withdrawal rules; later amendment chain."
+      ]
+    },
+    {
+      "propositionId": "lk-7f42eb38-afa4-4582-9a31-1f08e5d7b8e8",
+      "inputSha256": "400d2a3235cd257df4bc26d5203272c8c9d32b3ee4f3ab5b326d2c86eab452ab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The power includes imposing conditions as necessary, explicitly in article 4; the action omits this qualification.",
+          "proposedCorrection": "Include the discretionary conditions and separate the procedural norm.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 4 authorizes extension/disapplication of article 3 provisions on joint committee proposal and National Labour Council advice, if necessary subject to conditions set by the King. Quorum and unanimity when the Council substitutes are supported. Article 3 identifies relevant worker categories and working-time provisions. No specific implementing decree, current chain or operational construction exemption certified.",
+      "unreadSources": [
+        "Relevant implementing royal decrees and current amendment history, including sector-specific working-time scope."
+      ]
+    },
+    {
+      "propositionId": "lk-883752e0-a43d-432d-a5b7-f221dab1f76e",
+      "inputSha256": "d8ff0ffd5d868e7552ae1f3634bc1ccc46fc25b611b5ba83a9dfd896ac3b2297",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The categorical conclusion that no derogation is possible beyond the listed art. 7.2 activities ignores §2's power to extend/restrict the list. Current implementing scope is not verified.",
+          "proposedCorrection": "Bound the statement to the examined text and verify exercise of delegated power.",
+          "evidenceIds": [
+            "e8"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Presentation is permitted by the applicant or a designated person under art. 7.10. The RD of 11 March 1993 art. 6 adds distinct filing deadline and supporting-document conditions.",
+          "proposedCorrection": "Distinguish applicant, designated presenter and official; cross-reference the separate implementing application conditions.",
+          "evidenceIds": [
+            "e3",
+            "e6",
+            "e9"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b4a079e62415b622caf782f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-0ec5088b892517cd43f0ded6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-0f07f6c1861030e82e10e41e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-9f7469cc6cb38d950e3de93f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-3b0e14f2a77104df2593620e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-83f6a430b33e49b7513b26d9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-5fe4bb79acde3f694333660d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Articles 7.6–7.10 support prior written grant, written request, one-month response and presentation on request. The applicant or a designated person may present the grant; the response deadline binds the competent official. Article 7.2 §2 allows a deliberated royal decree to restrict or expand categories; the archive of the RD of 11 March 1993 arts. 5–7 also gives a separate application lead time of one month before first activity, form, parent/guardian authorization, school-head advice when necessary and notification procedures. Current form, authority and amendments require verification. Prior exposure detected; no blindness asserted.",
+      "unreadSources": [
+        "Current child-labour implementing decree amendments, any exercise of article 7.2 §2 delegation, competent authority and procedural changes since archived versions."
+      ]
+    },
+    {
+      "propositionId": "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+      "inputSha256": "3a7a7c328c602ea2d9b247b5e3b19161752ecffc6e0bf6bf93a41a2c86938c45",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The fixed fee proposition omits article 30's statutory remission/reduction possibility and relationship to other sanctions; three-month appeal is distinct.",
+          "proposedCorrection": "Record the statutory qualification and link separate review/appeal deadlines; verify implementing conditions.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-847566d99cea4f6023123711",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-c50b6145b1048f05bb01948d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-ce48f8bf9c2ce0e0b4b8a437",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-35f772e8f248f90b23f82edb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-2b237185ca00571803517f4a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Art. 30 supports the fixed fee and amount/conditions prescribed by royal decree. It is without prejudice to the other listed fees, increases and interest. The provision additionally empowers remission/reduction and requires appeal within three months of notification on pain of forfeiture. The archived future-law text changes the article 28 reference with commencement noted 1 January 2027; do not apply that reference to December 2026. The actual implementing fee, remission criteria and enacted 30 May 2026 amendment were not independently located in full.",
+      "unreadSources": [
+        "Implementing decree specifying amount, conditions and remission; authentic 30 May 2026 amendment art. 118 and complete later amendment chain."
+      ]
+    },
+    {
+      "propositionId": "lk-b740989b-154d-4f4b-aef6-7ffb31326279",
+      "inputSha256": "4e403bcd29749c0ae27323fd3fb2d5745c7f75a4714c1f0015cd0722b760b333",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived prohibition is supported, but the current scope of referenced activities and temporal applicability are not fully verified.",
+          "proposedCorrection": "Verify article 7.2 delegated instruments and latest authentic text before operational application.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Current article 7.2 delegated scope and complete article 7.11 amendment history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-abb8772fdeca0eb1eabd55b5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-0f07f6c1861030e82e10e41e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 7.11 directly supports the prohibition on paid or unpaid intermediaries promoting covered activities for which no individual derogation has been requested. Distinguish absence of request from absence of grant (article 7.9). Article 7.2 §2 permits changes to activity list by royal decree. No actual later delegated expansion or restriction established; current force remains unverified.",
+      "unreadSources": [
+        "Current article 7.2 delegated scope and complete article 7.11 amendment history."
+      ]
+    },
+    {
+      "propositionId": "lk-ecb35ede-df15-407e-b77d-40b916fa75a4",
+      "inputSha256": "d1b16573d3484256411a232eb025d22f76fd6097cf54d9746dc20849737291f3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The consent formulation omits the requirement to give appropriate weight to the child's opinion according to age and maturity, article 7.8 §2.7.",
+          "proposedCorrection": "Include the age/maturity weighting and maintain distinction from parental permission.",
+          "evidenceIds": [
+            "e5"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Specific conditions must be read with statutory implementing limits on duration, rest and frequency in RD 11 March 1993 arts. 2–4.",
+          "proposedCorrection": "Link and independently verify the implementing constraints; do not infer unfettered discretion.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45521bacb179f4b394b39679",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-6b4a079e62415b622caf782f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-2963a3cf06d5e994133f8329",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-1a55b4465805b327a3a6bfe7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        },
+        {
+          "passageId": "p-83f6a430b33e49b7513b26d9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived text or cited context; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 7.8 supports additional special conditions, including all listed topics. Its child-consent clause also requires appropriate weight according to age and maturity. Article 7.8 §2.3 requires indispensable school absence and head teacher advice. RD 11 March 1993 arts. 2–4 impose independent daily, break, rest and frequency limits, with narrow specified derogations; official conditions are additional, not unlimited. Full later instrument chain remains unverified.",
+      "unreadSources": [
+        "Current versions of Labour Act and implementing RD, delegated activity scope and applicable amendments."
+      ]
+    }
+  ]
+}
