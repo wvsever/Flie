@@ -75,39 +75,7 @@ jobs:
             fi
             if members=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main&per_page=100" --jq '.[] | select(.draft == false and .head.repo.full_name == .base.repo.full_name and .user.login == "github-actions[bot]" and .user.id == 41898282 and any(.labels[]; .name == "queue:ready")) | [.head.ref, .head.sha] | @tsv'); then
               matched=false
-              while IFS=
-                exit 0
-              fi
-              # Ignore unrelated or superseded source CI. Main completion still
-              # wakes a nonempty queue; incomplete event data fails open.
-              if [[ -n "$CI_BRANCH" && "$CI_BRANCH" != main && "$CI_HEAD" =~ ^[0-9a-f]{40}$ ]]; then
-                matched=false
-                complete=true
-                while IFS=$'\t' read -r branch sha; do
-                  if [[ -z "$branch" || ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
-                    complete=false
-                  elif [[ "$branch" == "$CI_BRANCH" && "$sha" == "$CI_HEAD" ]]; then
-                    matched=true
-                  fi
-                done <<<"$members"
-                if [[ "$complete" == true && "$matched" == false ]]; then
-                  echo "CI completion is not for a current queued head."
-                  exit 0
-                fi
-              fi
-            fi
-          fi
-          # One durable pending successor is enough even while the worker is active.
-          # Do not suppress solely because a worker is running: it may be about to exit.
-          # On a failed read, dispatch conservatively; the queue's concurrency is still the fence.
-          if runs=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/merge-queue.yml/runs?per_page=100"); then
-            if jq -e 'any(.workflow_runs[]; .status == "queued" or .status == "pending" or .status == "requested" or .status == "waiting")' <<<"$runs" >/dev/null; then
-              echo "Coalesced wake-up into existing queued worker."
-              exit 0
-            fi
-          fi
-          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/merge-queue.yml/dispatches" -f ref=main
-\t' read -r branch sha; do
+              while IFS=$'\t' read -r branch sha; do
                 if [[ "$branch" =~ ^legal/reviewed-import/[0-9a-f]{40}-[0-9a-f]{24}$ && "$sha" =~ ^[0-9a-f]{40}$ ]]; then
                   matched=true
                   break
