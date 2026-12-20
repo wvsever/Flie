@@ -240,6 +240,41 @@ class StrandedPublicationRecoveryTest(unittest.TestCase):
         self.prepare["result"]["replayed"] = True
         self.assertIsNone(self.verify())
 
+    def test_expanded_explicit_bulk_preparation_inventory(self):
+        submissions = [f"fr-{uuid.uuid4()}" for _ in range(12)]
+        self.prepare["result"]["submissionRequestIds"] = submissions
+        self.commit["message"] = f"Published by the remote factory executor for request {self.rid}.\nSubmissions: " + ", ".join(submissions)
+        receipts = [dict(self.submit, requestId=sid) for sid in submissions]
+        with mock.patch.object(self.recovery, "receipt", side_effect=[self.prepare, *receipts]), \
+                mock.patch.object(self.recovery, "api", return_value=self.commit), \
+                mock.patch.object(self.recovery, "read_blob", return_value=self.rid.encode()):
+            self.assertEqual(self.recovery.verified_preparation(self.repo, self.ref, self.rid, self.head), self.base)
+
+    def test_bulk_queue_admission_preserves_withdrawal_and_exact_head(self):
+        branch = self.recovery.PREFIX + self.rid
+        pull = {"number": 123, "state": "open", "draft": False,
+                "user": {"login": "github-actions[bot]"},
+                "head": {"ref": branch, "sha": self.head, "repo": {"full_name": self.repo}},
+                "base": {"ref": "main", "repo": {"full_name": self.repo}},
+                "body": f"Automatic bulk publication request: {self.rid}", "labels": []}
+        for events, expected in (([], True), ([{"event": "unlabeled", "label": {"name": "queue:ready"}}], False)):
+            def api(method, path, body=None):
+                if method == "POST":
+                    return [{"name": "queue:ready"}]
+                if "/events?" in path:
+                    return events
+                return pull
+            with mock.patch.object(self.recovery, "api", side_effect=api) as called, \
+                    mock.patch.object(self.recovery, "tip", side_effect=[self.head, self.base]):
+                self.assertEqual(self.recovery.bulk_queue_admission(
+                    self.repo, pull, branch, self.head, self.rid, self.base, True), expected)
+                self.assertEqual(sum(call.args[0] == "POST" for call in called.call_args_list), int(expected))
+        changed = dict(pull, head=dict(pull["head"], sha="d" * 40))
+        with mock.patch.object(self.recovery, "api", return_value=changed) as called:
+            self.assertFalse(self.recovery.bulk_queue_admission(
+                self.repo, pull, branch, self.head, self.rid, self.base, True))
+            self.assertEqual(called.call_count, 1)
+
     def test_legacy_marker_manifest_recovers_exact_original_preparation(self):
         import hashlib
         del self.prepare["result"]["submissionRequestIds"]
@@ -295,6 +330,94 @@ class StrandedPublicationRecoveryTest(unittest.TestCase):
         code, calls = self.run_recovery(post={"head": {"sha": "d" * 40}})
         self.assertEqual(code, 1)
         self.assertEqual(len(calls), 1)
+
+
+class QualityReportReuseTest(Fixture):
+    def compute(self, ex, body):
+        return remote.op_quality_report_with_reuse(ex, body, body["parameters"])
+
+    def test_exact_snapshot_reuses_output_after_unrelated_response(self):
+        ex = self.runner()
+        ex.quality_report_reuse_enabled = True
+        ex.store.write({"publications/existing": b"verified"}, "authentication fixture")
+        first = self.request("quality.report", {"asOf": "2026-12-19"})
+        second = self.request("quality.report", {"asOf": "2026-12-19", "validateEvidence": True})
+        result = {"baseCommit": ex.head(), "evidenceValidationPerformed": True, "summary": {"propositions": 3}}
+
+        def build(runner, request, given):
+            self.assertEqual(runner.store.read("publications/existing"), b"verified")
+            self.assertIsNone(runner.store.read("publications/absent"))
+            return result, {"quality-projection.json": b"exact report"}
+
+        with mock.patch.object(remote, "op_quality_report", side_effect=build) as compute:
+            original, files = self.compute(ex, first)
+            writer = self.runner().store
+            writer.write({"responses/unrelated.json": b"{}"}, "unrelated response")
+            reused, reused_files = self.compute(ex, second)
+            self.assertEqual(compute.call_count, 1)
+        self.assertEqual(files, reused_files)
+        self.assertNotIn("projectionReuse", original)
+        self.assertEqual(reused["summary"], original["summary"])
+        self.assertEqual(reused["projectionReuse"]["computedForRequestId"], first["requestId"])
+        self.assertEqual(reused["projectionReuse"]["authenticationPathsRechecked"], 2)
+        self.assertFalse(reused["projectionReuse"]["freshValidationExecuted"])
+        self.assertNotEqual(reused["projectionReuse"]["computedAgainstStoreCommit"],
+                            reused["projectionReuse"]["checkedAgainstStoreCommit"])
+
+    def test_new_authentication_marker_invalidates_cached_negative(self):
+        ex = self.runner()
+        ex.quality_report_reuse_enabled = True
+        body = self.request("quality.report", {"asOf": "2026-12-19"})
+
+        def build(runner, request, given):
+            authenticated = runner.store.read("publications/new") is not None
+            return {"baseCommit": ex.head(), "evidenceValidationPerformed": True,
+                    "summary": {"authenticated": int(authenticated)}}, {"quality-projection.json": b"{}"}
+
+        with mock.patch.object(remote, "op_quality_report", side_effect=build) as compute:
+            first, _ = self.compute(ex, body)
+            self.runner().store.write({"publications/new": b"marker"}, "new publication")
+            second, _ = self.compute(ex, body)
+            self.assertEqual(compute.call_count, 2)
+        self.assertEqual(first["summary"]["authenticated"], 0)
+        self.assertEqual(second["summary"]["authenticated"], 1)
+        self.assertNotIn("projectionReuse", second)
+
+    def test_changed_main_date_or_mode_requires_fresh_computation(self):
+        ex = self.runner()
+        ex.quality_report_reuse_enabled = True
+
+        def build(runner, request, given):
+            return {"baseCommit": runner.head(), "evidenceValidationPerformed": True}, {"quality-projection.json": b"{}"}
+
+        with mock.patch.object(remote, "op_quality_report", side_effect=build) as compute:
+            first = self.request("quality.report", {"asOf": "2026-12-19"})
+            self.compute(ex, first)
+            self.compute(ex, self.request("quality.report", {"asOf": "2026-12-20"}))
+            git(ex.root, "commit", "--allow-empty", "-m", "different pinned corpus")
+            self.compute(ex, self.request("quality.report", {"asOf": "2026-12-20"}))
+            self.compute(ex, self.request("quality.report", {"asOf": "2026-12-20", "temporalCandidatesOnly": True}))
+            self.compute(ex, self.request("quality.report", {"asOf": "2026-12-20", "validateEvidence": False}))
+            ex.quality_report_reuse_enabled = False
+            self.compute(ex, self.request("quality.report", {"asOf": "2026-12-20"}))
+            self.assertEqual(compute.call_count, 6)
+
+    def test_cache_size_bound_and_incomplete_validation(self):
+        ex = self.runner()
+        ex.quality_report_reuse_enabled = True
+        body = self.request("quality.report", {"asOf": "2026-12-19"})
+        for result, files, budget in (
+            ({"baseCommit": ex.head(), "evidenceValidationPerformed": True},
+             {"quality-projection.json": b"large"}, 4),
+            ({"baseCommit": ex.head(), "evidenceValidationPerformed": False},
+             {"quality-projection.json": b"{}"}, 100),
+        ):
+            with mock.patch.object(remote, "QUALITY_REPORT_CACHE_BYTES", budget), \
+                    mock.patch.object(remote, "op_quality_report", return_value=(result, files)) as compute:
+                self.compute(ex, body)
+                self.compute(ex, body)
+                self.assertEqual(compute.call_count, 2)
+                self.assertIsNone(ex._quality_report_receipt)
 
 
 class RequestHealthTest(Fixture):
@@ -544,6 +667,137 @@ class ReadFailureIsolationTest(Fixture):
 
 
 class PublicationCheckpointTest(unittest.TestCase):
+    def test_expanded_publication_inventory_and_advisory_batch(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        ids = [f"fr-{uuid.uuid4()}" for _ in range(51)]
+        self.assertEqual(health.inventory_ids(ids[:50]), sorted(ids[:50]))
+        self.assertIsNone(health.inventory_ids(ids))
+        self.assertIsNone(health.inventory_ids([ids[0], ids[0]]))
+        check = remote.id_list(remote.REQUEST_ID, "request IDs", high=remote.MAX_PUBLICATION_SUBMISSIONS)
+        self.assertEqual(check(ids[:50], "submissionRequestIds"), ids[:50])
+        with self.assertRaises(remote.Refusal):
+            check(ids, "submissionRequestIds")
+        now = datetime.datetime(2026, 12, 20, 12, tzinfo=datetime.timezone.utc)
+        rows = [{"state": "NO_PREPARE_REQUEST_OBSERVED", "submissionRequestId": ids[i],
+                 "acceptedAt": remote.stamp(now - datetime.timedelta(seconds=100-i)),
+                 "reviewFileCount": 11,
+                 "reviewPropositionIds": [pid(n) for n in range(i*10, (i+1)*10)]}
+                for i in range(12)]
+        staged = {"sampleComplete": True, "preparationInventoryCompleteForRetainedTips": True,
+                  "rows": rows}
+        plan = health.review_publication_plan(staged, now)
+        self.assertEqual(plan["trigger"], "TARGET_REACHED")
+        self.assertEqual(plan["propositionCount"], 100)
+        self.assertEqual(plan["submissionRequestIds"], ids[:10])
+        self.assertEqual(plan["deferredSubmissions"], ids[10:12])
+        self.assertEqual(health.bulk_publication_settings({}),
+                         {"target": 100, "maximum": 100, "max_age_seconds": 3600})
+        settings = health.bulk_publication_settings({
+            "FLIE_FACTORY_BULK_TARGET_PROPOSITIONS": "120",
+            "FLIE_FACTORY_BULK_MAX_PROPOSITIONS": "150",
+            "FLIE_FACTORY_BULK_MAX_AGE_SECONDS": "900"})
+        larger = health.review_publication_plan(staged, now, **settings)
+        self.assertEqual(larger["propositionCount"], 120)
+        self.assertEqual(larger["submissionRequestIds"], ids[:12])
+        for env in (
+                {"FLIE_FACTORY_BULK_MAX_PROPOSITIONS": "201"},
+                {"FLIE_FACTORY_BULK_MAX_PROPOSITIONS": "99"},
+                {"FLIE_FACTORY_BULK_TARGET_PROPOSITIONS": "101"},
+                {"FLIE_FACTORY_BULK_TARGET_PROPOSITIONS": "-1"},
+                {"FLIE_FACTORY_BULK_MAX_AGE_SECONDS": "0"},
+                {"FLIE_FACTORY_BULK_MAX_AGE_SECONDS": "not-a-number"}):
+            with self.assertRaises(ValueError):
+                health.bulk_publication_settings(env)
+        self.assertTrue(plan["advisoryOnly"])
+        rows[1]["reviewPropositionIds"] = rows[0]["reviewPropositionIds"]
+        rows[2]["state"] = "PREPARE_REQUEST_UNANSWERED"
+        plan = health.review_publication_plan(staged, now)
+        self.assertEqual(plan["propositionCount"], 100)
+        self.assertEqual(plan["overlappingSubmissions"], [ids[1]])
+        self.assertNotIn(ids[2], plan["submissionRequestIds"])
+        staged["rows"] = rows[:1]
+        self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "WAIT")
+        self.assertEqual(health.review_publication_plan(
+            staged, now + datetime.timedelta(seconds=900))["trigger"], "WAIT")
+        self.assertEqual(health.review_publication_plan(
+            staged, now + datetime.timedelta(seconds=3600))["trigger"], "AGE_LIMIT")
+        staged["sampleComplete"] = False
+        plan = health.review_publication_plan(staged, now)
+        self.assertEqual(plan["trigger"], "INVENTORY_INCOMPLETE")
+        self.assertEqual(plan["submissionRequestIds"], [])
+        staged["sampleComplete"] = True
+        staged["rows"] = rows[:4]
+        for row in staged["rows"]:
+            row["state"] = "PREPARE_NON_OK_RECORDED"
+            row["preparations"] = [{"requestId": ids[50], "sessionId": health.BULK_SESSION,
+                                    "submissionCount": 4, "status": "FAILED",
+                                    "errors": ["PUBLICATION_CHECKS_FAILED"]}]
+        split = health.review_publication_plan(staged, now)
+        self.assertEqual(split["trigger"], "SPLIT_RETRY")
+        self.assertEqual(len(split["submissionRequestIds"]), 2)
+        for row in staged["rows"]:
+            row["preparations"][0]["submissionCount"] = 1
+        self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "WAIT")
+        self.assertEqual(len(health.review_publication_plan(staged, now)["quarantinedSubmissions"]), 4)
+
+    def test_staged_recovery_triage_is_conservative_and_never_authorizes_publication(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        row = {"operation": "submit.result", "state": "NO_PREPARE_REQUEST_OBSERVED",
+               "preparationInventoryComplete": True, "stagedBytesVerified": True,
+               "originalRequestVerified": True, "reviewOnlyInventory": "REVIEW_ONLY",
+               "claimState": "QUEUED", "claimRole": "REVIEWER", "claimLiveNow": False,
+               "laterClaimFences": [], "mainPaths": {"path": "ABSENT"},
+               "inputDigestCheck": {"state": "MATCH"}, "publicationEligibility": "NOT_EVALUATED"}
+        self.assertEqual(health.staged_recovery_triage(row),
+                         {"state": "CANDIDATE_FOR_PREPARE_CHECKS", "blockers": []})
+        for changes, blocker in (
+                ({"inputDigestCheck": {"state": "CHANGED"}}, "INPUT_DIGEST_CHANGED"),
+                ({"inputDigestCheck": {}}, "INPUT_DIGEST_UNVERIFIED"),
+                ({"claimLiveNow": True}, "CLAIM_RECONCILIATION_REQUIRED"),
+                ({"laterClaimFences": [4]}, "CLAIM_RECONCILIATION_REQUIRED"),
+                ({"reviewOnlyInventory": "CORRECTION_BEARING"}, "CORRECTION_BEARING"),
+                ({"mainPaths": {"path": "EXACT_BYTES"}}, "MAIN_PATH_RECONCILIATION_REQUIRED"),
+                ({"preparationInventoryComplete": False}, "PREPARATION_HISTORY_INCOMPLETE"),
+                ({"state": "PREPARE_REQUEST_UNANSWERED"}, "PREPARE_REQUEST_UNANSWERED"),
+                ({"state": "PREPARE_NON_OK_RECORDED"}, "PREPARE_NON_OK_RECORDED"),
+                ({"originalRequestVerified": False}, "ACCEPTED_SUBMISSION_BINDING_UNVERIFIED"),
+                ({"operation": "submit.temporal"}, "SPECIALIZED_SUBMISSION_REQUIRES_PROTOCOL")):
+            candidate = dict(row, **changes)
+            observed = health.staged_recovery_triage(candidate)
+            self.assertEqual(observed["state"], "REQUIRES_RECONCILIATION")
+            self.assertIn(blocker, observed["blockers"])
+            self.assertEqual(candidate["publicationEligibility"], "NOT_EVALUATED")
+
+    def test_review_only_inventory_requires_exact_payloads_and_original_actor(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        rid, package = f"fr-{uuid.uuid4()}", "lp-" + "a" * 24
+        prefix = f"submissions/{rid}/"
+        assessment = "qa-" + "b" * 64
+        receipt = {"requestId": rid, "sessionId": SESSION_A,
+                   "result": {"packageId": package, "phase": "INITIAL_REVIEW",
+                              "assessments": [assessment], "corrections": []}}
+        staged = {"packageId": package, "phase": "INITIAL_REVIEW",
+                  "actor": {"role": "REVIEWER", "sessionId": SESSION_A}, "items": [{}]}
+        payloads = {prefix + "result.json", prefix + f"assessments/{assessment}.json"}
+        def check(value=staged, paths=payloads):
+            return health.review_only_inventory(receipt, paths, json.dumps(value).encode())
+        self.assertEqual(check(), "REVIEW_ONLY")
+        self.assertEqual(check(paths={prefix + "result.json"}), "INVALID_ARTIFACT_INVENTORY")
+        self.assertEqual(check(paths=payloads | {prefix + "unexpected.json"}), "INVALID_ARTIFACT_INVENTORY")
+        self.assertEqual(check(dict(staged, actor={"role": "REVIEWER", "sessionId": SESSION_B})),
+                         "REVIEW_BINDING_UNVERIFIED")
+        receipt["result"]["corrections"] = [pid(1)]
+        self.assertEqual(check(), "CORRECTION_BEARING")
+
     def test_merged_tree_reconciliation_distinguishes_exact_paths_divergence_and_unknown(self):
         spec = importlib.util.spec_from_file_location(
             "publication_health", HERE / "legal-factory-publication-health.py")
@@ -1846,6 +2100,30 @@ class PendingLaneRoutingTest(Fixture):
 
 
 class PublicationLaneTest(Fixture):
+    def test_bulk_request_is_append_only_and_recoverable(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        session = "flie-bulk-publication"
+        branch = remote.REQUEST_PREFIX + session
+        main = git(self.seed, "rev-parse", "HEAD")
+        first = self.request("publish.prepare", {"submissionRequestIds": [f"fr-{uuid.uuid4()}"]},
+                             session, baseCommit=main)
+        second = self.request("publish.prepare", {"submissionRequestIds": [f"fr-{uuid.uuid4()}"]},
+                              session, baseCommit=main)
+        first_raw, second_raw = remote.pretty(first), remote.pretty(second)
+        with mock.patch.object(cli, "ROOT", self.seed):
+            head = cli.persist_bulk_request("origin", branch, main, first["requestId"], first_raw)
+            next_head = cli.persist_bulk_request("origin", branch, head, second["requestId"], second_raw)
+            self.assertEqual(cli.branch_problem(next_head, main), None)
+            self.assertEqual(set(p for p, _ in cli.request_entries(next_head)),
+                             {f"{remote.REQUEST_DIR}/{body['requestId']}.json" for body in (first, second)})
+            self.assertEqual(git(self.seed, "show", f"{next_head}:{remote.REQUEST_DIR}/{first['requestId']}.json"),
+                             first_raw.decode().strip())
+            with self.assertRaises(subprocess.CalledProcessError):
+                cli.persist_bulk_request("origin", branch, main, first["requestId"], first_raw)
+            self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", branch).split()[0], next_head)
+
     def test_only_disjoint_fenced_queue_syncs_can_overlap(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -2214,6 +2492,40 @@ class RequestValidationTest(Fixture):
         self.assertEqual(view["selectedScalars"]["allValid"], False)
         self.assertEqual(view["errorCodePreview"], ["FAILED_CHECK"])
         self.assertIn("required canonical fields", view["notice"])
+
+    def test_discarded_response_distinguishes_handler_race_from_admission_skip(self):
+        import contextlib
+        import io
+        for changed in (False, True):
+            with self.subTest(changed=changed):
+                loser, winner = self.runner(), self.runner()
+                body = self.request("packages.define", {"propositionIds": [pid(1)]})
+                competing = {**body, "parameters": {"propositionIds": [pid(2)]}} if changed else body
+                raw = json.dumps(body).encode()
+                name = body["requestId"] + ".json"
+                real_process = loser.process
+
+                def race(*args, **kwargs):
+                    result = real_process(*args, **kwargs)
+                    self.send(winner, competing)
+                    return result
+
+                out = io.StringIO()
+                with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), \
+                        contextlib.redirect_stderr(out), mock.patch.object(loser, "process", side_effect=race) as run:
+                    self.assertIsNone(loser.answer(raw, name, SESSION_A))
+                    self.assertIsNone(loser.answer(raw, name, SESSION_A))
+                    self.assertEqual(run.call_count, 1)
+                rows = [json.loads(line.split(": ", 1)[1]) for line in out.getvalue().splitlines()
+                        if line.startswith("Factory discarded response v1: ")]
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(rows[0]["operation"], "packages.define")
+                self.assertTrue(rows[0]["handlerDispatched"])
+                self.assertEqual(rows[0]["sameRequestDigest"], not changed)
+                self.assertGreaterEqual(rows[0]["processSeconds"], 0)
+                self.assertNotIn(body["requestId"], out.getvalue())
+                self.assertEqual(loser.store.read(remote.response_path(body["requestId"])),
+                                 winner.store.read(remote.response_path(body["requestId"])))
 
     def test_request_is_answered_once(self):
         ex = self.runner()
@@ -3141,11 +3453,28 @@ class AssessmentTest(Fixture):
                 remote.check_reconciliation_publication(ex, omitted, [], published["requestId"])
         with remote.Worktree(ex, published["result"]["commit"]) as exact:
             remote.check_reconciliation_publication(ex, exact, [], published["requestId"])
-            self.assertEqual(hr.report(exact, queue.snapshot(exact), "2026-12-12")["counts"]
-                             ["unresolvedHistoryReconciliations"], 0)
-            report = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            snap = queue.snapshot(exact)
+            offline = hr.report(exact, snap, "2026-12-12")
+            self.assertFalse(offline["publicationAuthenticationPerformed"])
+            self.assertEqual(offline["counts"]["unresolvedHistoryReconciliations"], 0)
+            self.assertEqual(offline["counts"]["reconciliationAuthenticationNotPerformedRecords"], 1)
+            self.assertEqual(offline["counts"]["reconciliationAuthenticationFailedRecords"], 0)
+            refused = hr.report(exact, snap, "2026-12-12", lambda p, r: False)
+            self.assertTrue(refused["publicationAuthenticationPerformed"])
+            self.assertEqual(refused["counts"]["reconciliationAuthenticationNotPerformedRecords"], 0)
+            self.assertEqual(refused["counts"]["reconciliationAuthenticationFailedRecords"], 1)
+            self.assertEqual(refused["counts"]["authenticatedReconciliationRecords"], 0)
+            report = hr.report(exact, snap, "2026-12-12", lambda p, r: True)
+            self.assertEqual(report["counts"]["authenticatedReconciliationRecords"], 1)
+            self.assertEqual(report["counts"]["authenticatedCurrentReconciliationRecords"], 1)
+            self.assertEqual(report["counts"]["authenticatedNoncurrentReconciliationRecords"], 0)
             self.assertEqual(report["counts"]["unresolvedHistoryReconciliations"], 1)
             self.assertEqual(report["counts"]["verifiedHistoryReconciliations"], 0)
+            noncurrent = hr.report(exact, snap, "2026-12-11", lambda p, r: True)
+            self.assertEqual(noncurrent["counts"]["authenticatedReconciliationRecords"], 1)
+            self.assertEqual(noncurrent["counts"]["authenticatedNoncurrentReconciliationRecords"], 1)
+            self.assertEqual(noncurrent["counts"]["authenticatedCurrentReconciliationRecords"], 0)
+            self.assertEqual(noncurrent["counts"]["unresolvedHistoryReconciliations"], 0)
             (exact / path).unlink()
             with self.assertRaises(remote.Refusal):
                 remote.check_reconciliation_publication(ex, exact, [], published["requestId"])
@@ -4255,6 +4584,46 @@ class BatchedPersistenceTest(Fixture):
         self.assertLess(len(files["quality-projection.json"]), len(rejection_inventory.stable(projection).encode()))
         self.assertEqual(files["history.json"], b"[]")
         self.assertEqual(result["summary"], projection["summary"])
+
+    def test_focused_reconciliation_projection_preserves_authentication_and_outcomes(self):
+        ex = self.runner()
+        as_of = "2026-12-19"
+        counts = {"publishedReconciliationRecords": 2, "authenticatedCurrentReconciliationRecords": 2,
+                  "justifiedHistoryDifferences": 1, "unresolvedHistoryReconciliations": 1}
+        history = {"publicationAuthenticationPerformed": True, "counts": counts, "invalid": [],
+                   "entries": [{"id": "hr-" + "1" * 64, "outcome": "JUSTIFIED_DIFFERENCE",
+                                "authenticated": True, "current": True},
+                               {"id": "hr-" + "2" * 64, "outcome": "UNRESOLVED",
+                                "authenticated": True, "current": True}]}
+        projection = {"summary": {**counts, "currentSamePhaseDisagreementTargets": 3,
+                                   "remainingUnreconciledSamePhaseTargets": 2},
+                      "invalidAssessments": [], "baseCommit": ex.head(), "asOf": as_of,
+                      "evidenceValidationPerformed": True, "historyReconciliations": history,
+                      "records": [{"unrelated": "not exported"}]}
+        with mock.patch.object(quality, "build", return_value=projection) as build, \
+                mock.patch.object(quality, "markdown", side_effect=AssertionError("full serialization")), \
+                mock.patch.object(quality, "history_report_files", side_effect=AssertionError("full history")):
+            answer = self.ok(ex, "quality.report", {"asOf": as_of, "reconciliationsOnly": True})
+            self.assertTrue(callable(build.call_args.kwargs["authenticate_reconciliation"]))
+        name = "history-reconciliation-projection.json"
+        self.assertEqual([f["path"].rsplit("/", 1)[-1] for f in answer["files"]], [name])
+        focused = ex.stored_json(answer["requestId"], name)
+        self.assertEqual(focused["historyReconciliations"], history)
+        self.assertEqual(focused["baseCommit"], projection["baseCommit"])
+        self.assertEqual(focused["asOf"], as_of)
+        self.assertTrue(focused["evidenceValidationPerformed"])
+        self.assertFalse(focused["semanticApproval"])
+        self.assertEqual(focused["remainingUnreconciledSamePhaseTargets"], 2)
+        self.assertEqual(answer["result"]["historyReconciliations"]["counts"], counts)
+        for extra in ({"validateEvidence": False}, {"temporalCandidatesOnly": True}):
+            refused = self.send(ex, self.request("quality.report", {
+                "asOf": as_of, "reconciliationsOnly": True, **extra}))
+            self.assertEqual(refused["status"], "INVALID")
+        for incomplete in ({**projection, "evidenceValidationPerformed": False},
+                           {**projection, "historyReconciliations": {**history, "publicationAuthenticationPerformed": False}}):
+            with mock.patch.object(quality, "build", return_value=incomplete):
+                refused = self.send(ex, self.request("quality.report", {"asOf": as_of, "reconciliationsOnly": True}))
+            self.assertEqual(refused["status"], "INVALID")
 
     def test_invalid_blob_inventory_fails_before_ref_write(self):
         store = self.runner().store

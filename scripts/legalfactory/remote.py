@@ -9,9 +9,11 @@ Nothing here calls a model, uses a secret beyond the workflow's own token, runs 
 writes to main. Request payloads, proposition text and legal documents are untrusted data: every parameter is checked
 against a fixed type and pattern, and external programs run only with argument lists built from checked values."""
 import concurrent.futures
+import copy
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import re
 import shlex
@@ -33,6 +35,8 @@ RESPONSE_BRANCH = "legal-factory/responses"
 PUBLISH_PREFIX = "legal-factory/publish/"
 CLAIMS_BRANCH = "legal-factory/claims"
 MAX_REQUEST_BYTES = 4 * 1024 * 1024
+MAX_PUBLICATION_SUBMISSIONS = 50
+MAX_EXPANDED_PUBLICATION_RECORDS = 200
 REQUEST_ID = re.compile(r"fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
 SESSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{3,63}\Z")  # also a git branch name component
 REQUEST_FILE = re.compile(REQUEST_DIR + r"/(fr-[0-9a-f-]{36})\.json\Z")
@@ -348,6 +352,8 @@ class Executor:
         self._staged_cache = {}
         self._assessment_context = None
         self._assessment_validation_cache = None
+        self.quality_report_reuse_enabled = False
+        self._quality_report_receipt = None
         self._validator = validator
         self.digest_fn = digest_fn or queue.review_module().proposition_digest
         self.tools = tools or Tools(self.root)
@@ -469,8 +475,35 @@ class Executor:
             return None
         if self.store.exists(response_path(request_id)):
             return None
+        started = time.monotonic()
         response, files = self.process(raw, file_name, branch_session, request_commit, branch_problem)
+        process_seconds = round(max(0, time.monotonic() - started), 3)
         files.update(stored_response_files(response))
+
+        def observe_discarded():
+            # A canonical response appearing after process() is different from
+            # an admission skip. Measure discarded handler work, not a second
+            # durable mutation. The optional digest comparison uses the exact
+            # refreshed tree and never influences the existing collision result.
+            if os.environ.get("GITHUB_ACTIONS") != "true":
+                return
+            same_digest = None
+            try:
+                winner = self.stored_response(request_id)
+                if isinstance(winner, dict) and isinstance(winner.get("requestSha256"), str):
+                    same_digest = winner["requestSha256"] == response["requestSha256"]
+            except (claims.LedgerError, OSError, subprocess.SubprocessError, ValueError, TypeError):
+                pass
+            op = response.get("operation")
+            dispatched = isinstance(op, str) and op in OPERATIONS
+            row = {"operation": op if dispatched else "unknown", "handlerDispatched": dispatched,
+                   "sameRequestDigest": same_digest, "processSeconds": process_seconds}
+            try:
+                print("Factory discarded response v1: " + json.dumps(row, sort_keys=True),
+                      file=sys.stderr, flush=True)
+            except OSError:
+                pass
+
         try:
             if self.pending_publication and response["status"] == "OK":
                 branch, commit, base, expected_head = self.pending_publication
@@ -486,6 +519,7 @@ class Executor:
         except AlreadyExists as clash:
             self.store.refresh()
             if self.store.exists(response_path(request_id)):
+                observe_discarded()
                 return None  # a concurrent run answered it
             # another request staged or published the same thing first: answer CONFLICT without those files
             response["status"] = "CONFLICT"
@@ -498,6 +532,7 @@ class Executor:
             except AlreadyExists:
                 self.store.refresh()
                 if self.store.exists(response_path(request_id)):
+                    observe_discarded()
                     return None
                 raise
         return response
@@ -1880,12 +1915,16 @@ def op_submit_result(ex, request, given):
     ex.require_live_claim(request, result["packageId"], p["fence"], role)
     files[f"/submissions/{request['requestId']}/result.json"] = data  # staged in the response's write-once commit
     files[f"/staged-names/{name}"] = request["requestId"].encode()  # a concurrent duplicate collides here
+    bulk_candidate = phase in REVIEW_PHASES and not result["blocked"] and len(result["items"]) == len(result["assigned"])
     return {"resultFile": name, "phase": phase, "packageId": result["packageId"],
             "fence": p["fence"], "reviewerSession": request["sessionId"] if role == "REVIEWER" else None,
             "corrections": sorted(p.get("propositions") or {}),
             "assessments": sorted(pathlib.PurePosixPath(f).stem for f in files if "/assessments/" in f),
             "staged": sorted(f[1:] for f in files),
-            "next": "publish.prepare with submissionRequestIds to open a pull request branch"}, files
+            "publicationMode": "BULK_CANDIDATE" if bulk_candidate else "EXPLICIT",
+            "next": ("Complete the claim; leave the accepted result staged for scheduled bulk publication "
+                     "unless bulk is disabled or an urgent explicit publication is needed." if bulk_candidate else
+                     "publish.prepare with submissionRequestIds to open a pull request branch")}, files
 
 
 def assessment_list(value, name):
@@ -2931,7 +2970,7 @@ def check_legacy_result_publication(ex, wt, paths, submission_ids, record=False)
 
 
 def op_publish_prepare(ex, request, given):
-    p = params(given, required={"submissionRequestIds": id_list(REQUEST_ID, "request IDs", high=10)},
+    p = params(given, required={"submissionRequestIds": id_list(REQUEST_ID, "request IDs", high=MAX_PUBLICATION_SUBMISSIONS)},
                optional={"record": boolean, "report": pattern(REPORT, "a report file name such as remote-2026-12-12.md"),
                          "title": text(120)})
     branch = PUBLISH_PREFIX + request["requestId"]
@@ -3005,6 +3044,13 @@ def op_publish_prepare(ex, request, given):
         assessments.extend(("docs/legal-knowledge/review/assessments/" + ident + ".json", raw)
                            for ident, raw in bound_assessments.items())
         staged.append((rid, response["result"]["resultFile"], result_raw, props))
+    # Preserve the legacy ten-submission contract. Expanded publications must
+    # also fit a record budget, so a larger ID limit cannot create unbounded work.
+    if len(p["submissionRequestIds"]) > 10:
+        record_count = (sum(len(json.loads(raw)["assigned"]) for _, _, raw, _ in staged)
+                        + len(temporal) + len(reconciliations) + len(repairs))
+        if record_count > MAX_EXPANDED_PUBLICATION_RECORDS:
+            raise invalid(f"expanded publication exceeds {MAX_EXPANDED_PUBLICATION_RECORDS} records")
     # Pin the exact base object, not a shared remote-tracking ref that another
     # publication worker can move while this worker validates.
     base_ref = remote_branch_tip(ex, ex.main_ref)
@@ -3296,10 +3342,15 @@ def _assessment_cache(ex):
 
 def op_quality_report(ex, request, given):
     p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean,
-                                                         "temporalCandidatesOnly": boolean})
+                                                         "temporalCandidatesOnly": boolean,
+                                                         "reconciliationsOnly": boolean})
     from . import quality, rejection_inventory
+    if p.get("temporalCandidatesOnly") and p.get("reconciliationsOnly"):
+        raise invalid("quality report output modes are mutually exclusive")
     if p.get("temporalCandidatesOnly") and not p.get("validateEvidence", True):
         raise invalid("temporalCandidatesOnly requires evidence validation")
+    if p.get("reconciliationsOnly") and not p.get("validateEvidence", True):
+        raise invalid("reconciliationsOnly requires evidence validation")
     report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex) if p.get("validateEvidence", True) else None,
                            assessment_cache=_assessment_cache(ex),
                            authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att),
@@ -3308,6 +3359,17 @@ def op_quality_report(ex, request, given):
         from . import temporal_discovery
         candidates = temporal_discovery.discover(report)
         files = {"temporal-review-candidates.json": rejection_inventory.stable(candidates).encode()}
+    elif p.get("reconciliationsOnly"):
+        history = report["historyReconciliations"]
+        if not report["evidenceValidationPerformed"] or not history["publicationAuthenticationPerformed"]:
+            raise invalid("reconciliationsOnly requires authenticated evidence-validating projection")
+        focused = {"schemaVersion": "1.0.0", "baseCommit": report["baseCommit"],
+                   "asOf": report["asOf"], "evidenceValidationPerformed": True,
+                   "historyReconciliations": history,
+                   "currentSamePhaseDisagreementTargets": report["summary"]["currentSamePhaseDisagreementTargets"],
+                   "remainingUnreconciledSamePhaseTargets": report["summary"]["remainingUnreconciledSamePhaseTargets"],
+                   "semanticApproval": False}
+        files = {"history-reconciliation-projection.json": rejection_inventory.stable(focused).encode()}
     else:
         # The full projection is machine-readable, not a human-facing
         # report. Preserve every field and stable ordering, without the
@@ -3322,6 +3384,64 @@ def op_quality_report(ex, request, given):
               "evidenceValidationPerformed": report["evidenceValidationPerformed"]}
     if p.get("temporalCandidatesOnly"):
         result["temporalCandidates"] = {k: v for k, v in candidates.items() if k != "candidates"}
+    elif p.get("reconciliationsOnly"):
+        result["historyReconciliations"] = {"publicationAuthenticationPerformed": True,
+                                            "counts": history["counts"],
+                                            "file": "history-reconciliation-projection.json"}
+    return result, files
+
+
+# Retain at most one encoded full projection per dedicated read-only sweep.
+# Never reuse across runners, main commits, dates or evidence modes.
+QUALITY_REPORT_CACHE_BYTES = 96 * 1024 * 1024
+
+
+def op_quality_report_with_reuse(ex, request, given):
+    # Focused output modes and non-evidence-validated reports keep their
+    # existing independent execution. A future option is not implicitly cached.
+    if (not ex.quality_report_reuse_enabled or not isinstance(given, dict)
+            or set(given) - {"asOf", "validateEvidence", "temporalCandidatesOnly"}
+            or given.get("validateEvidence", True) is not True
+            or given.get("temporalCandidatesOnly", False) is not False
+            or not isinstance(given.get("asOf"), str)):
+        return op_quality_report(ex, request, given)
+    head = ex.head()
+    rid = request.get("requestId")
+    if not head or not isinstance(rid, str) or not REQUEST_ID.fullmatch(rid):
+        return op_quality_report(ex, request, given)
+    key = (head, given["asOf"])
+    # The corpus is pinned by the recovery worker. The response ref can
+    # advance independently, including publication of previously absent
+    # authentication markers. Refresh it before checking the exact read set.
+    ex.store.refresh()
+    receipt = ex._quality_report_receipt
+    if receipt is not None and receipt["key"] == key:
+        if ex.store.path_entries(receipt["inputs"]) == receipt["inputs"]:
+            result = copy.deepcopy(receipt["result"])
+            result["projectionReuse"] = {
+                "computedForRequestId": receipt["requestId"],
+                "baseCommit": head,
+                "computedAgainstStoreCommit": receipt["storeCommit"],
+                "checkedAgainstStoreCommit": ex.store.tip,
+                "authenticationPathsRechecked": len(receipt["inputs"]),
+                "freshValidationExecuted": False,
+            }
+            return result, dict(receipt["files"])
+    ex._quality_report_receipt = None
+    tip = ex.store.tip
+    with ex.store.capture_reads() as trace:
+        result, files = op_quality_report(ex, request, given)
+    # Cache only successful validated output from one immutable authentication
+    # snapshot. Missing paths are included: a later marker invalidates a
+    # negative result. Do not retain oversized projections in memory.
+    if (result.get("baseCommit") == head and result.get("evidenceValidationPerformed") is True
+            and ex.head() == head and ex.store.tip == tip and trace["tips"] <= {tip}
+            and sum(map(len, files.values())) <= QUALITY_REPORT_CACHE_BYTES):
+        ex._quality_report_receipt = {
+            "key": key, "requestId": rid, "storeCommit": tip,
+            "inputs": ex.store.path_entries(trace["paths"]),
+            "result": copy.deepcopy(result), "files": dict(files),
+        }
     return result, files
 
 
@@ -3389,6 +3509,122 @@ def op_retrieval_query(ex, request, given):
     return dict(summary, results=len(found), modesAsked=list(modes), file="results.jsonl"), {"results.jsonl": retrieval.jsonl(out)}
 
 
+
+# ---- independently reviewed research-side rule mappings ---------------------------------------------------------------
+
+def mapping_inputs(ex, as_of):
+    from . import quality, semantic_mapping
+    report = quality.build(ex.root, as_of, evidence_cache=_quality_cache(ex),
+                           assessment_cache=_assessment_cache(ex),
+                           authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att),
+                           authenticate_reconciliation=lambda path, rec: verified_reconciliation_publication(ex, path, rec))
+    return semantic_mapping.inventory(ex.root, report)
+
+
+def op_mapping_discover(ex, request, given):
+    from . import semantic_mapping
+    p = params(given, required={"asOf": date}, optional={"limit": integer(1, 50)})
+    report = semantic_mapping.discover(mapping_inputs(ex, p["asOf"]), p.get("limit", 10))
+    return {k: v for k, v in report.items() if k != "candidates"}, {"mapping-candidates.json": dumps(report)}
+
+
+def op_mapping_prepare(ex, request, given):
+    from . import applicability, semantic_mapping
+    p = params(given, required={"asOf": date, "mapping": obj})
+    try:
+        proposal = semantic_mapping.proposal(mapping_inputs(ex, p["asOf"]), p["mapping"], request["sessionId"])
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        raise invalid(str(error)[:1500]) from None
+    return {"proposalDigest": applicability.digest(proposal), "mappingDigest": proposal["mappingDigest"],
+            "semanticApproval": False}, {"mapping-proposal.json": dumps(proposal)}
+
+
+def read_mapping_proposal(ex, rid):
+    from . import applicability
+    response = ex.stored_response(rid)
+    if not response or response.get("requestId") != rid or response.get("operation") != "mapping.prepare" or response.get("status") != "OK":
+        raise invalid("no accepted mapping proposal")
+    proposal = json.loads(repair_bound_file(ex, response, response_file(rid, "mapping-proposal.json")))
+    if (proposal["authorSession"] != response["sessionId"]
+            or applicability.digest(proposal) != response["result"]["proposalDigest"]
+            or proposal["mappingDigest"] != response["result"]["mappingDigest"]):
+        raise invalid("mapping proposal binding mismatch")
+    return proposal, response["execution"]["completedAt"]
+
+
+def mapping_receipt(ex, proposal_id, submission_id, reviewer, as_of):
+    from . import applicability, semantic_mapping
+    proposal, prepared_at = read_mapping_proposal(ex, proposal_id)
+    reference, result, binding = accepted_repair_review(ex, {"sessionId": reviewer}, submission_id)
+    try:
+        reasoning = semantic_mapping.review(proposal, result, reviewer, prepared_at, as_of)
+        inputs = mapping_inputs(ex, as_of)
+        a = semantic_mapping.check_candidate(inputs, proposal["mapping"])
+        if (a["assessmentResultDigest"] != proposal["assessmentResultDigest"]
+                or inputs[0]["policyVersion"] != proposal["policyVersion"]):
+            raise ValueError("assessment or policy changed")
+        if reviewer in protocol.writers([r for _, r in rejection_inventory_results(ex)], proposal["mapping"]["propositionId"],
+                                       proposal["mapping"]["propositionDigest"]):
+            raise ValueError("reviewer authored proposition revision")
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        raise Refusal("STALE", "SEMANTIC_EQUIVALENCE_NOT_VERIFIED", str(error)[:1500]) from None
+    return {"proposalRequestId": proposal_id, "verificationSubmissionId": submission_id,
+            "proposalDigest": applicability.digest(proposal), "mappingDigest": proposal["mappingDigest"],
+            "reviewerSession": reviewer, "reviewReference": reference, "reviewResultDigest": queue.sha(result),
+            "reviewPublication": {k: v for k, v in binding.items() if k != "verificationCommit"},
+            "reasoning": reasoning, "policyVersion": proposal["policyVersion"],
+            "runtimeActivationAuthorized": False}, proposal
+
+
+def rejection_inventory_results(ex):
+    from . import rejection_inventory
+    entries, errors = rejection_inventory._load_results(ex.root)
+    if errors:
+        raise ValueError("invalid result history")
+    return entries
+
+
+def op_mapping_verify(ex, request, given):
+    p = params(given, required={"proposalRequestId": REQUEST_REF, "verificationSubmissionId": REQUEST_REF,
+                               "asOf": date})
+    receipt, _ = mapping_receipt(ex, p["proposalRequestId"], p["verificationSubmissionId"],
+                                 request["sessionId"], p["asOf"])
+    return {"mappingDigest": receipt["mappingDigest"], "reviewerSession": receipt["reviewerSession"],
+            "runtimeActivationAuthorized": False}, {"mapping-receipt.json": dumps(receipt)}
+
+
+def op_mapping_evaluate(ex, request, given):
+    from . import applicability
+    p = params(given, required={"verificationRequestId": REQUEST_REF, "asOf": date, "facts": obj})
+    unknown = {"state": "UNKNOWN", "compliance": "UNKNOWN", "asOf": p["asOf"],
+               "runtimeActivationAuthorized": False}
+    rid = p["verificationRequestId"]
+    response = ex.stored_response(rid)
+    if not response or response.get("operation") != "mapping.verify" or response.get("requestId") != rid or response.get("status") != "OK":
+        return dict(unknown, reason="NO_AUTHENTICATED_MAPPING_RECEIPT"), {}
+    try:
+        saved = json.loads(repair_bound_file(ex, response, response_file(rid, "mapping-receipt.json")))
+        if saved["reviewerSession"] != response["sessionId"]:
+            raise ValueError("receipt reviewer mismatch")
+        fresh, proposal = mapping_receipt(ex, saved["proposalRequestId"], saved["verificationSubmissionId"],
+                                          saved["reviewerSession"], p["asOf"])
+        if fresh != saved or saved["mappingDigest"] != response["result"]["mappingDigest"]:
+            raise ValueError("receipt changed")
+        evaluated = applicability.evaluate_mapping(proposal["mapping"], p["facts"], p["asOf"])
+        result = dict(unknown, **evaluated)
+        result["provenance"] = {"verificationRequestId": rid, "baseCommit": ex.head(),
+                                "propositionId": proposal["mapping"]["propositionId"],
+                                "propositionDigest": proposal["mapping"]["propositionDigest"],
+                                "assessmentId": proposal["mapping"]["assessmentId"],
+                                "assessmentResultDigest": proposal["assessmentResultDigest"],
+                                "sourceDigests": proposal["mapping"]["sourceDigests"],
+                                "dependencyDigests": proposal["mapping"]["dependencyDigests"],
+                                "evidence": proposal["mapping"]["evidence"], **saved}
+        return result, {}
+    except (Refusal, ValueError, KeyError, TypeError, AttributeError, OSError):
+        return dict(unknown, reason="MAPPING_RECEIPT_INVALID_OR_STALE"), {}
+
+
 # ---- allowlist ----------------------------------------------------------------------------------------------------
 
 def op_executor_report(ex, request, given):
@@ -3400,6 +3636,10 @@ def op_executor_report(ex, request, given):
 
 
 OPERATIONS = {
+    "mapping.discover": (op_mapping_discover, "discover verified candidates for manual semantic mapping"),
+    "mapping.prepare": (op_mapping_prepare, "retain a digest-bound candidate mapping for independent review"),
+    "mapping.verify": (op_mapping_verify, "authenticate a fenced independent semantic review and retain a receipt"),
+    "mapping.evaluate": (op_mapping_evaluate, "evaluate an authenticated fresh mapping receipt without runtime activation"),
     "queue.build": (op_queue_build, "build the deterministic review queue"),
     "packages.find": (op_packages_find, "find packages by proposition, register, priority, batch or open finding"),
     "packages.define": (op_packages_define, "define a package for explicit records (follow-up or spot check)"),
@@ -3449,7 +3689,7 @@ OPERATIONS = {
     "validate.branch": (op_validate_branch, "validate a branch or pull request's legal changes with main's code"),
     "validate.history": (op_validate_history, "review-history guard on a branch, or for inline corrections"),
     "source.coverage": (op_source_coverage, "Known legal source coverage and dependency blockers"),
-    "quality.report": (op_quality_report, "LR7 quality projection: dimensions, relevance, conflicts and review status"),
+    "quality.report": (op_quality_report_with_reuse, "LR7 quality projection: dimensions, relevance, conflicts and review status"),
     "retrieval.query": (op_retrieval_query, "LR7 retrieval: propositions by domain, mode, date, actor and quality"),
 }
 

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "assessmentId": "qa-7a0eb12fc9249e013d3d931cb324443a218f1068f3bdebf92c8ce71d1d4b1895",
+  "assessmentSha256": "7a0eb12fc9249e013d3d931cb324443a218f1068f3bdebf92c8ce71d1d4b1895",
+  "propositionId": "lk-05932c1c-8613-4804-8e13-cc34d542ea66",
+  "propositionDigest": "c9788fb99650b4e5cbf9cbdd235db28d344c3762fa628ff86cfd8f98bc6ad6de",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "originalResultReference": "docs/legal-knowledge/review/results/lp-b0507a98731778a418cbef18-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+  "originalResultSha256": "2f507010c46c430b40990ad1e455cc717f12d2495bf3e2c928300af83949c2da",
+  "verificationResultReference": "docs/legal-knowledge/review/results/lp-ec9d7eba3140310800164d21-INITIAL_REVIEW-chatgpt-20261219-temporal-p3-unknown-7b62.json",
+  "verificationResultSha256": "3f4d7d9540f5d13206ebe12a7ce3d040f476476d576719f64802652806dc223e",
+  "reviewerSession": "chatgpt-20261219-temporal-p3-unknown-7b62",
+  "policyVersion": "2.1.0",
+  "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+  "sourceDigests": {
+    "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+  },
+  "verifiedOn": "2026-12-19",
+  "verifiedThrough": "2026-12-19",
+  "dimensionDigests": {
+    "applicability": "853d2680fd69995c0844339b3e726f279a4be68416d9980a414c7695cbd864f5",
+    "atomicity": "a1b5513023fd88aa350c857add29427625a4e49db38e902e7dce0144ad9ec61c",
+    "contextCompleteness": "9ad874fca076f3353c2730615b43e22cbc80a50d7a40a2503bea5402ff07ddbb",
+    "correctness": "7298534c15b45965cee77fb56ba24a457b06d4408bb209823f27627a97be9e4f",
+    "evidenceCompleteness": "2eadcfbbaa6bf3d7b25ef0216bcfc4a825b8a2bfa7c7d630e6c60696fc42720c",
+    "legalForce": "e304e15b0d16990847580108857b8789b70a438687b19d42e293b3507cdcc1c1",
+    "logicalCompleteness": "b07a0a8e74679eb74538fd8abad08f065b8273d3cc3ea233c43ec95a2cec7bbe",
+    "productRelevance/cleaning": "68f8fe36e950b9aa27dc84955d238f0bae32665ed8fcec280db0f650b7051dda",
+    "productRelevance/construction": "3f88205a7ed52f29fc3c851659904ec3ef15b1ab04905ee4777c4b7f4afce364",
+    "productRelevance/employment-agencies": "5fd6d8d3c680ed2594a083f7923c6204ca4699faac5d3f0a002a295b20c7d9f7",
+    "productRelevance/logistics": "82d1bed320a8d97693e215e6f69828f9299fa8dab58ffe649259885050e89f9f",
+    "productRelevance/maintenance": "379502089656d7bd7ff30c4d3fba243f0588f1296b557bad4a3b0314a9c1d6d7",
+    "productRelevance/manufacturing": "955dbeef0981062141038ec2e054931f3b01af67210c49b9f42d62e904b7bf09",
+    "uniqueness": "0baa764183f042e72332dbe777589c1c6ba983bfe55d8a0ff28a5080cd85de10"
+  },
+  "jurisdiction": "EU",
+  "applicabilityScope": "sha256:992365a1007ec386cfdc20b93dd019cb17e4f0fc31c9708740018e452fca5133",
+  "intervalBoundarySemantics": "HALF_OPEN",
+  "epochs": {
+    "lk-05932c1c-8613-4804-8e13-cc34d542ea66": [
+      {
+        "from": "2026-12-17",
+        "until": "2026-12-20",
+        "legalForce": "IN_FORCE",
+        "application": "APPLICABLE",
+        "condition": null,
+        "boundaryKind": "OTHER",
+        "evidence": [
+          {
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "versionId": "",
+            "passageId": "p-8727f79f63ad03e07d179eeb",
+            "provision": "Article 30(1), (3)"
+          },
+          {
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "versionId": "",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "provision": "Article 54(a)"
+          }
+        ],
+        "rationale": "Conservatively bounded verified observation interval, not a claim that legal force started on 17 December or ends on 20 December. Article 54(a) expressly applies Article 30 from 20 January 2024; Article 30(1),(3) applies to the original scenario of a body performing or seeking notification under this Regulation. Article 52 preserves qualifying old certificates; it does not defer the Article 30 notification requirement. The notified-body context is unchanged over 17–19 December 2026."
+      }
+    ]
+  },
+  "continuity": "CONFIRMED",
+  "methodology": "Independent non-blind exact-digest review, archived consolidated Regulation (EU) 2023/1230, Article 30(1),(3), Article 54(a), Articles 31–32 and 51–52. Verified the consolidated EUR-Lex version 27 July 2026, amendment history and corrigendum against the cited passages; checked original scenario and all bound dimensions without resolving prior findings or promoting retrieval. Verified continuity only for the historical assessment date through 19 December 2026.",
+  "rationale": "The original scenario is a conformity assessment body performing or seeking notification in the EU under Regulation (EU) 2023/1230, not an ordinary construction employer. The requirement for independence remained applicable throughout the bounded observation period. The independent MINOR scope clarification does not contradict the narrower original assessed scenario; it remains open. UNKNOWN uniqueness and contextual product relevance remain unchanged. No general application of the future manufacturer duties, no semantic acceptance, and no finding closure are claimed.",
+  "blockers": []
+}

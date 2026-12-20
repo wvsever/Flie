@@ -288,6 +288,10 @@ def report(root, snap, as_of, authenticate=None):
         groups.setdefault(row["targetSha256"], []).append(r)
     counts = {"publishedReconciliationRecords": len(entries) + len(invalid),
               "invalidReconciliationRecords": len(invalid),
+              "reconciliationAuthenticationNotPerformedRecords": len(entries) if authenticate is None else 0,
+              "reconciliationAuthenticationFailedRecords": sum(not x["authenticated"] for x in entries) if authenticate is not None else 0,
+              "authenticatedReconciliationRecords": sum(x["authenticated"] for x in entries),
+              "authenticatedNoncurrentReconciliationRecords": sum(x["authenticated"] and not x["current"] for x in entries),
               "authenticatedCurrentReconciliationRecords": sum(x["current"] for x in entries),
               "justifiedHistoryDifferences": 0, "verifiedHistoryReconciliations": 0,
               "unresolvedHistoryReconciliations": 0, "disputedHistoryReconciliations": 0}
