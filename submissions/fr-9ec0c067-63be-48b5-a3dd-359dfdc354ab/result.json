@@ -1,0 +1,651 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-df65c3fe8c1791cc49c1587a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-20261220-1724-6f9c"
+  },
+  "baseCommit": "a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+  "startedAt": "2026-12-20T17:09:00Z",
+  "completedAt": "2026-12-20T17:43:37Z",
+  "assigned": [
+    "lk-1533ed81-cab7-43d6-82eb-049ba1443ba9",
+    "lk-2f15a43f-0660-4662-bfea-4ee397ed377e",
+    "lk-31d17ac8-f21a-472d-bb0b-6c8bdc745701",
+    "lk-36f92498-94d3-444c-9f92-1e626db6be3a",
+    "lk-6f01be40-3fd2-43b2-96db-1c0e479338fe",
+    "lk-aba498d3-c549-4a5c-9fc8-56987418936c",
+    "lk-cdcd3e17-fdfd-4558-aa35-e09a8505863f",
+    "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+    "lk-e9f947f6-be8b-4ffa-862c-ca024bb3f6f8",
+    "lk-efebddf2-3795-4da6-b062-6448ca7171e1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1533ed81-cab7-43d6-82eb-049ba1443ba9",
+      "inputSha256": "7c76acae8c04c0a1708c108ac5aa26a0723423a25c690f01e07452e70851655c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article 5bis distinguishes paragraph 2 workers from paragraph 3 hotel-sector workers, including temporary agency workers at a hotel-sector user. The combined actor/action text fails to bind the hotel day-block alternative to the hotel user and the article 31ter definition. Paragraph 3 separately requires the agency to report the user's enterprise number and joint committee.",
+          "proposedCorrection": "Separate paragraph 2 and paragraph 3 scope and specify hotel-user and statutory worker-definition predicates; represent the additional agency identifier requirement separately.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9da2fa795c9dced0061bb348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05e73db9aed7743d13a7601d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64104650f21c35c487e74712",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official consolidated Dimona decree and relevant amending instruments after the archived 31 March 2022 consolidation; current applicability and any implementing derogations not exhaustively verified.",
+        "Current versions of the 1969 social-security provisions defining occasional workers, and interaction with Dimona article 6(6)."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7c76acae8c04c0a1708c108ac5aa26a0723423a25c690f01e07452e70851655c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Reviewed all assigned blind passages; material context and current-law chain are incomplete as identified. No readiness promotion or temporal attestation."
+    },
+    {
+      "propositionId": "lk-2f15a43f-0660-4662-bfea-4ee397ed377e",
+      "inputSha256": "2c1815f1953ad79d3bdc0099d96bdcd76e9eca99ebc5690f7b9ce713092dd08e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex 1 article 1 supports the two specifically listed 2009 agreements and 2014 amendments. The recorded uncertainty about general binding force is outdated: article 1 of the royal decree of 11 August 2017 expressly makes the 30 June 2016 agreement generally binding. No ongoing entitlement can be inferred from this historical list.",
+          "proposedCorrection": "Update the binding-decree provenance; retain historical listing scope and do not infer current training entitlements.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f97826d90cc980fe9736584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf3a333f478ab3e670d1f455",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7fce8fa962995d157d515b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de0686ceaa621cda1c48d079",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authoritative statutory amendment/termination history and precise temporal effect of the 3 December 2026 binding decree (NUMAC 2026202652, published 18 December 2026); newly published decree not verified against an indexed original archive copy.",
+        "Current versions and repeal or replacement status of listed 2009 training agreements."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2c1815f1953ad79d3bdc0099d96bdcd76e9eca99ebc5690f7b9ce713092dd08e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Reviewed all assigned blind passages; material context and current-law chain are incomplete as identified. No readiness promotion or temporal attestation."
+    },
+    {
+      "propositionId": "lk-31d17ac8-f21a-472d-bb0b-6c8bdc745701",
+      "inputSha256": "b6460d05841ba632a074df75e8cff035a6b592e4a1f9445977e5439b835819fd",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 9septies paragraphs 1 and 2 support the 2007 and 2009 reporting deadlines and RSZ as actor. The report also had to identify flows exposing anomalies and possible collusive arrangements; the summary is not the complete report specification. Both deadlines are historical, not recurring employer obligations.",
+          "proposedCorrection": "Retain historical classification, specify the additional report content if describing the full obligation, and distinguish the separate 2007 and 2009 reporting events.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36cadf589131f2f9fab1d2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-416033577be867e70ff52c00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df488782640fee1bf1dbb84f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official consolidated Dimona decree and relevant amending instruments after the archived 31 March 2022 consolidation; current applicability and any implementing derogations not exhaustively verified."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b6460d05841ba632a074df75e8cff035a6b592e4a1f9445977e5439b835819fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Reviewed all assigned blind passages; material context and current-law chain are incomplete as identified. No readiness promotion or temporal attestation."
+    },
+    {
+      "propositionId": "lk-36f92498-94d3-444c-9f92-1e626db6be3a",
+      "inputSha256": "587990fca1cb71d29499851fcdb69390ef474240cf00e5effc8bacd94117bd5d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Statutes article 41 supports appointment, powers and disposition of remaining assets after debts, with the destination close to the fund's purposes. The 2017 decree resolves the stated uncertainty about general binding force for the 2016 agreement; complete current version history is not yet established.",
+          "proposedCorrection": "Bind the 2017 decree, preserve the voluntary-dissolution trigger, and verify subsequent versions before any current-law use.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fca9f44f3a344438a892b3de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c0921929a886304fea38237",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authoritative statutory amendment/termination history and precise temporal effect of the 3 December 2026 binding decree (NUMAC 2026202652, published 18 December 2026); newly published decree not verified against an indexed original archive copy."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "587990fca1cb71d29499851fcdb69390ef474240cf00e5effc8bacd94117bd5d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Reviewed all assigned blind passages; material context and current-law chain are incomplete as identified. No readiness promotion or temporal attestation."
+    },
+    {
+      "propositionId": "lk-6f01be40-3fd2-43b2-96db-1c0e479338fe",
+      "inputSha256": "7239b705640475c56776769c6315a72ebd00e588915fcf0e9a037d5c08fd80fc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 19(1) annual reporting and directive execution, article 19(2) general competence, article 19(4) internal rules, and article 20(5) proxy rules are distinct legal predicates. The proxy is a permission with its own deadline, not a condition of the annual report. Article 19(2) reserves powers expressly by law or statutes.",
+          "proposedCorrection": "Separate the annual-report deadline, directive/accountability obligation, competence with reservation, internal rules and proxy permission; preserve article 19/20 labels and exact evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2999446db74927468ba49ef2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a62d7939690b0942b74c087a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bc241575d9fb22fe64f77c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0840674d6d8bc128d2805534",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cfaf4d326b64a8ab2249be1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae7f7f5f33cf77491354c470",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35ca299bec949dfb44e811c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516f81b37479cb85a29547f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e760f84d31eee6fec111c8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8712b4af1e41b5d595271098",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authoritative statutory amendment/termination history and precise temporal effect of the 3 December 2026 binding decree (NUMAC 2026202652, published 18 December 2026); newly published decree not verified against an indexed original archive copy."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7239b705640475c56776769c6315a72ebd00e588915fcf0e9a037d5c08fd80fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Reviewed all assigned blind passages; material context and current-law chain are incomplete as identified. No readiness promotion or temporal attestation."
+    },
+    {
+      "propositionId": "lk-aba498d3-c549-4a5c-9fc8-56987418936c",
+      "inputSha256": "8c2cf63d7a2011001206c17bdcd14e80da1af8589d1874d863d463432a179a9d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Articles 11 and 4(3)(3) support the statutory-holiday-pay financing reference. Coordinated annual-holiday laws article 65(2) permits the King to decide on the contribution arrangement under specified conditions; it does not itself establish that the arrangement is operational or its actual financing amount. The proposition correctly avoids claiming an amount.",
+          "proposedCorrection": "Bind the coordinated laws article 65(2), identify the implementing decision and effective dates, and keep the record a reference rather than an executable contribution rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4fe161cb23f125011cd3ef8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b748051207962f862a5d7edf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e570f880d89cfb7acc5468ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ef5072fb66553f3f0b209e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07bbb4237d6e59c0e094eba1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-316692654d636892dbb41bb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-236b7dc551bd03967a8ef356",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authoritative statutory amendment/termination history and precise temporal effect of the 3 December 2026 binding decree (NUMAC 2026202652, published 18 December 2026); newly published decree not verified against an indexed original archive copy.",
+        "Applicable implementing royal decision under coordinated annual-holiday laws article 65(2), current contribution and payment arrangements."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8c2cf63d7a2011001206c17bdcd14e80da1af8589d1874d863d463432a179a9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Reviewed all assigned blind passages; material context and current-law chain are incomplete as identified. No readiness promotion or temporal attestation."
+    },
+    {
+      "propositionId": "lk-cdcd3e17-fdfd-4558-aa35-e09a8505863f",
+      "inputSha256": "b95dc64e8ef47b5f3a2b45b42b7a83b8d5c189f2628e784e852590ac32c41fc5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article 9quinquies does not cover every hour-based Dimona indiscriminately: its text explicitly limits the adjustment data to article 5bis(2)(2), article 5bis(3), first paragraph (1), article 6(6)(2) and article 7/1 second paragraph. The eight-hour and 20:00-24:00 next-day deadlines are correctly transcribed, but the actor predicate is overbroad.",
+          "proposedCorrection": "Encode the listed statutory cross-references as scope predicates, preserve the two deadline branches and verify the referenced provisions.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23ee406f7dfdf156c4475a1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3279475c267de8638d7e6b0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36cadf589131f2f9fab1d2ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official consolidated Dimona decree and relevant amending instruments after the archived 31 March 2022 consolidation; current applicability and any implementing derogations not exhaustively verified.",
+        "Current full text of article 7/1 and all cross-referenced regimes."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b95dc64e8ef47b5f3a2b45b42b7a83b8d5c189f2628e784e852590ac32c41fc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Reviewed all assigned blind passages; material context and current-law chain are incomplete as identified. No readiness promotion or temporal attestation."
+    },
+    {
+      "propositionId": "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+      "inputSha256": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 3 supports the exemption from parent committee approval for agreements in article 1 subcommittees. A later royal decree of 18 April 2023 (NUMAC 2023202257) changes article 2 membership of the metal trade subcommittee, not article 3; the archive's 2012 cutoff is not a sufficient current version check. Parent approval is distinct from general binding force.",
+          "proposedCorrection": "Obtain the later amending decree and current consolidated version; preserve the distinction between committee approval and binding effect.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ed01121a9eb340ab3b83468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-246b381e39651e662f3c8490",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e291e932b6dd5fbb5179260",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official current consolidated 13 March 1985 decree, including the 18 April 2023 amendment (NUMAC 2023202257) and any later amendments; current Act of 5 December 1968 binding provisions."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Reviewed all assigned blind passages; material context and current-law chain are incomplete as identified. No readiness promotion or temporal attestation."
+    },
+    {
+      "propositionId": "lk-e9f947f6-be8b-4ffa-862c-ca024bb3f6f8",
+      "inputSha256": "adc76c8070bfd511533c7058fe71cb3541019ccf07c437151b6bd4f8918065a6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 10 ties liability and accounting to sums advanced by Constructiv to institutions designated by articles 7(1), 8 and 9. Articles 7-9 support the actor scope and the unemployment payment example. The 2017 binding decree resolves the recorded uncertainty about general binding force, but current amendment history is incomplete.",
+          "proposedCorrection": "Bind the 2017 decree; preserve the advances and designated institution conditions; verify current text. Do not assign the liability to employers.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-562b5fb13e36a170cb07beaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fe161cb23f125011cd3ef8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b748051207962f862a5d7edf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e396c3d1bcd76f7754f055d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaf5f49bd1f56fee7c7cc262",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3feef190a339c9627bbaf205",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c46a72c1524296c596166c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a099c09077e60a8f8d49db6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authoritative statutory amendment/termination history and precise temporal effect of the 3 December 2026 binding decree (NUMAC 2026202652, published 18 December 2026); newly published decree not verified against an indexed original archive copy."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "adc76c8070bfd511533c7058fe71cb3541019ccf07c437151b6bd4f8918065a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Reviewed all assigned blind passages; material context and current-law chain are incomplete as identified. No readiness promotion or temporal attestation."
+    },
+    {
+      "propositionId": "lk-efebddf2-3795-4da6-b062-6448ca7171e1",
+      "inputSha256": "80a67ad1da6fedeebbbb828d61b7332a3cadc9f5b2909be592bd792324f89bcb",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "Article 18(7) establishes a one-off designation at entry into force for three years and three months, derogating from the ordinary three-year terms. Article 18(1) establishes the fourteen-person board separately. The transitional term beginning in October 2016 is historical; it cannot establish a current appointment cycle. The 2017 decree confirms general binding force.",
+          "proposedCorrection": "Mark this as a historical transitional rule, distinguish the normal term and separate board size if needed; bind the actual commencement and 2017 decree.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2604ffbd347a3f34a0b33579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2999446db74927468ba49ef2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a62d7939690b0942b74c087a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fae18837c3cb3a03d24bbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ea974cb5eb3b2662720c497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c380c12b5a573c4d7dd541d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authoritative statutory amendment/termination history and precise temporal effect of the 3 December 2026 binding decree (NUMAC 2026202652, published 18 December 2026); newly published decree not verified against an indexed original archive copy.",
+        "Original 2016 agreement commencement provision and legally effective binding-date history."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "80a67ad1da6fedeebbbb828d61b7332a3cadc9f5b2909be592bd792324f89bcb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Reviewed all assigned blind passages; material context and current-law chain are incomplete as identified. No readiness promotion or temporal attestation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.6
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11",
+      "sourceSha256": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23"
+    },
+    {
+      "sourceId": "annual-holidays-laws-1971",
+      "sourceSha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8"
+    }
+  ],
+  "notes": "Independent LR7-C reassessment of the exact ten digests. Earlier blind bundle at the same member digests was read under this session before the package was converted to proposition-level exclusivity. Evidence and graph checks are copied from that pinned review bundle; no subsequent legal conclusions consulted. Current legal force remains UNKNOWN where original amendment chain is incomplete."
+}
