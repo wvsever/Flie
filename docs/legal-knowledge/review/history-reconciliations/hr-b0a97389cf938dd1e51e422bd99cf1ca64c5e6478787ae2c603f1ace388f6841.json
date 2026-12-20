@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+        "assessmentSha256": "62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a84b2fcca0f13496538c53fb-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json"
+      },
+      {
+        "assessmentId": "qa-a908197ddffa44ee28d9c52d1702d5839c48e52845ff72d586ca9e4b888f2b30",
+        "assessmentSha256": "a908197ddffa44ee28d9c52d1702d5839c48e52845ff72d586ca9e4b888f2b30",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-82a43a1dec4bfc3eacb717f7-INITIAL_REVIEW-chatgpt-lr7c-07-20261214.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+    "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+    "results": [
+      {
+        "completedAt": "2026-12-14T17:36:35.418Z",
+        "disposition": "REJECT",
+        "itemSha256": "90775b357ed91c405fd1fb565f92666f21d30a73efd516ad23502cc30e6720d7",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-82a43a1dec4bfc3eacb717f7-INITIAL_REVIEW-chatgpt-lr7c-07-20261214.json",
+        "resultSha256": "31f1b8960a110eb6dc54a587fb49a6a4f6ee5675d5db13606537f1a439dfcf1e",
+        "reviewerSession": "chatgpt-lr7c-07-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T15:57:45Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "c3b250958f939863ad26da052bb38b038db1a13d928a9b0f378427d38c20824c",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-a84b2fcca0f13496538c53fb-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json",
+        "resultSha256": "fbd81989511a97e5f487a4bd1df7742c9fadaa6d6f566fc71231cb6c63b75086",
+        "reviewerSession": "chatgpt-lr7-vlarem-agent6-20261217"
+      },
+      {
+        "completedAt": "2026-12-19T19:19:00Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "82a7f08555987d5c7acb462f0eb73be932391a0dd583432588024cd54a46bab4",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-ceee7299e19e0eec0cc37861-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json",
+        "resultSha256": "4a0cc5093b3df54971a106410fa8e88b59196ad04ec75541c27b5ab36e1b7b4d",
+        "reviewerSession": "chatgpt-20261219-p1-temporal"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+  },
+  "packageId": "lp-64936db12d7ec0fd1ee089fd",
+  "fence": 570,
+  "reviewerSession": "gpt62-environment-reconcile-20261220",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-20",
+  "outcome": "UNRESOLVED",
+  "differenceDimensions": [
+    "EVIDENCE_AVAILABILITY",
+    "MATERIALITY",
+    "LEGISLATIVE_VERSION",
+    "TEMPORAL_APPLICABILITY"
+  ],
+  "scope": "VLAREM II Annex 2.5.1 archived heading from 2019-10-01; mixed extraction includes unrelated shooting-noise article; ambient air only.",
+  "conclusion": "Literal table specifies 500 guide and 1000 annual limit fibres/m³ measured on 24/48h basis, 5000 maximum 24h mean, fibre length >5µm diameter <3µm, 293K and 101.3kPa; equivalent method conversion when applicable. Not occupational exposure. Archive passage is mislabelled Art.5.32.7bis and cannot itself prove continuity after 11 Dec 2026 amendment. Preserve evidence and conditions defects.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-82a43a1dec4bfc3eacb717f7-INITIAL_REVIEW-chatgpt-lr7c-07-20261214.json": "Identifies wrong article locator and measurement conditions; minor grading is not proof of adequacy.",
+    "docs/legal-knowledge/review/results/lp-a84b2fcca0f13496538c53fb-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json": "Confirms unreliable locator and missing conversion/temporal evidence; major findings remain open.",
+    "docs/legal-knowledge/review/results/lp-ceee7299e19e0eec0cc37861-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json": "Confirms unreliable locator and missing conversion/temporal evidence; major findings remain open."
+  },
+  "evidence": [
+    {
+      "passageId": "p-4ddf005a2d77a379d1bc69f7",
+      "passageSha256": "5e6adfffa1c05fb2fa482c11b013b5a8e17b561792cd9627fa5e682184bcb90e",
+      "provision": "VLAREM II bijlage 2.5.1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "versionId": ""
+    }
+  ],
+  "blockers": [
+    "Acquire independently indexed annex and verify authentic amendment effective 11 December 2026 and later continuity, correct locator and measurement conversion conditions."
+  ]
+}

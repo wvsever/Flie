@@ -1,4 +1,4 @@
-# Legal intelligence production acceptance (baseline v1)
+# Legal intelligence production acceptance (baseline v2)
 
 This evaluation is independent of the proposition author's expected outputs. No legal proposition,
 assessment, source archive or Factory governance record is changed. Reference cases in
@@ -66,3 +66,44 @@ or alter the existing release workflow.
 No implementation author may self-approve the legal reference package. Changes to reference
 expectations require independently reviewed evidence, not a failing software test. Preserve
 Factory claims, immutable assessments and review protocols.
+
+## Admission diagnostics and reference preparation (v2)
+
+The canonical applicability engine and strict trusted retrieval have been merged. The
+required CI legal index job now runs the acceptance baseline, including an actual call to
+the public applicability entry point with an absent rule ID. This is a negative admission
+control, not an evaluation of a substantive reference scenario. It reports the size of the
+approved executable-rule catalog and verifies that the absent rule cannot emit an action,
+deadline, or compliance assertion. CI publishes the baseline JSON artifact.
+
+The dedicated acceptance workflow additionally runs the live corpus probe with evidence
+validation enabled. It calls strict trusted retrieval twice on the same freshly computed
+projection: without scenario facts in default mode, and in diagnostic mode. It requires
+zero default results, complete diagnostic coverage of the corpus, no authoritative
+records or withheld content in the diagnostic output, and an exact-scenario restriction
+on every diagnostic record. An unavailable projection, incomplete scan or unsafe result
+fails this workflow. Its statistics are admission-control measurements, not legal
+precision or applicability correctness. No extra full corpus scan is added to required
+legal CI. The dedicated workflow runs on relevant tooling changes or explicit dispatch.
+
+The report now contains per-case digests, topic-level review backlog counts, explicit
+coverage denominators and case-specific blockers. Five new reference candidates isolate
+the no-subcontractor declaration threshold, multiple-subcontractor exception boundary,
+and the historical change to the attendance threshold on 1 March 2016. Source leads:
+
+- [Royal Decree of 27 December 2007, article 31 (consolidated text reproduction)](https://refli.be/fr/lex/2007003609)
+- [Royal Decree of 21 December 2013, article 3 (amending text reproduction)](https://refli.be/fr/lex/2013207188)
+- [Royal Decree of 15 February 2016, articles 1–2 (text reproduction)](https://refli.be/nl/lex/2016022061)
+- [Federal employment authority explanation of the 2016 start-date boundary](https://werk.belgie.be/nl/news/aanwezigheidsregistratie-op-bouwplaatsen-verlaagd-drempelbedrag-vanaf-1-maart-2016)
+
+These leads must still be bound to authenticated legislative versions and independently
+reviewed. A further temporal review is required for the Programme Act of 30 May 2026,
+articles 124–131, and the announced 1 April 2027 attendance transition; an administrative
+announcement is not enough to establish the operative statutory interval.
+
+Production is still blocked. The next integration requires explicit reviewed bindings
+between each independently verified reference case and approved executable mappings,
+including a reviewed input-field translation and expected outcome normalization.
+Do not infer mappings from topic names, action strings or similar text. Never set
+the reference outcome as an adapter input or treat the negative admission probe as
+successful execution of an independently verified legal case.
