@@ -1055,6 +1055,22 @@ def lease_preflight_hint(rows, limit=LEASE_PREFLIGHT_LOOKAHEAD):
     return bool(inspected), bool(inspected), inspected
 
 
+def source_only_read(raw):
+    """Only handlers whose complete inputs are the source archive and index.
+
+    A restricted setup never authorizes an operation or weakens evidence
+    checks. Mixed, malformed or dependent requests keep full setup.
+    """
+    try:
+        body = json.loads(raw) if len(raw) <= remote.MAX_REQUEST_BYTES else None
+        return (isinstance(body, dict)
+                and body.get("operation") in ("source.passages", "source.search")
+                and isinstance(body.get("parameters"), dict)
+                and not request_dependencies(raw))
+    except (ValueError, TypeError, AttributeError):
+        return False
+
+
 def cmd_pending(args):
     """Print the number of unanswered requests of a lane over every request branch (or one), from tree reads and
     the new requests' blobs only; write pending=<n> and both lane counts to $GITHUB_OUTPUT when it is set.
@@ -1099,14 +1115,18 @@ def cmd_pending(args):
         return 0
     counts = {"read-only": 0, "serialized": 0, "publication": 0}
     read_only_needs_evidence = False
+    read_only_source_only = True
     for sha, _ in heads:
         # Exact routing needs counts, not createdAt order. Batch only size metadata;
         # the existence gate above deliberately retains lazy single-blob reads.
         for _, _, raw in request_rows(sha, answered, batch_sizes=True):
             lane = remote.lane_of(raw)
             counts[lane] += 1
-            if lane == "read-only" and not remote.lightweight_read_only(raw):
-                read_only_needs_evidence = True
+            if lane == "read-only":
+                if not remote.lightweight_read_only(raw):
+                    read_only_needs_evidence = True
+                if not source_only_read(raw):
+                    read_only_source_only = False
     pending = (sum(counts.values()) if args.lane == "all" else
                counts["read-only"] + counts["serialized"] if args.lane == "core" else counts[args.lane])
     print(f"{pending} unanswered {args.lane} request(s) on {len(heads)} branch(es)")
@@ -1116,6 +1136,7 @@ def cmd_pending(args):
                       f"publication={counts['publication']}\n")
             if args.capabilities:
                 out.write(f"read_only_needs_evidence={int(read_only_needs_evidence)}\n"
+                          f"read_only_source_only={int(bool(counts['read-only']) and read_only_source_only)}\n"
                           f"request_commit={heads[0][0] if heads else ''}\n")
     return 0
 

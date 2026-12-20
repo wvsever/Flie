@@ -607,6 +607,12 @@ class WorkflowTest(unittest.TestCase):
                             next(i for i, step in enumerate(job["steps"]) if "Ensure PDF" in step.get("name", "")))
         materialize_read = next(step for step in read_only["steps"] if "git sparse-checkout disable" in step.get("run", ""))
         self.assertIn("git sparse-checkout set scripts docs/legal-knowledge/propositions", materialize_read["run"])
+        self.assertIn("git sparse-checkout set scripts .github/scripts legal-sources docs/legal-knowledge/generated",
+                      materialize_read["run"])
+        self.assertIn('$SOURCE_ONLY', materialize_read["run"])
+        self.assertIn('$PREFLIGHT_OUTCOME', materialize_read["run"])
+        self.assertEqual(materialize_read["env"]["SOURCE_ONLY"],
+                         "${{ steps.pending.outputs.read_only_source_only }}")
         self.assertIn("steps.pending.outputs.read_only != '0'", materialize_read["if"])
         pending = next(step for step in read_only["steps"] if step.get("id") == "pending")
         self.assertTrue(pending["continue-on-error"])
@@ -619,6 +625,10 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("steps.pending.outcome != 'success'", process["if"])
         self.assertIn("steps.pending.outputs.read_only != '0'", process["if"])
         self.assertIn('process --branch "$REQUEST_BRANCH"', process["run"])
+        self.assertIn('[ "$SOURCE_ONLY" = 1 ]', process["run"])
+        self.assertIn('[ "$PREFLIGHT_OUTCOME" = success ]', process["run"])
+        self.assertIn('--commit "$CLASSIFIED_COMMIT"', process["run"])
+        self.assertEqual(process["env"]["SOURCE_ONLY"], "${{ steps.pending.outputs.read_only_source_only }}")
         self.assertNotIn("sweep", json.dumps(read_only))
         self.assertIn("--lane serialized", json.dumps(serialized))
         # Verify the actual state-changing sweep, including adaptive scheduling and priority routing.
