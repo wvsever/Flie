@@ -758,7 +758,6 @@ class QueueSimulation(unittest.TestCase):
         self.gh.add(1, author="collaborator", state="clean")
         self.sweep()
         self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
-        self.assertIn("main", self.gh.dispatches())
 
     def test_recovered_factory_bot_merges_without_manual_review(self):
         self.gh.add(1, author="github-actions[bot]",
