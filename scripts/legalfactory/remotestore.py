@@ -4,6 +4,7 @@ The same plumbing as the shared claim ledger (claims.GitBackend): fetch the bran
 index, push it without force. The working tree, the index and the current branch are never touched. A push that is
 not a fast-forward lost a race with another executor: the whole write is rebuilt on the new tip and tried again. A
 path that already exists is never replaced, so a response, once published, is immutable."""
+import contextlib
 import json
 import os
 import pathlib
@@ -84,6 +85,7 @@ class Store:
         # reader owns a private ref, so concurrent fetches cannot mix up snapshots.
         self._fetch_ref = "refs/legal-factory/store/" + uuid.uuid4().hex
         self.last_attempts = 0
+        self._read_trace = None
 
     def git(self, *args, input=None, check=True, env=None):
         done = subprocess.run(["git", *args], cwd=self.repo, input=input, capture_output=True, env=git_env(env))
@@ -110,12 +112,49 @@ class Store:
         if not self._fetched:
             self.refresh()
 
+    @contextlib.contextmanager
+    def capture_reads(self):
+        """Trace exact paths (including misses) and pinned tips for one read-only computation."""
+        if self._read_trace is not None:
+            raise LedgerError("nested response read trace")
+        trace = {"paths": set(), "tips": set()}
+        self._read_trace = trace
+        try:
+            yield trace
+        finally:
+            self._read_trace = None
+
+    def path_entries(self, paths):
+        """Exact mode/type/blob or tree identity, including explicit absence, at the fetched tip."""
+        self._ensure()
+        names = {safe_path(path) for path in paths}
+        result = dict.fromkeys(names)
+        if self.tip is None:
+            return result
+        ordered = sorted(names)
+        # Bound argument size; no partial-clone blob downloads.
+        for start in range(0, len(ordered), 200):
+            batch = ordered[start:start + 200]
+            out = self.git("--literal-pathspecs", "ls-tree", "-z", "--full-tree", self.tip,
+                           "--", *batch).stdout
+            for entry in out.split(b"\0"):
+                if not entry:
+                    continue
+                metadata, path = entry.split(b"\t", 1)
+                name = path.decode()
+                if name in result:
+                    result[name] = metadata.decode()
+        return result
+
     def read(self, path):
         """Bytes of path at the fetched tip, or None."""
         self._ensure()
+        path = safe_path(path)
+        if self._read_trace is not None:
+            self._read_trace["paths"].add(path)
+            self._read_trace["tips"].add(self.tip)
         if self.tip is None:
             return None
-        path = safe_path(path)
         # A failed blob read is not proof of absence (notably in a partial
         # clone). Verify membership at the same immutable tree before
         # allowing callers to turn absence into a terminal refusal.
