@@ -1,0 +1,50 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-20T08:41:20Z",
+  "executorCommit": "23a60dbf518cc87a3a634e1ce883f68ecc05f390",
+  "requestCommit": "b49bb072bd1e4c2b8ff8b5792f3722ca37c388e7",
+  "runAttempt": "1",
+  "runId": "50602895005",
+  "startedAt": "2026-12-20T08:41:16Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 5213,
+   "path": "responses/fr-36e5ba7b-30a0-4fa9-9b64-9548da01a041/repair-proposals.json",
+   "sha256": "7158f1c85ef552c5353a6acfd6c4a986974080e9ff482a8d6658ded5568fb480"
+  }
+ ],
+ "operation": "repair.prepare",
+ "requestId": "fr-36e5ba7b-30a0-4fa9-9b64-9548da01a041",
+ "requestSha256": "f92856dd38912b17064b300fe013d6d4893d5de7ff3709cc23bcffc71fcce750",
+ "result": {
+  "baseCommit": "23a60dbf518cc87a3a634e1ce883f68ecc05f390",
+  "counts": {
+   "INVALID_ASSESSMENT": 0,
+   "NO_REPAIR_NEEDED": 0,
+   "REASSESSMENT_REQUIRED": 0,
+   "TECHNICAL_CANDIDATE": 1
+  },
+  "items": [
+   {
+    "assessmentId": "qa-e549471f33828c4cbff6694eb87dd2ed860ab880a49153ccd4b1044f6606ea28",
+    "evidenceBlockers": [],
+    "proposalId": "ebr-884b505e25f5a0f8158fed78bba421320bc53d37a238be79ec07e83ee2962e8b",
+    "propositionId": "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+    "status": "TECHNICAL_CANDIDATE",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:flemish-environment-technical-amending-decree-2026-10-16",
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:flemish-vlarebo-2007",
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:special-act-institutional-reform-1980-08-08"
+    ]
+   }
+  ],
+  "requestedAssessments": 1,
+  "semanticApproval": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261219-evidence-binding-auth",
+ "status": "OK"
+}
