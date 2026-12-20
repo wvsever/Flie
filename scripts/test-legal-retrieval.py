@@ -460,5 +460,55 @@ class TrustedRetrieval(unittest.TestCase):
         self.assertIn(A, self.trusted._history_blocks(self.report))
 
 
+class Distribution(unittest.TestCase):
+    def metadata(self):
+        return {"asOf": AS_OF, "evidenceValidationPerformed": True, "committedDomains": ["construction"],
+                "baseCommit": "a" * 40, "corpusDigest": "b" * 64, "sourceRegistryDigest": "c" * 64,
+                "policyVersion": "test", "retrievalVersion": retrieval.VERSION}
+
+    def test_digest_bound_deterministic_incremental_bundle(self):
+        from legalfactory import distribution as d
+        rows = [row(kind="obligation"), row(B, formalStatus="REJECTED"),
+                row(C, productRelevance={"construction": "INDIRECT"})]
+        version, objects = d._bundle(self.metadata(), rows)
+        self.assertEqual((version, objects), d._bundle(self.metadata(), list(reversed(rows))))
+        manifest = json.loads(objects[version])
+        self.assertEqual(manifest["counts"]["ACTIONABLE"], 1)
+        self.assertEqual(manifest["counts"]["RESTRICTED"], 1)
+        page = json.loads(objects[manifest["partitions"][0]["pages"][0]])
+        self.assertEqual([x["id"] for x in page], [A])
+        self.assertNotIn("sourceReferences", page[0])
+        detail = json.loads(objects[page[0]["detailDigest"]])
+        self.assertEqual(detail["applicability"], "UNKNOWN")
+        self.assertEqual(detail["digest"], rows[0]["digest"])
+        self.assertEqual(detail["sourceReferences"], rows[0]["evidence"])
+        self.assertTrue(all(d.sha(data) == digest for digest, data in objects.items()))
+        changed = dict(self.metadata(), baseCommit="d" * 40)
+        successor, next_objects = d._bundle(changed, rows)
+        self.assertNotEqual(version, successor)
+        self.assertEqual(set(objects) & set(next_objects), set(objects) - {version})
+        with tempfile.TemporaryDirectory() as temp:
+            initial = d.write_objects(temp, objects)
+            increment = d.write_objects(temp, next_objects)
+            self.assertEqual(increment["createdObjects"], 1)
+            self.assertEqual(increment["newObjectBytes"], len(next_objects[successor]))
+            self.assertEqual(increment["reusedObjects"], len(objects) - 1)
+            self.assertGreater(initial["bundleBytes"], 0)
+            (pathlib.Path(temp) / version).write_text("corrupt")
+            with self.assertRaises(ValueError):
+                d.write_objects(temp, objects)
+
+    def test_fails_closed(self):
+        from legalfactory import distribution as d
+        with self.assertRaises(ValueError):
+            d._bundle(dict(self.metadata(), evidenceValidationPerformed=False), [row()])
+        with self.assertRaises(ValueError):
+            d._bundle(self.metadata(), [row(), row()])
+        with self.assertRaises(ValueError):
+            d._bundle(self.metadata(), [row(evidence=[])])
+        version, objects = d._bundle(self.metadata(), [row(reviewStatus="STALE"), row(B, conflicts=["correctness"])])
+        self.assertEqual(json.loads(objects[version])["partitions"], [])
+        self.assertEqual(len(objects), 1)
+
 if __name__ == "__main__":
     unittest.main()
