@@ -1,0 +1,1007 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e52f766ca9a9bd38d385553d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-road-20261219-0953"
+  },
+  "baseCommit": "5903ab46e39c3525a36e51c2aeb2434a19d3eefb",
+  "startedAt": "2026-12-19T12:40:06Z",
+  "completedAt": "2026-12-19T13:13:09Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b"
+    },
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+    }
+  ],
+  "assigned": [
+    "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90008",
+    "lk-52d7f63b-13ac-49e2-b1e4-8cf053a9000a",
+    "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f890009",
+    "lk-6a1eae84-117c-4aeb-a773-3d507bf5000b",
+    "lk-6a1eae84-117c-4aeb-a773-3d507bf5000c",
+    "lk-6a1eae84-117c-4aeb-a773-3d507bf5000e",
+    "lk-6a1eae84-117c-4aeb-a773-3d507bf5000f",
+    "lk-6a1eae84-117c-4aeb-a773-3d507bf50010",
+    "lk-6a1eae84-117c-4aeb-a773-3d507bf50011",
+    "lk-a1e8f653-4c72-4b9d-9e06-25f3c8ad147b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90008",
+      "inputSha256": "d2ab005bf0e3829935a5ccf570e8deb34275632e2d2e632d3b533354919652e8",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The four listed particulars agree with the archived law. Speed range where applicable and permissible mounting angle where inclination may exceed tolerances are additional conditional particulars; the text explicitly admits its list is not exhaustive.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Record the two conditional particulars separately or retain an explicitly bounded subset; do not imply a complete plate specification.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent.",
+          "missingSource": "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Equipment manufacturer; technical product labelling, not ordinary fleet work. Do not infer direct construction-company administrative duty.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5fff6a4ec557434e0bd7d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-249f004f92c56e3f3503cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b26c64a474dab8838f07de7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "unreadSources": [
+        "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+        "Current Belgian derogation and equipment-generation applicability for a specific vehicle and journey; archived 2016 Royal Decree is not independent proof of an exhaustive current chain."
+      ],
+      "notes": "Independent non-blind LR7-C reassessment; prior classification consulted for coordination. The four listed particulars agree with the archived law. Speed range where applicable and permissible mounting angle where inclination may exceed tolerances are additional conditional particulars; the text explicitly admits its list is not exhaustive. Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent. LR7-D: retain restricted contextual knowledge; no verified material correction eligibility established. No proposition change or approval."
+    },
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a9000a",
+      "inputSha256": "3c3f643de5c9ca1a4f81275b812a1ac32a307395d34d81c3e193a8ae1031fff0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The in-use distance, speed and time tolerances are accurately transcribed. The 0–40 degrees Celsius range and Annex I VI normal test conditions are legally necessary; the existing limitation points to them but does not state the actual test conditions. The six-year EU tolerance-control interval is distinct from the ordinary two-year inspection; national shorter intervals remain possible.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Explicitly preserve the 0–40 degrees Celsius range, normal unladen/test bench conditions and distinct inspection intervals.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent.",
+          "missingSource": "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Authorised workshop or competent testing authority; fleet operator must not use tolerances as a substitute for inspection. Do not infer direct construction-company administrative duty.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b26c64a474dab8838f07de7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccee1979471a010b08fd3667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd31aa3db76246e6a229950e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5969262064311f44eb63fdb0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "unreadSources": [
+        "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+        "Current Belgian derogation and equipment-generation applicability for a specific vehicle and journey; archived 2016 Royal Decree is not independent proof of an exhaustive current chain."
+      ],
+      "notes": "Independent non-blind LR7-C reassessment; prior classification consulted for coordination. The in-use distance, speed and time tolerances are accurately transcribed. The 0–40 degrees Celsius range and Annex I VI normal test conditions are legally necessary; the existing limitation points to them but does not state the actual test conditions. The six-year EU tolerance-control interval is distinct from the ordinary two-year inspection; national shorter intervals remain possible. Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent. LR7-D: retain restricted contextual knowledge; no verified material correction eligibility established. No proposition change or approval."
+    },
+    {
+      "propositionId": "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f890009",
+      "inputSha256": "f0c64ec7e982914b12712715db8603162fef7cc8ef39f5f0d7146e1fc706e2a2",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Applicant must identify the compatible analogue models and supply suitable test equipment; paragraph 2 separately assigns certificate compatibility marking to competent authorities. No applicant duty is imposed on an ordinary purchaser of approved sheets.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retain contextual knowledge of the type-approval application process; no substantive correction established.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent.",
+          "missingSource": "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Record-sheet type-approval applicant, not fleet operator. Do not infer direct construction-company administrative duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a091f9c9a16c30be37ce30f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b5c6d64d51da012905618e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ae4503d3c6854be283c5139",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "unreadSources": [
+        "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+        "Current Belgian derogation and equipment-generation applicability for a specific vehicle and journey; archived 2016 Royal Decree is not independent proof of an exhaustive current chain."
+      ],
+      "notes": "Independent non-blind LR7-C reassessment; prior classification consulted for coordination. Applicant must identify the compatible analogue models and supply suitable test equipment; paragraph 2 separately assigns certificate compatibility marking to competent authorities. No applicant duty is imposed on an ordinary purchaser of approved sheets. Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent. LR7-D: retain restricted contextual knowledge; no verified material correction eligibility established. No proposition change or approval."
+    },
+    {
+      "propositionId": "lk-6a1eae84-117c-4aeb-a773-3d507bf5000b",
+      "inputSha256": "51ffea479c3400de15c9c4663b2aa16da67db2ade421c9ea94cc18f7ac49b9db",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Each kilometre must produce at least one millimetre displacement along the relevant coordinate; adjacent 2.2 requires readability near the maximum range. This is a recording mechanism specification, not a driver distance-recording threshold.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retain the narrow technical threshold; do not confuse it with driver reporting or separate readability requirement.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent.",
+          "missingSource": "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Analogue tachograph manufacturer or equipment conformity assessor. Do not infer direct construction-company administrative duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f4fc145e5a4d6808a09f5ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fff6a4ec557434e0bd7d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-249f004f92c56e3f3503cf34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "unreadSources": [
+        "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+        "Current Belgian derogation and equipment-generation applicability for a specific vehicle and journey; archived 2016 Royal Decree is not independent proof of an exhaustive current chain."
+      ],
+      "notes": "Independent non-blind LR7-C reassessment; prior classification consulted for coordination. Each kilometre must produce at least one millimetre displacement along the relevant coordinate; adjacent 2.2 requires readability near the maximum range. This is a recording mechanism specification, not a driver distance-recording threshold. Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent. LR7-D: retain restricted contextual knowledge; no verified material correction eligibility established. No proposition change or approval."
+    },
+    {
+      "propositionId": "lk-6a1eae84-117c-4aeb-a773-3d507bf5000c",
+      "inputSha256": "51c4e19c736ad612ac34274f9c889cc4858a898fddf45078c5e9eff8a921339a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "A 10 km/h change requires at least 1.5 mm displacement on the relevant coordinate. The distinct pen-geometry rules in 3.1 include conditional curved movement and do not alter this numerical threshold.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retain as a technical chart-design threshold only.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent.",
+          "missingSource": "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Analogue tachograph manufacturer or equipment conformity assessor. Do not infer direct construction-company administrative duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f4fc145e5a4d6808a09f5ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fff6a4ec557434e0bd7d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-249f004f92c56e3f3503cf34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "unreadSources": [
+        "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+        "Current Belgian derogation and equipment-generation applicability for a specific vehicle and journey; archived 2016 Royal Decree is not independent proof of an exhaustive current chain."
+      ],
+      "notes": "Independent non-blind LR7-C reassessment; prior classification consulted for coordination. A 10 km/h change requires at least 1.5 mm displacement on the relevant coordinate. The distinct pen-geometry rules in 3.1 include conditional curved movement and do not alter this numerical threshold. Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent. LR7-D: retain restricted contextual knowledge; no verified material correction eligibility established. No proposition change or approval."
+    },
+    {
+      "propositionId": "lk-6a1eae84-117c-4aeb-a773-3d507bf5000e",
+      "inputSha256": "a4ef46f1cff09a9cd255494fb4739bb7d7e2bfab2399a4095a5529af8cb844a1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "One-year legibility under normal storage and 24-hour minimum recording capacity are separately testable properties. Linked multiple discs also require uninterrupted and non-overlapping transitions; Article 33(2) fleet retention is a separate duty.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Separate legibility and capacity if remediation is later justified; preserve the multi-disc transition condition in its own scope.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent.",
+          "missingSource": "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Approved analogue record-sheet manufacturer; distinct from transport undertaking retention. Do not infer direct construction-company administrative duty.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ccee1979471a010b08fd3667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd31aa3db76246e6a229950e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98d6c015799f22555c2c5870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "unreadSources": [
+        "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+        "Current Belgian derogation and equipment-generation applicability for a specific vehicle and journey; archived 2016 Royal Decree is not independent proof of an exhaustive current chain."
+      ],
+      "notes": "Independent non-blind LR7-C reassessment; prior classification consulted for coordination. One-year legibility under normal storage and 24-hour minimum recording capacity are separately testable properties. Linked multiple discs also require uninterrupted and non-overlapping transitions; Article 33(2) fleet retention is a separate duty. Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent. LR7-D: retain restricted contextual knowledge; no verified material correction eligibility established. No proposition change or approval."
+    },
+    {
+      "propositionId": "lk-6a1eae84-117c-4aeb-a773-3d507bf5000f",
+      "inputSha256": "5abaeb7a80543e5d728b187ce40155fdfe8eb0ee431379049dd56749f3d6b814",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "At least one printed subdivided time scale must allow direct reading at 15-minute intervals and easy determination of five-minute periods. These are complementary specifications of one scale, not permissible driving-time rounding rules.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retain as contextual equipment specification only.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent.",
+          "missingSource": "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Record-sheet manufacturer, not driver. Do not infer direct construction-company administrative duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd31aa3db76246e6a229950e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d6c015799f22555c2c5870",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-566c3ddd1951db5170d8a415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "unreadSources": [
+        "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+        "Current Belgian derogation and equipment-generation applicability for a specific vehicle and journey; archived 2016 Royal Decree is not independent proof of an exhaustive current chain."
+      ],
+      "notes": "Independent non-blind LR7-C reassessment; prior classification consulted for coordination. At least one printed subdivided time scale must allow direct reading at 15-minute intervals and easy determination of five-minute periods. These are complementary specifications of one scale, not permissible driving-time rounding rules. Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent. LR7-D: retain restricted contextual knowledge; no verified material correction eligibility established. No proposition change or approval."
+    },
+    {
+      "propositionId": "lk-6a1eae84-117c-4aeb-a773-3d507bf50010",
+      "inputSha256": "7b8e4b19a36f9d3c3f31caf5c02b5062bc5c70fa16e4b2edf5fa03a5daa2fda5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Visibility from driver's seat and protection of all components including transmission parts are both required. Article 22(1) limits installation/repair to approved installers, workshops or vehicle manufacturers; the proposition does not explicitly name approval or the other eligible actors.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Identify approved installers, workshops and vehicle manufacturers; keep visibility and damage protection as separate testable constraints.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent.",
+          "missingSource": "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Approved installer, workshop or vehicle manufacturer; not a general driver installation duty. Do not infer direct construction-company administrative duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98d6c015799f22555c2c5870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-566c3ddd1951db5170d8a415",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8d67315d948140dcccb9e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e96bd0cece09bd59ea0d9a0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "unreadSources": [
+        "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+        "Current Belgian derogation and equipment-generation applicability for a specific vehicle and journey; archived 2016 Royal Decree is not independent proof of an exhaustive current chain."
+      ],
+      "notes": "Independent non-blind LR7-C reassessment; prior classification consulted for coordination. Visibility from driver's seat and protection of all components including transmission parts are both required. Article 22(1) limits installation/repair to approved installers, workshops or vehicle manufacturers; the proposition does not explicitly name approval or the other eligible actors. Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent. LR7-D: material candidate finding, eligibility remains conditional on current validated temporal/dependency coverage and independent handoff. No proposition change or approval."
+    },
+    {
+      "propositionId": "lk-6a1eae84-117c-4aeb-a773-3d507bf50011",
+      "inputSha256": "6ebfe623096e4f070dd973d30dcac3ca5b33e9d7a9ae28c8e37016c09349a3f7",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Initial calibration and replacement after work changing the adjustment are correctly stated; the separate VI(3)(b) tolerance check also mandates plate replacement and Article 22(4) requires visibility and accessibility. The plate's particulars are distinct from the equipment identification plate.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the correctly stated initial/work triggers, explicitly distinguish the additional periodic tolerance-check replacement trigger and accessible installation plate.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent.",
+          "missingSource": "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Approved installer/workshop and, where authorised under Article 22, vehicle manufacturer. Do not infer direct construction-company administrative duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98d6c015799f22555c2c5870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-566c3ddd1951db5170d8a415",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8d67315d948140dcccb9e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5969262064311f44eb63fdb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e96bd0cece09bd59ea0d9a0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "unreadSources": [
+        "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+        "Current Belgian derogation and equipment-generation applicability for a specific vehicle and journey; archived 2016 Royal Decree is not independent proof of an exhaustive current chain."
+      ],
+      "notes": "Independent non-blind LR7-C reassessment; prior classification consulted for coordination. Initial calibration and replacement after work changing the adjustment are correctly stated; the separate VI(3)(b) tolerance check also mandates plate replacement and Article 22(4) requires visibility and accessibility. The plate's particulars are distinct from the equipment identification plate. Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent. LR7-D: material candidate finding, eligibility remains conditional on current validated temporal/dependency coverage and independent handoff. No proposition change or approval."
+    },
+    {
+      "propositionId": "lk-a1e8f653-4c72-4b9d-9e06-25f3c8ad147b",
+      "inputSha256": "b0471350a806cf6127275fb4c172544a2a9668439d6f493422d4f46323b4a687",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Adequate non-dazzling illumination of the instrument displays is the exact technical requirement; adjacent moisture, dust and tamper protection in 7.2 is distinct.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retain narrow technical equipment requirement; no ordinary driver duty is created.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent.",
+          "missingSource": "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Analogue tachograph equipment manufacturer or conformity assessor. Do not infer direct construction-company administrative duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5370006b89063032d3dc151c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f4fc145e5a4d6808a09f5ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fff6a4ec557434e0bd7d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "unreadSources": [
+        "Official Journal amendment and implementing-instrument chain: Regulations 2020/1054, 2024/1230, Implementing Regulations 2016/799 and 2021/1228 (complete authentic version/digest bindings not established in this review).",
+        "Current Belgian derogation and equipment-generation applicability for a specific vehicle and journey; archived 2016 Royal Decree is not independent proof of an exhaustive current chain."
+      ],
+      "notes": "Independent non-blind LR7-C reassessment; prior classification consulted for coordination. Adequate non-dazzling illumination of the instrument displays is the exact technical requirement; adjacent moisture, dust and tamper protection in 7.2 is distinct. Article 48 establishes general application from 2 March 2016 (subject to Article 46; special early articles). EUR-Lex identifies the 31 December 2024 consolidation as current, but current law for each actual vehicle and complete bound amendment/implementation coverage remain unverified. Article 3(4) retrofit deadline 31 December 2024 for international analogue/non-smart vehicles; Article 3(4a) first smart generation deadline 18 August 2025; Regulation 561/2006 Article 2(1)(aa) adds qualifying international/cabotage goods vehicles over 2.5 t from 1 July 2026. None establishes a universal repeal of Annex I. National derogations and Article 3(a bis)/(ha) exemptions remain fact-dependent. LR7-D: retain restricted contextual knowledge; no verified material correction eligibility established. No proposition change or approval."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5903ab46e39c3525a36e51c2aeb2434a19d3eefb",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5903ab46e39c3525a36e51c2aeb2434a19d3eefb",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.7
+    }
+  ],
+  "notes": "Independent non-blind LR7-C reassessment of existing classified rejected P3 records. Reviewed archived Regulation 165/2014 Annex I and Article 17, related Articles 3, 22, 46–48, archived Regulation 561/2006 scope, and Belgian Royal Decree. EUR-Lex current consolidation and Commission retrofit guidance cross-checked; complete authentic amendment/implementation evidence not archived and bound. No claim of temporal restoration, formal approval, or remediation."
+}

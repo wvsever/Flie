@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bfbbcf93dcf2e07dfa7a0ab8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7d-restricted-20261216"
+  },
+  "baseCommit": "9bf7a4ff68c7bae3ea82310d7dc4d9e53277f90b",
+  "startedAt": "2026-12-16T03:49:26Z",
+  "completedAt": "2026-12-16T03:51:09Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32"
+    },
+    {
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    },
+    {
+      "sourceId": "social-security-act-1969-fr",
+      "sourceSha256": "9e288f8505a6b8c31cc9399468791e4c9f52d1e45e30b1170d97e7f6a655883c"
+    },
+    {
+      "sourceId": "temporary-work-act-1987",
+      "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+      "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+    }
+  ],
+  "assigned": [
+    "lk-1533ed81-cab7-43d6-82eb-049ba1443ba9",
+    "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18",
+    "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+    "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1533ed81-cab7-43d6-82eb-049ba1443ba9",
+      "inputSha256": "7c76acae8c04c0a1708c108ac5aa26a0723423a25c690f01e07452e70851655c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art 5bis §1 incorporates statutory definitions. §3 PC322 requires horeca user and art 31ter contract of at most two consecutive days; art 2/4 separately limits funeral work to specified tasks following death. Split sector predicates.",
+          "evidenceIds": ["e1", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "§3 requires agency to report horeca user enterprise number and committee. Six-hour day block already exists in quantities/e4, contrary to previous finding; keep separate from contribution forfait and actual hours.",
+          "evidenceIds": ["e3", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "§4 delegation requires Council of Ministers deliberation; referenced art 8bis chain remains incomplete.",
+          "evidenceIds": ["e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separate §2 and §3 reporting schemes and predicates.",
+          "evidenceIds": ["e1", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05e73db9aed7743d13a7601d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8995a7bce270b7d6df18d9f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc5a7847009e21530bc71243",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full current RD 1969 arts 8bis/31ter, Dimona amendment chain and technical reporting rules."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind; historical findings retained or refined; incomplete source context and temporal validity; no retrieval promotion."
+    },
+    {
+      "propositionId": "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18",
+      "inputSha256": "ca1ec4bfc358d0fb938268cb315a47668e0d499c1bb618a425b28d92443165d8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "e7 omits Dimona predicate, e10 truncates presumption, e13 truncates repeal, e8 omits free storage. Qualified seal is omitted from action despite e2. Replace fragments with operative clauses.",
+          "evidenceIds": ["e2", "e7", "e8", "e10", "e13"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Art 8 §4 requires free storage, worker access at any time, registered inquiry three months before expiry, transfer to SIGeDIS on request, immediate inspector access and qualified archiving. Split distinct duties.",
+          "evidenceIds": ["e8"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e04a92885deedab6ceea2b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004a668fe9eaa50f9aba4cb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c05ae97a4d6be648e8c1bcb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current art 8 amendment chain, authentic full 2026 art 26, earlier version, eIDAS and qualified archiving law, art 17 and binding CAOs."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind; historical findings retained or refined; incomplete source context and temporal validity; no retrieval promotion."
+    },
+    {
+      "propositionId": "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+      "inputSha256": "207a783dd8a3e4c9f85f4d90de1ec5570aaf0dea3fabc929c3c65934c0d13b6f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art 9bis requires user to communicate earlier agency-worker count for vacancy insertion motive and agency to include it; count under generally binding NAR CAO. Art 8ter requires mission letter under separate indefinite-duration regime; activation unverified. Keep these conditional contexts distinct from general art 9.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-136acb4e7fc0f1e45e27952e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a9fc93e6cefcc431efdb4f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1be59d853ac438320f9e79d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Act 7 October 2022 art 12 and commencement, complete art 8ter activation, art 17, binding CAO 108 chain and later amendments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind; historical findings retained or refined; incomplete source context and temporal validity; no retrieval promotion."
+    },
+    {
+      "propositionId": "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+      "inputSha256": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art 3 applies only to art 1 subcommittees; manual workers and employers; electricians exclude PC124 and certain third-party logistics except activities inseparable from trade. Art 2 identifies four bodies. Full current scope unverified.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Parent approval is not employer binding force. Existing limitations acknowledge arts 26/32; preserve and verify complete 1968 Act binding and hierarchy context before employer-facing use.",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-246b381e39651e662f3c8490",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ed01121a9eb340ab3b83468",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete current 1985 RD art 1 and 2023 amendment; 1968 Act arts 8, 19, 25, 26, 28, 32, 37 and binding hierarchy."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind; historical findings retained or refined; incomplete source context and temporal validity; no retrieval promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "EVIDENCE",
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "detail": "Factory review bundle request 009 at 665059c08a9a5c5a622239690a7ac6999d54580b."
+    },
+    {
+      "kind": "GRAPH",
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "detail": "Factory review bundle request 009 at 665059c08a9a5c5a622239690a7ac6999d54580b."
+    }
+  ],
+  "notes": "Restricted independent reassessment; no changes or complete legal-force verification."
+}
