@@ -991,7 +991,7 @@ def recover_blocked_candidate(pr, owner, base):
     if (not candidates([fresh]) or "queue:blocked" not in labels(fresh) or not same_repo(fresh)
             or not owner_authored(fresh, owner) or fresh["mergeable"] is not True
             or (fresh["head"]["sha"], fresh["head"]["ref"]) != (head, branch)
-            or ranking_behind_count(base, head) != 0):
+            or api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"] != 0):
         return False
     state, runs, _ = ci_approval_state(fresh, base, ci_runs(head))
     run = latest_run(runs, head, branch)
@@ -1383,7 +1383,9 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
     # The fresh pre-write and pre-merge head/base checks below are unchanged.
     base = main_sha() if observed_base is None else observed_base
     trace("candidate_evaluation", pr=number, head=head, base=base)
-    if ranking_behind_count(base, head) != 0:
+    # Ranking is advisory; independently resolve the exact comparison before acting.
+    comparison = api("GET", f"/compare/{base}...{head}?per_page=1")
+    if comparison["behind_by"] != 0:
         publication = publication_id(branch)
         if busy:
             mark(pr, "queue:stale", "Behind main; synchronized when it reaches the head of the queue", enabled)
@@ -2105,7 +2107,8 @@ def prewarm_ci(reserved, ordered, attempted):
                     or pr["mergeable"] is not True):
                 continue
             head, branch = pr["head"]["sha"], pr["head"]["ref"]
-            if ranking_behind_count(base, head) != 0:
+            # A positive scheduling hint is not authority to start CI.
+            if api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"] != 0:
                 continue
             state, runs, _ = ci_approval_state(pr, base, ci_runs(head))
             key = (pr["number"], head, base)
@@ -2147,7 +2150,7 @@ def prefile_next(head, ordered, prefiles):
     """
     base = main_sha()
     sha, branch = head["head"]["sha"], head["head"]["ref"]
-    if (ranking_behind_count(base, sha) != 0
+    if (api("GET", f"/compare/{base}...{sha}?per_page=1")["behind_by"] != 0
             or ci_state(ci_runs(sha), sha, branch) != "pending"):
         return
     for item in ordered:
@@ -2163,7 +2166,7 @@ def prefile_next(head, ordered, prefiles):
         other_head = pr["head"]["sha"]
         if pr["number"] in prefiles:
             return
-        if ranking_behind_count(base, other_head) == 0:
+        if api("GET", f"/compare/{base}...{other_head}?per_page=1")["behind_by"] == 0:
             return
         if main_sha() != base:
             return
