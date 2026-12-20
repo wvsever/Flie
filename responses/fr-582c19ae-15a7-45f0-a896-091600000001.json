@@ -1,0 +1,206 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-20T17:32:44Z",
+  "executorCommit": "75a56f9cf62d193a591022d5dc245e87f714fcf2",
+  "requestCommit": "653b8c2787f14c49af532e1a85f668bfbb2ccfce",
+  "runAttempt": "1",
+  "runId": "50657205411",
+  "startedAt": "2026-12-20T17:32:34Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "packages.find",
+ "requestId": "fr-582c19ae-15a7-45f0-a896-091600000001",
+ "requestSha256": "5847d054af5b940fd94a443d1e6452e7505041cfca6d0405579dc0faf98ab221",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define",
+  "matchedPropositions": 10,
+  "notQueued": [
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-b72945b5900f23e72b6e526a-INITIAL_REVIEW-run-lr5-opus-w16-b729-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-b72945b5900f23e72b6e526a-INITIAL_REVIEW-run-lr5-opus-w16-b729-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-b72945b5900f23e72b6e526a-INITIAL_REVIEW-run-lr5-opus-w16-b729-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-b72945b5900f23e72b6e526a-INITIAL_REVIEW-run-lr5-opus-w16-b729-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-3cafab6c-90ac-4aef-88d0-c70ead473425",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-b72945b5900f23e72b6e526a-INITIAL_REVIEW-run-lr5-opus-w16-b729-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-b72945b5900f23e72b6e526a-INITIAL_REVIEW-run-lr5-opus-w16-b729-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-68a804fd-da5e-4a1a-88ae-6ed31cb2199e",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-68f85964-85b2-47c2-a1dc-4609a8572c8a",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-a39656b6-d500-42d6-a17d-cf01b3edb331",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-b72945b5900f23e72b6e526a-INITIAL_REVIEW-run-lr5-opus-w16-b729-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-b72945b5900f23e72b6e526a-INITIAL_REVIEW-run-lr5-opus-w16-b729-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-b72945b5900f23e72b6e526a-INITIAL_REVIEW-run-lr5-opus-w16-b729-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-b72945b5900f23e72b6e526a-INITIAL_REVIEW-run-lr5-opus-w16-b729-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-a455b0e3-ff92-4e13-aa33-3eec9a48195a",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-51f56700dad27fb6d14ed164-INITIAL_REVIEW-run-lr5-opus-w16-51f5-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-d89a8541-85ce-4798-be44-40a4ed608cc7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-51f56700dad27fb6d14ed164-INITIAL_REVIEW-run-lr5-opus-w16-51f5-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-51f56700dad27fb6d14ed164-INITIAL_REVIEW-run-lr5-opus-w16-51f5-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   }
+  ],
+  "notQueuedTotal": 10,
+  "packages": [],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-recovery-916-20261220",
+ "status": "OK"
+}
