@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7e1260a80298d3c08d5a1269",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-20261217-agent14-env"
+  },
+  "baseCommit": "29ef19a219b36e7d0295da97733a12b374e077b9",
+  "startedAt": "2026-12-17T19:47:47Z",
+  "completedAt": "2026-12-17T19:47:47Z",
+  "assigned": ["lk-1c82e5bc-2b53-4b32-ba07-a4ae22eb7fb5"],
+  "items": [
+    {
+      "propositionId": "lk-1c82e5bc-2b53-4b32-ba07-a4ae22eb7fb5",
+      "inputSha256": "c4fa35abf06c3b49f734aed5acf22454d3157e53618b6c40eca58515b03af738",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Specific statutory actor; ordinary construction work alone does not trigger this provision. Retain role-specific context.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The cited text supports immediate reports, strict >10%, >250 m³ and >500 m³ thresholds with the associated strip/slope conditions, seven- and ninety-calendar-day deadlines and >=250 m³ repair reports within 24 hours. The detailed report also requires at least four deep soundings and two monitoring wells, location of work and profiles before and after the instability; the proposition omits these material minimums. Chapter scope is specific to the listed extraction rubrics and is not ordinary construction excavation. Split the triggering reports, survey/report duties and repair obligations for any later remediation.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3743e7c6c9bf6a91ad382c95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b06730cd694f940b59687e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc5e1941140cc8f0a12fc568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9aad9aa4d7b3081fa194954",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8100751e23b259d4ece62bb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a57bc352109346f6caef774",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-439a3a24bfd78b059fb5da0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current Chapter 5.18 and classification annex, permit-specific conditions and amendments.",
+        "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+      ],
+      "dependencyDigests": {},
+      "notes": "Limited classification; no approval or retrieval release."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 29ef19a219b36e7d0295da97733a12b374e077b9",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 29ef19a219b36e7d0295da97733a12b374e077b9",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.6
+    }
+  ],
+  "notes": "Classification-only limited-context review. No remediation or retrieval promotion. Archived effective dates distinguished from verified current force."
+}
