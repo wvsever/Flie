@@ -363,6 +363,54 @@ class BatchTests(unittest.TestCase):
             q.api.assert_not_called()
             self.assertIsNone(q._batch_ci_poll_hint)
 
+    def test_authorship_shortfall_skips_repeated_admission_and_preparation(self):
+        prs = [source(i, format(i, "040x")) for i in range(1, 5)]
+        for pr in prs:
+            pr["user"] = {"login": "github-actions[bot]"}
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(), main_sha=Mock(return_value=BASE),
+                            notice=Mock(), api=Mock(), _batch_sync_poll_hint=True,
+                            _batch_ci_poll_hint=True, _batch_prepared_cohort=True)
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose") as choose, \
+                patch.object(batch, "prepare") as prepare, \
+                patch.object(batch, "batch_diagnostic") as diagnostic:
+            for _ in range(8):
+                self.assertEqual(batch.step(q, "owner", "token", 6), "fallback")
+            choose.assert_not_called()
+            prepare.assert_not_called()
+            q.main_sha.assert_not_called()
+            q.api.assert_not_called()
+            self.assertEqual(diagnostic.call_count, 8)
+            self.assertEqual(diagnostic.call_args.kwargs["nonOwnerCandidates"], 4)
+            self.assertIsNone(q._batch_sync_poll_hint)
+            self.assertIsNone(q._batch_ci_poll_hint)
+            self.assertIsNone(q._batch_prepared_cohort)
+            # One possible owner is still insufficient. A newly arrived second
+            # owner immediately restores normal admission, including fairness.
+            prs[0]["user"] = {"login": "OWNER"}
+            self.assertEqual(batch.step(q, "owner", "token", 6), "fallback")
+            prs[1]["user"] = {"login": "owner"}
+            choose.return_value = None
+            self.assertEqual(batch.step(q, "owner", "token", 6, allow_prepare=False), "fallback")
+            choose.assert_called_once()
+            self.assertEqual(choose.call_args.args[1], prs)
+
+    def test_authorship_hint_keeps_unknown_and_case_insensitive_authors(self):
+        for value in (None, {}, {"login": None}, {"login": ""}, {"login": "OWNER"}, "unknown"):
+            with self.subTest(value=value):
+                self.assertTrue(batch.potentially_owner_authored({"user": value}, "owner"))
+        self.assertFalse(batch.potentially_owner_authored({"user": {"login": "other"}}, "owner"))
+        self.assertTrue(batch.potentially_owner_authored({}, "owner"))
+
+    def test_authorship_shortfall_does_not_skip_active_group(self):
+        pr = source()
+        q = SimpleNamespace(pages=Mock(return_value=[pr]), api=Mock(return_value=pr))
+        with patch.object(batch, "group_pr", return_value=True), \
+                patch.object(batch, "reconcile_group", return_value="merged") as reconcile:
+            self.assertEqual(batch.step(q, "owner", "token", 6), "merged")
+            reconcile.assert_called_once()
+
     def test_reserved_attempt_never_prepares_or_uses_a_different_base(self):
         prs = [source(1, A), source(2, B)]
         q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
