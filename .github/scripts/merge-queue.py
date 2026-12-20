@@ -1045,20 +1045,53 @@ def recover_blocked_candidate(pr, owner, base):
     return True
 
 
+CI_DISPATCH_VISIBILITY_SECONDS = 90
+CI_DISPATCH_RECEIPT_LIMIT = 128
+CI_DISPATCH_RECEIPTS = OrderedDict()
+
+
 def dispatch_branch_ci(branch, head):
-    """Dispatch ci.yml on a branch and wait briefly until GitHub lists the new run, so that a sweep starting right
-    after this one sees it and does not dispatch a duplicate. Returns True when the run is visible."""
+    """Dispatch CI once while its exact-head run propagates.
+
+    A receipt only suppresses redundant writes; it cannot establish a CI
+    result or authorize a merge. Return True only for a live visible run.
+    """
     runs = ci_runs(head)
-    # A source run may have appeared since the caller classified the head.
-    # Never dispatch a competing workflow for an already active exact head.
+    relevant = relevant_runs(runs, head, branch)
+    key = ranking_cache_key(branch, head)
+    current = monotonic()
+    # Do not evict an unexpired receipt to make space for another dispatch.
+    for expired in [k for k, (started, _) in CI_DISPATCH_RECEIPTS.items()
+                    if not 0 <= current - started < CI_DISPATCH_VISIBILITY_SECONDS]:
+        CI_DISPATCH_RECEIPTS.pop(expired)
+    before = frozenset(r["id"] for r in relevant)
+    receipt = CI_DISPATCH_RECEIPTS.get(key)
     if any(r["status"] in {"queued", "pending", "requested", "waiting", "in_progress"}
-           for r in relevant_runs(runs, head, branch)):
+           for r in relevant):
+        CI_DISPATCH_RECEIPTS.pop(key, None)
         notice(f"CI dispatch avoided: {branch} {head[:12]} already has active CI")
         return True
-    before = {r["id"] for r in runs}
+    if receipt is not None:
+        if before - receipt[1]:
+            CI_DISPATCH_RECEIPTS.pop(key, None)
+            return True  # newly visible; next admission still evaluates actual result
+        notice(f"CI dispatch deferred: {head[:12]} exact-head visibility grace")
+        return False
+    # Batch preparation may have attempted the same source dispatch before
+    # falling back to ordinary admission. Its receipt is a negative hint only.
+    batch_receipt = globals().get("_batch_source_dispatches", {}).get(("ci.yml", branch, head))
+    if batch_receipt is not None and 0 <= (now() - batch_receipt).total_seconds() < CI_DISPATCH_VISIBILITY_SECONDS:
+        notice(f"CI dispatch deferred: {head[:12]} batch dispatch visibility grace")
+        return False
+    if len(CI_DISPATCH_RECEIPTS) >= CI_DISPATCH_RECEIPT_LIMIT:
+        notice("CI dispatch deferred: exact-head visibility receipt capacity")
+        return False
+    # Record before the POST: a lost response may still create a run.
+    CI_DISPATCH_RECEIPTS[key] = (current, before)
     dispatch_ci(branch)
     for _ in range(6):
         if {r["id"] for r in relevant_runs(ci_runs(head), head, branch)} - before:
+            CI_DISPATCH_RECEIPTS.pop(key, None)
             return True
         sleep(5)
     return False
