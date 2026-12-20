@@ -103,7 +103,13 @@
       "additionalProperties": false,
       "properties": {
         "family": {
-          "enum": ["Fable", "Opus", "Sonnet", "Haiku", "GPT-6.2"]
+          "enum": [
+            "Fable",
+            "Opus",
+            "Sonnet",
+            "Haiku",
+            "GPT-6.2"
+          ]
         },
         "model": {
           "type": "string",
@@ -111,7 +117,9 @@
           "maxLength": 80
         }
       },
-      "required": ["family"]
+      "required": [
+        "family"
+      ]
     },
     "note": {
       "type": "string",
@@ -150,7 +158,9 @@
                 "uniqueItems": true
               }
             },
-            "required": ["asOf"]
+            "required": [
+              "asOf"
+            ]
           }
         }
       }
@@ -190,7 +200,9 @@
                 "uniqueItems": true
               }
             },
-            "required": ["sourceIds"]
+            "required": [
+              "sourceIds"
+            ]
           }
         }
       }
@@ -233,7 +245,11 @@
                 "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
               }
             },
-            "required": ["packageId", "selectedIds", "asOf"]
+            "required": [
+              "packageId",
+              "selectedIds",
+              "asOf"
+            ]
           }
         }
       }
@@ -466,7 +482,13 @@
               "priorities": {
                 "type": "array",
                 "items": {
-                  "enum": ["P0", "P1", "P2", "P3", "UNKNOWN"]
+                  "enum": [
+                    "P0",
+                    "P1",
+                    "P2",
+                    "P3",
+                    "UNKNOWN"
+                  ]
                 },
                 "minItems": 1,
                 "maxItems": 5,
@@ -506,15 +528,25 @@
                 "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
               },
               "role": {
-                "enum": ["REVIEWER", "IMPROVER"]
+                "enum": [
+                  "REVIEWER",
+                  "IMPROVER"
+                ]
               },
               "ttl": {
                 "type": "integer",
                 "minimum": 60,
                 "maximum": 14400
+              },
+              "preparedRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
               }
             },
-            "required": ["packageId", "role"]
+            "required": [
+              "packageId",
+              "role"
+            ]
           }
         }
       }
@@ -550,9 +582,16 @@
                 "minItems": 0,
                 "maxItems": 50,
                 "uniqueItems": true
+              },
+              "submissionRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
               }
             },
-            "required": ["packageId", "fence"]
+            "required": [
+              "packageId",
+              "fence"
+            ]
           }
         }
       }
@@ -604,7 +643,10 @@
                 "maxLength": 200
               }
             },
-            "required": ["packageId", "fence"]
+            "required": [
+              "packageId",
+              "fence"
+            ]
           }
         }
       }
@@ -637,7 +679,10 @@
                 "maximum": 14400
               }
             },
-            "required": ["packageId", "fence"]
+            "required": [
+              "packageId",
+              "fence"
+            ]
           }
         }
       }
@@ -699,7 +744,9 @@
                 "uniqueItems": true
               }
             },
-            "required": ["packageId"]
+            "required": [
+              "packageId"
+            ]
           }
         }
       }
@@ -760,7 +807,9 @@
                 "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$"
               }
             },
-            "required": ["propositionIds"]
+            "required": [
+              "propositionIds"
+            ]
           }
         }
       }
@@ -806,7 +855,13 @@
               "priorities": {
                 "type": "array",
                 "items": {
-                  "enum": ["P0", "P1", "P2", "P3", "UNKNOWN"]
+                  "enum": [
+                    "P0",
+                    "P1",
+                    "P2",
+                    "P3",
+                    "UNKNOWN"
+                  ]
                 },
                 "minItems": 1,
                 "maxItems": 5,
@@ -876,7 +931,9 @@
                 "maxLength": 120
               }
             },
-            "required": ["submissionRequestIds"]
+            "required": [
+              "submissionRequestIds"
+            ]
           }
         }
       }
@@ -909,10 +966,16 @@
               }
             },
             "dependentRequired": {
-              "expectedHead": ["expectedBase"],
-              "expectedBase": ["expectedHead"]
+              "expectedHead": [
+                "expectedBase"
+              ],
+              "expectedBase": [
+                "expectedHead"
+              ]
             },
-            "required": ["publicationRequestId"]
+            "required": [
+              "publicationRequestId"
+            ]
           }
         }
       }
@@ -947,6 +1010,9 @@
                 "maximum": 25
               },
               "includeRejected": {
+                "type": "boolean"
+              },
+              "prepareFirst": {
                 "type": "boolean"
               }
             },
@@ -989,7 +1055,10 @@
                 "maximum": 400000
               }
             },
-            "required": ["sourceId", "passageIds"]
+            "required": [
+              "sourceId",
+              "passageIds"
+            ]
           }
         }
       }
@@ -1019,7 +1088,9 @@
                 "uniqueItems": true
               }
             },
-            "required": ["passageIds"]
+            "required": [
+              "passageIds"
+            ]
           }
         }
       }
@@ -1053,7 +1124,9 @@
                 "maximum": 50
               }
             },
-            "required": ["query"]
+            "required": [
+              "query"
+            ]
           }
         }
       }
@@ -1096,7 +1169,10 @@
                 "description": "LR7 quality assessments (quality-assessment.schema.json) of this review; reviews only"
               }
             },
-            "required": ["fence", "result"]
+            "required": [
+              "fence",
+              "result"
+            ]
           }
         }
       }
@@ -1131,7 +1207,9 @@
                 "maximum": 10
               }
             },
-            "required": ["assessmentIds"]
+            "required": [
+              "assessmentIds"
+            ]
           }
         }
       }
@@ -1168,7 +1246,11 @@
                 "description": "Reviewer-authored temporal attestations (temporal-attestation.schema.json)"
               }
             },
-            "required": ["packageId", "fence", "attestations"]
+            "required": [
+              "packageId",
+              "fence",
+              "attestations"
+            ]
           }
         }
       }
@@ -1198,7 +1280,9 @@
                 "uniqueItems": true
               }
             },
-            "required": ["propositionIds"]
+            "required": [
+              "propositionIds"
+            ]
           }
         }
       }
@@ -1455,7 +1539,11 @@
               "checks": {
                 "type": "array",
                 "items": {
-                  "enum": ["schema", "evidence", "graph"]
+                  "enum": [
+                    "schema",
+                    "evidence",
+                    "graph"
+                  ]
                 },
                 "minItems": 1,
                 "uniqueItems": true
@@ -1500,7 +1588,13 @@
               "checks": {
                 "type": "array",
                 "items": {
-                  "enum": ["schema", "evidence", "graph", "results", "history"]
+                  "enum": [
+                    "schema",
+                    "evidence",
+                    "graph",
+                    "results",
+                    "history"
+                  ]
                 },
                 "minItems": 1,
                 "uniqueItems": true
@@ -1607,7 +1701,9 @@
                 "type": "boolean"
               }
             },
-            "required": ["asOf"]
+            "required": [
+              "asOf"
+            ]
           }
         }
       }
@@ -1634,7 +1730,9 @@
                 "type": "boolean"
               }
             },
-            "required": ["asOf"]
+            "required": [
+              "asOf"
+            ]
           }
         }
       }
@@ -1664,7 +1762,13 @@
               "modes": {
                 "type": "array",
                 "items": {
-                  "enum": ["ACTIONABLE", "CONTEXTUAL", "HISTORICAL", "RESTRICTED", "EXCLUDED"]
+                  "enum": [
+                    "ACTIONABLE",
+                    "CONTEXTUAL",
+                    "HISTORICAL",
+                    "RESTRICTED",
+                    "EXCLUDED"
+                  ]
                 },
                 "minItems": 1,
                 "maxItems": 5,
@@ -1741,7 +1845,9 @@
                 "type": "boolean"
               }
             },
-            "required": ["asOf"]
+            "required": [
+              "asOf"
+            ]
           }
         }
       }
@@ -1801,7 +1907,9 @@
                 "uniqueItems": true
               }
             },
-            "required": ["sourceIds"]
+            "required": [
+              "sourceIds"
+            ]
           }
         }
       }
@@ -1825,7 +1933,9 @@
                 "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
               }
             },
-            "required": ["acquisitionRequestId"]
+            "required": [
+              "acquisitionRequestId"
+            ]
           }
         }
       }
@@ -1853,7 +1963,10 @@
                 "pattern": "^[a-z0-9-]{1,160}$"
               }
             },
-            "required": ["acquisitionRequestId", "sourceId"]
+            "required": [
+              "acquisitionRequestId",
+              "sourceId"
+            ]
           }
         }
       }
@@ -1883,7 +1996,9 @@
                 "uniqueItems": true
               }
             },
-            "required": ["assessmentIds"]
+            "required": [
+              "assessmentIds"
+            ]
           }
         }
       }
@@ -1915,7 +2030,11 @@
                 "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
               }
             },
-            "required": ["proposalRequestId", "assessmentId", "verificationSubmissionId"]
+            "required": [
+              "proposalRequestId",
+              "assessmentId",
+              "verificationSubmissionId"
+            ]
           }
         }
       }
@@ -1945,17 +2064,25 @@
                       "pattern": "^lk-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
                     },
                     "phase": {
-                      "enum": ["INITIAL_REVIEW", "FINAL_REVIEW"]
+                      "enum": [
+                        "INITIAL_REVIEW",
+                        "FINAL_REVIEW"
+                      ]
                     }
                   },
-                  "required": ["propositionId", "phase"]
+                  "required": [
+                    "propositionId",
+                    "phase"
+                  ]
                 },
                 "minItems": 1,
                 "maxItems": 10,
                 "uniqueItems": true
               }
             },
-            "required": ["targets"]
+            "required": [
+              "targets"
+            ]
           }
         }
       }
@@ -1989,14 +2116,19 @@
                       "minLength": 1
                     }
                   },
-                  "required": ["passageId", "provision"]
+                  "required": [
+                    "passageId",
+                    "provision"
+                  ]
                 },
                 "minItems": 1,
                 "maxItems": 10,
                 "uniqueItems": true
               }
             },
-            "required": ["passages"]
+            "required": [
+              "passages"
+            ]
           }
         }
       }
@@ -2034,7 +2166,11 @@
                 "description": "Reviewer-authored records following history-reconciliation-protocol.md; validated by the Factory"
               }
             },
-            "required": ["packageId", "fence", "records"]
+            "required": [
+              "packageId",
+              "fence",
+              "records"
+            ]
           }
         }
       }
@@ -2058,7 +2194,9 @@
                 "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
               }
             },
-            "required": ["verificationRequestId"]
+            "required": [
+              "verificationRequestId"
+            ]
           }
         }
       }
@@ -2112,7 +2250,9 @@
                 "maximum": 50
               }
             },
-            "required": ["asOf"]
+            "required": [
+              "asOf"
+            ]
           }
         }
       }
@@ -2140,7 +2280,10 @@
                 "type": "object"
               }
             },
-            "required": ["asOf", "mapping"]
+            "required": [
+              "asOf",
+              "mapping"
+            ]
           }
         }
       }
@@ -2173,7 +2316,11 @@
                 "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
               }
             },
-            "required": ["proposalRequestId", "verificationSubmissionId", "asOf"]
+            "required": [
+              "proposalRequestId",
+              "verificationSubmissionId",
+              "asOf"
+            ]
           }
         }
       }
@@ -2205,7 +2352,11 @@
                 "type": "object"
               }
             },
-            "required": ["verificationRequestId", "asOf", "facts"]
+            "required": [
+              "verificationRequestId",
+              "asOf",
+              "facts"
+            ]
           }
         }
       }

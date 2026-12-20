@@ -671,7 +671,7 @@ class Executor:
 
 def op_queue_build(ex, request, given):
     p = params(given, optional={"scope": scope, "size": integer(1, 25), "maxSize": integer(1, 25),
-                                "includeRejected": boolean})
+                                "includeRejected": boolean, "prepareFirst": boolean})
     size, max_size = p.get("size", 20), p.get("maxSize", 25)
     if size > max_size:
         raise invalid("size must not exceed maxSize")
@@ -679,7 +679,25 @@ def op_queue_build(ex, request, given):
                               protocol.CURRENT_PROTOCOL_VERSION, include_rejected=p.get("includeRejected", False))
     summary = [{"packageId": k["packageId"], "workId": k["workId"], "priority": k["priority"], "size": k["size"],
                 "regulatoryIds": k["regulatoryIds"]} for k in built["packages"]]
-    return {"snapshot": built["snapshot"], "scope": built["scope"], "packages": summary}, {"queue.json": queue.dump(built)}
+    result = {"snapshot": built["snapshot"], "scope": built["scope"], "packages": summary}
+    files = {"queue.json": queue.dump(built)}
+    if p.get("prepareFirst"):
+        # Preparation is deliberately read-only; a concurrent claim remains possible.
+        active = {m["id"] for claim in ex.ledger_factory().load()["claims"]
+                  if ex.live_claim_view(claim, ex.now()) is not None
+                  for m in claim["members"]}
+        candidate = next((k for k in built["packages"]
+                          if not active.intersection(m["id"] for m in k["members"])), None)
+        if candidate is not None:
+            prepared, prepared_files = op_bundle_review(ex, request, {
+                "propositionIds": [m["id"] for m in candidate["members"]],
+                "includeChecks": True, "prepared": True})
+            prepared["preparation"]["packageId"] = candidate["packageId"]
+            result["preparedReview"] = prepared
+            files.update(prepared_files)
+        else:
+            result["preparedReview"] = None
+    return result, files
 
 
 def op_packages_define(ex, request, given):
@@ -874,9 +892,43 @@ def verify_adversarial_binding(ex, snap, binding):
         raise Refusal("STALE", "ADVERSARIAL_BINDING_CHANGED", "proposition, dependency, source or policy changed")
 
 
+def prepared_claim_reference(ex, request, p, package, base):
+    """Reuse a canonical preparation across runners, never across changed snapshots.
+    Only a pre-claim response belonging to this session is eligible here.
+    """
+    rid = p["preparedRequestId"]
+    response = ex.stored_response(rid)
+    if (not response or response.get("requestId") != rid or response.get("status") != "OK"
+            or response.get("sessionId") != request["sessionId"]):
+        raise Refusal("CONFLICT", "PREPARATION_NOT_BOUND", "no accepted preparation for this session")
+    operation = response.get("operation")
+    result = response.get("result") or {}
+    if operation == "queue.build":
+        result = result.get("preparedReview") or {}
+    elif operation != "bundle.review":
+        raise invalid("preparedRequestId must identify a prepared review or queue response")
+    prepared = result.get("preparation") or {}
+    members = {m["id"]: results_mod.member_digest(m) for m in package["members"]}
+    if (prepared.get("packageId") != package["packageId"]
+            or prepared.get("baseCommit") != base
+            or response.get("execution", {}).get("executorCommit") != base
+            or {m["id"]: m["digest"] for m in result.get("members", [])} != members):
+        raise Refusal("STALE", "PREPARATION_STALE", "package members or pinned executor snapshot changed")
+    index_path = response_file(rid, "review-bundle-index.json")
+    bundle_path = response_file(rid, "review-bundle.md")
+    nav = json.loads(repair_bound_file(ex, response, index_path))
+    bound = [f for f in response.get("files", []) if f.get("path") == bundle_path]
+    if (len(bound) != 1 or bound[0].get("sha256") != nav.get("sha256")
+            or bound[0].get("bytes") != nav.get("bytes")):
+        raise Refusal("CONFLICT", "PREPARATION_NOT_BOUND", "bundle index and manifest disagree")
+    return {"requestId": rid, "baseCommit": base, "packageId": package["packageId"],
+            "bundleSha256": nav["sha256"], "states": prepared["states"]}
+
+
 def op_claim(ex, request, given):
     p = params(given, required={"packageId": PACKAGE, "role": claims.ROLES},
-               optional={"ttl": integer(60, claims.MAX_TTL), "queueRequestId": REQUEST_REF})
+               optional={"ttl": integer(60, claims.MAX_TTL), "queueRequestId": REQUEST_REF,
+                         "preparedRequestId": REQUEST_REF})
     led = ex.ledger(request)
     again = replayed(ex, led, request)
     if again:
@@ -947,10 +999,19 @@ def op_claim(ex, request, given):
     from . import quality
     evidence_blockers = quality.package_binding_blockers(ex.root, package["members"])
     base = ex.member_base_commit() if ordinary else ex.snapshot(False)["baseCommit"]
+    preparation = None
+    if "preparedRequestId" in p:
+        if p["role"] != "REVIEWER" or package.get("scope", "").startswith(
+                ("adversarial:", "temporal:", "reconciliation:", "remediation:")):
+            raise invalid("preparedRequestId is only supported for ordinary semantic review claims")
+        preparation = prepared_claim_reference(ex, request, p, package, base)
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
     view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
-    return {"revision": revision, "fence": led.last_fence, "claim": view,
-            "leaseUsable": view is not None, "replayed": False, "evidenceBindingBlockers": evidence_blockers}, {}
+    result = {"revision": revision, "fence": led.last_fence, "claim": view,
+              "leaseUsable": view is not None, "replayed": False, "evidenceBindingBlockers": evidence_blockers}
+    if preparation is not None:
+        result["preparedReview"] = preparation
+    return result, {}
 
 
 def op_renew(ex, request, given):
@@ -996,17 +1057,55 @@ def own_improvements(ex, led, request, package_id, current):
     return adjusted
 
 
+def completion_from_submission(ex, request, p):
+    """Bind completion to a durable, accepted review at this exact claim fence.
+    This is not a two-ref atomic transaction. A lost acknowledgement is recovered
+    through the normal immutable request and ledger replay path.
+    """
+    rid = p["submissionRequestId"]
+    response = ex.stored_response(rid)
+    meta = (response or {}).get("result") or {}
+    if (not response or response.get("requestId") != rid or response.get("status") != "OK"
+            or response.get("operation") != "submit.result"
+            or response.get("sessionId") != request["sessionId"]
+            or meta.get("reviewerSession") != request["sessionId"]
+            or meta.get("packageId") != p["packageId"] or meta.get("fence") != p["fence"]
+            or meta.get("phase") not in REVIEW_PHASES):
+        raise Refusal("CONFLICT", "COMPLETION_SUBMISSION_NOT_BOUND", "no accepted review at this session/package/fence")
+    name = meta.get("resultFile")
+    if (not isinstance(name, str) or not RESULT_FILE.fullmatch(name)
+            or ex.store.read(f"staged-names/{name}") != rid.encode()):
+        raise Refusal("CONFLICT", "COMPLETION_SUBMISSION_NOT_BOUND", "missing immutable submission marker")
+    result = json.loads(repair_bound_file(ex, response, f"submissions/{rid}/result.json"))
+    claim = ex.require_live_claim(request, p["packageId"], p["fence"], "REVIEWER")
+    assigned = {m["id"] for m in claim["members"]}
+    blocked = sorted(b["propositionId"] for b in result["blocked"])
+    if (result["actor"]["sessionId"] != request["sessionId"] or result["actor"]["role"] != "REVIEWER"
+            or result["packageId"] != p["packageId"] or result["phase"] != meta["phase"]
+            or set(result["assigned"]) != assigned
+            or set(blocked) | {i["propositionId"] for i in result["items"]} != assigned
+            or ("blocked" in p and sorted(p["blocked"]) != blocked)):
+        raise Refusal("CONFLICT", "COMPLETION_SUBMISSION_NOT_BOUND", "completion coverage differs from staged result")
+    return blocked
+
+
 def op_complete(ex, request, given):
     p = params(given, required={"packageId": PACKAGE, "fence": FENCE},
-               optional={"blocked": id_list(protocol.PROP_ID, "proposition IDs", low=0, high=50)})
+               optional={"blocked": id_list(protocol.PROP_ID, "proposition IDs", low=0, high=50),
+                         "submissionRequestId": REQUEST_REF})
     led = ex.ledger(request)
     again = replayed(ex, led, request)
     if again:
         return again, {}
+    blocked = (completion_from_submission(ex, request, p) if "submissionRequestId" in p
+               else p.get("blocked", []))
     current = own_improvements(ex, led, request, p["packageId"], ex.current_digests())
-    revision = led.retrying(lambda: led.complete(p["packageId"], request["sessionId"], current, p.get("blocked", []),
+    revision = led.retrying(lambda: led.complete(p["packageId"], request["sessionId"], current, blocked,
                                                  None, fence=p["fence"], advance=True))
-    return {"revision": revision, "replayed": False}, {}
+    result = {"revision": revision, "replayed": False}
+    if "submissionRequestId" in p:
+        result.update(submissionRequestId=p["submissionRequestId"], blocked=blocked)
+    return result, {}
 
 
 def op_status(ex, request, given):
@@ -1153,8 +1252,9 @@ def op_bundle_review(ex, request, given):
         context, context_files = op_bundle_context(ex, request, {
             "propositionIds": ids, "budget": p.get("contextBudget", 24000)})
         navigation = json.loads(index_data)
+        article_leads = review_preparation.same_article_leads(ex.root, records)
         selected, omitted = review_preparation.passage_leads(
-            records, navigation, context_files, p.get("prefetchLimit", 50))
+            records, navigation, context_files, p.get("prefetchLimit", 50), article_leads)
         # An absent locator must not prevent retrieval of the available evidence.
         known = passage_sources(ex.root, selected)
         missing = [pid for pid in selected if pid not in known]
@@ -1168,7 +1268,8 @@ def op_bundle_review(ex, request, given):
             review_preparation.diagnostics(records, navigation, context_files, missing, omitted, checks),
             baseCommit=ex.member_base_commit(), packageId=p.get("packageId"),
             context=context, prefetchedPassageIds=available, prefetchedBytes=sum(map(len, passage_files.values())),
-            contextBytes=sum(map(len, context_files.values())))
+            contextBytes=sum(map(len, context_files.values())), sameArticleCandidateIds=article_leads,
+            temporalCuePassageIds=review_preparation.temporal_passage_leads(passage_files))
     return result, files
 
 

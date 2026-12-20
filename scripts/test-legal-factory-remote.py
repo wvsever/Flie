@@ -4195,6 +4195,41 @@ class ReadOperationsTest(Fixture):
                                                             "limitations": ["Expired transitional period"]}))
         self.assertFalse(review_preparation.diagnostics([], {}, {}, [], [], [])["blindnessVerified"])
 
+    def test_preparation_claim_reference_reuses_exact_immutable_bundle(self):
+        ex = self.runner()
+        qid, package = self.define(ex, [1])
+        prepared = self.ok(ex, "bundle.review", {"packageId": package["packageId"],
+                                                   "queueRequestId": qid, "prepared": True})
+        claim = self.ok(self.runner(), "claims.claim", {"packageId": package["packageId"],
+                          "role": "REVIEWER", "queueRequestId": qid,
+                          "preparedRequestId": prepared["requestId"]})
+        self.assertEqual(claim["result"]["preparedReview"]["requestId"], prepared["requestId"])
+
+    def test_completion_rejects_unaccepted_submission(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        response = self.send(ex, self.request("claims.complete", {"packageId": package["packageId"],
+                             "fence": fence, "submissionRequestId": "fr-" + str(uuid.uuid4())}))
+        self.assertEqual(response["errors"][0]["code"], "COMPLETION_SUBMISSION_NOT_BOUND")
+        self.assertEqual(ex.require_live_claim({"sessionId": SESSION_A}, package["packageId"], fence)["state"],
+                         "CLAIMED")
+
+    def test_same_article_candidates_and_temporal_cues_are_not_approval(self):
+        from legalfactory import review_preparation
+        ex = self.runner()
+        passage = "p-" + f"{1:024x}"
+        note = "p-" + "a" * 24
+        unrelated = "p-" + "b" * 24
+        path = ex.root / remote.PASSAGES / "src-a.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(json.dumps({"id": p, "article": a}) for p, a in
+                                    [(passage, "Art. 30bis"), (note, "Art. 30bis"),
+                                     (unrelated, "Art. 31")]) + "\n")
+        leads = review_preparation.same_article_leads(ex.root, [prop(1)])
+        self.assertEqual(leads, [note])
+        self.assertEqual(review_preparation.temporal_passage_leads({
+            "passages/" + note + ".txt": b"Inwerkingtreding : 01-01-2027"}), [note])
+
     def test_prepared_review_rejects_mixed_selection_and_unprepared_options(self):
         ex = self.runner()
         for parameters in ({"propositionIds": [pid(1)], "prefetchLimit": 1},
