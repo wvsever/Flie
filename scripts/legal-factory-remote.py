@@ -16,6 +16,8 @@ import collections
 import concurrent.futures
 import datetime
 import heapq
+import importlib.util
+import tempfile
 import itertools
 import json
 import os
@@ -1334,6 +1336,89 @@ def cmd_report(args):
     return 0
 
 
+def cmd_bulk_plan(args):
+    """Persist one ordinary publish.prepare request before the publication sweep.
+
+    The workflow owns the publication concurrency group. The request branch is
+    append-only; pending requests are recovered before further admission.
+    """
+    if args.lane != "publication":
+        raise SystemExit("bulk-plan requires the publication lane")
+    spec = importlib.util.spec_from_file_location(
+        "publication_health", ROOT / "scripts/legal-factory-publication-health.py")
+    health = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(health)
+    branch = remote.REQUEST_PREFIX + health.BULK_SESSION
+    main_ref = fetch_main(args)
+    main = git("rev-parse", main_ref).strip()
+    if main != git("rev-parse", "HEAD").strip():
+        step_summary("Bulk publication admission", {"trigger": "MAIN_ADVANCED"})
+        return 0
+    ex = executor(args)
+    ex.store.refresh()
+    tip = fetch_request_tip(args, branch)
+    if tip:
+        if branch_problem(tip, main_ref):
+            raise claims.LedgerError("bulk request branch is not clean")
+        answered = answered_ids(ex)
+        if any(path.rsplit("/", 1)[1][:-5] not in answered
+               for path, _ in request_entries(tip)):
+            step_summary("Bulk publication admission", {"trigger": "UNANSWERED_BULK_REQUEST"})
+            return 0
+    markerless = sorted(health.valid_ids(ex.store.names("submissions"))
+                        - health.valid_ids(ex.store.names("publications")))
+    if not markerless or len(markerless) > 500:
+        step_summary("Bulk publication admission", {"trigger": "EMPTY" if not markerless else "INVENTORY_LIMIT",
+                                                     "markerlessSubmissions": len(markerless)})
+        return 0
+    receipt_paths = {remote.response_path(rid) for rid in markerless}
+    ids = set(markerless)
+    health.prefetch_blobs(ex.store, (sha for path, sha in ex.store.blobs("responses").items()
+                                     if path in receipt_paths))
+    health.prefetch_blobs(ex.store, (sha for path, sha in ex.store.blobs("submissions").items()
+                                     if path.split("/")[1] in ids))
+    report = health.staged_report(ex.store, ROOT, args.remote, main, markerless)
+    report["sampleComplete"] = report["classified"] == len(markerless)
+    plan = health.review_publication_plan(report, ex.now())
+    plan["markerlessSubmissions"] = len(markerless)
+    print("Bulk publication plan: " + json.dumps(plan, sort_keys=True), flush=True)
+    if plan["trigger"] not in {"TARGET_REACHED", "SUBMISSION_LIMIT", "AGE_LIMIT", "SPLIT_RETRY"}:
+        step_summary("Bulk publication admission", plan)
+        return 0
+    if remote.remote_branch_tip(ex, args.main) != main:
+        return 0
+    ex.store.refresh()
+    if any(ex.store.exists(f"publications/{rid}") for rid in plan["submissionRequestIds"]):
+        return 0
+    if fetch_request_tip(args, branch) != tip:
+        return 0
+    request_id = f"fr-{uuid.uuid4()}"
+    request = {"schemaVersion": remote.SCHEMA_VERSION, "requestId": request_id,
+               "sessionId": health.BULK_SESSION, "operation": "publish.prepare",
+               "parameters": {"submissionRequestIds": plan["submissionRequestIds"],
+                              "title": f"Legal factory: bulk review ({plan['propositionCount']} propositions)"},
+               "baseCommit": main, "createdAt": remote.stamp(ex.now())}
+    raw = remote.pretty(request)
+    remote.validate_request(raw, request_id + ".json", health.BULK_SESSION)
+    # Private index, no execution of code on the request branch, no force push.
+    with tempfile.TemporaryDirectory() as tmp:
+        env = git_env({"GIT_INDEX_FILE": str(pathlib.Path(tmp) / "index")})
+        def plumbing(*command, data=None):
+            return subprocess.run(["git", *command], cwd=ROOT, input=data, env=env,
+                                  capture_output=True, check=True).stdout.decode().strip()
+        parent = tip or main
+        plumbing("read-tree", parent)
+        blob = plumbing("hash-object", "-w", "--stdin", data=raw)
+        path = f"{remote.REQUEST_DIR}/{request_id}.json"
+        plumbing("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
+        tree = plumbing("write-tree")
+        commit = plumbing("commit-tree", tree, "-p", parent, "-m", f"Bulk publication request {request_id}")
+        plumbing("push", args.remote, f"{commit}:refs/heads/{branch}")
+    plan.update(requestId=request_id, requestCommit=commit, durableRequest=True)
+    step_summary("Bulk publication admission", plan)
+    return 0
+
+
 def cmd_new_request(args):
     try:
         parameters = json.loads(args.parameters)
@@ -1404,6 +1489,8 @@ def main(argv=None):
     s.add_argument("--hours", type=int, default=6)
     s.add_argument("--sample-limit", type=int, default=100)
     s.set_defaults(fn=cmd_report)
+    s = sub.add_parser("bulk-plan")
+    s.set_defaults(fn=cmd_bulk_plan)
     s = sub.add_parser("new-request")
     s.add_argument("--session", required=True)
     s.add_argument("--operation", required=True, choices=sorted(remote.OPERATIONS))
