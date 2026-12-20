@@ -50,6 +50,39 @@ RUN_49164526632 = [
 EXIT_1 = [{"title": "", "message": "Process completed with exit code 1."}]
 
 
+class RetainedQueueTrace(unittest.TestCase):
+    def test_trace_filters_untrusted_fields_and_retains_confirmed_merges(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"QUEUE_TRACE_DIR": directory}):
+            with patch.object(q, "TRACE_COUNT", 0), patch.object(q, "TRACE_DROPPED", 0), \
+                    patch.object(q, "TRACE_FAILED", False), patch.object(q, "TRACE_MERGED", set()), \
+                    patch.object(q, "TRACE_GROUPS", set()), patch.object(q, "TRACE_DEPTH", []):
+                q.trace("queue_snapshot", ready=3)
+                q.notice('Queue batch diagnostic v1: ' + json.dumps(
+                    {"event": "abandon_requested", "group": 8, "reason": "CI_RUNNER_WAIT_EXHAUSTED",
+                     "head": "a" * 40, "unsupportedPaths": ["private/path"], "body": "secret text"}))
+                q.notice('Queue batch diagnostic v1: ' + json.dumps(
+                    {"event": "merged", "group": 9, "members": [1, 2]}))
+                q.trace("source_merged", pr=3, base="b" * 40)
+                q.trace_summary(True)
+                records = [json.loads(line) for line in (pathlib.Path(directory) / "events.jsonl").read_text().splitlines()]
+                self.assertEqual([r["sequence"] for r in records], [1, 2, 3, 4, 5])
+                self.assertNotIn("body", records[1])
+                self.assertNotIn("unsupportedPaths", records[1])
+                self.assertEqual(records[1]["reason"], "CI_RUNNER_WAIT_EXHAUSTED")
+                report = json.loads((pathlib.Path(directory) / "worker.json").read_text())
+                self.assertEqual(report["sourcePrsMergedObserved"], [1, 2, 3])
+                self.assertEqual(report["integrationGroupsMergedObserved"], [9])
+                self.assertEqual(report["firstObservedReadyDepth"], 3)
+
+    def test_trace_cap_reports_dropped_events(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"QUEUE_TRACE_DIR": directory}):
+            with patch.object(q, "TRACE_COUNT", 0), patch.object(q, "TRACE_DROPPED", 0), \
+                    patch.object(q, "TRACE_FAILED", False), patch.object(q, "TRACE_LIMIT", 1):
+                q.trace("worker_start")
+                q.trace("worker_summary")
+                self.assertEqual(q.TRACE_DROPPED, 1)
+
+
 class WakeRouting(unittest.TestCase):
     @unittest.skipUnless(shutil.which("jq") and shutil.which("bash"), "wake workflow tools unavailable")
     def test_exact_head_filter_and_conservative_fallback(self):
