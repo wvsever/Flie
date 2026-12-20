@@ -364,6 +364,33 @@ class BatchTests(unittest.TestCase):
                                  ((A, "research/a", 123, 1, "in_progress"),), clock, 0)
         return q, prs, clock, run
 
+    def test_mixed_preparation_wait_requires_both_halves(self):
+        for sync_pending, ci_pending in ((True, True), (True, False),
+                                         (False, True), (False, False)):
+            with self.subTest(sync_pending=sync_pending, ci_pending=ci_pending):
+                q, prs, clock, run = self.pending_ci_poll_fixture()
+                q._batch_sync_poll_hint = ("sync",)
+                with patch.object(batch, "pending_sync_poll", return_value=sync_pending) as sync, \
+                        patch.object(batch, "pending_ci_poll", return_value=ci_pending) as ci:
+                    self.assertEqual(batch.pending_preparation_poll(q, prs, BASE),
+                                     sync_pending and ci_pending)
+                    sync.assert_called_once_with(q, prs, BASE)
+                    if sync_pending:
+                        ci.assert_called_once_with(q, prs, BASE)
+                    else:
+                        ci.assert_not_called()
+                    if not (sync_pending and ci_pending):
+                        self.assertIsNone(q._batch_sync_poll_hint)
+                        self.assertIsNone(q._batch_ci_poll_hint)
+
+    def test_mixed_hint_accepts_one_stale_member(self):
+        q, prs, clock, ids = self.pending_sync_poll_fixture()
+        q._batch_sync_poll_hint = None
+        batch.remember_pending_sync_poll(q, prs, BASE, prs[:1])
+        self.assertIsNone(q._batch_sync_poll_hint)
+        batch.remember_pending_sync_poll(q, prs, BASE, prs[:1], mixed=True)
+        self.assertEqual(len(q._batch_sync_poll_hint[2]), 1)
+
     def test_pending_ci_wait_skips_two_scans_then_rechecks_admission(self):
         q, prs, clock, run = self.pending_ci_poll_fixture()
         with patch.object(batch, "group_pr", return_value=False), \
