@@ -241,6 +241,25 @@ class PreparedPoolTest(Fixture):
         self.assertEqual(empty["fallback"]["operation"], "queue.build")
         self.assertEqual(len(self.runner().ledger_factory().load()["claims"]), 2)
 
+    def test_prepared_allocation_telemetry_distinguishes_hits_and_fallbacks(self):
+        ex = self.runner()
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), mock.patch("builtins.print") as output:
+            empty = self.ok(ex, "claims.nextPrepared", {})["result"]
+            self.assertEqual(self.refill(ex)["status"], "OK")
+            hit = self.ok(ex, "claims.nextPrepared", {})["result"]
+            full = self.ok(ex, "claims.nextPrepared", {}, SESSION_B)["result"]
+        self.assertEqual(empty["poolStatus"], "POOL_EMPTY")
+        self.assertEqual(hit["poolStatus"], "ALLOCATED")
+        self.assertEqual(full["poolStatus"], "POOL_EMPTY")
+        prefix = "Factory prepared allocation v1: "
+        events = [json.loads(call.args[0][len(prefix):]) for call in output.call_args_list
+                  if call.args and isinstance(call.args[0], str) and call.args[0].startswith(prefix)]
+        self.assertEqual([event["outcome"] for event in events],
+                         ["NO_CURRENT_POOL", "ALLOCATED", "ALL_CLAIMED"])
+        self.assertEqual(events[1]["allocatedPropositions"], hit["claim"]["size"])
+        for field in ("manifestSeconds", "claimFilterSeconds", "coverageSeconds", "bindingSeconds", "ledgerSeconds"):
+            self.assertGreaterEqual(events[1][field], 0)
+
     def test_pool_claim_replays_same_fence_and_bundle_after_lost_response(self):
         ex = self.runner()
         prepared = self.refill(ex)
@@ -4508,8 +4527,10 @@ class ReadOperationsTest(Fixture):
         path = ex.root / remote.PASSAGES / "src-a.jsonl"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"id": passage}) + "\n")
-        response = self.ok(ex, "bundle.review", {"propositionIds": [pid(1), pid(2)],
-                                                 "prepared": True, "prefetchLimit": 1})
+        with mock.patch.object(remote, "passage_sources", wraps=remote.passage_sources) as resolve:
+            response = self.ok(ex, "bundle.review", {"propositionIds": [pid(1), pid(2)],
+                                                     "prepared": True, "prefetchLimit": 1})
+        resolve.assert_called_once()
         preparation = response["result"]["preparation"]
         self.assertFalse(preparation["legalApproval"])
         self.assertFalse(preparation["temporalApplicabilityVerified"])
