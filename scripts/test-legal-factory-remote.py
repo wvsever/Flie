@@ -560,6 +560,7 @@ class PublicationCheckpointTest(unittest.TestCase):
         now = datetime.datetime(2026, 12, 20, 12, tzinfo=datetime.timezone.utc)
         rows = [{"state": "NO_PREPARE_REQUEST_OBSERVED", "submissionRequestId": ids[i],
                  "acceptedAt": remote.stamp(now - datetime.timedelta(seconds=100-i)),
+                 "reviewFileCount": 11,
                  "reviewPropositionIds": [pid(n) for n in range(i*10, (i+1)*10)]}
                 for i in range(12)]
         staged = {"sampleComplete": True, "preparationInventoryCompleteForRetainedTips": True,
@@ -583,6 +584,20 @@ class PublicationCheckpointTest(unittest.TestCase):
         plan = health.review_publication_plan(staged, now)
         self.assertEqual(plan["trigger"], "INVENTORY_INCOMPLETE")
         self.assertEqual(plan["submissionRequestIds"], [])
+        staged["sampleComplete"] = True
+        staged["rows"] = rows[:4]
+        for row in staged["rows"]:
+            row["state"] = "PREPARE_NON_OK_RECORDED"
+            row["preparations"] = [{"requestId": ids[50], "sessionId": health.BULK_SESSION,
+                                    "submissionCount": 4, "status": "FAILED",
+                                    "errors": ["PUBLICATION_CHECKS_FAILED"]}]
+        split = health.review_publication_plan(staged, now)
+        self.assertEqual(split["trigger"], "SPLIT_RETRY")
+        self.assertEqual(len(split["submissionRequestIds"]), 2)
+        for row in staged["rows"]:
+            row["preparations"][0]["submissionCount"] = 1
+        self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "WAIT")
+        self.assertEqual(len(health.review_publication_plan(staged, now)["quarantinedSubmissions"]), 4)
 
     def test_merged_tree_reconciliation_distinguishes_exact_paths_divergence_and_unknown(self):
         spec = importlib.util.spec_from_file_location(
