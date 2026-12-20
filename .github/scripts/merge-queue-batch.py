@@ -16,6 +16,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 from types import SimpleNamespace
@@ -58,6 +59,11 @@ SPEC_ATTEMPTS = 2
 _speculation_attempt = None
 STRUCTURAL_REJECTIONS = {"UNSUPPORTED_PATHS", "UNSUPPORTED_CHANGE", "BASE_PATH_CHANGED", "NAVIGATION_ONLY"}
 STRUCTURAL_CACHE_LIMIT = 256
+# A negative scheduling hint cannot authorize a merge, reserve main, or
+# suppress an active group. Re-evaluate even identical snapshots periodically.
+NEGATIVE_SCAN_MAX_SECONDS = 30
+NEGATIVE_SCAN_MAX_SKIPS = 2
+NEGATIVE_SCAN_MAX_ENTRIES = 32
 
 _spec = importlib.util.spec_from_file_location("ci_scope", Path(__file__).with_name("ci-scope.py"))
 _scope = importlib.util.module_from_spec(_spec)
@@ -1065,6 +1071,10 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
     committed_skips = []
     profiles = []
     rejected = structural_rejections(q)
+    if required_first is not None and (base, required_first[1]) in rejected:
+        batch_diagnostic(q, "reserved_structural_shortfall", base=base, pr=required_first[0],
+                         head=required_first[1], reason=rejected[(base, required_first[1])])
+        return [], []
     if sum(structural_key(base, p) not in rejected for p in queued) < 2:
         # No possible group even if every remaining mutable gate turns green.
         # Do not consume a fairness deferral or repeat prepare/CI API reads.
@@ -1078,7 +1088,8 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
     if ordering is not None and "ordered" in ordering:
         ordered = ordering["ordered"]
     else:
-        ordered = q.in_flight_first(queued)
+        rank = getattr(q, "rank_at_base", None)
+        ordered = rank(queued, base) if rank is not None else q.in_flight_first(queued)
         if ordering is not None:
             ordering["ordered"] = ordered
     if required_first is not None:
@@ -1087,7 +1098,12 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
         if len(reserved) != 1:
             return [], []
         ordered = reserved + [p for p in ordered if p["number"] != number]
-    pressure = workload_capacity(q)
+    if ordering is not None and "pressure" in ordering:
+        pressure = ordering["pressure"]
+    else:
+        pressure = workload_capacity(q)
+        if ordering is not None:
+            ordering["pressure"] = pressure
     for item in ordered[:LOOKAHEAD]:
         # Cached rejects can use the listed exact head only to decline batching.
         # A changed head is re-evaluated, and positive admission always reads
@@ -1165,6 +1181,44 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
 
 
 def scan(q, listed, owner, base, size, preparing=False, required_first=None):
+    """Suppress only repeated unsuccessful optional scans on the same live identity.
+
+    No successful cohort is cached. Membership, head, base, mode, reserved
+    head, label/order and listing metadata changes invalidate the hint.
+    Hidden CI/review changes are rechecked after at most two skipped scans
+    or 30 seconds; ordinary admission remains available in the meantime.
+    """
+    if not getattr(q, "BATCH_NEGATIVE_SCAN_ENABLED", False):
+        return scan_uncached(q, listed, owner, base, size, preparing, required_first)
+    signature = tuple((p["number"], p["head"]["sha"], p["head"]["ref"],
+                       (p["head"].get("repo") or {}).get("full_name"),
+                       tuple(sorted(q.labels(p))), p.get("updated_at"),
+                       p.get("mergeable"), p.get("mergeable_state"))
+                      for p in q.candidates(listed))
+    key = (base, owner, size, preparing, required_first, signature)
+    cache = getattr(q, "_batch_negative_scans", None)
+    if cache is None:
+        cache = q._batch_negative_scans = OrderedDict()
+    started = time.monotonic()
+    hint = cache.pop(key, None)
+    if hint is not None:
+        first, skips = hint
+        age = started - first
+        if 0 <= age < NEGATIVE_SCAN_MAX_SECONDS and skips < NEGATIVE_SCAN_MAX_SKIPS:
+            cache[key] = (first, skips + 1)
+            batch_diagnostic(q, "negative_scan_skipped", base=base, preparing=preparing,
+                             reason="UNCHANGED_NEGATIVE_SCAN", count=skips + 1,
+                             elapsedSeconds=int(age), candidates=len(signature))
+            return [], []
+    selected, deferred = scan_uncached(q, listed, owner, base, size, preparing, required_first)
+    if len(selected) < 2:
+        cache[key] = (time.monotonic(), 0)
+        while len(cache) > NEGATIVE_SCAN_MAX_ENTRIES:
+            cache.popitem(last=False)
+    return selected, deferred
+
+
+def scan_uncached(q, listed, owner, base, size, preparing=False, required_first=None):
     ordering = {}
     selected, skipped = scan_once(q, listed, owner, base, size, preparing, required_first, ordering=ordering)
     # A greedy singleton may have the wrong workload class or overlap with
@@ -1374,25 +1428,22 @@ def group_ci(q, pr, workflow, nonblocking=False):
         raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_NOT_VISIBLE")
     if state == "pending":
         run = q.latest_run(runs, head, ref)
-        # Match the ordinary queue's reservation policy: waiting for a runner
-        # is not active validation. Abandon only the integration reservation
-        # (or optional preparation), never mark an untested source as green.
-        waiting_for_runner = run["status"] in {"queued", "requested", "waiting", "pending"}
-        limit = min(q.CI_QUEUE_WAIT_MINUTES, q.CI_STUCK_MINUTES) if waiting_for_runner else q.CI_STUCK_MINUTES
-        age = q.now() - q.parse_time(run["created_at"])
+        # Same exact-attempt waiting policy as the ordinary queue. A queued
+        # aggregate check can follow several completed validation jobs.
+        reservation = _recovery.ci_wait_decision(run, q.now(), q.CI_QUEUE_WAIT_MINUTES,
+                                                 q.CI_STUCK_MINUTES, q.api)
         batch_diagnostic(q, "validation_run", pr=pr["number"], head=head,
                          base=pr["base"]["sha"], workflow=workflow, state=state,
-                         runId=run.get("id"), runAttempt=run.get("run_attempt"),
-                         status=run.get("status"), ageSeconds=int(max(0, age.total_seconds())))
-        if age > q.datetime.timedelta(minutes=limit):
-            reason = "CI_RUNNER_WAIT_EXHAUSTED" if waiting_for_runner else "CI_STUCK"
+                         runId=run.get("id"), runAttempt=run.get("run_attempt") or 1,
+                         status=run.get("status"), **reservation)
+        if reservation["expired"]:
             batch_diagnostic(q, "validation_reservation_expired", pr=pr["number"], head=head,
-                             workflow=workflow, status=run["status"], limitMinutes=limit,
-                             ageSeconds=int(age.total_seconds()), reason=reason)
-            raise _recovery.InfrastructureFailure("COMBINED_CI", reason)
+                             base=pr["base"]["sha"], workflow=workflow, status=run["status"],
+                             runId=run.get("id"), runAttempt=run.get("run_attempt") or 1, **reservation)
+            raise _recovery.InfrastructureFailure("COMBINED_CI", reservation["reason"])
         capture = getattr(q, "_batch_pending_ci_capture", None)
         if capture is not None and workflow == "ci.yml" and nonblocking:
-            capture[pr["number"]] = (head, ref, run["id"], run["status"])
+            capture[pr["number"]] = (head, ref, run["id"], run.get("run_attempt") or 1, run["status"])
         return "busy"
     if state == "failed":
         run = q.latest_run(runs, head, ref)
@@ -1654,11 +1705,11 @@ def preparation_queue_signature(q, listed):
                  for p in q.candidates(listed))
 
 
-def remember_pending_sync_poll(q, listed, base, stale):
+def remember_pending_sync_poll(q, listed, base, stale, mixed=False):
     """Save a read-only scheduling hint after actual sync filing/recovery."""
     ids = tuple(q.sync_request_id("batch:" + q.publication_id(pr["head"]["ref"]),
                                   pr["head"]["sha"], base) for pr in stale)
-    if len(ids) < 2 or len(set(ids)) != len(ids):
+    if len(ids) < (1 if mixed else 2) or len(set(ids)) != len(ids):
         return
     q._batch_sync_poll_hint = (base, preparation_queue_signature(q, listed),
                                ids, q.now(), 0)
@@ -1720,7 +1771,7 @@ def pending_ci_poll(q, listed, base):
                 or not 0 <= age < SYNC_POLL_MAX_SECONDS
                 or preparation_queue_signature(q, listed) != signature):
             return False
-        for head, ref, run_id, status in pending:
+        for head, ref, run_id, attempt, status in pending:
             response = q.api("GET", f"/actions/workflows/ci.yml/runs?head_sha={head}&per_page=100")
             runs = response["workflow_runs"]
             if response.get("total_count", len(runs)) > len(runs):
@@ -1728,12 +1779,26 @@ def pending_ci_poll(q, listed, base):
             if q.ci_state(runs, head, ref) != "pending":
                 return False
             run = q.latest_run(runs, head, ref)
-            if run is None or run["id"] != run_id or run["status"] != status:
+            if (run is None or run["id"] != run_id or (run.get("run_attempt") or 1) != attempt
+                    or run["status"] != status):
                 return False
-            waiting = status in {"queued", "requested", "waiting", "pending"}
+            waiting = status in _recovery.PENDING
             limit = min(q.CI_QUEUE_WAIT_MINUTES, q.CI_STUCK_MINUTES) if waiting else q.CI_STUCK_MINUTES
-            if q.now() - q.parse_time(run["created_at"]) > q.datetime.timedelta(minutes=limit):
-                return False
+            observed = q.now()
+            if observed - _recovery.attempt_anchor(run, observed) > q.datetime.timedelta(minutes=limit):
+                if not waiting:
+                    return False  # absolute attempt limit still requires full admission
+                # A queued workflow may be between dependent jobs, even long
+                # after the initial runner grace. One exact-attempt job read
+                # can establish continuing progress without an entire cohort
+                # re-admission scan. Unknown/expired evidence never skips.
+                reservation = _recovery.ci_wait_decision(
+                    run, observed, q.CI_QUEUE_WAIT_MINUTES, q.CI_STUCK_MINUTES, q.api)
+                if (reservation["expired"]
+                        or reservation["reason"] not in {"CI_JOB_RUNNING", "CI_RECENT_JOB_PROGRESS"}):
+                    return False
+                batch_diagnostic(q, "pending_ci_poll_progress", base=base, runId=run_id,
+                                 runAttempt=attempt, reason=reservation["reason"])
         q._batch_ci_poll_hint = (base, signature, pending, started, skips + 1)
         batch_diagnostic(q, "pending_ci_poll", base=base, outstanding=len(pending),
                          skippedScans=skips + 1, elapsedSeconds=int(age))
@@ -1741,6 +1806,22 @@ def pending_ci_poll(q, listed, base):
     except Exception as error:  # noqa: BLE001 - optional hint must fail back to full scan
         batch_diagnostic(q, "pending_ci_poll_fallback", base=base, reason=type(error).__name__)
         return False
+
+
+def pending_preparation_poll(q, listed, base):
+    """For mixed cohorts, both independent negative-only waits must hold."""
+    has_sync = getattr(q, "_batch_sync_poll_hint", None) is not None
+    has_ci = getattr(q, "_batch_ci_poll_hint", None) is not None
+    if has_sync and has_ci:
+        if pending_sync_poll(q, listed, base) and pending_ci_poll(q, listed, base):
+            batch_diagnostic(q, "pending_mixed_poll", base=base)
+            return True
+        # A response, completed check or uncertainty on either side requires
+        # a full scan, never a fallback to the other half's waiting hint.
+        q._batch_sync_poll_hint = None
+        q._batch_ci_poll_hint = None
+        return False
+    return pending_sync_poll(q, listed, base) or pending_ci_poll(q, listed, base)
 
 
 def preparation_identity(pr):
@@ -1821,12 +1902,18 @@ def prepare(q, listed, owner, base, size):
         q._batch_pending_ci_capture = None
     if stale:
         outcome = prepare_syncs(q, stale, base)
-        # Only an all-stale cohort can take the read-only fast path. If even
-        # one source is current, keep polling/starting its exact CI normally.
-        if outcome == "busy" and not current:
+        # Mixed cohorts can also wait cheaply if every unfinished current
+        # source has a visible exact pending CI attempt. Both halves must
+        # remain pending; a change in either forces full re-admission.
+        if outcome == "busy" and (not current or (waiting and set(waiting) == set(pending))):
             try:
-                remember_pending_sync_poll(q, listed, base, stale)
+                remember_pending_sync_poll(q, listed, base, stale, mixed=bool(current))
+                if current and q._batch_sync_poll_hint is not None:
+                    q._batch_ci_poll_hint = (base, preparation_queue_signature(q, listed),
+                                             tuple(pending[number] for number in waiting), q.now(), 0)
             except Exception as error:  # noqa: BLE001 - optional hint
+                q._batch_sync_poll_hint = None
+                q._batch_ci_poll_hint = None
                 batch_diagnostic(q, "pending_sync_poll_fallback", base=base,
                                  reason=type(error).__name__)
         return outcome
@@ -1925,6 +2012,72 @@ def speculative_candidates(q, listed, owner, predecessor, predecessor_head, size
         return None
     return (manifest(predecessor_head, [[p["number"], p["head"]["sha"]] for p in selected]),
             selected, coalesce_changes(q, predecessor_head, changes, cache))
+
+
+def prewarm_stale_sources(q, reserved, listed, owner, attempted, limit):
+    """Bounded source-only CI for stale, batch-compatible non-Factory heads.
+
+    Ordinary lookahead deliberately excludes stale heads. A non-Factory
+    constituent can instead reuse exact source CI and must subsequently pass
+    fresh combined-tree validation. Never sync, update, admit or merge here.
+    """
+    if limit <= 0:
+        return
+    base = q.main_sha()
+    inspected = started = occupied = 0
+    cache = {}
+    for item in listed:
+        if occupied >= limit or inspected >= 2 * limit:
+            break
+        number = item["number"]
+        head, ref = item["head"]["sha"], item["head"]["ref"]
+        key = (base, number, head)
+        if (number == reserved or key in attempted or q.publication_id(ref)
+                or not q.candidates([item]) or not q.same_repo(item)
+                or "queue:blocked" in q.labels(item)
+                or not q.lookahead_stale_snapshot(base, item)):
+            continue
+        inspected += 1
+        attempted.add(key)
+        try:
+            pr = q.api("GET", f"/pulls/{number}")
+            if (pr["head"]["sha"] != head or pr["head"]["ref"] != ref
+                    or not eligible(q, pr, owner) or q.main_sha() != base):
+                continue
+            member_changes(q, pr, owner, base, cache, preparing=True)
+            state, runs, _ = q.ci_approval_state(pr, base, q.ci_runs(head))
+            if state == "pending":
+                occupied += 1
+                continue
+            if state not in ("held", "missing"):
+                continue
+            fresh = q.api("GET", f"/pulls/{number}")
+            if (not eligible(q, fresh, owner) or fresh["head"]["sha"] != head
+                    or fresh["head"]["ref"] != ref or q.main_sha() != base
+                    or q.unresolved_threads(number)
+                    or not q.queue_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{number}/reviews")))):
+                continue
+            # Re-observe exact CI immediately before any write. Hidden held
+            # suites and red validation are never retried by this optional path.
+            state, runs, _ = q.ci_approval_state(fresh, base, q.ci_runs(head))
+            if state == "pending":
+                occupied += 1
+                continue
+            if state == "held":
+                occupied += 1
+                if q.approve_held_ci(fresh, runs):
+                    started += 1
+            elif state == "missing":
+                if len([r for r in q.relevant_runs(runs, head, ref)
+                        if r["event"] == "workflow_dispatch"]) >= q.MAX_DISPATCHES:
+                    continue
+                occupied += 1
+                q.dispatch_branch_ci(ref, head)
+                started += 1
+        except Exception as error:  # noqa: BLE001 - optional, never holds the reservation
+            q.notice(f"#{number}: stale batch source lookahead deferred: {type(error).__name__}")
+    batch_diagnostic(q, "stale_source_lookahead", base=base, pr=reserved,
+                     inspected=inspected, occupied=occupied, starts=started)
 
 
 def speculative_source_ci(q, source):
@@ -2164,7 +2317,7 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
         q._batch_ci_poll_hint = None
         return "fallback"
     if reserved is None and allow_prepare:
-        if pending_sync_poll(q, listed, base) or pending_ci_poll(q, listed, base):
+        if pending_preparation_poll(q, listed, base):
             return "preparing"
     q._batch_sync_poll_hint = None
     q._batch_ci_poll_hint = None

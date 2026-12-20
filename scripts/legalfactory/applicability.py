@@ -286,8 +286,11 @@ def eligible(mapping, row, record, assessment, as_of, policy_version):
     return assessment_bindings(mapping, row, record, assessments, as_of, policy_version) is not None
 
 
-def evaluate(root, rule_id, facts, as_of):
-    """Public research-only entry point: trusted checkout, explicit date, no caller approvals."""
+def prepare(root, rule_id, as_of, projection=None):
+    """Admission shared by research evaluation and immutable distribution; no caller approvals.
+
+    projection is an internal, freshly built (report, meta, rows) tuple, not a wire input.
+    """
     result = {"engineVersion": VERSION, "ruleId": rule_id, "asOf": as_of,
               "state": UNKNOWN, "reason": "NO_INDEPENDENTLY_APPROVED_MAPPING", "compliance": UNKNOWN}
     try:
@@ -302,10 +305,15 @@ def evaluate(root, rule_id, facts, as_of):
                 or not typed(approval["reviewReference"], "text") or day(approval["reviewedOn"]) > day(as_of)):
             return dict(result, reason="SEMANTIC_APPROVAL_MISMATCH")
         root = pathlib.Path(root)
-        cache = root / retrieval.EVIDENCE_CACHE
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        report = quality.build(root, as_of, evidence_cache=cache)
-        meta, rows = retrieval._from_fresh_report(root, report)
+        if projection is None:
+            cache = root / retrieval.EVIDENCE_CACHE
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            report = quality.build(root, as_of, evidence_cache=cache)
+            meta, rows = retrieval._from_fresh_report(root, report)
+        else:
+            report, meta, rows = projection
+            if report["asOf"] != as_of:
+                return dict(result, reason="FACTORY_PROJECTION_UNVERIFIED")
         if (meta["evidenceValidationPerformed"] is not True or report["invalidResults"]
                 or report["invalidAssessments"] or report["temporalAttestations"]["invalid"]
                 or report["historyReconciliations"]["invalid"]
@@ -377,8 +385,20 @@ def evaluate(root, rule_id, facts, as_of):
         if len(assessments) == 1:
             provenance.update(assessmentId=ids[0], assessmentResultDigest=assessments[0]["resultSha256"],
                               assessmentResultReference=assessments[0]["resultReference"])
-        evaluated = evaluate_mapping(mapping, facts, as_of)
         return {"engineVersion": VERSION, "ruleId": rule_id, "asOf": as_of,
-                "provenance": provenance, **evaluated}
+                "provenance": provenance, "mapping": mapping}
     except (ValueError, KeyError, TypeError, OSError, AttributeError):
         return dict(result, reason="INVALID_OR_UNAVAILABLE_EVALUATION_INPUT")
+
+
+def evaluate(root, rule_id, facts, as_of):
+    """Public research-only entry point: trusted checkout, explicit date, no caller approvals."""
+    prepared = prepare(root, rule_id, as_of)
+    if "mapping" not in prepared:
+        return prepared
+    mapping = prepared.pop("mapping")
+    try:
+        return dict(prepared, **evaluate_mapping(mapping, facts, as_of))
+    except (ValueError, KeyError, TypeError, OSError, AttributeError):
+        return {"engineVersion": VERSION, "ruleId": rule_id, "asOf": as_of,
+                "state": UNKNOWN, "reason": "INVALID_OR_UNAVAILABLE_EVALUATION_INPUT"}

@@ -4638,6 +4638,85 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Dashboard' }
         '403': { $ref: '#/components/responses/Problem' }
+  /legal-knowledge:
+    parameters:
+      - name: version
+        in: query
+        required: true
+        schema: { type: string, pattern: '^[a-f0-9]{64}$' }
+      - name: asOf
+        in: query
+        required: true
+        schema: { $ref: '#/components/schemas/LocalDate' }
+      - name: kind
+        in: query
+        schema: { type: string }
+      - name: page
+        in: query
+        schema: { type: integer, minimum: 0, maximum: 511 }
+      - name: id
+        in: query
+        schema: { type: string }
+      - name: jurisdiction
+        in: query
+        schema: { type: string, enum: [BE, BE-VLG, BE-WAL, BE-BRU, EU] }
+    get:
+      operationId: readLegalKnowledge
+      summary: Read an immutable legal knowledge manifest, index page or proposition detail.
+      description: Administrator only, off when the optional legal storage bindings are absent. Research is not compliance certification.
+      responses:
+        '200':
+          description: Version-bound research manifest, page or detail.
+          content:
+            application/json:
+              schema: { type: object }
+        '304':
+          description: Identical response; the version remains published.
+        '400': { description: Invalid query. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { description: Version, page or proposition unavailable. }
+        '429': { $ref: '#/components/responses/Problem' }
+        '503': { description: Knowledge unavailable or integrity failure. }
+    post:
+      operationId: evaluateLegalKnowledge
+      summary: Evaluate non-persistent scenario facts using an independently approved mapping.
+      description: Requires kind, page and id. No storage of scenario facts, no compliance certification, no enforcement. Missing mapping or facts return UNKNOWN.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                jurisdiction: { type: [string, 'null'] }
+                actor: { type: [string, 'null'] }
+                employmentRelationship: { type: [string, 'null'] }
+                subcontractingRelationship: { type: [string, 'null'] }
+                activity: { type: [string, 'null'] }
+                contractValueExclVatCents: { type: [integer, 'null'], minimum: 0 }
+                subcontractorCount: { type: [integer, 'null'], minimum: 0 }
+                worksiteValueExclVatCents: { type: [integer, 'null'], minimum: 0 }
+                eventDate: { type: [string, 'null'] }
+                contractDate: { type: [string, 'null'] }
+                workStartDate: { type: [string, 'null'] }
+                exceptionApplies: { type: [boolean, 'null'] }
+                transitionalProvisionApplies: { type: [boolean, 'null'] }
+      responses:
+        '200':
+          description: Version-bound research evaluation with explicit unresolved information.
+          content:
+            application/json:
+              schema: { type: object }
+        '400': { description: Invalid query or facts. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { description: Version, page or proposition unavailable. }
+        '413': { description: Scenario exceeds the byte limit. }
+        '415': { description: JSON required. }
+        '429': { $ref: '#/components/responses/Problem' }
+        '503': { description: Knowledge unavailable or integrity failure. }
   /compliance:
     get:
       operationId: getCompliance

@@ -460,18 +460,80 @@ class TrustedRetrieval(unittest.TestCase):
         self.assertIn(A, self.trusted._history_blocks(self.report))
 
 
+class TrustedPassageProvenance(unittest.TestCase):
+    def setUp(self):
+        from legalfactory import trusted_passages
+        self.module = trusted_passages
+        self.evidence = {"id": "ev-1", "sourceId": "act", "sourceSha256": "a" * 64,
+                         "passageId": "p-1", "versionId": "version-1"}
+        self.indexed = {"p-1": {"id": "p-1", "source": "act", "sourceSha256": "a" * 64,
+                               "versionId": "version-1", "authority": "LEGISLATION",
+                               "status": "VERIFIED", "text": "synthetic"}}
+        self.registry = {"act": {"sha256": "a" * 64, "authority": "LEGISLATION", "status": "VERIFIED"}}
+        self.result = {"evidence": ["act#p-1"]}
+
+    def bind(self):
+        return self.module.bind(self.result, {"evidence": [self.evidence]}, self.registry, self.indexed)
+
+    def test_exact_passage_digest_and_version(self):
+        bindings, reasons = self.bind()
+        self.assertEqual(reasons, [])
+        self.assertEqual(bindings[0]["versionId"], "version-1")
+        self.assertEqual(bindings[0]["passageSha256"], self.module.queue.sha(self.indexed["p-1"]))
+        self.assertEqual(bindings[0]["bindingKind"], "INDEXED_PUBLISHER_VERSION")
+        self.assertNotIn("text", bindings[0])
+        self.evidence["versionId"] = self.indexed["p-1"]["versionId"] = ""
+        bindings, reasons = self.bind()
+        self.assertEqual(reasons, [])
+        self.assertEqual(bindings[0]["bindingKind"], "INDEXED_ARCHIVE_SNAPSHOT")
+
+    def test_missing_changed_or_unverified_passage_blocks(self):
+        for change in (
+                lambda: self.evidence.pop("versionId"),
+                lambda: self.indexed["p-1"].update(versionId="other"),
+                lambda: self.indexed["p-1"].update(sourceSha256="b" * 64),
+                lambda: self.registry["act"].update(status="UNKNOWN"),
+                lambda: self.indexed.pop("p-1"),
+                lambda: self.result.update(evidence=["act#missing"])):
+            self.setUp()
+            change()
+            bindings, reasons = self.bind()
+            self.assertEqual(bindings, [])
+            self.assertTrue(reasons)
+
+    def test_attach_withholds_provisional_success_when_passage_missing(self):
+        result = dict(self.result, id=A, digest="a" * 64, authoritative=True, title="synthetic",
+                      assessments=[{}], applicabilityScope={}, regulatoryIds=[])
+        with tempfile.TemporaryDirectory() as temp:
+            path = pathlib.Path(temp) / self.module.queue.PROP_DIR / f"{A}.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({"id": A, "evidence": [self.evidence]}))
+            with mock.patch.object(self.module.queue, "review_module") as review, \
+                    mock.patch.object(quality, "index_passages"):
+                review.return_value.proposition_digest.return_value = result["digest"]
+                self.module.attach(temp, [result], self.registry)
+        self.assertFalse(result["authoritative"])
+        self.assertEqual(result["classification"], "INSUFFICIENT_VERIFICATION")
+        self.assertFalse({"title", "evidence", "assessments", "applicabilityScope"} & result.keys())
+
+
 class Distribution(unittest.TestCase):
     def metadata(self):
         return {"asOf": AS_OF, "evidenceValidationPerformed": True, "committedDomains": ["construction"],
                 "baseCommit": "a" * 40, "corpusDigest": "b" * 64, "sourceRegistryDigest": "c" * 64,
                 "policyVersion": "test", "retrievalVersion": retrieval.VERSION}
 
+    def trusted(self, r):
+        return {r["id"]: {"authoritative": True, "digest": r["digest"], "asOf": AS_OF,
+                          "evidence": r["evidence"], "applicabilityScope": r["applicabilityScope"],
+                          "assessments": []}}
+
     def test_digest_bound_deterministic_incremental_bundle(self):
         from legalfactory import distribution as d
         rows = [row(kind="obligation"), row(B, formalStatus="REJECTED"),
                 row(C, productRelevance={"construction": "INDIRECT"})]
-        version, objects = d._bundle(self.metadata(), rows)
-        self.assertEqual((version, objects), d._bundle(self.metadata(), list(reversed(rows))))
+        version, objects = d._bundle(self.metadata(), rows, self.trusted(rows[0]))
+        self.assertEqual((version, objects), d._bundle(self.metadata(), list(reversed(rows)), self.trusted(rows[0])))
         manifest = json.loads(objects[version])
         self.assertEqual(manifest["counts"]["ACTIONABLE"], 1)
         self.assertEqual(manifest["counts"]["RESTRICTED"], 1)
@@ -484,7 +546,7 @@ class Distribution(unittest.TestCase):
         self.assertEqual(detail["sourceReferences"], rows[0]["evidence"])
         self.assertTrue(all(d.sha(data) == digest for digest, data in objects.items()))
         changed = dict(self.metadata(), baseCommit="d" * 40)
-        successor, next_objects = d._bundle(changed, rows)
+        successor, next_objects = d._bundle(changed, rows, self.trusted(rows[0]))
         self.assertNotEqual(version, successor)
         self.assertEqual(set(objects) & set(next_objects), set(objects) - {version})
         with tempfile.TemporaryDirectory() as temp:
@@ -501,14 +563,65 @@ class Distribution(unittest.TestCase):
     def test_fails_closed(self):
         from legalfactory import distribution as d
         with self.assertRaises(ValueError):
-            d._bundle(dict(self.metadata(), evidenceValidationPerformed=False), [row()])
+            d._bundle(dict(self.metadata(), evidenceValidationPerformed=False), [row()], {})
         with self.assertRaises(ValueError):
-            d._bundle(self.metadata(), [row(), row()])
+            d._bundle(self.metadata(), [row(), row()], {})
         with self.assertRaises(ValueError):
-            d._bundle(self.metadata(), [row(evidence=[])])
-        version, objects = d._bundle(self.metadata(), [row(reviewStatus="STALE"), row(B, conflicts=["correctness"])])
+            d._bundle(self.metadata(), [row(kind="obligation", evidence=[])], self.trusted(row(evidence=[])))
+        version, objects = d._bundle(self.metadata(), [row(reviewStatus="STALE"), row(B, conflicts=["correctness"])], {})
         self.assertEqual(json.loads(objects[version])["partitions"], [])
         self.assertEqual(len(objects), 1)
+        version, objects = d._bundle(self.metadata(), [row(kind="obligation")], {})
+        self.assertEqual(json.loads(objects[version])["withheldActionable"], 1)
+        self.assertEqual(len(objects), 1)
+        with self.assertRaises(ValueError):
+            d._bundle(self.metadata(), [row(kind="obligation")],
+                      {A: dict(self.trusted(row())[A], digest="b" * 64)})
+
+
+    def test_publication_registration_last_and_revocation(self):
+        from legalfactory import distribution as d, distribution_publish as p
+
+        class Store:
+            def __init__(self):
+                self.objects, self.versions, self.calls = {}, {}, []
+            def read(self, digest):
+                return self.objects.get(digest)
+            def put(self, digest, raw):
+                self.calls.append(("put", digest))
+                self.objects[digest] = raw
+            def version(self, version):
+                return self.versions.get(version)
+            def register(self, version, date):
+                self.calls.append(("register", version))
+                self.versions.setdefault(version, {"as_of": date, "revoked": 0})
+            def revoke(self, version, date):
+                current = self.versions.get(version)
+                if current is None or current["as_of"] == date:
+                    self.versions[version] = {"as_of": date, "revoked": 1}
+
+        r = row(kind="obligation")
+        version, objects = d._bundle(self.metadata(), [r], self.trusted(r))
+        store = Store()
+        self.assertEqual(p.publish(store, version, objects)["createdObjects"], len(objects))
+        self.assertEqual(store.calls[-2:], [("put", version), ("register", version)])
+        self.assertEqual(p.publish(store, version, objects)["reusedObjects"], len(objects))
+        self.assertTrue(p.revoke(store, version, AS_OF)["revoked"])
+        with self.assertRaises(ValueError):
+            p.publish(store, version, objects)
+        store = Store()
+        digest = next(k for k in objects if k != version)
+        store.objects[digest] = b"corrupt"
+        with self.assertRaises(ValueError):
+            p.publish(store, version, objects)
+        self.assertIsNone(store.version(version))
+        with self.assertRaises(ValueError):
+            p.publish(store, version, dict(objects, **{digest: b"corrupt"}))
+        self.assertIsNone(store.version(version))
+        store = Store()
+        p.revoke(store, version, AS_OF)
+        with self.assertRaises(ValueError):
+            p.publish(store, version, objects)
 
 if __name__ == "__main__":
     unittest.main()
