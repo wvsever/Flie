@@ -1,0 +1,1572 @@
+# Shared legal context (navigation view)
+
+Read every proposition section and each referenced shared excerpt. Only exactly identical rendered quotations from the same source and passage IDs are shared. Original context files remain canonical; their line numbers are one-based. Excerpts and omissions are not proof of completeness. Retrieve full authoritative passages before deciding or attesting.
+
+---
+
+Canonical context: context/lk-808a60a3-1118-45db-b903-5757fb793623.md
+
+# Legal context: lk-808a60a3-1118-45db-b903-5757fb793623
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence.
+
+## Target articles (whole article or marked excerpt)
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-f3e8ae7df257f2ee2106c41a, p-9d2b77695488d488f2cfb44a, p-f0966ae5a35d1dd467b49575, p-85bfd24048374c8d682b2f56, p-e43ff4a625d220bc8c8acab7, p-54d052ca5422b4329d96b204, p-49959e7566ca8f49d9bbd226, p-95b9dd2baf6dec2ae331e522, p-8587f78c7a21df03d57c618d, p-01fb4e9221323c1c0ea5c5c8, p-189afc8ccc76624d88bdc10b, p-599b4848b7d9479eb122ba17, p-aae736c5d95667989f3d3104, p-d988675a2a09a95dca765643, p-72074cc781ccf3d378c7f784, p-c0bf1c7a18f217f8e15000b7, p-519e4e20a2e6315a9192637c, p-1c7f16d32d3806bef7ad35ec, p-bfdb6a02625dc0f8e2a21399. Existing records: lk-01ccaee2-8800-4514-92e7-5422b6920a2f (reference); lk-738f76c4-b502-4347-bb4b-97fb92416140 (reference); lk-808a60a3-1118-45db-b903-5757fb793623 (financial); lk-c044a2d8-f4bc-48e9-a55d-8cfe9aedb5bd (amendment); lk-cead0189-3e18-4ae5-ab52-d993d91b6655 (deadline); lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce (threshold).
+
+Shared excerpt S1 (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:11):
+
+> Art. 3. Notre Vice-Premier Ministre et Ministre des Finances est Art. 3. Onze Vice-Eerste Minister en Minister van Financiën is belast chargé de l’exécution du présent arrêté. met de uitvoering van dit besluit. Donné à Bruxelles, le 20 décembre 2007. Gegeven te Brussel, 20 december 2007. ALBERT ALBERT Par le Roi : Van Koningswege : Le Vice-Premier Ministre et Ministre des Finances, De Vice-Eerste Minister en Minister van Financiën, D. REYNDERS D. REYNDERS 66272 MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD SERVICE PUBLIC FEDERAL SECURITE SOCIALE, SERVICE FEDERALE OVERHEIDSDIENST SOCIALE ZEKERHEID, FEDE- PUBLIC FEDERAL FINANCES, SERVICE PUBLIC FEDERAL RALE OVERHEIDSDIENST FINANCIEN, FEDERALE OVER- E M P L O I , TR A V A I L E T C O N C E R T A T I O N S O C I A L E HEIDSDIENST WERKGELEGENHEID, ARBEID EN SOCIAAL ET SERVICE PUBLIC FEDERAL ECONOMIE, P.M.E., CLASSES OVERLEG EN FEDERALE OVERHEIDSDIENST ECONOMIE, MOYENNES ET ENERGIE K.M.O., MIDDENSTAND EN ENERGIE F. 2007 — 4948 [C − 2007/03609] N. 2007 — 4948 [C − 2007/03609] 27 DECEMBRE 2007. — Arrêté royal portant exécution des 27 DECEMBER 2007. — Koninklijk besluit tot uitvoering van de articles 400, 401, 403, 404 et 406 du Code des impôts sur les revenus artikelen 400, 401, 403, 404 en 406 van het Wetboek van de 1992 et de l’article 30bis de la loi du 27 juin 1969 révisant l’arrêté-loi inkomstenbelastingen 1992 en van artikel 30bis van de wet van du 28 décembre 1944 concernant la sécurité sociale des travailleurs 27 juni 1969 tot herziening van de besluitwet van 28 december 1944 betreffende de maatschappelijke zekerheid der arbeiders RAPPORT AU ROI VERSLAG AAN DE KONING Sire, Sire, Le projet d’arrêté royal que nous avons l’honneur de soumettre à la Het ontwerp van koninklijk besluit dat wij ter ondertekening aan signature de Votre Majesté a pour objectif de remplacer l’arrêté royal du Uwe Majesteit voorleggen heeft tot doel het koninklijk besluit van 26 décembre 1998 portant exécution des articles 400, 401, 403, 404 et 406 26 december 1998 tot uitvoering van de artikelen 400, 401, 403, 404 du Code des impôts sur les revenus 1992 et de l’article 30bis de la loi du en 406 van het Wetboek van de inkomstenbelastingen 1992 en van 27 juin 1969 révisant l’arrêté-loi du 28 décembre 1944 concernant la artikel 30bis van de wet van 27 juni 1969 tot herziening van de sécurité sociale des travailleurs. besluitwet van 28 december 1944 betreffende de maatschappelijke zekerheid der arbeiders, te vervangen. En effet, suite à l’arrêt de la Cour de justice des Communautés Ten gevolge van het arrest van het Hof van Justitie van Europese européennes du 9 novembre 2006 les articles 400, 401, 403, 404 et 406 du Gemeenschappen van 9 november 2006 hebben de artikelen 400, 401, Code des impôts sur les revenus 1992 et l’article 30bis de la loi du 403, 404 en 406 van het Wetboek van de inkomstenbelastingen 1992 en 27 juin 1969 révisant l’arrêté-loi du 28 décembre 1944 concernant la van artikel 30bis van de wet van 27 juni 1969 tot herziening van de sécurité sociale des travailleurs, ont subis d’importantes modifications besluitwet van 28 december 1944 betreffende de maatschappelijke via la loi-programme du 27 avril 2007. zekerheid der arbeiders, belangrijke wijzigingen ondergaan via de programmawet van 27 april 2007. Le Gouvernement a soumis l’arrêt précité du 9 novembre 2006 aux De Regering heeft het voormeld arrest van 9 november 2006 partenaires sociaux réunis au sein de la Commission paritaire de la voorgelegd aan de sociale partners verenigd in het paritaire comité van construction. de Bouw. L’arrêt du 9 novembre 2006 de la Cour européenne de Justice stipulait Het arrest van het Europees Hof van Justitie van 9 november 2006 que le prélèvement et la responsabilité solidaire (fiscale) ne pouvaient stelde dat de inhouding en hoofdelijke aansprakelijkheid (fiscaal) niet plus avoir de caractère : meer : - automatique, - automatisch, - préventif - preventief - et général. - en algemeen mogen zijn. En outre, il faut viser à une simplification et à une procédure Er dient ook te worden gestreefd naar een vereenvoudiging en een d’enregistrement plus rapide et plus efficace. snellere en efficiëntere procedure van registratie. Toute l’information doit être disponible par le biais d’une plate-forme Alle informatie moet beschikbaar zijn via een informaticaplatform informatique avec des liens directs vers les bases de données nécessai- met rechtstreekse links naar de nodige gegevensbestanden. res. 1. Principes de la Procédure d’enregistrement 1. Principes van de Registratieprocedure - L’enregistrement est volontaire. - De registratie is vrijwillig - L’enregistrement est d’application à tous les travaux en état - De registratie wordt van toepassing op alle werken in onroerende immobilier et immobiliers par destination. La réglementation men- staat en onroerend door bestemming. In de reglementering wordt een tionne une définition de cet élargissement (arrêté T.V.A. en ajoutant definitie van deze verruiming vermeld (BTW-besluit met toevoeging d’autres activités). Il y a un enregistrement unique pour tous les van andere activiteiten). Er wordt één registratie verricht voor alle travaux en état immobilier (et non plus les 28 catégories partielles). werken in onroerende staat (niet langer de 28 deelcategorieën). - A termes la demande est simplifiée par une collecte unique des - Op termijn wordt de aanvraag vereenvoudigd door een unieke données via un guichet d’entreprise. Ce guichet d’entreprise devra être gegevensinzameling via een ondernemingsloket. Dit ondernemingslo- équipé d’une plate-forme informatique reliée à toutes les commissions ket dient uitgerust te zijn met een informaticaplatform dat in verbin- d’enregistrement provinciales et à la commission d’enregistrement ding staat met alle provinciale registratiecommissies en de centrale centrale pour que l’information puisse être consultée dans tous les sens. registratiecommissie zodat de informatie consulteerbaar is in alle En ce qui concerne les entreprises étrangères, une ’déclaration’ est faite richtingen. Voor buitenlandse ondernemingen gebeurt via het onder- via le guichet d’entreprise, conformément à la jurisprudence de la Cour nemingsloket een melding’ in overeenstemming met de rechtspraak de justice. L’implication de la BCE et des guichets d’entreprise devant van het Hof van Justitie. De betrokkenheid van KBO en de onderne- être évaluée en concertation avec les administrations compétentes. mingsloketten moet voor de uitwerking worden afgetoetst in samen- spraak met de bevoegde administraties. - Il est prévu, dans un premier temps, de continuer comme - Er wordt in een eerste fase bepaald om verder te gaan zoals nu het actuellement. Les entreprises introduiront elles mêmes leur dossier geval is. De ondernemingen zullen hun dossiers zelf indienen bij de auprès de la Commission compétente. Les guichets d’entreprises bevoegde commissie. De ondernemingsloketten zullen slechts tussen- n’interviendront que lorsque la Banque-Carrefour des Entreprises komen wanneer de Kruispuntbank van Ondernemingen klaar zal zijn sera prête et que les moyens informatiques nécessaires auront été en de noodzakelijke informaticamiddelen zullen zijn uitgewerkt, hetzij développés, soit à partir 1er janvier 2009. vanaf 1 januari 2009. 2. Traitement de la demande d’enregistrement. 2. Behandeling van de aanvraag voor registratie. Il s’agit ici, Sire, de vous exposer brièvement la procédure telle qu’elle Hierna wordt de procedure zoals ze zal bestaan wanneer alle existera lorsque tous les moyens informatiques nécessaires auront été noodzakelijke informaticamiddelen zullen zijn uitgewerkt, voor U, Sire, développés. in het kort uiteengezet. MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD 66273 - La demande est envoyée (par voie électronique) via le guichet - De aanvraag wordt via het ondernemersloket (OL) (unieke d’entreprise (GE) (collecte de données unique) à la commission gegevensinzameling) op (elektronische) wijze doorgestuurd naar de d’enregistrement provinciale compétente (CEP) ou, pour les demandes bevoegde provinciale registratiecommissie (PRC) of, voor aanvragen d’entrepreneurs étrangers, à la commission d’enregistrement centrale van buitenlandse aannemers, naar de centrale registratiecommissie (CEC) enrichie de l’information (fisc) provenant de la plate-forme (CRC), aangevuld met informatie (fiscus) vanuit het informaticaplat- informatique et contenant un certain nombre d’éléments comme le form en met inbegrip van een aantal elementen zoals het betalingsge- comportement de paiement à l’égard du fisc. Les données que le GE drag t.o.v. fiscus. De gegevens die het OL aan de PRC dient te leveren doit fournir à la CEP sont clairement définies afin que la CEP (ou CEC) zodat de PRC (of centrale RC) binnen een termijn van twee maanden puisse prendre une décision dans un délai de deux mois. En attendant een beslissing kan nemen, worden duidelijk bepaald. In afwachting van la réalisation de la plateforme informatique, un règlement de transition de realisatie van het informaticaplatform is een overgangsregeling est prévu afin qu’un délai réaliste soit accordé à la CEP (ou CEC). bepaald zodat er een realistische termijn wordt gegeven aan de PRC (of centrale RC). - La CEP prend une décision dans un délai de deux mois. Ce délai - De PRC neemt binnen een termijn van twee maanden een prend cours à partir du moment où une demande complète (de la part beslissing. Deze termijn loopt vanaf het moment dat er een volledige du demandeur) a été effectuée. Le délai précité peut éventuellement aanvraag (van de zijde van de aanvrager) is verricht. De voormelde être prolongé d’un mois à condition que la CEP en donne une termijn kan eventueel verlengd worden met één maand mits de PRC motivation spécifique. hiervoor een specifieke motivatie geeft. - Lors de l’évaluation des dossiers pour l’octroi de l’enregistrement, - De PRC’s dienen bij de beoordeling van de dossiers voor de les CEP doivent appliquer les mêmes critères que ceux actuellement toekenning van de registratie dezelfde criteria te hanteren die nu prévus pour l’octroi ou la radiation d’un enregistrement (réglementa- worden voorzien voor de toekenning of schrapping van een registratie tion actuelle). Pour combattre le shopping, elles doivent en outre tenir (huidige regelgeving). Om het shoppen tegen te gaan dienen ze compte, lors du traitement, des instructions générales (interprétation et bovendien bij de behandeling rekening te houden met de algemene mode d’application des règles, non pas sur des dossiers individuels) richtlijnen (interpretatie en wijze van toepassing van de regels, niet op diffusées par le groupe d’impulsion central. Les commissions d’enre- individuele dossiers) die door de centrale stuurgroep worden ver- gistrement auront accès à la plateforme informatique afin de pouvoir spreid. De registratiecommissies zullen toegang hebben tot het infor- rechercher ainsi de l’information supplémentaire sur le demandeur (ou maticaplatform om zo bijkomende informatie over de aanvrager (of administrateurs ou gérants) (par exemple : demandes refusées par le bestuurders of zaakvoerders) te kunnen opzoeken (vb. : vroeger passé ou radiations,...). De cette manière, le ’shopping’ entre différentes afgewezen aanvragen of schrappingen,…). Hierdoor wordt het ’shop- commissions d’enregistrement est combattu. pen’ tussen verschillende registratiecommissies bestreden. - En ce qui concerne les entreprises étrangères qui veulent exécuter - Buitenlandse ondernemingen die in België werkzaamheden wensen des travaux en Belgique, celles-ci doivent s’adresser au guichet uit te voeren, melden zich bij het ondernemingsloket dat zal dienst d’entreprise qui fera office de guichet unique (par exemple : actuelle- doen als enig loket (vb. : nu aparte dienst op Economische Zaken waar ment un service spécifique auprès des Affaires économiques où l’on men kennis van bedrijfsbeheer dient aan te tonen) …[cut; read the original]
+
+## Other instruments: articles the target cites
+
+### rsz-royal-decree-1969 · Art. 34bis · LEGISLATION
+
+Why: art. 34bis of another instrument, cited by the target. Passages: p-8f327d75a41e1d939a376f21. Existing records: lk-0745d4b2-4a64-4082-a7e4-e1139f45080e (financial).
+
+Shared excerpt S4 (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:19):
+
+> Art. 34bis.[1 � 1. In afwijking van artikel 34, is de werkgever, die ressorteert onder het Paritair Comit� voor het bouwbedrijf en die geen bijdragen verschuldigd was voor het kwartaal (K - 4) en/of (K - 2), ertoe gehouden uiterlijk de 5e van iedere maand een voorschot van 700,00 euro te storten, vanaf de derde arbeider die hij tewerkstelt op het einde [2 van de voorlaatste maand en voor dewelke de som van 450 euro]2, bedoeld in artikel 34, tweede lid, niet verschuldigd is. Uiterlijk op 30 juni van ieder jaar kan de Minister van Sociale Zaken, na advies van het beheerscomit� van de Rijksdienst voor sociale zekerheid, het bedrag van 700,00 euro, bedoeld bij het vorige lid, aanpassen, zonder daarin verder te gaan dan wat de indexeringsregels toestaan. Het nieuwe, aldus vastgestelde bedrag, wordt in aanmerking genomen voor de betaling van de maandelijkse voorschotten verschuldigd vanaf het eerste kwartaal van het volgende jaar. � 2. De werkgever die ressorteert onder het Paritair Comit� voor het bouwbedrijf, die procentuele voorschotten verschuldigd is in toepassing van artikel 34, is bovenop deze procentuele voorschotten gehouden een maandelijks forfaitair voorschot te betalen van 700,00 euro per bijkomende arbeider, vanaf de derde arbeider, indien de stijging van het arbeiderspersoneel tussen het kwartaal (K - 4) en het kwartaal K minstens drie arbeiders bedraagt. Uiterlijk op 30 juni van ieder jaar kan de Minister van Sociale Zaken, na advies van het beheerscomit� van de Rijksdienst voor sociale zekerheid, het bedrag van 700,00 euro, bedoeld bij het vorige lid, aanpassen, zonder daarin verder te gaan dan wat de indexeringsregels toestaan. Het nieuwe, aldus vastgestelde bedrag, wordt in aanmerking genomen voor de betaling van de maandelijkse voorschotten verschuldigd vanaf het eerste kwartaal van het volgende jaar. [3 � 2/1. Het bedrag van de voorschotten bedoeld in de voorgaande paragrafen wordt door de Rijksdienst voor sociale zekerheid berekend en aan de werkgever of aan zijn erkend sociaal secretariaat medegedeeld.]3 � 3. Indien betalingen worden ontvangen zowel in het kader van procentuele als van forfaitaire voorschotten, worden deze prioritair toegerekend op de procentuele voorschotten.]1 ---------- (1)<KB 2010-01-22/02, art. 2, 145; Inwerkingtreding : 01-01-2010> (2)<KB 2013-03-20/06, art. 2, 158; Inwerkingtreding : 01-04-2013> (3)<KB 2016-02-22/08, art. 2, 182; Inwerkingtreding : 01-04-2016>
+
+### social-security-act-1969-fr · Art. 30bis · LEGISLATION
+
+Why: art. 30bis of another instrument, cited by the target. Passages: p-f4fa3a2c75f690010ffa209a.
+
+> Art. 30bis Art. 30bis_DROIT_FUTUR
+
+### social-security-act-1969-fr · Art. 30bis · LEGISLATION
+
+Why: art. 30bis of another instrument, cited by the target. Passages: p-e1f0528f7416dfa7bc1a4418, p-f84e069cb985a1dfee3c7f19, p-52ba710d5784266504c00eab, p-d494e57133babfae7c465f8c, p-22bc64a23a8a803ded8ca268, p-4e3441964cd608d79c95acdb, p-7011b98353d6fbdd0b0d63cf, p-59f117ad9ad001546a3e8285, p-05478fe058c2cb25b1616860, p-0ec285b6d4dea0dec8948275, p-2868efc4c108ce461582e7d7, p-b7532e3e491aa947a9003f90, p-f01506b7f6955ddbb5f9f71a. Existing records: lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071 (financial); lk-849308a8-bcb7-4cf5-9b42-b6c20678e89f (financial).
+
+Shared excerpt S9 (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:31):
+
+> Art. 30bis.<L 2007-04-27/35, art. 55, 031; En vigueur : 01-01-2008> � 1er. Pour l'application du pr�sent article, il faut entendre par : 1� [7 travaux : a) les activit�s vis�es � l'article 20, � 2, de l'arr�t� royal n� 1 du 29 d�cembre 1992 relatif aux mesures tendant � assurer le paiement de la taxe sur la [11 valeur ajout�e et la livraison du b�ton pr�t � l'emploi vis�e � l'article 1er, a, alin�a 4, vingt-huiti�me tiret, de l'arr�t� royal du 4 mars 1975 instituant la Commission paritaire de la construction et fixant sa d�nomination et sa comp�tence et en fixant le nombre de membres, � l'exclusion des activit�s suivantes : 1) culture de c�r�ales (� l'exception du riz), de l�gumineuses et de graines ol�agineuses; 2) culture du riz; 3) culture de l�gumes, de melons, de racines et de tubercules; 4) culture de la canne � sucre; 5) culture du tabac; 6) culture de plantes � fibres; 7) culture de fleurs; 8) autres cultures non permanentes; 9) culture de la vigne; 10) culture de fruits tropicaux et subtropicaux; 11) culture d'agrumes; 12) culture de fruits � p�pins et � noyau; 13) culture d'autres fruits d'arbres ou d'arbustes et de fruits � coque; 14) culture de fruits ol�agineux; 15) culture de plantes destin�es � la production de boissons; 16) culture de plantes � �pices, aromatiques, m�dicinales et pharmaceutiques; 17) autres cultures permanentes; 18) exploitation de p�pini�res, sauf p�pini�res foresti�res; 19) autre reproduction de plantes; 20) activit�s de soutien aux cultures; 21) pr�paration des terres; 22) cr�ation de cultures; 23) pulv�risation des r�coltes, y compris par voie a�rienne; 24) taille des arbres fruitiers et des vignes; 25) transplantation du riz et d�mariage des betteraves; 26) location de machines et d'�quipements agricoles avec op�rateur; 27) lutte contre les animaux nuisibles (y compris les lapins) en relation avec l'agriculture; 28) exploitation de syst�mes d'irrigation pour l'agriculture; 29) sylviculture et autres activit�s foresti�res; 30) exploitation foresti�re; 31) r�colte de produits forestiers non ligneux poussant � l'�tat sauvage; 32) services de soutien � l'exploitation foresti�re; 33) services d'am�nagement paysager;]11 b) en outre, pour l'application des �� 7 � 9, les autres travaux qui doivent faire l'objet d'une d�claration pr�alable en vue de prot�ger la s�curit� et la sant� des travailleurs en vertu de la loi du 4 ao�t 1996 relative au bien-�tre des travailleurs lors de l'ex�cution de leur travail;]7 2� [9 donneur d'ordre]9 : quiconque donne ordre d'ex�cuter ou de faire ex�cuter des travaux pour un prix; 3� entrepreneur : - quiconque s'engage, pour un prix, � ex�cuter ou � faire ex�cuter des travaux pour un [9 donneur d'ordre]9; - chaque sous-traitant par rapport aux sous-traitants suivants; 4� sous-traitant : quiconque s'engage, soit directement, soit indirectement, � quelque stade que ce soit, � ex�cuter ou � faire ex�cuter pour un prix, le travail ou une partie du travail confi� � l'entrepreneur ou � mettre des travailleurs � disposition � cet effet; 5� [4 ...]4 � 2. [4 ...]4 � 3. Le [9 donneur d'ordre]9 qui, pour les travaux vis�s au � 1er, fait appel � un entrepreneur qui a des dettes sociales au moment de la conclusion de la convention, est solidairement responsable du paiement des dettes sociales de son cocontractant. L'entrepreneur qui, pour les travaux vis�s au � 1er, fait appel � un sous-traitant qui a des dettes sociales au moment de la conclusion de la convention, est solidairement responsable du paiement des dettes sociales de son cocontractant. Les articles 1200 � 1216 du Code civil sont applicables � la responsabilit� solidaire vis�e aux alin�as pr�c�dents. La responsabilit� solidaire est limit�e au prix total des travaux, non compris la taxe sur la valeur ajout�e, conc�d�s � l'entrepreneur, ou au sous-traitant. L'entrepreneur [8 ou le donneur d'ordre]8 sans personnel qui voit sa responsabilit� solidaire engag�e en application des �� 3 et 4 est assimile � un employeur d�biteu …[cut; read the original]
+
+## Same instrument: articles that refer to the target
+
+### royal-decree-2007-12-27-gazette · Art. 5 · LEGISLATION
+
+Why: derogates from or limits art. 3 of this instrument. Passages: p-793ebcc92d41680e000e9da3, p-1a871c12d04807dacc4168e3.
+
+Shared excerpt S12 (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:39):
+
+> Art. 5. En cas de litiges relatifs à l’application des articles 3 et 4 à Art. 5. In geval van geschil betreffende de toepassing van de l’exception de ceux portant sur le règlement de travail, le Conseil artikelen 3 en 4, met uitzondering van de geschillen inzake het national du Travail, saisi par la partie la plus diligente, désignera, pour arbeidsreglement, zal de Nationale Arbeidsraad, waarbij de zaak door se prononcer, la commission paritaire dont relèvent les employeurs de meest gerede partij aanhangig is gemaakt, teneinde uitspraak te ayant une activité similaire. doen het paritair comité aanwijzen waaronder de werkgevers met een soortgelijke activiteit ressorteren. Commentaire Commentaar En ce qui concerne les litiges relatifs au règlement de travail, il est Wat de geschillen inzake het arbeidsreglement betreft, wordt in rappelé que ce sont les articles 11 et 12 de la loi du 8 avril 1965 instituant herinnering gebracht dat de artikelen 11 en 12 van de wet van les règlements de travail qui s’appliquent. 8 april 1965 tot instelling van de arbeidsreglementen van toepassing zijn. Ceux-ci disposent que si, pour une branche d’activité, il n’existe pas Daarin is bepaald dat, indien er voor een bedrijfstak geen paritair de commission paritaire, le ministre compétent en la matière, informé comité bestaat, de terzake bevoegde minister, die door de voorzitter du différend par le président du conseil d’entreprise, ou, lorsqu’il van de ondernemingsraad van het geschil in kennis is gesteld, of, n’existe pas de conseil d’entreprise, le fonctionnaire désigné par le Roi wanneer er geen ondernemingsraad bestaat, de door de Koning saisit le Conseil national du Travail qui désigne, pour se prononcer sur aangewezen ambtenaar de zaak aanhangig maakt bij de Nationale le différend, la commission paritaire dont relèvent les entreprises ayant Arbeidsraad die, teneinde uitspraak te doen over het geschil, het une activité similaire. paritair comité aanwijst waaronder de ondernemingen res…
+
+### royal-decree-2007-12-27-gazette · Art. 32 · LEGISLATION
+
+Why: derogates from or limits art. 3 of this instrument. Passages: p-630755c4783a8d3868fec2d9. Existing records: lk-17dafe54-91e7-4bfd-a923-c98085dd6e06 (obligation); lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68 (exception).
+
+Shared excerpt S15 (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:45):
+
+> Art. 32. Par dérogation à l’article 3, § 1er, et § 2, deuxième alinéa, Art. 32. In afwijking van artikel 3, § 1, en § 2, tweede lid, moeten de les entrepreneurs doivent remettre les demandes d’enregistrement aannemers de aanvragen tot registratie rechtstreeks bij de bevoegde directement à la commission d’enregistrement compétente ou à la registratiecommissie of bij de centrale registratiecommissie indienen tot commission centrale d’enregistrement jusqu’au dernier jour du trimes- en met de laatste dag van het trimester binnen hetwelk het in die tre durant lequel la plate-forme centrale automatisée mentionnée dans bepaling vermelde centraal informaticaplatform operationeel is gewor- cette disposition sera devenue opérationnelle. den. MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD 66289
+
+- royal-decree-2007-12-27-gazette  (p-5f1d62af0fdcf2ced923f9c1): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 18 (p-04da4301cf5104ae14500063): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 21 (p-7e4841f8d254c918bf870e90): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 22 (p-2f80fc1d47067628ed70a5b9): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 25 (p-499b84417838ef6dc7a2a23a): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 4 (p-ab08b8238093c1ca0ddcfa2e, p-4c8144a57832b6f4f4aac1f2): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-dfce6d0489473f84c47dedab): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 2 (p-ad617708e2b8cc5e963c3ce6, p-370034a33552e1a70b10dc7a, p-7c455aa1e18eb87cdd3194eb, p-b20a4694106b3cb81f53686b, p-6a875e018e9dbc6f08b48ab6): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 6 (p-36f7e321922ce8b07ca271f3, p-b6c670d025bef6268a6f6ee6, p-dcae1563bd84283be0609ac2, p-f551df350a6a89b7f3ed3d9a): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 9 (p-b9d5ff5b196ad98043ec866a, p-f50fc6c748179f18396a0c1f): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+- royal-decree-2007-12-27-gazette Art. 26 (p-59e7c71c1549e4c7bc37a34b): article cited by the target (art. 26). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 26 (p-8ab81a58ecbbef32588927c8, p-1c4f02a717c577e3790389c5, p-c1389f33d91131c4ceb912d5): article cited by the target (art. 26). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 34 (p-1dfac0b7c655a82663d07e8d, p-3a9e81f0586978d2b99b7617): article cited by the target (art. 34). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 28 (p-4c965ae89185548123f35deb): article cited by the target (art. 28). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-b16a8e53f1f3b63c33ffc8fa): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-bd7cc4289f68096c1b10b7cb): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-f5f41b1d76bfa8c13761abd5): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-cf73224791fa23401e836c4a): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+## Scope and definition articles
+
+- royal-decree-2007-12-27-gazette Art. 2 (p-151d26152f6596e3b7d5c8d6): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 3 (p-0839bf430c7a4ceebec86abe): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 20 (p-502ce99d8c61a8f029d28e93): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Neighbouring articles
+
+- royal-decree-2007-12-27-gazette Art. 2 (p-aa6e95b2a043bf5ab57d86fd): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- social-security-act-1969-fr (LEGISLATION): Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs,. Cited by target 28, by this instrument 68; cites it 0.
+- decree-law-1944-12-28-social-security-workers-fr (LEGISLATION): Decree-law of 28 December 1944 on the social security of workers, Justel (French). Cited by target 12, by this instrument 27; cites it 0.
+- rsz-royal-decree-1969 (LEGISLATION): Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, co. Cited by target 10, by this instrument 8; cites it 0.
+- social-security-act-1969 (LEGISLATION): Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis). Cited by target 4, by this instrument 9; cites it 0.
+- royal-decree-2007-12-27 (LEGISLATION): Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the A. Cited by target 4, by this instrument 5; cites it 0.
+- social-security-principles-act-1981 (LEGISLATION): Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated . Cited by target 0, by this instrument 16; cites it 0.
+- various-provisions-act-2007-12-21-i (LEGISLATION): Act of 21 December 2007 on various provisions (I), Justel text. Cited by target 0, by this instrument 14; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-12-20 (LEGISLATION): Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sport. Cited by target 0, by this instrument 9; cites it 0.
+- accidents-at-work-act-1971 (LEGISLATION): Accidents at Work Act of 10 April 1971, Justel consolidated text. Cited by target 0, by this instrument 5; cites it 0.
+- chamber-doc-51-2773-001 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/001, bill for the Programme Act (I) (part I) with explanatory memorand. Cited by target 0, by this instrument 2; cites it 2.
+- kb-wib-92-amendment-royal-decree-2006-08-22 (LEGISLATION): Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Juste. Cited by target 0, by this instrument 4; cites it 0.
+- kb-wib-92-amendment-royal-decree-2006-12-21 (LEGISLATION): Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, J. Cited by target 0, by this instrument 3; cites it 0.
+- work-rules-act-1965 (LEGISLATION): Act of 8 April 1965 establishing work rules, Justel consolidated text. Cited by target 0, by this instrument 3; cites it 0.
+- diverse-provisions-act-2006-12-27-i (LEGISLATION): Act of 27 December 2006 containing various provisions (I), Justel consolidated. Cited by target 0, by this instrument 2; cites it 0.
+- employment-competitiveness-act-1996-07-26 (LEGISLATION): Act of 26 July 1996 promoting employment and safeguarding competitiveness, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-03-12 (LEGISLATION): Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with v. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-justel-amendments-table (LEGISLATION): Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidati. Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-binding-gazette-1990-06-13 (LEGISLATION): Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national . Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-night-work-coordinated (CAO): National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coor. Cited by target 0, by this instrument 2; cites it 0.
+- posting-act-2002 (LEGISLATION): Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolida. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27 (LEGISLATION): Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-fr (LEGISLATION): Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette-fr (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-01-24 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the par. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-02-23 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150). Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-limosa (LEGISLATION): Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 2; cites it 0.
+- welfare-act-1996 (LEGISLATION): Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octi. Cited by target 0, by this instrument 2; cites it 0.
+- crb-advice-2009-251-overtime (SECONDARY): Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; fo. Cited by target 0, by this instrument 1; cites it 0.
+- dimona-royal-decree-2002 (LEGISLATION): Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona). Cited by target 0, by this instrument 1; cites it 0.
+- electronic-communications-act-2005 (LEGISLATION): Act of 13 June 2005 on electronic communications, Justel consolidated text. Cited by target 0, by this instrument 0; cites it 1.
+- health-insurance-royal-decree-1996-07-03 (LEGISLATION): Royal decree of 3 July 1996 implementing the Act on compulsory health care and benefits insurance coordinated . Cited by target 0, by this instrument 0; cites it 1.
+- overtime-relief-royal-decree-2007-06-03 (LEGISLATION): Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the In. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978-justel-2026-12-09 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 . Cited by target 0, by this instrument 1; cites it 0.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+---
+
+Canonical context: context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md
+
+# Legal context: lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence.
+
+## Target articles (whole article or marked excerpt)
+
+### royal-decree-2007-12-27-gazette · Art. 6 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-36f7e321922ce8b07ca271f3, p-b6c670d025bef6268a6f6ee6, p-dcae1563bd84283be0609ac2, p-f551df350a6a89b7f3ed3d9a. Existing records: lk-501f9038-4525-4a22-a716-02922e6dda1b (deadline); lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb (deadline); lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d (deadline).
+
+Shared excerpt S19 (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:11):
+
+> Art. 6. § 1er. Pour autant que ces données ne soient pas déjà reprises Art. 6. § 1. Voorzover de hierna vermelde inlichtingen niet reeds zijn dans la Banque-Carrefour des Entreprises ou d’autres bases de données opgenomen in de Kruispuntbank van Ondernemingen of in enige de services publics accessibles pour les commissions d’enregistrement, andere voor de registratiecommissies toegankelijke gegevensbank van tout entrepreneur enregistré est tenu de communiquer, dans les openbare diensten, is de geregistreerde aannemer verplicht de provin- quinze jours, les données suivantes à la commission d’enregistrement ciale registratiecommissie van het gebied waar, al naargelang het geval, dans le ressort de laquelle il a, selon le cas, son domicile, son siège social zijn woonplaats, zijn maatschappelijke zetel of zijn voornaamste ou son principal établissement, ou à la commission d’enregistrement inrichting gelegen is, of de centrale registratiecommissie, binnen vijftien centrale : dagen kennis te geven van de volgende inlichtingen : 1° le transfert de son domicile, de son siège social, de son principal 1° de wijziging van zijn woonplaats, zijn maatschappelijke zetel of établissement, le transfert du domicile ou du siège social d’un des zijn voornaamste inrichting, de verplaatsing van zijn voornaamste associés lorsqu’il s’agit d’une société de droit commun, ou la modifi- inrichting, de wijziging van de woonplaats of de maatschappelijke zetel cation de l’adresse de son élection de domicile en Belgique conformé- van een vennoot, wat een maatschap betreft, of de wijziging van het ment l’article 2, § 5; adres waar hij, overeenkomstig artikel 2, § 5, in België woonplaats heeft gekozen; 2° la modification de la dénomination sous laquelle il exerce ses 2° de wijziging in de benaming waaronder hij zijn werkzaamheden activités; verricht; 3° la cessation totale ou partielle de ses activités; 3° de gehele of gedeeltelijke stopzetting van zijn werkzaamheden; 4° s’il s’agit d’une personne morale, le transfert du pouvoir effectif de 4° ingeval het om een rechtspersoon gaat, de overdracht van de gérer l’entreprise en d’autres mains; werkelijke bestuursbevoegdheid van de onderneming in andere han- den; 5° le fait qu’il est devenu employeur; 5° het feit dat hij werkgever is geworden; 6° le renouvellement de l’agrément d’une entreprise déconomie 6° de hernieuwing van de erkenning bedoeld in artikel 5, § 1, 6°, van sociale, visée à l’article 5, § 1er, 6°; een sociale economiebedrijf; 7° le retrait de l’agrément d’une entreprise d’économie sociale, visée 7° de intrekking van de erkenning bedoeld in artikel 5, § 1, 6°, van à l’article 5, § 1er, 6°; een sociale economiebedrijf; 8° le renouvellement de l’agrément d’une entreprise d’interim de 8° de hernieuwing van de erkenning bedoeld in artikel 5, § 1, 8°, van construction, visée à l’article 5, § 1er, 8°; een uitzendkantoor in de bouwsector; 9° le retrait de l’agrément d’une entreprise d’interim de construction, 9° de intrekking van de erkenning bedoeld in artikel 5, § 1, 8°, van visée à l’article 5, § 1er, 8°; een uitzendkantoor in de bouwsector; 10° la transformation d’une entreprise d’insertion enregistrée en 10° de omvorming van een geregistreerd inschakelingsbedrijf tot een société à finalité sociale. vennootschap met een sociaal oogmerk. La prise de connaissance par la commission d’enregistrement De kennisneming door de bevoegde registratiecommissie van de in compétente des informations visées à l’alinéa 1er, 4° et 10°, via la het eerste lid, 4° en 10°, vermelde inlichtingen via de Kruispuntbank Banque-carrefour des Entreprises, via d’autres bases de données de van Ondernemingen, via enige andere voor de registratiecommissies services publics accessibles pour les commissions d’enregistrement ou toegankelijke gegevensbank van openbare diensten of ten gevolge van suite à la communication de l’entrepreneur, est considérée comme une de kennisgeving door de aannemer geldt als een nieuwe aanvraag tot nouvelle demande d’enregistrement conformément à l’article 3. registratie overeenkomstig artikel 3. In afwachting van een nieuwe En attendant une nouvelle décision de la commission, l’enregistrement beslissing van de commissie blijft de oorspronkelijke registratie van initial reste en vigueur. kracht. § 2. Lorsqu’un entrepreneur enregistré cesse ses activités et que ces § 2. Wanneer een geregistreerde aannemer zijn werkzaamheden activités sont continuées par le conjoint ou par un ou plusieurs héritiers stopzet en die werkzaamheden worden voortgezet door de echtgenoot ou successibles en ligne directe de cet entrepreneur, celui qui continue of door één of meer erfgenamen of erfgerechtigden in de rechte lijn van les activités doit en informer dans les quinze jours la commission die aannemer, moet degene die de werkzaamheden voortzet daarvan d’enregistrement compétente. Cette information est considérée comme binnen vijftien dagen kennis geven aan de bevoegde registratie- une demande d’enregistrement conformément à l’article 3. En atten- commissie. Die kennisgeving geldt als een aanvraag tot registratie dant la décision de la commission, l’enregistrement initial est censé overeenkomstig artikel 3. In afwachting van een beslissing van de valoir dans le chef de la personne qui continue les activités. commissie wordt de oorspronkelijke registratie geacht geldig te blijven ten name van degene die de werkzaamheden voortzet. § 3. Lorsqu’un entrepreneur enregistré transforme son entreprise § 3. Wanneer een geregistreerde aannemer zijn eenmanszaak omvormt individuelle en une société dans laquelle il est l’unique associé, tot een vennootschap waarin hij de enige vennoot is, moet die cette société doit en informer la commission d’enregistrement compé- vennootschap binnen vijftien dagen nadat de oprichtingsakte van de tente dans les quinze jours de l’acte de constitution de la société. vennootschap is verleden, de bevoegde registratiecommissie inlichten. Cette information est considérée comme une demande d’enregistre- Die kennisgeving geldt als een nieuwe aanvraag tot registratie over- ment conformément à l’article 3. En attendant la décision de la eenkomstig artikel 3. In afwachting van een beslissing van de commission, l’enregistrement initial est censé valoir dans le chef de la commissie wordt de oorspronkelijke registratie geacht geldig te blijven société. ten name van de vennootschap. MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD 66281 Section 4. — Radiation de l’enregistrement Afdeling 4. — Schrapping van de registratie
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### royal-decree-2007-12-27-gazette · Art. 26 · LEGISLATION
+
+Why: refers to art. 6 of this instrument. Passages: p-59e7c71c1549e4c7bc37a34b.
+
+Shared excerpt S21 (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:23):
+
+> Art. 26. L’article 6 des lois relatives à la prévention des maladies Art. 26. Artikel 6 van de wetten betreffende de preventie van professionnelles et à la réparation des dommages résultant de celles-ci, beroepsziekten en de vergoeding van de schade die uit die ziekten coordonnées le 3 juin 1970, est complété comme suit : voortvloeit, gecoördineerd op 3 juni 1970, wordt als volgt aangevuld : « 11° de reconnaître, aux conditions et selon les modalités déter- « 11° onder de voorwaarden en volgens de nadere regels bepaald minées par le Comité de gestion, pour certains travailleurs visés à door het Beheerscomité, voor bepaalde werknemers, bedoeld in l’article 3, § 6, de l’arrêté royal du 3 mai 2007 fixant la prépension artikel 3, § 6, van het koninklijk besluit van 3 mei 2007 tot regeling van conventionnelle dans le cadre du Pacte de solidarité entre les généra- het conventioneel brugpensioen in het kader van het Generatiepact, te tions, qu’ils ont été exposés directement à l’amiante à titre profession- erkennen dat ze beroepsmatig rechtstreeks werden blootgesteld aan nel, selon les conditions et la procédure déterminées dans une asbest, volgens de voorwaarden en procedure bepaald in een collec- convention collective de travail du Conseil national du Travail. Le Roi tieve arbeidsovereenkomst van de Nationale Arbeidsraad. De Koning peut déterminer des modalités pour l’exécution de cette compétence; kan nadere regels bepalen voor de uitoefening van deze bevoegdheid; » 12° d’apporter sa collaboration aux conditions et selon les modalités 12° onder de voorwaarden en volgens de nadere regels bepaald door déterminées par le Comité de gestion, dans la procédure de reconnais- het Beheerscomité, zijn medewerking te verlenen in de procedure voor sance par le Fonds des accidents du travail des travailleurs, visée à de erkenning door het Fonds voor arbeidsongevallen van werknemers, l’article 58, § 1er, 19° de la loi du 10 avril 1971 sur les accidents du bedoeld in artikel 58, § 1, …
+
+### royal-decree-2007-12-27-gazette · Art. 7 · LEGISLATION
+
+Why: refers to art. 6 of this instrument. Passages: p-43d28745763067fdeb617e2b, p-61daf467561f7b5c4c0f2cc1.
+
+Shared excerpt S23 (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:29):
+
+> …r la valeur ajoutée; belasting over de toegevoegde waarde; 4° lorsqu’un ensemble de circonstances fait apparaître que l’on peut 4° wanneer uit een geheel van omstandigheden blijkt dat er een sérieusement craindre que l’intéressé ne remplira pas ses obligations ernstig gevaar bestaat dat de betrokkene zijn fiscale of sociale fiscales ou sociales; verplichtingen niet zal nakomen; 5° lorsque l’intéressé s’est abstenu de donner suite à l’invitation qui 5° wanneer de betrokkene heeft nagelaten gevolg te geven aan de lui a été adressée en vertu de l’article 10, § 2; verzoeken die krachtens artikel 10, § 2, aan hem worden gericht; 6° lorsque les prescriptions de l’article 6 du présent arrête ne sont pas 6° wanneer het bepaalde in artikel 6 van dit besluit niet wordt observées; nageleefd; 7° lorsque l’intéressé, quelle que soit sa qualité, ne respecte pas les 7° wanneer de betrokkene welke ook zijn hoedanigheid is, de dispositions de l’article 30bis de la loi du 27 juin 1969, révisant bepalingen van artikel 30bis van de wet van 27 juni 1969 tot herziening l’arrêté-loi du 28 décembre 1944 concernant la sécurité sociale des van de besluitwet van 28 december 1944 betreffende de maatschappe- travailleurs ou celle des articles 400 à 408 du Code des impôts sur les lijke zekerheid der arbeiders of van de artikelen 400 tot 408 van het revenus 1992; Wetboek inkomstenbelastingen van 1992 niet naleeft; 8° lorsque l’intéressé exerce une activité visée à l’article 1er pour 8° wanneer de betrokkene een in artikel 1 vermelde activiteit uitvoert laquelle il n’est pas ou plus inscrit dans la Banque-Carrefour des voor dewelke hij niet of niet meer is ingeschreven in de Kruispuntbank Entreprises en qualité d’entreprise commerciale ou artisanale. van Ondernemingen in de hoedanigheid van een handels- of ambacht- onderneming.
+
+### royal-decree-2007-12-27-gazette · Art. 13 · LEGISLATION
+
+Why: refers to art. 6 of this instrument. Passages: p-dba03f0b9261f6bf6a91d0f4, p-9fd380ed861c0d32a677eb89.
+
+Shared excerpt S25 (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:35):
+
+> …nisters; délégué; - soit, par une des organisations représentées au sein de la - ofwel door of vanwege een van de in de commissie vertegenwoor- commission; digde organisaties; - soit, par une institution de sécurité sociale; - ofwel door een instelling van sociale zekerheid; - soit, par un Fonds de sécurité d’existence; - ofwel door een Fonds voor bestaanszekerheid; 2° soit d’initiative : 2° ofwel op eigen initiatief : - lorsqu’elle constate que l’entrepreneur ne respecte pas la condition - wanneer zij vaststelt dat de aannemer de in artikel 2, § 1, 9°, visée à l’article 2, § 1er, 9°; vermelde voorwaarde niet vervult; - par suite d’une information visée à l’article 6, § 1er, alinéa 1er, 3° - ingevolge een in artikel 6, § 1, eerste lid, 3° tot 5°, 7°, 9° of 10°, à 5°, 7°, 9° ou 10°; vermelde kennisgeving; - par suite d’un fait visé aux articles 7 et 8, communiqué par la - ingevolge een feit bedoeld in de artikelen 7 en 8 meegedeeld door Banque-carrefour des Entreprises ou d’autres bases de données de de Kruispuntbank van Ondernemingen of andere databanken van services publics auxquelles les commissions provinciales d’enregistre- overheidsdiensten waartoe de provinciale registratiecommissies toe- ment ont accès; gang hebben; - lorsque l’entrepreneur s’est abstenu de donner suite à l’invitation - wanneer de aannemer heeft nagelaten gevolg te geven aan de qui lui a été adressée en vertu de l’article 10, § 2. verzoeken die krachtens artikel 10, § 2, aan hem worden gericht. Les dispositions de l’article 12, § 2, sont applicables en l’occurrence. Het bepaalde in artikel 12, § 2, is van overeenkomstige toepassing. 66284 MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD Sous-section 4. — Recours contre les décisions Onderafdeling 4. — Verhaal tegen de beslissing des commissions d’enregistrement van de registratiecommissies
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-71bd2d8a67f0fb4818bce541.
+
+> Art. 2. Le Ministre de la Mobilité est compétent pour la législation Art. 2. De Minister van Mobiliteit is bevoegd voor de wetgeving en matière d’environnement marin et de mobilité maritime. inzake mariene milieu en maritieme mobiliteit.
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-e5568fa3ccc6f28199e8be9c.
+
+Shared excerpt S27 (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:57):
+
+> Art. 2. Dans l’article 8 de la loi du 3 mai 2005 modifiant la loi Art. 2. In artikel 8 van de wet van 3 mei 2005 houdende wijziging du 11 décembre 1998 relative à la classification et aux habilitations de van de wet van 11 december 1998 betreffende de classificatie en de sécurité, modifié par la loi du 27 décembre 2006, le chiffre ’2007’ est veiligheidsmachtigingen, gewijzigd door de wet van 27 december 2006, remplacé par le chiffre ’2008’. wordt het getal ’2007’ vervangen door het getal ’2008’.
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-151d26152f6596e3b7d5c8d6.
+
+Shared excerpt S31 (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:63):
+
+> Art. 2. Le présent chapitre est applicable aux employeurs et aux Art. 2. Onderhavig hoofdstuk is van toepassing op de werkgevers travailleurs relevant du champ d’application de la loi du 5 décem- en de werknemers die onder het toepassingsgebied van de wet van bre 1968 sur les conventions collectives de travail et les commissions 5 december 1968 betreffende de collectieve arbeidsovereenkomsten en paritaires. de paritaire comités ressorteren.
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-37ef80eb06f328e34ad320a3, p-84de98ef720db7064bc08b7a, p-7a03f627596ebd450ca1bc37, p-3d1aac83c763ee25afea63ce, p-c1d638b4a622a49d6501cbd3.
+
+Shared excerpt S36 (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:69):
+
+> Art. 2. Notre Ministre de l’Emploi est chargé de l’exécution du Art. 2. Onze Minister van Werkgelegenheid is belast met de uitvoe- présent arrêté. ring van dit besluit. Donné à Bruxelles, le 21 décembre 2007. Gegeven te Brussel, 21 december 2007. ALBERT ALBERT Par le Roi : Van Koningswege : Le Ministre de l’Emploi, De Minister van Werkgelegenheid, J. PIETTE J. PIETTE Note Nota (1) Références au Moniteur belge : (1) Verwijzingen naar het Belgisch Staatsblad : Loi du 5 décembre 1968, Moniteur belge du 15 janvier 1969. Wet van 5 december 1968, Belgisch Staatsblad van 15 januari 1969. Loi du 17 mai 2007, Moniteur belge du 19 juin 2007. Wet van 17 mei 2007, Belgisch Staatsblad van 19 juni 2007. Arrêté royal du 16 janvier 1975, Moniteur belge du 31 janvier 1975. Koninklijk besluit van 16 januari 1975, Belgisch Staatsblad van 31 januari 1975. Arrêté royal du 10 mai 1990, Moniteur belge du 13 juin 1990. Koninklijk besluit van 10 mei 1990, Belgisch Staatsblad van 13 juni 1990. Arrêté royal du 4 février 2002, Moniteur belge du 12 mars 2002. Koninklijk besluit van 4 februari 2002, Belgisch Staatsblad van 12 maart 2002. Arrêté royal du 12 février 2007, Moniteur belge du 26 février 2007. Koninklijk besluit van 12 februari 2007, Belgisch Staatsblad van 26 februari 2007. 66264 MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD Annexe Bijlage Conseil national du Travail Nationale Arbeidsraad Convention collective de travail n° 93 du 20 décembre 2007, conclue au Collectieve arbeidsovereenkomst nr. 93 van 20 december 2007, gesloten sein du Conseil national du Travail, instaurant et déterminant, in de Nationale Arbeidsraad, tot instelling en vaststelling, voor 2007 pour 2007 et 2008, la procédure de mise en œuvre et les conditions en 2008, van de procedure van tenuitvoerlegging en van de d’octroi d’un régime d’indemnisation complémentaire au bénéfice de voorwaarden voor de toekenning van een regeling van aanvullende certains travailleurs âgés licenciés, occupés dans une branche vergoeding voor sommige oudere werknemers die worden ontslagen d’activité qui ne relève pas d’une commission paritaire instituée ou en die tewerkgesteld zijn in een bedrijfstak die niet onder een lorsque la commission paritaire instituée ne fonctionne pas opgericht paritair comité ressorteert of wanneer het opgericht paritair comité niet werkt Enregistrée le 21 décembre 2007 sous le n° 86190/CO/300 Geregistreerd op 21 december 2007 onder het nr. 86190/CO/300 Vu la loi du 5 décembre 1968 sur les …[cut; read the original]
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-56dba631ec3ef84449e359af.
+
+Shared excerpt S39 (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:75):
+
+> Art. 2. La présente convention s’applique aux employeurs et aux Art. 2. Deze overeenkomst geldt voor de werkgevers en de werkne- travailleurs auxquels la loi du 5 décembre 1968 sur les conventions mers waarop de wet van 5 december 1968 betreffende de collectieve collectives de travail et les commissions paritaires est applicable et qui arbeidsovereenkomsten en de paritaire comités van toepassing is en die ressortissent à une branche d’activité qui ne relève pas d’une commis- vallen onder een bedrijfstak die niet onder een opgericht paritair comité sion paritaire instituée ou lorsque la commission paritaire instituée ne ressorteert of wanneer het opgericht paritair comité niet werkt. fonctionne pas. CHAPITRE III. — Mise en œuvre HOOFDSTUK III. — Tenuitvoerlegging
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-c0a67699300c93bd898a795a. Existing records: lk-5ee4c2a3-c56e-4236-9e6c-8f4f43ec013a (amendment).
+
+Shared excerpt S42 (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:81):
+
+> Art. 2. A l’article 30bis, § 2, de la loi du 27 juin 1969 révisant Art. 2. In artikel 30bis, § 2, van de wet van 27 juni 1969 tot herziening l’arrêté-loi du 28 décembre 1944 concernant la sécurité sociale des van de besluitwet van 28 december 1944 betreffende de maatschappe- travailleurs, inséré par la loi du 4 août 1978 et remplacé par la loi du lijke zekerheid der arbeiders, ingevoegd bij de wet van 4 augustus 1978 27 avril 2007, les alinéas 10 à 12 sont remplacés par les dispositions en vervangen bij de wet van 27 april 2007, worden de leden 10 tot en suivantes : met 12 vervangen als volgt : « Les décisions d’enregistrement et les décisions de radiation, à « De beslissingen tot registratie en de beslissingen tot schrapping, l’exclusion de la motivation de ces dernières, et le dispositif des met uitzondering van de motivering van deze laatsten, en het décisions relatives au recours visé a l’alinéa 6, qui sont passées en force beschikkend gedeelte van de in kracht van gewijsde gegane uitspraken de chose jugée, sont publiées au Moniteur belge. La publication de over het in het zesde lid bedoelde verhaal worden in het Belgisch l’enregistrement comme entrepreneur mentionne les catégories de Staatsblad gepubliceerd. De publicatie van de registratie als aannemer travaux accordées et si l’entrepreneur a ou non la qualité d’employeur. vermeldt de toegekende categorieën van werken en of de aannemer al dan niet de hoedanigheid van werkgever heeft. Sans préjudice de l’alinéa 5, les décisions de radiation de l’enregis- Onverminderd het vijfde lid hebben de beslissingen tot schrapping trement comme entrepreneur ne sortent leurs effets vis-à-vis de tiers van de registratie als aannemer tegenover derden slechts uitwerking qu’à partir du dixième jour du premier mois suivant la publication de met ingang van de tiende dag van de eerste maand volgend op de ces décisions au Moniteur belge. » bekendmaking van die beslissingen in het Belgisch Staatsblad. »
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-3ebdbe6a32caf4faf948fa4c.
+
+Shared excerpt S45 (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:87):
+
+> Art. 2. Dans l’article 31, § 2, alinéa 4, de la loi du 15 mai 2007 relative Art. 2. In artikel 31, § 2, vierde lid, van de wet van 15 mei 2007 à l’indemnisation des dommages résultant de soins de santé, les mots «, betreffende de vergoeding van schade als gevolg van gezondheidszorg en 2009 » sont remplacés par le membre de phrase « deux ans après worden de woorden «, in 2009 » vervangen door de zinssnede l’entrée en vigueur de la présente loi ». « twee jaar na de inwerkingtreding van deze wet ».
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-41f1fe2f96eebbaacc13aa0b.
+
+Shared excerpt S48 (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:93):
+
+> Art. 2. Dans l’article 5 de la loi du 15 mai 2007 concernant le Art. 2. In artikel 5 van de wet van 15 mei 2007 met betrekking tot de règlement des différends dans le cadre de la loi du 15 mai 2007 relative regeling van de geschillen in het kader van de wet van 15 mei 2007 à l’indemnisation des dommages résultant de soins de santé, les mots betreffende de vergoeding van schade als gevolg van gezondheidszorg, « le 1er janvier 2008 » sont remplacés par les mots «à la date fixée par le worden de woorden « 1 januari 2008 » vervangen door de woorden Roi et au plus tard le 1er janvier 2009 ». « een door de Koning te bepalen datum en uiterlijk op 1 januari 2009 ».
+
+## Scope and definition articles
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-0839bf430c7a4ceebec86abe.
+
+Shared excerpt S51 (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:101):
+
+> Art. 3. Pour l’application du présent chapitre, il faut entendre par Art. 3. Voor de toepassing van onderhavig hoofdstuk, wordt met avantages non récurrents liés aux résultats : niet-recurrente resultaatsgebonden voordelen bedoeld : Les avantages liés aux résultats collectifs d’une entreprise ou d’un De voordelen gebonden aan de collectieve resultaten van een groupe d’entreprises, ou d’un groupe bien défini de travailleurs, sur la onderneming of van een groep van ondernemingen ofwel van een base de critères objectifs. Ces avantages dépendent de la réali- welomschreven groep van werknemers, op basis van objectieve criteria. Deze voordelen hangen af van de verwezenlijking van duidelijk MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD 66257 sation d’objectifs clairement balisables, transparents, définis- aflijnbare, transparante, definieerbare/meetbare en verifieerbare doel- sables/mesurables et vérifiables, à l’exclusion d’objectifs individuels et stellingen, met uitzondering van individuele doelstellingen en doelstel- d’objectifs dont la réalisation est manifestement certaine au moment de lingen waarvan de verwezenlijking kennelijk zeker is op het ogenblik l’introduction d’un système d’avantages liés aux résultats. van de invoering van een systeem van resultaatsgebonden voordelen.
+
+- royal-decree-2007-12-27-gazette Art. 20 (p-502ce99d8c61a8f029d28e93): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 2 (p-aa6e95b2a043bf5ab57d86fd): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Neighbouring articles
+
+- royal-decree-2007-12-27-gazette Art. 5 (p-af73a8d18ab29068a106cf27, p-33c13974912b7010baa8df60, p-6dbd796f4e58768db2d5db8b, p-b04df1aafecf56af98f92134, p-8eac12a61656e65e57edb4c5, p-a2c384e0d588b4b090f12f96): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- social-security-act-1969-fr (LEGISLATION): Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs,. Cited by target 0, by this instrument 68; cites it 0.
+- decree-law-1944-12-28-social-security-workers-fr (LEGISLATION): Decree-law of 28 December 1944 on the social security of workers, Justel (French). Cited by target 0, by this instrument 27; cites it 0.
+- social-security-principles-act-1981 (LEGISLATION): Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated . Cited by target 0, by this instrument 16; cites it 0.
+- various-provisions-act-2007-12-21-i (LEGISLATION): Act of 21 December 2007 on various provisions (I), Justel text. Cited by target 0, by this instrument 14; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-12-20 (LEGISLATION): Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sport. Cited by target 0, by this instrument 9; cites it 0.
+- social-security-act-1969 (LEGISLATION): Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis). Cited by target 0, by this instrument 9; cites it 0.
+- rsz-royal-decree-1969 (LEGISLATION): Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, co. Cited by target 0, by this instrument 8; cites it 0.
+- accidents-at-work-act-1971 (LEGISLATION): Accidents at Work Act of 10 April 1971, Justel consolidated text. Cited by target 0, by this instrument 5; cites it 0.
+- royal-decree-2007-12-27 (LEGISLATION): Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the A. Cited by target 0, by this instrument 5; cites it 0.
+- chamber-doc-51-2773-001 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/001, bill for the Programme Act (I) (part I) with explanatory memorand. Cited by target 0, by this instrument 2; cites it 2.
+- kb-wib-92-amendment-royal-decree-2006-08-22 (LEGISLATION): Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Juste. Cited by target 0, by this instrument 4; cites it 0.
+- kb-wib-92-amendment-royal-decree-2006-12-21 (LEGISLATION): Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, J. Cited by target 0, by this instrument 3; cites it 0.
+- work-rules-act-1965 (LEGISLATION): Act of 8 April 1965 establishing work rules, Justel consolidated text. Cited by target 0, by this instrument 3; cites it 0.
+- diverse-provisions-act-2006-12-27-i (LEGISLATION): Act of 27 December 2006 containing various provisions (I), Justel consolidated. Cited by target 0, by this instrument 2; cites it 0.
+- employment-competitiveness-act-1996-07-26 (LEGISLATION): Act of 26 July 1996 promoting employment and safeguarding competitiveness, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-03-12 (LEGISLATION): Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with v. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-justel-amendments-table (LEGISLATION): Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidati. Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-binding-gazette-1990-06-13 (LEGISLATION): Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national . Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-night-work-coordinated (CAO): National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coor. Cited by target 0, by this instrument 2; cites it 0.
+- posting-act-2002 (LEGISLATION): Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolida. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27 (LEGISLATION): Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-fr (LEGISLATION): Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette-fr (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-01-24 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the par. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-02-23 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150). Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-limosa (LEGISLATION): Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 2; cites it 0.
+- welfare-act-1996 (LEGISLATION): Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octi. Cited by target 0, by this instrument 2; cites it 0.
+- crb-advice-2009-251-overtime (SECONDARY): Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; fo. Cited by target 0, by this instrument 1; cites it 0.
+- dimona-royal-decree-2002 (LEGISLATION): Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona). Cited by target 0, by this instrument 1; cites it 0.
+- electronic-communications-act-2005 (LEGISLATION): Act of 13 June 2005 on electronic communications, Justel consolidated text. Cited by target 0, by this instrument 0; cites it 1.
+- health-insurance-royal-decree-1996-07-03 (LEGISLATION): Royal decree of 3 July 1996 implementing the Act on compulsory health care and benefits insurance coordinated . Cited by target 0, by this instrument 0; cites it 1.
+- overtime-relief-royal-decree-2007-06-03 (LEGISLATION): Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the In. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978-justel-2026-12-09 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 . Cited by target 0, by this instrument 1; cites it 0.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+---
+
+Canonical context: context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md
+
+# Legal context: lk-b62565af-c28c-4a48-b851-2e046f0a3d83
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence.
+
+## Target articles (whole article or marked excerpt)
+
+### royal-decree-2007-12-27-gazette · Art. 26 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-8ab81a58ecbbef32588927c8, p-1c4f02a717c577e3790389c5, p-c1389f33d91131c4ceb912d5. Existing records: lk-65e66af8-a945-4c58-936c-c090480c630d (definition); lk-b62565af-c28c-4a48-b851-2e046f0a3d83 (definition); lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db (definition).
+
+Shared excerpt S55 (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:11):
+
+> Art. 26. § 1er. Pour l’application de l’article 30bis, § 3, alinéa 7, de la Art. 26. § 1. Voor de toepassing van artikel 30bis, § 3, zevende lid, loi du 27 juin 1969 précitée, est considéré comme n’étant pas débiteur van de voornoemde wet van 27 juni 1969, wordt beschouwd geen auprès de l’Office national de Sécurité social, l’employeur qui : schuldenaar te zijn ten overstaan van de Rijksdienst voor Sociale Zekerheid, de werkgever die : - a transmis à l’Office précité toutes les déclarations requises jusque et - aan de genoemde Rijksdienst alle geëiste aangiften heeft toegezon- y compris celles relatives à l’avant-dernier trimestre écoulé; den tot en met de aangiften betreffende het voorlaatste verlopen kwartaal; - n’est pas redevable de plus de 2.500,00 EUR en cotisations, - niet meer dan 2.500,00 EUR verschuldigd is als bijdragen, vermeer- majorations, indemnités forfaitaires, intérêts de retard ou frais judiciai- deringen, vaste vergoedingen, nalatigheidsinteresten of gerechtskosten; res; - par dérogation au tiret qui précède, pour l’employeur ressortissant - in afwijking van het streepje dat voorafgaat, voor de werkgever die à la Commission paritaire de la construction qui n’était pas redevable ressorteert onder het Paritair Comité voor het bouwbedrijf en die geen de cotisations au trimestre correspondant de l’année civile précédente, bijdragen verschuldigd was voor het overeenstemmend kwartaal van avoir payé les provisions visées à l’article 34bis de l’arrêté royal du het vorig kalenderjaar, de provisies betaald hebben die voorzien zijn in 28 novembre 1969 pris en exécution de la loi du 27 juin 1969 révisant artikel 34bis van het koninklijk besluit van 28 november 1969 in l’arrêté-loi du 28 décembre 1944 concernant la sécurité sociale des uitvoering van de wet van 27 juni 1969 ter herziening van de besluitwet travailleurs. van 28 december 1944 betreffende de sociale zekerheid der werkne- mers. § 2. Est considéré, pour l’application des mêmes articles, comme § 2. Voor de toepassing van dezelfde artikelen wordt beschouwd n’étant pas débiteur auprès d’un Fonds de sécurité d’existence, geen schuldenaar te zijn ten overstaan van een Fonds voor bestaans- l’employeur : zekerheid, de werkgever : - qui ressortit à la commission paritaire de la construction (CP 124); - die valt onder bevoegdheid van het Paritair Comité voor het bouwbedrijf (PC 124); - pour lequel toutes les données relatives aux rémunérations brutes - waarvan alle gegevens betreffende de brutobezoldigingen van de des travailleurs jusque et y compris l’avant dernier trimestre échu sont arbeiders tot en met het voorlaatste vervallen kwartaal ter beschikking à disposition de l’Office Patronal d’Organisation et de Contrôle des zijn van de Patronale Dienst voor Organisatie voor Kontrole van de régimes de sécurité d’existence (OPOC) soit du fait même que ces Bestaanszekerheidsstelsels (PDOK), hetzij doordat die gegevens ter données sont à disposition via la Banque-Carrefour de la Sécurité beschikking zijn via de Kruispuntbank voor Sociale Zekerheid nadat ze sociale après qu’elles aient été transmises par l’employeur à l’O.N.S.S. door de werkgever via de Multifunctionele Aangifte (DmfA) aan de via sa déclaration multifonctionnelle et validées par celui-ci, soit du fait RSZ zijn toegezonden en door deze laatste gevalideerd, hetzij doordat que l’employeur, non soumis à la déclaration multifonctionnelle, ait de werkgever die niet aan de DmfA is onderworpen de vereiste transmis à l’OPOC les déclarations exigées; aangiftes aan de PDOK heeft bezorgd; - qui n’est pas redevable de plus de 70,00 EUR de cotisations dues - die niet meer dan 70,00 EUR verschuldigd is als verschuldigde dans le régime des timbres fidélité et intempéries. bijdrage voor de financiering van de getrouwheids- en weerverlet- zegels. § 3. Les dettes sociales propres d’un employeur se constituent : § 3. De eigen sociale schulden van een werkgever zijn gevormd door : - des cotisations de sécurité sociale; - de socialezekerheidsbijdragen; - des majorations de cotisations visées à l’article 28 de la loi précitée - de bijdrageopslag bedoeld in artikel 28 van de voornoemde wet van du 27 juin 1969; 27 juni 1969; - des indemnités forfaitaires visées aux articles 28, 29, 29bis et 30 de - de vaste vergoedingen bedoeld in artikelen 28, 29, 29bis en 30 van de la loi précitée du 27 juin 1969; voornoemde wet van 27 juni 1969; - de l’indemnité forfaitaire visée à l’article 38, § 3quater de la loi du - de vaste vergoeding bedoeld in artikel 38, § 3quater van de wet van 29 juin 1981 établissant les principes généraux de la sécurité sociale des 29 juni 1981 houdende de algemene beginselen van de sociale travailleurs salariés; zekerheid voor werknemers; - des intérêts de retard visés à l’article 28 de la loi précitée du - de verwijlinterest bedoeld in artikel 28 van de voornoemde wet van 27 juin 1969; 27 juni 1969; - des éventuels frais judiciaires. - de eventuele gerechtelijke kosten. CHAPITRE IV. — Réduction de l’amende HOOFDSTUK IV. — Vermindering van de boete re Section 1 . — Impôts Afdeling 1. — Belastingen
+
+## Other instruments: articles the target cites
+
+### rsz-royal-decree-1969 · Art. 34bis · LEGISLATION
+
+Why: art. 34bis of another instrument, cited by the target. Passages: p-8f327d75a41e1d939a376f21. Existing records: lk-0745d4b2-4a64-4082-a7e4-e1139f45080e (financial).
+
+Read identical shared excerpt S4 above (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:19).
+
+### social-security-act-1969-fr · Art. 28 · LEGISLATION
+
+Why: art. 28 of another instrument, cited by the target. Passages: p-79f837f42c7db436f9db613c.
+
+Shared excerpt S57 (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:25):
+
+> Art. 28.<L 2005-12-27/30, art. 81, 026; En vigueur : 09-01-2006> � 1er. L'employeur qui ne verse pas les cotisations dans les d�lais fix�s par le Roi est redevable envers l'organisme percepteur des cotisations de s�curit� sociale d'une majoration de cotisation et (d'un int�r�t de retard fix� � 7 p.c. dont les conditions d'application sont fix�es par arr�t� royal). <L 2008-06-08/30, art. 43, 1�, 035; En vigueur : 01-01-2009> La majoration de cotisation ne peut toutefois �tre sup�rieure � 10 p.c. des cotisations dues (...). <L 2008-06-08/30, art. 43, 2�, 035; En vigueur : 01-01-2009> � 2. L'employeur qui ne verse pas les provisions de cotisations dans les d�lais fix�s par le Roi est redevable envers l'organisme percepteur des cotisations de s�curit� sociale d'une indemnit� forfaitaire dont le montant et les conditions d'application sont fix�s par arr�t� royal. � 3. Le Roi d�termine �galement les conditions dans lesquelles l'organisme percepteur des cotisations de s�curit� sociale peut accorder � l'employeur l'exon�ration ou la r�duction de l'indemnit� forfaitaire, de la majoration des cotisations et des int�r�ts de retard, pour autant que l'employeur ne se trouve pas dans une des situations d�crites � l'article 38, � 3octies, alin�a 1er, de la loi pr�cit�e du 29 juin 1981. [1 Le recours contre cette d�cision de l'organisme percepteur des cotisations de s�curit� sociale concernant l'exon�ration ou la r�duction doit, � peine de d�ch�ance, �tre introduit dans les trois mois de la notification de la d�cision.]1 ---------- (1)<L 2015-07-20/13, art. 3, 058; En vigueur : 01-09-2015; voir aussi L 2015-07-20/13, art. 9>
+
+### social-security-act-1969-fr · Art. 29 · LEGISLATION
+
+Why: art. 29 of another instrument, cited by the target. Passages: p-26f59e9fe266f621d458d479, p-5429ed95d161ecce41503c16.
+
+Shared excerpt S59 (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:31):
+
+> Art. 29.<L 2005-12-27/30, art. 82, 026; En vigueur : 09-01-2006> L'employeur (ou le curateur) qui ne fait pas parvenir la d�claration vis�e � l'article 21 dans les d�lais r�glementaires, ou qui fait parvenir une d�claration incompl�te ou inexacte, est redevable � l'organisme percepteur des cotisations de s�curit� sociale d'une indemnit� dont le montant et les conditions d'application sont fix�s par arr�t� royal. <L 2008-12-22/32, art. 93, 1�, 038; En vigueur : 01-01-2009> Le Roi d�termine �galement les conditions dans lesquelles l'organisme percepteur des cotisations de s�curit� sociale peut accorder � l'employeur (ou le curateur) l'exon�ration ou la r�duction de l'indemnit� forfaitaire vis�e � l'alin�a 1er, pour autant que l'employeur (ou le curateur) ne se trouve pas dans une des situations d�crites � l'article 38, � 3octies, alin�a 1er, de la loi pr�cit�e du 29 juin 1981. <L 2008-12-22/32, art. 93, 2�, 038; En vigueur : 01-01-2009> [1 Le recours contre cette d�cision d'exon�ration ou la r�duction de l'organisme percepteur des cotisations de s�curit� sociale doit, � peine de d�ch�ance, �tre introduit dans les trois mois de la notification de la d�cision.]1 ---------- (1)<L 2015-07-20/13, art. 4, 058; En vigueur : 01-09-2015; voir aussi L 2015-07-20/13, art. 9> Art. 29 DROIT FUTUR. <L 2005-12-27/30, art. 82, 026; En vigueur : 09-01-2006> L'employeur (ou le curateur) qui ne fait pas parvenir la d�claration vis�e [2 aux articles 21, 21/1 et 21/2]2 dans les d�lais r�glementaires, ou qui fait parvenir une d�claration incompl�te ou inexacte, est redevable � l'organisme percepteur des cotisations de s�curit� sociale d'une indemnit� dont le montant et les conditions d'application sont fix�s par arr�t� royal. <L 2008-12-22/32, art. 93, 1�, 038; En vigueur : 01-01-2009> Le Roi d�termine �galement les conditions dans lesquelles l'organisme percepteur des cotisations de s�curit� sociale peut accorder � l'employeur (ou le curateur) l'exon�ration ou la r�duction de l'indemnit� forfaitaire vis�e � l'alin�a 1er, pour autant que l'employeur (ou le curateur) ne se trouve pas dans une des situations d�crites � l'article 38, � 3octies, alin�a 1er, de la loi pr�cit�e du 29 juin 1981. <L 2008-12-22/32, art. 93, 2�, 038; En vigueur : 01-01-2009> [1 Le recours contre cette d�cision d'exon�ration ou la r�duction de l'organisme percepteur des cotisations de s�curit� sociale doit, � peine de d�ch�ance, �tre introduit dans les trois mois de la notification de la d�cision.]1 ---------- (1)<L 2015-07-20/13, art. 4, 058; En vigueur : 01-09-2015; voir aussi L 2015-07-20/13, art. 9> (2)<L 2026-05-30/01, art. 117, 094; En vigueur : 01-01-2028>
+
+### social-security-act-1969-fr · Art. 29bis · LEGISLATION
+
+Why: art. 29bis of another instrument, cited by the target. Passages: p-e0e347fff0dc22e9ffc71dab.
+
+> Art. 29bis, 30 Art. 30_DROIT_FUTUR Section 2bis. - <L 04-08-1978, art. 61> Paiement par un responsable solidaire.
+
+### social-security-act-1969-fr · Art. 29bis · LEGISLATION
+
+Why: art. 29bis of another instrument, cited by the target. Passages: p-5a18c123b674269dd345d29d.
+
+> Art. 29bis. <Abrog� par L 2015-07-20/13, art. 5, 058; En vigueur : 01-09-2015>
+
+### social-security-act-1969-fr · Art. 30 · LEGISLATION
+
+Why: art. 30 of another instrument, cited by the target. Passages: p-44e0a735cd8d58499c7be046, p-9bfa5c9568cc92be372b52c8.
+
+Shared excerpt S61 (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:49):
+
+> Art. 30.<L 1999-01-25/32, art. 66, 016; En vigueur : 16-02-1999> Ind�pendamment de l'indemnit� forfaitaire pr�vue � l'article 28, � 1erbis, de l'indemnit� forfaitaire pr�vue [1 � l'article 29]1, ainsi que des majorations de cotisations et int�r�ts de retard pr�vus � l'article 28, � 1er, alin�a 1er, les mandataires des employeurs qui ne remplissent pas les obligations qui leur incombent en lieu et place de leurs mandants ou qui ne se conforment pas aux dispositions des arr�t�s pris en ex�cution de la pr�sente loi, sont redevables envers l'Office national de S�curit� sociale d'une indemnit� forfaitaire dont le montant et les conditions d'application sont fix�s par arr�t� royal. (Le Roi d�termine �galement les conditions dans lesquelles l'Office national de s�curit� sociale peut accorder au mandataire de l'employeur l'exon�ration ou la r�duction de l'indemnit� forfaitaire vis�e � l'alin�a 1er.) <L 2003-12-22/42, art. 243, 022; En vigueur : 01-01-2004> [1 Le recours contre cette d�cision de l'Office national de S�curit� sociale concernant l'exon�ration ou la r�duction doit, � peine de d�ch�ance, �tre introduit dans les trois mois de la notification de la d�cision.]1 ---------- (1)<L 2015-07-20/13, art. 6, 058; En vigueur : 01-09-2015; voir aussi L 2015-07-20/13, art. 9> Art. 30 DROIT FUTUR. <L 1999-01-25/32, art. 66, 016; En vigueur : 16-02-1999> Ind�pendamment de l'indemnit� forfaitaire pr�vue [2 � l'article 28, � 2]2, de l'indemnit� forfaitaire pr�vue [1 � l'article 29]1, ainsi que des majorations de cotisations et int�r�ts de retard pr�vus � l'article 28, � 1er, alin�a 1er, les mandataires des employeurs qui ne remplissent pas les obligations qui leur incombent en lieu et place de leurs mandants ou qui ne se conforment pas aux dispositions des arr�t�s pris en ex�cution de la pr�sente loi, sont redevables envers l'Office national de S�curit� sociale d'une indemnit� forfaitaire dont le montant et les conditions d'application sont fix�s par arr�t� royal. (Le Roi d�termine �galement les conditions dans lesquelles l'Office national de s�curit� sociale peut accorder au mandataire de l'employeur l'exon�ration ou la r�duction de l'indemnit� forfaitaire vis�e � l'alin�a 1er.) <L 2003-12-22/42, art. 243, 022; En vigueur : 01-01-2004> [1 Le recours contre cette d�cision de l'Office national de S�curit� sociale concernant l'exon�ration ou la r�duction doit, � peine de d�ch�ance, �tre introduit dans les trois mois de la notification de la d�cision.]1 ---------- (1)<L 2015-07-20/13, art. 6, 058; En vigueur : 01-09-2015; voir aussi L 2015-07-20/13, art. 9> (2)<L 2026-05-30/01, art. 118, 094; En vigueur : 01-01-2027> Section 2bis. - <L 04-08-1978, art. 61> Paiement par un responsable solidaire.
+
+### social-security-act-1969-fr · Art. 30bis · LEGISLATION
+
+Why: art. 30bis of another instrument, cited by the target. Passages: p-f4fa3a2c75f690010ffa209a.
+
+> Art. 30bis Art. 30bis_DROIT_FUTUR
+
+## Same instrument: articles that refer to the target
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: refers to art. 26 of this instrument. Passages: p-f3e8ae7df257f2ee2106c41a, p-9d2b77695488d488f2cfb44a, p-f0966ae5a35d1dd467b49575, p-85bfd24048374c8d682b2f56, p-e43ff4a625d220bc8c8acab7, p-54d052ca5422b4329d96b204, p-49959e7566ca8f49d9bbd226, p-95b9dd2baf6dec2ae331e522, p-8587f78c7a21df03d57c618d, p-01fb4e9221323c1c0ea5c5c8, p-189afc8ccc76624d88bdc10b, p-599b4848b7d9479eb122ba17, p-aae736c5d95667989f3d3104, p-d988675a2a09a95dca765643, p-72074cc781ccf3d378c7f784, p-c0bf1c7a18f217f8e15000b7, p-519e4e20a2e6315a9192637c, p-1c7f16d32d3806bef7ad35ec, p-bfdb6a02625dc0f8e2a21399. Existing records: lk-01ccaee2-8800-4514-92e7-5422b6920a2f (reference); lk-738f76c4-b502-4347-bb4b-97fb92416140 (reference); lk-808a60a3-1118-45db-b903-5757fb793623 (financial); lk-c044a2d8-f4bc-48e9-a55d-8cfe9aedb5bd (amendment); lk-cead0189-3e18-4ae5-ab52-d993d91b6655 (deadline); lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce (threshold).
+
+Shared excerpt S63 (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:63):
+
+> …t tot het bedrag van de schuld met een (en matière de dettes sociales) ou de 15 % (en matière de dettes fiscales) maximum van 35 % (inzake sociale schulden) of 15 % (inzake fiscale du montant dont le commettant ou l’entrepreneur est redevable. schulden) van het bedrag waarvan de opdrachtgever of de aannemer de belastingschuldige is. Conformément à l’article 30bis, § 3, alinéa 7, (et non § 4, alinéa 6 Overeenkomstig artikel 30bis, § 3, zevende lid, (en niet § 4, zesde lid comme indiqué dans le texte envoyé au Conseil d’Etat, ce qui a suscité zoals was vermeld in de tekst die naar de Raad van State was gezonden une remarque de sa part) l’arrêté définit en son article 26 les dettes qui waardoor die Raad een opmerking heeft gemaakt) bepaalt het besluit in sont ou non prises en compte pour déterminer si un employeur est artikel 26 de schulden die al dan niet in aanmerking worden genomen débiteur, tenant notamment compte des exigences liées à la réglemen- om te bepalen of een werkgever schuldenaar is, inzonderheid door tation en matière de marchés publics. rekening te houden met de vereisten verbonden aan de reglementering inzake openbare werken. Il s’agit en l’espèce : Het gaat terzake om : - d’avoir transmis à l’O.N.S.S. toutes les déclarations requises jusque - aan de R.S.Z. alle geëiste aangiften toegezonden hebben tot en met et y compris celles relatives à l’avant-dernier trimestre écoulé; de aangiften betreffende het voorlaatste verlopen kwartaal; - de ne pas être redevable de plus de 2.500,00 EUR en cotisations, - niet meer dan 2.500,00 EUR verschuldigd zijn als bijdragen, majorations, indemnités forfaitaires, intérêts de retard ou frais judiciai- vermeerderingen, vaste vergoedingen, nalatigheidsinteresten of gerechts- res; kosten; - par dérogation au tiret qui précède, pour l’employeur ressortissant - in afwijking van het streepje dat voorafgaat, voor de werkgever die à la Commission paritaire de la construction qui n’était pas redevable ressorteert onder het Pari…
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+### royal-decree-2007-12-27-gazette · Art. 28 · LEGISLATION
+
+Why: article cited by the target (art. 28). Passages: p-4c965ae89185548123f35deb. Existing records: lk-14fad8d6-f6b0-425d-8d98-6d385ca05ab1 (exception).
+
+Shared excerpt S65 (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:79):
+
+> Art. 28. L’Office national de Sécurité sociale peut accorder dispense Art. 28. De Rijksdienst voor Sociale Zekerheid kan gehele vrijstel- totale de la majoration, qui vient s’ajouter à la retenue encore à verser, ling verlenen van de bijslag die komt bovenop de alsnog te betalen prévue par l’article 30bis, § 5, de la loi du 27 juin 1969 précitée, lorsque inhouding, bepaald in artikel 30bis, § 5, van vermelde wet van l’entrepreneur ou les sous-traitants ne sont pas débiteurs de cotisations 27 juni 1969, wanneer de aannemer en de onderaannemers geen de sécurité sociale. schuldenaar zijn van bijdragen voor sociale zekerheid. Dispense de 50 p.c. de ladite majoration peut être accordée lorsque le Vrijstelling van 50 pct. van deze opslag kan worden verleend non-paiement est la conséquence de circonstances exceptionnelles. wanneer de niet-betaling het gevolg is van uitzonderlijke omstandig- heden.
+
+### royal-decree-2007-12-27-gazette · Art. 29 · LEGISLATION
+
+Why: article cited by the target (art. 29). Passages: p-7092b0b16fc1422e3b900667, p-022b0220d004bc4ce915502a. Existing records: lk-3dcb2224-a729-4056-852f-fdc1c60917f0 (financial); lk-7368c528-355c-4fa9-8f98-f4a73e8753d5 (financial); lk-d47495fe-b508-4f65-9416-4c7abe7e7631 (exception); lk-d82a33bc-7b72-448f-a085-2f9567c19907 (exception).
+
+Shared excerpt S67 (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:85):
+
+> Art. 29. L’Office national de Sécurité sociale peut exonérer l’entre- Art. 29. De Rijksdienst voor Sociale Zekerheid kan de aannemer of preneur ou celui qui y est assimilé et les sous-traitants du paiement des diegene die met hem wordt gelijkgesteld en de onderaannemers sommes appliquées en vertu de l’article 30bis, § 8, de la loi du vrijstellen van betaling van de sommen die krachtens artikel 30bis, § 8, 27 juin 1969 précitée à l’article 1er, lorsqu’ils établissent qu’ils ont été van de in artikel 1 vermelde wet van 27 juni 1969, worden toegepast, dans l’impossibilité de remplir leurs obligations dans les délais en wanneer zij aantonen dat zij in de onmogelijkheid verkeerden hun raison d’un cas de force majeure dûment justifié. verplichtingen binnen een redelijke termijn na te komen ingevolge een geval van verantwoorde overmacht. L’exonération peut également être accordée lorsqu’il s’agit d’une De vrijstelling kan ook worden toegekend wanneer het gaat om een première infraction à cette disposition dans le chef du contrevenant et eerste overtreding op die bepalingen ten name van de overtreders en pour autant qu’en rapport avec les travaux non renseignés conformé- voor zover geen enkele inbreuk op de wetgeving inzake sociale ment au prescrit de l’article 30bis, § 7, de la loi précitée, aucune zekerheid of inzake werkloosheid of op de sociale wetgeving werd infraction à la législation de la sécurité sociale ou du chômage ou à la vastgesteld die verband houdt met de werken die niet overeenkomstig législation sociale n’a été constatée. artikel 30bis, § 7, van de genoemde wet werden gemeld. La somme appliquée en vertu de l’article 30bis, § 8, de ladite loi, peut De krachtens artikel 30bis, § 8, van die wet toegepaste som kan tot être diminuée de 50 p.c. lorsque le non-respect de l’obligation de 50 pct. worden verminderd wanneer de niet-naleving van de verplich- l’entrepreneur ou celui qui y est assimilé et du sous-traitant qui a fait ting van de aannemer of diegene die met hem wordt gelijkgesteld en de appel à un autre sous-traitant peut être considéré comme exceptionnel onderaannemer die een beroep heeft gedaan op een andere onderaan- et qu’ils se sont conformés aux obligations prescrites par la loi du nemer als uitzonderlijk kan worden beschouwd en voor zover ze de 27 juin 1969 et ses arrêtés d’exécution, ainsi qu’aux obligations verplichtingen naleven die zijn voorgeschreven door de wet van prescrites par l’arrêté royal du 5 novembre 2002 instaurant une 27 j …[cut; read the original]
+
+- royal-decree-2007-12-27-gazette Art. 30 (p-3d00096320c87b5e785840f7, p-2700ad5265b9272c50cc0d99): article cited by the target (art. 30). Not shown: budget reached; retrieve all listed passages with source.passages.
+## Scope and definition articles
+
+- royal-decree-2007-12-27-gazette Art. 2 (p-151d26152f6596e3b7d5c8d6): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 3 (p-0839bf430c7a4ceebec86abe): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 20 (p-502ce99d8c61a8f029d28e93): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Neighbouring articles
+
+- royal-decree-2007-12-27-gazette Art. 25 (p-556485ee5940373795a3cf21, p-bf0334d83a80a2d39e6816a5, p-92e4333acd28048dc16af88c): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 27 (p-c27f516f8ba061fe80fedcee): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- social-security-act-1969-fr (LEGISLATION): Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs,. Cited by target 8, by this instrument 68; cites it 0.
+- rsz-royal-decree-1969 (LEGISLATION): Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, co. Cited by target 2, by this instrument 8; cites it 0.
+- decree-law-1944-12-28-social-security-workers-fr (LEGISLATION): Decree-law of 28 December 1944 on the social security of workers, Justel (French). Cited by target 1, by this instrument 27; cites it 0.
+- social-security-principles-act-1981 (LEGISLATION): Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated . Cited by target 1, by this instrument 16; cites it 0.
+- various-provisions-act-2007-12-21-i (LEGISLATION): Act of 21 December 2007 on various provisions (I), Justel text. Cited by target 0, by this instrument 14; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-12-20 (LEGISLATION): Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sport. Cited by target 0, by this instrument 9; cites it 0.
+- social-security-act-1969 (LEGISLATION): Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis). Cited by target 0, by this instrument 9; cites it 0.
+- accidents-at-work-act-1971 (LEGISLATION): Accidents at Work Act of 10 April 1971, Justel consolidated text. Cited by target 0, by this instrument 5; cites it 0.
+- royal-decree-2007-12-27 (LEGISLATION): Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the A. Cited by target 0, by this instrument 5; cites it 0.
+- chamber-doc-51-2773-001 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/001, bill for the Programme Act (I) (part I) with explanatory memorand. Cited by target 0, by this instrument 2; cites it 2.
+- kb-wib-92-amendment-royal-decree-2006-08-22 (LEGISLATION): Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Juste. Cited by target 0, by this instrument 4; cites it 0.
+- kb-wib-92-amendment-royal-decree-2006-12-21 (LEGISLATION): Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, J. Cited by target 0, by this instrument 3; cites it 0.
+- work-rules-act-1965 (LEGISLATION): Act of 8 April 1965 establishing work rules, Justel consolidated text. Cited by target 0, by this instrument 3; cites it 0.
+- diverse-provisions-act-2006-12-27-i (LEGISLATION): Act of 27 December 2006 containing various provisions (I), Justel consolidated. Cited by target 0, by this instrument 2; cites it 0.
+- employment-competitiveness-act-1996-07-26 (LEGISLATION): Act of 26 July 1996 promoting employment and safeguarding competitiveness, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-03-12 (LEGISLATION): Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with v. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-justel-amendments-table (LEGISLATION): Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidati. Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-binding-gazette-1990-06-13 (LEGISLATION): Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national . Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-night-work-coordinated (CAO): National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coor. Cited by target 0, by this instrument 2; cites it 0.
+- posting-act-2002 (LEGISLATION): Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolida. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27 (LEGISLATION): Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-fr (LEGISLATION): Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette-fr (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-01-24 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the par. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-02-23 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150). Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-limosa (LEGISLATION): Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 2; cites it 0.
+- welfare-act-1996 (LEGISLATION): Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octi. Cited by target 0, by this instrument 2; cites it 0.
+- crb-advice-2009-251-overtime (SECONDARY): Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; fo. Cited by target 0, by this instrument 1; cites it 0.
+- dimona-royal-decree-2002 (LEGISLATION): Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona). Cited by target 0, by this instrument 1; cites it 0.
+- electronic-communications-act-2005 (LEGISLATION): Act of 13 June 2005 on electronic communications, Justel consolidated text. Cited by target 0, by this instrument 0; cites it 1.
+- health-insurance-royal-decree-1996-07-03 (LEGISLATION): Royal decree of 3 July 1996 implementing the Act on compulsory health care and benefits insurance coordinated . Cited by target 0, by this instrument 0; cites it 1.
+- overtime-relief-royal-decree-2007-06-03 (LEGISLATION): Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the In. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978-justel-2026-12-09 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 . Cited by target 0, by this instrument 1; cites it 0.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+---
+
+Canonical context: context/lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97.md
+
+# Legal context: lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence.
+
+## Target articles (whole article or marked excerpt)
+
+### royal-decree-2007-12-27-gazette · Art. 5 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-af73a8d18ab29068a106cf27, p-33c13974912b7010baa8df60, p-6dbd796f4e58768db2d5db8b, p-b04df1aafecf56af98f92134, p-8eac12a61656e65e57edb4c5, p-a2c384e0d588b4b090f12f96. Existing records: lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97 (obligation); lk-ff882596-407a-477e-9f85-2c5ba683ca3f (deadline).
+
+> Art. 5. § 1er. A l’exception des pièces contenant des données dont le Art. 5. § 1. Met uitzondering van de stukken die gegevens bevatten guichet d’entreprises qui introduit la demande d’enregistrement confirme waarvan het ondernemingsloket dat de aanvraag indient, bevestigt dat qu’elles sont déjà reprises dans la Banque-Carrefour des Entreprises ou ze reeds opgenomen zijn in de Kruispuntbank van Ondernemingen of d’autres bases de données de services publics accessibles pour ce in enige andere voor het loket toegankelijke gegevensbank van guichet, les pièces suivantes doivent, sous peine de non-recevabilité, openbare diensten, moeten bij de aanvraag, op straffe van niet- être jointes à la demande : ontvankelijkheid, de navolgende stukken worden gevoegd : 1° par les personnes physiques : 1° door natuurlijke personen : er a) une attestation établissant que la condition fixée à l’article 2, § 1 , a) een bewijs waaruit blijkt dat de in artikel 2, § 1, 1°, gestelde 1° est remplie; voorwaarde vervuld is; b) un extrait du casier judiciaire, ou, à défaut, un document b) een uittreksel uit het strafregister of, bij ontstentenis, een gelijk- équivalent délivré par une autorité judiciaire ou administrative de waardig document afgeleverd door een gerechtelijke of overheids- l’Etat membre de l’Espace économique européen ou de l’Etat dont les instantie van de lidstaat van de Europese Economische Ruimte of van entreprises doivent, conformément à un accord international, être de staat waarvan de ondernemingen ingevolge een internationaal traitées en Belgique de la même façon que les entreprises belges dans akkoord in België op dezelfde manier moeten worden behandeld als de lequel le demandeur est établi et dont il résulte qu’il n’a pas fait l’objet Belgische ondernemingen, waar de aanvrager gevestigd is en waaruit d’une condamnation prononcée par un jugement ayant force de chose blijkt dat hij niet, bij een in kracht van gewijsde gegaan vonnis, jugée portant interdiction d’exercer, personnellement ou par interposi- veroordeeld is geweest tot een verbod om persoonlijk of door een tion de personne, toute activité commerciale; tussenpersoon enig koopmansbedrijf uit te oefenen; 2° par les personnes morales : 2° door rechtspersonen : a) une copie de l’acte de constitution tel que celui-ci a été modifié a) een afschrift van de oprichtingsakte zoals die tot op de datum van jusqu’à la date de la demande ou une copie des statuts coordonnés; de aanvraag is gewijzigd of een afschrift van de gecoördineerde statuten; b) tout document établissant que la condition fixée à l’article 2, § 1er, b) enig document waaruit blijkt dat de in artikel 2, § 1, 1°, gestelde 1°, est remplie; voorwaarde vervuld is; c) la liste nominative des administrateurs, gérants et personnes ayant c) een lijst met de namen van de bestuurders, de zaakvoerders en de le pouvoir d’engager la personne morale; personen die bevoegd zijn om de rechtspersoon te verbinden; d) pour chacune des personnes visées au c, un extrait du casier d) voor de ten name van de in c bedoelde personen, een uittreksel uit judiciaire ou, à défaut, un document équivalent délivré par une autorité het strafregister of, bij ontstentenis, een gelijkwaardig document judiciaire ou administrative de l’Etat dans lequel ces dernières sont afgeleverd door een gerechtelijke of overheidsinstantie van de Staat établies et dont il résulte qu’elles n’ont pas fait l’objet d’une condam- waar die personen gevestigd zijn en waaruit blijkt dat zij niet, bij een in nation prononcée par un jugement ayant force de chose jugée portant kracht van gewijsde gegaan vonnis, veroordeeld zijn geweest tot een interdiction d’exercer, personnellement ou par interposition de per- verbod om persoonlijk of door een tussenpersoon enig koopmansbe- sonne, toute activité commerciale; drijf uit te oefenen; e) un extrait du casier judiciaire de la personne morale ou, à défaut, e) een uittreksel uit het strafregister van de rechtspersonen of, bij un document équivalent délivré par une autorité judiciaire ou admi- ontstentenis, een gelijkwaardig document afgeleverd door een gerech- nistrative de l’Etat membre de l’Espace économique européen ou de telijke of overheidsinstantie van de lidstaat van de Europese Economi- l’Etat dont les entreprises doivent, conformément à un accord interna- sche Ruimte of van de staat waarvan de ondernemingen ingevolge een tional, être traitées en Belgique de la même façon que les entreprises internationaal akkoord in België op dezelfde manier moeten worden belges dans lequel le demandeur est établi; behandeld als de Belgische ondernemingen, waar de aanvrager geves- tigd is; 3° par chaque demandeur : une copie de l’inscription au registre 3° door iedere aanvrager : een afschrift van de inschrijving in het professionnel dans les conditions prévues par la législation du pays où beroepsregister volgens de eisen van de wetgeving van het land waar il est établi; hij gevestigd is; 4° par le demandeur-employeur : 4° door de aanvrager-werkgever : a) une attestation certifiant son inscription en tant qu’employeur a) een bewijs van de inschrijving als werkgever bij de bevoegde auprès de l’autorité compétente, suivant les prescriptions de la overheid volgens de eisen van de wetgeving van het land waar hij législation du pays où il est établi; gevestigd is; b) une attestation certifiant son affiliation à un organisme d’assuran- b) een bewijs van aansluiting bij een verzekeringsorganisme voor de ces sur la responsabilité de l’employeur en matière d’accidents de aansprakelijkheid van de werkgever inzake arbeidsongevallen; travail; 5° par le demandeur visé à l’article 2, § 5, des attestations délivrées 5° door de in artikel 2, § 5, bedoelde aanvrager : attesten afgeleverd par l’autorité compétente de l’Etat membre de l’Espace économique door de bevoegde overheid van de lidstaat van de Europese Economi- européen ou de l’Etat dont les entreprises doivent, conformément à un sche Ruimte of van een staat waarvan de ondernemingen ingevolge een accord international, être traitées en Belgique de la même façon que les internationaal akkoord in België op dezelfde manier moeten worden entreprises belges dans lequel il est établi et certifiant qu’il n’est pas behandeld als de Belgische ondernemingen, waar hij gevestigd is en redevable d’arriérés d’impôts ou de cotisations sociales dans cet Etat waaruit blijkt dat hij in die lidstaat geen achterstallige belastingen of membre; sociale bijdragen verschuldigd is; 6° par les entreprises d’économie sociale agréées : la preuve de leur 6° door erkende sociale economie-ondernemingen : het bewijs van agrément par les instances compétentes; hun erkenning door de bevoegde instanties; 7° par le demandeur visé à l’article 2, § 5, qui ne dispose pas d’un 7° door de in artikel 2, § 5, vermelde aanvrager die niet beschikt over numéro d’entreprise attribué par la Banque-Carrefour des Entreprises een identificatienummer toegekend door de Kruispuntbank van Onder- qui est activé comme numéro d’identification à la taxe sur la valeur nemingen dat als inschrijvingsnummer inzake de belasting over de ajoutée : une attestation d’assujettissement à la taxe sur la valeur toegevoegde waarde is geactiveerd : een attest afgeleverd door de ajoutée délivrée par l’administration fiscale de l’Etat membre de fiscale administratie van de lidstaat van de Europese Economische l’Espace économique européen ou de l’Etat dont les entreprises doivent, Ruimte of van een staat waarvan de ondernemingen ingevolge een conformément à un accord international, être traitées en Belgique de la internationaal akkoord in België op dezelfde manier moeten worden même façon que les entreprises belges dans lequel il est établi et behandeld als de Belgische ondernemingen, waar hij is gevestigd, reprenant son numéro d’identification à cette taxe; waaruit blijkt dat hij de hoedanigheid van belastingplichtige inzake de 66280 MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD belastingoverdetoegevoegdewaardebezitenwaaropzijninschrijvingsnum- mer inzake die belasting voorkomt; 8° par les agences d’intérim construction agréées : la preuve de leur 8° door de uitzendkantoren erkend voor activiteiten in de bouwsec- agrément par les instances compétentes. tor : het bewijs van hun erkenning door de bevoegde instanties. Le cas échéant, le guichet d’entreprises réclame au demandeur les In voorkomend geval vraagt het ondernemingsloket aan de aanvra- pièces manquantes ou celles pour lesquelles aucune information utile ger de ontbrekende stukken of de stukken waarvoor geen enkele ne figure dans la Banque-Carrefour des Entreprises ou d’autres bases de nuttige informatie beschikbaar is in de Kruispuntbank van Onderne- données de services publics accessibles pour ce guichet. mingen of in enige andere voor het loket toegankelijke gegevensbank van openbare diensten. Le guichet d’entreprises fixe le délai endéans lequel les pièces Het ondernemingsloket bepaalt de termijn binnen dewelke de doivent être produites. stukken moeten worden voorgelegd. § 2. Lorsque le document exigé au § 1er, 1°, b, ou 2°, d et e, n’est pas § 2. Wanneer het overeenkomstig § 1, 1°, b, of 2°, d en e, gevraagde délivré dans l’Etat membre ou l’Etat concerné, il peut être remplacé par document niet wordt uitgereikt in de betrokken lidstaat of Staat, kan une déclaration sous serment ou par une déclaration solennelle faite het worden vervangen door een verklaring onder eed of een plechtige par l’intéressé devant une autorité judiciaire ou administrative, un verklaring van de betrokkene vóór een gerechtelijke of overheidsinstan- notaire ou un organisme professionnel qualifié de cet Etat membre ou tie, een notaris of een bevoegde beroepsorganisatie van die lidstaat of Etat. Staat. Section 3. — Devoirs de communication Afdeling 3. — Mededelingsplicht van de geregistreerde aannemers incombant aux entrepreneurs enregistrés
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### royal-decree-2007-12-27-gazette · Art. 6 · LEGISLATION
+
+Why: refers to art. 5 of this instrument. Passages: p-eae97a9e3a2169dc6ffb224b, p-3a3372dd7b2128c391d3d9f3, p-aa1b6a88c54e032e1dcf90f2, p-51c5e85306eea9f25a82ebec.
+
+> …ésultats collectifs d’une 1° het gaat om voordelen die gebonden zijn aan de collectieve entreprise ou d’un groupe d’entreprises ou d’un groupe bien défini de resultaten van een onderneming of een groep van ondernemingen travailleurs; ofwel van een welomschreven groep van werknemers; 2° ces avantages dépendent de la réalisation d’objectifs collectifs 2° deze voordelen zijn afhankelijk van het bereiken van collectieve s’accompagnant ou non d’objectifs individuels. doelstellingen, al dan niet samengaand met individuele doelstellingen. § 3. Pour l’application du § 2, il est requis que la convention collective § 3. Voor de toepassing van § 2 is vereist dat de in artikel 5 bedoelde de travail ou l’acte d’adhésion visé à l’article 5 mentionne expressément collectieve arbeidsovereenkomst of toetredingsakte uitdrukkelijk ver- qu’il se substitue à un système existant et que ce système est annexé à meldt dat het in de plaats komt van een bestaand stelsel en dat dit la convention collective ou à l’acte d’adhésion. stelsel als bijlage wordt gevoegd bij de collectieve arbeidsovereenkomst of toetredingsakte. § 4. Il ne peut être fait usage de cette possibilité que si le nouveau § 4. Van deze mogelijkheid kan enkel gebruik gemaakt worden système est conforme aux dispositions du présent chapitre et de la indien het nieuwe stelsel conform is aan de bepalingen van onderhavig convention collective de travail conclue au sein du Conseil national du hoofdstuk en de collectieve arbeidsovereenkomst gesloten in de schoot Travail. van de Nationale Arbeidsraad. Section II. — Avantages non récurrents Afdeling II. — Niet-recurrente resultaatsgebonden liés aux résultats introduits par voie d’acte d’adhésion voordelen ingevoerd via toetredingsakte Sous-section Ire. — Première phase de la procédure Onderafdeling I. — Eerste fase van de procedure er
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: refers to art. 5 of this instrument. Passages: p-1d90a79dc6ea6073883c4dc6, p-8e3ad3ac1300f77695d06d6e, p-e3850be47fa7c1f7de2bd9a2, p-d5ce6fb1c3431e5e1f2d78b9, p-25aae485c36a402d9a2cc375, p-d42e2a95c16ac8cc4e8234f4, p-9d40a6b4d10d3ddebc9cc56f, p-1e042a3fb934e2d5665145cc, p-4c9f2d89aa0822ffe7376690. Existing records: lk-17dafe54-91e7-4bfd-a923-c98085dd6e06 (obligation); lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7 (obligation).
+
+> …une procédure verschoonbaarheid of rehabilitatie, noch het voorwerp zijn van een de déclaration de faillite ou d’une procédure de même nature; procedure tot faillietverklaring of soortgelijke; 8° durant la période de cinq ans précédant la décision de la 8° tijdens de periode van vijf jaar voorafgaand aan de beslissing van commission d’enregistrement, ne pas avoir été déclaré obligé des de registratiecommissie niet aansprakelijk gesteld zijn voor de verbin- engagements ou dettes d’une société faillie, en application des arti- tenissen of schulden van een gefailleerde vennootschap, bij toepassing cles 229, 5°, 265, 456, 4°, ou 530 du Code des sociétés; van de artikelen 229, 5°, 265, 456, 4°, of 530 van het Wetboek van vennootschappen; 9° ne pas être en état d’infraction grave dans le domaine des 9° niet op ernstige wijze in overtreding zijn met de wettelijke en dispositions légales et réglementaires relatives à l’exercice d’activités reglementaire bepalingen in verband met de uitoefening van in artikel 1 visées à l’article 1er; bedoelde werkzaamheden; 10° durant la période de cinq ans précédant la décision de la 10° tijdens de periode van vijf jaar voorafgaand aan de beslissing van commission d’enregistrement, ne pas avoir commis des infractions de registratiecommissie, niet herhaaldelijk of op ernstige wijze in répétées ou une infraction grave dans le domaine des obligations overtreding zijn geweest met betrekking tot de fiscale, sociale en fiscales, sociales et salariales, dans le domaine des dispositions de la loi loonverplichtingen, met betrekking tot de bepalingen van de wet van du 15 décembre 1980 sur l’accès au territoire ou dans le domaine des 15 december 1980 betreffende de toegang tot het grondgebied of met dispositions légales et réglementaires relatives à l’exercice d’activités betrekking tot de wettelijke en reglementaire bepalingen in verband visées à l’article 1er; met de uitoefening van in artikel 1 bedoelde werkzaamheden; 66278 MONITEUR BELGE — 31.12.…
+
+### royal-decree-2007-12-27-gazette · Art. 6 · LEGISLATION
+
+Why: refers to art. 5 of this instrument. Passages: p-36f7e321922ce8b07ca271f3, p-b6c670d025bef6268a6f6ee6, p-dcae1563bd84283be0609ac2, p-f551df350a6a89b7f3ed3d9a. Existing records: lk-501f9038-4525-4a22-a716-02922e6dda1b (deadline); lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb (deadline); lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d (deadline).
+
+> …us laquelle il exerce ses 2° de wijziging in de benaming waaronder hij zijn werkzaamheden activités; verricht; 3° la cessation totale ou partielle de ses activités; 3° de gehele of gedeeltelijke stopzetting van zijn werkzaamheden; 4° s’il s’agit d’une personne morale, le transfert du pouvoir effectif de 4° ingeval het om een rechtspersoon gaat, de overdracht van de gérer l’entreprise en d’autres mains; werkelijke bestuursbevoegdheid van de onderneming in andere han- den; 5° le fait qu’il est devenu employeur; 5° het feit dat hij werkgever is geworden; 6° le renouvellement de l’agrément d’une entreprise déconomie 6° de hernieuwing van de erkenning bedoeld in artikel 5, § 1, 6°, van sociale, visée à l’article 5, § 1er, 6°; een sociale economiebedrijf; 7° le retrait de l’agrément d’une entreprise d’économie sociale, visée 7° de intrekking van de erkenning bedoeld in artikel 5, § 1, 6°, van à l’article 5, § 1er, 6°; een sociale economiebedrijf; 8° le renouvellement de l’agrément d’une entreprise d’interim de 8° de hernieuwing van de erkenning bedoeld in artikel 5, § 1, 8°, van construction, visée à l’article 5, § 1er, 8°; een uitzendkantoor in de bouwsector; 9° le retrait de l’agrément d’une entreprise d’interim de construction, 9° de intrekking van de erkenning bedoeld in artikel 5, § 1, 8°, van visée à l’article 5, § 1er, 8°; een uitzendkantoor in de bouwsector; 10° la transformation d’une entreprise d’insertion enregistrée en 10° de omvorming van een geregistreerd inschakelingsbedrijf tot een société à finalité sociale. vennootschap met een sociaal oogmerk. La prise de connaissance par la commission d’enregistrement De kennisneming door de bevoegde registratiecommissie van de in compétente des informations visées à l’alinéa 1er, 4° et 10°, via la het eerste lid, 4° en 10°, vermelde inlichtingen via de Kruispuntbank Banque-carrefour des Entreprises, via d’autres bases de données de van Ondernemingen, via enige andere voor de registratiecommissies services publics acce…
+
+### royal-decree-2007-12-27-gazette · Art. 10 · LEGISLATION
+
+Why: refers to art. 5 of this instrument. Passages: p-b055bb23c4aafb1b1e8f77d6, p-e4a5fb7d52c9ec2f51a35984, p-a4426f03b576309185657665, p-56660a4d24a07b9c1e532f09.
+
+> …a Banque- de commissie normaal gezien toegang heeft via de Kruispuntbank van carrefour des entreprises ou d’autres bases de données de services Ondernemingen of andere databanken van overheidsdiensten, en die publics, qui lui sont réclamés dans le cadre de l’examen visé au § 1er. van hem worden gevorderd in het kader van het in § 1 bedoelde La commission ne peut toutefois inviter l’entrepreneur visé à l’article 2, onderzoek. Evenwel mag de commissie ten hoogste om de drie § 5, qui a obtenu l’enregistrement comme entrepreneur, à produire de maanden vragen dat de in artikel 2, § 5, vermelde aannemer die de nouvelles attestations similaires à celles visées à l’article 5, § 1er, 5°, registratie als aannemer heeft bekomen, nieuwe attesten voorlegt als qu’au plus tôt tous les trois mois. vermeld in artikel 5, § 1, 5°. Dans le cadre de l’examen susvisé, la commission peut également In het kader van het voornoemde onderzoek kan de commissie de convoquer l’entrepreneur en vue de recueillir des explications verbales. aannemer eveneens oproepen teneinde mondeling inlichtingen in te winnen. § 3. Si la commission a connaissance de faits relatifs à un entrepre- § 3. Indien de commissie kennis heeft van feiten betreffende een neur enregistré qui pourraient constituer un motif de radiation, elle en geregistreerde aannemer die een reden tot schrapping kunnen vormen, informe le fonctionnaire compétent. brengt zij hierover de bevoegde ambtenaar op de hoogte.
+
+### royal-decree-2007-12-27-gazette · Art. 16 · LEGISLATION
+
+Why: refers to art. 5 of this instrument. Passages: p-17c43d42dab2276e4a36e90d, p-054e0d7e70cc28bc72d15f0c, p-9a9b300dcd5fd246f9867425, p-ffe0a89807f16d3a3e81210e, p-27a6410b15282764a02364e4, p-86348210c93963c340b3b04e.
+
+> …s dans ses groep wordt gevestigd in een plaats die wordt bepaald door de minister attributions. tot wiens bevoegdheid de sociale zaken behoren. § 4. A l’exception des avis publiés conformément à l’article 18, § 2, § 4. Met uitzondering van de overeenkomstig artikel 18, § 2, les membres effectifs et les membres suppléants du groupe d’impul- bekendgemaakte adviezen zijn de leden en de plaatsvervangende leden sion, ainsi que les fonctionnaires qui en assurent le secrétariat, ainsi que van de stuurgroep en de ambtenaren die het secretariaat ervan les personnes invitées en qualité d’experts conformément à l’article 15, verzorgen, evenals de personen die, conform artikel 15, 5°, in de 5°, sont tenus au secret le plus absolu au sujet de tout ce dont ils ont eu hoedanigheid van expert zijn uitgenodigd, verplicht tot de meest connaissance par suite de l’exécution de leur mission. voltrekte geheimhouding aangaande alle zaken waarvan ze wegens de uitvoering van hun opdracht kennis hebben. § 5. Les frais de fonctionnement du groupe d’impulsion sont à la § 5. De werkingskosten van de stuurgroep zijn ten laste van de charge du budget du Service public fédéral Sécurité sociale. begroting van de Federale Overheidsdienst Sociale Zekerheid. MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD 66285
+
+### royal-decree-2007-12-27-gazette · Art. 17 · LEGISLATION
+
+Why: refers to art. 5 of this instrument. Passages: p-ba35a5ef4c0e533c179c717f, p-8864843d2ff3c2f32fe84024, p-06ddc58e8baed20c9c0fa51f, p-de5d61ad0838d5b735bbb409.
+
+> … van de wet van 27 juni 1969 tot herziening van de besluitwet concernant la sécurité sociale des travailleurs et le commentaire visé à van 28 december 1944 betreffende de maatschappelijke zekerheid der l’article 15, 1°, le groupe d’impulsion peut, par dérogation au § 1er, arbeiders,en de in artikel 15, 1°, bedoelde commentaar betreft, kan de siéger valablement dès que les membres-fonctionnaires visés au § 1er, stuurgroep, in afwijking van § 1, geldig zetelen van zodra de in § 1, alinéa 1er, a à c, sont présents. eerste lid, a tot c, bedoelde leden-ambtenaren aanwezig zijn. § 4. En ce qui concerne la surveillance de la plate-forme automatisée § 4. Wat het in artikel 15, 5°, bedoelde toezicht van het centraal centrale visée à l’article 15, 5°, les membres qui ne sont pas fonction- informaticaplatform betreft, hebben de leden die geen ambtenaar zijn, naires n’ont qu’une voix consultative. slechts een adviserende stem. Section 7. — Publicité de l’enregistrement et de la radiation Afdeling 7. — Bekendmaking van de registratie en van de schrapping
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-71bd2d8a67f0fb4818bce541.
+
+> Art. 2. Le Ministre de la Mobilité est compétent pour la législation Art. 2. De Minister van Mobiliteit is bevoegd voor de wetgeving en matière d’environnement marin et de mobilité maritime. inzake mariene milieu en maritieme mobiliteit.
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-e5568fa3ccc6f28199e8be9c.
+
+Read identical shared excerpt S27 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:57).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-151d26152f6596e3b7d5c8d6.
+
+Read identical shared excerpt S31 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:63).
+
+- royal-decree-2007-12-27-gazette Art. 2 (p-37ef80eb06f328e34ad320a3, p-84de98ef720db7064bc08b7a, p-7a03f627596ebd450ca1bc37, p-3d1aac83c763ee25afea63ce, p-c1d638b4a622a49d6501cbd3): article cited by the target (art. 2). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 2 (p-56dba631ec3ef84449e359af): article cited by the target (art. 2). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 2 (p-c0a67699300c93bd898a795a): article cited by the target (art. 2). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 2 (p-3ebdbe6a32caf4faf948fa4c): article cited by the target (art. 2). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 2 (p-41f1fe2f96eebbaacc13aa0b): article cited by the target (art. 2). Not shown: budget reached; retrieve all listed passages with source.passages.
+## Scope and definition articles
+
+- royal-decree-2007-12-27-gazette Art. 3 (p-0839bf430c7a4ceebec86abe): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 20 (p-502ce99d8c61a8f029d28e93): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 2 (p-aa6e95b2a043bf5ab57d86fd): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Neighbouring articles
+
+- royal-decree-2007-12-27-gazette Art. 4 (p-ba125c8a346a8813a4c243da): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- social-security-act-1969-fr (LEGISLATION): Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs,. Cited by target 0, by this instrument 68; cites it 0.
+- decree-law-1944-12-28-social-security-workers-fr (LEGISLATION): Decree-law of 28 December 1944 on the social security of workers, Justel (French). Cited by target 0, by this instrument 27; cites it 0.
+- social-security-principles-act-1981 (LEGISLATION): Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated . Cited by target 0, by this instrument 16; cites it 0.
+- various-provisions-act-2007-12-21-i (LEGISLATION): Act of 21 December 2007 on various provisions (I), Justel text. Cited by target 0, by this instrument 14; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-12-20 (LEGISLATION): Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sport. Cited by target 0, by this instrument 9; cites it 0.
+- social-security-act-1969 (LEGISLATION): Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis). Cited by target 0, by this instrument 9; cites it 0.
+- rsz-royal-decree-1969 (LEGISLATION): Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, co. Cited by target 0, by this instrument 8; cites it 0.
+- accidents-at-work-act-1971 (LEGISLATION): Accidents at Work Act of 10 April 1971, Justel consolidated text. Cited by target 0, by this instrument 5; cites it 0.
+- royal-decree-2007-12-27 (LEGISLATION): Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the A. Cited by target 0, by this instrument 5; cites it 0.
+- chamber-doc-51-2773-001 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/001, bill for the Programme Act (I) (part I) with explanatory memorand. Cited by target 0, by this instrument 2; cites it 2.
+- kb-wib-92-amendment-royal-decree-2006-08-22 (LEGISLATION): Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Juste. Cited by target 0, by this instrument 4; cites it 0.
+- kb-wib-92-amendment-royal-decree-2006-12-21 (LEGISLATION): Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, J. Cited by target 0, by this instrument 3; cites it 0.
+- work-rules-act-1965 (LEGISLATION): Act of 8 April 1965 establishing work rules, Justel consolidated text. Cited by target 0, by this instrument 3; cites it 0.
+- diverse-provisions-act-2006-12-27-i (LEGISLATION): Act of 27 December 2006 containing various provisions (I), Justel consolidated. Cited by target 0, by this instrument 2; cites it 0.
+- employment-competitiveness-act-1996-07-26 (LEGISLATION): Act of 26 July 1996 promoting employment and safeguarding competitiveness, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-03-12 (LEGISLATION): Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with v. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-justel-amendments-table (LEGISLATION): Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidati. Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-binding-gazette-1990-06-13 (LEGISLATION): Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national . Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-night-work-coordinated (CAO): National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coor. Cited by target 0, by this instrument 2; cites it 0.
+- posting-act-2002 (LEGISLATION): Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolida. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27 (LEGISLATION): Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-fr (LEGISLATION): Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette-fr (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-01-24 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the par. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-02-23 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150). Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-limosa (LEGISLATION): Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 2; cites it 0.
+- welfare-act-1996 (LEGISLATION): Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octi. Cited by target 0, by this instrument 2; cites it 0.
+- crb-advice-2009-251-overtime (SECONDARY): Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; fo. Cited by target 0, by this instrument 1; cites it 0.
+- dimona-royal-decree-2002 (LEGISLATION): Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona). Cited by target 0, by this instrument 1; cites it 0.
+- electronic-communications-act-2005 (LEGISLATION): Act of 13 June 2005 on electronic communications, Justel consolidated text. Cited by target 0, by this instrument 0; cites it 1.
+- health-insurance-royal-decree-1996-07-03 (LEGISLATION): Royal decree of 3 July 1996 implementing the Act on compulsory health care and benefits insurance coordinated . Cited by target 0, by this instrument 0; cites it 1.
+- overtime-relief-royal-decree-2007-06-03 (LEGISLATION): Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the In. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978-justel-2026-12-09 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 . Cited by target 0, by this instrument 1; cites it 0.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+---
+
+Canonical context: context/lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d.md
+
+# Legal context: lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence.
+
+## Target articles (whole article or marked excerpt)
+
+### royal-decree-2007-12-27-gazette · Art. 6 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-36f7e321922ce8b07ca271f3, p-b6c670d025bef6268a6f6ee6, p-dcae1563bd84283be0609ac2, p-f551df350a6a89b7f3ed3d9a. Existing records: lk-501f9038-4525-4a22-a716-02922e6dda1b (deadline); lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb (deadline); lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d (deadline).
+
+Read identical shared excerpt S19 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:11).
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### royal-decree-2007-12-27-gazette · Art. 26 · LEGISLATION
+
+Why: refers to art. 6 of this instrument. Passages: p-59e7c71c1549e4c7bc37a34b.
+
+Read identical shared excerpt S21 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:23).
+
+### royal-decree-2007-12-27-gazette · Art. 7 · LEGISLATION
+
+Why: refers to art. 6 of this instrument. Passages: p-43d28745763067fdeb617e2b, p-61daf467561f7b5c4c0f2cc1.
+
+Read identical shared excerpt S23 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:29).
+
+### royal-decree-2007-12-27-gazette · Art. 13 · LEGISLATION
+
+Why: refers to art. 6 of this instrument. Passages: p-dba03f0b9261f6bf6a91d0f4, p-9fd380ed861c0d32a677eb89.
+
+Read identical shared excerpt S25 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:35).
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-71bd2d8a67f0fb4818bce541.
+
+> Art. 2. Le Ministre de la Mobilité est compétent pour la législation Art. 2. De Minister van Mobiliteit is bevoegd voor de wetgeving en matière d’environnement marin et de mobilité maritime. inzake mariene milieu en maritieme mobiliteit.
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-e5568fa3ccc6f28199e8be9c.
+
+Read identical shared excerpt S27 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:57).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-151d26152f6596e3b7d5c8d6.
+
+Read identical shared excerpt S31 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:63).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-37ef80eb06f328e34ad320a3, p-84de98ef720db7064bc08b7a, p-7a03f627596ebd450ca1bc37, p-3d1aac83c763ee25afea63ce, p-c1d638b4a622a49d6501cbd3.
+
+Read identical shared excerpt S36 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:69).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-56dba631ec3ef84449e359af.
+
+Read identical shared excerpt S39 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:75).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-c0a67699300c93bd898a795a. Existing records: lk-5ee4c2a3-c56e-4236-9e6c-8f4f43ec013a (amendment).
+
+Read identical shared excerpt S42 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:81).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-3ebdbe6a32caf4faf948fa4c.
+
+Read identical shared excerpt S45 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:87).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-41f1fe2f96eebbaacc13aa0b.
+
+Read identical shared excerpt S48 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:93).
+
+## Scope and definition articles
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-0839bf430c7a4ceebec86abe.
+
+Read identical shared excerpt S51 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:101).
+
+- royal-decree-2007-12-27-gazette Art. 20 (p-502ce99d8c61a8f029d28e93): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 2 (p-aa6e95b2a043bf5ab57d86fd): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Neighbouring articles
+
+- royal-decree-2007-12-27-gazette Art. 5 (p-af73a8d18ab29068a106cf27, p-33c13974912b7010baa8df60, p-6dbd796f4e58768db2d5db8b, p-b04df1aafecf56af98f92134, p-8eac12a61656e65e57edb4c5, p-a2c384e0d588b4b090f12f96): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- social-security-act-1969-fr (LEGISLATION): Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs,. Cited by target 0, by this instrument 68; cites it 0.
+- decree-law-1944-12-28-social-security-workers-fr (LEGISLATION): Decree-law of 28 December 1944 on the social security of workers, Justel (French). Cited by target 0, by this instrument 27; cites it 0.
+- social-security-principles-act-1981 (LEGISLATION): Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated . Cited by target 0, by this instrument 16; cites it 0.
+- various-provisions-act-2007-12-21-i (LEGISLATION): Act of 21 December 2007 on various provisions (I), Justel text. Cited by target 0, by this instrument 14; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-12-20 (LEGISLATION): Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sport. Cited by target 0, by this instrument 9; cites it 0.
+- social-security-act-1969 (LEGISLATION): Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis). Cited by target 0, by this instrument 9; cites it 0.
+- rsz-royal-decree-1969 (LEGISLATION): Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, co. Cited by target 0, by this instrument 8; cites it 0.
+- accidents-at-work-act-1971 (LEGISLATION): Accidents at Work Act of 10 April 1971, Justel consolidated text. Cited by target 0, by this instrument 5; cites it 0.
+- royal-decree-2007-12-27 (LEGISLATION): Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the A. Cited by target 0, by this instrument 5; cites it 0.
+- chamber-doc-51-2773-001 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/001, bill for the Programme Act (I) (part I) with explanatory memorand. Cited by target 0, by this instrument 2; cites it 2.
+- kb-wib-92-amendment-royal-decree-2006-08-22 (LEGISLATION): Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Juste. Cited by target 0, by this instrument 4; cites it 0.
+- kb-wib-92-amendment-royal-decree-2006-12-21 (LEGISLATION): Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, J. Cited by target 0, by this instrument 3; cites it 0.
+- work-rules-act-1965 (LEGISLATION): Act of 8 April 1965 establishing work rules, Justel consolidated text. Cited by target 0, by this instrument 3; cites it 0.
+- diverse-provisions-act-2006-12-27-i (LEGISLATION): Act of 27 December 2006 containing various provisions (I), Justel consolidated. Cited by target 0, by this instrument 2; cites it 0.
+- employment-competitiveness-act-1996-07-26 (LEGISLATION): Act of 26 July 1996 promoting employment and safeguarding competitiveness, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-03-12 (LEGISLATION): Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with v. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-justel-amendments-table (LEGISLATION): Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidati. Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-binding-gazette-1990-06-13 (LEGISLATION): Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national . Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-night-work-coordinated (CAO): National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coor. Cited by target 0, by this instrument 2; cites it 0.
+- posting-act-2002 (LEGISLATION): Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolida. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27 (LEGISLATION): Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-fr (LEGISLATION): Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette-fr (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-01-24 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the par. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-02-23 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150). Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-limosa (LEGISLATION): Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 2; cites it 0.
+- welfare-act-1996 (LEGISLATION): Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octi. Cited by target 0, by this instrument 2; cites it 0.
+- crb-advice-2009-251-overtime (SECONDARY): Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; fo. Cited by target 0, by this instrument 1; cites it 0.
+- dimona-royal-decree-2002 (LEGISLATION): Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona). Cited by target 0, by this instrument 1; cites it 0.
+- electronic-communications-act-2005 (LEGISLATION): Act of 13 June 2005 on electronic communications, Justel consolidated text. Cited by target 0, by this instrument 0; cites it 1.
+- health-insurance-royal-decree-1996-07-03 (LEGISLATION): Royal decree of 3 July 1996 implementing the Act on compulsory health care and benefits insurance coordinated . Cited by target 0, by this instrument 0; cites it 1.
+- overtime-relief-royal-decree-2007-06-03 (LEGISLATION): Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the In. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978-justel-2026-12-09 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 . Cited by target 0, by this instrument 1; cites it 0.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+---
+
+Canonical context: context/lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db.md
+
+# Legal context: lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence.
+
+## Target articles (whole article or marked excerpt)
+
+### royal-decree-2007-12-27-gazette · Art. 26 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-8ab81a58ecbbef32588927c8, p-1c4f02a717c577e3790389c5, p-c1389f33d91131c4ceb912d5. Existing records: lk-65e66af8-a945-4c58-936c-c090480c630d (definition); lk-b62565af-c28c-4a48-b851-2e046f0a3d83 (definition); lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db (definition).
+
+Read identical shared excerpt S55 above (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:11).
+
+## Other instruments: articles the target cites
+
+### rsz-royal-decree-1969 · Art. 34bis · LEGISLATION
+
+Why: art. 34bis of another instrument, cited by the target. Passages: p-8f327d75a41e1d939a376f21. Existing records: lk-0745d4b2-4a64-4082-a7e4-e1139f45080e (financial).
+
+Read identical shared excerpt S4 above (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:19).
+
+### social-security-act-1969-fr · Art. 28 · LEGISLATION
+
+Why: art. 28 of another instrument, cited by the target. Passages: p-79f837f42c7db436f9db613c.
+
+Read identical shared excerpt S57 above (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:25).
+
+### social-security-act-1969-fr · Art. 29 · LEGISLATION
+
+Why: art. 29 of another instrument, cited by the target. Passages: p-26f59e9fe266f621d458d479, p-5429ed95d161ecce41503c16.
+
+Read identical shared excerpt S59 above (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:31).
+
+### social-security-act-1969-fr · Art. 29bis · LEGISLATION
+
+Why: art. 29bis of another instrument, cited by the target. Passages: p-e0e347fff0dc22e9ffc71dab.
+
+> Art. 29bis, 30 Art. 30_DROIT_FUTUR Section 2bis. - <L 04-08-1978, art. 61> Paiement par un responsable solidaire.
+
+### social-security-act-1969-fr · Art. 29bis · LEGISLATION
+
+Why: art. 29bis of another instrument, cited by the target. Passages: p-5a18c123b674269dd345d29d.
+
+> Art. 29bis. <Abrog� par L 2015-07-20/13, art. 5, 058; En vigueur : 01-09-2015>
+
+### social-security-act-1969-fr · Art. 30 · LEGISLATION
+
+Why: art. 30 of another instrument, cited by the target. Passages: p-44e0a735cd8d58499c7be046, p-9bfa5c9568cc92be372b52c8.
+
+Read identical shared excerpt S61 above (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:49).
+
+### social-security-act-1969-fr · Art. 30bis · LEGISLATION
+
+Why: art. 30bis of another instrument, cited by the target. Passages: p-f4fa3a2c75f690010ffa209a.
+
+> Art. 30bis Art. 30bis_DROIT_FUTUR
+
+## Same instrument: articles that refer to the target
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: refers to art. 26 of this instrument. Passages: p-f3e8ae7df257f2ee2106c41a, p-9d2b77695488d488f2cfb44a, p-f0966ae5a35d1dd467b49575, p-85bfd24048374c8d682b2f56, p-e43ff4a625d220bc8c8acab7, p-54d052ca5422b4329d96b204, p-49959e7566ca8f49d9bbd226, p-95b9dd2baf6dec2ae331e522, p-8587f78c7a21df03d57c618d, p-01fb4e9221323c1c0ea5c5c8, p-189afc8ccc76624d88bdc10b, p-599b4848b7d9479eb122ba17, p-aae736c5d95667989f3d3104, p-d988675a2a09a95dca765643, p-72074cc781ccf3d378c7f784, p-c0bf1c7a18f217f8e15000b7, p-519e4e20a2e6315a9192637c, p-1c7f16d32d3806bef7ad35ec, p-bfdb6a02625dc0f8e2a21399. Existing records: lk-01ccaee2-8800-4514-92e7-5422b6920a2f (reference); lk-738f76c4-b502-4347-bb4b-97fb92416140 (reference); lk-808a60a3-1118-45db-b903-5757fb793623 (financial); lk-c044a2d8-f4bc-48e9-a55d-8cfe9aedb5bd (amendment); lk-cead0189-3e18-4ae5-ab52-d993d91b6655 (deadline); lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce (threshold).
+
+Read identical shared excerpt S63 above (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:63).
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+### royal-decree-2007-12-27-gazette · Art. 28 · LEGISLATION
+
+Why: article cited by the target (art. 28). Passages: p-4c965ae89185548123f35deb. Existing records: lk-14fad8d6-f6b0-425d-8d98-6d385ca05ab1 (exception).
+
+Read identical shared excerpt S65 above (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:79).
+
+### royal-decree-2007-12-27-gazette · Art. 29 · LEGISLATION
+
+Why: article cited by the target (art. 29). Passages: p-7092b0b16fc1422e3b900667, p-022b0220d004bc4ce915502a. Existing records: lk-3dcb2224-a729-4056-852f-fdc1c60917f0 (financial); lk-7368c528-355c-4fa9-8f98-f4a73e8753d5 (financial); lk-d47495fe-b508-4f65-9416-4c7abe7e7631 (exception); lk-d82a33bc-7b72-448f-a085-2f9567c19907 (exception).
+
+Read identical shared excerpt S67 above (canonical context/lk-b62565af-c28c-4a48-b851-2e046f0a3d83.md:85).
+
+- royal-decree-2007-12-27-gazette Art. 30 (p-3d00096320c87b5e785840f7, p-2700ad5265b9272c50cc0d99): article cited by the target (art. 30). Not shown: budget reached; retrieve all listed passages with source.passages.
+## Scope and definition articles
+
+- royal-decree-2007-12-27-gazette Art. 2 (p-151d26152f6596e3b7d5c8d6): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 3 (p-0839bf430c7a4ceebec86abe): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 20 (p-502ce99d8c61a8f029d28e93): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Neighbouring articles
+
+- royal-decree-2007-12-27-gazette Art. 25 (p-556485ee5940373795a3cf21, p-bf0334d83a80a2d39e6816a5, p-92e4333acd28048dc16af88c): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 27 (p-c27f516f8ba061fe80fedcee): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- social-security-act-1969-fr (LEGISLATION): Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs,. Cited by target 8, by this instrument 68; cites it 0.
+- rsz-royal-decree-1969 (LEGISLATION): Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, co. Cited by target 2, by this instrument 8; cites it 0.
+- decree-law-1944-12-28-social-security-workers-fr (LEGISLATION): Decree-law of 28 December 1944 on the social security of workers, Justel (French). Cited by target 1, by this instrument 27; cites it 0.
+- social-security-principles-act-1981 (LEGISLATION): Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated . Cited by target 1, by this instrument 16; cites it 0.
+- various-provisions-act-2007-12-21-i (LEGISLATION): Act of 21 December 2007 on various provisions (I), Justel text. Cited by target 0, by this instrument 14; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-12-20 (LEGISLATION): Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sport. Cited by target 0, by this instrument 9; cites it 0.
+- social-security-act-1969 (LEGISLATION): Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis). Cited by target 0, by this instrument 9; cites it 0.
+- accidents-at-work-act-1971 (LEGISLATION): Accidents at Work Act of 10 April 1971, Justel consolidated text. Cited by target 0, by this instrument 5; cites it 0.
+- royal-decree-2007-12-27 (LEGISLATION): Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the A. Cited by target 0, by this instrument 5; cites it 0.
+- chamber-doc-51-2773-001 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/001, bill for the Programme Act (I) (part I) with explanatory memorand. Cited by target 0, by this instrument 2; cites it 2.
+- kb-wib-92-amendment-royal-decree-2006-08-22 (LEGISLATION): Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Juste. Cited by target 0, by this instrument 4; cites it 0.
+- kb-wib-92-amendment-royal-decree-2006-12-21 (LEGISLATION): Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, J. Cited by target 0, by this instrument 3; cites it 0.
+- work-rules-act-1965 (LEGISLATION): Act of 8 April 1965 establishing work rules, Justel consolidated text. Cited by target 0, by this instrument 3; cites it 0.
+- diverse-provisions-act-2006-12-27-i (LEGISLATION): Act of 27 December 2006 containing various provisions (I), Justel consolidated. Cited by target 0, by this instrument 2; cites it 0.
+- employment-competitiveness-act-1996-07-26 (LEGISLATION): Act of 26 July 1996 promoting employment and safeguarding competitiveness, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-03-12 (LEGISLATION): Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with v. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-justel-amendments-table (LEGISLATION): Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidati. Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-binding-gazette-1990-06-13 (LEGISLATION): Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national . Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-night-work-coordinated (CAO): National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coor. Cited by target 0, by this instrument 2; cites it 0.
+- posting-act-2002 (LEGISLATION): Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolida. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27 (LEGISLATION): Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-fr (LEGISLATION): Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette-fr (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-01-24 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the par. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-02-23 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150). Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-limosa (LEGISLATION): Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 2; cites it 0.
+- welfare-act-1996 (LEGISLATION): Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octi. Cited by target 0, by this instrument 2; cites it 0.
+- crb-advice-2009-251-overtime (SECONDARY): Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; fo. Cited by target 0, by this instrument 1; cites it 0.
+- dimona-royal-decree-2002 (LEGISLATION): Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona). Cited by target 0, by this instrument 1; cites it 0.
+- electronic-communications-act-2005 (LEGISLATION): Act of 13 June 2005 on electronic communications, Justel consolidated text. Cited by target 0, by this instrument 0; cites it 1.
+- health-insurance-royal-decree-1996-07-03 (LEGISLATION): Royal decree of 3 July 1996 implementing the Act on compulsory health care and benefits insurance coordinated . Cited by target 0, by this instrument 0; cites it 1.
+- overtime-relief-royal-decree-2007-06-03 (LEGISLATION): Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the In. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978-justel-2026-12-09 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 . Cited by target 0, by this instrument 1; cites it 0.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+---
+
+Canonical context: context/lk-cead0189-3e18-4ae5-ab52-d993d91b6655.md
+
+# Legal context: lk-cead0189-3e18-4ae5-ab52-d993d91b6655
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence.
+
+## Target articles (whole article or marked excerpt)
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-f3e8ae7df257f2ee2106c41a, p-9d2b77695488d488f2cfb44a, p-f0966ae5a35d1dd467b49575, p-85bfd24048374c8d682b2f56, p-e43ff4a625d220bc8c8acab7, p-54d052ca5422b4329d96b204, p-49959e7566ca8f49d9bbd226, p-95b9dd2baf6dec2ae331e522, p-8587f78c7a21df03d57c618d, p-01fb4e9221323c1c0ea5c5c8, p-189afc8ccc76624d88bdc10b, p-599b4848b7d9479eb122ba17, p-aae736c5d95667989f3d3104, p-d988675a2a09a95dca765643, p-72074cc781ccf3d378c7f784, p-c0bf1c7a18f217f8e15000b7, p-519e4e20a2e6315a9192637c, p-1c7f16d32d3806bef7ad35ec, p-bfdb6a02625dc0f8e2a21399. Existing records: lk-01ccaee2-8800-4514-92e7-5422b6920a2f (reference); lk-738f76c4-b502-4347-bb4b-97fb92416140 (reference); lk-808a60a3-1118-45db-b903-5757fb793623 (financial); lk-c044a2d8-f4bc-48e9-a55d-8cfe9aedb5bd (amendment); lk-cead0189-3e18-4ae5-ab52-d993d91b6655 (deadline); lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce (threshold).
+
+Read identical shared excerpt S1 above (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:11).
+
+## Other instruments: articles the target cites
+
+### rsz-royal-decree-1969 · Art. 34bis · LEGISLATION
+
+Why: art. 34bis of another instrument, cited by the target. Passages: p-8f327d75a41e1d939a376f21. Existing records: lk-0745d4b2-4a64-4082-a7e4-e1139f45080e (financial).
+
+Read identical shared excerpt S4 above (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:19).
+
+### social-security-act-1969-fr · Art. 30bis · LEGISLATION
+
+Why: art. 30bis of another instrument, cited by the target. Passages: p-f4fa3a2c75f690010ffa209a.
+
+> Art. 30bis Art. 30bis_DROIT_FUTUR
+
+### social-security-act-1969-fr · Art. 30bis · LEGISLATION
+
+Why: art. 30bis of another instrument, cited by the target. Passages: p-e1f0528f7416dfa7bc1a4418, p-f84e069cb985a1dfee3c7f19, p-52ba710d5784266504c00eab, p-d494e57133babfae7c465f8c, p-22bc64a23a8a803ded8ca268, p-4e3441964cd608d79c95acdb, p-7011b98353d6fbdd0b0d63cf, p-59f117ad9ad001546a3e8285, p-05478fe058c2cb25b1616860, p-0ec285b6d4dea0dec8948275, p-2868efc4c108ce461582e7d7, p-b7532e3e491aa947a9003f90, p-f01506b7f6955ddbb5f9f71a. Existing records: lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071 (financial); lk-849308a8-bcb7-4cf5-9b42-b6c20678e89f (financial).
+
+Read identical shared excerpt S9 above (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:31).
+
+## Same instrument: articles that refer to the target
+
+### royal-decree-2007-12-27-gazette · Art. 5 · LEGISLATION
+
+Why: derogates from or limits art. 3 of this instrument. Passages: p-793ebcc92d41680e000e9da3, p-1a871c12d04807dacc4168e3.
+
+Read identical shared excerpt S12 above (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:39).
+
+### royal-decree-2007-12-27-gazette · Art. 32 · LEGISLATION
+
+Why: derogates from or limits art. 3 of this instrument. Passages: p-630755c4783a8d3868fec2d9. Existing records: lk-17dafe54-91e7-4bfd-a923-c98085dd6e06 (obligation); lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68 (exception).
+
+Read identical shared excerpt S15 above (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:45).
+
+- royal-decree-2007-12-27-gazette  (p-5f1d62af0fdcf2ced923f9c1): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 18 (p-04da4301cf5104ae14500063): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 21 (p-7e4841f8d254c918bf870e90): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 22 (p-2f80fc1d47067628ed70a5b9): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 25 (p-499b84417838ef6dc7a2a23a): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 4 (p-ab08b8238093c1ca0ddcfa2e, p-4c8144a57832b6f4f4aac1f2): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-dfce6d0489473f84c47dedab): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 2 (p-ad617708e2b8cc5e963c3ce6, p-370034a33552e1a70b10dc7a, p-7c455aa1e18eb87cdd3194eb, p-b20a4694106b3cb81f53686b, p-6a875e018e9dbc6f08b48ab6): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 6 (p-36f7e321922ce8b07ca271f3, p-b6c670d025bef6268a6f6ee6, p-dcae1563bd84283be0609ac2, p-f551df350a6a89b7f3ed3d9a): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 9 (p-b9d5ff5b196ad98043ec866a, p-f50fc6c748179f18396a0c1f): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+- royal-decree-2007-12-27-gazette Art. 26 (p-59e7c71c1549e4c7bc37a34b): article cited by the target (art. 26). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 26 (p-8ab81a58ecbbef32588927c8, p-1c4f02a717c577e3790389c5, p-c1389f33d91131c4ceb912d5): article cited by the target (art. 26). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 34 (p-1dfac0b7c655a82663d07e8d, p-3a9e81f0586978d2b99b7617): article cited by the target (art. 34). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 28 (p-4c965ae89185548123f35deb): article cited by the target (art. 28). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-b16a8e53f1f3b63c33ffc8fa): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-bd7cc4289f68096c1b10b7cb): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-f5f41b1d76bfa8c13761abd5): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-cf73224791fa23401e836c4a): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+## Scope and definition articles
+
+- royal-decree-2007-12-27-gazette Art. 2 (p-151d26152f6596e3b7d5c8d6): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 3 (p-0839bf430c7a4ceebec86abe): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 20 (p-502ce99d8c61a8f029d28e93): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Neighbouring articles
+
+- royal-decree-2007-12-27-gazette Art. 2 (p-aa6e95b2a043bf5ab57d86fd): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- social-security-act-1969-fr (LEGISLATION): Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs,. Cited by target 70, by this instrument 68; cites it 0.
+- decree-law-1944-12-28-social-security-workers-fr (LEGISLATION): Decree-law of 28 December 1944 on the social security of workers, Justel (French). Cited by target 30, by this instrument 27; cites it 0.
+- rsz-royal-decree-1969 (LEGISLATION): Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, co. Cited by target 25, by this instrument 8; cites it 0.
+- social-security-act-1969 (LEGISLATION): Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis). Cited by target 10, by this instrument 9; cites it 0.
+- royal-decree-2007-12-27 (LEGISLATION): Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the A. Cited by target 10, by this instrument 5; cites it 0.
+- social-security-principles-act-1981 (LEGISLATION): Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated . Cited by target 0, by this instrument 16; cites it 0.
+- various-provisions-act-2007-12-21-i (LEGISLATION): Act of 21 December 2007 on various provisions (I), Justel text. Cited by target 0, by this instrument 14; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-12-20 (LEGISLATION): Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sport. Cited by target 0, by this instrument 9; cites it 0.
+- accidents-at-work-act-1971 (LEGISLATION): Accidents at Work Act of 10 April 1971, Justel consolidated text. Cited by target 0, by this instrument 5; cites it 0.
+- chamber-doc-51-2773-001 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/001, bill for the Programme Act (I) (part I) with explanatory memorand. Cited by target 0, by this instrument 2; cites it 2.
+- kb-wib-92-amendment-royal-decree-2006-08-22 (LEGISLATION): Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Juste. Cited by target 0, by this instrument 4; cites it 0.
+- kb-wib-92-amendment-royal-decree-2006-12-21 (LEGISLATION): Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, J. Cited by target 0, by this instrument 3; cites it 0.
+- work-rules-act-1965 (LEGISLATION): Act of 8 April 1965 establishing work rules, Justel consolidated text. Cited by target 0, by this instrument 3; cites it 0.
+- diverse-provisions-act-2006-12-27-i (LEGISLATION): Act of 27 December 2006 containing various provisions (I), Justel consolidated. Cited by target 0, by this instrument 2; cites it 0.
+- employment-competitiveness-act-1996-07-26 (LEGISLATION): Act of 26 July 1996 promoting employment and safeguarding competitiveness, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-03-12 (LEGISLATION): Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with v. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-justel-amendments-table (LEGISLATION): Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidati. Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-binding-gazette-1990-06-13 (LEGISLATION): Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national . Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-night-work-coordinated (CAO): National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coor. Cited by target 0, by this instrument 2; cites it 0.
+- posting-act-2002 (LEGISLATION): Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolida. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27 (LEGISLATION): Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-fr (LEGISLATION): Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette-fr (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-01-24 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the par. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-02-23 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150). Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-limosa (LEGISLATION): Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 2; cites it 0.
+- welfare-act-1996 (LEGISLATION): Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octi. Cited by target 0, by this instrument 2; cites it 0.
+- crb-advice-2009-251-overtime (SECONDARY): Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; fo. Cited by target 0, by this instrument 1; cites it 0.
+- dimona-royal-decree-2002 (LEGISLATION): Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona). Cited by target 0, by this instrument 1; cites it 0.
+- electronic-communications-act-2005 (LEGISLATION): Act of 13 June 2005 on electronic communications, Justel consolidated text. Cited by target 0, by this instrument 0; cites it 1.
+- health-insurance-royal-decree-1996-07-03 (LEGISLATION): Royal decree of 3 July 1996 implementing the Act on compulsory health care and benefits insurance coordinated . Cited by target 0, by this instrument 0; cites it 1.
+- overtime-relief-royal-decree-2007-06-03 (LEGISLATION): Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the In. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978-justel-2026-12-09 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 . Cited by target 0, by this instrument 1; cites it 0.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+---
+
+Canonical context: context/lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68.md
+
+# Legal context: lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence.
+
+## Target articles (whole article or marked excerpt)
+
+### royal-decree-2007-12-27-gazette · Art. 32 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-630755c4783a8d3868fec2d9. Existing records: lk-17dafe54-91e7-4bfd-a923-c98085dd6e06 (obligation); lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68 (exception).
+
+Read identical shared excerpt S15 above (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:45).
+
+### royal-decree-2007-12-27-gazette · Art. 33 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-7c945e4f62eed0315ba621c9. Existing records: lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68 (exception).
+
+Shared excerpt S69 (canonical context/lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68.md:17):
+
+> Art. 33. Par dérogation à l’article 12, § 1, premier alinéa, le délai de Art. 33. In afwijking van artikel 12, § 1, eerste lid, begint, tot en met deux mois qui y est mentionné commence à courir à partir de la date de de laatste dag van het trimester binnen hetwelk het in die bepaling réception de la demande déposée en application de l’article 32, et ce vermelde centraal informaticaplatform operationeel is geworden, de jusqu’au dernier jour du trimestre dans lequel la plate-forme centrale aldaar vermelde termijn van twee maanden te lopen vanaf de datum automatisée sera devenue opérationnelle. van ontvangst van de bij toepassing van artikel 32 ingediende aanvragen.
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+None found mechanically.
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: article cited by the target (art. 3). Passages: p-90eeee42e6bf8d7fd8b682e8.
+
+> Art. 3. La Ministre des Affaires sociales et de la Santé publique Art. 3. De Minister van Sociale Zaken en Volksgezondheid oefent de exerce la tutelle sur l’exécution de l’accord de coopération du 15 sep- voogdij uit over de uitvoering van het samenwerkingsakkoord van tembre 1993 entre l’Etat fédéral et la Région de Bruxelles-Capitale, 15 september 1993 tussen de Federale Staat en het Brussels Hoofdste- relatif à certaines initiatives destinées à promouvoir le rôle international delijk Gewest met betrekking tot bepaalde initiatieven bestemd om de et la fonction de capitale de Bruxelles. internationale rol en de functie van hoofdstad van Brussel te bevorde- ren.
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: article cited by the target (art. 3). Passages: p-13136a66beac89a52cff22d2, p-206dd209f6d872151a8c34e9.
+
+> Art. 3. L’article 2 entre en vigueur le jour de la publication de la Art. 3. Artikel 2 treedt in werking de dag waarop deze wet in het présente loi au Moniteur belge. Belgisch Staatsblad wordt bekendgemaakt. Promulguons la présente loi, ordonnons qu’elle soit revêtue du sceau Kondigen deze wet af, bevelen dat zij met ’s Lands zegel zal worden de l’Etat et publiée par le Moniteur belge. bekleed en door het Belgisch Staatsblad zal worden bekendgemaakt. Donné à Châteauneuf-de-Grasse, le 27 décembre 2007. Gegeven te Châteauneuf-de-Grasse, 27 december 2007. ALBERT ALBERT Par le Roi : Van Koningswege : Le Vice-Premier Ministre et Ministre du Budget, De Vice-Eerste Minister en Minister van Begroting, de la Mobilité et des Réformes institutionnelles, Mobiliteit en Institutionele Hervormingen, Y. LETERME Y. LETERME Scellé du sceau de l’Etat : Met ’s Lands zegel gezegeld : Le Ministre de la Justice, De Minister van Justitie, J. VANDEURZEN J. VANDEURZEN Note Nota (1) Session ordinaire 2007-2008. (1) Gewone zitting 2007-2008. Chambre des représentants. Kamer van volksvertegenwoordigers. Documents. — Proposition de loi, 52-0595 – N° 001. – Rapport, Stukken. – Wetsvoorstel, 52-0595 – Nr. 001. — Verslag, 52-0595 – 52-0595 – N° 002. — Texte adopté en séance plénaire et transmis au Nr. 002. — Tekst aangenomen in plenaire vergadering en overgezonden Sénat, 52-0595 – N° 003. aan de Senaat, 52-0595 – Nr. 003. Compte rendu intégral. — 19 décembre 2007. Integraal verslag. — 19 december 2007. Sénat. Senaat. Documents. — Projet évoqué par le Sénat, 4-487 – 2007/2008 - N° 1. – Stukken. — Ontwerp geëvoceerd door de Senaat, 4-487 -2007/2008 - Rapport, 4-487 – 2007/2008 - N° 2. — Décision de ne pas amender, 4-487 Nr. 1. – Verslag, 4-487 -2007/2008 - Nr. 2. — Beslissing om niet te – 2007/2008 - N° 3. amenderen, 4-487 - 2007-2008 - Nr. 3. Annales du Sénat. — 20 décembre 2007. Handelingen. — 20 december 2007. * SERVICE PUBLIC FEDERAL EMPLOI, FEDERALE OVERHEIDSDIENST WERKGELEGENHEID, TRAVAIL ET CONCERTATION SOCIALE ARBEID EN SOCIAAL OVERLEG F. 2007 — 4941 [C − 2007/12809] N. 2007 — 4941 [C − 2007/12809] 21 DECEMBRE 2007. — Loi relative à l’exécution 21 DECEMBER 2007. — Wet betreffende de uitvoering de l’accord interprofessionnel 2007-2008 (1) van het interprofessioneel akkoord 2007-2008 (1) ALBERT II, Roi des Belges, ALBERT II, Koning der Belgen, A tous, présents et à venir, Salut. Aan allen die nu zijn en hierna wezen zullen, Onze Groet. Les Chambres ont adopté et Nous sanctionnons ce q …[cut; read the original]
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: article cited by the target (art. 3). Passages: p-0839bf430c7a4ceebec86abe.
+
+Read identical shared excerpt S51 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:101).
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: article cited by the target (art. 3). Passages: p-344a69da2323163319dde549.
+
+> Art. 3. appartient aux employeurs de mettre en œuvre, par voie Art. 3. Het komt de werkgevers toe de in artikel 1 van deze d’adhésion, le régime visé à l’article premier. overeenkomst genoemde regeling ten uitvoer te leggen door middel van een toetreding. L’adhésion peut prendre la forme d’une convention collective de Deze toetreding kan gebeuren in de vorm van een collectieve travail, d’un acte d’adhésion établi conformément à l’article 4, ou d’une arbeidsovereenkomst, een toetredingsakte opgemaakt overeenkomstig modification du règlement de travail. artikel 4 of een wijziging van het arbeidsreglement. Elle porte exclusivement sur le régime et ses conditions d’octroi, visés Zij heeft uitsluitend betrekking op de regeling en de voorwaarden à l’article premier. voor de toekenning ervan, zoals bedoeld in artikel 1. Quelle que soit la forme de l’adhésion, le dépôt doit se faire au Greffe Ongeacht de vorm van de toetreding moet de neerlegging gebeuren de la Direction générale Relations collectives de travail du Service ter Griffie van de Algemene Directie Collectieve Arbeidsbetrekkingen public fédéral Emploi, Travail et Concertation sociale. van de Federale Overheidsdienst Werkgelegenheid, Arbeid en Sociaal Overleg.
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: article cited by the target (art. 3). Passages: p-2c6ae17513b97de301ebca88. Existing records: lk-05976d4a-d82e-4fa0-b3f1-6109f75a474a (amendment).
+
+> Art. 3. A l’article 30bis, § 2, de la loi du 27 juin 1969 révisant Art. 3. In artikel 30bis, § 2, van de wet van 27 juni 1969 tot herziening l’arrêté-loi du 28 décembre 1944 concernant la sécurité sociale des van de besluitwet van 28 december 1944 betreffende de maatschappe- travailleurs, inséré par la loi du 4 août 1978 et remplacé par la loi du lijke zekerheid der arbeiders, ingevoegd bij de wet van 4 augustus 1978 27 avril 2007, les alinéas 10 et 11 sont remplacés par les dispositions en vervangen bij de wet van 27 april 2007, worden de leden 10 en 11 suivantes : vervangen als volgt : « Les décisions d’enregistrement et les décisions de radiation, à « De beslissingen tot registratie en de beslissingen tot schrapping van l’exclusion de la motivation de ces dernières, sont publiées par l’ajout de registratie, met uitzondering van de motivering van deze laatste, ou le retrait de la qualité d’entrepreneur enregistré sur le site internet de worden bekendgemaakt door de invoeging of de schrapping van de la Banque-carrefour des Entreprises. hoedanigheid van geregistreerd aannemer op de website van de Kruispuntbank van Ondernemingen. Le dispositif des décisions relatives au recours visé à l’alinéa 5, qui Het beschikkend gedeelte van de in kracht van gewijsde gegane sont coulées en force de chose jugée, est en outre publié au Moniteur uitspraken over het in het vijfde lid bedoelde verhaal wordt bovendien belge. in het Belgisch Staatsblad bekendgemaakt. Sans préjudice de l’alinéa 4, les décisions de radiation de l’enregis- Onverminderd het vierde lid hebben de beslissingen tot schrapping trement comme entrepreneur ne sortent leurs effets vis-à-vis de tiers van de registratie als aannemer tegenover derden slechts uitwerking qu’à partir du lendemain de leur publication sur le site Internet de la met ingang van de dag volgend op hun bekendmaking op de website Banque-Carrefour des Entreprises. » van de Kruispuntbank van Ondernemingen. »
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: article cited by the target (art. 3). Passages: p-60d99b3a852f8dbb6b2af885.
+
+> Art. 3. A l’article 35 de la même loi, sont apportées les modifications Art. 3. In artikel 35 van dezelfde wet worden de volgende wijzigin- suivantes : gen aangebracht : 1° dans le § 1er, les mots « le 1er janvier 2008 » sont remplacés par les 1° in § 1, worden de woorden « 1 januari 2008 » vervangen door de mots « à une date à fixer par le Roi et au plus tard le 1er janvier 2009 »; woorden « een door de Koning te bepalen datum, en uiterlijk op 1 januari 2009 »; 2° dans le § 2, alinéa 2, les mots « au 1er janvier 2008 » sont remplacés 2° in § 2, tweede lid, worden de woorden « 1 januari 2008 » par les mots « à la date d’entrée en vigueur de la présente loi ». vervangen door de woorden « de datum van inwerkingtreding van deze wet ».
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: article cited by the target (art. 3). Passages: p-47df595100d9f7eaad6a09c3, p-1d8df721c997eebc9a28469d, p-a655be41a6ba040f633613cf.
+
+> Art. 3. La présente loi entre en vigueur le 31 décembre 2007. Art. 3. Deze wet treedt in werking op 31 december 2007. Promulguons la présente loi, ordonnons qu’elle soit revêtue de sceau Kondigen deze wet af, bevelen dat zij met ’s Lands zegel zal worden de l’Etat et publiée par le Moniteur belge. bekleed en door het Belgisch Staatsblad zal worden bekendgemaakt. Donné à Bruxelles, le 21 décembre 2007. Gegeven te Brussel, 21 december 2007. ALBERT ALBERT Par le Roi : Van Koningswege : La Ministre des Affaires sociales et de la Santé publique, De Minister van Sociale Zaken en Volksgezondheid, Mme L. ONKELINX Mevr. L. ONKELINX Le Ministre de la Justice, De Minister van Justitie, J. VANDEURZEN J. VANDEURZEN Scellé du sceau de l’Etat : Met ’s Lands zegel gezegeld : Le Ministre de la Justice, De Minister van Justitie, J. VANDEURZEN J. VANDEURZEN Note Nota (1) Documents législatifs (1) Wetgevingsstukken : Chambre des représentants : Kamer van volksvertegenwoordigers : 52-476/1 : Proposition de loi. 52-476/1 : Wetsvoorstel. 52-476/2 : Amendement. 52-476/2 : Amendement. 52-476/3 : Rapport fait au nom de la commission. 52-476/3 : Verslag namens de commissie. 52-476/4 : Texte adopté par la commission. 52-476/4 : Tekst aangenomen door de commissie. 52-476/5 : Amendements présentés après dépôt du rapport. 52-476/5 : Amendementen voorgesteld na indiening van het verslag. 52-476/6 : Texte adopté par la commission. 52-476/6 : Tekst aangenomen door de commissie. 52-476/7 : Texte adopté en séance plénière et transmis au Sénat. 52-476/7 : Tekst aangenomen in plenaire vergadering en overgezon- den aan de Senaat. Compte rendu intégral : 13 décembre 2007. Integraal verslag : 13 december 2007. Sénat : Senaat : 4-476/1 : Projet transmis par la Chambre. 4-476/1 : Ontwerp overgezonden door de Kamer. 4-476/2 : Rapport fait au nom de la commission. 4-476/2 : Verslag namens de commissie. 66270 MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD SERVICE PUBLIC FEDERAL FINANCES FEDERALE OVERHEIDSDIENST FINANCIEN F. 2007 — 4946 [C − 2007/03405] N. 2007 — 4946 [C − 2007/03405] 20 DECEMBRE 2007. — Arrêté royal portant agrément d’institutions 20 DECEMBER 2007. — Koninklijk besluit tot erkenning van culturelles pour l’application de l’article 104, 3°, d, du Code des culturele instellingen voor de toepassing van artikel 104, 3°, d, van impôts sur les revenus 1992 (1) het Wetboek van de inkomstenbelastingen 1992 (1) ALBERT II, Roi des Belges, ALBERT II, Koning der Belgen, A tous, présents …[cut; read the original]
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: article cited by the target (art. 3). Passages: p-f3e8ae7df257f2ee2106c41a, p-9d2b77695488d488f2cfb44a, p-f0966ae5a35d1dd467b49575, p-85bfd24048374c8d682b2f56, p-e43ff4a625d220bc8c8acab7, p-54d052ca5422b4329d96b204, p-49959e7566ca8f49d9bbd226, p-95b9dd2baf6dec2ae331e522, p-8587f78c7a21df03d57c618d, p-01fb4e9221323c1c0ea5c5c8, p-189afc8ccc76624d88bdc10b, p-599b4848b7d9479eb122ba17, p-aae736c5d95667989f3d3104, p-d988675a2a09a95dca765643, p-72074cc781ccf3d378c7f784, p-c0bf1c7a18f217f8e15000b7, p-519e4e20a2e6315a9192637c, p-1c7f16d32d3806bef7ad35ec, p-bfdb6a02625dc0f8e2a21399. Existing records: lk-01ccaee2-8800-4514-92e7-5422b6920a2f (reference); lk-738f76c4-b502-4347-bb4b-97fb92416140 (reference); lk-808a60a3-1118-45db-b903-5757fb793623 (financial); lk-c044a2d8-f4bc-48e9-a55d-8cfe9aedb5bd (amendment); lk-cead0189-3e18-4ae5-ab52-d993d91b6655 (deadline); lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce (threshold).
+
+> Art. 3. Notre Vice-Premier Ministre et Ministre des Finances est Art. 3. Onze Vice-Eerste Minister en Minister van Financiën is belast chargé de l’exécution du présent arrêté. met de uitvoering van dit besluit. Donné à Bruxelles, le 20 décembre 2007. Gegeven te Brussel, 20 december 2007. ALBERT ALBERT Par le Roi : Van Koningswege : Le Vice-Premier Ministre et Ministre des Finances, De Vice-Eerste Minister en Minister van Financiën, D. REYNDERS D. REYNDERS 66272 MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD SERVICE PUBLIC FEDERAL SECURITE SOCIALE, SERVICE FEDERALE OVERHEIDSDIENST SOCIALE ZEKERHEID, FEDE- PUBLIC FEDERAL FINANCES, SERVICE PUBLIC FEDERAL RALE OVERHEIDSDIENST FINANCIEN, FEDERALE OVER- E M P L O I , TR A V A I L E T C O N C E R T A T I O N S O C I A L E HEIDSDIENST WERKGELEGENHEID, ARBEID EN SOCIAAL ET SERVICE PUBLIC FEDERAL ECONOMIE, P.M.E., CLASSES OVERLEG EN FEDERALE OVERHEIDSDIENST ECONOMIE, MOYENNES ET ENERGIE K.M.O., MIDDENSTAND EN ENERGIE F. 2007 — 4948 [C − 2007/03609] N. 2007 — 4948 [C − 2007/03609] 27 DECEMBRE 2007. — Arrêté royal portant exécution des 27 DECEMBER 2007. — Koninklijk besluit tot uitvoering van de articles 400, 401, 403, 404 et 406 du Code des impôts sur les revenus artikelen 400, 401, 403, 404 en 406 van het Wetboek van de 1992 et de l’article 30bis de la loi du 27 juin 1969 révisant l’arrêté-loi inkomstenbelastingen 1992 en van artikel 30bis van de wet van du 28 décembre 1944 concernant la sécurité sociale des travailleurs 27 juni 1969 tot herziening van de besluitwet van 28 december 1944 betreffende de maatschappelijke zekerheid der arbeiders RAPPORT AU ROI VERSLAG AAN DE KONING Sire, Sire, Le projet d’arrêté royal que nous avons l’honneur de soumettre à la Het ontwerp van koninklijk besluit dat wij ter ondertekening aan signature de Votre Majesté a pour objectif de remplacer l’arrêté royal du Uwe Majesteit voorleggen heeft tot doel het koninklijk besluit van 26 décembre 1998 portant exécution des articles 400, 401, 403, 404 et 406 26 december 1998 tot uitvoering van de artikelen 400, 401, 403, 404 du Code des impôts sur les revenus 1992 et de l’article 30bis de la loi du en 406 van het Wetboek van de inkomstenbelastingen 1992 en van 27 juin 1969 révisant l’arrêté-loi du 28 décembre 1944 concernant la artikel 30bis van de wet van 27 juni 1969 tot herziening van de sécurité sociale des travailleurs. besluitwet van 28 december 1944 betreffende de maatschappelijke zekerheid der arbeiders, te vervangen. En eff …[cut; read the original]
+
+## Scope and definition articles
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-151d26152f6596e3b7d5c8d6.
+
+Read identical shared excerpt S31 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:63).
+
+### royal-decree-2007-12-27-gazette · Art. 20 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-502ce99d8c61a8f029d28e93.
+
+Shared excerpt S71 (canonical context/lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68.md:97):
+
+> Art. 20. Le présent chapitre est applicable aux avantages payés ou Art. 20. Onderhavig hoofdstuk is van toepassing op de voordelen attribués à partir du 1er janvier 2008 sur la base du présent chapitre et die vanaf 1 januari 2008 worden betaald of toegekend op basis van conformément à la procédure, aux modalités et aux conditions établies onderhavig hoofdstuk en in overeenstemming met de procedure, de par la convention collective de travail conclue au sein du Conseil modaliteiten en de voorwaarden die zijn vastgelegd bij collectieve national du Travail. arbeidsovereenkomst, gesloten in de schoot van de Nationale Arbeids- raad. CHAPITRE III. — Prépension après 40 années de carrière professionnelle HOOFDSTUK III. — Brugpensioen na 40 jaar beroepsverleden
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-aa6e95b2a043bf5ab57d86fd.
+
+> Art. 2. Le présent arrêté est applicable aux revenus payés ou Art. 2. Dit besluit is van toepassing op de vanaf 1 januari 2008 attribués à partir du 1er janvier 2008. betaalde of toegekende inkomsten.
+
+## Neighbouring articles
+
+### royal-decree-2007-12-27-gazette · Art. 31 · LEGISLATION
+
+Why: neighbouring article. Passages: p-36eec66f7039f2e84b3645d6. Existing records: lk-d5241150-ce73-4f07-b1fd-9ae20c43fbaf (obligation).
+
+> Art. 31. L’article 30bis, § 7, précité, n’est pas applicable aux entre- Art. 31. Voormeld artikel 30bis, § 7, is niet van toepassing op de preneurs qui ne font pas appel à un sous-traitant, pour les travaux pour aannemers die geen beroep doen op een onderaannemer, voor de lesquels le montant total, non compris la taxe sur la valeur ajoutée, qui werken waarvoor het totaal bedrag, exclusief de belasting over de leurs sont concédés est inférieur à 25.000,00 EUR. toegevoegde waarde, die aan hen zijn toevertrouwd, lager is dan 25.000,00 EUR. CHAPITRE VI. — Mesures transitoires HOOFDSTUK VI. — Overgangsbepalingen
+
+### royal-decree-2007-12-27-gazette · Art. 34 · LEGISLATION
+
+Why: neighbouring article. Passages: p-1dfac0b7c655a82663d07e8d, p-3a9e81f0586978d2b99b7617.
+
+> Art. 34. Par dérogation à l’article 18, § 2, les avis du groupe Art. 34. In afwijking van artikel 18, § 2, worden de in artikel 17, § 2, d’impulsion visés à l’article 17, § 2 sont publiés au Moniteur belge bedoelde adviezen van de stuurgroep bekend gemaakt in het Belgisch comme les décisions coulés en force de chose jugée visées à l’article 401, Staatsblad zoals de in kracht van gewijsde gegane uitspraken als § 3, deuxième alinéa, du code des impôts sur les revenus 1992 et à bedoeld in artikel 401, § 3, tweede lid, van het Wetboek van de l’article 30bis, § 2, onzième alinéa de la loi du 27 juin 1969 révisant inkomstenbelastingen 1992 en in artikel 30bis, § 2, elfde lid, van de wet l’arrêté-loi du 28 décembre 1944 concernant la sécurité sociale des van 27 juni 1969 tot herziening van de besluitwet van 28 december 1944 travailleurs, jusqu’au dernier jour du trimestre dans lequel la plate- betreffende de maatschappelijke zekerheid der arbeiders, tot en met de forme centrale automatisée mentionnée dans cette disposition sera laatste dag van het trimester binnen hetwelk het in die bepaling devenue opérationnelle. vermelde centraal informaticaplatform operationeel is geworden.
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- social-security-act-1969-fr (LEGISLATION): Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs,. Cited by target 0, by this instrument 68; cites it 0.
+- decree-law-1944-12-28-social-security-workers-fr (LEGISLATION): Decree-law of 28 December 1944 on the social security of workers, Justel (French). Cited by target 0, by this instrument 27; cites it 0.
+- social-security-principles-act-1981 (LEGISLATION): Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated . Cited by target 0, by this instrument 16; cites it 0.
+- various-provisions-act-2007-12-21-i (LEGISLATION): Act of 21 December 2007 on various provisions (I), Justel text. Cited by target 0, by this instrument 14; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-12-20 (LEGISLATION): Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sport. Cited by target 0, by this instrument 9; cites it 0.
+- social-security-act-1969 (LEGISLATION): Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis). Cited by target 0, by this instrument 9; cites it 0.
+- rsz-royal-decree-1969 (LEGISLATION): Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, co. Cited by target 0, by this instrument 8; cites it 0.
+- accidents-at-work-act-1971 (LEGISLATION): Accidents at Work Act of 10 April 1971, Justel consolidated text. Cited by target 0, by this instrument 5; cites it 0.
+- royal-decree-2007-12-27 (LEGISLATION): Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the A. Cited by target 0, by this instrument 5; cites it 0.
+- chamber-doc-51-2773-001 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/001, bill for the Programme Act (I) (part I) with explanatory memorand. Cited by target 0, by this instrument 2; cites it 2.
+- kb-wib-92-amendment-royal-decree-2006-08-22 (LEGISLATION): Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Juste. Cited by target 0, by this instrument 4; cites it 0.
+- kb-wib-92-amendment-royal-decree-2006-12-21 (LEGISLATION): Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, J. Cited by target 0, by this instrument 3; cites it 0.
+- work-rules-act-1965 (LEGISLATION): Act of 8 April 1965 establishing work rules, Justel consolidated text. Cited by target 0, by this instrument 3; cites it 0.
+- diverse-provisions-act-2006-12-27-i (LEGISLATION): Act of 27 December 2006 containing various provisions (I), Justel consolidated. Cited by target 0, by this instrument 2; cites it 0.
+- employment-competitiveness-act-1996-07-26 (LEGISLATION): Act of 26 July 1996 promoting employment and safeguarding competitiveness, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-03-12 (LEGISLATION): Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with v. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-justel-amendments-table (LEGISLATION): Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidati. Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-binding-gazette-1990-06-13 (LEGISLATION): Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national . Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-night-work-coordinated (CAO): National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coor. Cited by target 0, by this instrument 2; cites it 0.
+- posting-act-2002 (LEGISLATION): Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolida. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27 (LEGISLATION): Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-fr (LEGISLATION): Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette-fr (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-01-24 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the par. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-02-23 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150). Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-limosa (LEGISLATION): Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 2; cites it 0.
+- welfare-act-1996 (LEGISLATION): Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octi. Cited by target 0, by this instrument 2; cites it 0.
+- crb-advice-2009-251-overtime (SECONDARY): Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; fo. Cited by target 0, by this instrument 1; cites it 0.
+- dimona-royal-decree-2002 (LEGISLATION): Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona). Cited by target 0, by this instrument 1; cites it 0.
+- electronic-communications-act-2005 (LEGISLATION): Act of 13 June 2005 on electronic communications, Justel consolidated text. Cited by target 0, by this instrument 0; cites it 1.
+- health-insurance-royal-decree-1996-07-03 (LEGISLATION): Royal decree of 3 July 1996 implementing the Act on compulsory health care and benefits insurance coordinated . Cited by target 0, by this instrument 0; cites it 1.
+- overtime-relief-royal-decree-2007-06-03 (LEGISLATION): Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the In. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978-justel-2026-12-09 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 . Cited by target 0, by this instrument 1; cites it 0.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+---
+
+Canonical context: context/lk-dcdb6316-fba6-4206-8b72-2d640c025dd1.md
+
+# Legal context: lk-dcdb6316-fba6-4206-8b72-2d640c025dd1
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence.
+
+## Target articles (whole article or marked excerpt)
+
+### royal-decree-2007-12-27-gazette · Art. 12 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-f7fc5fdb7213aefb75d6d304, p-3eba52dbdd6acbe6f65bf92f, p-72c8ecc0be6b61f69504ce7f. Existing records: lk-dcdb6316-fba6-4206-8b72-2d640c025dd1 (deadline).
+
+> Art. 12. § 1er. Après avoir examiné si les conditions mentionnées à Art. 12. § 1. Na onderzoek naar het vervuld zijn van de in artikel 2 l’article 2 sont remplies, la commission d’enregistrement se prononce vermelde voorwaarden doet de registratiecommissie uitspraak over de sur la demande dans un délai de deux mois à partir de son introduction aanvraag binnen een termijn van twee maanden te rekenen vanaf de par le guichet d’entreprise via la plate-forme automatisée centrale. indiening ervan via het centraal informaticaplatform. Ce délai peut être prolongé d’un mois à condition que la commission Die termijn kan met een maand worden verlengd op voorwaarde dat en informe l’entrepreneur endéans le délai visé à l’alinéa 1er par lettre de commissie de aannemer daarvan binnen de in het eerste lid recommandée à la poste. Celle-ci doit être dûment motivée et indiquer vermelde termijn in kennis stelt bij een ter post aangetekend schrijven. les raisons objectives qui justifient la prolongation du délai. Dit schrijven moet behoorlijk gemotiveerd zijn en de objectieve redenen aanduiden die de verlenging van de termijn verantwoorden. Outre le non-respect des conditions de l’article 2 précité, constitue un Naast het niet vervullen van de voorwaarden van het genoemde motif de rejet de la demande le fait pour l’entrepreneur de s’abstenir de artikel 2 vormt het feit dat de aannemer nalaat gevolg te geven aan de donner suite à l’invitation qui lui a été adressée en vertu de l’article 10, verzoeken die krachtens artikel 10, § 2, aan hem worden gericht, § 2. eveneens een reden tot afwijzing van de aanvraag. § 2. La commission d’enregistrement ne peut siéger valablement que § 2. De registratiecommissie kan slechts geldig zitting houden indien lorsqu’au moins cinq membres sont présents. En l’absence du prési- ten minste vijf leden aanwezig zijn. Bij afwezigheid van de voorzitter dent, la commission est présidée par le membre le plus âgé des wordt de commissie voorgezeten door de oudste in leeftijd van de membres-fonctionnaires présents. aanwezige leden-ambtenaren. Les décisions de la commission sont prises à la majorité simple des De beslissingen van de commissie worden genomen bij gewone voix des membres présents. En cas de partage des voix, la voix du meerderheid van stemmen van de aanwezige leden. In geval van président est déterminante. staking van stemmen is de stem van de voorzitter doorslaggevend. Sous-section 3. — Décision de radiation Onderafdeling 3. — Beslissing tot schrapping
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### royal-decree-2007-12-27-gazette · Art. 33 · LEGISLATION
+
+Why: derogates from or limits art. 12 of this instrument. Passages: p-7c945e4f62eed0315ba621c9. Existing records: lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68 (exception).
+
+Read identical shared excerpt S69 above (canonical context/lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68.md:17).
+
+### royal-decree-2007-12-27-gazette · Art. 5 · LEGISLATION
+
+Why: refers to art. 12 of this instrument. Passages: p-793ebcc92d41680e000e9da3, p-1a871c12d04807dacc4168e3.
+
+> …ravail, saisi par la partie la plus diligente, désignera, pour arbeidsreglement, zal de Nationale Arbeidsraad, waarbij de zaak door se prononcer, la commission paritaire dont relèvent les employeurs de meest gerede partij aanhangig is gemaakt, teneinde uitspraak te ayant une activité similaire. doen het paritair comité aanwijzen waaronder de werkgevers met een soortgelijke activiteit ressorteren. Commentaire Commentaar En ce qui concerne les litiges relatifs au règlement de travail, il est Wat de geschillen inzake het arbeidsreglement betreft, wordt in rappelé que ce sont les articles 11 et 12 de la loi du 8 avril 1965 instituant herinnering gebracht dat de artikelen 11 en 12 van de wet van les règlements de travail qui s’appliquent. 8 april 1965 tot instelling van de arbeidsreglementen van toepassing zijn. Ceux-ci disposent que si, pour une branche d’activité, il n’existe pas Daarin is bepaald dat, indien er voor een bedrijfstak geen paritair de commission paritaire, le ministre compétent en la matière, informé comité bestaat, de terzake bevoegde minister, die door de voorzitter du différend par le président du conseil d’entreprise, ou, lorsqu’il van de ondernemingsraad van het geschil in kennis is gesteld, of, n’existe pas de conseil d’entreprise, le fonctionnaire désigné par le Roi wanneer er geen ondernemingsraad bestaat, de door de Koning saisit le Conseil national du Travail qui désigne, pour se prononcer sur aangewezen ambtenaar de zaak aanhangig maakt bij de Nationale le différend, la commission paritaire dont relèvent les entreprises ayant Arbeidsraad die, teneinde uitspraak te doen over het geschil, het une activité similaire. paritair comité aanwijst waaronder de ondernemingen ressorteren die een soortgelijke activiteit hebben. 66266 MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD CHAPITRE IV. — Modalités d’application HOOFDSTUK IV. — Toepassingsregels
+
+### royal-decree-2007-12-27-gazette · Art. 13 · LEGISLATION
+
+Why: refers to art. 12 of this instrument. Passages: p-dba03f0b9261f6bf6a91d0f4, p-9fd380ed861c0d32a677eb89.
+
+> …ticles 7 et 8, communiqué par la - ingevolge een feit bedoeld in de artikelen 7 en 8 meegedeeld door Banque-carrefour des Entreprises ou d’autres bases de données de de Kruispuntbank van Ondernemingen of andere databanken van services publics auxquelles les commissions provinciales d’enregistre- overheidsdiensten waartoe de provinciale registratiecommissies toe- ment ont accès; gang hebben; - lorsque l’entrepreneur s’est abstenu de donner suite à l’invitation - wanneer de aannemer heeft nagelaten gevolg te geven aan de qui lui a été adressée en vertu de l’article 10, § 2. verzoeken die krachtens artikel 10, § 2, aan hem worden gericht. Les dispositions de l’article 12, § 2, sont applicables en l’occurrence. Het bepaalde in artikel 12, § 2, is van overeenkomstige toepassing. 66284 MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD Sous-section 4. — Recours contre les décisions Onderafdeling 4. — Verhaal tegen de beslissing des commissions d’enregistrement van de registratiecommissies
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-71bd2d8a67f0fb4818bce541.
+
+> Art. 2. Le Ministre de la Mobilité est compétent pour la législation Art. 2. De Minister van Mobiliteit is bevoegd voor de wetgeving en matière d’environnement marin et de mobilité maritime. inzake mariene milieu en maritieme mobiliteit.
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-e5568fa3ccc6f28199e8be9c.
+
+Read identical shared excerpt S27 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:57).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-151d26152f6596e3b7d5c8d6.
+
+Read identical shared excerpt S31 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:63).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-37ef80eb06f328e34ad320a3, p-84de98ef720db7064bc08b7a, p-7a03f627596ebd450ca1bc37, p-3d1aac83c763ee25afea63ce, p-c1d638b4a622a49d6501cbd3.
+
+Read identical shared excerpt S36 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:69).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-56dba631ec3ef84449e359af.
+
+Read identical shared excerpt S39 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:75).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-c0a67699300c93bd898a795a. Existing records: lk-5ee4c2a3-c56e-4236-9e6c-8f4f43ec013a (amendment).
+
+Read identical shared excerpt S42 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:81).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-3ebdbe6a32caf4faf948fa4c.
+
+Read identical shared excerpt S45 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:87).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: article cited by the target (art. 2). Passages: p-41f1fe2f96eebbaacc13aa0b.
+
+Read identical shared excerpt S48 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:93).
+
+## Scope and definition articles
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-0839bf430c7a4ceebec86abe.
+
+Read identical shared excerpt S51 above (canonical context/lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.md:101).
+
+### royal-decree-2007-12-27-gazette · Art. 20 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-502ce99d8c61a8f029d28e93.
+
+Read identical shared excerpt S71 above (canonical context/lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68.md:97).
+
+### royal-decree-2007-12-27-gazette · Art. 2 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-aa6e95b2a043bf5ab57d86fd.
+
+> Art. 2. Le présent arrêté est applicable aux revenus payés ou Art. 2. Dit besluit is van toepassing op de vanaf 1 januari 2008 attribués à partir du 1er janvier 2008. betaalde of toegekende inkomsten.
+
+## Neighbouring articles
+
+### royal-decree-2007-12-27-gazette · Art. 11 · LEGISLATION
+
+Why: neighbouring article. Passages: p-2f4fcb4e11825bf8a198e632, p-235a907880dccd4e7aa07f50, p-b590a6e0f2c20f87f48ec72f, p-e7832f2740e410ed8a408051, p-87de26c722d64ae80690c669, p-26ea25fb138bb600e8052530, p-3bd31164ffdf18a737e43981.
+
+> Art. 11. § 1er. Chaque commission d’enregistrement est composée de Art. 11. § 1. Iedere registratiecommissie bestaat uit negen leden neuf membres nommés par Nous suivant les modalités prévues volgens de hierna vermelde modaliteiten door Ons benoemd : ci-après : 1° trois membres-fonctionnaires sont nommés sur proposition res- 1° drie leden-ambtenaren worden respectievelijk benoemd op voor- pective : stel van : a) du ministre qui a les affaires sociales dans ses attributions; a) de minister tot wiens bevoegdheid de sociale zaken behoren; b) du ministre qui a les finances dans ses attributions; b) de minister tot wiens bevoegdheid de financiën behoren; c) du ministre qui a l’emploi dans ses attributions; c) de minister tot wiens bevoegdheid de werkgelegenheid behoort; 2° trois membres sont nommés sur la proposition des organisations 2° drie leden worden op voorstel van de representatieve werkgever- représentatives des employeurs; sorganisaties benoemd; 3° trois membres sont nommés sur la proposition des organisations 3° drie leden worden op voorstel van de representatieve werknemer- représentatives de travailleurs. sorganisaties benoemd. Neuf membres suppléants au moins sont nommés selon les mêmes Volgens dezelfde modaliteiten worden ten minste negen plaatsver- modalités. vangende leden benoemd. Les membres effectifs et les membres suppléants sont nommés pour De leden en de plaatsvervangende leden worden benoemd voor een une période de cinq ans; leur mandat est renouvelable. periode van vijf jaar; hun mandaat is hernieuwbaar. Les membres effectifs et les membres suppléants qui ne peuvent De leden en de plaatsvervangende leden die hun mandaat niet achever leur mandat sont remplacés. A cette fin, la composition de la kunnen voleindigen, worden vervangen. Daartoe wordt de samenstel- commission est adaptée deux fois par an. ling van de commissie twee maal per jaar aangepast. La commission centrale doit avoir par langue nationale au moins un De centrale commissie moet per landstaal minstens een lid tellen dat membre qui maîtrise la langue. die taal machtig is. § 2. Chaque commission est présidée par un des fonctionnaires visés § 2. Iedere commissie wordt voorgezeten door een der in § 1, 1°, au § 1er, 1°, nommés par Nous à cet effet, sur la proposition des bedoelde ambtenaren, daartoe door Ons benoemd op voorstel van de Ministres y mentionnés. aldaar genoemde Ministers. § 3. Le secrétariat des commissions d’enregistrement est assuré par le § 3. Het secretariaat van de registratiecommissies wordt verzorgd Service public fédéral Finances. door de Federale Overheidsdienst Financiën. Le siège de la commission d’enregistrement est établi à un lieu à fixer De zetel van de registratiecommissies wordt gevestigd in een plaats par le ministre qui a les finances dans ses attributions. die wordt bepaald door de minister tot wiens bevoegdheid de financiën behoren. MONITEUR BELGE — 31.12.2007 − Ed. 4 — BELGISCH STAATSBLAD 66283 § 4. Les membres effectifs et suppléants  …[cut; read the original]
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- social-security-act-1969-fr (LEGISLATION): Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs,. Cited by target 0, by this instrument 68; cites it 0.
+- decree-law-1944-12-28-social-security-workers-fr (LEGISLATION): Decree-law of 28 December 1944 on the social security of workers, Justel (French). Cited by target 0, by this instrument 27; cites it 0.
+- social-security-principles-act-1981 (LEGISLATION): Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated . Cited by target 0, by this instrument 16; cites it 0.
+- various-provisions-act-2007-12-21-i (LEGISLATION): Act of 21 December 2007 on various provisions (I), Justel text. Cited by target 0, by this instrument 14; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-12-20 (LEGISLATION): Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sport. Cited by target 0, by this instrument 9; cites it 0.
+- social-security-act-1969 (LEGISLATION): Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis). Cited by target 0, by this instrument 9; cites it 0.
+- rsz-royal-decree-1969 (LEGISLATION): Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, co. Cited by target 0, by this instrument 8; cites it 0.
+- accidents-at-work-act-1971 (LEGISLATION): Accidents at Work Act of 10 April 1971, Justel consolidated text. Cited by target 0, by this instrument 5; cites it 0.
+- royal-decree-2007-12-27 (LEGISLATION): Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the A. Cited by target 0, by this instrument 5; cites it 0.
+- chamber-doc-51-2773-001 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/001, bill for the Programme Act (I) (part I) with explanatory memorand. Cited by target 0, by this instrument 2; cites it 2.
+- kb-wib-92-amendment-royal-decree-2006-08-22 (LEGISLATION): Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Juste. Cited by target 0, by this instrument 4; cites it 0.
+- kb-wib-92-amendment-royal-decree-2006-12-21 (LEGISLATION): Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, J. Cited by target 0, by this instrument 3; cites it 0.
+- work-rules-act-1965 (LEGISLATION): Act of 8 April 1965 establishing work rules, Justel consolidated text. Cited by target 0, by this instrument 3; cites it 0.
+- diverse-provisions-act-2006-12-27-i (LEGISLATION): Act of 27 December 2006 containing various provisions (I), Justel consolidated. Cited by target 0, by this instrument 2; cites it 0.
+- employment-competitiveness-act-1996-07-26 (LEGISLATION): Act of 26 July 1996 promoting employment and safeguarding competitiveness, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-03-12 (LEGISLATION): Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with v. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-justel-amendments-table (LEGISLATION): Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidati. Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-binding-gazette-1990-06-13 (LEGISLATION): Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national . Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-night-work-coordinated (CAO): National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coor. Cited by target 0, by this instrument 2; cites it 0.
+- posting-act-2002 (LEGISLATION): Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolida. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27 (LEGISLATION): Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-fr (LEGISLATION): Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette-fr (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-01-24 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the par. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-02-23 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150). Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-limosa (LEGISLATION): Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 2; cites it 0.
+- welfare-act-1996 (LEGISLATION): Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octi. Cited by target 0, by this instrument 2; cites it 0.
+- crb-advice-2009-251-overtime (SECONDARY): Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; fo. Cited by target 0, by this instrument 1; cites it 0.
+- dimona-royal-decree-2002 (LEGISLATION): Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona). Cited by target 0, by this instrument 1; cites it 0.
+- electronic-communications-act-2005 (LEGISLATION): Act of 13 June 2005 on electronic communications, Justel consolidated text. Cited by target 0, by this instrument 0; cites it 1.
+- health-insurance-royal-decree-1996-07-03 (LEGISLATION): Royal decree of 3 July 1996 implementing the Act on compulsory health care and benefits insurance coordinated . Cited by target 0, by this instrument 0; cites it 1.
+- overtime-relief-royal-decree-2007-06-03 (LEGISLATION): Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the In. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978-justel-2026-12-09 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 . Cited by target 0, by this instrument 1; cites it 0.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+---
+
+Canonical context: context/lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce.md
+
+# Legal context: lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence.
+
+## Target articles (whole article or marked excerpt)
+
+### royal-decree-2007-12-27-gazette · Art. 3 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-f3e8ae7df257f2ee2106c41a, p-9d2b77695488d488f2cfb44a, p-f0966ae5a35d1dd467b49575, p-85bfd24048374c8d682b2f56, p-e43ff4a625d220bc8c8acab7, p-54d052ca5422b4329d96b204, p-49959e7566ca8f49d9bbd226, p-95b9dd2baf6dec2ae331e522, p-8587f78c7a21df03d57c618d, p-01fb4e9221323c1c0ea5c5c8, p-189afc8ccc76624d88bdc10b, p-599b4848b7d9479eb122ba17, p-aae736c5d95667989f3d3104, p-d988675a2a09a95dca765643, p-72074cc781ccf3d378c7f784, p-c0bf1c7a18f217f8e15000b7, p-519e4e20a2e6315a9192637c, p-1c7f16d32d3806bef7ad35ec, p-bfdb6a02625dc0f8e2a21399. Existing records: lk-01ccaee2-8800-4514-92e7-5422b6920a2f (reference); lk-738f76c4-b502-4347-bb4b-97fb92416140 (reference); lk-808a60a3-1118-45db-b903-5757fb793623 (financial); lk-c044a2d8-f4bc-48e9-a55d-8cfe9aedb5bd (amendment); lk-cead0189-3e18-4ae5-ab52-d993d91b6655 (deadline); lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce (threshold).
+
+Read identical shared excerpt S1 above (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:11).
+
+## Other instruments: articles the target cites
+
+### rsz-royal-decree-1969 · Art. 34bis · LEGISLATION
+
+Why: art. 34bis of another instrument, cited by the target. Passages: p-8f327d75a41e1d939a376f21. Existing records: lk-0745d4b2-4a64-4082-a7e4-e1139f45080e (financial).
+
+Read identical shared excerpt S4 above (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:19).
+
+### social-security-act-1969-fr · Art. 30bis · LEGISLATION
+
+Why: art. 30bis of another instrument, cited by the target. Passages: p-f4fa3a2c75f690010ffa209a.
+
+> Art. 30bis Art. 30bis_DROIT_FUTUR
+
+### social-security-act-1969-fr · Art. 30bis · LEGISLATION
+
+Why: art. 30bis of another instrument, cited by the target. Passages: p-e1f0528f7416dfa7bc1a4418, p-f84e069cb985a1dfee3c7f19, p-52ba710d5784266504c00eab, p-d494e57133babfae7c465f8c, p-22bc64a23a8a803ded8ca268, p-4e3441964cd608d79c95acdb, p-7011b98353d6fbdd0b0d63cf, p-59f117ad9ad001546a3e8285, p-05478fe058c2cb25b1616860, p-0ec285b6d4dea0dec8948275, p-2868efc4c108ce461582e7d7, p-b7532e3e491aa947a9003f90, p-f01506b7f6955ddbb5f9f71a. Existing records: lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071 (financial); lk-849308a8-bcb7-4cf5-9b42-b6c20678e89f (financial).
+
+Read identical shared excerpt S9 above (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:31).
+
+## Same instrument: articles that refer to the target
+
+### royal-decree-2007-12-27-gazette · Art. 5 · LEGISLATION
+
+Why: derogates from or limits art. 3 of this instrument. Passages: p-793ebcc92d41680e000e9da3, p-1a871c12d04807dacc4168e3.
+
+Read identical shared excerpt S12 above (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:39).
+
+### royal-decree-2007-12-27-gazette · Art. 32 · LEGISLATION
+
+Why: derogates from or limits art. 3 of this instrument. Passages: p-630755c4783a8d3868fec2d9. Existing records: lk-17dafe54-91e7-4bfd-a923-c98085dd6e06 (obligation); lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68 (exception).
+
+Read identical shared excerpt S15 above (canonical context/lk-808a60a3-1118-45db-b903-5757fb793623.md:45).
+
+- royal-decree-2007-12-27-gazette  (p-5f1d62af0fdcf2ced923f9c1): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 18 (p-04da4301cf5104ae14500063): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 21 (p-7e4841f8d254c918bf870e90): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 22 (p-2f80fc1d47067628ed70a5b9): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 25 (p-499b84417838ef6dc7a2a23a): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 4 (p-ab08b8238093c1ca0ddcfa2e, p-4c8144a57832b6f4f4aac1f2): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-dfce6d0489473f84c47dedab): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 2 (p-ad617708e2b8cc5e963c3ce6, p-370034a33552e1a70b10dc7a, p-7c455aa1e18eb87cdd3194eb, p-b20a4694106b3cb81f53686b, p-6a875e018e9dbc6f08b48ab6): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 6 (p-36f7e321922ce8b07ca271f3, p-b6c670d025bef6268a6f6ee6, p-dcae1563bd84283be0609ac2, p-f551df350a6a89b7f3ed3d9a): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 9 (p-b9d5ff5b196ad98043ec866a, p-f50fc6c748179f18396a0c1f): refers to art. 3 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+- royal-decree-2007-12-27-gazette Art. 26 (p-59e7c71c1549e4c7bc37a34b): article cited by the target (art. 26). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 26 (p-8ab81a58ecbbef32588927c8, p-1c4f02a717c577e3790389c5, p-c1389f33d91131c4ceb912d5): article cited by the target (art. 26). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 34 (p-1dfac0b7c655a82663d07e8d, p-3a9e81f0586978d2b99b7617): article cited by the target (art. 34). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 28 (p-4c965ae89185548123f35deb): article cited by the target (art. 28). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-b16a8e53f1f3b63c33ffc8fa): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-bd7cc4289f68096c1b10b7cb): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-f5f41b1d76bfa8c13761abd5): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 1 (p-cf73224791fa23401e836c4a): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+## Scope and definition articles
+
+- royal-decree-2007-12-27-gazette Art. 2 (p-151d26152f6596e3b7d5c8d6): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 3 (p-0839bf430c7a4ceebec86abe): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- royal-decree-2007-12-27-gazette Art. 20 (p-502ce99d8c61a8f029d28e93): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Neighbouring articles
+
+- royal-decree-2007-12-27-gazette Art. 2 (p-aa6e95b2a043bf5ab57d86fd): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- social-security-act-1969-fr (LEGISLATION): Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs,. Cited by target 28, by this instrument 68; cites it 0.
+- decree-law-1944-12-28-social-security-workers-fr (LEGISLATION): Decree-law of 28 December 1944 on the social security of workers, Justel (French). Cited by target 12, by this instrument 27; cites it 0.
+- rsz-royal-decree-1969 (LEGISLATION): Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, co. Cited by target 10, by this instrument 8; cites it 0.
+- social-security-act-1969 (LEGISLATION): Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis). Cited by target 4, by this instrument 9; cites it 0.
+- royal-decree-2007-12-27 (LEGISLATION): Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the A. Cited by target 4, by this instrument 5; cites it 0.
+- social-security-principles-act-1981 (LEGISLATION): Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated . Cited by target 0, by this instrument 16; cites it 0.
+- various-provisions-act-2007-12-21-i (LEGISLATION): Act of 21 December 2007 on various provisions (I), Justel text. Cited by target 0, by this instrument 14; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-12-20 (LEGISLATION): Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sport. Cited by target 0, by this instrument 9; cites it 0.
+- accidents-at-work-act-1971 (LEGISLATION): Accidents at Work Act of 10 April 1971, Justel consolidated text. Cited by target 0, by this instrument 5; cites it 0.
+- chamber-doc-51-2773-001 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/001, bill for the Programme Act (I) (part I) with explanatory memorand. Cited by target 0, by this instrument 2; cites it 2.
+- kb-wib-92-amendment-royal-decree-2006-08-22 (LEGISLATION): Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Juste. Cited by target 0, by this instrument 4; cites it 0.
+- kb-wib-92-amendment-royal-decree-2006-12-21 (LEGISLATION): Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, J. Cited by target 0, by this instrument 3; cites it 0.
+- work-rules-act-1965 (LEGISLATION): Act of 8 April 1965 establishing work rules, Justel consolidated text. Cited by target 0, by this instrument 3; cites it 0.
+- diverse-provisions-act-2006-12-27-i (LEGISLATION): Act of 27 December 2006 containing various provisions (I), Justel consolidated. Cited by target 0, by this instrument 2; cites it 0.
+- employment-competitiveness-act-1996-07-26 (LEGISLATION): Act of 26 July 1996 promoting employment and safeguarding competitiveness, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-amendment-royal-decree-2007-03-12 (LEGISLATION): Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with v. Cited by target 0, by this instrument 2; cites it 0.
+- kb-wib-92-justel-amendments-table (LEGISLATION): Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidati. Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-binding-gazette-1990-06-13 (LEGISLATION): Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national . Cited by target 0, by this instrument 2; cites it 0.
+- nar-cao-46-night-work-coordinated (CAO): National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coor. Cited by target 0, by this instrument 2; cites it 0.
+- posting-act-2002 (LEGISLATION): Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolida. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27 (LEGISLATION): Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-fr (LEGISLATION): Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-12-27-gazette-fr (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-01-24 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the par. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-errata-2007-02-23 (LEGISLATION): Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150). Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-2006-limosa (LEGISLATION): Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract. Cited by target 0, by this instrument 2; cites it 0.
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 2; cites it 0.
+- welfare-act-1996 (LEGISLATION): Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octi. Cited by target 0, by this instrument 2; cites it 0.
+- crb-advice-2009-251-overtime (SECONDARY): Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; fo. Cited by target 0, by this instrument 1; cites it 0.
+- dimona-royal-decree-2002 (LEGISLATION): Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona). Cited by target 0, by this instrument 1; cites it 0.
+- electronic-communications-act-2005 (LEGISLATION): Act of 13 June 2005 on electronic communications, Justel consolidated text. Cited by target 0, by this instrument 0; cites it 1.
+- health-insurance-royal-decree-1996-07-03 (LEGISLATION): Royal decree of 3 July 1996 implementing the Act on compulsory health care and benefits insurance coordinated . Cited by target 0, by this instrument 0; cites it 1.
+- overtime-relief-royal-decree-2007-06-03 (LEGISLATION): Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the In. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text. Cited by target 0, by this instrument 1; cites it 0.
+- social-documents-royal-decree-5-1978-justel-2026-12-09 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 . Cited by target 0, by this instrument 1; cites it 0.
+
+## Further archived texts citing the target article (not shown)
+
+None.
