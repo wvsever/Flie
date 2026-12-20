@@ -193,6 +193,12 @@ export async function readLegalKnowledge(
       !record(manifest) ||
       manifest['schema'] !== 'flie-legal-distribution-v2' ||
       manifest['domain'] !== 'construction' ||
+      typeof manifest['baseCommit'] !== 'string' ||
+      !/^[a-f0-9]{40}$/.test(manifest['baseCommit']) ||
+      !isDigest(manifest['corpusDigest']) ||
+      !isDigest(manifest['sourceRegistryDigest']) ||
+      typeof manifest['policyVersion'] !== 'string' ||
+      !manifest['policyVersion'] ||
       manifest['asOf'] !== asOf ||
       manifest['trustedRetrievalVersion'] !== '1.0.0' ||
       manifest['applicabilityVersion'] !== '1.0.0' ||

@@ -160,7 +160,7 @@ def measure(root, report):
     return {"status": "MEASURED", "baseCommit": report["baseCommit"], "asOf": report["asOf"],
             "version": version, "researchModeCounts": manifest["counts"],
             "withheldActionable": manifest["withheldActionable"],
-            "publishedCandidates": len(detail_ids), "approvedMappings": sum(
+            "eligibleExportCandidates": len(detail_ids), "approvedMappings": sum(
                 "approvedEvaluation" in json.loads(objects[key]) for key in detail_ids),
             "objects": len(objects), "bundleBytes": sum(map(len, objects.values())),
             "propositionJsonBytes": corpus_bytes, "manifestBytes": len(objects[version]),
