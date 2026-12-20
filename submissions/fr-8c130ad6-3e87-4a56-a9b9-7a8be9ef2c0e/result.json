@@ -1,0 +1,684 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0a2ee3f525f44f9bfb4a102a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261220-1725-6d3e"
+  },
+  "baseCommit": "57b524b3cf0ed3aeeb6ea6e5fd72153401d91b28",
+  "startedAt": "2026-12-20T18:25:24Z",
+  "completedAt": "2026-12-20T18:40:18.858Z",
+  "assigned": [
+    "lk-19502389-9964-4096-aa79-87a759e5f83c",
+    "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+    "lk-4957b17a-810f-436a-8b11-9a31ba667785",
+    "lk-4c0f421c-4df3-4003-9b3a-5d9e3db40141",
+    "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+    "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+    "lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13",
+    "lk-aa113577-43b4-4cc9-a6e4-66375cd1fa71",
+    "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+    "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-19502389-9964-4096-aa79-87a759e5f83c",
+      "inputSha256": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Article 5.2.4.1.9 §6 expressly requires category 3 fitting-out and closure conditions in every case and category 3 acceptance criteria under art. 5.2.4.1.7 §4. Non-cement asbestos materials require the point A procedure, whereas asbestos cement is exempt from the specified tests. The title and operative exception do not state these mandatory boundaries. Section 5 acceptance and §6 permission/derogation are different pathways; the permission cannot imply acceptance solely because asbestos is bonded.",
+          "proposedCorrection": "Preserve permit, mandatory category 3 requirements, tests for non-cement materials, distinct acceptance and operational duties; split the pathways. Do not assign operator duties to delivering contractors.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e6",
+            "e7",
+            "e8",
+            "e12"
+          ],
+          "missingSource": "Current VLAREM II art. 5.2.4.1.9 and cross-referenced 5.2.4.1.7, permit derogation and current EU landfill provisions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51a84a939bb93ef0be6dd53e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3e2f212336cc5af7e07b22e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d19519476fa43ea7b7859d92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14f68a05ebbfc4eda9101c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3242571d3cdc4d56eee8bb10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e69e5ce90cac69c18c5c68d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6443a96caf29a84e5a5ab3f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current VLAREM II art. 5.2.4.1.9 and cross-referenced 5.2.4.1.7, permit derogation and current EU landfill provisions."
+      ],
+      "attestation": {
+        "propositionSha256": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "The source's full §6 passage p-d19519476fa43ea7b7859d92 establishes the omitted conditions. §5 also expressly includes regular sprinkling and final complete covering. The 2006 Flemish amending act (Codex document 1014625) corroborates the category 3 scheme; this does not verify its entire current amendment chain."
+    },
+    {
+      "propositionId": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+      "inputSha256": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "VII.1-20 includes patients/animals who might be infected, not just confirmed infections. VII.1-21(3) requires level 3 or 4 if necessary, with an express ministerial lower-level derogation; adjacent VII.1-23 requires at least level 3 when assessment is incomplete and serious risk is indicated. The record's generic level-2 condition misses these material qualifications. VII.1-22(2) also permits ministerial industrial measures.",
+          "proposedCorrection": "Separate isolation, deliberate handling, uncertain materials and industrial processes; include suspected infection, risk-based higher level, ministerial exception and serious-risk rule; bind annexes VII.1-2 and VII.1-3.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "missingSource": "Current consolidated book VII title 1, applicable annexes, ministerial derogations and post-archive amendments."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ebf4230e5610c2c0e0eaf06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecf1865ee92b2d5d6d85987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44781ddc99bef33ea9477538",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f3e8ac18137d616e24b1270",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current consolidated book VII title 1, applicable annexes, ministerial derogations and post-archive amendments."
+      ],
+      "attestation": {
+        "propositionSha256": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Positive: group 3 deliberate handling requires at least level 3. Negative: uncertain material with serious-risk indications cannot be assumed compliant at level 2. Unknown: without agent classification and risk facts no compliance conclusion. Federal employment department consolidated Codex and its 2024 update confirm risk-based context; no current complete amendment chain established."
+    },
+    {
+      "propositionId": "lk-4957b17a-810f-436a-8b11-9a31ba667785",
+      "inputSha256": "93fbf5c7f9cc5d64ec3a46ee893d4cd405a15ed405e3961f8045db2a526a5480",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The deposited amending CAO, art. 3, is a genuine sectoral agreement; its quality-system requirement applies to centres identified in the preceding paragraph of the 2022 CAO, not all training providers. Art. 7 gives 15 April 2023 as contractual effective date. It is not alone proof of generally binding effect; RD 50quater separately assigns contractors the duty to ensure training is attended at quality-system organisers.",
+          "proposedCorrection": "Bind the original 2022 CAO art. 4, both generally binding decrees and their exact temporal effect, and RD art. 50quater. Reconcile the identified overlapping proposition before granting uniqueness.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ],
+          "missingSource": "Original PC124 CAO 12 May 2022 art. 4, binding decrees and current CAO/RD amendment and termination history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7442816d555ebd4f062826e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50257cbc9555c43d957381b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c5c84c755036d3a3a3e8ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2726273ffb67ef35f507dc50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e9883341f0130ad1473d921",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Original PC124 CAO 12 May 2022 art. 4, binding decrees and current CAO/RD amendment and termination history."
+      ],
+      "attestation": {
+        "propositionSha256": "93fbf5c7f9cc5d64ec3a46ee893d4cd405a15ed405e3961f8045db2a526a5480",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "The official FPS Employment registered CAO 183496/CO/124 (public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-014162.pdf) and official temporary/mobile sites explanation confirm the distinction between centre quality assurance and contractor duty. The earlier overlapping ID mentioned in the digest is a lead, not independently established duplication."
+    },
+    {
+      "propositionId": "lk-4c0f421c-4df3-4003-9b3a-5d9e3db40141",
+      "inputSha256": "dd81122c16893af29963b68aab63398fe8aceedf63ced32715e2ad21e8d5b40e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Arts. 40 and 42 directly support the substitution and commencement on 11 December 2026. A text substitution alone does not establish that the wider recognition conditions, holders or categories are unaffected by the new underlying legal basis. The record contains mutually inconsistent archive-availability limitations; DABM title V chapter 6 and title IX must be compared with the former 1964 basis.",
+          "proposedCorrection": "Restrict the claim to the literal amendment, bind current VLAREL art. 6(5)(b) and the substituted legal bases; remove obsolete archive-availability assertions and do not infer unchanged substantive effects without comparison.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "missingSource": "Consolidated current VLAREL art. 6(5)(b), DABM titles V and IX, authentic Gazette 1 December 2026 and later corrections."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be5beafe9774b5a31875a07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e784e4c92e42ce37f2befa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c90ed5593e03d4c2b486bac3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7639db3215d3d9d6563feb16",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated current VLAREL art. 6(5)(b), DABM titles V and IX, authentic Gazette 1 December 2026 and later corrections."
+      ],
+      "attestation": {
+        "propositionSha256": "dd81122c16893af29963b68aab63398fe8aceedf63ced32715e2ad21e8d5b40e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Separate commencement from legal force: 10 December vs 11 December boundary confirmed in archived art. 42; later corrections or effects not established."
+    },
+    {
+      "propositionId": "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+      "inputSha256": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 19 proportionality and art. 20 identification are distinct duties with different legal conditions. The anti-discrimination exception is expressly restricted to investigating and establishing infringements as described in art. 42/1. It does not remove proportionality; art. 18 additionally bounds the inspector's powers by their statutory supervisory purpose.",
+          "proposedCorrection": "Separate identification and proportionality; attach art. 42/1 only to the identification exception. Bind art. 18 and art. 42/1 and the current amendment chain.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "missingSource": "Current Social Penal Code arts. 18–20 and 42/1, amending law 15 January 2018 and later amendments."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e32747f3e3f6c9302f61dd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4b5916c26f7e22be69899c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c992b7342dede5672a63780c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e59cdb8e9dc781b0ef1c2bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Social Penal Code arts. 18–20 and 42/1, amending law 15 January 2018 and later amendments."
+      ],
+      "attestation": {
+        "propositionSha256": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Core wording is supported by archive. The finding concerns atomicity and precise conditions, not an assertion that the law has been repealed."
+    },
+    {
+      "propositionId": "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+      "inputSha256": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 5.2.2.1.3 §3 has separate storage, processing prohibition and fibre prevention obligations for bonded-asbestos waste. Art. 5.2.2.1.4 §2 prohibits collecting any asbestos-containing material at a mini recycling park; it is an independently scoped prohibition, not merely an exception to storage/processing. Art. 5.2.2.1.0 restricts the subsection to rubric 2.2.1.b).",
+          "proposedCorrection": "Split independently enforceable requirements; model the mini-park collection prohibition before considering accepted waste handling. Keep delivery, transport, municipal acceptance and friable waste outside this claim.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "missingSource": "Current VLAREM II subsection and classification rubric 2.2.1.b), later amendments and current waste-acceptance cross-references."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b196ea6621681caaf187ca23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-370c3425fda3b2439ee83657",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3de5d26e0f3ee3198002b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e135b5e4943923446384af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7999b777417aa49f2cd29ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0f382fe074ab1453d8aeb7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1197ef25655f8e47f7c9317",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be1234e9a5ebb748a76f1e2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c429cb0dc53b5e68d82258",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current VLAREM II subsection and classification rubric 2.2.1.b), later amendments and current waste-acceptance cross-references."
+      ],
+      "attestation": {
+        "propositionSha256": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Positive: separately store already-collected bonded asbestos at classified park. Negative: no collection at a mini park, irrespective of bonding. Unknown park classification means no conclusion. The archived wording is directly supported; no current-law approval."
+    },
+    {
+      "propositionId": "lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13",
+      "inputSha256": "05655fd86c1cd27c7e23d58dbb326bfd97f521c89739437dff4936d07f1243b7",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 39 and 42 confirm the replacement of the supervisory definition from 11 December 2026. The context bundle contains old and successor art. 2(5) of the 2006 decree, confirming the definition change. The assertion that no maintenance, inspection or technician duty changes is too broad without assessing the changed supervisory competence and all operative provisions; earlier archive-absence limitation is contradicted by later update.",
+          "proposedCorrection": "Record the narrow definitional amendment, bind successor art. 2(5) and the new supervisor definition art. 2(10) of the 2025 decree; distinguish unchanged literal maintenance intervals from potentially changed enforcement or reporting context.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "missingSource": "Authentic amending Gazette, exact current 2025 enforcement decree art. 2(10), complete current 2006 decree and transition history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-373cbabf766284d31a30f363",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be5beafe9774b5a31875a07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e784e4c92e42ce37f2befa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c90ed5593e03d4c2b486bac3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7639db3215d3d9d6563feb16",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic amending Gazette, exact current 2025 enforcement decree art. 2(10), complete current 2006 decree and transition history."
+      ],
+      "attestation": {
+        "propositionSha256": "05655fd86c1cd27c7e23d58dbb326bfd97f521c89739437dff4936d07f1243b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Current version context includes p-d9bec3a37834d84cdc3003e3, which confirms successor wording from 11 December 2026; additional source must be bound in remediation. No assumption of retroactivity from 1 April."
+    },
+    {
+      "propositionId": "lk-aa113577-43b4-4cc9-a6e4-66375cd1fa71",
+      "inputSha256": "55ca85811a655dba54ceea1f43dfa9daae780869edce16a75cb5f463e23d9048",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Art. 24 §2 qualifies specially reasoned requests for judge-authorised access after 21h and before 5h; the proposition generalises this to any visit, although §1 independently lists other entry grounds. §2 requires identification of the rooms, legislation, possible infringements and necessity documents; §3 requires a reasoned decision, special reasoning at night and dossier inclusion with confidentiality exceptions. These conditions are material safeguards omitted in the operative claim.",
+          "proposedCorrection": "Separate entry grounds, judicial authorisation request, decision and powers; bind exact §2/§3 safeguards, distinguish actual enjoyment from ownership, and preserve the statutory exclusions in §4.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ],
+          "missingSource": "Current Social Penal Code art. 24, related arts. 28, 30–34, 59 and amending law 15 May 2024; later amendments."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c971b4213ad9a2f2b36bcfda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ee93de0fd9f67172d9ab109",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fea356e9abe17aa11a6d6035",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aa6f72235f2b6fa595c84bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-505b2baa3a161f6dea333327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede9cd6a4fbd3862c7893911",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Social Penal Code art. 24, related arts. 28, 30–34, 59 and amending law 15 May 2024; later amendments."
+      ],
+      "attestation": {
+        "propositionSha256": "55ca85811a655dba54ceea1f43dfa9daae780869edce16a75cb5f463e23d9048",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "The five entry cases match §1. The 48-hour decision clock runs from receipt. Special reasoning applies to the authorisation pathway; no blanket right or duty of site owner inferred."
+    },
+    {
+      "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+      "inputSha256": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/2",
+          "explanation": "The table expressly labels annex 2.5.1 and supports the ambient-air guide and limit values, but passage p-4ddf005a2d77a379d1bc69f7 also contains unrelated shooting-range noise text and the next annex. This misindexed passage cannot establish a correctly scoped annex identity by heading alone. Article 2.5.1.1 and the 11 December 2026 changes need verified linkage. The final sentence requires conversion where applicable for the actual measuring/analysis method.",
+          "proposedCorrection": "Bind an annex-specific source and current parent article, include method conversion, distinguish annual guide/annual limit/24-hour maximum and never compare these ambient-air values to workplace occupational exposure limits.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "missingSource": "Current authoritative annex 2.5.1, article 2.5.1.1 after 11 December 2026 and applicable standard implementation/method rules."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19ef6e162d7045f536785570",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ddf005a2d77a379d1bc69f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dae815db509f94546f92b967",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current authoritative annex 2.5.1, article 2.5.1.1 after 11 December 2026 and applicable standard implementation/method rules."
+      ],
+      "attestation": {
+        "propositionSha256": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Values 500, 1000, 5000 fibres/m3 and reference conditions match the archived row; 500 is guide value rather than limit. This finding concerns precise source identity, conversion and legal application, not unsupported numerical disagreement."
+    },
+    {
+      "propositionId": "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5",
+      "inputSha256": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 39 §2 exemption from judge authorisation concerns images intended to establish violations of worker-wellbeing legislation where a resulting workplace accident occurred or could occur, not generic infringements during work. The authorisation request must satisfy art. 24 §2; §3 special evidential weight requires a report with all enumerated details (official identity, device, description and link, scale if detail, attachments and matching numbering), not merely date/place and attachment. §1 also permits lawful third-party images; §3 is specific to inspector-made images.",
+          "proposedCorrection": "Separate general and dwelling-specific imaging authority from evidential weight, state exact wellbeing exception, bind art. 24 §2 and art. 64, and include all §3 conditions. Do not equate Flie photos with inspector-made images.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ],
+          "missingSource": "Current Social Penal Code arts. 24, 39 and 64, authentic amending law 15 May 2024 and later amendment chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a77c8e3271f616da56914c55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87bd590fedb882b5dcb8ad75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14e19e4fa305f7ce6439158d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15673ff26b9dec068acb87b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d011a9824134d693136fb56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cb644169763ff6b3575d7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Social Penal Code arts. 24, 39 and 64, authentic amending law 15 May 2024 and later amendment chain."
+      ],
+      "attestation": {
+        "propositionSha256": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "The full exception is in p-15673ff26b9dec068acb87b7 and all report prerequisites in p-1d011a9824134d693136fb56. Non-wellbeing infringement cannot qualify solely because an image is taken at work."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 57b524b3cf0ed3aeeb6ea6e5fd72153401d91b28",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 57b524b3cf0ed3aeeb6ea6e5fd72153401d91b28",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.8
+    }
+  ],
+  "notes": "LR7-C second package: independent semantic reassessment, non-blind because of Factory known-review-exposure notice and digest-bearing prior commentary. All assigned review-bundle passages inspected; additional context selectively inspected, not exhaustive. No PASS or temporal attestation. External official sources consulted as corroboration, not represented as newly verified archived bindings."
+}
