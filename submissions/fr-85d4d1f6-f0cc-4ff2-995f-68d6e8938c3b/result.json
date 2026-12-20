@@ -1,0 +1,687 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ab6382d4a3ca8860a33b056d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-20261220-1725-7e4c"
+  },
+  "baseCommit": "a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+  "startedAt": "2026-12-20T17:10:35Z",
+  "completedAt": "2026-12-20T18:05:36Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "chamber-55-3697-010",
+      "sourceSha256": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e"
+    },
+    {
+      "sourceId": "recovery-code-art-53",
+      "sourceSha256": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20"
+    },
+    {
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "royal-decree-2019-12-20",
+      "sourceSha256": "82cbac863b2837f7bb48e86c6155195705540cf0d48e66036bd0fc724d3807e7"
+    },
+    {
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    },
+    {
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    },
+    {
+      "sourceId": "vat-royal-decree-1-art-20",
+      "sourceSha256": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+    },
+    {
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "sourceSha256": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    }
+  ],
+  "assigned": [
+    "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+    "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+    "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+    "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+    "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+    "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+    "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+    "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+    "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+    "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+      "inputSha256": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The archived RD 20 December 2019 art. 5 (p-dbdfa269947dca0a504f4077) expressly establishes the 20-day certificate validity following issue. The proposition repeatedly says no such decree was located and calls the rule guidance only.",
+          "proposedCorrection": "Bind the operative art. 5 and distinguish statutory validity from administrative procedure.",
+          "evidenceIds": [
+            "e2",
+            "e11"
+          ],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The clause allowing a company administrator to select which threshold it applies risks treating a binding statutory boundary as discretionary. Art. 55 §5 is inclusive; the FPS Finance guidance uses inclusive threshold excluding VAT.",
+          "proposedCorrection": "Remove discretionary compliance semantics; record the guidance/statute distinction and explicit uncertainty over statutory VAT basis separately.",
+          "evidenceIds": [
+            "e5",
+            "e8",
+            "e9"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-dbdfa269947dca0a504f4077",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-8e32324d6420a081a27645cc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Art. 55 §§1–3 and 5 support invitation, one-month fallback and debt cap. Art. 5 of RD 20 December 2019 establishes twenty days following issue; this is legislation, not merely RSZ guidance. Official FPS Finance guidance corroborates inclusive threshold excluding VAT; administrative guidance is not itself law. No company preference can displace mandatory law. Current full amendment/exception chain and expiry scenario not certified.",
+      "unreadSources": [
+        "Complete current fiscal scope/exception and amendment chain; binding VAT threshold basis beyond cited text; treatment of expiry and part payment in all scenarios."
+      ]
+    },
+    {
+      "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+      "inputSha256": "f5d91e9ecfb8f9530d58100f73ad59ef9937666b32f25f887222a716c4bb9828",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Same RSZ controller, categories, maximum period and triggering events as lk-e77c778a-4a46-495b-9a25-6b4567d86d1e; different kind or source does not establish a distinct norm.",
+          "proposedCorrection": "Reconcile into the canonical record with both source bindings and preserve history; independently validate the merged digest.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "The label future law and commencement status are not established for 20 December 2026 merely from a consolidation and a long-stop date.",
+          "proposedCorrection": "Bind art. 203 and art. 204, verify any earlier commencement and leave applicability UNKNOWN until supported.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Chapter 12 commencement decree, if issued"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The enacted wording and consolidated text both prescribe a maximum three-year period for the RSZ data. The same norm is represented by lk-e77c778a-4a46-495b-9a25-6b4567d86d1e with the amending act and commencement clause. Art. 204 specifies a royal-decree date no later than 1 January 2027; an earlier date is not verified. Do not equate this duty with Flie's retention.",
+      "unreadSources": [
+        "Earlier commencement instrument, if any, for Chapter 12 of Act 15 May 2024; current amendment chain."
+      ]
+    },
+    {
+      "propositionId": "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+      "inputSha256": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The core historical attribution is supported; enactment/lifting history and visual original have not been independently verified in this assessment. The limitations appropriately distinguish the report from law.",
+          "proposedCorrection": "Keep as historical context; verify adoption and lifting before any additional statutory assertion.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Adopted programme law and subsequent lifting instrument; original Gazette page"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-1c7f16d32d3806bef7ad35ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-bfdb6a02625dc0f8e2a21399",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-aae736c5d95667989f3d3104",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-d988675a2a09a95dca765643",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The cited bilingual report supports attribution of the planned temporary suspension and retention of implementing provisions. The report is preparatory/explanatory, not operative legislation. Its planned one-year period does not establish enacted commencement or lifting. No defect in the bounded historical attribution is asserted; detailed subsequent legislative history remains unverified.",
+      "unreadSources": [
+        "Authentic adopted 2007–2009 suspension/lifting chain and the original visual bilingual pages; later cross-check statements not fully read."
+      ]
+    },
+    {
+      "propositionId": "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+      "inputSha256": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "The archived 3 August 2012 decree art. 1 repeals articles 1–18, expressly including the reviewed art. 3, effective 1 September 2012 under art. 2. Citing only arts. 4–18 obscures the exact repeal of the reviewed duty.",
+          "proposedCorrection": "Bind the two repeal provisions; make the historical applicability and repeal date explicit in the substantive record.",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 3 §1 specifies that the request is introduced by an enterprise counter via the central platform; §2 determines addressee, not a direct filing path.",
+          "proposedCorrection": "Keep the §2 scope and distinguish applicant from the filing intermediary.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4b412cdf72881d38420fedd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-1970196a4b92568123f0d381",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The routing categories in art. 3 §2 match the historical text. Art. 3 §1 specifies filing through an enterprise counter. RD 3 August 2012 arts. 1–2 repealed articles 1 through 18, including art. 3, effective 1 September 2012. The proposition refers only to repeal of arts. 4–18 and leaves the target article's repeal implicit.",
+      "unreadSources": [
+        "Original Gazette visual verification and complete historical procedural amendments before repeal."
+      ]
+    },
+    {
+      "propositionId": "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+      "inputSha256": "80845479be9d32b3a2c5ae633facfda713235d65fd66fbad2f1c39550dfb106a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Historical attribution is supported, but the numerous later operational-date and guidance comparisons in the record were not all independently read. The 2024 statutory entry date and later database activation are distinct.",
+          "proposedCorrection": "Preserve the historical attribution, and bind or explicitly delimit the subsequent comparison evidence; no current executable date from parliamentary statements.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Official implementation/activation record and referenced subsequent guidance"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75436baed82338201ac0123a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-448779aab39c9265d543089e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The two quoted parliamentary statements are attributable to Vanrobaeys and Houtmeyers. They do not prove the actual application date. Archived RD no. 38 art. 15/1 notes entry into force 1 July 2024 and amendment effective 11 June 2026; §§4 and 6 link duty to public-database status at payment. A later operational database launch is a different fact. Detailed later guidance and potential implementation instrument remain unverified.",
+      "unreadSources": [
+        "Complete archived RSVZ operational guidance, referenced later press releases/private commentary and any instrument fixing actual operational start; original visual report pages."
+      ]
+    },
+    {
+      "propositionId": "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+      "inputSha256": "03a4c5a976f4e5e25c8705cef0506b45ae854061ca2ac9f568bdac875f11a7da",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Original art. 1 was repealed 1 September 2012 (RD 3 August 2012 arts. 1–2), not simply continuously replaced in 2013. The 2013 security-services provision is a different provision version.",
+          "proposedCorrection": "State the original version's repeal boundary, retain later replacement separately and bind the repeal instrument.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf73224791fa23401e836c4a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-e66fe06fdaeab2b70c6c0a6d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-589fa99b71948c71da8ea551",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-8e32324d6420a081a27645cc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-832fa2b5680f41fcc33433a2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The original cross-reference to VAT RD no. 1 art. 20 §2 is accurate. The original article was repealed with arts. 1–18 effective 1 September 2012, before new art. 1 for security services in force from 1 September 2013. Modern statutory scope adds ready-mixed concrete and agricultural exclusions; do not treat the original cross-reference as the current exhaustive definition.",
+      "unreadSources": [
+        "Full historical VAT art. 20 §2 version chain and complete current scope exceptions."
+      ]
+    },
+    {
+      "propositionId": "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+      "inputSha256": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-e7c80fe78423304a83701d7e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-cf73224791fa23401e836c4a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Original bilingual art. 38 and the separate consolidated article agree exactly on the derogation, dates and PC 124 activity scope. The historical proposition is bounded to that transition; no present-day compliance rule follows. Later original art. 1 repeal is separately addressed. Existing embedded reviewer commentary means no blindness is claimed. PASS is a historical semantic judgment, not P0 acceptance or a current temporal attestation.",
+      "attestation": {
+        "propositionSha256": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Explicit exhausted 2008–2009 transition; historical semantic scope only.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+      "inputSha256": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-b10b1b65eda8deb8a7c67144",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Original bilingual art. 39 and separate consolidated art. 39 match the contractor, written-contract cut-off, art. 38 condition, arts. 30–31 information reference and deadline. It is an exhausted transitional duty, not a current one. Historical article references checked; no current operational rule asserted. Embedded reviewer commentary prevents blindness. PASS does not mean P0 independent acceptance.",
+      "attestation": {
+        "propositionSha256": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Explicit exhausted 2008–2009 transition; historical semantic scope only.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "inputSha256": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "The latest statutory start is 1 January 2027, but art. 204 permits an earlier royal-decree date. Current applicability as of 20 December 2026 is not verified.",
+          "proposedCorrection": "Locate and bind the commencement instrument if enacted, or record evidence of the long-stop governing; preserve UNKNOWN meanwhile.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Chapter 12 commencement decree, if issued"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Art. 203's content and art. 204's long-stop are directly supported; no earlier commencement established. An as-of date of 20 December 2026 predates the long-stop. This is the preferred canonical candidate for the duplicate consolidated-text record because both substantive and commencement provisions are cited. Scope is RSZ retention, not Flie's own retention.",
+      "unreadSources": [
+        "Earlier Chapter 12 commencement instrument, if any; complete current amendment chain."
+      ]
+    },
+    {
+      "propositionId": "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb",
+      "inputSha256": "bd73be210bcb0330c4714c56263673308c32e4da45528d3dd47f4ebcc012151e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Original art. 31 (p-36eec66f7039f2e84b3645d6) requires both no subcontractor and less than EUR 25,000 excluding VAT for the exemption. The report-only condition incorrectly excludes smaller subcontracted works and omits the net VAT basis.",
+          "proposedCorrection": "Replace the unconditional threshold with a precise attribution to the report; distinguish operative art. 31 and its conjunctive exemption; bind the actual legislative passage.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Explanatory report and operative transitional provisions are combined as an apparent single obligation; the explanatory threshold conflicts with operative text.",
+          "proposedCorrection": "Separate historical nonbinding report from operative legal propositions; do not infer current rules.",
+          "evidenceIds": [
+            "e1",
+            "e7",
+            "e13",
+            "e14"
+          ],
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-599b4848b7d9479eb122ba17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        },
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected for the scoped legal judgment; no proposition written by reviewer."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The report's broad €25,000 statement is not the operative exemption. Original art. 31 exempts only contractors not using a subcontractor when entrusted works are below €25,000 excluding VAT. A smaller subcontracted job is a counterexample to the proposition's unconditional threshold. The proposition's limitations already flag this contradiction, but the action/conditions still state it. Historical explanatory and operative provisions require separate treatment.",
+      "unreadSources": [
+        "Complete current declaration threshold amendment chain; original Gazette visual pages for the report."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.1
+    }
+  ],
+  "notes": "Independent LR7-C reassessment; prior reviewer names/commentary are embedded in some digest-bearing limitations, so no blind acceptance is asserted. Historical PASS items are not current legal-force attestations or P0 policy acceptance. Missing sources and amendment-chain uncertainty remain explicit. No legal record modified. All results staged through the Factory."
+}
