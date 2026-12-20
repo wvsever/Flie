@@ -1,0 +1,140 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-20T10:25:11Z",
+  "executorCommit": "bd6b22438138d5af3174d56de769a0d50a850230",
+  "requestCommit": "5d48362a4f96020f1376f1608b2140665441c22e",
+  "runAttempt": "1",
+  "runId": "50612865746",
+  "startedAt": "2026-12-20T10:24:59Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 4033,
+   "path": "responses/fr-9ed1e028-cb2f-4dc5-a32c-bff785022004/plan.json",
+   "sha256": "7042d2207049a0374c027c04b766927f7492da9723530998015f27cf7e849586"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-9ed1e028-cb2f-4dc5-a32c-bff785022004",
+ "requestSha256": "7cff70dc30366e914b663cad6325010ccd002b11128501bc5e77ede242e82e24",
+ "result": {
+  "counts": {
+   "EXCLUDED": 3,
+   "IMPROVE": 0,
+   "NO_EDIT": 0,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "currentDigest": "a0f371547815d7fad07d89f3c01ffdfd7baaefefbe49c3121ae0defa80e3f664",
+    "id": "lk-09f4cb19-8b34-4711-95a8-30fc9262e2cb",
+    "pinnedDigest": "a0f371547815d7fad07d89f3c01ffdfd7baaefefbe49c3121ae0defa80e3f664",
+    "readinessReasons": [
+     "lifecycle SPLIT",
+     "Opus run-5aa42c0b-8116-4ddd-9fc4-f7d17fdd4875: SPLIT with 1 open material finding(s)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate) [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "SPLIT / RESEARCH_REVIEWED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-30cf10dd82e2fcd797d3e3d8-INITIAL_REVIEW-run-5aa42c0b-8116-4ddd-9fc4-f7d17fdd4875.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-30cf10dd82e2fcd797d3e3d8-INITIAL_REVIEW-run-8cf0a59e-231c-486b-b0b6-cbe797ec2ff0.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   },
+   {
+    "currentDigest": "b2e58d6ae77f722738fe13d211fe93dce11a39211a044b4bb0f96e9a866fadef",
+    "id": "lk-1c82894b-607d-4eca-9b8f-1aeb4f4e8b82",
+    "pinnedDigest": "b2e58d6ae77f722738fe13d211fe93dce11a39211a044b4bb0f96e9a866fadef",
+    "readinessReasons": [
+     "lifecycle SPLIT",
+     "Opus run-lr5-opus-w2-5d0c-a: SPLIT with 2 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "SPLIT / RESEARCH_REVIEWED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3",
+       "f4"
+      ],
+      "result": "lp-5d0cfd4ede6265a482e08f58-INITIAL_REVIEW-run-lr5-opus-w2-5d0c-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-5d0cfd4ede6265a482e08f58-INITIAL_REVIEW-run-lr5-opus-w2-5d0c-b.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   },
+   {
+    "currentDigest": "0139204fcf1a50948a38f8e4e08ee41660ae1ed74586b8826c09ac311e176377",
+    "id": "lk-239ef910-a276-42d1-b3d0-3e7ecca437af",
+    "pinnedDigest": "0139204fcf1a50948a38f8e4e08ee41660ae1ed74586b8826c09ac311e176377",
+    "readinessReasons": [
+     "lifecycle SPLIT",
+     "Opus run-lr5-opus-w14-883a-a: CORRECT with 1 open material finding(s)",
+     "Opus run-lr5-opus-w14-883a-b: SPLIT with 2 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "SPLIT / RESEARCH_REVIEWED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-883a22178c7de68e96c5cc05-INITIAL_REVIEW-run-lr5-opus-w14-883a-a.json"
+     },
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-883a22178c7de68e96c5cc05-INITIAL_REVIEW-run-lr5-opus-w14-883a-b.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   }
+  ],
+  "packages": []
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-materiality-20261220-a",
+ "status": "OK"
+}
