@@ -541,6 +541,75 @@ class RequestHealthTest(Fixture):
             git(self.seed, "push", "origin", "--delete", remote.REQUEST_PREFIX + SESSION_B)
             self.assertEqual(len(cli.request_heads(args)), 1)
 
+    def test_request_workflow_refresh_preserves_exact_requests_and_concurrent_appends(self):
+        spec = importlib.util.spec_from_file_location("request_refresh", HERE / "legal-factory-refresh-requests.py")
+        refresh = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(refresh)
+        workflow = self.seed / refresh.WORKFLOW
+        workflow.parent.mkdir(parents=True, exist_ok=True)
+        workflow.write_text("old workflow\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "old trusted workflow")
+        git(self.seed, "push", "origin", "main")
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        body = self.request("claims.renew", {})
+        path = remote.REQUEST_DIR + "/" + body["requestId"] + ".json"
+        write_json(self.seed / path, body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "agent request")
+        tip = git(self.seed, "rev-parse", "HEAD")
+        git(self.seed, "push", "origin", branch)
+        git(self.seed, "checkout", "main")
+        workflow.write_text("new trusted workflow\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "new trusted workflow")
+        main = git(self.seed, "rev-parse", "HEAD")
+        git(self.seed, "push", "origin", "main")
+        ex = self.runner()
+        git(ex.root, "fetch", "origin", branch)
+        outcome, prepared = refresh.prepare_refresh(ex.root, main, tip)
+        self.assertEqual(outcome, "PREPARED")
+        self.assertEqual(git(ex.root, "rev-list", "--parents", "-n", "1", prepared).split(),
+                         [prepared, tip, main])
+        self.assertEqual(git(ex.root, "rev-parse", prepared + ":" + remote.REQUEST_DIR),
+                         git(ex.root, "rev-parse", tip + ":" + remote.REQUEST_DIR))
+        self.assertEqual(git(ex.root, "diff", "--name-only", main, prepared), path)
+        self.assertEqual(refresh.remote_tip(ex.root, "origin", branch), tip)
+        # Another agent append wins; the stale refresh never overwrites it.
+        git(self.seed, "checkout", branch)
+        second = self.request("claims.release", {})
+        write_json(self.seed / remote.REQUEST_DIR / (second["requestId"] + ".json"), second)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "concurrent request")
+        newer = git(self.seed, "rev-parse", "HEAD")
+        git(self.seed, "push", "origin", branch)
+        self.assertEqual(refresh.push_refresh(ex.root, "origin", "main", main, branch, tip, prepared),
+                         "REQUEST_ADVANCED")
+        self.assertEqual(refresh.remote_tip(ex.root, "origin", branch), newer)
+        git(ex.root, "fetch", "origin", branch)
+        outcome, prepared = refresh.prepare_refresh(ex.root, main, newer)
+        self.assertEqual(outcome, "PREPARED")
+        self.assertEqual(refresh.push_refresh(ex.root, "origin", "main", main, branch, newer, prepared),
+                         "REFRESHED")
+        self.assertEqual(refresh.prepare_refresh(ex.root, main, prepared), ("CURRENT", None))
+        self.assertEqual(git(ex.root, "rev-parse", prepared + ":" + remote.REQUEST_DIR),
+                         git(ex.root, "rev-parse", newer + ":" + remote.REQUEST_DIR))
+        # Never normalize an agent branch with an unrelated workflow edit.
+        git(self.seed, "checkout", "-b", remote.REQUEST_PREFIX + SESSION_B, tip)
+        workflow.write_text("untrusted workflow\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "untrusted change")
+        dirty = git(self.seed, "rev-parse", "HEAD")
+        git(self.seed, "push", "origin", remote.REQUEST_PREFIX + SESSION_B)
+        git(ex.root, "fetch", "origin", remote.REQUEST_PREFIX + SESSION_B)
+        self.assertEqual(refresh.prepare_refresh(ex.root, main, dirty), ("UNSAFE_REQUEST_DELTA", None))
+        now = datetime.datetime.now(datetime.timezone.utc)
+        self.assertEqual(refresh.live_sessions({"claims": [
+            {"session": SESSION_A, "state": "CLAIMED", "expiresAt": (now + datetime.timedelta(hours=1)).isoformat()},
+            {"session": SESSION_B, "state": "CLAIMED", "expiresAt": (now - datetime.timedelta(hours=1)).isoformat()}
+        ]}, now), {SESSION_A})
+
 
 class ReadFailureIsolationTest(Fixture):
     def execute_rows(self, ex, bodies, lane="read-only"):

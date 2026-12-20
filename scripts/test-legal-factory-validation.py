@@ -681,6 +681,23 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("inputs.mode == 'recovery'", recovery_step["env"]["RECOVER_ALL"])
         self.assertNotIn("inputs.mode == 'publication'", recovery_step["env"]["RECOVER_ALL"])
 
+    def test_request_refresh_is_main_only_and_outside_writers(self):
+        jobs = self.load("legal-factory-requests.yml")["jobs"]
+        job = jobs["refresh-request-workflows"]
+        self.assertNotIn("needs", job)
+        self.assertIn("github.ref == 'refs/heads/main'", job["if"])
+        self.assertIn("github.event_name == 'schedule'", job["if"])
+        self.assertIn("inputs.mode == 'recovery'", job["if"])
+        self.assertIn("FLIE_FACTORY_REQUEST_REFRESH_ENABLED != 'false'", job["if"])
+        self.assertNotIn("inputs.mode == 'bulk'", job["if"])
+        self.assertEqual(job["permissions"], {"contents": "write"})
+        self.assertTrue(job["continue-on-error"])
+        self.assertNotIn(job["concurrency"]["group"], {jobs["execute"]["concurrency"]["group"],
+                                                       jobs["publish"]["concurrency"]["group"]})
+        self.assertEqual(job["steps"][0]["with"]["ref"], "${{ github.event.repository.default_branch }}")
+        self.assertIn("legal-factory-refresh-requests.py", job["steps"][-1]["run"])
+        self.assertIn("--apply", job["steps"][-1]["run"])
+
     def test_lease_fast_path_and_reporting_do_not_hold_unnecessary_setup(self):
         jobs = self.load("legal-factory-requests.yml")["jobs"]
         writer = jobs["execute"]
