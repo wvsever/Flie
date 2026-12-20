@@ -3179,7 +3179,10 @@ class AssessmentTest(Fixture):
                             "assessments": [assessment]}, SESSION_B)
         self.ok(ex, "claims.complete", {"packageId": old["packageId"], "fence": fence,
                     "submissionRequestId": submitted["requestId"]}, SESSION_B)
-        updated = self.ok(ex, "queue.build", parameters)
+        with mock.patch.object(ex.store, "prefetch_paths", wraps=ex.store.prefetch_paths) as hydrate:
+            updated = self.ok(ex, "queue.build", parameters)
+        self.assertEqual({call.kwargs["purpose"] for call in hydrate.call_args_list},
+                         {"lr7c-markers", "lr7c-receipts", "lr7c-assessments"})
         self.assertEqual(updated["result"]["allocation"]["sameDayReassessmentsExcluded"], 1)
         retry = self.send(ex, self.request("claims.claim", {"packageId": package["packageId"],
                           "queueRequestId": original["requestId"], "role": "REVIEWER"}))
@@ -4030,7 +4033,8 @@ class SubmissionTest(Fixture):
         package, fence = self.claim(ex, [2])
         self.ok(ex, "submit.result", {"fence": fence, "result": result(
             package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])})
-        with mock.patch.object(ex.store, "read_blob", wraps=ex.store.read_blob) as read:
+        with mock.patch.object(ex.store, "read_blob", wraps=ex.store.read_blob) as read, \
+                mock.patch.object(ex.store, "prefetch_blobs", wraps=ex.store.prefetch_blobs) as prefetch:
             first = ex.staged_results()
             self.assertEqual(len(first), 1)
             self.assertEqual(ex.staged_results(), first)
@@ -4038,6 +4042,24 @@ class SubmissionTest(Fixture):
             ex.store.refresh()
             self.assertEqual(ex.staged_results(), first)
             self.assertEqual(read.call_count, 1)
+            self.assertEqual(prefetch.call_count, 3)
+        # A transport failure is never interpreted as an empty staged history.
+        fresh = self.runner()
+        with mock.patch.object(fresh.store, "prefetch_blobs",
+                               side_effect=claims.LedgerError("immutable blob unavailable")):
+            with self.assertRaisesRegex(claims.LedgerError, "immutable blob unavailable"):
+                fresh.staged_results()
+
+    def test_prefetch_paths_uses_only_present_immutable_blob_ids(self):
+        ex = self.runner()
+        ex.store.write({"responses/first.json": b"first", "responses/second.json": b"second"}, "seed")
+        ids = ex.store.blobs("responses")
+        with mock.patch.object(ex.store, "prefetch_blobs", return_value=2) as hydrate:
+            self.assertEqual(ex.store.prefetch_paths(
+                ["responses/first.json", "responses/missing.json", "responses/second.json",
+                 "responses/first.json"], purpose="test"), 2)
+            self.assertEqual(set(hydrate.call_args.args[0]), set(ids.values()))
+        self.assertEqual(ex.store.read("responses/first.json"), b"first")
 
     def test_parallel_publications_of_same_submission_create_only_one_branch(self):
         from concurrent.futures import ThreadPoolExecutor

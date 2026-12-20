@@ -9,6 +9,7 @@ import json
 import os
 import pathlib
 import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -70,6 +71,50 @@ def safe_path(path):
             or any(ord(c) < 32 for c in path) or ".git" in parts):
         raise ValueError(f"unsafe store path {path!r}")
     return path
+
+
+def prefetch_blobs(store, identities):
+    """Hydrate selected immutable Git blobs in bounded batches.
+
+    Sparse checkout is blobless. One lazy fetch per marker/receipt/payload
+    can consume the whole report budget. Only tree-derived IDs are accepted.
+    Transport failure aborts the report rather than silently proving absence.
+    """
+    identities = sorted(set(identities))
+    if any(not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha)
+           for sha in identities):
+        raise ValueError("invalid blob identity")
+    if not identities:
+        return 0
+    def missing():
+        checked = subprocess.run(
+            ["git", "cat-file", "--batch-check=%(objectname) %(objecttype)"],
+            cwd=store.repo, env=git_env({"GIT_NO_LAZY_FETCH": "1"}),
+            input=("\n".join(identities) + "\n").encode(), capture_output=True,
+            check=True, timeout=60)
+        rows = checked.stdout.decode("ascii").splitlines()
+        if len(rows) != len(identities):
+            raise ValueError("incomplete blob availability check")
+        absent = []
+        for sha, row in zip(identities, rows):
+            if row == sha + " missing":
+                absent.append(sha)
+            elif row != sha + " blob":
+                raise ValueError("unexpected blob availability response")
+        return absent
+    absent = missing()
+    for start in range(0, len(absent), 128):
+        chunk = absent[start:start + 128]
+        subprocess.run(
+            ["git", "-c", "fetch.negotiationAlgorithm=noop", "fetch", "--quiet",
+             "--no-tags", "--no-write-fetch-head", "--no-recurse-submodules",
+             "--filter=blob:none", "--stdin", store.remote],
+            cwd=store.repo, env=git_env(),
+            input=("\n".join(chunk) + "\n").encode(), capture_output=True,
+            check=True, timeout=120)
+    if absent and missing():
+        raise ValueError("requested immutable blobs remain unavailable after fetch")
+    return len(absent)
 
 
 class Store:
@@ -215,6 +260,36 @@ class Store:
     def read_blob(self, sha):
         # Caller gets this identity from a trusted Git tree, not the request payload.
         return self.git("cat-file", "blob", sha).stdout
+
+    def prefetch_blobs(self, identities, *, purpose):
+        """Transport optimization only. Actual consumers still verify bytes."""
+        identities = sorted(set(identities))
+        if not identities:
+            return 0
+        started = time.monotonic()
+        try:
+            fetched = prefetch_blobs(self, identities)
+        except (ValueError, OSError, subprocess.SubprocessError) as error:
+            raise LedgerError("immutable response blob prefetch failed; retry original request") from error
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            try:
+                print("Factory response hydration v1: " + json.dumps(
+                    {"purpose": purpose, "blobs": len(identities), "missingFetched": fetched,
+                     "seconds": round(time.monotonic() - started, 3)}, sort_keys=True),
+                    file=sys.stderr, flush=True)
+            except OSError:
+                pass
+        return fetched
+
+    def prefetch_paths(self, paths, *, purpose):
+        """Resolve only paths in the current immutable tree, including misses."""
+        identities = []
+        for entry in self.path_entries(paths).values():
+            if entry is not None:
+                mode, kind, oid = entry.split()
+                if kind == "blob":
+                    identities.append(oid)
+        return self.prefetch_blobs(identities, purpose=purpose)
 
     def existing_paths(self, paths):
         self._ensure()
