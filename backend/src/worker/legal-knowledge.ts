@@ -10,7 +10,10 @@ export interface LegalKnowledgeStore {
   read(digest: string): Promise<ArrayBuffer | null>;
 }
 
-export function cloudflareLegalKnowledgeStore(db: D1Database, bucket: R2Bucket): LegalKnowledgeStore {
+export function cloudflareLegalKnowledgeStore(
+  db: D1Database,
+  bucket: R2Bucket,
+): LegalKnowledgeStore {
   return {
     async published(version, asOf): Promise<boolean> {
       const row = await db
