@@ -146,8 +146,9 @@ BROWSER_INPUT_EXACT = {
     ".github/scripts/install-chromium.sh", ".github/scripts/ci-validation-reuse.py",
 }
 BROWSER_INPUT_PREFIXES = ("frontend/", "tests/e2e/", "backend/test/e2e-front/")
-# Only this existing, reviewed executable is allowed to retain its executable mode.
-# Additions, deletions, mode changes and unknown executable files remain full CI.
+# Only this reviewed executable retains ordinary scope classification.
+# Other regular executable modes retain full general CI, but do not by
+# themselves imply a browser input. Nonregular or unverifiable deltas fail closed.
 STABLE_EXECUTABLE_EXACT = {".github/scripts/run-parallel.sh"}
 
 
@@ -168,7 +169,7 @@ def browser_required(mode, event):
     # The verified delta is authoritative for PRs, combined queue trees and
     # main pushes alike. Explicit full runs and unverifiable diffs fail closed.
     return not (event in ("pull_request", "workflow_dispatch", "push")
-                and ROUTING.get("reason") in ("FULL_PATHS", "MIXED_VALIDATION_SCOPES")
+                and ROUTING.get("reason") in ("FULL_PATHS", "MIXED_VALIDATION_SCOPES", "REGULAR_FILE_MODE_CHANGE")
                 and ROUTING.get("browserRelevant") is False)
 
 
@@ -261,35 +262,44 @@ def diff_mode(base, changed=None):
         return "full"
     paths = []
     existing = []
+    regular_mode_paths = []
     for i in range(0, len(records) - 1, 2):
         fields = records[i].split()
-        # Existing allowlisted executables with unchanged mode can be classified.
-        # All other unusual modes and actual mode transitions require full CI.
+        # Inspect the complete regular-file delta even when an executable mode
+        # forces full general CI. A symlink, submodule or malformed record
+        # remains an unverifiable browser delta.
         path = records[i + 1].decode("utf-8")
-        stable_executable = (len(fields) == 5 and path in STABLE_EXECUTABLE_EXACT
-                             and fields[0] == b":100755" and fields[1] == b"100755" and fields[4] == b"M")
-        if len(fields) != 5 or (not stable_executable and fields[0] not in (b":100644", b":000000")):
-            route_reason("UNSUPPORTED_OLD_MODE", path=records[i + 1].decode("utf-8", errors="replace")[:240])
+        if len(fields) != 5 or fields[0] not in (b":100644", b":100755", b":000000"):
+            route_reason("UNSUPPORTED_OLD_MODE", path=path[:240])
             return "full"
-        if not stable_executable and fields[1] not in (b"100644", b"000000"):
-            route_reason("UNSUPPORTED_NEW_MODE", path=records[i + 1].decode("utf-8", errors="replace")[:240])
+        if fields[1] not in (b"100644", b"100755", b"000000"):
+            route_reason("UNSUPPORTED_NEW_MODE", path=path[:240])
             return "full"
-        if fields[4] not in (b"A", b"D", b"M"):
+        status = fields[4]
+        if (status not in (b"A", b"D", b"M")
+                or (fields[0] == b":000000") != (status == b"A")
+                or (fields[1] == b"000000") != (status == b"D")):
             route_reason("UNSUPPORTED_DIFF_STATUS")
             return "full"
+        stable_executable = (path in STABLE_EXECUTABLE_EXACT
+                             and fields[0] == b":100755" and fields[1] == b"100755" and status == b"M")
+        if not stable_executable and (fields[0] == b":100755" or fields[1] == b"100755"):
+            regular_mode_paths.append(path)
         if path == FACTORY_REQUEST_WORKFLOW and fields[4] != b"M":
             route_reason("FACTORY_WORKFLOW_STRUCTURE_CHANGED", path=path)
             return "full"
         paths.append(path)
         if fields[4] != b"D":
             existing.append(path)
-    mode = classify_ci(paths)
+    mode = "full" if regular_mode_paths else classify_ci(paths)
     full_paths = [p for p in paths if classify_ci([p]) == "full"]
-    reason = ("FULL_PATHS" if full_paths else "MIXED_VALIDATION_SCOPES" if paths and mode == "full"
+    reason = ("REGULAR_FILE_MODE_CHANGE" if regular_mode_paths else
+              "FULL_PATHS" if full_paths else "MIXED_VALIDATION_SCOPES" if paths and mode == "full"
               else "VERIFIED_" + mode.upper().replace("-", "_") if paths else "EMPTY_DIFF")
     route_reason(reason,
                  changedCount=len(paths), fullPathCount=len(full_paths),
                  browserRelevant=not paths or any(browser_relevant(p) for p in paths),
+                 regularModePaths=[p[:240] for p in regular_mode_paths[:20]],
                  fullPaths=[p[:240] for p in full_paths[:20]])
     if changed is not None and mode in ("legal", "queue-tooling"):
         # Python queue tools are covered by their own regression tests, not
