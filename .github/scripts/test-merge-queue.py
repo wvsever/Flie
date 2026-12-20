@@ -189,6 +189,62 @@ class PolicyReload(unittest.TestCase):
 
 
 class DispatchDeduplication(unittest.TestCase):
+    def test_unlisted_dispatch_receipt_suppresses_duplicate_until_expiry(self):
+        clock = Mock(return_value=100)
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "monotonic", clock), patch.object(q, "sleep"), \
+                patch.object(q, "ci_runs", return_value=[]), patch.object(q, "dispatch_ci") as dispatch:
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            dispatch.assert_called_once_with("branch")
+            clock.return_value += q.CI_DISPATCH_VISIBILITY_SECONDS
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            self.assertEqual(dispatch.call_count, 2)
+
+    def test_visibility_receipt_is_not_green_and_does_not_cover_changed_head(self):
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "monotonic", return_value=100), patch.object(q, "sleep"), \
+                patch.object(q, "ci_runs", return_value=[]) as runs, \
+                patch.object(q, "dispatch_ci") as dispatch:
+            self.assertFalse(q.dispatch_branch_ci("branch", "old"))
+            self.assertFalse(q.dispatch_branch_ci("branch", "new"))
+            self.assertEqual(dispatch.call_count, 2)
+            runs.return_value = [{"id": 7, "head_sha": "old", "head_branch": "branch",
+                                  "event": "workflow_dispatch", "status": "completed",
+                                  "conclusion": "failure", "created_at": "2026-12-14T11:59:00Z"}]
+            self.assertTrue(q.dispatch_branch_ci("branch", "old"))
+            self.assertEqual(q.ci_state(runs.return_value, "old", "branch"), "failed")
+            self.assertEqual(dispatch.call_count, 2)
+
+    def test_ambiguous_dispatch_response_preserves_negative_receipt(self):
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "monotonic", return_value=100), \
+                patch.object(q, "ci_runs", return_value=[]), \
+                patch.object(q, "dispatch_ci", side_effect=TimeoutError) as dispatch:
+            with self.assertRaises(TimeoutError):
+                q.dispatch_branch_ci("branch", "head")
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            dispatch.assert_called_once_with("branch")
+
+    def test_batch_dispatch_receipt_suppresses_ordinary_fallback(self):
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "_batch_source_dispatches",
+                             {("ci.yml", "branch", "head"): NOW}, create=True), \
+                patch.object(q, "now", return_value=NOW), \
+                patch.object(q, "ci_runs", return_value=[]), patch.object(q, "dispatch_ci") as dispatch:
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            dispatch.assert_not_called()
+
+    def test_visibility_capacity_never_evicts_live_receipt(self):
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "CI_DISPATCH_RECEIPT_LIMIT", 1), \
+                patch.object(q, "monotonic", return_value=100), patch.object(q, "sleep"), \
+                patch.object(q, "ci_runs", return_value=[]), patch.object(q, "dispatch_ci") as dispatch:
+            self.assertFalse(q.dispatch_branch_ci("branch", "first"))
+            self.assertFalse(q.dispatch_branch_ci("branch", "second"))
+            self.assertFalse(q.dispatch_branch_ci("branch", "first"))
+            dispatch.assert_called_once_with("branch")
+
     def test_active_exact_head_prevents_dispatch(self):
         for event in ("pull_request", "workflow_dispatch"):
             for status in ("queued", "pending", "requested", "waiting", "in_progress"):
