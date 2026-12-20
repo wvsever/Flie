@@ -323,8 +323,19 @@ class ScopeTests(unittest.TestCase):
                 ("frontend/src/app/app.ts", True),
                 ("package-lock.json", True),
                 (".github/workflows/ci.yml", True),
-                ("scripts/unknown.mjs", True),
-                ("docs/demo-guide.md", True)):
+                ("scripts/unknown.mjs", False),
+                ("docs/demo-guide.md", False),
+                ("backend/src/index.ts", False),
+                (".github/scripts/recover-publication-prs.py", False),
+                (".github/scripts/ci-scope.py", False),
+                ("frontend/src/app/app.html", True),
+                ("frontend/src/app/app.scss", True),
+                ("frontend/angular.json", True),
+                ("frontend/public/icon.svg", True),
+                ("public/index.html", True),
+                ("tests/e2e/overview.spec.ts", True),
+                ("playwright.config.ts", True),
+                ("backend/test/e2e-front/index.ts", True)):
             with self.subTest(path=path):
                 scope.ROUTING.clear()
                 raw = b":100644 100644 abc def M\0" + path.encode() + b"\0"
@@ -333,12 +344,30 @@ class ScopeTests(unittest.TestCase):
                 self.assertEqual(mode, "full")
                 self.assertEqual(scope.browser_required(mode, "pull_request"), expected)
                 self.assertEqual(scope.browser_required(mode, "workflow_dispatch"), expected)
-                self.assertTrue(scope.browser_required(mode, "push"))
+                self.assertEqual(scope.browser_required(mode, "push"), expected)
         scope.ROUTING.clear()
         scope.route_reason("EXPLICIT_FULL", browserRelevant=False)
         self.assertTrue(scope.browser_required("full", "workflow_dispatch"))
         scope.route_reason("MALFORMED_DIFF")
         self.assertTrue(scope.browser_required("full", "pull_request"))
+        scope.ROUTING.clear()
+
+    def test_browser_selection_on_combined_queue_and_main_trees(self):
+        scope.ROUTING.clear()
+        base, head = "a" * 40, "b" * 40
+        raw = (b":100644 100644 abc def M\0scripts/legalfactory/remote.py\0"
+               b":100644 100644 abc def M\0.github/scripts/recover-publication-prs.py\0"
+               b":100644 100644 abc def M\0backend/src/index.ts\0")
+        env = {"GITHUB_REF": "refs/heads/merge-queue/group/test", "GITHUB_SHA": head}
+        for delta, expected in ((raw, False), (raw + b":100644 100644 abc def M\0frontend/src/app/app.html\0", True)):
+            with patch.object(scope, "git", side_effect=[head.encode(), base.encode(), base.encode(), delta]):
+                mode = scope.dispatch_mode(env)
+            self.assertEqual(mode, "full")
+            self.assertEqual(scope.browser_required(mode, "workflow_dispatch"), expected)
+            with patch.object(scope, "git", side_effect=[head.encode(), b"", delta]):
+                mode = scope.push_mode({"before": base, "after": head})
+            self.assertEqual(scope.browser_required(mode, "push"), expected)
+        self.assertFalse(scope.browser_relevant("legal-sources/legislation.html"))
         scope.ROUTING.clear()
 
     def test_stable_executable_is_browser_independent_but_mode_changes_are_not(self):
@@ -348,7 +377,7 @@ class ScopeTests(unittest.TestCase):
             self.assertEqual(scope.ROUTING["reason"], "FULL_PATHS")
             self.assertFalse(scope.browser_required("full", "pull_request"))
             self.assertFalse(scope.browser_required("full", "workflow_dispatch"))
-            self.assertTrue(scope.browser_required("full", "push"))
+            self.assertFalse(scope.browser_required("full", "push"))
         for raw in (b":100644 100755 abc def M\0" + path,
                     b":100755 100644 abc def M\0" + path,
                     b":000000 100755 000 def A\0" + path,

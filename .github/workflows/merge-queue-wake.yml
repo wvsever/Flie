@@ -9,14 +9,15 @@ name: Flie merge queue wake-up
 # takes this file from the PR's merge ref, which holds main's copy unless the PR changes it. The job checks out
 # nothing, reads no pull-request content and holds no secret: it only dispatches the trusted merge-queue.yml on
 # main, which re-reads the whole durable queue itself. Fork PRs are skipped (their token is read-only).
-# Labels written by the queue (workflow token) start no workflow.
+# Labels written by the queue (workflow token) start no workflow. A successful trusted-main reviewed-import
+# publication also wakes a live queued import without depending on a bot label event or held PR CI.
 on:
   pull_request:
     types: [labeled, unlabeled, ready_for_review, converted_to_draft, reopened, synchronize]
   pull_request_review:
     types: [submitted, dismissed]
   workflow_run:
-    workflows: [CI]
+    workflows: [CI, Reviewed legal source import publication]
     types: [completed]
 
 permissions: {}
@@ -24,7 +25,11 @@ permissions: {}
 jobs:
   wake:
     if: >-
-      (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository) ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository &&
+        (github.event.workflow_run.name == 'CI' ||
+          (github.event.workflow_run.name == 'Reviewed legal source import publication' &&
+            github.event.workflow_run.head_branch == 'main' &&
+            github.event.workflow_run.conclusion == 'success'))) ||
       (github.event_name == 'pull_request_review' && github.event.pull_request.base.ref == 'main' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       contains(github.event.pull_request.labels.*.name, 'queue:ready') &&
@@ -53,13 +58,35 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
+          COMPLETED_WORKFLOW: ${{ github.event.workflow_run.name }}
+          CI_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           CI_BRANCH: ${{ github.event.workflow_run.head_branch }}
           CI_HEAD: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
           # Never trust a stale cached event: read queue membership from GitHub.
           # An unrelated CI completion must not start a worker when there is no work.
-          if [[ "$EVENT" == workflow_run ]]; then
+          if [[ "$EVENT" == workflow_run && "${COMPLETED_WORKFLOW:-}" == 'Reviewed legal source import publication' ]]; then
+            # A workflow-token PR/label may not generate a usable label event.
+            # Only wake for a live queued reviewed-import PR; this is not admission.
+            if [[ "$CI_BRANCH" != main || "${CI_CONCLUSION:-}" != success ]]; then
+              echo "Not a successful main reviewed-import publication."
+              exit 0
+            fi
+            if members=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main&per_page=100" --jq '.[] | select(.draft == false and .head.repo.full_name == .base.repo.full_name and .user.login == "github-actions[bot]" and .user.id == 41898282 and any(.labels[]; .name == "queue:ready")) | [.head.ref, .head.sha] | @tsv'); then
+              matched=false
+              while IFS=$'\t' read -r branch sha; do
+                if [[ "$branch" =~ ^legal/reviewed-import/[0-9a-f]{40}-[0-9a-f]{24}$ && "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+                  matched=true
+                  break
+                fi
+              done <<<"$members"
+              if [[ "$matched" == false ]]; then
+                echo "No live queued automated reviewed-import PR."
+                exit 0
+              fi
+            fi
+          elif [[ "$EVENT" == workflow_run ]]; then
             if members=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main&per_page=100" --jq '.[] | select((.draft == false and any(.labels[]; .name == "queue:ready")) or (.head.ref | startswith("merge-queue/group/"))) | [.head.ref, .head.sha] | @tsv'); then
               if [[ -z "$members" ]]; then
                 echo "No queued PR or integration group."

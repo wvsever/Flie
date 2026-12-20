@@ -66,7 +66,7 @@ def pull_inventory(repository, token):
 
 
 def inventory_ids(value):
-    if (not isinstance(value, list) or not 1 <= len(value) <= 10
+    if (not isinstance(value, list) or not 1 <= len(value) <= remote.MAX_PUBLICATION_SUBMISSIONS
             or any(not isinstance(s, str) or not remote.REQUEST_ID.fullmatch(s) for s in value)
             or len(set(value)) != len(value)):
         return None
@@ -512,6 +512,66 @@ def input_digest_diagnostic(result, main_read, digest_fn):
             "changed": sorted(changed), "missing": sorted(missing), "checked": len(seen)}
 
 
+def review_only_inventory(receipt, payloads, result_raw):
+    """Conservative shape check for ordinary review-only recovery triage.
+
+    The normal Factory executor must still validate authoritative staging,
+    independence, fresh evidence, dependencies and the exact publication tree.
+    """
+    result = receipt["result"]
+    corrections = result.get("corrections", [])
+    assessments = result.get("assessments", [])
+    if not isinstance(corrections, list) or not isinstance(assessments, list):
+        return "INVALID_ARTIFACT_INVENTORY"
+    if corrections:
+        return "CORRECTION_BEARING"
+    if (not all(isinstance(a, str) and re.fullmatch(r"qa-[0-9a-f]{64}", a) for a in assessments)
+            or len(assessments) != len(set(assessments))):
+        return "INVALID_ARTIFACT_INVENTORY"
+    prefix = f"submissions/{receipt['requestId']}/"
+    expected = {prefix + "result.json"}
+    expected.update(prefix + f"assessments/{a}.json" for a in assessments)
+    if payloads != expected:
+        return "INVALID_ARTIFACT_INVENTORY"
+    staged = json_object(result_raw)
+    actor = staged.get("actor") if staged else None
+    if (not isinstance(actor, dict) or actor.get("role") != "REVIEWER"
+            or actor.get("sessionId") != receipt.get("sessionId")
+            or staged.get("packageId") != result.get("packageId")
+            or staged.get("phase") not in remote.REVIEW_PHASES
+            or staged.get("phase") != result.get("phase")
+            or not isinstance(staged.get("items"), list) or not staged["items"]):
+        return "REVIEW_BINDING_UNVERIFIED"
+    return "REVIEW_ONLY"
+
+
+def staged_recovery_triage(row):
+    """Prioritize inspection; never authorize a prepare or imply legal validity."""
+    blockers = []
+    if row.get("operation") != "submit.result":
+        blockers.append("SPECIALIZED_SUBMISSION_REQUIRES_PROTOCOL")
+    if row.get("state") != "NO_PREPARE_REQUEST_OBSERVED":
+        blockers.append(row.get("state", "SUBMISSION_STATE_UNKNOWN"))
+    if row.get("preparationInventoryComplete") is not True:
+        blockers.append("PREPARATION_HISTORY_INCOMPLETE")
+    if row.get("stagedBytesVerified") is not True or row.get("originalRequestVerified") is not True:
+        blockers.append("ACCEPTED_SUBMISSION_BINDING_UNVERIFIED")
+    artifact = row.get("reviewOnlyInventory")
+    if artifact != "REVIEW_ONLY":
+        blockers.append(artifact or "REVIEW_ARTIFACT_INVENTORY_UNVERIFIED")
+    if (row.get("claimState") != "QUEUED" or row.get("claimRole") != "REVIEWER"
+            or row.get("claimLiveNow") is not False or row.get("laterClaimFences") != []):
+        blockers.append("CLAIM_RECONCILIATION_REQUIRED")
+    paths = row.get("mainPaths")
+    if not paths or any(v != "ABSENT" for v in paths.values()):
+        blockers.append("MAIN_PATH_RECONCILIATION_REQUIRED")
+    digest = row.get("inputDigestCheck", {}).get("state")
+    if digest != "MATCH":
+        blockers.append("INPUT_DIGEST_CHANGED" if digest == "CHANGED" else "INPUT_DIGEST_UNVERIFIED")
+    return {"state": "REQUIRES_RECONCILIATION" if blockers else "CANDIDATE_FOR_PREPARE_CHECKS",
+            "blockers": sorted(set(blockers))}
+
+
 def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations, history_complete, now):
     """Report observations only; never authorize a new preparation or claim transition."""
     receipt = json_object(store.read(remote.response_path(rid)))
@@ -620,8 +680,26 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
         main_paths[path] = "ABSENT" if current is None else "EXACT_BYTES" if current == staged else "NAME_OCCUPIED"
     row["mainPaths"] = main_paths
     if operation == "submit.result":
+        row["reviewOnlyInventory"] = review_only_inventory(receipt, payloads, bound[prefix + "result.json"])
         row["inputDigestCheck"] = input_digest_diagnostic(
             json_object(bound[prefix + "result.json"]), main_read, remote.queue.review_module().proposition_digest)
+    # Advisory aggregation only: preserve the entire accepted review package.
+    if operation == "submit.result" and row.get("claimRole") == "REVIEWER" and not row.get("laterClaimFences"):
+        reviewed = json_object(bound[prefix + "result.json"])
+        if (reviewed and reviewed.get("phase") in remote.REVIEW_PHASES
+                and row.get("reviewOnlyInventory") == "REVIEW_ONLY"
+                and not result.get("corrections") and reviewed.get("blocked") == []
+                and row["inputDigestCheck"]["state"] == "MATCH"):
+            members = sorted(item["propositionId"] for item in reviewed["items"])
+            if sorted(reviewed.get("assigned", [])) == members:
+                try:
+                    accepted_at = claims._parse(execution["completedAt"])
+                    if accepted_at <= now:
+                        row["reviewPropositionIds"] = members
+                        row["acceptedAt"] = remote.stamp(accepted_at)
+                        row["reviewFileCount"] = len(targets)
+                except (KeyError, ValueError, TypeError, AttributeError):
+                    pass
     if any(p["status"] == "OK" for p in preparations):
         row["state"] = "PREPARE_OK_WITHOUT_MARKER"
     elif any(p["status"] == "UNANSWERED" for p in preparations):
@@ -702,6 +780,8 @@ def staged_report(store, repo, remote_name, main_commit, ids):
                     complete = False
                 for submission in set(submissions) & set(ids):
                     history[submission].append({"requestId": rid, "status": status,
+                                                "sessionId": request.get("sessionId"),
+                                                "submissionCount": len(submissions),
                                                 "errors": [e.get("code") for e in (receipt or {}).get("errors", [])
                                                            if isinstance(e, dict)]})
     main_paths = set(git("ls-tree", "-r", "--name-only", "-z", main_commit, "--",
@@ -726,15 +806,144 @@ def staged_report(store, repo, remote_name, main_commit, ids):
     now = datetime.datetime.now(datetime.timezone.utc)
     rows = [staged_diagnostic(store, rid, ledger["claims"], request_read, main_read,
                               sorted(history[rid], key=lambda p: p["requestId"]), complete, now) for rid in ids]
+    for row in rows:
+        row["recoveryTriage"] = staged_recovery_triage(row)
+    candidate_ids = sorted(row["submissionRequestId"] for row in rows
+                           if row["recoveryTriage"]["state"] == "CANDIDATE_FOR_PREPARE_CHECKS")
     return {"mainCommit": main_commit, "claimCommit": claim_commit, "requestTipCount": len(heads),
             "preparationInventoryCompleteForRetainedTips": complete, "classified": len(rows),
             "states": dict(sorted(collections.Counter(row["state"] for row in rows).items())),
             "inputDigestStates": dict(sorted(collections.Counter(
                 row.get("inputDigestCheck", {}).get("state", "NOT_CHECKED") for row in rows).items())),
+            "recoveryTriage": {"candidateSubmissionRequestIds": candidate_ids,
+                               "candidateCount": len(candidate_ids),
+                               "states": dict(sorted(collections.Counter(
+                                   row["recoveryTriage"]["state"] for row in rows).items())),
+                               "blockers": dict(sorted(collections.Counter(
+                                   blocker for row in rows for blocker in row["recoveryTriage"]["blockers"]).items()))},
             "rows": rows, "recovered": 0,
             "limitations": ["Retained request tips only; deleted branches and pruned records are not reconstructed.",
                             "Claim state is current, not a reconstruction of historical lease validity.",
+                            "Candidate IDs are inspection priorities, not authorization or proof of eligibility.",
                             "No semantic freshness, independence or publication eligibility is asserted."]}
+
+
+BULK_SESSION = "flie-bulk-publication"
+BULK_MAX_FILES = 280
+BULK_SPLIT_ERRORS = {"PUBLICATION_CHECKS_FAILED", "DIGEST_CHANGED",
+                     "DUPLICATE_SUBMISSION", "RESULT_SUBMISSION_NOT_BOUND"}
+
+
+BULK_DEFAULT_TARGET = 100
+BULK_DEFAULT_MAXIMUM = 100
+BULK_DEFAULT_MAX_AGE_SECONDS = 3600
+
+
+def bulk_publication_settings(env=None):
+    """Use one validated policy for admission and read-only health reporting.
+
+    Empty repository variables use defaults. An invalid explicit setting
+    fails closed rather than silently admitting a differently sized batch.
+    Explicit publication requests retain their protocol limits.
+    """
+    env = os.environ if env is None else env
+
+    def integer(name, default, low, high):
+        raw = env.get(name, "")
+        if raw == "":
+            return default
+        if not isinstance(raw, str) or not re.fullmatch(r"[0-9]{1,6}", raw):
+            raise ValueError(f"{name} must be an integer in {low}..{high}")
+        value = int(raw)
+        if not low <= value <= high:
+            raise ValueError(f"{name} must be in {low}..{high}")
+        return value
+
+    maximum = integer("FLIE_FACTORY_BULK_MAX_PROPOSITIONS", BULK_DEFAULT_MAXIMUM,
+                      25, remote.MAX_EXPANDED_PUBLICATION_RECORDS)
+    target = integer("FLIE_FACTORY_BULK_TARGET_PROPOSITIONS", BULK_DEFAULT_TARGET,
+                     1, maximum)
+    if target > maximum:
+        raise ValueError("bulk target cannot exceed maximum propositions")
+    max_age = integer("FLIE_FACTORY_BULK_MAX_AGE_SECONDS", BULK_DEFAULT_MAX_AGE_SECONDS,
+                      60, 86400)
+    return {"target": target, "maximum": maximum, "max_age_seconds": max_age}
+
+
+def review_publication_plan(staged, now, target=BULK_DEFAULT_TARGET,
+                            maximum=BULK_DEFAULT_MAXIMUM, max_age_seconds=BULK_DEFAULT_MAX_AGE_SECONDS):
+    """Plan authenticated ordinary reviews, never transfer claims.
+
+    Only deterministic automatic refusals can be retried in strictly smaller
+    groups. Unanswered, successful, manual or ambiguous attempts are excluded.
+    """
+    plan = {"advisoryOnly": True, "targetPropositions": target,
+            "maximumPropositions": maximum, "maxAgeSeconds": max_age_seconds,
+            "submissionRequestIds": [], "propositionCount": 0, "fileCount": 0,
+            "oldestAgeSeconds": None, "trigger": "WAIT",
+            "overlappingSubmissions": [], "deferredSubmissions": [],
+            "quarantinedSubmissions": []}
+    if not staged.get("sampleComplete") or not staged.get("preparationInventoryCompleteForRetainedTips"):
+        plan["trigger"] = "INVENTORY_INCOMPLETE"
+        return plan
+    candidates, retries = [], {}
+    for row in staged["rows"]:
+        rid = row["submissionRequestId"]
+        if not row.get("reviewPropositionIds") or not row.get("acceptedAt"):
+            continue
+        files = row.get("reviewFileCount")
+        if type(files) is not int or not 1 <= files <= BULK_MAX_FILES:
+            plan["deferredSubmissions"].append(rid)
+            continue
+        candidate = (claims._parse(row["acceptedAt"]), rid, set(row["reviewPropositionIds"]), files)
+        if row.get("state") == "NO_PREPARE_REQUEST_OBSERVED":
+            candidates.append(candidate)
+        elif row.get("state") == "PREPARE_NON_OK_RECORDED":
+            attempts = row.get("preparations", [])
+            if (not attempts or any(p.get("sessionId") != BULK_SESSION
+                    or p.get("status") not in {"FAILED", "STALE", "CONFLICT"}
+                    or not p.get("errors") or not set(p["errors"]) <= BULK_SPLIT_ERRORS
+                    or type(p.get("submissionCount")) is not int
+                    or p["submissionCount"] < 2 for p in attempts)):
+                plan["quarantinedSubmissions"].append(rid)
+                continue
+            smallest = min(attempts, key=lambda p: (p["submissionCount"], p["requestId"]))
+            retries.setdefault((smallest["submissionCount"] // 2, smallest["requestId"]), []).append(candidate)
+    def select(group, limit):
+        picked, overlaps, deferred = [], [], []
+        members, files = set(), 0
+        for accepted_at, rid, ids, count in sorted(group, key=lambda c: (c[0], c[1])):
+            if members & ids:
+                overlaps.append(rid)
+                continue
+            if len(members | ids) > maximum or len(picked) >= limit or files + count > BULK_MAX_FILES:
+                deferred.append(rid)
+                continue
+            picked.append((accepted_at, rid))
+            members.update(ids)
+            files += count
+        return picked, members, files, overlaps, deferred
+    picked, members, files, overlaps, deferred = select(candidates, remote.MAX_PUBLICATION_SUBMISSIONS)
+    age = int((now - picked[0][0]).total_seconds()) if picked else None
+    trigger = "WAIT"
+    if len(members) >= target:
+        trigger = "TARGET_REACHED"
+    elif len(picked) >= remote.MAX_PUBLICATION_SUBMISSIONS:
+        trigger = "SUBMISSION_LIMIT"
+    elif picked and age >= max_age_seconds:
+        trigger = "AGE_LIMIT"
+    elif retries:
+        limit, parent = min(retries, key=lambda k: (min(c[0] for c in retries[k]), k))
+        picked, members, files, overlaps, deferred = select(retries[(limit, parent)], limit)
+        age = int((now - picked[0][0]).total_seconds()) if picked else None
+        if picked:
+            trigger = "SPLIT_RETRY"
+            plan["splitParentRequestId"] = parent
+    plan.update(submissionRequestIds=[rid for _, rid in picked],
+                propositionCount=len(members), fileCount=files,
+                oldestAgeSeconds=age, trigger=trigger, overlappingSubmissions=overlaps)
+    plan["deferredSubmissions"].extend(deferred)
+    return plan
 
 
 def exact_tree_entries(store, commit, paths):
@@ -891,6 +1100,9 @@ def main():
     report["stagedReconciliation"]["sampleComplete"] = (
         report["stagedWithoutMarkerCount"] == report["stagedReconciliation"]["classified"])
     print(f"Staged submissions reconciled in {time.monotonic() - phase:.1f}s", file=sys.stderr, flush=True)
+    report["reviewPublicationPlan"] = review_publication_plan(
+        report["stagedReconciliation"], datetime.datetime.now(datetime.timezone.utc),
+        **bulk_publication_settings())
     print(json.dumps(report, indent=2, sort_keys=True))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         # Keep the summary compact; the runner log contains the detailed rows.
