@@ -1,0 +1,38 @@
+{
+ "errors": [
+  {
+   "code": "PUBLICATION_EVIDENCE_BINDING_INVALID",
+   "message": "publish.sync: 1 evidence binding blocker(s); nothing was pushed"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-20T07:31:34Z",
+  "executorCommit": "f6e452d8e3a8b9d1c8ddef4d31c16247988991a7",
+  "requestCommit": "4b7467f9e24d0dd96682989c6ef2c409f5970b0b",
+  "runAttempt": "1",
+  "runId": "50596754376",
+  "startedAt": "2026-12-20T07:31:24Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "publish.sync",
+ "requestId": "fr-88af8864-ecef-4131-8c3a-af3927efe57a",
+ "requestSha256": "f2ecf65c225978da9f61329e230307833b3a93117d00b378d9b88eebde5cc5c3",
+ "result": {
+  "blockers": [
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3",
+    "passageId": "p-dfa71cb2bb57eca8bfa25b06",
+    "propositionId": "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+    "resultPath": "docs/legal-knowledge/review/results/lp-769c551838d984e1a6ce262e-INITIAL_REVIEW-chatgpt-near-ready-20261214-1746.json",
+    "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10"
+   }
+  ],
+  "stage": "publish.sync"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "flie-merge-queue",
+ "status": "STALE"
+}
