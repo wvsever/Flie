@@ -1267,7 +1267,8 @@ def op_bundle_review(ex, request, given):
         result["preparation"] = dict(
             review_preparation.diagnostics(records, navigation, context_files, missing, omitted, checks),
             baseCommit=ex.member_base_commit(), packageId=p.get("packageId"),
-            context=context, prefetchedPassageIds=available, prefetchedBytes=sum(map(len, passage_files.values())),
+            context=context, candidatePassageCount=len(selected) + len(omitted),
+            prefetchedPassageIds=available, prefetchedBytes=sum(map(len, passage_files.values())),
             contextBytes=sum(map(len, context_files.values())), sameArticleCandidateIds=article_leads,
             temporalCuePassageIds=review_preparation.temporal_passage_leads(passage_files))
     return result, files

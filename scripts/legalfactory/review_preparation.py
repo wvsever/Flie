@@ -119,7 +119,7 @@ def diagnostics(records, navigation, context_files, missing, omitted, checks):
         states.append("CHECKS_UNVERIFIED")
     return {"states": states or ["READY_FOR_REVIEW"], "knownReviewExposure": contaminated,
             "missingPassageIds": sorted(missing), "omittedPassageIds": omitted,
-            "candidatePassageCount": len({p for m in navigation.get("members", [])
-                                          for _, p in m.get("passages", [])}),
+            "indexedBundlePassageCount": len({p for m in navigation.get("members", [])
+                                              for _, p in m.get("passages", [])}),
             "legalApproval": False, "temporalApplicabilityVerified": False,
             "blindnessVerified": False}

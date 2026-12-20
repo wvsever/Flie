@@ -690,8 +690,27 @@ class PublicationCheckpointTest(unittest.TestCase):
                   "rows": rows}
         plan = health.review_publication_plan(staged, now)
         self.assertEqual(plan["trigger"], "TARGET_REACHED")
-        self.assertEqual(plan["propositionCount"], 120)
-        self.assertEqual(plan["submissionRequestIds"], ids[:12])
+        self.assertEqual(plan["propositionCount"], 100)
+        self.assertEqual(plan["submissionRequestIds"], ids[:10])
+        self.assertEqual(plan["deferredSubmissions"], ids[10:12])
+        self.assertEqual(health.bulk_publication_settings({}),
+                         {"target": 100, "maximum": 100, "max_age_seconds": 3600})
+        settings = health.bulk_publication_settings({
+            "FLIE_FACTORY_BULK_TARGET_PROPOSITIONS": "120",
+            "FLIE_FACTORY_BULK_MAX_PROPOSITIONS": "150",
+            "FLIE_FACTORY_BULK_MAX_AGE_SECONDS": "900"})
+        larger = health.review_publication_plan(staged, now, **settings)
+        self.assertEqual(larger["propositionCount"], 120)
+        self.assertEqual(larger["submissionRequestIds"], ids[:12])
+        for env in (
+                {"FLIE_FACTORY_BULK_MAX_PROPOSITIONS": "201"},
+                {"FLIE_FACTORY_BULK_MAX_PROPOSITIONS": "99"},
+                {"FLIE_FACTORY_BULK_TARGET_PROPOSITIONS": "101"},
+                {"FLIE_FACTORY_BULK_TARGET_PROPOSITIONS": "-1"},
+                {"FLIE_FACTORY_BULK_MAX_AGE_SECONDS": "0"},
+                {"FLIE_FACTORY_BULK_MAX_AGE_SECONDS": "not-a-number"}):
+            with self.assertRaises(ValueError):
+                health.bulk_publication_settings(env)
         self.assertTrue(plan["advisoryOnly"])
         rows[1]["reviewPropositionIds"] = rows[0]["reviewPropositionIds"]
         rows[2]["state"] = "PREPARE_REQUEST_UNANSWERED"
@@ -702,7 +721,9 @@ class PublicationCheckpointTest(unittest.TestCase):
         staged["rows"] = rows[:1]
         self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "WAIT")
         self.assertEqual(health.review_publication_plan(
-            staged, now + datetime.timedelta(seconds=900))["trigger"], "AGE_LIMIT")
+            staged, now + datetime.timedelta(seconds=900))["trigger"], "WAIT")
+        self.assertEqual(health.review_publication_plan(
+            staged, now + datetime.timedelta(seconds=3600))["trigger"], "AGE_LIMIT")
         staged["sampleComplete"] = False
         plan = health.review_publication_plan(staged, now)
         self.assertEqual(plan["trigger"], "INVENTORY_INCOMPLETE")
@@ -4204,6 +4225,20 @@ class ReadOperationsTest(Fixture):
                           "role": "REVIEWER", "queueRequestId": qid,
                           "preparedRequestId": prepared["requestId"]})
         self.assertEqual(claim["result"]["preparedReview"]["requestId"], prepared["requestId"])
+
+    def test_completion_binds_accepted_submission_and_recovers_lost_response(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [3])
+        submission = self.ok(ex, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(3, self.digest(3))])})
+        body = self.request("claims.complete", {"packageId": package["packageId"], "fence": fence,
+                                                  "submissionRequestId": submission["requestId"]})
+        completed, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(completed["status"], "OK")
+        self.assertEqual(completed["result"]["submissionRequestId"], submission["requestId"])
+        replay = self.send(self.runner(), body)
+        self.assertTrue(replay["result"]["replayed"])
+        self.assertEqual(replay["result"]["state"], "COMPLETE")
 
     def test_completion_rejects_unaccepted_submission(self):
         ex = self.runner()
