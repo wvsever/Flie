@@ -635,6 +635,7 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
                     if accepted_at <= now:
                         row["reviewPropositionIds"] = members
                         row["acceptedAt"] = remote.stamp(accepted_at)
+                        row["reviewFileCount"] = len(targets)
                 except (KeyError, ValueError, TypeError, AttributeError):
                     pass
     if any(p["status"] == "OK" for p in preparations):
@@ -717,6 +718,8 @@ def staged_report(store, repo, remote_name, main_commit, ids):
                     complete = False
                 for submission in set(submissions) & set(ids):
                     history[submission].append({"requestId": rid, "status": status,
+                                                "sessionId": request.get("sessionId"),
+                                                "submissionCount": len(submissions),
                                                 "errors": [e.get("code") for e in (receipt or {}).get("errors", [])
                                                            if isinstance(e, dict)]})
     main_paths = set(git("ls-tree", "-r", "--name-only", "-z", main_commit, "--",
@@ -752,51 +755,84 @@ def staged_report(store, repo, remote_name, main_commit, ids):
                             "No semantic freshness, independence or publication eligibility is asserted."]}
 
 
-def review_publication_plan(staged, now, target=100, maximum=200, max_age_seconds=900):
-    """Advisory FIFO grouping of authenticated, disjoint, complete review packages.
+BULK_SESSION = "flie-bulk-publication"
+BULK_MAX_FILES = 280
+BULK_SPLIT_ERRORS = {"PUBLICATION_CHECKS_FAILED", "DIGEST_CHANGED",
+                     "DUPLICATE_SUBMISSION", "RESULT_SUBMISSION_NOT_BOUND"}
 
-    A plan is not a reservation or publication authorization. The publication
-    writer must recheck current markers, exact digests, evidence and pending
-    preparations before use. Do not select from a partial inventory.
+
+def review_publication_plan(staged, now, target=100, maximum=200, max_age_seconds=900):
+    """Plan authenticated ordinary reviews, never transfer claims.
+
+    Only deterministic automatic refusals can be retried in strictly smaller
+    groups. Unanswered, successful, manual or ambiguous attempts are excluded.
     """
     plan = {"advisoryOnly": True, "targetPropositions": target,
             "maximumPropositions": maximum, "maxAgeSeconds": max_age_seconds,
-            "submissionRequestIds": [], "propositionCount": 0,
+            "submissionRequestIds": [], "propositionCount": 0, "fileCount": 0,
             "oldestAgeSeconds": None, "trigger": "WAIT",
-            "overlappingSubmissions": [], "deferredSubmissions": []}
+            "overlappingSubmissions": [], "deferredSubmissions": [],
+            "quarantinedSubmissions": []}
     if not staged.get("sampleComplete") or not staged.get("preparationInventoryCompleteForRetainedTips"):
         plan["trigger"] = "INVENTORY_INCOMPLETE"
         return plan
-    candidates = []
+    candidates, retries = [], {}
     for row in staged["rows"]:
-        if (row.get("state") != "NO_PREPARE_REQUEST_OBSERVED"
-                or not row.get("reviewPropositionIds") or not row.get("acceptedAt")):
+        rid = row["submissionRequestId"]
+        if not row.get("reviewPropositionIds") or not row.get("acceptedAt"):
             continue
-        accepted_at = claims._parse(row["acceptedAt"])
-        candidates.append((accepted_at, row["submissionRequestId"], set(row["reviewPropositionIds"])))
-    members = set()
-    oldest = None
-    for accepted_at, rid, ids in sorted(candidates):
-        if members & ids:
-            plan["overlappingSubmissions"].append(rid)
-            continue
-        if (len(members | ids) > maximum
-                or len(plan["submissionRequestIds"]) >= remote.MAX_PUBLICATION_SUBMISSIONS):
+        files = row.get("reviewFileCount")
+        if type(files) is not int or not 1 <= files <= BULK_MAX_FILES:
             plan["deferredSubmissions"].append(rid)
             continue
-        plan["submissionRequestIds"].append(rid)
-        members.update(ids)
-        if oldest is None:
-            oldest = accepted_at
-    plan["propositionCount"] = len(members)
-    if oldest is not None:
-        plan["oldestAgeSeconds"] = int((now - oldest).total_seconds())
-        if len(members) >= target:
-            plan["trigger"] = "TARGET_REACHED"
-        elif len(plan["submissionRequestIds"]) >= remote.MAX_PUBLICATION_SUBMISSIONS:
-            plan["trigger"] = "SUBMISSION_LIMIT"
-        elif plan["oldestAgeSeconds"] >= max_age_seconds:
-            plan["trigger"] = "AGE_LIMIT"
+        candidate = (claims._parse(row["acceptedAt"]), rid, set(row["reviewPropositionIds"]), files)
+        if row.get("state") == "NO_PREPARE_REQUEST_OBSERVED":
+            candidates.append(candidate)
+        elif row.get("state") == "PREPARE_NON_OK_RECORDED":
+            attempts = row.get("preparations", [])
+            if (not attempts or any(p.get("sessionId") != BULK_SESSION
+                    or p.get("status") not in {"FAILED", "STALE", "CONFLICT"}
+                    or not p.get("errors") or not set(p["errors"]) <= BULK_SPLIT_ERRORS
+                    or type(p.get("submissionCount")) is not int
+                    or p["submissionCount"] < 2 for p in attempts)):
+                plan["quarantinedSubmissions"].append(rid)
+                continue
+            smallest = min(attempts, key=lambda p: (p["submissionCount"], p["requestId"]))
+            retries.setdefault((smallest["submissionCount"] // 2, smallest["requestId"]), []).append(candidate)
+    def select(group, limit):
+        picked, overlaps, deferred = [], [], []
+        members, files = set(), 0
+        for accepted_at, rid, ids, count in sorted(group, key=lambda c: (c[0], c[1])):
+            if members & ids:
+                overlaps.append(rid)
+                continue
+            if len(members | ids) > maximum or len(picked) >= limit or files + count > BULK_MAX_FILES:
+                deferred.append(rid)
+                continue
+            picked.append((accepted_at, rid))
+            members.update(ids)
+            files += count
+        return picked, members, files, overlaps, deferred
+    picked, members, files, overlaps, deferred = select(candidates, remote.MAX_PUBLICATION_SUBMISSIONS)
+    age = int((now - picked[0][0]).total_seconds()) if picked else None
+    trigger = "WAIT"
+    if len(members) >= target:
+        trigger = "TARGET_REACHED"
+    elif len(picked) >= remote.MAX_PUBLICATION_SUBMISSIONS:
+        trigger = "SUBMISSION_LIMIT"
+    elif picked and age >= max_age_seconds:
+        trigger = "AGE_LIMIT"
+    elif retries:
+        limit, parent = min(retries, key=lambda k: (min(c[0] for c in retries[k]), k))
+        picked, members, files, overlaps, deferred = select(retries[(limit, parent)], limit)
+        age = int((now - picked[0][0]).total_seconds()) if picked else None
+        if picked:
+            trigger = "SPLIT_RETRY"
+            plan["splitParentRequestId"] = parent
+    plan.update(submissionRequestIds=[rid for _, rid in picked],
+                propositionCount=len(members), fileCount=files,
+                oldestAgeSeconds=age, trigger=trigger, overlappingSubmissions=overlaps)
+    plan["deferredSubmissions"].extend(deferred)
     return plan
 
 
