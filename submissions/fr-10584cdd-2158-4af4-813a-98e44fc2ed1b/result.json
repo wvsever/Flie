@@ -1,0 +1,851 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ab6382d4a3ca8860a33b056d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-bulk-20261220-1723"
+  },
+  "baseCommit": "a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+  "startedAt": "2026-12-20T17:09:08Z",
+  "completedAt": "2026-12-20T17:37:18.023Z",
+  "assigned": [
+    "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+    "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+    "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+    "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+    "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+    "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+    "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+    "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+    "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+    "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+      "inputSha256": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The payer invitation, debtor certificate procurement, one-month fallback and payment cap are independently amendable acts with different actors or triggers.",
+          "proposedCorrection": "Separate the distinct rules, retaining cross-references and exact evidence.",
+          "evidenceIds": [
+            "e1",
+            "e10",
+            "e12",
+            "e7"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "Twenty days is FAQ guidance; Article 55(5) delegates the legal validity period to the King. The condition reads as an operative prerequisite despite the limitation.",
+          "proposedCorrection": "Verify the implementing decree, or represent the legal period as unknown and the FAQ separately.",
+          "evidenceIds": [
+            "e2",
+            "e11"
+          ],
+          "resolution": "OPEN",
+          "missingSource": "Binding royal decree implementing Article 55(5)"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Article 55(5) uses at least EUR 7,143; the FAQ uses strictly greater than EUR 7,143 excluding VAT. Article 55(1)-(3) establishes the amount owed excluding VAT and debt cap, not necessarily invoice total.",
+          "proposedCorrection": "Use the statutory inclusive boundary, keep invoice VAT basis unresolved until binding evidence, distinguish partial payments from full invoice and guidance.",
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-07125259ff11e2a43ec71a65",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-8e32324d6420a081a27645cc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        }
+      ],
+      "unreadSources": [
+        "Binding royal decree determining the certificate validity period under Recovery Code Article 55(5); not located in the inspected sources",
+        "Post-archive amendments and authentic publication/version chain through 2026-12-20",
+        "Remaining Article 53 scope and exceptions, and Article 55 cross-references"
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 55(5) supports invitation, inclusive threshold and fallback; (1)-(3) support payment base and cap. The FAQ validity and threshold cannot establish binding conditions. For a Belgian payer of covered works with a listed fiscal debtor and a qualifying invoice, the statutory invitation and withholding are relevant. At EUR 7,143 exactly the statutory boundary is inclusive; an unlisted debt or excluded work does not trigger this route. The VAT basis of the invoice threshold and validity term remain unresolved."
+    },
+    {
+      "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+      "inputSha256": "f5d91e9ecfb8f9530d58100f73ad59ef9937666b32f25f887222a716c4bb9828",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "This record and lk-e77c778a-4a46-495b-9a25-6b4567d86d1e describe the same RSZ controller, data categories, purpose and three-year alternative retention triggers. The latter adds the express amending and commencement articles.",
+          "proposedCorrection": "Reconcile overlapping records without dropping either source or independent review history.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The future-law label cannot be certified at the assessment date from an older consolidation alone. Article 204 allows earlier commencement, with a latest date of 1 January 2027.",
+          "proposedCorrection": "Verify the actual commencement and later amendments; retain UNKNOWN current force until supported.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "resolution": "OPEN",
+          "missingSource": "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        }
+      ],
+      "unreadSources": [
+        "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20"
+      ],
+      "dependencyDigests": {},
+      "notes": "The text of Article 30bis(7/1) and Article 203 agree on data categories and the three alternative retention events. Actual commencement remains unverified. RSZ is the controller; a construction employer keeping its own copy is not the actor of this three-year rule. The current temporal trigger is unverified."
+    },
+    {
+      "propositionId": "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+      "inputSha256": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "The report and preamble describe intended temporary fiscal suspension and the reason for retaining provisions, not an enacted suspension date. French abrogation and Dutch opschorting occur in the same explanatory passage.",
+          "proposedCorrection": "Retain as a dated historical explanation only; never use it to establish the legal suspension interval.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The one-year description is a proposal, and the operative instruments establishing actual suspension and lifting are not verified.",
+          "proposedCorrection": "Attach the adopted instruments before treating this as a historical legal timeline.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "resolution": "OPEN",
+          "missingSource": "Adopted suspension and lifting instruments"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-599b4848b7d9479eb122ba17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-519e4e20a2e6315a9192637c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-1c7f16d32d3806bef7ad35ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-bfdb6a02625dc0f8e2a21399",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-aae736c5d95667989f3d3104",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-d988675a2a09a95dca765643",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-72074cc781ccf3d378c7f784",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        }
+      ],
+      "unreadSources": [
+        "Adopted suspension and lifting instruments, rather than the 2007 proposal or report",
+        "Complete historical cross-reference and authentic amendment/commencement chain; context bundle contains excerpts or omitted material"
+      ],
+      "dependencyDigests": {},
+      "notes": "The bilingual report supports the stated governmental intention and preservation of implementing text; actual legal effect is not established. A current Belgian construction payer cannot suspend a current withholding solely because a 2007 explanatory report described a proposed measure."
+    },
+    {
+      "propositionId": "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+      "inputSha256": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The archived consolidated Article 3 is a different meat-sector rule restored from 22 December 2015. The title and obligation form do not expressly limit the old registration routing to its historical version.",
+          "proposedCorrection": "Identify the historical version and verified end date in operative scope, not only limitations; retain historical retrieval.",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ],
+          "resolution": "OPEN",
+          "missingSource": "Exact repeal/abolition provision for the historical Article 3"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Article 3(2) refers to Article 2(5); the full original eligibility conditions were not verified. Article 3(1) specifies filing through an enterprise counter and central platform.",
+          "proposedCorrection": "Verify Article 2(5) and link Article 3(1) as distinct procedure context.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "resolution": "OPEN",
+          "missingSource": "Original Article 2(5)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1970196a4b92568123f0d381",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-b4b412cdf72881d38420fedd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-ba125c8a346a8813a4c243da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-5e7b6fdc69fb80c7804dd495",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        }
+      ],
+      "unreadSources": [
+        "Original Article 2(5) full eligibility conditions and exact abolition instrument/date for original Article 3",
+        "Complete historical cross-reference and authentic amendment/commencement chain; context bundle contains excerpts or omitted material"
+      ],
+      "dependencyDigests": {},
+      "notes": "The original Article 3(2) confirms the commission routing categories and central commission cross-reference; applicability of the historical foreign category and complete version chain are not established. A contractor seeking registration in December 2026 cannot be routed under the superseded Article 3(2); current Article 3 concerns the meat sector. The original domestic and foreign routing had different conditions."
+    },
+    {
+      "propositionId": "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+      "inputSha256": "80845479be9d32b3a2c5ae633facfda713235d65fd66fbad2f1c39550dfb106a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "The end-2025 date is a committee member's question, not an adopted legal date. The archived Article 15/1 annotation states insertion from 1 July 2024, while paragraphs 4 and 6 tie actual withholding to listing and payment.",
+          "proposedCorrection": "Retain the parliamentary expectation as dated context; do not infer a statutory launch date.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The actual database operational start and complete current legal chain were not verified; a separate deferral instrument cannot be assumed to exist.",
+          "proposedCorrection": "Verify applicable legislation and authoritative operational evidence separately before asserting an operational start.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "resolution": "OPEN",
+          "missingSource": "Current Article 15/1 implementation and official database launch evidence"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75436baed82338201ac0123a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-13c703deb02a8b788fd7a325",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-448779aab39c9265d543089e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic amendment and implementation chain for Article 15/1 and operational database launch; existence of a separate launch instrument unconfirmed",
+        "Post-archive amendments and authentic publication/version chain through 2026-12-20"
+      ],
+      "dependencyDigests": {},
+      "notes": "The committee report supports both attributed statements; the operational date is not a legal conclusion and later explanatory claims were not completely verified. A 2026 payer with a listed debtor must assess the applicable statutory database and payment trigger; a 2023 committee member's forecast does not determine liability."
+    },
+    {
+      "propositionId": "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+      "inputSha256": "03a4c5a976f4e5e25c8705cef0506b45ae854061ca2ac9f568bdac875f11a7da",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The 2007 Article 1 definition was replaced by the security-services definition from 1 September 2013. Current archived Article 30bis(1) and Recovery Code Article 53 contain their own works definitions including ready-mix concrete and exclusions; they cannot be equated to the old cross-reference alone.",
+          "proposedCorrection": "Label this as the original historical version and refer separately to verified current statutory definitions.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfdb6a02625dc0f8e2a21399",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-cf73224791fa23401e836c4a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-e66fe06fdaeab2b70c6c0a6d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-589fa99b71948c71da8ea551",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-8e32324d6420a081a27645cc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-832fa2b5680f41fcc33433a2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        }
+      ],
+      "unreadSources": [
+        "Post-archive amendments and authentic publication/version chain through 2026-12-20",
+        "Complete historical Article 20(2) version and full statutory works exclusions"
+      ],
+      "dependencyDigests": {},
+      "notes": "Original Article 1 supports the cross-reference, but the unqualified present-tense definition is not the current archived wording. A current construction contractor must use the current statutory definition and exclusions rather than the replaced Article 1 definition. A ready-mix supplier illustrates why the old cross-reference alone is insufficient."
+    },
+    {
+      "propositionId": "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+      "inputSha256": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Article 38 fixes the transitional activity scope, not an independent obligation or every application exception. Article 39 separately addresses certain pre-June 2009 contracts.",
+          "proposedCorrection": "Preserve the historical date window and link the operative declaration and catch-up rules; verify historical PC scope.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "resolution": "OPEN",
+          "missingSource": "Historical construction Joint Committee scope"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c85a0304bc33e64fc0911be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-e7c80fe78423304a83701d7e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        }
+      ],
+      "unreadSources": [
+        "Historical scope of the construction Joint Committee and complete applicable Article 30bis(7)/Article 1 version chain",
+        "Complete historical cross-reference and authentic amendment/commencement chain; context bundle contains excerpts or omitted material"
+      ],
+      "dependencyDigests": {},
+      "notes": "Both original and consolidated Article 38 confirm the PC 124 activity scope and exact transitional dates; complete historical application context was not reviewed. The special activity scope cannot govern work commenced in December 2026. A qualifying 2008 activity falls within the historical scope subject to then-applicable declaration conditions; a June 2009 activity does not fall within this time window."
+    },
+    {
+      "propositionId": "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+      "inputSha256": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The original and consolidated Article 39 establish the catch-up deadline and cumulative conditions. The incorporated Article 30 information and full historical declaration context were not fully reviewed.",
+          "proposedCorrection": "Retain the historical deadline; resolve Article 30 information and Article 31 exemptions before asserting comprehensive historical applicability.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "resolution": "OPEN",
+          "missingSource": "Complete original Article 30"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-9674497521a564b369e80853",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-b10b1b65eda8deb8a7c67144",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        }
+      ],
+      "unreadSources": [
+        "Complete original Article 30 text and historical Article 30bis(7) context; context excerpt of Article 30 was cut",
+        "Complete historical cross-reference and authentic amendment/commencement chain; context bundle contains excerpts or omitted material"
+      ],
+      "dependencyDigests": {},
+      "notes": "Original and consolidated Article 39 match the stated contractor, written agreement date, former exemption, completion condition and deadline. Incorporated requirements remain incompletely checked. A contract signed in 2026 cannot satisfy the written-before-1-June-2009 condition. Historically a 31 May agreement with qualifying unfinished works on 1 October could trigger it, subject to the incorporated declaration rules."
+    },
+    {
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "inputSha256": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "Article 204 establishes an earlier-decree possibility and latest 1 January 2027 commencement; actual application on 20 December 2026 is not certified.",
+          "proposedCorrection": "Verify the commencement decree or authoritative evidence of its absence and all later amendments; retain UNKNOWN until resolved.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "resolution": "OPEN",
+          "missingSource": "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The consolidation record lk-5ecbc2c1-e122-4669-ac15-610ec208a24b substantially overlaps the same operative RSZ retention rule.",
+          "proposedCorrection": "Reconcile the records and preserve both statutory sources and history.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        }
+      ],
+      "unreadSources": [
+        "Any Council of Ministers commencement decree for Chapter 12 of the Act of 15 May 2024 and post-archive amendments through 2026-12-20"
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 203 supports the controller, data purpose and maximum period, and Article 204 supports the latest commencement; actual current force is not established. The three-year rule concerns RSZ processing under paragraph 7. A contractor storing its own declarations is not the addressee; actual current temporal applicability is unresolved."
+    },
+    {
+      "propositionId": "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb",
+      "inputSha256": "bd73be210bcb0330c4714c56263673308c32e4da45528d3dd47f4ebcc012151e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "CRITICAL",
+          "path": "/conditions/0",
+          "explanation": "Original operative Article 31 exempts only contractors without a subcontractor when entrusted works total less than EUR 25,000 excluding VAT. The report's blanket total-invoice threshold falsely excludes below-threshold works involving a subcontractor and omits the VAT basis. Consolidated Article 31 shows later EUR 30,000 and EUR 5,000 conditional exemptions from 2014.",
+          "proposedCorrection": "Replace the historical operative condition using exact Article 31, separate the report's paraphrase and distinguish the later version.",
+          "evidenceIds": [
+            "e6"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The Report to the King is explanatory. The proposition is typed as an obligation despite its acknowledged conflict with operative Article 31.",
+          "proposedCorrection": "Separate historical explanatory description from binding Article 30bis and Articles 30-31 and their versioned conditions.",
+          "evidenceIds": [
+            "e1",
+            "e6"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The categorical main contractor formulation needs the operative rule for contractors and deemed contractors. The archived Article 30bis(7) includes specified equivalent actors and exceptions; those cannot be replaced by the explanatory report alone.",
+          "proposedCorrection": "Bind actor and exception scope to the applicable statutory version.",
+          "evidenceIds": [
+            "e4",
+            "e7",
+            "e8"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-599b4848b7d9479eb122ba17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-aae736c5d95667989f3d3104",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-3c85a0304bc33e64fc0911be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected source passage for the scoped reassessment; see item findings and assessment."
+        }
+      ],
+      "unreadSources": [
+        "Full original Article 30 and applicable historical statute versions",
+        "Post-archive amendments and authentic publication/version chain through 2026-12-20"
+      ],
+      "dependencyDigests": {},
+      "notes": "The report accurately contains the statements, but the operative original Article 31 contradicts the blanket threshold in the obligation, and later thresholds differ. Historically a EUR 20,000 excluding-VAT site with a subcontractor was not exempt by original Article 31, contrary to the blanket condition. A no-subcontractor site below EUR 25,000 was exempt subject to then-applicable rules. Current scenarios must use the current operative version."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.3
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849"
+    },
+    {
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "chamber-55-3697-010",
+      "sourceSha256": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "vat-royal-decree-1-art-20",
+      "sourceSha256": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+    },
+    {
+      "sourceId": "recovery-code-art-53",
+      "sourceSha256": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20"
+    },
+    {
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    }
+  ],
+  "notes": "Scoped independent LR7-C reassessment of the ten exact claimed digests. No PASS or claim of comprehensive current legal applicability is made. Read the identified original and additional archived passages; record unresolved context and source gaps explicitly. Other domains and corpus-wide uniqueness are not assumed. No remediation performed."
+}
