@@ -475,6 +475,18 @@ def admission_reason(error):
              "combined CI failed": "COMBINED_CI_FAILED",
              "combined LR7 reconciliation failed": "COMBINED_LR7_FAILED",
              "combined required check is not green": "REQUIRED_CHECK_NOT_GREEN",
+             "group withdrawn": "GROUP_WITHDRAWN",
+             "group has unresolved conversations": "GROUP_UNRESOLVED_REVIEW",
+             "group has outstanding changes requested": "GROUP_CHANGES_REQUESTED",
+             "group changed during validation": "GROUP_CHANGED",
+             "group not mergeable": "GROUP_NOT_MERGEABLE",
+             "group review changed": "GROUP_REVIEW_CHANGED",
+             "main changed before merge": "MAIN_ADVANCED_BEFORE_MERGE",
+             "combined CI disappeared or approval is unresolved": "COMBINED_CI_NOT_GREEN",
+             "combined CI disappeared": "COMBINED_CI_MISSING",
+             "combined commit differs from exact planned tree": "COMBINED_TREE_MISMATCH",
+             "combined required-check refusal previously exhausted": "REQUIRED_CHECK_REFUSAL_EXHAUSTED",
+             "GitHub refused combined merge": "MERGE_REFUSED",
              "source membership or head changed": "SOURCE_CHANGED",
              "source eligibility, CI or review changed": "SOURCE_CHANGED"}
     return codes.get(str(error), "OTHER_INELIGIBLE")
@@ -980,8 +992,16 @@ def close(q, pr, why, infrastructure=None):
     q.notice(f"Merge group #{pr['number']} abandoned: {why}; source PRs stay queued")
     details = ({"reason": infrastructure.reason, "stage": infrastructure.stage}
                if infrastructure is not None else {"reason": admission_reason(Ineligible(why))})
-    batch_diagnostic(q, "abandoned", group=pr["number"], **details)
+    details["head"] = (pr.get("head") or {}).get("sha")
+    try:
+        data = parse(pr)
+    except (Ineligible, KeyError, TypeError):
+        pass
+    else:
+        details.update(base=data["base"], members=[n for n, _ in data["members"]])
+    batch_diagnostic(q, "abandon_requested", group=pr["number"], **details)
     q.api("PATCH", f"/pulls/{pr['number']}", {"state": "closed"})
+    batch_diagnostic(q, "abandoned", group=pr["number"], **details)
     return "fallback"
 
 
@@ -1360,6 +1380,10 @@ def group_ci(q, pr, workflow, nonblocking=False):
         waiting_for_runner = run["status"] in {"queued", "requested", "waiting", "pending"}
         limit = min(q.CI_QUEUE_WAIT_MINUTES, q.CI_STUCK_MINUTES) if waiting_for_runner else q.CI_STUCK_MINUTES
         age = q.now() - q.parse_time(run["created_at"])
+        batch_diagnostic(q, "validation_run", pr=pr["number"], head=head,
+                         base=pr["base"]["sha"], workflow=workflow, state=state,
+                         runId=run.get("id"), runAttempt=run.get("run_attempt"),
+                         status=run.get("status"), ageSeconds=int(max(0, age.total_seconds())))
         if age > q.datetime.timedelta(minutes=limit):
             reason = "CI_RUNNER_WAIT_EXHAUSTED" if waiting_for_runner else "CI_STUCK"
             batch_diagnostic(q, "validation_reservation_expired", pr=pr["number"], head=head,
@@ -1546,6 +1570,7 @@ def prepare_syncs(q, stale, base):
         head = pr["head"]["sha"]
         publication = q.publication_id(pr["head"]["ref"])
         rid = q.sync_request_id("batch:" + publication, head, base)
+        batch_diagnostic(q, "sync_observed", pr=pr["number"], head=head, base=base, requestId=rid)
         path = f"factory-requests/{rid}.json"
         stored = q.read_file(f"responses/{rid}.json", q.FACTORY_RESPONSES)
         if stored is not None:
@@ -1777,6 +1802,8 @@ def prepare(q, listed, owner, base, size):
     q._batch_prepared_cohort = (base, tuple(preparation_identity(pr) for pr in selected))
     batch_diagnostic(q, "preparation_progress", base=base, members=len(selected),
                      staleMembers=len(stale), currentMembers=len(current),
+                     prepared=[p["number"] for p in selected],
+                     stale=[p["number"] for p in stale], current=[p["number"] for p in current],
                      estimatedReservationSeconds=preparation_budget(q, 600))
     # Start/approve checks on all current members, not just the first one.
     # Unlisted original runs now get bounded grace while other members start CI.

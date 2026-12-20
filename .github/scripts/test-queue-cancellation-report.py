@@ -155,6 +155,20 @@ class PerformanceTest(unittest.TestCase):
         self.assertEqual(perf.api_family_totals([{"apiFamilies": {"GET:pr_detail": 5, "GET:unknown": 3}},
                                                   {"apiFamilies": {"GET:pr_detail": 2}}]), {"GET:pr_detail": 7})
 
+    def test_queue_abandonment_and_ci_run_diagnostics(self):
+        import queue_performance as perf
+        event = {"event": "validation_run", "pr": 973, "runId": 50610840812,
+                 "runAttempt": 1, "status": "queued", "ageSeconds": 165,
+                 "workflow": "ci.yml", "head": "a" * 40, "base": "b" * 40}
+        self.assertEqual(perf.batch_record(event), event)
+        event = {"event": "abandon_requested", "group": 973,
+                 "reason": "CI_RUNNER_WAIT_EXHAUSTED", "stage": "COMBINED_CI",
+                 "members": [902, 909], "head": "a" * 40, "base": "b" * 40}
+        self.assertEqual(perf.batch_record(event), event)
+        event = {"event": "preparation_progress", "prepared": [902, 909, 914],
+                 "current": [902, 909], "stale": [914], "currentMembers": 2, "staleMembers": 1}
+        self.assertEqual(perf.batch_record(event), event)
+
     def test_timeline_and_incomplete_data(self):
         import queue_performance as perf
         at = perf.instant("2026-12-15T12:05:00Z")

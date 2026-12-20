@@ -787,6 +787,11 @@ class BatchTests(unittest.TestCase):
         record = json.loads(q.notice.call_args.args[0].split("Queue batch diagnostic v1: ")[1])
         self.assertEqual(record["reason"], "ORIGINAL_PR_RUN_NOT_LISTED")
         self.assertEqual(record["stage"], "APPROVE_CI")
+        self.assertEqual(record["event"], "abandoned")
+        requested = json.loads(q.notice.call_args_list[-2].args[0].split("Queue batch diagnostic v1: ")[1])
+        self.assertEqual(requested["event"], "abandon_requested")
+        self.assertEqual(requested["reason"], record["reason"])
+        q.api.assert_called_once_with("PATCH", "/pulls/99", {"state": "closed"})
 
     def test_batch_runner_wait_reservation_is_bounded_without_shortening_active_ci(self):
         now = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
