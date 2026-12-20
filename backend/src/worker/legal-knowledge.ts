@@ -113,12 +113,17 @@ export async function readLegalKnowledge(
       for (;;) {
         const chunk = await reader.read();
         if (chunk.done) break;
-        if (length + chunk.value.byteLength > buffer.length) {
+        const value: unknown = chunk.value;
+        if (!(value instanceof Uint8Array)) {
+          await reader.cancel();
+          return error(400, 'INVALID_FACTS');
+        }
+        if (length + value.byteLength > buffer.length) {
           await reader.cancel();
           return error(413, 'FACTS_TOO_LARGE');
         }
-        buffer.set(chunk.value, length);
-        length += chunk.value.byteLength;
+        buffer.set(value, length);
+        length += value.byteLength;
       }
       const raw = buffer.subarray(0, length);
       const text = new TextDecoder().decode(raw);
