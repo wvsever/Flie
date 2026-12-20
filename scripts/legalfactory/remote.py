@@ -3312,8 +3312,30 @@ def op_retrieval_query(ex, request, given):
                          "registerIds": REGISTER_IDS, "sourceId": pattern(SOURCE_ID, "a registered source ID"),
                          "where": _where, "propositionIds": PROP_IDS_50, "limit": integer(1, 500),
                          "navigate": pattern(protocol.PROP_ID, "a proposition ID"), "counts": boolean,
-                         "full": boolean})
+                         "full": boolean, "trusted": boolean, "diagnostics": boolean,
+                         "contextFacts": id_list(re.compile(r"[^\\x00-\\x1f]{1,300}"), "context facts", high=50)})
     from . import retrieval
+    if p.get("trusted"):
+        from . import quality, trusted_retrieval
+        if not all(p.get(k) for k in ("actor", "jurisdiction", "contextFacts")):
+            raise invalid("trusted retrieval requires actor, jurisdiction and contextFacts")
+        if set(p) - {"asOf", "domain", "actor", "jurisdiction", "contextFacts", "sourceId",
+                     "text", "propositionIds", "limit", "trusted", "diagnostics"}:
+            raise invalid("unsupported trusted retrieval filter")
+        report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex),
+                               assessment_cache=_assessment_cache(ex),
+                               authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att),
+                               authenticate_reconciliation=lambda path, rec: verified_reconciliation_publication(ex, path, rec))
+        domain = p.get("domain", "construction")
+        if domain not in report["domains"]:
+            raise invalid("unknown trusted retrieval domain")
+        summary, found = trusted_retrieval.query(
+            ex.root, report, domain, p["actor"], p["jurisdiction"], p["contextFacts"],
+            source=p.get("sourceId"), text=p.get("text"), ids=p.get("propositionIds"),
+            limit=p.get("limit", 50), diagnostics=p.get("diagnostics", False))
+        return dict(summary, results=len(found), file="results.jsonl"), {"results.jsonl": retrieval.jsonl(found)}
+    if "contextFacts" in p or "diagnostics" in p:
+        raise invalid("contextFacts and diagnostics require trusted retrieval")
     meta, rows = retrieval.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex))
     domain = p.get("domain", "construction")
     if domain not in meta["domains"]:

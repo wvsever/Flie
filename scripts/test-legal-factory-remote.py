@@ -439,6 +439,51 @@ class ReadFailureIsolationTest(Fixture):
                          "INVALID")
         self.assertEqual(recovered.store.read(remote.response_path(independent["requestId"])), durable)
 
+    def test_response_cas_exhaustion_isolates_read_and_preserves_original_id(self):
+        ex = self.runner()
+        first = self.request("validate.digests", {"propositionIds": [pid(1)]})
+        dependent = self.request("validate.digests", {"propositionIds": [pid(2)],
+                                                       "queueRequestId": first["requestId"]})
+        independent = self.request("validate.digests", {"propositionIds": [pid(3)]})
+        original = ex.store.write
+        writes = []
+
+        def contend(files, message, *args, **kwargs):
+            writes.append(message)
+            if remote.response_path(first["requestId"]) in files:
+                raise claims.PushRejected("the response branch kept changing while this write ran")
+            return original(files, message, *args, **kwargs)
+
+        with mock.patch.object(ex.store, "write", side_effect=contend):
+            with self.assertRaisesRegex(claims.LedgerError, "1 interrupted read"):
+                self.execute_rows(ex, [first, dependent, independent])
+        self.assertEqual(len(writes), 2)
+        self.assertFalse(ex.store.exists(remote.response_path(first["requestId"])))
+        self.assertFalse(ex.store.exists(remote.response_path(dependent["requestId"])))
+        path = remote.response_path(independent["requestId"])
+        durable = ex.store.read(path)
+        self.assertEqual(json.loads(durable)["status"], "OK")
+
+        recovered = self.runner()
+        self.assertEqual(self.execute_rows(recovered, [first, dependent, independent]), 2)
+        self.assertEqual(json.loads(recovered.store.read(remote.response_path(first["requestId"])))["status"], "OK")
+        self.assertEqual(recovered.store.read(path), durable)
+
+    def test_response_cas_exhaustion_stops_after_three_reads_and_at_mutation_barrier(self):
+        ex = self.runner()
+        reads = [self.request("validate.digests", {"propositionIds": [pid(1)]}) for _ in range(5)]
+        mutations = [self.request("claims.expire", {}) for _ in range(2)]
+        with mock.patch.object(ex, "answer", side_effect=claims.PushRejected("CAS exhausted")) as answer:
+            with self.assertRaises(claims.PushRejected):
+                self.execute_rows(ex, reads)
+            self.assertEqual(answer.call_count, 3)
+            answer.reset_mock()
+            with self.assertRaises(claims.PushRejected):
+                self.execute_rows(ex, mutations, lane="serialized")
+            self.assertEqual(answer.call_count, 1)
+        for body in reads + mutations:
+            self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
+
     def test_lost_acknowledgement_uses_durable_response_for_dependency(self):
         ex = self.runner()
         first = self.request("validate.digests", {"propositionIds": [pid(1)]})
@@ -613,6 +658,37 @@ class PublicationCheckpointTest(unittest.TestCase):
         del receipt["files"]
         records[remote.response_path(rid)] = json.dumps(receipt).encode()
         self.assertEqual(run()["submissionInventory"]["status"], "PARTIAL")
+
+    def test_preparation_status_recognizes_bound_branch_rejection(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        rid, sha = f"fr-{uuid.uuid4()}", "a" * 64
+        receipt = {"requestId": rid, "requestSha256": sha, "operation": None, "status": "INVALID",
+                   "errors": [{"code": "REQUEST_BRANCH_NOT_CLEAN"}]}
+        self.assertEqual(health.preparation_status(json.dumps(receipt).encode(), rid, sha), "INVALID")
+        self.assertEqual(health.preparation_status(json.dumps(receipt).encode(), rid, "b" * 64),
+                         "RECEIPT_BINDING_MISMATCH")
+        receipt["errors"] = [{"code": "OTHER"}]
+        self.assertEqual(health.preparation_status(json.dumps(receipt).encode(), rid, sha),
+                         "RECEIPT_BINDING_MISMATCH")
+        self.assertEqual(health.preparation_status(b"not json", rid, sha), "RECEIPT_BINDING_MISMATCH")
+        self.assertEqual(health.preparation_status(None, rid, sha), "UNANSWERED")
+
+    def test_staged_input_digest_diagnostic_distinguishes_stale_and_unknown(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        proposal = prop(1)
+        result = {"items": [{"propositionId": pid(1), "inputSha256": DIGEST(proposal),
+                             "digestVersion": protocol.DIGEST_VERSION}]}
+        self.assertEqual(health.input_digest_diagnostic(
+            result, lambda _: json.dumps(proposal).encode(), DIGEST)["state"], "MATCH")
+        self.assertEqual(health.input_digest_diagnostic(
+            result, lambda _: json.dumps(prop(1, "changed")).encode(), DIGEST)["state"], "CHANGED")
+        self.assertEqual(health.input_digest_diagnostic(result, lambda _: None, DIGEST)["state"], "UNVERIFIED")
 
     def test_staged_diagnostic_binds_bytes_and_original_fence_without_authorizing_recovery(self):
         spec = importlib.util.spec_from_file_location(
@@ -3876,6 +3952,65 @@ class BatchedPersistenceTest(Fixture):
             fresh.write({"responses/a.json": b"replacement", "responses/c": b"other"}, "collision")
         self.assertEqual(fresh.read("responses/a.json"), files["responses/a.json"])
         self.assertFalse(fresh.exists("responses/c"))
+
+    def test_response_contention_retries_beyond_legacy_limit_with_bounded_sleep(self):
+        store = self.runner().store
+        real_git = store.git
+        pushes, sleeps = [], []
+        store.sleep = sleeps.append
+
+        def contend(*args, **kwargs):
+            if args[0] == "push":
+                pushes.append(args)
+                if len(pushes) <= 8:
+                    return subprocess.CompletedProcess(args, 1, b"", b"rejected: fetch first")
+            return real_git(*args, **kwargs)
+
+        with mock.patch.object(store, "git", side_effect=contend):
+            store.write({"responses/recovered.json": b"{}"}, "recover response")
+        self.assertEqual(len(pushes), 9)
+        self.assertEqual(store.last_attempts, 9)
+        self.assertTrue(all(0 <= delay <= 3 for delay in sleeps))
+        self.assertLessEqual(sum(sleeps), 24)
+        self.assertEqual(self.runner().store.read("responses/recovered.json"), b"{}")
+
+    def test_final_rejection_reconciles_concurrent_winner_without_overwrite(self):
+        from legalfactory.remotestore import AlreadyExists
+        store, winner = self.runner().store, self.runner().store
+        real_git = store.git
+        path = "responses/race.json"
+
+        def contend(*args, **kwargs):
+            if args[0] == "push":
+                winner.write({path: b"winner"}, "concurrent response")
+                return subprocess.CompletedProcess(args, 1, b"", b"rejected: fetch first")
+            return real_git(*args, **kwargs)
+
+        with mock.patch.object(store, "git", side_effect=contend):
+            with self.assertRaises(AlreadyExists):
+                store.write({path: b"loser", "responses/other": b"other"}, "loser", attempts=1)
+        fresh = self.runner().store
+        self.assertEqual(fresh.read(path), b"winner")
+        self.assertFalse(fresh.exists("responses/other"))
+
+    def test_exhausted_response_contention_remains_retryable_and_bounded(self):
+        store = self.runner().store
+        real_git = store.git
+        sleeps = []
+        store.sleep = sleeps.append
+
+        def reject(*args, **kwargs):
+            if args[0] == "push":
+                return subprocess.CompletedProcess(args, 1, b"", b"rejected: fetch first")
+            return real_git(*args, **kwargs)
+
+        with mock.patch.object(store, "git", side_effect=reject):
+            with self.assertRaises(claims.PushRejected):
+                store.write({"responses/absent.json": b"{}"}, "exhaust retries")
+        self.assertEqual(store.last_attempts, 12)
+        self.assertEqual(len(sleeps), 11)
+        self.assertLessEqual(sum(sleeps), 24.000001)
+        self.assertFalse(self.runner().store.exists("responses/absent.json"))
 
     def test_invalid_blob_inventory_fails_before_ref_write(self):
         store = self.runner().store
