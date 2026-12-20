@@ -12,7 +12,7 @@ import re
 
 from . import quality, queue, rejection_inventory, retrieval, trusted_retrieval
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 # Populate only through independent semantic review of the exact mapping digest.
 # Never populate from narrative extraction, a retrieval response or scenario input.
 APPROVED_RULES = {}
@@ -124,15 +124,32 @@ def expression(expr, facts):
             "value": TRUE if match else FALSE}
 
 
+def assessment_ids(mapping):
+    """The reviewed mapping identifies all supporting assessments, never a preferred subset."""
+    if ("assessmentId" in mapping) == ("assessmentIds" in mapping):
+        raise ValueError("specify exactly one assessment binding form")
+    if "assessmentId" in mapping:
+        if not typed(mapping["assessmentId"], "text"):
+            raise ValueError("invalid assessment ID")
+        return [mapping["assessmentId"]]
+    ids = mapping["assessmentIds"]
+    if (not isinstance(ids, list) or not 2 <= len(ids) <= 64
+            or not all(typed(aid, "text") for aid in ids)
+            or ids != sorted(set(ids))):
+        raise ValueError("assessment IDs must be unique, sorted and bounded")
+    return ids
+
+
 def check_mapping(mapping):
-    keys = {"propositionId", "propositionDigest", "assessmentId", "kind", "condition",
+    keys = {"propositionId", "propositionDigest", "kind", "condition",
             "exceptions", "transition", "action", "timing", "validFrom", "validUntil",
             "dependencyDigests", "sourceDigests", "evidence"}
-    if not isinstance(mapping, dict) or set(mapping) != keys:
+    if not isinstance(mapping, dict) or set(mapping) not in (keys | {"assessmentId"}, keys | {"assessmentIds"}):
         raise ValueError("invalid mapping fields")
+    assessment_ids(mapping)
     if mapping["kind"] not in KINDS or not is_digest(mapping["propositionDigest"]):
         raise ValueError("invalid kind or proposition digest")
-    for key in ("propositionId", "assessmentId", "action"):
+    for key in ("propositionId", "action"):
         if not typed(mapping[key], "text"):
             raise ValueError("missing mapping identity or action")
     if day(mapping["validFrom"]) >= day(mapping["validUntil"]):
@@ -218,32 +235,55 @@ def dependency_in_force(row, as_of):
     return True
 
 
-def eligible(mapping, row, record, assessment, as_of, policy_version):
-    """Require independent, current, fully qualified Factory evidence."""
-    if row["digest"] != mapping["propositionDigest"] or row["kind"] != mapping["kind"]:
-        return False
+def assessment_bindings(mapping, row, record, assessments, as_of, policy_version):
+    """Return exact supporting records or None. Every projected reference is required."""
+    ids = assessment_ids(mapping)
+    required = {*POSITIVE, "productRelevance/construction"}
+    if row["digest"] != mapping["propositionDigest"] or str(row["kind"]).upper() != mapping["kind"]:
+        return None
     if retrieval.mode(row, as_of, "construction")[0] != "ACTIONABLE":
-        return False
+        return None
     if row["lifecycle"] != "ACTIVE" or row["reviewStatus"] != "PASSED" or any(
             row["dimensions"].get(k) != v for k, v in POSITIVE.items()):
-        return False
+        return None
     if set(mapping["evidence"]) != set(row["evidence"]):
-        return False
-    # The named assessment must actually support each projected conclusion, not
-    # merely have a known (possibly different) value for each dimension.
-    required = {*POSITIVE, "productRelevance/construction"}
-    if any(record.get("assessmentReferences", {}).get(name) != [assessment["id"]]
-           for name in required):
-        return False
-    return (assessment["id"] == mapping["assessmentId"]
-            and assessment["policyVersion"] == policy_version
-            and assessment.get("temporalValidity", {}).get("status") == "VALID"
-            and assessment["propositionDigest"] == mapping["propositionDigest"]
-            and not assessment["staleReasons"]
-            and quality.assessment_current(assessment, as_of)
-            and required <= set(assessment["qualifiedDimensions"])
-            and assessment["dependencyDigests"] == mapping["dependencyDigests"]
-            and assessment["sourceDigests"] == mapping["sourceDigests"])
+        return None
+    by_id = {a["id"]: a for a in assessments}
+    if len(by_id) != len(assessments) or set(by_id) != set(ids):
+        return None
+    references = record.get("assessmentReferences", {})
+    used = set()
+    for name in sorted(required):
+        refs = references.get(name)
+        if (not isinstance(refs, list) or not refs or len(refs) != len(set(refs))
+                or not all(ref in by_id and name in by_id[ref]["qualifiedDimensions"] for ref in refs)):
+            return None
+        used.update(refs)
+    if used != set(ids):
+        return None
+    # Merge only exact, non-conflicting bindings. No last-writer precedence.
+    sources, dependencies = {}, {}
+    for aid in ids:
+        a = by_id[aid]
+        if (a["policyVersion"] != policy_version or a["propositionDigest"] != mapping["propositionDigest"]
+                or a.get("temporalValidity", {}).get("status") != "VALID"
+                or a["staleReasons"] or not quality.assessment_current(a, as_of)
+                or not is_digest(a["resultSha256"]) or not typed(a["resultReference"], "text")):
+            return None
+        for key, target in (("sourceDigests", sources), ("dependencyDigests", dependencies)):
+            for identifier, value in a[key].items():
+                if not is_digest(value) or (identifier in target and target[identifier] != value):
+                    return None
+                target[identifier] = value
+    if sources != mapping["sourceDigests"] or dependencies != mapping["dependencyDigests"]:
+        return None
+    return [by_id[aid] for aid in ids]
+
+
+def eligible(mapping, row, record, assessment, as_of, policy_version):
+    """Compatibility entry point for exact single- or multi-assessment admission."""
+    assessments = assessment if isinstance(assessment, list) else [assessment]
+    return assessment_bindings(mapping, row, record, assessments, as_of, policy_version) is not None
 
 
 def evaluate(root, rule_id, facts, as_of):
@@ -277,9 +317,10 @@ def evaluate(root, rule_id, facts, as_of):
         row_map = {row["id"]: row for row in rows}
         record_map = {rec["propositionId"]: rec for rec in report["records"]}
         row = row_map[pid]
-        assessments = [a for a in record_map[pid]["assessments"] if a["id"] == mapping["assessmentId"]]
-        if len(assessments) != 1 or not eligible(mapping, row, record_map[pid], assessments[0], as_of,
-                                                  meta["policyVersion"]):
+        ids = assessment_ids(mapping)
+        assessments = [a for a in record_map[pid]["assessments"] if a["id"] in ids]
+        assessments = assessment_bindings(mapping, row, record_map[pid], assessments, as_of, meta["policyVersion"])
+        if assessments is None:
             return dict(result, reason="PROPOSITION_NOT_ELIGIBLE")
         registry = queue.read_sources(root)
         # Every bound source must still be verified, and at least one exact
@@ -322,12 +363,20 @@ def evaluate(root, rule_id, facts, as_of):
         provenance = {"baseCommit": meta["baseCommit"], "policyVersion": meta["policyVersion"],
                       "corpusDigest": meta["corpusDigest"], "sourceRegistryDigest": meta["sourceRegistryDigest"],
                       "propositionId": pid, "propositionDigest": mapping["propositionDigest"],
-                      "assessmentId": mapping["assessmentId"], "assessmentResultDigest": assessments[0]["resultSha256"],
+                      "assessmentIds": ids,
+                      "assessments": [{"assessmentId": a["id"], "resultDigest": a["resultSha256"],
+                                       "resultReference": a["resultReference"],
+                                       "sourceDigests": a["sourceDigests"], "dependencyDigests": a["dependencyDigests"]}
+                                      for a in assessments],
+                      "assessmentReferences": {name: sorted(record_map[pid]["assessmentReferences"][name])
+                                               for name in sorted({*POSITIVE, "productRelevance/construction"})},
                       "dependencyDigests": mapping["dependencyDigests"], "sourceDigests": mapping["sourceDigests"],
                       "evidence": mapping["evidence"], "authoritativeEvidence": authoritative,
-                      "assessmentResultReference": assessments[0]["resultReference"],
                       "mappingDigest": approval["mappingDigest"],
                       "semanticReviewReference": approval["reviewReference"]}
+        if len(assessments) == 1:
+            provenance.update(assessmentId=ids[0], assessmentResultDigest=assessments[0]["resultSha256"],
+                              assessmentResultReference=assessments[0]["resultReference"])
         evaluated = evaluate_mapping(mapping, facts, as_of)
         return {"engineVersion": VERSION, "ruleId": rule_id, "asOf": as_of,
                 "provenance": provenance, **evaluated}
