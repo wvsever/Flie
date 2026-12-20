@@ -4176,10 +4176,10 @@ class ReadOperationsTest(Fixture):
     def test_prepared_review_combines_context_and_prefetch_with_bounded_diagnostics(self):
         from legalfactory import review_preparation
         ex = self.runner()
-        passage = "p-" + "1" * 24
+        passage = "p-" + f"{1:024x}"
         path = ex.root / remote.PASSAGES / "src-a.jsonl"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"id": passage}) + "\\n")
+        path.write_text(json.dumps({"id": passage}) + "\n")
         response = self.ok(ex, "bundle.review", {"propositionIds": [pid(1), pid(2)],
                                                  "prepared": True, "prefetchLimit": 1})
         preparation = response["result"]["preparation"]

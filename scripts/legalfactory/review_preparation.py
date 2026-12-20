@@ -71,7 +71,7 @@ def diagnostics(records, navigation, context_files, missing, omitted, checks):
         states.append("SOURCE_MISSING")
     if omitted or incomplete:
         states.append("CONTEXT_INCOMPLETE")
-    if checks is None or any(check["result"] != "PASS" for check in checks):
+    if not checks or any(check["result"] != "PASS" for check in checks):
         states.append("CHECKS_UNVERIFIED")
     return {"states": states or ["READY_FOR_REVIEW"], "knownReviewExposure": contaminated,
             "missingPassageIds": sorted(missing), "omittedPassageIds": omitted,

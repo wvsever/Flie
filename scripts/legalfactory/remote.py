@@ -1923,7 +1923,7 @@ def op_submit_result(ex, request, given):
     if phase in REVIEW_PHASES:
         exposed = sorted(i["propositionId"] for i in result["items"]
                          if i.get("attestation", {}).get("blind")
-                         and review_preparation.exposed_review(snap["raw"][i["propositionId"]]))
+                         and review_preparation.exposed_review(snap["raw"].get(i["propositionId"], {})))
         if exposed:
             raise Refusal("INVALID", "BLINDNESS_EXPOSURE",
                           "digest-bearing text contains known prior review commentary; attest non-blind or block",
