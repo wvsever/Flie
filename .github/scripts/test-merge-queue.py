@@ -556,7 +556,7 @@ class FakeGitHub:
             if self.main == "m0" or head in self.up_to_date:
                 return {"behind_by": 0}
             return {"behind_by": self.behind.get(head, 0) or 1}
-        if path == "/actions/runs":
+        if path == "/actions/runs" and "check_suite_id=" not in path_query:
             return {"workflow_runs": [r for runs in self.runs.values() for r in runs
                                       if r.get("conclusion") == "action_required"]}
         if path.startswith("/actions/runs/") and path.endswith("/approve"):
