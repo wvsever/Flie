@@ -66,7 +66,7 @@ def pull_inventory(repository, token):
 
 
 def inventory_ids(value):
-    if (not isinstance(value, list) or not 1 <= len(value) <= 10
+    if (not isinstance(value, list) or not 1 <= len(value) <= remote.MAX_PUBLICATION_SUBMISSIONS
             or any(not isinstance(s, str) or not remote.REQUEST_ID.fullmatch(s) for s in value)
             or len(set(value)) != len(value)):
         return None
@@ -622,6 +622,21 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
     if operation == "submit.result":
         row["inputDigestCheck"] = input_digest_diagnostic(
             json_object(bound[prefix + "result.json"]), main_read, remote.queue.review_module().proposition_digest)
+    # Advisory aggregation only: preserve the entire accepted review package.
+    if operation == "submit.result" and row.get("claimRole") == "REVIEWER" and not row.get("laterClaimFences"):
+        reviewed = json_object(bound[prefix + "result.json"])
+        if (reviewed and reviewed.get("phase") in remote.REVIEW_PHASES
+                and not result.get("corrections") and reviewed.get("blocked") == []
+                and row["inputDigestCheck"]["state"] == "MATCH"):
+            members = sorted(item["propositionId"] for item in reviewed["items"])
+            if sorted(reviewed.get("assigned", [])) == members:
+                try:
+                    accepted_at = claims._parse(execution["completedAt"])
+                    if accepted_at <= now:
+                        row["reviewPropositionIds"] = members
+                        row["acceptedAt"] = remote.stamp(accepted_at)
+                except (KeyError, ValueError, TypeError, AttributeError):
+                    pass
     if any(p["status"] == "OK" for p in preparations):
         row["state"] = "PREPARE_OK_WITHOUT_MARKER"
     elif any(p["status"] == "UNANSWERED" for p in preparations):
@@ -735,6 +750,54 @@ def staged_report(store, repo, remote_name, main_commit, ids):
             "limitations": ["Retained request tips only; deleted branches and pruned records are not reconstructed.",
                             "Claim state is current, not a reconstruction of historical lease validity.",
                             "No semantic freshness, independence or publication eligibility is asserted."]}
+
+
+def review_publication_plan(staged, now, target=100, maximum=200, max_age_seconds=900):
+    """Advisory FIFO grouping of authenticated, disjoint, complete review packages.
+
+    A plan is not a reservation or publication authorization. The publication
+    writer must recheck current markers, exact digests, evidence and pending
+    preparations before use. Do not select from a partial inventory.
+    """
+    plan = {"advisoryOnly": True, "targetPropositions": target,
+            "maximumPropositions": maximum, "maxAgeSeconds": max_age_seconds,
+            "submissionRequestIds": [], "propositionCount": 0,
+            "oldestAgeSeconds": None, "trigger": "WAIT",
+            "overlappingSubmissions": [], "deferredSubmissions": []}
+    if not staged.get("sampleComplete") or not staged.get("preparationInventoryCompleteForRetainedTips"):
+        plan["trigger"] = "INVENTORY_INCOMPLETE"
+        return plan
+    candidates = []
+    for row in staged["rows"]:
+        if (row.get("state") != "NO_PREPARE_REQUEST_OBSERVED"
+                or not row.get("reviewPropositionIds") or not row.get("acceptedAt")):
+            continue
+        accepted_at = claims._parse(row["acceptedAt"])
+        candidates.append((accepted_at, row["submissionRequestId"], set(row["reviewPropositionIds"])))
+    members = set()
+    oldest = None
+    for accepted_at, rid, ids in sorted(candidates):
+        if members & ids:
+            plan["overlappingSubmissions"].append(rid)
+            continue
+        if (len(members | ids) > maximum
+                or len(plan["submissionRequestIds"]) >= remote.MAX_PUBLICATION_SUBMISSIONS):
+            plan["deferredSubmissions"].append(rid)
+            continue
+        plan["submissionRequestIds"].append(rid)
+        members.update(ids)
+        if oldest is None:
+            oldest = accepted_at
+    plan["propositionCount"] = len(members)
+    if oldest is not None:
+        plan["oldestAgeSeconds"] = int((now - oldest).total_seconds())
+        if len(members) >= target:
+            plan["trigger"] = "TARGET_REACHED"
+        elif len(plan["submissionRequestIds"]) >= remote.MAX_PUBLICATION_SUBMISSIONS:
+            plan["trigger"] = "SUBMISSION_LIMIT"
+        elif plan["oldestAgeSeconds"] >= max_age_seconds:
+            plan["trigger"] = "AGE_LIMIT"
+    return plan
 
 
 def exact_tree_entries(store, commit, paths):
@@ -891,6 +954,8 @@ def main():
     report["stagedReconciliation"]["sampleComplete"] = (
         report["stagedWithoutMarkerCount"] == report["stagedReconciliation"]["classified"])
     print(f"Staged submissions reconciled in {time.monotonic() - phase:.1f}s", file=sys.stderr, flush=True)
+    report["reviewPublicationPlan"] = review_publication_plan(
+        report["stagedReconciliation"], datetime.datetime.now(datetime.timezone.utc))
     print(json.dumps(report, indent=2, sort_keys=True))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         # Keep the summary compact; the runner log contains the detailed rows.
