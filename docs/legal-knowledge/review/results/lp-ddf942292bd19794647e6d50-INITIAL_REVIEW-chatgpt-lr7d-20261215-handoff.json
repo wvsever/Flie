@@ -1,0 +1,821 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ddf942292bd19794647e6d50",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7d-20261215-handoff"
+  },
+  "baseCommit": "2c938212a5f26a4d2d9985c541ec140893ed4326",
+  "startedAt": "2026-12-15T18:46:00Z",
+  "completedAt": "2026-12-15T18:53:33.915Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+      "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    }
+  ],
+  "assigned": [
+    "lk-75da83f0-3cbf-4675-bd06-023bd07e1f87",
+    "lk-7b4c5163-d06d-4c69-b6d0-b538b2639faa",
+    "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+    "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+    "lk-cee09ec8-61e1-4e14-8fd8-7fd7776e1080",
+    "lk-d136d973-f3f2-4f76-bb7e-0372a781f679",
+    "lk-d178f918-fccf-41f8-b810-e4eb10b6af38",
+    "lk-e6d5c068-3106-4719-9568-c5644b2c97ae",
+    "lk-ed9ceb21-0f25-4bb1-880d-7f37a187ca64",
+    "lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-75da83f0-3cbf-4675-bd06-023bd07e1f87",
+      "inputSha256": "3d6bab81d79373cb7e4bfe83a339da0791cfc79fe2c791ecd75f6e289ba13fb1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The object of OVAM's verification is the recognised soil remediation organisation's entrusted tasks and required information; the structured action does not identify that organisation.",
+          "proposedCorrection": "Explicitly restrict the supervision to recognised soil remediation organisations, and link their statutory tasks under arts. 96–97. Do not infer direct contractor obligations.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1a67f4fc60d69e5aa39048f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-19bbe353cad48f89cf244c05",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-18b08dfce1907daa969b7dbc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-b7dee78342a150a7d160f838",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-53e6c903270f6ba36db6b2ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-c4859bcdb8f21300d8d9494a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        }
+      ],
+      "unreadSources": [
+        "Authentic current amendment history and case-specific recognition or delegated tasks."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The archive supports the supervisory verification, but the action omits its specific target: the recognised soil remediation organisation. Articles 96–97 specify its statutory tasks and contracted responsibilities; the clause is not a general inspection power over contractors.",
+      "attestation": {
+        "propositionSha256": "3d6bab81d79373cb7e4bfe83a339da0791cfc79fe2c791ecd75f6e289ba13fb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7b4c5163-d06d-4c69-b6d0-b538b2639faa",
+      "inputSha256": "1be69369103abb1e4ec02e6c0910fcad412577d04627c0f778ab1a0c92885527",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The art. 45 limitation and the one-year transition address different recognition cohorts; the structured actor covers only the older cohort.",
+          "proposedCorrection": "Separate the historical scope limitation from the transition obligations and preserve the original actor types.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "explanation": "The referenced recognition conditions differ by expert type and natural/legal person and are not represented in the structured conditions. Their historical texts are required; current versions are ellipses.",
+          "proposedCorrection": "Acquire the versions in force at the transition and bind the actual conditions; do not substitute current recognition rules.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2249a762209b3a705ad642a6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-398fdce5bacd1ea7fa1c0560",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-b6d39b4a41c429c954a81945",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-8fdb34f7192b07c3651d8984",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-5e63e05b4cd218a81b5e8153",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        }
+      ],
+      "unreadSources": [
+        "Original authentic versions of arts. 30, 31 and 45 applicable at commencement; 5 March 1996 recognition decree and authentic transition/commencement history."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The first sentence limits art. 45(1) to experts recognised under the new decree; the second imposes a one-year transition on previously recognised experts, by type and legal form. The action conflates these populations. Current archived arts. 30, 31 and 45 are ellipses from 2013, so the exact historical requirements cannot be reconstructed from their current wording.",
+      "attestation": {
+        "propositionSha256": "1be69369103abb1e4ec02e6c0910fcad412577d04627c0f778ab1a0c92885527",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+      "inputSha256": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The five-year proposal and the annual application have different conditions and timing; the third paragraph concerns a distinct optional start subsidy.",
+          "proposedCorrection": "Split the recurring proposal, approved-programme annual application and optional start subsidy, retaining cross-links and the amendment date.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The ordinary programme and application are linked to arts. 136–139; the start-subsidy exception can exceed the normal cap and is recouped over the following three years. The record's action does not represent that separately.",
+          "proposedCorrection": "Link the procedural prerequisites and the distinct start-subsidy exception rather than imply universal annual eligibility.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-d4f8dde7c5de25cdcafcbd45",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-1c39761fa44d1b10bf4d56bf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-e63850c47b43d5e85b149356",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-e41b3aeca2665c86f0063618",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-6f5f2f80d05cd0e2005b106f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-430f97f28b94b954065538c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-6a67a54a2c473fb32af34b37",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-450400ae5c06d5e58fef07d4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        }
+      ],
+      "unreadSources": [
+        "Post-archive amendment check and individual approved programme, subsidy decision and digital submission arrangements."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The archived Gazette amendment changes both filings to digital submission to the minister. The consolidated wording requires the first programme proposal for organisations opting into art. 98 and annual applications only after approval. The distinct start-subsidy option and three-year deduction remain unchanged. The ordinary programme and annual application require separate triggers and linked procedural provisions.",
+      "attestation": {
+        "propositionSha256": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+      "inputSha256": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The minister's discretionary power after insufficient supplementary investigation is a separate actor, trigger and remedy, not an exception to the initial OVAM conformity decision.",
+          "proposedCorrection": "Separate OVAM's conformity-triggered instruction/deadline from the minister's conditional ex officio power; do not make either a generic contractor duty.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The action omits the linked 90-day conformity decision in Bodemdecreet art. 126 and the notification of the commissioner under VLAREBO art. 157.",
+          "proposedCorrection": "Link these provisions and distinguish authority decision time from the individually determined supplementary deadline.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0375420be48b0da3a0b4acb5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-75af1c5c13def7fb2fd219d2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-84f8ee8d30090de187bffe15",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-e1596746b4161642e8d251c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-d50f7f0c1e15b1d12bf48d9d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-f9df840ba966de46fe96af0c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-9990d1216cfe7c9ca6843a5e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-472561104d8a5a07286a7248",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        }
+      ],
+      "unreadSources": [
+        "Applicable standard procedure or code of good practice, project-specific commissioner and authority decision, complete current amendment history."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "Article 156 supports supplementary investigation and an OVAM-determined completion/report deadline following nonconformity. The minister's ex officio instruction is a distinct power after nonperformance, not an ordinary exception to OVAM's initial duty. The Soil Decree's art. 126 sets the 90-day conformity decision and art. 157 requires notice to the commissioner. These are conditionally relevant to a company only when its project involves the statutory waterbed-investigation scenario.",
+      "attestation": {
+        "propositionSha256": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-cee09ec8-61e1-4e14-8fd8-7fd7776e1080",
+      "inputSha256": "0b963d92dd2bd1a57b9255406472651eb1e73acddbceeb9943ea8f2d1550bd9b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e3", "e4"],
+          "explanation": "The text requires a forecast of the sum of all expected receipts under concluded or future art. 97 agreements, and the financial annual report of the preceding operating year. The summary is less precise.",
+          "proposedCorrection": "Preserve the exact forecast population and two years and clarify the report's operating-year basis.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The statutory application is made by the recognised organisation, not by an ordinary contractor.",
+          "proposedCorrection": "Retain as contextual procurement/subsidy knowledge with existing restrictions.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f5f2f80d05cd0e2005b106f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-c4859bcdb8f21300d8d9494a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-b7dee78342a150a7d160f838",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-430f97f28b94b954065538c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        }
+      ],
+      "unreadSources": [
+        "Case-specific programme approval, contract data and financial report; full current amendment history."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The three categories of supporting material are supported. The forecast must concern all amounts the organisation expects to receive in the current and following year under agreements already concluded or to be concluded under art. 97; 'contribution forecasts' does not expressly preserve that scope. The report concerns the preceding operating year. These documents belong to the approved statutory programme, not an ordinary contractor's grant claim.",
+      "attestation": {
+        "propositionSha256": "0b963d92dd2bd1a57b9255406472651eb1e73acddbceeb9943ea8f2d1550bd9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-d136d973-f3f2-4f76-bb7e-0372a781f679",
+      "inputSha256": "d20f2db58566028397fd52bb8d3920419ca0ebb3f08ab33d7ec0714a430e8f53",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Article 218 §1 restricts the fee to art. 19 bespoke information and requires an admissibility assessment. The record's empty conditions omit that statutory trigger.",
+          "proposedCorrection": "Add the written specific-information request and admissibility assessment; do not treat the formula as the cost of any soil certificate or record.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Fee computation and public communication of staff tariffs are distinct authority obligations.",
+          "proposedCorrection": "Separate or explicitly link these two obligations.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91fca202adce2e4604458146",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-0e7fa864bee47b3c3f99c712",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-cee1ee24391133d50df32770",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        }
+      ],
+      "unreadSources": [
+        "Current OVAM published staff-level tariffs, case-specific admissibility and service agreement; full current amendment history."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The calculation by estimated hours and staff-level cost including overhead is supported. It applies to specific information requested in writing under art. 19, after assessment of admissibility, and is equal to the cost of providing that information. The publication and on-request communication of tariffs are separate authority duties. A construction company may encounter this fee as a requester, not as the authority that sets it.",
+      "attestation": {
+        "propositionSha256": "d20f2db58566028397fd52bb8d3920419ca0ebb3f08ab33d7ec0714a430e8f53",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-d178f918-fccf-41f8-b810-e4eb10b6af38",
+      "inputSha256": "c66961aa4c59daf6585849b312cb4c200ce7186d28b83c52201c12c843dfe89c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Article 135 third paragraph explicitly derogates from art. 134 first paragraph for start subsidy in the recognition year, with the difference deducted over the subsequent three years. The proposition's exceptions are empty.",
+          "proposedCorrection": "Add or link that expressly limited exception and deduction; avoid applying the ordinary ceiling unconditionally.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e2"],
+          "explanation": "Article 134 second paragraph requires an evaluation framework submitted to OVAM for third-party costs, with approval/amendment steps. 'Subject to the second paragraph' is not a usable condition.",
+          "proposedCorrection": "Represent and link the accepted-cost evaluation framework and its actor-specific procedure separately from the cap.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81d62e577ed243d5f0959153",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-b7dee78342a150a7d160f838",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-430f97f28b94b954065538c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        }
+      ],
+      "unreadSources": [
+        "Individual award and recognition facts, approved evaluation framework, actual contributions; full current amendment history."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The cap is textually supported for the ordinary subsidy, subject to the third-party accepted-cost evaluation framework in art. 134(2). Article 135(3) expressly permits start subsidy to exceed contributions in the recognition year and recoups the difference over the next three years. The proposition omits this cross-article exception and structured quantitative condition.",
+      "attestation": {
+        "propositionSha256": "c66961aa4c59daf6585849b312cb4c200ce7186d28b83c52201c12c843dfe89c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-e6d5c068-3106-4719-9568-c5644b2c97ae",
+      "inputSha256": "7edbd7fa0355bc893c14ad454f2e9d12aa2514bb325bcd1430734c7ed7977235",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "explanation": "The structured actor is only the applicant, but timing also includes statutory actions of the minister and Government.",
+          "proposedCorrection": "Split and bind each deadline to its actor and triggering event.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "explanation": "The summary omits the earliest start-subsidy filing, the 30-day receipt/admissibility period after receipt of a revised application, and the Government's previous-year reconciliation discretion.",
+          "proposedCorrection": "Represent those as distinct rules and distinguish ordinary subsidy from start subsidy; retain budget and approved programme conditions.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-6f5f2f80d05cd0e2005b106f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-10950bc071fc0f987e5915e6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-430f97f28b94b954065538c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        }
+      ],
+      "unreadSources": [
+        "Actual programme and application facts, current submission arrangement and subsequent amendment history."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The 31 March submission deadline, minister's 30-day receipt/admissibility assessment and Government's 30 November decision are distinct legal duties of three actors. Article 139 also sets an earliest date for start subsidy, a new 30-day period for revised applications and discretionary reconciliation of previous over/underpayment. The current digital procedure applies from 6 December 2026; do not import the archived registered-letter version.",
+      "attestation": {
+        "propositionSha256": "7edbd7fa0355bc893c14ad454f2e9d12aa2514bb325bcd1430734c7ed7977235",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-ed9ceb21-0f25-4bb1-880d-7f37a187ca64",
+      "inputSha256": "c502f6a2c79129ed0f4545f3e7e9b062213d6a68b5da2f7d21dbe3d185e24df9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The paying authority, Government exercising deferral discretion and organisation proving its reserves are distinct actors; the latter two cannot be represented solely as a paying-authority exception.",
+          "proposedCorrection": "Split the authority payment rule, discretionary Government decision and the organisation's alternative proof routes; retain strict threshold and individual decision scope.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "The actual maximum and proof facts depend on the programme decision and the art. 129(6°) documents. The record correctly references these but does not bind their supporting context.",
+          "proposedCorrection": "Link the decision-specific maximum and statutory proof list; never infer a numeric ceiling or automatic deferral.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-529dfc6fc5716972f44ea88e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-77372ba574e2e1a8ece0ed56",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-1c39761fa44d1b10bf4d56bf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-e41b3aeca2665c86f0063618",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-c4859bcdb8f21300d8d9494a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-7785481123e2fc18448b01c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-450400ae5c06d5e58fef07d4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        }
+      ],
+      "unreadSources": [
+        "Actual art. 137 third-paragraph decision and its reserve maximum, organisation's evidence and later amendment check."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The archived Gazette and consolidated version confirm the 31 December default, discretionary deferral, and proof obligation. The reserve threshold is strictly below the maximum specified in the relevant programme decision; it is not a universal fixed amount or an automatic deferral. The art. 129(6°) documents and auditor-attested equivalent documents are alternative proof routes. Separate the Government's discretion and organisation's proof from payment timing.",
+      "attestation": {
+        "propositionSha256": "c502f6a2c79129ed0f4545f3e7e9b062213d6a68b5da2f7d21dbe3d185e24df9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c",
+      "inputSha256": "b458db2fdcfa23f3d3d8bd7fef2df33149f7ac2629191a7aad44ce0bf89e226d",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The former registered-letter procedure ended on 5 December 2026. Its current successor uses digital filing to the minister, confirmed by archived amending decree art. 23.",
+          "proposedCorrection": "Keep the historical proposition and preserve the existing successor reference; restrict current retrieval to independently validated current wording.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d3cd5f72d03d7763127461e4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Archived original statutory passage and cited wording inspected."
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-e41b3aeca2665c86f0063618",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-d4f8dde7c5de25cdcafcbd45",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-6a67a54a2c473fb32af34b37",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-1c39761fa44d1b10bf4d56bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-450400ae5c06d5e58fef07d4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        },
+        {
+          "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Relevant original archived statutory context inspected; no exhaustive completeness claim."
+        }
+      ],
+      "unreadSources": [
+        "Case-specific transition facts for earlier filings and post-archive amendment history; no current submission from this record."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "The historical registered-letter wording is supported for its former period. The Gazette amendment art. 23 replaces both filings by digital submission to the minister, and art. 24 removes the former registered-letter notification paragraph of art. 137. The archived successor covers the changed wording. The old procedure must remain historical; the unchanged start-subsidy exception is distinct.",
+      "attestation": {
+        "propositionSha256": "b458db2fdcfa23f3d3d8bd7fef2df33149f7ac2629191a7aad44ce0bf89e226d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "successorIds": ["lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b"]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 2c938212a5f26a4d2d9985c541ec140893ed4326",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 2c938212a5f26a4d2d9985c541ec140893ed4326",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "notes": "Independent non-blind LR7-D research reassessment: selection exposed legacy decisions. Reviewed original archived VLAREBO and Soil Decree Codex data and archived Gazette publication 26 November 2026 (Numac 2026008436), including amendment arts. 23–25 and final arts. 68–70, plus archived Special Act art. 84. No post-archive source verification or complete historical recognition text claimed. All records retain their original rejection and retrieval restrictions. No readiness or legal approval."
+}
