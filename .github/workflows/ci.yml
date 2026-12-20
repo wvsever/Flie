@@ -70,6 +70,8 @@ jobs:
         run: python3 .github/scripts/test-ci-infra.py
       - name: Test publication CI dispatch
         run: python3 .github/scripts/test-dispatch-publication-ci.py
+      - name: Test stranded publication duplicate recovery
+        run: python3 .github/scripts/test-recover-publication-prs.py
       - name: Test validation receipt trust and invalidation
         run: python3 .github/scripts/test-ci-validation-reuse.py
       - name: Test merge queue policy
@@ -77,6 +79,7 @@ jobs:
           python3 .github/scripts/test-merge-queue.py
           python3 .github/scripts/test-merge-queue-batch.py
           python3 .github/scripts/test-merge-queue-recovery.py
+          python3 .github/scripts/test-merge-queue-reviewed-import.py
           python3 .github/scripts/test-queue-cancellation-report.py
       - name: Classify changes
         id: scope
@@ -758,6 +761,8 @@ jobs:
 
       - name: Test LR7 retrieval modes and read-only quality operations
         run: python3 scripts/test-legal-retrieval.py
+      - name: Test deterministic legal applicability evaluation
+        run: python3 scripts/test-legal-applicability.py
 
       - name: Test legal review change guard
         run: python3 scripts/test-legal-factory-guard.py

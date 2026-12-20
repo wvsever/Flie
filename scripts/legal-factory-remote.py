@@ -211,6 +211,14 @@ def profiled_answer(ex, raw, name, session, commit, problem, lane):
         return response
     finally:
         op = response.get("operation") if isinstance(response, dict) else None
+        if outcome == "interrupted" and len(raw) <= remote.MAX_REQUEST_BYTES:
+            # Only the existing operation allowlist may enter diagnostic
+            # output. Never log request parameters, IDs or arbitrary strings.
+            try:
+                request = json.loads(raw)
+                op = request.get("operation") if isinstance(request, dict) else None
+            except (ValueError, TypeError):
+                pass
         status = response.get("status") if isinstance(response, dict) else None
         row = {"operation": op if isinstance(op, str) and op in remote.OPERATIONS else "unknown",
                "lane": lane if lane in remote.LANES else "unknown",
@@ -286,14 +294,18 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                 continue
         try:
             response = profiled_answer(ex, raw, name, session, commit, problem, lane)
-        except (claims.LedgerError, OSError, subprocess.SubprocessError):
+        except (claims.PushRejected, claims.LedgerError, OSError, subprocess.SubprocessError) as error:
+            # Response-store CAS exhaustion escapes Executor.answer directly,
+            # as PushRejected (a ConflictError, not a LedgerError). It is an
+            # interrupted write, not a durable semantic conflict.
             # Only the dedicated read lane may continue after an uncertain
             # attempt. Mutations and their local prerequisites retain their
             # original ordering. Cyclic inventories are not independent.
             if lane != "read-only" or kind != "read-only" or cycles:
                 raise
             isolated_failures += 1
-            print(f"{name[:-5]}: interrupted read; original ID retained for recovery", file=sys.stderr)
+            reason = "response CAS contention" if isinstance(error, claims.PushRejected) else "infrastructure"
+            print(f"{name[:-5]}: interrupted read ({reason}); original ID retained for recovery", file=sys.stderr)
             # A broad outage must not cause an unbounded series of failed
             # attempts. Re-establish the durable response view before any
             # further admission, including checks of explicit dependencies.

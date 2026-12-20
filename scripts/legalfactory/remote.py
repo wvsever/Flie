@@ -2838,6 +2838,98 @@ def compare_url(ex, branch):
     return f"https://github.com/{ex.repository}/compare/{ex.main_ref}...{branch}?expand=1"
 
 
+def accepted_result_payloads(ex, rid, response):
+    """Read ordinary staged artifacts only from the accepted response's exact inventory."""
+    def refuse():
+        raise Refusal("CONFLICT", "RESULT_SUBMISSION_NOT_BOUND",
+                      "Staged result inventory or content differs from accepted response")
+
+    prefix = f"submissions/{rid}/"
+    result = response["result"]
+    corrections = result.get("corrections", [])
+    assessments = result.get("assessments", [])
+    if (len(set(corrections)) != len(corrections) or len(set(assessments)) != len(assessments)):
+        refuse()
+    expected = {prefix + "result.json"}
+    expected.update(prefix + f"propositions/{ident}.json" for ident in corrections)
+    expected.update(prefix + f"assessments/{ident}.json" for ident in assessments)
+    files = [entry for entry in response.get("files", []) if entry["path"].startswith(prefix)]
+    if len(files) != len(expected) or {entry["path"] for entry in files} != expected:
+        refuse()
+    if set(ex.store.list(prefix.rstrip("/"))) != expected:
+        refuse()
+    bound = {}
+    for entry in files:
+        raw = ex.store.read(entry["path"])
+        if raw is None or entry.get("sha256") != sha256(raw) or entry.get("bytes") != len(raw):
+            refuse()
+        bound[entry["path"]] = raw
+    return (bound[prefix + "result.json"],
+            {ident: bound[prefix + f"propositions/{ident}.json"] for ident in corrections},
+            {ident: bound[prefix + f"assessments/{ident}.json"] for ident in assessments})
+
+
+def check_legacy_result_publication(ex, wt, paths, submission_ids, record=False):
+    """Authenticate ordinary result and assessment payloads before recovering legacy markers.
+
+    Formatting may change whitespace and object key ordering. Compare canonical JSON,
+    not unformatted bytes, after authenticating the retained bytes against the response.
+    Record mode may generate review metadata on propositions; its corrections still
+    need the exact accepted legal digest.
+    """
+    expected = {}
+    corrections = {}
+    def refuse(message):
+        raise Refusal("CONFLICT", "RESULT_SUBMISSION_NOT_BOUND", message)
+
+    def bind(response, source, target, destination):
+        raw = ex.store.read(source)
+        matches = [f for f in response.get("files", []) if f.get("path") == source]
+        if (target in destination or raw is None or len(matches) != 1
+                or matches[0].get("sha256") != sha256(raw)
+                or matches[0].get("bytes") != len(raw)):
+            refuse("Missing, duplicate or unbound staged publication payload")
+        destination[target] = raw
+
+    for rid in submission_ids:
+        response = ex.stored_response(rid)
+        if response["operation"] != "submit.result":
+            continue
+        result = response["result"]
+        prefix = f"submissions/{rid}/"
+        name = result["resultFile"]
+        bind(response, prefix + "result.json", f"{queue.RESULTS}/{name}", expected)
+        for ident in result.get("assessments", []):
+            bind(response, prefix + f"assessments/{ident}.json",
+                 f"docs/legal-knowledge/review/assessments/{ident}.json", expected)
+        for ident in result.get("corrections", []):
+            bind(response, prefix + f"propositions/{ident}.json",
+                 f"{queue.PROP_DIR}/{ident}.json", corrections)
+
+    actual = {p for p in paths if p.startswith((queue.RESULTS + "/",
+              "docs/legal-knowledge/review/assessments/"))}
+    if actual != set(expected):
+        refuse("Legacy publication result or assessment inventory differs from accepted submissions")
+    if not record:
+        actual_props = {p for p in paths if p.startswith(queue.PROP_DIR + "/") and not generated_index(p)}
+        if actual_props != set(corrections):
+            refuse("Legacy publication correction inventory differs from accepted submissions")
+    for rel, raw in sorted({**expected, **corrections}.items()):
+        path = wt / rel
+        try:
+            if path.is_symlink() or not path.is_file():
+                refuse("Legacy publication payload is not a regular file")
+            observed, accepted = json.loads(path.read_bytes()), json.loads(raw)
+            if record and rel in corrections:
+                equal = ex.digest_fn(observed) == ex.digest_fn(accepted)
+            else:
+                equal = dumps(observed) == dumps(accepted)
+            if not equal:
+                refuse("Legacy publication payload differs from accepted submission")
+        except (ValueError, UnicodeError):
+            refuse("Legacy publication payload is not valid JSON")
+
+
 def op_publish_prepare(ex, request, given):
     p = params(given, required={"submissionRequestIds": id_list(REQUEST_ID, "request IDs", high=10)},
                optional={"record": boolean, "report": pattern(REPORT, "a report file name such as remote-2026-12-12.md"),
@@ -2869,6 +2961,8 @@ def op_publish_prepare(ex, request, given):
                                      parents[0], tip).split("\0")
             temporal_paths = [path for path in recovered_paths if path.startswith(temporal_attestation.DIRECTORY + "/")]
             with Worktree(ex, tip) as recovered:
+                check_legacy_result_publication(ex, recovered, recovered_paths, p["submissionRequestIds"],
+                                                record=p.get("record", False))
                 check_fresh_publication(recovered, recovered_paths, "publish.prepare.recovery")
                 check_temporal_publication(ex, recovered, temporal_paths, request["requestId"], p["submissionRequestIds"])
                 reconciliation_paths = [path for path in recovered_paths if path.startswith(history_reconciliation.DIRECTORY + "/")]
@@ -2907,13 +3001,9 @@ def op_publish_prepare(ex, request, given):
             for ident in response["result"]["attestations"]:
                 temporal.append((rid, ident, accepted_temporal(ex, rid, ident)))
             continue
-        result_raw = ex.store.read(f"submissions/{rid}/result.json")
-        props = {}
-        for path in ex.store.list(f"submissions/{rid}/propositions"):
-            props[pathlib.PurePosixPath(path).stem] = ex.store.read(path)
-        for path in ex.store.list(f"submissions/{rid}/assessments"):
-            assessments.append(("docs/legal-knowledge/review/assessments/" + pathlib.PurePosixPath(path).name,
-                                ex.store.read(path)))
+        result_raw, props, bound_assessments = accepted_result_payloads(ex, rid, response)
+        assessments.extend(("docs/legal-knowledge/review/assessments/" + ident + ".json", raw)
+                           for ident, raw in bound_assessments.items())
         staged.append((rid, response["result"]["resultFile"], result_raw, props))
     # Pin the exact base object, not a shared remote-tracking ref that another
     # publication worker can move while this worker validates.
@@ -3219,7 +3309,12 @@ def op_quality_report(ex, request, given):
         candidates = temporal_discovery.discover(report)
         files = {"temporal-review-candidates.json": rejection_inventory.stable(candidates).encode()}
     else:
-        files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
+        # The full projection is machine-readable, not a human-facing
+        # report. Preserve every field and stable ordering, without the
+        # potentially very large pretty-print whitespace overhead on GitHub.
+        projection = (json.dumps(report, ensure_ascii=False, sort_keys=True,
+                                 separators=(",", ":"), allow_nan=False) + "\n").encode()
+        files = {"quality-projection.json": projection,
                  "quality-baseline.md": quality.markdown(report).encode()}
         files.update(quality.history_report_files(report))
     result = {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
@@ -3249,8 +3344,30 @@ def op_retrieval_query(ex, request, given):
                          "registerIds": REGISTER_IDS, "sourceId": pattern(SOURCE_ID, "a registered source ID"),
                          "where": _where, "propositionIds": PROP_IDS_50, "limit": integer(1, 500),
                          "navigate": pattern(protocol.PROP_ID, "a proposition ID"), "counts": boolean,
-                         "full": boolean})
+                         "full": boolean, "trusted": boolean, "diagnostics": boolean,
+                         "contextFacts": id_list(re.compile(r"[^\\x00-\\x1f]{1,300}"), "context facts", high=50)})
     from . import retrieval
+    if p.get("trusted"):
+        from . import quality, trusted_retrieval
+        if not all(p.get(k) for k in ("actor", "jurisdiction", "contextFacts")):
+            raise invalid("trusted retrieval requires actor, jurisdiction and contextFacts")
+        if set(p) - {"asOf", "domain", "actor", "jurisdiction", "contextFacts", "sourceId",
+                     "text", "propositionIds", "limit", "trusted", "diagnostics"}:
+            raise invalid("unsupported trusted retrieval filter")
+        report = quality.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex),
+                               assessment_cache=_assessment_cache(ex),
+                               authenticate_temporal=lambda path, att: verified_temporal_publication(ex, path, att),
+                               authenticate_reconciliation=lambda path, rec: verified_reconciliation_publication(ex, path, rec))
+        domain = p.get("domain", "construction")
+        if domain not in report["domains"]:
+            raise invalid("unknown trusted retrieval domain")
+        summary, found = trusted_retrieval.query(
+            ex.root, report, domain, p["actor"], p["jurisdiction"], p["contextFacts"],
+            source=p.get("sourceId"), text=p.get("text"), ids=p.get("propositionIds"),
+            limit=p.get("limit", 50), diagnostics=p.get("diagnostics", False))
+        return dict(summary, results=len(found), file="results.jsonl"), {"results.jsonl": retrieval.jsonl(found)}
+    if "contextFacts" in p or "diagnostics" in p:
+        raise invalid("contextFacts and diagnostics require trusted retrieval")
     meta, rows = retrieval.build(ex.root, p["asOf"], evidence_cache=_quality_cache(ex))
     domain = p.get("domain", "construction")
     if domain not in meta["domains"]:
